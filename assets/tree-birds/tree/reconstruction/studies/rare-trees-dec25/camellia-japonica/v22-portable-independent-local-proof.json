@@ -1,0 +1,19 @@
+{
+  "species": "camellia-japonica",
+  "scope": "Independent exact local proof of portable neutral master parts and decoded bytes; remote GitHub readback and native reopen pending",
+  "preservation_manifest_sha256": "979f4f31632ece45ada2199a4c428fb282dc4507e8ad17f566bab995ddb4a410",
+  "parts_manifest_sha256": "c4a93b83abdd18ed89e100284fd1dc227a341b35b84b0208db5551642ddb626a",
+  "exact_manifest_paths": 9,
+  "ordered_parts_count": 5,
+  "clean_bytes": 26874594,
+  "clean_sha256": "1a289969c774acbe5a607cfafda4ee056ffc65c2bd0f3d748a2e6aae05212a2c",
+  "decoded_bytes": 106610831,
+  "decoded_sha256": "419856f10fa42311c0553ec6e8b239a5b558c18942bb8a811c2bdcd5523917e8",
+  "original_decoded_sha256": "9556ec913ecf96a8c298072ad13377d4fac2f7176328e029f5df13d20c8da742",
+  "independent_streamed_raw_comparison": true,
+  "only_exact_84_factory_ui_bytes_changed": true,
+  "all_other_decoded_bytes_equal": true,
+  "original_retained": true,
+  "private_paths_absent_in_safe_json": true,
+  "native_launched": false
+}

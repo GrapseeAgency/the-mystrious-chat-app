@@ -1,0 +1,23 @@
+{
+  "changedSourceScope": "organ birth correction on three cohorts only; additive scene/path and author monotonic timing variable; no geometry, cameras, settings, durations, or safety limit changes.",
+  "identicalGuardFunctionSHA256": {
+    "digest": "4b01dbdc62e57522d32d46c8b4d50af96c23eb6747cbf15e33c92edf769a6150",
+    "environment": "d8c2b1503e1f8237ea5c662e0d8f2bad1ddf22548a75bfd6faf7a0808ac55567",
+    "pin_all": "a137274ae538eeb2d15d5bb2d9cb6d3a0c0c98e6550533bb1ffe2bd02c6b9d39",
+    "require": "311698d32aea8c5b2bd9b2bb7b5509d92f90c1e372f1d31955f31767815f6554",
+    "run": "a4a24b4084c05be53d0c9c8586aa3a0d8cf97bcd0e79240c5c36c90a62875808"
+  },
+  "nativeExecuted": false,
+  "newClosureSHA256": "c0b4c530c168982e5b43b22ed056b64e4ec992266525f9937de62bef62307ca9",
+  "newGuardSHA256": "8ebc1986b606af0a7edcbb5da305fa2f56bb1837e471d87eddd98533b0a672e7",
+  "parentGeometryProofSHA256": "ef963c1992551f94b50d0cc0939cf64c01af9993425c278f5213866a0c7ce51b",
+  "parentGuardSHA256": "d68c3e458655e855cfd936b0532f6dafa63a1a593fa4e9eaf80bc51652043746",
+  "parentManifestSHA256": "81fb03f654aa774083ec74ab681336d85dcca5ad31627dbb4b910d347828302f",
+  "parentSourceAllPinsVerified": true,
+  "unchangedSources": {
+    "src/botanical_primitives.py": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6",
+    "src/offline_blender_child.py": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7",
+    "src/plant_model.py": "01333dfa4e5ffe56e550bde3336a67ab5b7bdf306def86b012ac7c88a086191f",
+    "src/species_anatomy.py": "acd7731dc51f9b13662be394dc798cd2633c40d734d320918af04e53a3295b23"
+  }
+}

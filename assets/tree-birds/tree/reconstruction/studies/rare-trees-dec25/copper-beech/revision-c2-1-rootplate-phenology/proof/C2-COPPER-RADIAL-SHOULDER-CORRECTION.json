@@ -1,0 +1,10 @@
+{
+  "correctedCoreSHA256": "226a820f5a4f5ac79928769efd2c7b46416de97f343d2a2344719f7da76d36a2",
+  "correction": "Ease lateral curvature into the root after initial radial departure, keeping its actual base azimuth. Distal path still grows curved with same length/depth envelope. No narrower collar waiver.",
+  "finalExecutionClosureSHA256": "a92a49af30db241c9e149858338e3eb4c0a4f4279d900fc1431c84d3ddc8abf2",
+  "finalGuardSHA256": "d68c3e458655e855cfd936b0532f6dafa63a1a593fa4e9eaf80bc51652043746",
+  "initialC2CoreSHA256": "2d770c181ac7f18035c4dd0a5a396bdd5a512c8d41e1de6687ee8c40319260fe",
+  "initialSourceTestFailure": "root/05 socket reservation conflicted with root/00; the two new initial directions were only about 16 degrees apart although their original mature root axes are distinct.",
+  "nativeStarted": false,
+  "sourceOnly": true
+}

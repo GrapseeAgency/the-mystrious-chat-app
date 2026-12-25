@@ -1,0 +1,107 @@
+{
+  "actualSingleShotReviewOrder": [
+    {
+      "criteria": "Readably elongated, irregular shallow roots embedded in soil; smooth gray Fagus bark with subtle patina and taper, no floating or swollen dowel-like caps; readable root plate and scale-honest ground/litter.",
+      "frame": 282,
+      "shot": "root"
+    },
+    {
+      "criteria": "One physically shared-index major socket with soft cambial shoulder, no arbitrary annular collar, taper/branch orientation natural and no interpenetration visible.",
+      "frame": 282,
+      "shot": "fork"
+    },
+    {
+      "criteria": "Young leader and graduated branching with genuine attached young sprays, no premature buds on absent axes.",
+      "frame": 132,
+      "shot": "whole"
+    },
+    {
+      "criteria": "True elongated buds, subtle catkins and unfolding bronze-purple leaves; no invented showy flowers.",
+      "frame": 365,
+      "shot": "whole"
+    },
+    {
+      "criteria": "Broad 21.6m full-height crown has meaningful irregular crown mass and ordinary sized lamina.",
+      "frame": 470,
+      "shot": "whole"
+    },
+    {
+      "criteria": "Copper senescence, small detached blades rather than falling twigs, seasonal gradual change.",
+      "frame": 583,
+      "shot": "whole"
+    },
+    {
+      "criteria": "Same living scaffold, mostly bare with some lower retained leaves and next bud state.",
+      "frame": 651,
+      "shot": "whole"
+    }
+  ],
+  "afterAuthor": "Read back exact .blend and author receipt; preserve immutable original. Neutral-only UI scrub and compressed native byte equality, raw byte parts <=6 MiB if needed; specialize reviewed Redbud C2 stock reopen wrapper and probe to exact candidate hashes/counts before separate root approval. No direct large .blend claim or substitute.",
+  "beautySettings": "One authorized actual native stock OIDN RGB8 critical-only 360x640 CPU 16 spp, exact original camera (not crop), native filtered IDAT/raster hashes, no raw private metadata. Each shot separate slot after independent reopened scene.",
+  "candidate": "Copper-Beech-Cambial-Rootplate-C2-1",
+  "executionClosureSHA256": "c0b4c530c168982e5b43b22ed056b64e4ec992266525f9937de62bef62307ca9",
+  "guardSHA256": "8ebc1986b606af0a7edcbb5da305fa2f56bb1837e471d87eddd98533b0a672e7",
+  "limits": {
+    "CPU": 2,
+    "addressSpaceBytes": 2684354560,
+    "authorWallSeconds": 260,
+    "autoexecDisabled": true,
+    "diskMinimumExclusiveBytes": 629145600,
+    "fileCapBytes": 134217728,
+    "hostMemAvailableMinimumBytes": 5368709120,
+    "lock": "existing sole native lane; one reviewed action each, fresh output, no retry at real failure",
+    "network": "mandatory original unprivileged seccomp; fail closed",
+    "reopenWallSeconds": 165,
+    "singleBeautyWallSeconds": 150
+  },
+  "nativeAuthorArguments": [
+    "author",
+    "--blender",
+    "<explicit verified stock Blender path>",
+    "--permit",
+    "ROOT_GRANTED_RARE_TREE_CROWN_B_AUTHOR_OR_ONE_BEAUTY"
+  ],
+  "nativeStarted": false,
+  "reopenCriteria": [
+    "Check self-contained native load, saved shape keys and actual Geometry Nodes face intervals. Per sample count expected native active polys and actual evaluated polys; finite coordinates, finite positive areas, each active edge exactly two oppositely oriented face incidences. No tolerance waiver or hidden-cache substitute.",
+    "Read exact corrected birth and same non-birth organ attributes for 128 indexed source stations, original station roster and mature phenotype markers; do not claim actual organ render or self-intersection absence from saved data.",
+    "Confirm actual saved root/crown cameras and timing. Record source projection witness separately from actual pixels."
+  ],
+  "reopenExpectedNativeDates": [
+    1,
+    18,
+    58,
+    95,
+    96,
+    132,
+    226,
+    270,
+    282
+  ],
+  "schema": "Copper C2.1 actual native review, not approval",
+  "sourceExpected": {
+    "correctedStationBirthFields": 128,
+    "firstScaffoldFaceSwitch": 96,
+    "organStations": 54471,
+    "primaryRoots": 6,
+    "primaryScaffolds": 15,
+    "rootAxes": 31,
+    "rootCameraLensMM": 39.0,
+    "rootCameraLocationM": [
+      5.79594263818149,
+      -8.251850535716018,
+      6.987909481293921
+    ],
+    "sceneClock": [
+      1,
+      672,
+      24
+    ],
+    "sharedGrafts": 323,
+    "woodPolygons": 205257,
+    "woodPoseCount": 23,
+    "woodVertices": 221272
+  },
+  "sourceOnly": true,
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+}

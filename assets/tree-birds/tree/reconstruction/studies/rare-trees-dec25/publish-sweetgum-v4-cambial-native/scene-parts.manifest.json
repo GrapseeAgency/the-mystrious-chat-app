@@ -1,0 +1,77 @@
+{
+  "file": "American-Sweetgum-Cambial-Crown-v4.blend",
+  "bytes": 34353187,
+  "sha256": "ee4547f1bf104ca9c6613f79e2ad62ade1256e322875e9013457152b1835481b",
+  "parts": [
+    {
+      "file": "American-Sweetgum-Cambial-Crown-v4.blend.part01",
+      "bytes": 6291456,
+      "sha256": "81c745619a731043cb54a9642d0fcf35fbf9fc736409c214da76b427bff49b70",
+      "git_blob_sha1": "44108497e643cd8a9eb9ef583280ec2817be81b4"
+    },
+    {
+      "file": "American-Sweetgum-Cambial-Crown-v4.blend.part02",
+      "bytes": 6291456,
+      "sha256": "67e0ef8b3f7fe9bd5bd0af6f537ea05e2dfa05481ad790ce78a8719d2b2b14b8",
+      "git_blob_sha1": "e35d5cd5385273dbeae40dab14766628c09955c7"
+    },
+    {
+      "file": "American-Sweetgum-Cambial-Crown-v4.blend.part03",
+      "bytes": 6291456,
+      "sha256": "9938a60335d91b9f087b5726eb3a9c3ae4f8a08a4cf3b7cbacec352e3f96f2c2",
+      "git_blob_sha1": "3b358c5244919fc9dff10c4c5bb8ddf1257bd128"
+    },
+    {
+      "file": "American-Sweetgum-Cambial-Crown-v4.blend.part04",
+      "bytes": 6291456,
+      "sha256": "98cd1cca69b46e7cfce6b0aed818df0c39de3fd364070285d5d90049e4f4df07",
+      "git_blob_sha1": "da7fa2f35d88690180f873fc850104c645b09a15"
+    },
+    {
+      "file": "American-Sweetgum-Cambial-Crown-v4.blend.part05",
+      "bytes": 6291456,
+      "sha256": "423697a374e2865e8df9f507e929c9ef9407766ac1b2fb1042588ef82bbb7d69",
+      "git_blob_sha1": "e387fabc91deff21a6f6ceb28ca7049e8ce66546"
+    },
+    {
+      "file": "American-Sweetgum-Cambial-Crown-v4.blend.part06",
+      "bytes": 2895907,
+      "sha256": "78e6713e552d1888ceafb17a7a61bdbbeb1564c50dab618d484be247e3c2bcd8",
+      "git_blob_sha1": "55f0f092dd949d6e8f80814c1aad131ea816b268"
+    }
+  ],
+  "receipts": [
+    {
+      "file": "Rare-Cambial-V4-Portable-Metadata-Receipt.json",
+      "bytes": 1848,
+      "sha256": "bc3540cd0c245cf7c731d18cd617110b5c9a6c5bd5c20cc459f4299ea4b80b8c",
+      "scope": "exact independent in-memory deterministic UI-only derivative receipt"
+    },
+    {
+      "file": "Original-Author.json",
+      "bytes": 14330,
+      "sha256": "58683e34697d5fa0c3b1de46edaf081cf6a44fe11f217b6cbb9dd3fe38796ab7",
+      "scope": "actual native authored source scientific witness"
+    },
+    {
+      "file": "Original-Guard-Author.json",
+      "bytes": 1637,
+      "sha256": "f6dfcb921aad72fdf6111c40bb69055f6d94b49f511e84ac7a3d306a9682192e",
+      "scope": "actual guarded original authorship"
+    },
+    {
+      "file": "Original-Native-Lifecycle-Readback.json",
+      "bytes": 21727,
+      "sha256": "c6231b9ebaa8f67dc3ac46e6a0e8659a619748fb5adaac2331dfb500f3a40a44",
+      "scope": "actual independently reopened original master, eleven dates, one connected manifold"
+    },
+    {
+      "file": "Original-Guard-Reopen.json",
+      "bytes": 1455,
+      "sha256": "473798903e1c7d9b5be531274d702fef4206f0d826eae219aef69740cb5b1210",
+      "scope": "actual guarded original master native reopen"
+    }
+  ],
+  "published_source_manifest_sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555",
+  "scope": "Actual authored Sweetgum V4 Cambial Crown exact portable UI-only derivative. Full deterministic decoded and compressed closure independently verified in memory. Original native master reopened. Clean native reopen and art review separately pending. Raw private original retained."
+}

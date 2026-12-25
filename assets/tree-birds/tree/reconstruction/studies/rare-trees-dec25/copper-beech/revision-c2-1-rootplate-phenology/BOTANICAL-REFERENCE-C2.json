@@ -1,0 +1,19 @@
+{
+  "C2_scope": "Cercis thin subtly scaly/irregular old wood, real spreading fork/root anatomy; Fagus smooth gray bark, shallow lateral-connected root plate. Root geometry follows measured authored species form, not a literal individual specimen reconstruction.",
+  "refs": [
+    {
+      "observedTraitUsed": "Large broad rounded-to-pyramidal crown, thin gray bark, purple spring leaves with greener later summer, some leaves retained in winter.",
+      "url": "https://plants.ces.ncsu.edu/plants/fagus-sylvatica-atropurpurea-group-purpurea/"
+    },
+    {
+      "observedTraitUsed": "Low-spreading branches, dark smooth bark, elliptic undulate foliage, separate male/female flowers.",
+      "url": "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/"
+    },
+    {
+      "observedTraitUsed": "Shallow rootplate, elongated buds, mature autumn mast.",
+      "url": "https://plants.ces.ncsu.edu/plants/fagus/"
+    }
+  ],
+  "scope": "Published horticultural descriptions guide morphology, not scanned individual specimen. No borrowed image material.",
+  "species": "copper-beech"
+}

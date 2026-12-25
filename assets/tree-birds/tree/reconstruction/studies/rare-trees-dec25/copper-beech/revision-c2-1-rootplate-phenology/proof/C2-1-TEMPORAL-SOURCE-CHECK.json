@@ -1,0 +1,2631 @@
+{
+  "allMatureSeasonClockSnapshotsIdentical": true,
+  "allOtherStationFieldsIdentical": true,
+  "axes": 5048,
+  "changedBirthFieldCount": 128,
+  "changedBirthsByCohort": {
+    "age-fill leaf": 21,
+    "dormant bud": 103,
+    "nursery leaf": 4
+  },
+  "changedRows": [
+    {
+      "afterBirth": 2.0,
+      "beforeBirth": 1.0,
+      "delayFrames": 1.0,
+      "group": "nursery leaf",
+      "owner": "stem",
+      "seat": 0.012,
+      "stationOrdinal": 0,
+      "woodFaceSwitch": 1
+    },
+    {
+      "afterBirth": 6.0,
+      "beforeBirth": 4.0,
+      "delayFrames": 2.0,
+      "group": "nursery leaf",
+      "owner": "stem",
+      "seat": 0.02,
+      "stationOrdinal": 1,
+      "woodFaceSwitch": 1
+    },
+    {
+      "afterBirth": 11.0,
+      "beforeBirth": 7.0,
+      "delayFrames": 4.0,
+      "group": "nursery leaf",
+      "owner": "stem",
+      "seat": 0.028,
+      "stationOrdinal": 2,
+      "woodFaceSwitch": 1
+    },
+    {
+      "afterBirth": 15.0,
+      "beforeBirth": 10.0,
+      "delayFrames": 5.0,
+      "group": "nursery leaf",
+      "owner": "stem",
+      "seat": 0.036000000000000004,
+      "stationOrdinal": 3,
+      "woodFaceSwitch": 1
+    },
+    {
+      "afterBirth": 144.0,
+      "beforeBirth": 140.0,
+      "delayFrames": 4.0,
+      "group": "age-fill leaf",
+      "owner": "arm/00/00",
+      "seat": 0.36,
+      "stationOrdinal": 0,
+      "woodFaceSwitch": 118
+    },
+    {
+      "afterBirth": 158.0,
+      "beforeBirth": 144.0,
+      "delayFrames": 14.0,
+      "group": "age-fill leaf",
+      "owner": "arm/00/00",
+      "seat": 0.64,
+      "stationOrdinal": 1,
+      "woodFaceSwitch": 118
+    },
+    {
+      "afterBirth": 160.0,
+      "beforeBirth": 159.0,
+      "delayFrames": 1.0,
+      "group": "age-fill leaf",
+      "owner": "arm/00/02",
+      "seat": 0.64,
+      "stationOrdinal": 3,
+      "woodFaceSwitch": 133
+    },
+    {
+      "afterBirth": 168.0,
+      "beforeBirth": 166.0,
+      "delayFrames": 2.0,
+      "group": "age-fill leaf",
+      "owner": "arm/00/04",
+      "seat": 0.64,
+      "stationOrdinal": 5,
+      "woodFaceSwitch": 140
+    },
+    {
+      "afterBirth": 166.0,
+      "beforeBirth": 161.0,
+      "delayFrames": 5.0,
+      "group": "age-fill leaf",
+      "owner": "arm/01/00",
+      "seat": 0.64,
+      "stationOrdinal": 9,
+      "woodFaceSwitch": 135
+    },
+    {
+      "afterBirth": 172.0,
+      "beforeBirth": 170.0,
+      "delayFrames": 2.0,
+      "group": "age-fill leaf",
+      "owner": "arm/01/02",
+      "seat": 0.64,
+      "stationOrdinal": 11,
+      "woodFaceSwitch": 144
+    },
+    {
+      "afterBirth": 164.0,
+      "beforeBirth": 162.0,
+      "delayFrames": 2.0,
+      "group": "age-fill leaf",
+      "owner": "arm/02/00",
+      "seat": 0.36,
+      "stationOrdinal": 16,
+      "woodFaceSwitch": 140
+    },
+    {
+      "afterBirth": 176.0,
+      "beforeBirth": 166.0,
+      "delayFrames": 10.0,
+      "group": "age-fill leaf",
+      "owner": "arm/02/00",
+      "seat": 0.64,
+      "stationOrdinal": 17,
+      "woodFaceSwitch": 140
+    },
+    {
+      "afterBirth": 185.0,
+      "beforeBirth": 179.0,
+      "delayFrames": 6.0,
+      "group": "age-fill leaf",
+      "owner": "arm/03/00",
+      "seat": 0.64,
+      "stationOrdinal": 25,
+      "woodFaceSwitch": 153
+    },
+    {
+      "afterBirth": 186.0,
+      "beforeBirth": 184.0,
+      "delayFrames": 2.0,
+      "group": "age-fill leaf",
+      "owner": "arm/04/00",
+      "seat": 0.64,
+      "stationOrdinal": 33,
+      "woodFaceSwitch": 158
+    },
+    {
+      "afterBirth": 196.0,
+      "beforeBirth": 194.0,
+      "delayFrames": 2.0,
+      "group": "age-fill leaf",
+      "owner": "arm/05/00",
+      "seat": 0.64,
+      "stationOrdinal": 41,
+      "woodFaceSwitch": 168
+    },
+    {
+      "afterBirth": 206.0,
+      "beforeBirth": 205.0,
+      "delayFrames": 1.0,
+      "group": "age-fill leaf",
+      "owner": "arm/05/02",
+      "seat": 0.64,
+      "stationOrdinal": 43,
+      "woodFaceSwitch": 179
+    },
+    {
+      "afterBirth": 212.0,
+      "beforeBirth": 206.0,
+      "delayFrames": 6.0,
+      "group": "age-fill leaf",
+      "owner": "arm/06/00",
+      "seat": 0.64,
+      "stationOrdinal": 49,
+      "woodFaceSwitch": 180
+    },
+    {
+      "afterBirth": 217.0,
+      "beforeBirth": 214.0,
+      "delayFrames": 3.0,
+      "group": "age-fill leaf",
+      "owner": "arm/07/00",
+      "seat": 0.64,
+      "stationOrdinal": 57,
+      "woodFaceSwitch": 188
+    },
+    {
+      "afterBirth": 221.0,
+      "beforeBirth": 220.0,
+      "delayFrames": 1.0,
+      "group": "age-fill leaf",
+      "owner": "arm/07/02",
+      "seat": 0.64,
+      "stationOrdinal": 59,
+      "woodFaceSwitch": 194
+    },
+    {
+      "afterBirth": 168.0,
+      "beforeBirth": 167.0,
+      "delayFrames": 1.0,
+      "group": "age-fill leaf",
+      "owner": "arm/00/00/00",
+      "seat": 0.36,
+      "stationOrdinal": 68,
+      "woodFaceSwitch": 145
+    },
+    {
+      "afterBirth": 179.0,
+      "beforeBirth": 171.0,
+      "delayFrames": 8.0,
+      "group": "age-fill leaf",
+      "owner": "arm/00/00/00",
+      "seat": 0.64,
+      "stationOrdinal": 69,
+      "woodFaceSwitch": 145
+    },
+    {
+      "afterBirth": 185.0,
+      "beforeBirth": 183.0,
+      "delayFrames": 2.0,
+      "group": "age-fill leaf",
+      "owner": "arm/00/00/02",
+      "seat": 0.64,
+      "stationOrdinal": 71,
+      "woodFaceSwitch": 157
+    },
+    {
+      "afterBirth": 184.0,
+      "beforeBirth": 181.0,
+      "delayFrames": 3.0,
+      "group": "age-fill leaf",
+      "owner": "arm/01/00/00",
+      "seat": 0.64,
+      "stationOrdinal": 109,
+      "woodFaceSwitch": 155
+    },
+    {
+      "afterBirth": 206.0,
+      "beforeBirth": 204.0,
+      "delayFrames": 2.0,
+      "group": "age-fill leaf",
+      "owner": "arm/03/00/00",
+      "seat": 0.64,
+      "stationOrdinal": 189,
+      "woodFaceSwitch": 178
+    },
+    {
+      "afterBirth": 212.0,
+      "beforeBirth": 211.0,
+      "delayFrames": 1.0,
+      "group": "age-fill leaf",
+      "owner": "arm/04/01/01",
+      "seat": 0.64,
+      "stationOrdinal": 235,
+      "woodFaceSwitch": 185
+    },
+    {
+      "afterBirth": 271.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 2.0,
+      "group": "dormant bud",
+      "owner": "arm/14/07",
+      "seat": 0.995,
+      "stationOrdinal": 39,
+      "woodFaceSwitch": 271
+    },
+    {
+      "afterBirth": 272.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 3.0,
+      "group": "dormant bud",
+      "owner": "arm/13/03/04",
+      "seat": 0.995,
+      "stationOrdinal": 219,
+      "woodFaceSwitch": 272
+    },
+    {
+      "afterBirth": 271.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 2.0,
+      "group": "dormant bud",
+      "owner": "arm/13/05/03",
+      "seat": 0.995,
+      "stationOrdinal": 222,
+      "woodFaceSwitch": 271
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/14/01/03",
+      "seat": 0.995,
+      "stationOrdinal": 228,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/14/02/02",
+      "seat": 0.995,
+      "stationOrdinal": 229,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/14/03/02",
+      "seat": 0.995,
+      "stationOrdinal": 230,
+      "woodFaceSwitch": 274
+    },
+    {
+      "afterBirth": 276.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 7.0,
+      "group": "dormant bud",
+      "owner": "arm/14/04/02",
+      "seat": 0.995,
+      "stationOrdinal": 231,
+      "woodFaceSwitch": 276
+    },
+    {
+      "afterBirth": 276.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 7.0,
+      "group": "dormant bud",
+      "owner": "arm/14/05/01",
+      "seat": 0.995,
+      "stationOrdinal": 232,
+      "woodFaceSwitch": 276
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/14/06/01",
+      "seat": 0.995,
+      "stationOrdinal": 233,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 270.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 1.0,
+      "group": "dormant bud",
+      "owner": "arm/11/03/04/00",
+      "seat": 0.995,
+      "stationOrdinal": 693,
+      "woodFaceSwitch": 270
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/11/04/04/00",
+      "seat": 0.995,
+      "stationOrdinal": 698,
+      "woodFaceSwitch": 274
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/12/00/03/01",
+      "seat": 0.995,
+      "stationOrdinal": 717,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 270.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 1.0,
+      "group": "dormant bud",
+      "owner": "arm/12/01/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 720,
+      "woodFaceSwitch": 270
+    },
+    {
+      "afterBirth": 272.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 3.0,
+      "group": "dormant bud",
+      "owner": "arm/12/01/04/00",
+      "seat": 0.995,
+      "stationOrdinal": 722,
+      "woodFaceSwitch": 272
+    },
+    {
+      "afterBirth": 271.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 2.0,
+      "group": "dormant bud",
+      "owner": "arm/12/02/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 723,
+      "woodFaceSwitch": 271
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/12/02/01/01",
+      "seat": 0.995,
+      "stationOrdinal": 724,
+      "woodFaceSwitch": 274
+    },
+    {
+      "afterBirth": 273.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 4.0,
+      "group": "dormant bud",
+      "owner": "arm/12/02/02/01",
+      "seat": 0.995,
+      "stationOrdinal": 725,
+      "woodFaceSwitch": 273
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/12/02/03/01",
+      "seat": 0.995,
+      "stationOrdinal": 726,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 271.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 2.0,
+      "group": "dormant bud",
+      "owner": "arm/12/06/01/01",
+      "seat": 0.995,
+      "stationOrdinal": 742,
+      "woodFaceSwitch": 271
+    },
+    {
+      "afterBirth": 270.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 1.0,
+      "group": "dormant bud",
+      "owner": "arm/12/06/02/01",
+      "seat": 0.995,
+      "stationOrdinal": 743,
+      "woodFaceSwitch": 270
+    },
+    {
+      "afterBirth": 273.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 4.0,
+      "group": "dormant bud",
+      "owner": "arm/12/06/03/01",
+      "seat": 0.995,
+      "stationOrdinal": 744,
+      "woodFaceSwitch": 273
+    },
+    {
+      "afterBirth": 276.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 7.0,
+      "group": "dormant bud",
+      "owner": "arm/12/06/04/01",
+      "seat": 0.995,
+      "stationOrdinal": 745,
+      "woodFaceSwitch": 276
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/12/07/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 746,
+      "woodFaceSwitch": 274
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/12/07/01/02",
+      "seat": 0.995,
+      "stationOrdinal": 747,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/12/07/03/00",
+      "seat": 0.995,
+      "stationOrdinal": 748,
+      "woodFaceSwitch": 274
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/13/00/02/01",
+      "seat": 0.995,
+      "stationOrdinal": 751,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/13/00/04/00",
+      "seat": 0.995,
+      "stationOrdinal": 752,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/13/01/00/02",
+      "seat": 0.995,
+      "stationOrdinal": 753,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/13/01/01/02",
+      "seat": 0.995,
+      "stationOrdinal": 754,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 273.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 4.0,
+      "group": "dormant bud",
+      "owner": "arm/13/02/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 755,
+      "woodFaceSwitch": 273
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/13/02/01/01",
+      "seat": 0.995,
+      "stationOrdinal": 756,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 273.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 4.0,
+      "group": "dormant bud",
+      "owner": "arm/13/03/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 758,
+      "woodFaceSwitch": 273
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/13/03/02/01",
+      "seat": 0.995,
+      "stationOrdinal": 759,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/13/04/02/02",
+      "seat": 0.995,
+      "stationOrdinal": 760,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/13/05/00/02",
+      "seat": 0.995,
+      "stationOrdinal": 761,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/13/06/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 762,
+      "woodFaceSwitch": 274
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/13/06/04/00",
+      "seat": 0.995,
+      "stationOrdinal": 763,
+      "woodFaceSwitch": 274
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/13/07/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 764,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/13/07/01/01",
+      "seat": 0.995,
+      "stationOrdinal": 765,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/07/02/03/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1100,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 270.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 1.0,
+      "group": "dormant bud",
+      "owner": "arm/08/04/02/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1155,
+      "woodFaceSwitch": 270
+    },
+    {
+      "afterBirth": 270.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 1.0,
+      "group": "dormant bud",
+      "owner": "arm/09/01/00/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1179,
+      "woodFaceSwitch": 270
+    },
+    {
+      "afterBirth": 270.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 1.0,
+      "group": "dormant bud",
+      "owner": "arm/09/01/03/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1182,
+      "woodFaceSwitch": 270
+    },
+    {
+      "afterBirth": 276.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 7.0,
+      "group": "dormant bud",
+      "owner": "arm/09/01/04/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1184,
+      "woodFaceSwitch": 276
+    },
+    {
+      "afterBirth": 270.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 1.0,
+      "group": "dormant bud",
+      "owner": "arm/09/02/00/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1185,
+      "woodFaceSwitch": 270
+    },
+    {
+      "afterBirth": 276.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 7.0,
+      "group": "dormant bud",
+      "owner": "arm/09/02/04/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1189,
+      "woodFaceSwitch": 276
+    },
+    {
+      "afterBirth": 276.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 7.0,
+      "group": "dormant bud",
+      "owner": "arm/09/03/03/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1194,
+      "woodFaceSwitch": 276
+    },
+    {
+      "afterBirth": 272.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 3.0,
+      "group": "dormant bud",
+      "owner": "arm/09/05/03/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1205,
+      "woodFaceSwitch": 272
+    },
+    {
+      "afterBirth": 273.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 4.0,
+      "group": "dormant bud",
+      "owner": "arm/09/06/00/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1208,
+      "woodFaceSwitch": 273
+    },
+    {
+      "afterBirth": 272.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 3.0,
+      "group": "dormant bud",
+      "owner": "arm/09/06/02/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1210,
+      "woodFaceSwitch": 272
+    },
+    {
+      "afterBirth": 271.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 2.0,
+      "group": "dormant bud",
+      "owner": "arm/10/00/00/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1218,
+      "woodFaceSwitch": 271
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/10/00/04/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1222,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/10/01/02/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1226,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/10/01/03/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1227,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 270.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 1.0,
+      "group": "dormant bud",
+      "owner": "arm/10/01/04/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1228,
+      "woodFaceSwitch": 270
+    },
+    {
+      "afterBirth": 271.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 2.0,
+      "group": "dormant bud",
+      "owner": "arm/10/02/00/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1229,
+      "woodFaceSwitch": 271
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/10/02/01/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1230,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 270.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 1.0,
+      "group": "dormant bud",
+      "owner": "arm/10/02/02/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1231,
+      "woodFaceSwitch": 270
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/10/02/02/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1232,
+      "woodFaceSwitch": 274
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/10/02/04/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1234,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/10/04/01/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1241,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/10/04/02/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1242,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 270.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 1.0,
+      "group": "dormant bud",
+      "owner": "arm/10/04/03/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1243,
+      "woodFaceSwitch": 270
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/10/04/04/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1244,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/10/05/00/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1245,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 272.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 3.0,
+      "group": "dormant bud",
+      "owner": "arm/10/05/01/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1247,
+      "woodFaceSwitch": 272
+    },
+    {
+      "afterBirth": 270.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 1.0,
+      "group": "dormant bud",
+      "owner": "arm/10/05/03/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1248,
+      "woodFaceSwitch": 270
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/10/07/02/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1257,
+      "woodFaceSwitch": 274
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/10/07/02/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1258,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/10/07/04/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1259,
+      "woodFaceSwitch": 274
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/11/00/00/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1260,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/11/01/00/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1261,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/11/01/01/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1262,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 273.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 4.0,
+      "group": "dormant bud",
+      "owner": "arm/11/01/02/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1263,
+      "woodFaceSwitch": 273
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/11/01/04/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1264,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 276.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 7.0,
+      "group": "dormant bud",
+      "owner": "arm/11/02/01/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1265,
+      "woodFaceSwitch": 276
+    },
+    {
+      "afterBirth": 276.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 7.0,
+      "group": "dormant bud",
+      "owner": "arm/11/02/02/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1266,
+      "woodFaceSwitch": 276
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/11/03/00/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1267,
+      "woodFaceSwitch": 274
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/11/03/02/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1268,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 276.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 7.0,
+      "group": "dormant bud",
+      "owner": "arm/11/04/00/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1269,
+      "woodFaceSwitch": 276
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/11/04/01/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1270,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/11/05/00/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1271,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 276.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 7.0,
+      "group": "dormant bud",
+      "owner": "arm/11/05/01/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1272,
+      "woodFaceSwitch": 276
+    },
+    {
+      "afterBirth": 271.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 2.0,
+      "group": "dormant bud",
+      "owner": "arm/11/05/03/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1274,
+      "woodFaceSwitch": 271
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/11/05/03/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1275,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 273.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 4.0,
+      "group": "dormant bud",
+      "owner": "arm/11/06/01/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1276,
+      "woodFaceSwitch": 273
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/11/07/00/01/01",
+      "seat": 0.995,
+      "stationOrdinal": 1278,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/11/07/01/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1279,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 272.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 3.0,
+      "group": "dormant bud",
+      "owner": "arm/11/07/02/01/01",
+      "seat": 0.995,
+      "stationOrdinal": 1280,
+      "woodFaceSwitch": 272
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/11/07/04/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1281,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/12/00/00/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1282,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/12/00/02/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1283,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 278.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 9.0,
+      "group": "dormant bud",
+      "owner": "arm/12/01/01/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1284,
+      "woodFaceSwitch": 278
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/12/02/00/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1285,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 276.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 7.0,
+      "group": "dormant bud",
+      "owner": "arm/12/03/00/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1286,
+      "woodFaceSwitch": 276
+    },
+    {
+      "afterBirth": 273.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 4.0,
+      "group": "dormant bud",
+      "owner": "arm/12/03/02/00/00",
+      "seat": 0.995,
+      "stationOrdinal": 1287,
+      "woodFaceSwitch": 273
+    },
+    {
+      "afterBirth": 271.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 2.0,
+      "group": "dormant bud",
+      "owner": "arm/12/04/00/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1288,
+      "woodFaceSwitch": 271
+    },
+    {
+      "afterBirth": 275.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 6.0,
+      "group": "dormant bud",
+      "owner": "arm/12/04/02/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1289,
+      "woodFaceSwitch": 275
+    },
+    {
+      "afterBirth": 273.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 4.0,
+      "group": "dormant bud",
+      "owner": "arm/12/04/04/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1290,
+      "woodFaceSwitch": 273
+    },
+    {
+      "afterBirth": 277.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 8.0,
+      "group": "dormant bud",
+      "owner": "arm/12/05/00/00/01",
+      "seat": 0.995,
+      "stationOrdinal": 1291,
+      "woodFaceSwitch": 277
+    },
+    {
+      "afterBirth": 271.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 2.0,
+      "group": "dormant bud",
+      "owner": "arm/12/05/01/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1292,
+      "woodFaceSwitch": 271
+    },
+    {
+      "afterBirth": 271.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 2.0,
+      "group": "dormant bud",
+      "owner": "arm/12/05/02/02/00",
+      "seat": 0.995,
+      "stationOrdinal": 1293,
+      "woodFaceSwitch": 271
+    },
+    {
+      "afterBirth": 274.0,
+      "beforeBirth": 269.0,
+      "delayFrames": 5.0,
+      "group": "dormant bud",
+      "owner": "arm/12/05/03/01/00",
+      "seat": 0.995,
+      "stationOrdinal": 1294,
+      "woodFaceSwitch": 274
+    }
+  ],
+  "clockWitnesses": [
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 1
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 1
+        },
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 2
+        },
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 5
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 4
+        },
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 4
+        },
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 18
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 4
+        },
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 4
+        },
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 38
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {
+          "attached": 3
+        },
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 1,
+          "flight": 2
+        },
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {
+          "attached": 3
+        },
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {
+          "attached": 1,
+          "flight": 2
+        },
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 58
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {
+          "attached": 7
+        },
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {
+          "attached": 7
+        },
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 95
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {
+          "attached": 7
+        },
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {
+          "attached": 7
+        },
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 96
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {
+          "attached": 5,
+          "flight": 2
+        },
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {
+          "attached": 5,
+          "flight": 2
+        },
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 132
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "attached": 63
+        },
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {
+          "attached": 553
+        }
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "attached": 63
+        },
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {
+          "attached": 553
+        }
+      },
+      "frame": 193
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "attached": 608
+        },
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {
+          "attached": 4513
+        }
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "attached": 608
+        },
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {
+          "attached": 4513
+        }
+      },
+      "frame": 226
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "flight": 814
+        },
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "attached": 177,
+          "flight": 2898
+        },
+        "young spray": {
+          "attached": 2012
+        }
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "flight": 814
+        },
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "attached": 177,
+          "flight": 2898
+        },
+        "young spray": {
+          "attached": 2012
+        }
+      },
+      "frame": 269
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "flight": 814
+        },
+        "dormant bud": {
+          "attached": 1192
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "attached": 69,
+          "flight": 3006
+        },
+        "young spray": {
+          "attached": 1438
+        }
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "flight": 814
+        },
+        "dormant bud": {
+          "attached": 1295
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "attached": 69,
+          "flight": 3006
+        },
+        "young spray": {
+          "attached": 1438
+        }
+      },
+      "frame": 270
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "flight": 814
+        },
+        "dormant bud": {
+          "attached": 1213
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "flight": 3026,
+          "landed": 49
+        },
+        "young spray": {
+          "attached": 538
+        }
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "flight": 814
+        },
+        "dormant bud": {
+          "attached": 1295
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "flight": 3026,
+          "landed": 49
+        },
+        "young spray": {
+          "attached": 538
+        }
+      },
+      "frame": 272
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "flight": 407,
+          "landed": 407
+        },
+        "dormant bud": {
+          "attached": 2394
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "flight": 2272,
+          "landed": 803
+        },
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "flight": 407,
+          "landed": 407
+        },
+        "dormant bud": {
+          "attached": 2409
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "flight": 2272,
+          "landed": 803
+        },
+        "young spray": {}
+      },
+      "frame": 278
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "landed": 814
+        },
+        "dormant bud": {
+          "attached": 2409
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "flight": 1542,
+          "landed": 1533
+        },
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "landed": 814
+        },
+        "dormant bud": {
+          "attached": 2409
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "flight": 1542,
+          "landed": 1533
+        },
+        "young spray": {}
+      },
+      "frame": 282
+    },
+    {
+      "after": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "landed": 814
+        },
+        "dormant bud": {
+          "attached": 2409
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "flight": 146,
+          "landed": 2341
+        },
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {},
+        "adult spray 1": {},
+        "adult spray 2": {},
+        "adult spray 3": {},
+        "age-fill leaf": {
+          "landed": 814
+        },
+        "dormant bud": {
+          "attached": 2409
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {
+          "flight": 146,
+          "landed": 2341
+        },
+        "young spray": {}
+      },
+      "frame": 290
+    },
+    {
+      "after": {
+        "adult spray 0": {
+          "attached": 6153
+        },
+        "adult spray 1": {
+          "attached": 6135
+        },
+        "adult spray 2": {
+          "attached": 6119
+        },
+        "adult spray 3": {
+          "attached": 6152
+        },
+        "age-fill leaf": {},
+        "dormant bud": {
+          "attached": 2409
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {
+          "attached": 228
+        },
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {
+          "attached": 228
+        },
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {
+          "attached": 6153
+        },
+        "adult spray 1": {
+          "attached": 6135
+        },
+        "adult spray 2": {
+          "attached": 6119
+        },
+        "adult spray 3": {
+          "attached": 6152
+        },
+        "age-fill leaf": {},
+        "dormant bud": {
+          "attached": 2409
+        },
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {
+          "attached": 228
+        },
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {
+          "attached": 228
+        },
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 365
+    },
+    {
+      "after": {
+        "adult spray 0": {
+          "attached": 6742
+        },
+        "adult spray 1": {
+          "attached": 6740
+        },
+        "adult spray 2": {
+          "attached": 6719
+        },
+        "adult spray 3": {
+          "attached": 6754
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {
+          "attached": 6742
+        },
+        "adult spray 1": {
+          "attached": 6740
+        },
+        "adult spray 2": {
+          "attached": 6719
+        },
+        "adult spray 3": {
+          "attached": 6754
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {},
+        "falling leaf 1": {},
+        "falling leaf 2": {},
+        "falling leaf 3": {},
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {},
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 470
+    },
+    {
+      "after": {
+        "adult spray 0": {
+          "attached": 6742
+        },
+        "adult spray 1": {
+          "attached": 6740
+        },
+        "adult spray 2": {
+          "attached": 6719
+        },
+        "adult spray 3": {
+          "attached": 6754
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {
+          "attached": 9,
+          "flight": 2
+        },
+        "falling leaf 1": {
+          "attached": 1
+        },
+        "falling leaf 2": {
+          "attached": 8,
+          "flight": 2
+        },
+        "falling leaf 3": {
+          "attached": 7,
+          "flight": 4
+        },
+        "four-valved nut cupule": {
+          "attached": 228
+        },
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {
+          "attached": 1485
+        },
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {
+          "attached": 6742
+        },
+        "adult spray 1": {
+          "attached": 6740
+        },
+        "adult spray 2": {
+          "attached": 6719
+        },
+        "adult spray 3": {
+          "attached": 6754
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {
+          "attached": 9,
+          "flight": 2
+        },
+        "falling leaf 1": {
+          "attached": 1
+        },
+        "falling leaf 2": {
+          "attached": 8,
+          "flight": 2
+        },
+        "falling leaf 3": {
+          "attached": 7,
+          "flight": 4
+        },
+        "four-valved nut cupule": {
+          "attached": 228
+        },
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {
+          "attached": 1485
+        },
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 548
+    },
+    {
+      "after": {
+        "adult spray 0": {
+          "attached": 4119
+        },
+        "adult spray 1": {
+          "attached": 4119
+        },
+        "adult spray 2": {
+          "attached": 4070
+        },
+        "adult spray 3": {
+          "attached": 4143
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {
+          "attached": 68,
+          "flight": 827,
+          "landed": 120
+        },
+        "falling leaf 1": {
+          "attached": 56,
+          "flight": 811,
+          "landed": 116
+        },
+        "falling leaf 2": {
+          "attached": 75,
+          "flight": 815,
+          "landed": 122
+        },
+        "falling leaf 3": {
+          "attached": 65,
+          "flight": 822,
+          "landed": 131
+        },
+        "four-valved nut cupule": {
+          "attached": 228
+        },
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {
+          "attached": 2409
+        },
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {
+          "attached": 4119
+        },
+        "adult spray 1": {
+          "attached": 4119
+        },
+        "adult spray 2": {
+          "attached": 4070
+        },
+        "adult spray 3": {
+          "attached": 4143
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {
+          "attached": 68,
+          "flight": 827,
+          "landed": 120
+        },
+        "falling leaf 1": {
+          "attached": 56,
+          "flight": 811,
+          "landed": 116
+        },
+        "falling leaf 2": {
+          "attached": 75,
+          "flight": 815,
+          "landed": 122
+        },
+        "falling leaf 3": {
+          "attached": 65,
+          "flight": 822,
+          "landed": 131
+        },
+        "four-valved nut cupule": {
+          "attached": 228
+        },
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {
+          "attached": 2409
+        },
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 583
+    },
+    {
+      "after": {
+        "adult spray 0": {
+          "attached": 17
+        },
+        "adult spray 1": {
+          "attached": 80
+        },
+        "adult spray 2": {
+          "attached": 18
+        },
+        "adult spray 3": {
+          "attached": 86
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {
+          "flight": 9,
+          "landed": 686
+        },
+        "falling leaf 1": {
+          "flight": 10,
+          "landed": 681
+        },
+        "falling leaf 2": {
+          "flight": 12,
+          "landed": 692
+        },
+        "falling leaf 3": {
+          "flight": 16,
+          "landed": 709
+        },
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {
+          "attached": 2409
+        },
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {
+          "attached": 17
+        },
+        "adult spray 1": {
+          "attached": 80
+        },
+        "adult spray 2": {
+          "attached": 18
+        },
+        "adult spray 3": {
+          "attached": 86
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {
+          "flight": 9,
+          "landed": 686
+        },
+        "falling leaf 1": {
+          "flight": 10,
+          "landed": 681
+        },
+        "falling leaf 2": {
+          "flight": 12,
+          "landed": 692
+        },
+        "falling leaf 3": {
+          "flight": 16,
+          "landed": 709
+        },
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {
+          "attached": 2409
+        },
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 651
+    },
+    {
+      "after": {
+        "adult spray 0": {
+          "attached": 17
+        },
+        "adult spray 1": {
+          "attached": 80
+        },
+        "adult spray 2": {
+          "attached": 18
+        },
+        "adult spray 3": {
+          "attached": 86
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {
+          "landed": 326
+        },
+        "falling leaf 1": {
+          "landed": 324
+        },
+        "falling leaf 2": {
+          "landed": 321
+        },
+        "falling leaf 3": {
+          "landed": 315
+        },
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {
+          "attached": 2409
+        },
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "before": {
+        "adult spray 0": {
+          "attached": 17
+        },
+        "adult spray 1": {
+          "attached": 80
+        },
+        "adult spray 2": {
+          "attached": 18
+        },
+        "adult spray 3": {
+          "attached": 86
+        },
+        "age-fill leaf": {},
+        "dormant bud": {},
+        "falling leaf 0": {
+          "landed": 326
+        },
+        "falling leaf 1": {
+          "landed": 324
+        },
+        "falling leaf 2": {
+          "landed": 321
+        },
+        "falling leaf 3": {
+          "landed": 315
+        },
+        "four-valved nut cupule": {},
+        "juvenile leaf": {},
+        "male catkins": {},
+        "next-year bud": {
+          "attached": 2409
+        },
+        "nursery leaf": {},
+        "paired female florets": {},
+        "young detached leaf": {},
+        "young spray": {}
+      },
+      "frame": 672
+    }
+  ],
+  "limits": "Pure-source clock/formula and structural AST identity, not actual native depsgraph or pixels. Terminal buds follow living tip, no claim emitted buds have strict mature seat before tip is grown. Remaining fine distal overlaps, potential source/interpolated seat differences and actual art require native proof.",
+  "nativeExecuted": false,
+  "newFixedSeatBeyondReachAtFirstNonzeroIntegerFrame": {},
+  "newVisibleBeforeWoodActive": {},
+  "oldClockCopiedOnceThenIndependentExactFunctions": true,
+  "oldFixedSeatBeyondReachAtFirstNonzeroIntegerFrame": {
+    "age-fill leaf": 16,
+    "nursery leaf": 3
+  },
+  "oldVisibleBeforeWoodActive": {
+    "dormant bud": 92
+  },
+  "parentSourceManifestSHA256": "81fb03f654aa774083ec74ab681336d85dcca5ad31627dbb4b910d347828302f",
+  "schema": "CopperC2.1ExactSourceTemporalCorrection",
+  "sourceOnly": true,
+  "stationCount": 54471,
+  "stationGroups": 18,
+  "unchangedCambialFunctions": 30
+}
