@@ -1,0 +1,30 @@
+{
+  "scope": "Stable V2 pure anatomy source and actual geometry audit; no native author or render yet. Original sources and frames unchanged.",
+  "files": [
+    {
+      "file": "floral-v2-anatomy-pure-checkpoint/audit_anatomy_source.py",
+      "bytes": 2785,
+      "sha256": "3e849719ae4aa07e1ab3229aaa2bd97af543afe53881e08ab3668526c0379e67"
+    },
+    {
+      "file": "floral-v2-anatomy-pure-checkpoint/legacy_plant_graph.py",
+      "bytes": 10733,
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    {
+      "file": "floral-v2-anatomy-pure-checkpoint/plant_graph.py",
+      "bytes": 8262,
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    {
+      "file": "floral-v2-anatomy-pure-checkpoint/pure-anatomy-receipt.json",
+      "bytes": 10549,
+      "sha256": "dc98e50be1dfd6398b9faf86bf51f0c5c86028c03fed5dd59fa1baeca22b14a7"
+    },
+    {
+      "file": "floral-v2-anatomy-pure-checkpoint/vascular_skin.py",
+      "bytes": 11587,
+      "sha256": "2ea6dfd0ab2aaaf3f9ab35e88a6a7d93b3f88a73eaa7a9ed749cc45f286faa98"
+    }
+  ]
+}

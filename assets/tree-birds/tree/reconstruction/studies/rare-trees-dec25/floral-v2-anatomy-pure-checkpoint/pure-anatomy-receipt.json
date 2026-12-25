@@ -1,0 +1,363 @@
+{
+  "revision": "V2 connected cambial anatomy pure source",
+  "source_pins": {
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "vascular_skin.py": "2ea6dfd0ab2aaaf3f9ab35e88a6a7d93b3f88a73eaa7a9ed749cc45f286faa98",
+    "audit_anatomy_source.py": "3e849719ae4aa07e1ab3229aaa2bd97af543afe53881e08ab3668526c0379e67"
+  },
+  "species": [
+    {
+      "taxon": "Rhododendron arboreum Sm.",
+      "retained_legacy_axis_identity_count": 3446,
+      "retained_legacy_site_identity_count": 4618,
+      "graph": {
+        "species": "Rhododendron arboreum Sm.",
+        "axes": 3446,
+        "sites": 4618,
+        "flower_sites": 524,
+        "woody_leafy_spurs": 1530,
+        "inner_leafy_spurs": 684,
+        "pioneer_sites": 1641,
+        "root_axes": 7,
+        "height_m": 7.4,
+        "maximum_child_base_parent_radius_ratio": 0.5566000000000002,
+        "maximum_seat_error_m": 2.168404344971009e-19,
+        "maximum_wood_end": 321,
+        "maximum_site_birth": 324,
+        "first_leader_height_m": 0.12480279060595048,
+        "root_tips_below_soil": 7,
+        "monotone_metric_extension_and_secondary_growth": true,
+        "evergreen": true
+      },
+      "connected_skin": {
+        "integrated_axes": 116,
+        "welded_child_junctions": 115,
+        "integrated_roots": 7,
+        "integrated_primary": 18,
+        "integrated_secondary": 90,
+        "leafy_twig_axes_remaining": 3330,
+        "fallback_overlapping_collars": 0,
+        "vertices": 34193,
+        "faces": 34651,
+        "manifold_edge_count": 68842,
+        "boundary_edges": 0,
+        "orientation_errors": 0,
+        "connected_components": 1,
+        "euler_characteristic": 2
+      },
+      "min_adult_face_area_square_m": 1.375776910208037e-07,
+      "adult_nondegenerate_face_count": 34651,
+      "actual_root_terminal_rings": [
+        {
+          "axis": 1,
+          "last_ring_max_z_m": -0.10377617788631313,
+          "last_ring_min_z_m": -0.1134025749278021
+        },
+        {
+          "axis": 2,
+          "last_ring_max_z_m": -0.10418100404325771,
+          "last_ring_min_z_m": -0.1133597092981881
+        },
+        {
+          "axis": 3,
+          "last_ring_max_z_m": -0.10375468244845584,
+          "last_ring_min_z_m": -0.11354937856159032
+        },
+        {
+          "axis": 4,
+          "last_ring_max_z_m": -0.1040500185690406,
+          "last_ring_min_z_m": -0.11326071628900512
+        },
+        {
+          "axis": 5,
+          "last_ring_max_z_m": -0.10384716212422895,
+          "last_ring_min_z_m": -0.1136544615323017
+        },
+        {
+          "axis": 6,
+          "last_ring_max_z_m": -0.1037091816002605,
+          "last_ring_min_z_m": -0.11346692475047587
+        },
+        {
+          "axis": 7,
+          "last_ring_max_z_m": -0.10422130253013956,
+          "last_ring_min_z_m": -0.11324734113580015
+        }
+      ],
+      "developmental_geometry_bounds": {
+        "1": {
+          "minimum_m": [
+            -0.015443961934857234,
+            -0.02142714377383665,
+            -0.00022812983707925334
+          ],
+          "maximum_m": [
+            0.04639334618425555,
+            0.038278917678287845,
+            0.12494601349260008
+          ]
+        },
+        "36": {
+          "minimum_m": [
+            -0.1658147924308934,
+            -0.2185100014771362,
+            -0.0014800340950940193
+          ],
+          "maximum_m": [
+            0.24550014056167366,
+            0.20059183516466472,
+            0.3526267140944982
+          ]
+        },
+        "85": {
+          "minimum_m": [
+            -0.5106551929343079,
+            -0.6603147501778381,
+            -0.03323996543550748
+          ],
+          "maximum_m": [
+            0.7772171074518907,
+            0.5908616134298046,
+            1.3640043775853237
+          ]
+        },
+        "140": {
+          "minimum_m": [
+            -0.685659887589506,
+            -0.9266051307289808,
+            -0.11137075308025558
+          ],
+          "maximum_m": [
+            1.220728405977573,
+            0.7711894857839666,
+            3.4460053034191285
+          ]
+        },
+        "180": {
+          "minimum_m": [
+            -1.5517667054483382,
+            -2.067038355790433,
+            -0.1116305099172872
+          ],
+          "maximum_m": [
+            1.6017232302694235,
+            1.5296658802348388,
+            5.0827557804012375
+          ]
+        },
+        "263": {
+          "minimum_m": [
+            -2.1033269864291966,
+            -2.131155683910836,
+            -0.1126421888176921
+          ],
+          "maximum_m": [
+            2.2520549363814393,
+            2.208766703314622,
+            7.568986504553135
+          ]
+        },
+        "365": {
+          "minimum_m": [
+            -2.1034102828701786,
+            -2.131289909351397,
+            -0.11347930537867114
+          ],
+          "maximum_m": [
+            2.252147230457789,
+            2.209119143503148,
+            7.586202926657858
+          ]
+        },
+        "720": {
+          "minimum_m": [
+            -2.1034278294547653,
+            -2.1313136944373934,
+            -0.1136544615323017
+          ],
+          "maximum_m": [
+            2.252162143869871,
+            2.209181110790916,
+            7.586249991844856
+          ]
+        }
+      },
+      "scope": "Pure actual constructed geometry and metric/topological audit only. Native Blender author/reopen/scout and real visual judgement still pending."
+    },
+    {
+      "taxon": "Camellia japonica L.",
+      "retained_legacy_axis_identity_count": 2608,
+      "retained_legacy_site_identity_count": 3739,
+      "graph": {
+        "species": "Camellia japonica L.",
+        "axes": 2608,
+        "sites": 3739,
+        "flower_sites": 559,
+        "woody_leafy_spurs": 799,
+        "inner_leafy_spurs": 0,
+        "pioneer_sites": 1573,
+        "root_axes": 6,
+        "height_m": 4.8,
+        "maximum_child_base_parent_radius_ratio": 0.5566000000000001,
+        "maximum_seat_error_m": 0.0,
+        "maximum_wood_end": 322,
+        "maximum_site_birth": 325,
+        "first_leader_height_m": 0.08095316147413004,
+        "root_tips_below_soil": 6,
+        "monotone_metric_extension_and_secondary_growth": true,
+        "evergreen": true
+      },
+      "connected_skin": {
+        "integrated_axes": 109,
+        "welded_child_junctions": 108,
+        "integrated_roots": 6,
+        "integrated_primary": 17,
+        "integrated_secondary": 85,
+        "leafy_twig_axes_remaining": 2499,
+        "fallback_overlapping_collars": 0,
+        "vertices": 32169,
+        "faces": 32462,
+        "manifold_edge_count": 64629,
+        "boundary_edges": 0,
+        "orientation_errors": 0,
+        "connected_components": 1,
+        "euler_characteristic": 2
+      },
+      "min_adult_face_area_square_m": 5.836292921674177e-08,
+      "adult_nondegenerate_face_count": 32462,
+      "actual_root_terminal_rings": [
+        {
+          "axis": 1,
+          "last_ring_max_z_m": -0.06864156696637258,
+          "last_ring_min_z_m": -0.07445375658854836
+        },
+        {
+          "axis": 2,
+          "last_ring_max_z_m": -0.06853016441149663,
+          "last_ring_min_z_m": -0.07466617672573318
+        },
+        {
+          "axis": 3,
+          "last_ring_max_z_m": -0.06842229706871271,
+          "last_ring_min_z_m": -0.07469156882222198
+        },
+        {
+          "axis": 4,
+          "last_ring_max_z_m": -0.06855907808180838,
+          "last_ring_min_z_m": -0.07455068131266825
+        },
+        {
+          "axis": 5,
+          "last_ring_max_z_m": -0.06859811781917974,
+          "last_ring_min_z_m": -0.07459697993224552
+        },
+        {
+          "axis": 6,
+          "last_ring_max_z_m": -0.06850069502018362,
+          "last_ring_min_z_m": -0.07457957943238838
+        }
+      ],
+      "developmental_geometry_bounds": {
+        "1": {
+          "minimum_m": [
+            -0.010111211719295398,
+            -0.00827425297491148,
+            -0.0001372140534023248
+          ],
+          "maximum_m": [
+            0.02207429080410895,
+            0.021821175119223542,
+            0.08105067431488765
+          ]
+        },
+        "36": {
+          "minimum_m": [
+            -0.11301588728262164,
+            -0.09065448512941278,
+            -0.0008957963486839716
+          ],
+          "maximum_m": [
+            0.10857540879082003,
+            0.10905031442911216,
+            0.2287337175138978
+          ]
+        },
+        "85": {
+          "minimum_m": [
+            -0.34016731319999205,
+            -0.26194093570564403,
+            -0.026438304702450274
+          ],
+          "maximum_m": [
+            0.32186803730104374,
+            0.3125815401140623,
+            0.8847566360886605
+          ]
+        },
+        "140": {
+          "minimum_m": [
+            -0.4537883440910062,
+            -0.5754499680535313,
+            -0.07327876866793158
+          ],
+          "maximum_m": [
+            0.8208756053701334,
+            0.6381559889530967,
+            2.2352416035163327
+          ]
+        },
+        "180": {
+          "minimum_m": [
+            -0.9872701742575835,
+            -0.9764053716563247,
+            -0.07346832459974693
+          ],
+          "maximum_m": [
+            1.4862458270789258,
+            1.100202462013293,
+            3.296926791810665
+          ]
+        },
+        "263": {
+          "minimum_m": [
+            -1.1565729594612477,
+            -1.2666624031158287,
+            -0.0740898297162809
+          ],
+          "maximum_m": [
+            1.5092306405384475,
+            1.3842638586846214,
+            4.920106043360043
+          ]
+        },
+        "365": {
+          "minimum_m": [
+            -1.1570360381794134,
+            -1.2667638158891827,
+            -0.07458161391344421
+          ],
+          "maximum_m": [
+            1.5093188939761788,
+            1.3843319103690097,
+            4.920164839799434
+          ]
+        },
+        "720": {
+          "minimum_m": [
+            -1.1571114298855145,
+            -1.2667811010634589,
+            -0.07469156882222198
+          ],
+          "maximum_m": [
+            1.5093388308969238,
+            1.3843441596721997,
+            4.920172679324686
+          ]
+        }
+      },
+      "scope": "Pure actual constructed geometry and metric/topological audit only. Native Blender author/reopen/scout and real visual judgement still pending."
+    }
+  ],
+  "native_launched": false
+}
