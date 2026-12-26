@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 4799,
+      "path": "floral-v268r1-coupled-young-support-source/prepare_coupled_engine.py",
+      "sha256": "d9824a2a0e690f7ba7b33b7bea789bef5eda7eac036618e626979c81ff90c961"
+    },
+    {
+      "bytes": 4351,
+      "path": "floral-v268r1-coupled-young-support-source/prepared-source-hashes.json",
+      "sha256": "c0418ef7052dc6ff06726443cad6e8ffd1f6c492abacbabfb033d0d8910f2378"
+    },
+    {
+      "bytes": 6188,
+      "path": "floral-v268r1-coupled-young-support-source/audit_coupled_early_support.py",
+      "sha256": "2a8741e770562ef7ce3066db9a6f90cf5a6942e9ce687854b55c6de8a0e12426"
+    },
+    {
+      "bytes": 7889,
+      "path": "floral-v268r1-coupled-young-support-source/actual-rhododendron-v268r1-support-audit.json",
+      "sha256": "5bb7b63fcac9a3ac2a36e3675a0329d22d74d945b0223e83d78b1f313dbf931b"
+    },
+    {
+      "bytes": 7889,
+      "path": "floral-v268r1-coupled-young-support-source/actual-camellia-v268r1-support-audit.json",
+      "sha256": "fd997144f5356b21aa908e84c3550460576bc01e67861a8c797dbe4c673ca565"
+    }
+  ],
+  "scope": "V268R1 pure physical camel/rhodo parent support coupling; real original/old geometry and donor clocks exact and no relative developed branch normal reversal observed at 15 source dates. Native not launched; site mount follow-up ongoing."
+}

@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 6331,
+      "path": "floral-v268r-grounded-young-reconstruction-source/audit_rebuilt_geometry.py",
+      "sha256": "a0707444fb6b794ca85943796227cfaa7693c9e1cb45e8c7ac07f43cba375882"
+    },
+    {
+      "bytes": 44401,
+      "path": "floral-v268r-grounded-young-reconstruction-source/actual-rhododendron-v268r-pure-geometry-audit.json",
+      "sha256": "49d59964bd23d5785d78fd7e24f767b03d946a93d34d16a80f6554d963819505"
+    },
+    {
+      "bytes": 41485,
+      "path": "floral-v268r-grounded-young-reconstruction-source/actual-camellia-v268r-pure-geometry-audit.json",
+      "sha256": "2544e4bb5c129871478f99baed5d642f1c2ac232ab804a48b6e5afbfd743c056"
+    },
+    {
+      "bytes": 4914,
+      "path": "floral-v268r-grounded-young-reconstruction-source/guard_recovered_native_author.py",
+      "sha256": "f9627c342631c332345eff03432f1483de25ff8b123caa7f8ed8768a7efb0779"
+    },
+    {
+      "bytes": 7095,
+      "path": "floral-v268r-grounded-young-reconstruction-source/verify_recovered_native.py",
+      "sha256": "c51b83e64ac10a1f0f4f272ff0c943c0dabbfe0642b08484c1527ac154326877"
+    }
+  ],
+  "scope": "Historical V268R pure source passed sampled grade, but author explicitly HELD by newly detected unsupported child-to-parent cambial ratio; V268R1 resolves that scope. Native guard here is unexecuted historical preparation."
+}

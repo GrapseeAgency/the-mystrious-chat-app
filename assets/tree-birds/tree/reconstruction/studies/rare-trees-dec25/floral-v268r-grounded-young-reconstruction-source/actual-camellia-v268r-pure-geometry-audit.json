@@ -1,0 +1,1203 @@
+{
+  "actual_graph_proof": {
+    "added_real_woody_laterals": [
+      {
+        "adult_radius_m": 0.017908,
+        "alive_leaf_seats_at_frame115": 4,
+        "axis": 2608,
+        "birth": 53,
+        "full_wood": 78,
+        "host_station": 0.06,
+        "live_length_m": 0.3374438551859184
+      },
+      {
+        "adult_radius_m": 0.017908,
+        "alive_leaf_seats_at_frame115": 4,
+        "axis": 2609,
+        "birth": 83,
+        "full_wood": 110,
+        "host_station": 0.103,
+        "live_length_m": 0.41864681697892325
+      },
+      {
+        "adult_radius_m": 0.017908,
+        "alive_leaf_seats_at_frame115": 1,
+        "axis": 2610,
+        "birth": 101,
+        "full_wood": 130,
+        "host_station": 0.142,
+        "live_length_m": 0.18869643081823984
+      }
+    ],
+    "added_true_leaf_sites": 12,
+    "axes": 2611,
+    "cambial_clocks_monotonic": true,
+    "max_wood_end": 329,
+    "maximum_birth": 332,
+    "new_f115_trunk_radial_fraction": 0.145,
+    "new_flower_sites": 559,
+    "old_f115_trunk_radial_fraction": 0.2522389181066867,
+    "old_mature_height_m": 4.8,
+    "original_axis_and_site_identity_preserved": true,
+    "original_axis_geometry_count": 2608,
+    "original_flower_sites": 559,
+    "original_site_geometry_count": 3739,
+    "previous_f115_leader_center_m": 1.6521388368327192,
+    "recovery_f115_leader_center_m": 0.9328418569637855,
+    "scope": "Pure rebuilt graph from durable V2.3 exact geometry; native work and art acceptance pending. Not former missing native V268.",
+    "seed_and_adult_leader_centres_exact": true,
+    "sites": 3751,
+    "species": "Camellia japonica L."
+  },
+  "actual_new_source_age_samples": [
+    {
+      "frame": 1,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.08096767321338018,
+          "min_world_z_m": 0.08093939864674146,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.0809773364217,
+          "min_world_z_m": 0.08095020741204588,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.08097764075696433,
+          "min_world_z_m": 0.08094952217679093,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": -0.02044428991978647,
+      "root_max_visible_radius_m": 0.0,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.028784246663387913,
+          "min_terminal_ring_gap_m": -0.028814463693840962,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.02884711616103739,
+          "min_terminal_ring_gap_m": -0.02888459177003086,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.027496549143575973,
+          "min_terminal_ring_gap_m": -0.02754458827352687,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.02051577342161627,
+          "min_terminal_ring_gap_m": -0.020565429483643767,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.02905363144849316,
+          "min_terminal_ring_gap_m": -0.029081893773839306,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.026039239051250225,
+          "min_terminal_ring_gap_m": -0.026088540776435125,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 0.08105067431680395
+    },
+    {
+      "frame": 36,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.20482083916281582,
+          "min_world_z_m": 0.20479256459617712,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.20483353550726882,
+          "min_world_z_m": 0.20480640649761472,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.20483210107280692,
+          "min_world_z_m": 0.20480398249263349,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": -0.038452309797644205,
+      "root_max_visible_radius_m": 0.0,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.04346718075675532,
+          "min_terminal_ring_gap_m": -0.04350612026191041,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.04533204563439145,
+          "min_terminal_ring_gap_m": -0.04537541363692589,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.03999042475046927,
+          "min_terminal_ring_gap_m": -0.040039056127368314,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.04101223075822081,
+          "min_terminal_ring_gap_m": -0.04106319458665865,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.044260886584765756,
+          "min_terminal_ring_gap_m": -0.04429804135686463,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.0384648224749088,
+          "min_terminal_ring_gap_m": -0.03851429494957602,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 0.2049051288325769
+    },
+    {
+      "frame": 65,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.27310392719771565,
+          "min_world_z_m": 0.2523866427520233,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.3567122369386185,
+          "min_world_z_m": 0.35668510792896435,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.35670893038001583,
+          "min_world_z_m": 0.3566808117998424,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": -0.04160749499125302,
+      "root_max_visible_radius_m": 0.0,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.0565826955377929,
+          "min_terminal_ring_gap_m": -0.056624561991113875,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.056981535793047836,
+          "min_terminal_ring_gap_m": -0.057027630234488334,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.04221578592912871,
+          "min_terminal_ring_gap_m": -0.04226710413212244,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.041674845538197704,
+          "min_terminal_ring_gap_m": -0.04172587987904593,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.05760807144661549,
+          "min_terminal_ring_gap_m": -0.05764985726647977,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.04451246346999537,
+          "min_terminal_ring_gap_m": -0.04456384114363619,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 0.3567817465653121
+    },
+    {
+      "frame": 85,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.39634643903423067,
+          "min_world_z_m": 0.29564344727201847,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.4927367413507758,
+          "min_world_z_m": 0.49266140706142125,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.515111020392278,
+          "min_world_z_m": 0.5150829018121046,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": -0.0007580224724366985,
+      "root_max_visible_radius_m": 0.0,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.04210625946157132,
+          "min_terminal_ring_gap_m": -0.04215569496114313,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.037487912109376124,
+          "min_terminal_ring_gap_m": -0.03753303962807738,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.02160520139110696,
+          "min_terminal_ring_gap_m": -0.02165105336591616,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.014862692359949642,
+          "min_terminal_ring_gap_m": -0.014913038650032101,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.04239113350217026,
+          "min_terminal_ring_gap_m": -0.04243682696089507,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.020512953341367202,
+          "min_terminal_ring_gap_m": -0.020562753570056085,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 0.5151835359786869
+    },
+    {
+      "frame": 100,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.4068658627194394,
+          "min_world_z_m": 0.3061059565165996,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.5889422909632583,
+          "min_world_z_m": 0.5139133142143085,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.6775510850979527,
+          "min_world_z_m": 0.6775229665177793,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": 0.010235188136699812,
+      "root_max_visible_radius_m": 0.14929788303560806,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.044143576240484546,
+          "min_terminal_ring_gap_m": -0.044193616510294,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.03570338241311094,
+          "min_terminal_ring_gap_m": -0.0357582451873275,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.022767913840583142,
+          "min_terminal_ring_gap_m": -0.022816480174000137,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.009127479897518194,
+          "min_terminal_ring_gap_m": -0.009183050297316574,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.04494784430708927,
+          "min_terminal_ring_gap_m": -0.04499925252653231,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.015500464434389875,
+          "min_terminal_ring_gap_m": -0.015552281500776087,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 0.7236776859716708
+    },
+    {
+      "frame": 115,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.4068791166390377,
+          "min_world_z_m": 0.3060095424962475,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.6521351613915619,
+          "min_world_z_m": 0.5117349639678072,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.7603616133221638,
+          "min_world_z_m": 0.7174720888563403,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": 0.011070176990172782,
+      "root_max_visible_radius_m": 0.14943162419683975,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.047568606480982344,
+          "min_terminal_ring_gap_m": -0.04761872109883739,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.03983180132207633,
+          "min_terminal_ring_gap_m": -0.039878703347742316,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.027618880854679246,
+          "min_terminal_ring_gap_m": -0.027676853473645832,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.011982188872328478,
+          "min_terminal_ring_gap_m": -0.01203310357319631,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.04796917239882466,
+          "min_terminal_ring_gap_m": -0.04801723748464544,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.020022134711813997,
+          "min_terminal_ring_gap_m": -0.020071338153141754,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 0.9329195331480996
+    },
+    {
+      "frame": 140,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.40691323652993516,
+          "min_world_z_m": 0.30576134151456824,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.6521511708352116,
+          "min_world_z_m": 0.5116036274162739,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.8888514013200894,
+          "min_world_z_m": 0.7138366909205383,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": 0.014272745962864389,
+      "root_max_visible_radius_m": 0.18607420389545157,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.05818562707318724,
+          "min_terminal_ring_gap_m": -0.058230443066935526,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.05465332072595351,
+          "min_terminal_ring_gap_m": -0.054697075275435506,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.043682808171063896,
+          "min_terminal_ring_gap_m": -0.04373090213077527,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.01629986603581188,
+          "min_terminal_ring_gap_m": -0.016349379905276844,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.06389366890119036,
+          "min_terminal_ring_gap_m": -0.06393605687211239,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.03337880826557938,
+          "min_terminal_ring_gap_m": -0.033436245539971265,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 1.4010932659173403
+    },
+    {
+      "frame": 180,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.4069910216214712,
+          "min_world_z_m": 0.30519550336059287,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.6522143114308355,
+          "min_world_z_m": 0.5110856413904898,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.8888948789844511,
+          "min_world_z_m": 0.7134508004152675,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": 0.018769459800599228,
+      "root_max_visible_radius_m": 0.2235178047241875,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.09098349731041395,
+          "min_terminal_ring_gap_m": -0.09101976418162316,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.08924827311888611,
+          "min_terminal_ring_gap_m": -0.08929215471744709,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.07620674158366628,
+          "min_terminal_ring_gap_m": -0.0762472117484493,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.054588945965628015,
+          "min_terminal_ring_gap_m": -0.05463206187440981,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.09582920953603034,
+          "min_terminal_ring_gap_m": -0.09587429622417992,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.06959680102236758,
+          "min_terminal_ring_gap_m": -0.06964446275573723,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 2.379922899375765
+    },
+    {
+      "frame": 205,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.4070484484709497,
+          "min_world_z_m": 0.30477775875355007,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.6522696212143273,
+          "min_world_z_m": 0.5106318969388467,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.888943335955422,
+          "min_world_z_m": 0.7130207155593673,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": 0.021799217565259273,
+      "root_max_visible_radius_m": 0.22384507346878693,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.12099839667736904,
+          "min_terminal_ring_gap_m": -0.12103848595398108,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.12379074511909346,
+          "min_terminal_ring_gap_m": -0.12382893931349194,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.11704948271591628,
+          "min_terminal_ring_gap_m": -0.11709023766326836,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.11652088575056697,
+          "min_terminal_ring_gap_m": -0.11656495371839405,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.1265551269601951,
+          "min_terminal_ring_gap_m": -0.12659738785780028,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.11630802710510212,
+          "min_terminal_ring_gap_m": -0.11635140079620217,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 3.267854542610214
+    },
+    {
+      "frame": 235,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.40712021466311316,
+          "min_world_z_m": 0.30425570434839694,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.6523439310380488,
+          "min_world_z_m": 0.5100222820011705,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.8890136559589652,
+          "min_world_z_m": 0.7123965830974146,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": 0.025942791040943804,
+      "root_max_visible_radius_m": 0.260741461804674,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.14649555788759017,
+          "min_terminal_ring_gap_m": -0.14653234022914435,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.15687379428233428,
+          "min_terminal_ring_gap_m": -0.15690868411473935,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.1527408030974625,
+          "min_terminal_ring_gap_m": -0.15277868964519134,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.15366903053435968,
+          "min_terminal_ring_gap_m": -0.15371387063389727,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.14867940353100137,
+          "min_terminal_ring_gap_m": -0.148717919203412,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.14096916560673084,
+          "min_terminal_ring_gap_m": -0.1410146368892684,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 4.295545852900471
+    },
+    {
+      "frame": 258,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.40717364812736306,
+          "min_world_z_m": 0.3038670091347687,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.6524018212122906,
+          "min_world_z_m": 0.509547368817487,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.8890708345373634,
+          "min_world_z_m": 0.7118890887130519,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": 0.027798323759362663,
+      "root_max_visible_radius_m": 0.26105297526559157,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.15120533696692554,
+          "min_terminal_ring_gap_m": -0.15298101935749292,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.16565423215781308,
+          "min_terminal_ring_gap_m": -0.1674409135783002,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.16321505020964777,
+          "min_terminal_ring_gap_m": -0.16561700993559825,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.16753350973347783,
+          "min_terminal_ring_gap_m": -0.1709723310973218,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.15865394768745306,
+          "min_terminal_ring_gap_m": -0.1603126205271332,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.15450994528580272,
+          "min_terminal_ring_gap_m": -0.1574892228080458,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 4.801108901224633
+    },
+    {
+      "frame": 365,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.4073176100749217,
+          "min_world_z_m": 0.3028197755191663,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.6525658723120824,
+          "min_world_z_m": 0.508201544053455,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.8892400920911199,
+          "min_world_z_m": 0.7103868257948603,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": 0.039817926281329026,
+      "root_max_visible_radius_m": 0.3354007342563267,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.14480776059318753,
+          "min_terminal_ring_gap_m": -0.14737032605752579,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.1592057406214954,
+          "min_terminal_ring_gap_m": -0.16179337223835996,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.15657883925861243,
+          "min_terminal_ring_gap_m": -0.16006846917982834,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.16062039057555627,
+          "min_terminal_ring_gap_m": -0.16562947869236547,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.15212394555694314,
+          "min_terminal_ring_gap_m": -0.1545448725494007,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.1476452454578616,
+          "min_terminal_ring_gap_m": -0.1520000990420316,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 4.801321098372557
+    },
+    {
+      "frame": 720,
+      "new_true_wood_branch_source_geometry": [
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2608,
+          "max_world_z_m": 0.4073788677209593,
+          "min_world_z_m": 0.30237416425013847,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2609,
+          "max_world_z_m": 0.6526233658812073,
+          "min_world_z_m": 0.5077298844961631,
+          "real_welded_junction": true
+        },
+        {
+          "actual_axis_point_count": 384,
+          "actual_source_face_count": 385,
+          "actual_source_triangle_samples": 1500,
+          "actual_source_triangles_nonzero_area_at_float64": 1500,
+          "axis": 2610,
+          "max_world_z_m": 0.889292192524488,
+          "min_world_z_m": 0.7099244030117495,
+          "real_welded_junction": true
+        }
+      ],
+      "root_max_above_lower_grade_m": 0.04122217553944896,
+      "root_max_visible_radius_m": 0.37273343711638746,
+      "root_terminal_rings": [
+        {
+          "axis": 1,
+          "max_terminal_ring_gap_m": -0.1440521100906504,
+          "min_terminal_ring_gap_m": -0.14670761834385068,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 2,
+          "max_terminal_ring_gap_m": -0.15845013391854143,
+          "min_terminal_ring_gap_m": -0.16113161745933371,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 3,
+          "max_terminal_ring_gap_m": -0.15580661568012474,
+          "min_terminal_ring_gap_m": -0.1594228124896749,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 4,
+          "max_terminal_ring_gap_m": -0.15982055630261952,
+          "min_terminal_ring_gap_m": -0.16501132119050468,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 5,
+          "max_terminal_ring_gap_m": -0.15137174102170295,
+          "min_terminal_ring_gap_m": -0.153880473656374,
+          "terminal_ring_count": 16
+        },
+        {
+          "axis": 6,
+          "max_terminal_ring_gap_m": -0.14685668953287886,
+          "min_terminal_ring_gap_m": -0.15136957053974098,
+          "terminal_ring_count": 16
+        }
+      ],
+      "trunk_max_z_m": 4.801369013857571
+    }
+  ],
+  "actual_new_source_f115": {
+    "frame": 115,
+    "new_true_wood_branch_source_geometry": [
+      {
+        "actual_axis_point_count": 384,
+        "actual_source_face_count": 385,
+        "actual_source_triangle_samples": 1500,
+        "actual_source_triangles_nonzero_area_at_float64": 1500,
+        "axis": 2608,
+        "max_world_z_m": 0.4068791166390377,
+        "min_world_z_m": 0.3060095424962475,
+        "real_welded_junction": true
+      },
+      {
+        "actual_axis_point_count": 384,
+        "actual_source_face_count": 385,
+        "actual_source_triangle_samples": 1500,
+        "actual_source_triangles_nonzero_area_at_float64": 1500,
+        "axis": 2609,
+        "max_world_z_m": 0.6521351613915619,
+        "min_world_z_m": 0.5117349639678072,
+        "real_welded_junction": true
+      },
+      {
+        "actual_axis_point_count": 384,
+        "actual_source_face_count": 385,
+        "actual_source_triangle_samples": 1500,
+        "actual_source_triangles_nonzero_area_at_float64": 1500,
+        "axis": 2610,
+        "max_world_z_m": 0.7603616133221638,
+        "min_world_z_m": 0.7174720888563403,
+        "real_welded_junction": true
+      }
+    ],
+    "root_max_above_lower_grade_m": 0.011070176990172782,
+    "root_max_visible_radius_m": 0.14943162419683975,
+    "root_terminal_rings": [
+      {
+        "axis": 1,
+        "max_terminal_ring_gap_m": -0.047568606480982344,
+        "min_terminal_ring_gap_m": -0.04761872109883739,
+        "terminal_ring_count": 16
+      },
+      {
+        "axis": 2,
+        "max_terminal_ring_gap_m": -0.03983180132207633,
+        "min_terminal_ring_gap_m": -0.039878703347742316,
+        "terminal_ring_count": 16
+      },
+      {
+        "axis": 3,
+        "max_terminal_ring_gap_m": -0.027618880854679246,
+        "min_terminal_ring_gap_m": -0.027676853473645832,
+        "terminal_ring_count": 16
+      },
+      {
+        "axis": 4,
+        "max_terminal_ring_gap_m": -0.011982188872328478,
+        "min_terminal_ring_gap_m": -0.01203310357319631,
+        "terminal_ring_count": 16
+      },
+      {
+        "axis": 5,
+        "max_terminal_ring_gap_m": -0.04796917239882466,
+        "min_terminal_ring_gap_m": -0.04801723748464544,
+        "terminal_ring_count": 16
+      },
+      {
+        "axis": 6,
+        "max_terminal_ring_gap_m": -0.020022134711813997,
+        "min_terminal_ring_gap_m": -0.020071338153141754,
+        "terminal_ring_count": 16
+      }
+    ],
+    "trunk_max_z_m": 0.9329195331480996
+  },
+  "actual_old_source_f115": {
+    "frame": 115,
+    "new_true_wood_branch_source_geometry": [],
+    "root_max_above_lower_grade_m": 0.022711920785845857,
+    "root_max_visible_radius_m": 0.2603161443672137,
+    "root_terminal_rings": [
+      {
+        "axis": 1,
+        "max_terminal_ring_gap_m": -0.1539575968789046,
+        "min_terminal_ring_gap_m": -0.1553947593968145,
+        "terminal_ring_count": 16
+      },
+      {
+        "axis": 2,
+        "max_terminal_ring_gap_m": -0.16837712521306353,
+        "min_terminal_ring_gap_m": -0.16982560323899937,
+        "terminal_ring_count": 16
+      },
+      {
+        "axis": 3,
+        "max_terminal_ring_gap_m": -0.16647103190971854,
+        "min_terminal_ring_gap_m": -0.16651195713313247,
+        "terminal_ring_count": 16
+      },
+      {
+        "axis": 4,
+        "max_terminal_ring_gap_m": -0.1665265909166519,
+        "min_terminal_ring_gap_m": -0.1665714339179038,
+        "terminal_ring_count": 16
+      },
+      {
+        "axis": 5,
+        "max_terminal_ring_gap_m": -0.1541943197020315,
+        "min_terminal_ring_gap_m": -0.1542346488350355,
+        "terminal_ring_count": 16
+      },
+      {
+        "axis": 6,
+        "max_terminal_ring_gap_m": -0.1428023832636958,
+        "min_terminal_ring_gap_m": -0.14284785450847848,
+        "terminal_ring_count": 16
+      }
+    ],
+    "trunk_max_z_m": 1.6522029275839538
+  },
+  "actual_reconstructed_integrated_welded_topology": {
+    "boundary_edges": 0,
+    "connected_components": 1,
+    "euler_characteristic": 2,
+    "faces": 33873,
+    "fallback_overlapping_collars": 0,
+    "integrated_axes": 112,
+    "integrated_primary": 20,
+    "integrated_roots": 6,
+    "integrated_secondary": 85,
+    "leafy_twig_axes_remaining": 2499,
+    "manifold_edge_count": 67486,
+    "orientation_errors": 0,
+    "vertices": 33615,
+    "welded_child_junctions": 111
+  },
+  "actual_species": "camellia-japonica",
+  "all_sampled_root_terminal_rings_below_source_lower_grade": true,
+  "engine_sha256": {
+    "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "author.py": "7fddd4a5d4631bb0f43defee1280031c4e04a66f812261476be5906704f4d5bf",
+    "bark_refinement.py": "cb48009ac6217d22ba408cc5742c68a672ed74875bdaf0fcb66d3beab111e0d8",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "8607e5a349eab86a2c9ac0a03aed399d9d1a812a0c05ca09699d214685bf5cf9",
+    "organs.py": "aff9a9ac01a4b6075681bd7932c8fea69a29eec0b44baef2125db3d444cd6ca2",
+    "plant_graph.py": "1ec68d8695914642f25a291b0b576987291e72470ab7ee045d6ff1c448dce4b1",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+  },
+  "flower_schedule_total": 559,
+  "flower_schedules_exact_equal_count": 534,
+  "native_validated": false,
+  "render_validated": false,
+  "sampled_new_distal_root_grade_hold": [],
+  "scope": "Pure actual source Skin vertex and terrain samples plus exact graph/clock identity; no native/optical/physical-device claim.",
+  "source_only": true
+}

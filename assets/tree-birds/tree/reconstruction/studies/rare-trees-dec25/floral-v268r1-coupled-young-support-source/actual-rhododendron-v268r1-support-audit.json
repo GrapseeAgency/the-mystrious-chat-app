@@ -1,0 +1,202 @@
+{
+  "actual_graph_and_organ_clock_source_identity": true,
+  "actual_sampled_skin_source_differences": [
+    {
+      "changed_new_lateral_vertices": 1152,
+      "developed_branch_triangle_comparisons": 0,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 1,
+      "max_new_lateral_displacement_m": 1.5177604149840653e-05,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 1152,
+      "developed_branch_triangle_comparisons": 0,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 36,
+      "max_new_lateral_displacement_m": 1.073016394110844e-05,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 1152,
+      "developed_branch_triangle_comparisons": 0,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 65,
+      "max_new_lateral_displacement_m": 6.985870027786363e-05,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 1152,
+      "developed_branch_triangle_comparisons": 420,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 74,
+      "max_new_lateral_displacement_m": 0.006193031695398749,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 768,
+      "developed_branch_triangle_comparisons": 778,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 85,
+      "max_new_lateral_displacement_m": 0.008475307393364218,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 1152,
+      "developed_branch_triangle_comparisons": 1150,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 100,
+      "max_new_lateral_displacement_m": 0.004266644231610416,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 768,
+      "developed_branch_triangle_comparisons": 1438,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 108,
+      "max_new_lateral_displacement_m": 0.0036360670314037956,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 912,
+      "developed_branch_triangle_comparisons": 1830,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 115,
+      "max_new_lateral_displacement_m": 0.0033242203244804357,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 0,
+      "developed_branch_triangle_comparisons": 2332,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 140,
+      "max_new_lateral_displacement_m": 0.0,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 0,
+      "developed_branch_triangle_comparisons": 2332,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 180,
+      "max_new_lateral_displacement_m": 0.0,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 0,
+      "developed_branch_triangle_comparisons": 2332,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 205,
+      "max_new_lateral_displacement_m": 0.0,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 0,
+      "developed_branch_triangle_comparisons": 2332,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 235,
+      "max_new_lateral_displacement_m": 0.0,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 0,
+      "developed_branch_triangle_comparisons": 2332,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 258,
+      "max_new_lateral_displacement_m": 0.0,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 0,
+      "developed_branch_triangle_comparisons": 2332,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 365,
+      "max_new_lateral_displacement_m": 0.0,
+      "relative_normal_reversal_witnesses": []
+    },
+    {
+      "changed_new_lateral_vertices": 0,
+      "developed_branch_triangle_comparisons": 2332,
+      "exact_unmodified_original_vertex_count": 34547,
+      "frame": 720,
+      "max_new_lateral_displacement_m": 0.0,
+      "relative_normal_reversal_witnesses": []
+    }
+  ],
+  "actual_source_relative_active_face_normal_hold": 0,
+  "actual_topology_closed": {
+    "boundary_edges": 0,
+    "connected_components": 1,
+    "euler_characteristic": 2,
+    "faces": 36140,
+    "fallback_overlapping_collars": 0,
+    "integrated_axes": 119,
+    "integrated_primary": 21,
+    "integrated_roots": 7,
+    "integrated_secondary": 90,
+    "leafy_twig_axes_remaining": 3330,
+    "manifold_edge_count": 71837,
+    "orientation_errors": 0,
+    "vertices": 35699,
+    "welded_child_junctions": 118
+  },
+  "actual_young_lateral_support_ratio": [
+    {
+      "actual_cambial_quarter_age_samples": 2649,
+      "actual_parent_station": 0.067,
+      "id": 3446,
+      "new_collar_clock_monotonic": true,
+      "new_f115_ratio": 0.45999999999999996,
+      "new_peak_date": 112.75,
+      "new_peak_ratio": 0.46000000000000013,
+      "old_f115_ratio": 0.5962291764081409,
+      "previous_peak_date": 68.75,
+      "previous_peak_ratio": 3.6779282940948126
+    },
+    {
+      "actual_cambial_quarter_age_samples": 2545,
+      "actual_parent_station": 0.105,
+      "id": 3447,
+      "new_collar_clock_monotonic": true,
+      "new_f115_ratio": 0.46,
+      "new_peak_date": 119.5,
+      "new_peak_ratio": 0.46000000000000013,
+      "old_f115_ratio": 0.6317326187745604,
+      "previous_peak_date": 91.25,
+      "previous_peak_ratio": 1.6255248371844733
+    },
+    {
+      "actual_cambial_quarter_age_samples": 2481,
+      "actual_parent_station": 0.137,
+      "id": 3448,
+      "new_collar_clock_monotonic": true,
+      "new_f115_ratio": 0.45999999999999996,
+      "new_peak_date": 133.25,
+      "new_peak_ratio": 0.4600000000000001,
+      "old_f115_ratio": 0.5339860977454994,
+      "previous_peak_date": 118.5,
+      "previous_peak_ratio": 0.6071987582476692
+    }
+  ],
+  "all_original_and_adult_sampled_source_vertices_exact": true,
+  "native_validated": false,
+  "prepared_engine_source_sha256": {
+    "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "author.py": "9ffbbdbe7608aa26aedf2b46395cedb36c136ea0e0383ac160eb40b8fab73a4b",
+    "bark_refinement.py": "cb48009ac6217d22ba408cc5742c68a672ed74875bdaf0fcb66d3beab111e0d8",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "8607e5a349eab86a2c9ac0a03aed399d9d1a812a0c05ca09699d214685bf5cf9",
+    "organs.py": "aff9a9ac01a4b6075681bd7932c8fea69a29eec0b44baef2125db3d444cd6ca2",
+    "plant_graph.py": "fda8ef2f819b785ff038608576ae9a5fbeb0a9704d96329dcda95e73949fb157",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+  },
+  "previous_source_audit_sha256": "49d59964bd23d5785d78fd7e24f767b03d946a93d34d16a80f6554d963819505",
+  "previous_source_root_tip_grade_pass": true,
+  "render_validated": false,
+  "scope": "Pure exact source radial coupling. All old root, ground, trunk, adult points, donor seats and organ clock source identity unchanged; actual native application/reopen/optics not performed.",
+  "species": "rhododendron-arboreum"
+}

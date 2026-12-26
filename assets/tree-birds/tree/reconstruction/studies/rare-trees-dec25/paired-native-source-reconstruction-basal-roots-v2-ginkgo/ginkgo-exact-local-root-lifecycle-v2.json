@@ -1,0 +1,6000 @@
+{
+  "candidate": {
+    "exact_adult_full_local_match": true,
+    "local_triangles": 3956,
+    "local_vertices": 2000,
+    "samples": [
+      {
+        "age_parameter": 0.0,
+        "collision": {
+          "aabb_pairs": 1072,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": -2.227585727020411e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -2.227585727020411e-14,
+              "visible": 0
+            },
+            {
+              "axis": 2,
+              "crest_m": 8.183934715823879e-15,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 8.183934715823879e-15,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": -1.9669205278103778e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.9669205278103778e-14,
+              "visible": 0
+            },
+            {
+              "axis": 4,
+              "crest_m": 6.8150571046834984e-15,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 6.8150571046834984e-15,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": -2.130089116651404e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -2.130089116651404e-14,
+              "visible": 0
+            },
+            {
+              "axis": 6,
+              "crest_m": 4.7494843065146153e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 4.7494843065146153e-14,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": 3.2944160107934264e-15,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 3.2944160107934264e-15,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "key-00"
+      },
+      {
+        "age_parameter": 0.019,
+        "collision": {
+          "aabb_pairs": 1072,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": -1.7675797494813815e-12,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.7675797494813815e-12,
+              "visible": 0
+            },
+            {
+              "axis": 2,
+              "crest_m": -2.008256622056367e-12,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -2.008256622056367e-12,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": -1.4657344699121831e-12,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.4657344699121831e-12,
+              "visible": 0
+            },
+            {
+              "axis": 4,
+              "crest_m": -1.5354612037318567e-12,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.5354612037318567e-12,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": -2.1403905729607496e-12,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -2.1403905729607496e-12,
+              "visible": 0
+            },
+            {
+              "axis": 6,
+              "crest_m": -1.638801378889853e-12,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.638801378889853e-12,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": -1.2571329371164083e-12,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.2571329371164083e-12,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "mid-00"
+      },
+      {
+        "age_parameter": 0.038,
+        "collision": {
+          "aabb_pairs": 1072,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 2.970521453785107e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 2.970521453785107e-14,
+              "visible": 0
+            },
+            {
+              "axis": 2,
+              "crest_m": 2.7701918778337873e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 2.7701918778337873e-14,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": -1.2140771995984584e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.2140771995984584e-14,
+              "visible": 0
+            },
+            {
+              "axis": 4,
+              "crest_m": -4.082660085772126e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -4.082660085772126e-14,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": -3.49863022807162e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -3.49863022807162e-14,
+              "visible": 0
+            },
+            {
+              "axis": 6,
+              "crest_m": 1.2101248962209665e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 1.2101248962209665e-14,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": -1.8496496632959672e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.8496496632959672e-14,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "key-01"
+      },
+      {
+        "age_parameter": 0.0605,
+        "collision": {
+          "aabb_pairs": 3012,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": -0.00010031718235742172,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.00040722850794751964,
+              "visible": 0
+            },
+            {
+              "axis": 2,
+              "crest_m": -0.00010315700696996053,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.00011913018838831767,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": -0.00016550375974752485,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.00021598193868569318,
+              "visible": 0
+            },
+            {
+              "axis": 4,
+              "crest_m": -8.341368517078906e-10,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -8.341368517078906e-10,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": -0.0001310520077061956,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.00016864102392592534,
+              "visible": 0
+            },
+            {
+              "axis": 6,
+              "crest_m": -2.3995599214821337e-05,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -2.614908786911108e-05,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": -5.386965141504495e-06,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -5.798125422001062e-06,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "mid-01"
+      },
+      {
+        "age_parameter": 0.083,
+        "collision": {
+          "aabb_pairs": 2544,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.0006129479419269048,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0008140922790069246,
+              "visible": 0
+            },
+            {
+              "axis": 2,
+              "crest_m": -0.00016119316759666058,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.00023823658210591326,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": 6.1829007911014895e-06,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0004317739492488771,
+              "visible": 0
+            },
+            {
+              "axis": 4,
+              "crest_m": 2.093560037295586e-14,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 2.093560037295586e-14,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": -6.698985074532135e-05,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.00033715561702811107,
+              "visible": 0
+            },
+            {
+              "axis": 6,
+              "crest_m": -4.7986339748360316e-05,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -5.229304907917259e-05,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": -1.0772178681905361e-05,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.1594465791927033e-05,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "key-02"
+      },
+      {
+        "age_parameter": 0.10650000000000001,
+        "collision": {
+          "aabb_pairs": 2307,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.0024049026249966863,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0024774398428772915,
+              "visible": 0
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.0013386300607410098,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0018168723694071084,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.0015760318572256642,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0018377319309195168,
+              "visible": 0
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.00019506842769068984,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0009166157323659885,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.0016634532352844647,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0018131627879346634,
+              "visible": 0
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.0006393144614308731,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0011585927953455051,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.0010122323126988237,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0010011934886341878,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "mid-02"
+      },
+      {
+        "age_parameter": 0.13,
+        "collision": {
+          "aabb_pairs": 2466,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.004197291276019192,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.004135325889654263,
+              "visible": 0
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.0029756329093224175,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0033931133575433024,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.0031695883158241924,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.003237042204345913,
+              "visible": 0
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.0010255827271457906,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0018319018978895083,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.003443514707852214,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0032820518454310735,
+              "visible": 0
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.001854343090717987,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0022626013292039123,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.002683618663601474,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0019897572825043125,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "key-03"
+      },
+      {
+        "age_parameter": 0.155,
+        "collision": {
+          "aabb_pairs": 2848,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.005364235335640036,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.006843622253978059,
+              "visible": 2
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.004741976237539343,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.006299559709608907,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.00480806356998954,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0056602162331370375,
+              "visible": 0
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.002549530279385004,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.003952791850425499,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.005025445066230924,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.005923767898119904,
+              "visible": 1
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.003812941002519062,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.004494733511506093,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.004563286227175919,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.004147204149656995,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "mid-03"
+      },
+      {
+        "age_parameter": 0.18,
+        "collision": {
+          "aabb_pairs": 3140,
+          "role_pairs": {
+            "2:8": 8
+          },
+          "transverse_triangle_pairs": 8,
+          "witnesses": [
+            {
+              "face_a": 3557,
+              "face_b": 4654,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3557,
+              "face_b": 4654,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3557,
+              "face_b": 4667,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3557,
+              "face_b": 4866,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3557,
+              "face_b": 4867,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3558,
+              "face_b": 4667,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3558,
+              "face_b": 4866,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3558,
+              "face_b": 4866,
+              "role_a": 2,
+              "role_b": 8
+            }
+          ]
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.006531749732612157,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.009540971997899767,
+              "visible": 4
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.006509552330007857,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.00919813676934689,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.006450373024767046,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.00806618299331024,
+              "visible": 4
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.004094230608324453,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.006067340062093915,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.006608252818750922,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.008546974120742248,
+              "visible": 4
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.005772226207412144,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.006720191373964666,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.006443423871553161,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.006300511923629969,
+              "visible": 4
+            }
+          ]
+        },
+        "sample": "key-04"
+      },
+      {
+        "age_parameter": 0.208,
+        "collision": {
+          "aabb_pairs": 3464,
+          "role_pairs": {
+            "2:8": 10
+          },
+          "transverse_triangle_pairs": 10,
+          "witnesses": [
+            {
+              "face_a": 3557,
+              "face_b": 4667,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3557,
+              "face_b": 4866,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3557,
+              "face_b": 4867,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3557,
+              "face_b": 4654,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3557,
+              "face_b": 4654,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3557,
+              "face_b": 4667,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3557,
+              "face_b": 4867,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3558,
+              "face_b": 4667,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3558,
+              "face_b": 4866,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3558,
+              "face_b": 4866,
+              "role_a": 2,
+              "role_b": 8
+            }
+          ]
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.008440150164505734,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.013709146341133868,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.008447828966663585,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.013842313945615142,
+              "visible": 5
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.008410462222247058,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.011904961644350523,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.006211227310803438,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.009629628957160324,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.008668743924336472,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.01273827628125171,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.008057880852578364,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.010405150830946003,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.008283317650203402,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.009911495877109114,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-04"
+      },
+      {
+        "age_parameter": 0.236,
+        "collision": {
+          "aabb_pairs": 3755,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.01035585436290504,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.017854788269597792,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.010422931798662799,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.01847157927478499,
+              "visible": 5
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.010372090834805578,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.015709392554526497,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.008329448971084803,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.013177190717646305,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.010731291184523905,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.01689155563114903,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.010346000509579949,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.014075978770429105,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.010124303002688321,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.013513248144109404,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-05"
+      },
+      {
+        "age_parameter": 0.263,
+        "collision": {
+          "aabb_pairs": 3817,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.012811560343304967,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.023246775136400905,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.012925697278458768,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.02451598235016534,
+              "visible": 5
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.012918793873532518,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.020730715572468153,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.010553242909673225,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.017978307039980723,
+              "visible": 5
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.0133884770409185,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.022364036533629544,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.012990992358473102,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.01898737950370897,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.01268918440956412,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.01833315126225961,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-05"
+      },
+      {
+        "age_parameter": 0.29,
+        "collision": {
+          "aabb_pairs": 3869,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.015269814726586816,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.02861011191477516,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.015430974124145012,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.030540427423501,
+              "visible": 5
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.01546805844182474,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.02570918799150317,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.012778873794533446,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.02275987870127685,
+              "visible": 5
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.016049145012943706,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.027788175790670343,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.015638089516149593,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.023879918177910298,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.015255709915629903,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.023140810548644142,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-06"
+      },
+      {
+        "age_parameter": 0.3175,
+        "collision": {
+          "aabb_pairs": 3846,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.01849301935847594,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.03568258138625698,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.018553736485085567,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.03845730348452771,
+              "visible": 5
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.01893997526503956,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.03235382758049938,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.01510854494337731,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.02923065491791358,
+              "visible": 5
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.019561074095959512,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.03499963670573638,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.019144436981514183,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.03044365024513238,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.018759414920673092,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.029598339938521744,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-06"
+      },
+      {
+        "age_parameter": 0.345,
+        "collision": {
+          "aabb_pairs": 3814,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.0221786163353951,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.04271885254406718,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.022237425269738455,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.04634830198522145,
+              "visible": 5
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.022726410000393812,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.038947098630287634,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.017809015858958624,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.03567655686563326,
+              "visible": 5
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.02350527329430234,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.04215198272275052,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.022928788413721916,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.03698261604456462,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.02252529727098995,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.03603925411551275,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-07"
+      },
+      {
+        "age_parameter": 0.3745,
+        "collision": {
+          "aabb_pairs": 3675,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.02727045304971496,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.052111481248126756,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.027351223903657275,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.05679545661644777,
+              "visible": 5
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.0279607849114083,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.04785115390307409,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.02099864694251459,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.04447288745946185,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.02894182031761291,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.05175478649935855,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.026759932917314717,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.045896300739185054,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.027703357386808656,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.04477919648601575,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-07"
+      },
+      {
+        "age_parameter": 0.404,
+        "collision": {
+          "aabb_pairs": 3685,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.03236725855256513,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.061459110860013016,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.03247067904665875,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.06720875251551596,
+              "visible": 5
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.0331994366353643,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.05669461921154491,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.024191067177405226,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.05323736104845183,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.03438467043820627,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.06128596889469695,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.03059441161309504,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.05477973868212049,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.032885331822319244,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.05349638279404986,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-08"
+      },
+      {
+        "age_parameter": 0.43200000000000005,
+        "collision": {
+          "aabb_pairs": 3747,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.03826059077699671,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.07187560928505228,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.03677076644952971,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.07872301065792339,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.037722886340689425,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.06672410792817512,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.027436187505551726,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.06320778609960472,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.04066356109620485,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.07194425501965468,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.03442277761877019,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.06484546122285531,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.03889087241443632,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0633687337169414,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-08"
+      },
+      {
+        "age_parameter": 0.46,
+        "collision": {
+          "aabb_pairs": 3827,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.04416032371861635,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.08225172753294537,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.041076378605645406,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.09020886819380082,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.042250530016443764,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0767068925964669,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.03068446070692948,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.07314895784783702,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.046950592375869835,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.08254196007257812,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.03825488547554329,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.07488368603111294,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.04490129321298042,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0732191291614481,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-09"
+      },
+      {
+        "age_parameter": 0.488,
+        "collision": {
+          "aabb_pairs": 3955,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.050506969364482374,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.09365140237837759,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.04473536920821634,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.10262075919349326,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.0463571371217865,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0878344458572449,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.03409221700643041,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.08428397320945814,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.052606095902064214,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0942402251859133,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.04221046852859282,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.08608186313941359,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.05220227784501019,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.0842091890068609,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-09"
+      },
+      {
+        "age_parameter": 0.516,
+        "collision": {
+          "aabb_pairs": 4094,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.05686120609971452,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.10501530726628563,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.048399669231097765,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.11500837177800494,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.05046808310699908,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.09892619082098088,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.037503571188459275,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.09539147677845378,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.0582698502147966,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.10589121888784929,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.04617026088122049,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.09725443870586623,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.0595081567399843,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.09517955859823793,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-10"
+      },
+      {
+        "age_parameter": 0.546,
+        "collision": {
+          "aabb_pairs": 4273,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.06141614314294513,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.11755744089382798,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.05221649617300346,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1281757147607401,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.05489394542846868,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.11126127163685269,
+              "visible": 4
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.04126652226764326,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1078473100144099,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.06317895676309186,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.11868099842983872,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.05047145671417997,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.10972281651827766,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.06598207822337207,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.10751128142668322,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-10"
+      },
+      {
+        "age_parameter": 0.576,
+        "collision": {
+          "aabb_pairs": 4367,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.06597792837199169,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.13007071994407565,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.056039375450784155,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.14132046575867807,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.05932512099882313,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.12356865330832957,
+              "visible": 4
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.04503387796856357,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.12027585196765331,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.06809661378280094,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1314344805327733,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.05477772472134533,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.12216605727936265,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.07246183667478848,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.11982323316063413,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-11"
+      },
+      {
+        "age_parameter": 0.6054999999999999,
+        "collision": {
+          "aabb_pairs": 4590,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.07025550791146293,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.14148785782470566,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.05951019390448343,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.15270713903741895,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.06357922142117577,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.13504278808633874,
+              "visible": 4
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.04873468739848773,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.13198775395742945,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.07269494793416413,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.14300866629394038,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.05893789191996299,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.13381653097799906,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.0774819190344871,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.13143903084643782,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-11"
+      },
+      {
+        "age_parameter": 0.635,
+        "collision": {
+          "aabb_pairs": 4800,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.07453969254359218,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1528854702654681,
+              "visible": 4
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.06298656623625226,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1640782022282611,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.06783845807454546,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.14650225342354975,
+              "visible": 4
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.05243977794651444,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.14367895084908033,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.07730148163226139,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1545622244795334,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.06310294362872244,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.14544817145155547,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.08250754504284111,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.14303975931590932,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-12"
+      },
+      {
+        "age_parameter": 0.663,
+        "collision": {
+          "aabb_pairs": 4949,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.07828564201489877,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.16164869555349393,
+              "visible": 4
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.06588535521189536,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.17198281054479295,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.07166657159996342,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.15563109899523764,
+              "visible": 4
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.055850743268299786,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.15313437988225517,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.081294717799041,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.16333938593412456,
+              "visible": 4
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.06686949712289107,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.15476522691037048,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.08697369627800028,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.15239356635353912,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-12"
+      },
+      {
+        "age_parameter": 0.691,
+        "collision": {
+          "aabb_pairs": 5029,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.08203694091750294,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.17040098025550995,
+              "visible": 4
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.06878842906737798,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.17987882224594373,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.07549887337781405,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1647544343158791,
+              "visible": 4
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.059265238520888594,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.16257654742840763,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.08529455572778696,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1721076866670317,
+              "visible": 4
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.07064004266169797,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.16407039666477047,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.09144431971840014,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.16173774450223025,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-13"
+      },
+      {
+        "age_parameter": 0.7195,
+        "collision": {
+          "aabb_pairs": 5100,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.08539761503496984,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.17597541327911675,
+              "visible": 4
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.07119527372446419,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18357229981793555,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.07905781602145885,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.17105847813380418,
+              "visible": 4
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.06252588117389639,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.16929348812598846,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.08881328284714232,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1775121977355574,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.07416562425070726,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.17056153070167934,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.09555128688744835,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.16834479998208274,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-13"
+      },
+      {
+        "age_parameter": 0.748,
+        "collision": {
+          "aabb_pairs": 5174,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.08876264925172972,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18154386221648294,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.07360541161711719,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18726162616036687,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.08262025455342173,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.17736125719360188,
+              "visible": 4
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.06578952488635954,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.17600179513085912,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.09233733100088976,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18291351508388412,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.07769455125886174,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.17704506009884288,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.09966190762448728,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.17494564138689606,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-14"
+      },
+      {
+        "age_parameter": 0.7775000000000001,
+        "collision": {
+          "aabb_pairs": 5221,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.09159922774361981,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18393015611201524,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.07557692957752507,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18741486729509838,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.08579942368378969,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18086727906729008,
+              "visible": 4
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.0688129759220461,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.17997629326890716,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.09519473942646463,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18489944788777007,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.08086889379919407,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18070915076364813,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.10327679485489612,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1788083876486652,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-14"
+      },
+      {
+        "age_parameter": 0.807,
+        "collision": {
+          "aabb_pairs": 5289,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.09443880246805801,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1863139943737133,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.07755066627201,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18756667320475895,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.08898107713550454,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1843737000357926,
+              "visible": 4
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.07183865113124722,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1839461132604698,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.09805571404334526,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18688475524533021,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.08404567252008974,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18436922045523696,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.10689421590562657,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18266785794149346,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-15"
+      },
+      {
+        "age_parameter": 0.8335,
+        "collision": {
+          "aabb_pairs": 5341,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.09639785081330471,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18659862653933784,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.07938257928137012,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18756720987626754,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.09129030317077569,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18572751998819634,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.07415098016763363,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18573060737953953,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.10000685248567939,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18696818635795046,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.0863719157278688,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18581555234483776,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.10945838075426031,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18435928774557675,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-15"
+      },
+      {
+        "age_parameter": 0.86,
+        "collision": {
+          "aabb_pairs": 5379,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.09835807028709101,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18688283403134634,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.08121556272328534,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18756711693811387,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.09360055481511685,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1870816012582653,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.07646430003769901,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18751380697734413,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.10195938920782897,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1870515761794536,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.08869922161731754,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18726082591897616,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.1120235657682404,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18604984080530096,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-16"
+      },
+      {
+        "age_parameter": 0.883,
+        "collision": {
+          "aabb_pairs": 5416,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.10000041512249293,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18688332967090232,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.08283838864385587,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18756747272895907,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.09524734273938262,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18712613683037774,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.07814892722049317,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1876964228917796,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.10362548419299858,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18705172973461626,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.09036525032492766,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18731824941117223,
+              "visible": 4
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.11371997442876429,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18619710882427318,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-16"
+      },
+      {
+        "age_parameter": 0.906,
+        "collision": {
+          "aabb_pairs": 5455,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.101643210577844,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1868836842171365,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.08446164857692295,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18756757976228877,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.09689448432630995,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18717069692579383,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.07983389198946501,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1878788627080861,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.10529214636070881,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1870518777889269,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.09203165640956303,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18737550469372038,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.11541671966207014,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18634423679308154,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-17"
+      },
+      {
+        "age_parameter": 0.9305,
+        "collision": {
+          "aabb_pairs": 5469,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.1028334983603303,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18688402231555207,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.08563832938774527,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18756779279556618,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.09807809448859664,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1871708382362548,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.08102334888525489,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18787880952982508,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.10649939237317242,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1870520100305536,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.09322650001746409,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18737538538808157,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.11660127152255045,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18634412399546812,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-17"
+      },
+      {
+        "age_parameter": 0.955,
+        "collision": {
+          "aabb_pairs": 5503,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.10402399953484892,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1868843061336492,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.08681520514444978,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1875679097481013,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.09926186212352488,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18717099728408648,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.08221294908104168,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18787868218304005,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.10770688942024613,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18705214123723604,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.09442151551808262,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18737519617674686,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.11778597299679051,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18634397537148525,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-18"
+      },
+      {
+        "age_parameter": 0.9775,
+        "collision": {
+          "aabb_pairs": 5510,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.10439502696802758,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1868844106705052,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.08718197805460243,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18756796986542895,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.09963079849513459,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18717103134282295,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.08258370386923065,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18787865462108957,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.10808327748117716,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18705217193248355,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.09479396835816338,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18737515639561397,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.11815518727762188,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18634394264988466,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "mid-18"
+      },
+      {
+        "age_parameter": 1.0,
+        "collision": {
+          "aabb_pairs": 5510,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.10476608152698377,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18688450989942873,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.08754876995162572,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1875680196794635,
+              "visible": 4
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.09999975040858694,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.1871710821029017,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.08295448065738878,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18787862133248875,
+              "visible": 4
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.10845968992437631,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18705220243836196,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.09516644465997144,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18737511096712614,
+              "visible": 5
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.11852441526730509,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.18634390512126173,
+              "visible": 5
+            }
+          ]
+        },
+        "sample": "key-19"
+      }
+    ]
+  },
+  "elapsed_s": 120.13304436200008,
+  "held_samples": [],
+  "no_regression_and_no_floating": true,
+  "old": {
+    "exact_adult_full_local_match": true,
+    "local_triangles": 3904,
+    "local_vertices": 1974,
+    "samples": [
+      {
+        "age_parameter": 0.0,
+        "collision": {
+          "aabb_pairs": 1129,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.005366035145003113,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.3099955970043175e-14,
+              "visible": 0
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.005366096171845869,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -9.037378114302118e-15,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.005365972973854945,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 2.071226986613778e-14,
+              "visible": 0
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.007899683746828886,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.3470599217734613e-14,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.0053661074981531795,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 1.969199242314861e-14,
+              "visible": 0
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.00536602252962849,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -4.250901644931509e-14,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.0053659365394415764,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -6.480861525893735e-15,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "key-00"
+      },
+      {
+        "age_parameter": 0.019,
+        "collision": {
+          "aabb_pairs": 1131,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.005556550376003672,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.686755484118973e-12,
+              "visible": 0
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.0055566116678832204,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.9909805519343328e-12,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.005556487934796207,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.393362291897249e-12,
+              "visible": 0
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.008132766282859052,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.4887288149919014e-12,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.0055566230433826995,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -2.0249058221523796e-12,
+              "visible": 0
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.005556537705799682,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.6916338525352253e-12,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.005556451342160995,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.1913691327025499e-12,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "mid-00"
+      },
+      {
+        "age_parameter": 0.038,
+        "collision": {
+          "aabb_pairs": 1131,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 0,
+          "max_float_m": 0.0,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.005747065144716559,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 1.3203163228896967e-14,
+              "visible": 0
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.0057471267022429105,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.7719325216189452e-14,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.005747002432864531,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 9.333720002437324e-15,
+              "visible": 0
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.008365847890491484,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.0725532354113594e-14,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.005747138127005401,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.5034126588340808e-14,
+              "visible": 0
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.005747052419635697,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.4648210489577427e-14,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.005746965681644769,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 2.0963241175607137e-14,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "key-01"
+      },
+      {
+        "age_parameter": 0.0605,
+        "collision": {
+          "aabb_pairs": 5368,
+          "role_pairs": {
+            "3:3": 15,
+            "8:8": 36
+          },
+          "transverse_triangle_pairs": 51,
+          "witnesses": [
+            {
+              "face_a": 3533,
+              "face_b": 3718,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3533,
+              "face_b": 3731,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3533,
+              "face_b": 3731,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3534,
+              "face_b": 3718,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3534,
+              "face_b": 3718,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3534,
+              "face_b": 3719,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3534,
+              "face_b": 3718,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3535,
+              "face_b": 3719,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3535,
+              "face_b": 3719,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3535,
+              "face_b": 3719,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3536,
+              "face_b": 3720,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3536,
+              "face_b": 3719,
+              "role_a": 3,
+              "role_b": 3
+            }
+          ]
+        },
+        "grades": {
+          "floating": 7,
+          "max_float_m": 0.006028494660403822,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.007248965880773973,
+              "floating": 5,
+              "max_float_m": 0.005610167730100758,
+              "tip_m": -0.00040614731072048974,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.006719571517081752,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.00011892332341045934,
+              "visible": 0
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.006895242332825371,
+              "floating": 2,
+              "max_float_m": 0.006028494660403822,
+              "tip_m": -0.0002155253104563742,
+              "visible": 2
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.009402303008690717,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -8.059055632692207e-10,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.006841129021752903,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -0.00016835628864684464,
+              "visible": 0
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.006555217366839824,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -2.6111081583276292e-05,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.00653083063649178,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -5.795648612053737e-06,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "mid-01"
+      },
+      {
+        "age_parameter": 0.083,
+        "collision": {
+          "aabb_pairs": 4990,
+          "role_pairs": {
+            "3:3": 9
+          },
+          "transverse_triangle_pairs": 9,
+          "witnesses": [
+            {
+              "face_a": 3522,
+              "face_b": 3536,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3534,
+              "face_b": 3718,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3534,
+              "face_b": 3718,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3534,
+              "face_b": 3719,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3535,
+              "face_b": 3719,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3535,
+              "face_b": 3719,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3536,
+              "face_b": 3719,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3536,
+              "face_b": 3719,
+              "role_a": 3,
+              "role_b": 3
+            },
+            {
+              "face_a": 3536,
+              "face_b": 3720,
+              "role_a": 3,
+              "role_b": 3
+            }
+          ]
+        },
+        "grades": {
+          "floating": 17,
+          "max_float_m": 0.006999874562845186,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.008750892283359554,
+              "floating": 5,
+              "max_float_m": 0.005534074509063321,
+              "tip_m": -0.0008119308564847211,
+              "visible": 5
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.007692021788717323,
+              "floating": 2,
+              "max_float_m": 0.006999874562845186,
+              "tip_m": -0.00023782302740302708,
+              "visible": 2
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.008043492660453047,
+              "floating": 5,
+              "max_float_m": 0.006368518781930295,
+              "tip_m": -0.0004308609878557481,
+              "visible": 5
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.010438760670022805,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": 9.879106941240712e-15,
+              "visible": 0
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.007935131942249103,
+              "floating": 5,
+              "max_float_m": 0.0065405018012178896,
+              "tip_m": -0.0003365865012560386,
+              "visible": 5
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.007363385532278341,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -5.221710997876513e-05,
+              "visible": 0
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.0073146976217437695,
+              "floating": 0,
+              "max_float_m": 0.0,
+              "tip_m": -1.1589550377356476e-05,
+              "visible": 0
+            }
+          ]
+        },
+        "sample": "key-02"
+      },
+      {
+        "age_parameter": 0.10650000000000001,
+        "collision": {
+          "aabb_pairs": 5280,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 41,
+          "max_float_m": 0.011263029926493412,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.012151914388944628,
+              "floating": 5,
+              "max_float_m": 0.004594660490283892,
+              "tip_m": -0.0024742256069760953,
+              "visible": 6
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.010921450690889558,
+              "floating": 6,
+              "max_float_m": 0.006319143513720782,
+              "tip_m": -0.0018155682115551953,
+              "visible": 6
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.01125544685734983,
+              "floating": 6,
+              "max_float_m": 0.005642146982075422,
+              "tip_m": -0.001834862259720208,
+              "visible": 6
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.013400441025321832,
+              "floating": 7,
+              "max_float_m": 0.011263029926493412,
+              "tip_m": -0.0009153299959559562,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.01135541719326948,
+              "floating": 5,
+              "max_float_m": 0.005545734108406769,
+              "tip_m": -0.0018103992089879822,
+              "visible": 6
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.010196523356608795,
+              "floating": 6,
+              "max_float_m": 0.0069753525291891,
+              "tip_m": -0.0011563190642768354,
+              "visible": 6
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.010673247913505018,
+              "floating": 6,
+              "max_float_m": 0.006597830169092376,
+              "tip_m": -0.0009985792000853902,
+              "visible": 6
+            }
+          ]
+        },
+        "sample": "mid-02"
+      },
+      {
+        "age_parameter": 0.13,
+        "collision": {
+          "aabb_pairs": 4646,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 38,
+          "max_float_m": 0.012197784130952405,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.015641504355103905,
+              "floating": 3,
+              "max_float_m": 0.003721249612771971,
+              "tip_m": -0.004131283534760365,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.014290938190565898,
+              "floating": 6,
+              "max_float_m": 0.005738810286420322,
+              "tip_m": -0.003390552661597516,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.014523923574800469,
+              "floating": 5,
+              "max_float_m": 0.004914608917078884,
+              "tip_m": -0.003232254653189769,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.01636220113177078,
+              "floating": 7,
+              "max_float_m": 0.012197784130952405,
+              "tip_m": -0.0018293366161412196,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.01482955786195411,
+              "floating": 5,
+              "max_float_m": 0.004557842662613764,
+              "tip_m": -0.0032771010898556127,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.013043091872922664,
+              "floating": 6,
+              "max_float_m": 0.006742473168168428,
+              "tip_m": -0.002258638006525398,
+              "visible": 6
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.014031923539713642,
+              "floating": 6,
+              "max_float_m": 0.006132984906621583,
+              "tip_m": -0.0019846231035590164,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-03"
+      },
+      {
+        "age_parameter": 0.155,
+        "collision": {
+          "aabb_pairs": 5161,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 38,
+          "max_float_m": 0.01357576507418263,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.019454425424756318,
+              "floating": 4,
+              "max_float_m": 0.0048442515410010885,
+              "tip_m": -0.006839162537520996,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.01875169600263236,
+              "floating": 5,
+              "max_float_m": 0.00584842157298462,
+              "tip_m": -0.00629710037317447,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.01883607059922339,
+              "floating": 5,
+              "max_float_m": 0.005330658073613536,
+              "tip_m": -0.005655655048772209,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.021526733376758013,
+              "floating": 7,
+              "max_float_m": 0.01357576507418263,
+              "tip_m": -0.003948069623519791,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.019074630450873212,
+              "floating": 5,
+              "max_float_m": 0.0052575588998058104,
+              "tip_m": -0.005919123270267152,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.017789145262082168,
+              "floating": 6,
+              "max_float_m": 0.006558565393255995,
+              "tip_m": -0.004488207099532117,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.01857456672103598,
+              "floating": 6,
+              "max_float_m": 0.006006954589793847,
+              "tip_m": -0.00414152077310885,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-03"
+      },
+      {
+        "age_parameter": 0.18,
+        "collision": {
+          "aabb_pairs": 5354,
+          "role_pairs": {
+            "2:8": 8
+          },
+          "transverse_triangle_pairs": 8,
+          "witnesses": [
+            {
+              "face_a": 3508,
+              "face_b": 4598,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3508,
+              "face_b": 4598,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3508,
+              "face_b": 4611,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3508,
+              "face_b": 4816,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3509,
+              "face_b": 4611,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3509,
+              "face_b": 4815,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3509,
+              "face_b": 4815,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3509,
+              "face_b": 4816,
+              "role_a": 2,
+              "role_b": 8
+            }
+          ]
+        },
+        "grades": {
+          "floating": 37,
+          "max_float_m": 0.014950762215094695,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.023267904142321338,
+              "floating": 5,
+              "max_float_m": 0.005966400493164775,
+              "tip_m": -0.009536110526594626,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.023217166036894086,
+              "floating": 5,
+              "max_float_m": 0.0059592317110792855,
+              "tip_m": -0.009195831059585486,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.023148907967744492,
+              "floating": 5,
+              "max_float_m": 0.005774665193051543,
+              "tip_m": -0.00806191803262894,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.026769140063371808,
+              "floating": 7,
+              "max_float_m": 0.014950762215094695,
+              "tip_m": -0.00606050027167552,
+              "visible": 8
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.023320545165131528,
+              "floating": 5,
+              "max_float_m": 0.005958862938719206,
+              "tip_m": -0.008542750995608082,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.02253659535662342,
+              "floating": 5,
+              "max_float_m": 0.006415769382508298,
+              "tip_m": -0.0067111190841778355,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.02318410998020637,
+              "floating": 5,
+              "max_float_m": 0.005881590774251452,
+              "tip_m": -0.006294280872627623,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-04"
+      },
+      {
+        "age_parameter": 0.208,
+        "collision": {
+          "aabb_pairs": 5809,
+          "role_pairs": {
+            "2:8": 10
+          },
+          "transverse_triangle_pairs": 10,
+          "witnesses": [
+            {
+              "face_a": 3508,
+              "face_b": 4611,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3508,
+              "face_b": 4816,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3508,
+              "face_b": 4598,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3508,
+              "face_b": 4598,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3508,
+              "face_b": 4611,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3508,
+              "face_b": 4816,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3509,
+              "face_b": 4611,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3509,
+              "face_b": 4815,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3509,
+              "face_b": 4815,
+              "role_a": 2,
+              "role_b": 8
+            },
+            {
+              "face_a": 3509,
+              "face_b": 4816,
+              "role_a": 2,
+              "role_b": 8
+            }
+          ]
+        },
+        "grades": {
+          "floating": 37,
+          "max_float_m": 0.01762250210095131,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.029469630697345667,
+              "floating": 5,
+              "max_float_m": 0.007349686009557743,
+              "tip_m": -0.013703131842441138,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.029463639688121896,
+              "floating": 5,
+              "max_float_m": 0.007377666281043559,
+              "tip_m": -0.013839004775874412,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.029363329849770373,
+              "floating": 5,
+              "max_float_m": 0.007152732025528918,
+              "tip_m": -0.011899990285492403,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.03467551048060451,
+              "floating": 7,
+              "max_float_m": 0.01762250210095131,
+              "tip_m": -0.009620039548628558,
+              "visible": 8
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.029677765296466742,
+              "floating": 5,
+              "max_float_m": 0.007483400278138394,
+              "tip_m": -0.012733041455209147,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.02908447472753109,
+              "floating": 5,
+              "max_float_m": 0.007488631273685394,
+              "tip_m": -0.010396011045604924,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.029283511176358502,
+              "floating": 5,
+              "max_float_m": 0.0071267688839471,
+              "tip_m": -0.009903907867065619,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-04"
+      },
+      {
+        "age_parameter": 0.236,
+        "collision": {
+          "aabb_pairs": 6132,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 37,
+          "max_float_m": 0.020295470631980422,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.03567443415286161,
+              "floating": 5,
+              "max_float_m": 0.008735417127334404,
+              "tip_m": -0.017847637778863615,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.03571147061185638,
+              "floating": 5,
+              "max_float_m": 0.008798125085759072,
+              "tip_m": -0.018467293116745293,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.03557926613351617,
+              "floating": 5,
+              "max_float_m": 0.00853348423261118,
+              "tip_m": -0.015703778385269852,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.04258307345634474,
+              "floating": 7,
+              "max_float_m": 0.020295470631980422,
+              "tip_m": -0.013164972004646521,
+              "visible": 8
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.03603698011367934,
+              "floating": 5,
+              "max_float_m": 0.009006507573190162,
+              "tip_m": -0.016885444577214952,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.03563360498832565,
+              "floating": 5,
+              "max_float_m": 0.008563349715488448,
+              "tip_m": -0.014066899030492463,
+              "visible": 8
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.035383958472419076,
+              "floating": 5,
+              "max_float_m": 0.008362300103224944,
+              "tip_m": -0.013504359439917915,
+              "visible": 8
+            }
+          ]
+        },
+        "sample": "key-05"
+      },
+      {
+        "age_parameter": 0.263,
+        "collision": {
+          "aabb_pairs": 6235,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 37,
+          "max_float_m": 0.024147934804165515,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.04361712921269557,
+              "floating": 5,
+              "max_float_m": 0.010046814056659893,
+              "tip_m": -0.02323788129830751,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.04370898421005655,
+              "floating": 5,
+              "max_float_m": 0.010141261358274964,
+              "tip_m": -0.02451001076506689,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.04355742593468628,
+              "floating": 5,
+              "max_float_m": 0.009863271188115353,
+              "tip_m": -0.02072444526419422,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.05201815728635036,
+              "floating": 7,
+              "max_float_m": 0.024147934804165515,
+              "tip_m": -0.017963127599097472,
+              "visible": 8
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.04421470118274192,
+              "floating": 5,
+              "max_float_m": 0.01052305693120388,
+              "tip_m": -0.022356531818395992,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.04372678181300488,
+              "floating": 5,
+              "max_float_m": 0.009982038834074893,
+              "tip_m": -0.018976093655760907,
+              "visible": 8
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.043372571941818816,
+              "floating": 5,
+              "max_float_m": 0.009687346320766147,
+              "tip_m": -0.018322157670979423,
+              "visible": 8
+            }
+          ]
+        },
+        "sample": "mid-05"
+      },
+      {
+        "age_parameter": 0.29,
+        "collision": {
+          "aabb_pairs": 6287,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 37,
+          "max_float_m": 0.028002162068269006,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.0515623061863509,
+              "floating": 5,
+              "max_float_m": 0.011361986218745066,
+              "tip_m": -0.028599464546080998,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.05170885812908141,
+              "floating": 5,
+              "max_float_m": 0.011487594712299811,
+              "tip_m": -0.03053278666907242,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.051538091937446136,
+              "floating": 5,
+              "max_float_m": 0.011197134373509983,
+              "tip_m": -0.02570227282791262,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.061454982065897786,
+              "floating": 7,
+              "max_float_m": 0.028002162068269006,
+              "tip_m": -0.0227419335502229,
+              "visible": 8
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.05239577307110122,
+              "floating": 5,
+              "max_float_m": 0.01204496566095727,
+              "tip_m": -0.027779423350361054,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.05182196010157553,
+              "floating": 5,
+              "max_float_m": 0.011403513720862575,
+              "tip_m": -0.023866504256416513,
+              "visible": 8
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.05136276457779224,
+              "floating": 5,
+              "max_float_m": 0.011014460196584353,
+              "tip_m": -0.023127710124255574,
+              "visible": 8
+            }
+          ]
+        },
+        "sample": "key-06"
+      },
+      {
+        "age_parameter": 0.3175,
+        "collision": {
+          "aabb_pairs": 6219,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 37,
+          "max_float_m": 0.0332190268179554,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.06157618528528547,
+              "floating": 5,
+              "max_float_m": 0.012540812292597302,
+              "tip_m": -0.035670329984835145,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.061786679805093746,
+              "floating": 5,
+              "max_float_m": 0.012669165603856464,
+              "tip_m": -0.03844691168788086,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.06161471329434487,
+              "floating": 5,
+              "max_float_m": 0.01241735188488053,
+              "tip_m": -0.03234652349556825,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.07263679264939094,
+              "floating": 7,
+              "max_float_m": 0.0332190268179554,
+              "tip_m": -0.029209459296666913,
+              "visible": 8
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.06273645799921145,
+              "floating": 5,
+              "max_float_m": 0.013497140462432748,
+              "tip_m": -0.03498911588813214,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.062070199241374045,
+              "floating": 5,
+              "max_float_m": 0.012753063700859362,
+              "tip_m": -0.03042294194866225,
+              "visible": 8
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.06146939319148626,
+              "floating": 5,
+              "max_float_m": 0.012243658756977586,
+              "tip_m": -0.029582158451368527,
+              "visible": 8
+            }
+          ]
+        },
+        "sample": "mid-06"
+      },
+      {
+        "age_parameter": 0.345,
+        "collision": {
+          "aabb_pairs": 6166,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 36,
+          "max_float_m": 0.038438380859517396,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.07159413585692681,
+              "floating": 5,
+              "max_float_m": 0.013725371462870072,
+              "tip_m": -0.04270539566638672,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.07186840806260272,
+              "floating": 5,
+              "max_float_m": 0.013855629281442225,
+              "tip_m": -0.04633513506086395,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.07169535347179085,
+              "floating": 5,
+              "max_float_m": 0.013643633168112776,
+              "tip_m": -0.0389393664766699,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.08382110714004577,
+              "floating": 6,
+              "max_float_m": 0.038438380859517396,
+              "tip_m": -0.035652415556111455,
+              "visible": 8
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.07308259440670485,
+              "floating": 5,
+              "max_float_m": 0.014957368130400038,
+              "tip_m": -0.0421398021679206,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.0723217549045634,
+              "floating": 5,
+              "max_float_m": 0.014106917602553415,
+              "tip_m": -0.03695449298370812,
+              "visible": 8
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.07157871722959139,
+              "floating": 5,
+              "max_float_m": 0.01347614911387018,
+              "tip_m": -0.03601994352327813,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-07"
+      },
+      {
+        "age_parameter": 0.3745,
+        "collision": {
+          "aabb_pairs": 6050,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 36,
+          "max_float_m": 0.045383914508546744,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.08434176171229488,
+              "floating": 5,
+              "max_float_m": 0.01469390632357018,
+              "tip_m": -0.052097309147478316,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.08468958521298553,
+              "floating": 5,
+              "max_float_m": 0.014778625808977191,
+              "tip_m": -0.05677787426527592,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.08454000638966343,
+              "floating": 5,
+              "max_float_m": 0.014676781781719304,
+              "tip_m": -0.047843679420417305,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.09725178179154349,
+              "floating": 6,
+              "max_float_m": 0.045383914508546744,
+              "tip_m": -0.04444512576497885,
+              "visible": 8
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.08627394882288267,
+              "floating": 5,
+              "max_float_m": 0.01627612278985924,
+              "tip_m": -0.05174045785585385,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.0838375378652542,
+              "floating": 5,
+              "max_float_m": 0.017254077570866385,
+              "tip_m": -0.04586310747404631,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.08447837262081528,
+              "floating": 5,
+              "max_float_m": 0.014528670027459837,
+              "tip_m": -0.044755435377940515,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-07"
+      },
+      {
+        "age_parameter": 0.404,
+        "collision": {
+          "aabb_pairs": 6002,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 36,
+          "max_float_m": 0.05233308592640945,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.09709621726294435,
+              "floating": 5,
+              "max_float_m": 0.015671388537478324,
+              "tip_m": -0.06144405706272494,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.09751732571150269,
+              "floating": 5,
+              "max_float_m": 0.01570922450472658,
+              "tip_m": -0.06718666293251888,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.09739124445044589,
+              "floating": 5,
+              "max_float_m": 0.01571918352218097,
+              "tip_m": -0.056687280124056195,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.11068617024787974,
+              "floating": 6,
+              "max_float_m": 0.05233308592640945,
+              "tip_m": -0.05320645064996781,
+              "visible": 8
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.09947437139954766,
+              "floating": 5,
+              "max_float_m": 0.017607290820268354,
+              "tip_m": -0.061269488794782785,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.0953577658329868,
+              "floating": 5,
+              "max_float_m": 0.020406842064181353,
+              "tip_m": -0.054741378455676726,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.09738269168010014,
+              "floating": 5,
+              "max_float_m": 0.015586529694094086,
+              "tip_m": -0.053468034971524636,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-08"
+      },
+      {
+        "age_parameter": 0.43200000000000005,
+        "collision": {
+          "aabb_pairs": 6016,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 35,
+          "max_float_m": 0.06004746325571171,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.11088044594044157,
+              "floating": 4,
+              "max_float_m": 0.01623825422765291,
+              "tip_m": -0.07186070605191042,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.10991774851811713,
+              "floating": 5,
+              "max_float_m": 0.018011833538923928,
+              "tip_m": -0.07868875783003208,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.10987067702456522,
+              "floating": 5,
+              "max_float_m": 0.018118364823916433,
+              "tip_m": -0.06670785869186699,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.12445513062694134,
+              "floating": 6,
+              "max_float_m": 0.06004746325571171,
+              "tip_m": -0.06317351152089755,
+              "visible": 8
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.11375908840732797,
+              "floating": 5,
+              "max_float_m": 0.01854376035918736,
+              "tip_m": -0.07192562786134996,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.10705685071493867,
+              "floating": 5,
+              "max_float_m": 0.024241451896496964,
+              "tip_m": -0.06480334913763922,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.11136485128874224,
+              "floating": 5,
+              "max_float_m": 0.0162585660867843,
+              "tip_m": -0.06333523699529643,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-08"
+      },
+      {
+        "age_parameter": 0.46,
+        "collision": {
+          "aabb_pairs": 6017,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 34,
+          "max_float_m": 0.06776573172692107,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.1246729174860671,
+              "floating": 4,
+              "max_float_m": 0.016815230682339925,
+              "tip_m": -0.082236725202051,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.12232463952424637,
+              "floating": 5,
+              "max_float_m": 0.020321574320463373,
+              "tip_m": -0.09016186946358143,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.12235661560310157,
+              "floating": 5,
+              "max_float_m": 0.020526401587808194,
+              "tip_m": -0.07668114736826392,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.1382281098719334,
+              "floating": 6,
+              "max_float_m": 0.06776573172692107,
+              "tip_m": -0.07311182808758987,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.12805466294339973,
+              "floating": 4,
+              "max_float_m": 0.019494079024443875,
+              "tip_m": -0.08252103458008372,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.11876075656843084,
+              "floating": 5,
+              "max_float_m": 0.028081893875976954,
+              "tip_m": -0.0748377016628473,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.12535275721068945,
+              "floating": 5,
+              "max_float_m": 0.01693680516901701,
+              "tip_m": -0.07317997323326123,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-09"
+      },
+      {
+        "age_parameter": 0.488,
+        "collision": {
+          "aabb_pairs": 6065,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 34,
+          "max_float_m": 0.07635324618064403,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.13950703362500383,
+              "floating": 4,
+              "max_float_m": 0.017357067450617013,
+              "tip_m": -0.09362800324001462,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.1341544961155897,
+              "floating": 5,
+              "max_float_m": 0.024519233143957295,
+              "tip_m": -0.10256945355057819,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.13450828242372223,
+              "floating": 5,
+              "max_float_m": 0.024564440051252207,
+              "tip_m": -0.08780692425337035,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.15261251478751509,
+              "floating": 6,
+              "max_float_m": 0.07635324618064403,
+              "tip_m": -0.08424377906471028,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.14224537204331206,
+              "floating": 4,
+              "max_float_m": 0.021862411161610976,
+              "tip_m": -0.09420856488481007,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.13091687398248317,
+              "floating": 5,
+              "max_float_m": 0.03284694714046587,
+              "tip_m": -0.0860325640458339,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.1410718562029079,
+              "floating": 5,
+              "max_float_m": 0.01763168361019373,
+              "tip_m": -0.08416402610365421,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-09"
+      },
+      {
+        "age_parameter": 0.516,
+        "collision": {
+          "aabb_pairs": 6126,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 33,
+          "max_float_m": 0.08494507865881187,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.15435099332611052,
+              "floating": 4,
+              "max_float_m": 0.017910339156032403,
+              "tip_m": -0.10498273014205088,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.14599059834425468,
+              "floating": 5,
+              "max_float_m": 0.028723556820104544,
+              "tip_m": -0.11495247625336776,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.14666646818231485,
+              "floating": 5,
+              "max_float_m": 0.028696714061339654,
+              "tip_m": -0.0988966918950876,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.16700142191759254,
+              "floating": 6,
+              "max_float_m": 0.08494507865881187,
+              "tip_m": -0.09534873330818326,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.15644738724123958,
+              "floating": 4,
+              "max_float_m": 0.024244630220465538,
+              "tip_m": -0.10584806044534771,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.14307843668553086,
+              "floating": 5,
+              "max_float_m": 0.03766944272831563,
+              "tip_m": -0.09720161848098346,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.15679663448631362,
+              "floating": 4,
+              "max_float_m": 0.01833239562953773,
+              "tip_m": -0.09512804873641843,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-10"
+      },
+      {
+        "age_parameter": 0.546,
+        "collision": {
+          "aabb_pairs": 6279,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 34,
+          "max_float_m": 0.09482342033443511,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.16764428860659902,
+              "floating": 4,
+              "max_float_m": 0.022492466924212157,
+              "tip_m": -0.11752703298482181,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.15854525410212092,
+              "floating": 5,
+              "max_float_m": 0.034080794172105855,
+              "tip_m": -0.1281161914595624,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.15977369197910074,
+              "floating": 5,
+              "max_float_m": 0.03406821204257187,
+              "tip_m": -0.11123009799280316,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.1826401932643169,
+              "floating": 6,
+              "max_float_m": 0.09482342033443511,
+              "tip_m": -0.10780169494222819,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.17021898249752412,
+              "floating": 5,
+              "max_float_m": 0.029326190691826678,
+              "tip_m": -0.11863656264433017,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.15623100202925602,
+              "floating": 5,
+              "max_float_m": 0.04354173511233623,
+              "tip_m": -0.10966702147236883,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.17262724311207184,
+              "floating": 4,
+              "max_float_m": 0.020788167317727067,
+              "tip_m": -0.1074431821419391,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-10"
+      },
+      {
+        "age_parameter": 0.576,
+        "collision": {
+          "aabb_pairs": 6486,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 34,
+          "max_float_m": 0.10470693246202316,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.1809466380610353,
+              "floating": 4,
+              "max_float_m": 0.027085094380237512,
+              "tip_m": -0.13004209351065796,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.17110721174582766,
+              "floating": 5,
+              "max_float_m": 0.03959398910593727,
+              "tip_m": -0.14125696956517336,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.17288870228611963,
+              "floating": 5,
+              "max_float_m": 0.03944729363123537,
+              "tip_m": -0.1235356468688111,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.19828439184465008,
+              "floating": 6,
+              "max_float_m": 0.10470693246202316,
+              "tip_m": -0.12022792456900507,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.18400213560194992,
+              "floating": 5,
+              "max_float_m": 0.03457257669854445,
+              "tip_m": -0.13138847637067805,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.1693901716204263,
+              "floating": 5,
+              "max_float_m": 0.049420364569839274,
+              "tip_m": -0.12210703691885474,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.1884648644632103,
+              "floating": 4,
+              "max_float_m": 0.023250974741043016,
+              "tip_m": -0.11973813527328299,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-11"
+      },
+      {
+        "age_parameter": 0.6054999999999999,
+        "collision": {
+          "aabb_pairs": 6659,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 35,
+          "max_float_m": 0.11476900684284985,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.1935776648274157,
+              "floating": 4,
+              "max_float_m": 0.03227324604714295,
+              "tip_m": -0.14146012370377128,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.1828898020134386,
+              "floating": 5,
+              "max_float_m": 0.045947806347227484,
+              "tip_m": -0.15264070954518877,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.18546240838591976,
+              "floating": 5,
+              "max_float_m": 0.04529515057044975,
+              "tip_m": -0.13500833875437293,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.21339516832329108,
+              "floating": 6,
+              "max_float_m": 0.11476900684284985,
+              "tip_m": -0.1319373403960449,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.19707668036504836,
+              "floating": 5,
+              "max_float_m": 0.04064859150555463,
+              "tip_m": -0.1429617928881357,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.18203913391350546,
+              "floating": 5,
+              "max_float_m": 0.05571411952537727,
+              "tip_m": -0.13375495422420478,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.2020676413676417,
+              "floating": 5,
+              "max_float_m": 0.02767787319944828,
+              "tip_m": -0.1313496182254751,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-11"
+      },
+      {
+        "age_parameter": 0.635,
+        "collision": {
+          "aabb_pairs": 6849,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 36,
+          "max_float_m": 0.12483592137532894,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.20621716200050227,
+              "floating": 5,
+              "max_float_m": 0.03778593162197977,
+              "tip_m": -0.1528565706487965,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.19467896372302773,
+              "floating": 5,
+              "max_float_m": 0.05230771582497946,
+              "tip_m": -0.16400852866500365,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.1980433254229352,
+              "floating": 5,
+              "max_float_m": 0.05115000745311582,
+              "tip_m": -0.14646627089743758,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.22851104312195178,
+              "floating": 6,
+              "max_float_m": 0.12483592137532894,
+              "tip_m": -0.14362650833561855,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.2101618586943633,
+              "floating": 5,
+              "max_float_m": 0.04673488975412977,
+              "tip_m": -0.1545143155604165,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.19469432798707909,
+              "floating": 5,
+              "max_float_m": 0.062013826643345434,
+              "tip_m": -0.14538380214180052,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.21567705963104614,
+              "floating": 5,
+              "max_float_m": 0.03211143569583761,
+              "tip_m": -0.1429456715663613,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-12"
+      },
+      {
+        "age_parameter": 0.663,
+        "collision": {
+          "aabb_pairs": 7025,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 36,
+          "max_float_m": 0.13437408797781009,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.21739715035949622,
+              "floating": 5,
+              "max_float_m": 0.04352820784201691,
+              "tip_m": -0.16161927206222557,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.20491957369305577,
+              "floating": 5,
+              "max_float_m": 0.05894275704754299,
+              "tip_m": -0.1719111594214617,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.2092996878589973,
+              "floating": 5,
+              "max_float_m": 0.05703020123149772,
+              "tip_m": -0.15559398308218153,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.24213120355384365,
+              "floating": 6,
+              "max_float_m": 0.13437408797781009,
+              "tip_m": -0.1530799633109397,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.2216974941912194,
+              "floating": 5,
+              "max_float_m": 0.05300389456512626,
+              "tip_m": -0.16329095228620386,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.20603966418398742,
+              "floating": 5,
+              "max_float_m": 0.06826170873351481,
+              "tip_m": -0.15469878777630675,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.22779636083726282,
+              "floating": 5,
+              "max_float_m": 0.03679013695587582,
+              "tip_m": -0.15229590991529635,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-12"
+      },
+      {
+        "age_parameter": 0.691,
+        "collision": {
+          "aabb_pairs": 7172,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 36,
+          "max_float_m": 0.14391614230018115,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.2285837661561163,
+              "floating": 5,
+              "max_float_m": 0.0492768753133757,
+              "tip_m": -0.17037084815981127,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.2151651404908826,
+              "floating": 5,
+              "max_float_m": 0.06558234213004915,
+              "tip_m": -0.17980499142135803,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.22056170043022716,
+              "floating": 5,
+              "max_float_m": 0.06291587601197077,
+              "tip_m": -0.16471620538569323,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.255755443050199,
+              "floating": 6,
+              "max_float_m": 0.14391614230018115,
+              "tip_m": -0.1625204232088814,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.2332413286893466,
+              "floating": 5,
+              "max_float_m": 0.05928082052083635,
+              "tip_m": -0.17205866990983318,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.21738997420149297,
+              "floating": 5,
+              "max_float_m": 0.07451434171447686,
+              "tip_m": -0.16400170815064966,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.2399209612410051,
+              "floating": 5,
+              "max_float_m": 0.04147408984608623,
+              "tip_m": -0.16163627793492097,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-13"
+      },
+      {
+        "age_parameter": 0.7195,
+        "collision": {
+          "aabb_pairs": 7264,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 36,
+          "max_float_m": 0.1532703773432443,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.2387393569742462,
+              "floating": 5,
+              "max_float_m": 0.055455090448765704,
+              "tip_m": -0.1759451119658947,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.22420465843369256,
+              "floating": 5,
+              "max_float_m": 0.07281060984526848,
+              "tip_m": -0.18349752117155516,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.23094265630694324,
+              "floating": 5,
+              "max_float_m": 0.06903318306724904,
+              "tip_m": -0.1710194344862996,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.2684104277894413,
+              "floating": 6,
+              "max_float_m": 0.1532703773432443,
+              "tip_m": -0.1692357146222287,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.24364640719450392,
+              "floating": 5,
+              "max_float_m": 0.06597660283517641,
+              "tip_m": -0.17746286502784903,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.22786790527739031,
+              "floating": 5,
+              "max_float_m": 0.0809361291193506,
+              "tip_m": -0.17049109728190417,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.2510356678679314,
+              "floating": 5,
+              "max_float_m": 0.046585256227463935,
+              "tip_m": -0.1682403112478003,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-13"
+      },
+      {
+        "age_parameter": 0.748,
+        "collision": {
+          "aabb_pairs": 7348,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 36,
+          "max_float_m": 0.16262781275009636,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.24890015786760825,
+              "floating": 5,
+              "max_float_m": 0.061638341042862387,
+              "tip_m": -0.1815133270318615,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.2332478429166738,
+              "floating": 5,
+              "max_float_m": 0.08004223559436073,
+              "tip_m": -0.18718576004726176,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.24132809258677915,
+              "floating": 5,
+              "max_float_m": 0.07515486601953732,
+              "tip_m": -0.17732145532257876,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.28106874056142267,
+              "floating": 6,
+              "max_float_m": 0.16262781275009636,
+              "tip_m": -0.17594253336859628,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.2540578014811231,
+              "floating": 5,
+              "max_float_m": 0.07267848910414408,
+              "tip_m": -0.18286388049864138,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.2383499028567839,
+              "floating": 5,
+              "max_float_m": 0.08736182127018097,
+              "tip_m": -0.1769727464343864,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.26215467000291226,
+              "floating": 5,
+              "max_float_m": 0.051700632326628304,
+              "tip_m": -0.17483801238240507,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-14"
+      },
+      {
+        "age_parameter": 0.7775000000000001,
+        "collision": {
+          "aabb_pairs": 7393,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 38,
+          "max_float_m": 0.17155120522070125,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.2576385668826511,
+              "floating": 5,
+              "max_float_m": 0.06819713315293746,
+              "tip_m": -0.18389994198791157,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.24093377631518414,
+              "floating": 6,
+              "max_float_m": 0.08758288633723782,
+              "tip_m": -0.18733899113108832,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.2504782352112763,
+              "floating": 5,
+              "max_float_m": 0.08140004494403805,
+              "tip_m": -0.1808270556321027,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.2923376233059715,
+              "floating": 6,
+              "max_float_m": 0.17155120522070125,
+              "tip_m": -0.1799158768383495,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.26287931571832646,
+              "floating": 5,
+              "max_float_m": 0.0797292929312478,
+              "tip_m": -0.18484943601348602,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.24759429764866897,
+              "floating": 6,
+              "max_float_m": 0.0938322107854992,
+              "tip_m": -0.18063558536183177,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.27187546568550774,
+              "floating": 5,
+              "max_float_m": 0.05717927663987023,
+              "tip_m": -0.17869856493289013,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-14"
+      },
+      {
+        "age_parameter": 0.807,
+        "collision": {
+          "aabb_pairs": 7464,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 38,
+          "max_float_m": 0.1804769105874673,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.2663803680819353,
+              "floating": 5,
+              "max_float_m": 0.07475917448838999,
+              "tip_m": -0.18628408078547046,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.24862207610088707,
+              "floating": 6,
+              "max_float_m": 0.09512567906100415,
+              "tip_m": -0.18749073208231445,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.25963138833452715,
+              "floating": 5,
+              "max_float_m": 0.08764815835300635,
+              "tip_m": -0.18433309109387927,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.30360891644899096,
+              "floating": 6,
+              "max_float_m": 0.1804769105874673,
+              "tip_m": -0.18388461599832864,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.2717047347295656,
+              "floating": 5,
+              "max_float_m": 0.0867838812311323,
+              "tip_m": -0.1868343737056583,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.25684155761756167,
+              "floating": 6,
+              "max_float_m": 0.10030533927472586,
+              "tip_m": -0.1842943473132705,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.2815991643914229,
+              "floating": 5,
+              "max_float_m": 0.06266073854249482,
+              "tip_m": -0.18255579062586363,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-15"
+      },
+      {
+        "age_parameter": 0.8335,
+        "collision": {
+          "aabb_pairs": 7506,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 38,
+          "max_float_m": 0.18751818350400504,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.27240573190908984,
+              "floating": 5,
+              "max_float_m": 0.08053339269280543,
+              "tip_m": -0.186569324416583,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.25448892831079634,
+              "floating": 6,
+              "max_float_m": 0.10101017310118977,
+              "tip_m": -0.1874912542797673,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.2660896160994286,
+              "floating": 5,
+              "max_float_m": 0.09300000933817688,
+              "tip_m": -0.18568696603617202,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.3116828458530979,
+              "floating": 6,
+              "max_float_m": 0.18751818350400504,
+              "tip_m": -0.18566865943207403,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.27777252694072624,
+              "floating": 5,
+              "max_float_m": 0.09278255491639653,
+              "tip_m": -0.1869172314295783,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.2633700181171841,
+              "floating": 6,
+              "max_float_m": 0.10576400472789461,
+              "tip_m": -0.18574025845126763,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.2883825115416802,
+              "floating": 5,
+              "max_float_m": 0.06757994928424939,
+              "tip_m": -0.18424623248368718,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-15"
+      },
+      {
+        "age_parameter": 0.86,
+        "collision": {
+          "aabb_pairs": 7581,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 40,
+          "max_float_m": 0.19456041467879345,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.2784323228158525,
+              "floating": 5,
+              "max_float_m": 0.08630874641297387,
+              "tip_m": -0.18685413580106697,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.26035692008011885,
+              "floating": 6,
+              "max_float_m": 0.10689566486152945,
+              "tip_m": -0.18749113192314085,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.27254900500623164,
+              "floating": 5,
+              "max_float_m": 0.09835295003372736,
+              "tip_m": -0.18704113252065271,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.3197577651590798,
+              "floating": 7,
+              "max_float_m": 0.19456041467879345,
+              "tip_m": -0.18745143457668495,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.2838416961205609,
+              "floating": 6,
+              "max_float_m": 0.0987825504403227,
+              "tip_m": -0.1870000671542195,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.26989961604968854,
+              "floating": 6,
+              "max_float_m": 0.11122376512977351,
+              "tip_m": -0.1871850838451989,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.29516698494966154,
+              "floating": 5,
+              "max_float_m": 0.07250019423297831,
+              "tip_m": -0.1859357601804256,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-16"
+      },
+      {
+        "age_parameter": 0.883,
+        "collision": {
+          "aabb_pairs": 7647,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 41,
+          "max_float_m": 0.19966965956817084,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.28258937171521786,
+              "floating": 5,
+              "max_float_m": 0.09047144397495054,
+              "tip_m": -0.18685502743181,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.2644908825676019,
+              "floating": 6,
+              "max_float_m": 0.11104624499127932,
+              "tip_m": -0.1874914327161041,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.2767186190793656,
+              "floating": 6,
+              "max_float_m": 0.10248893852766072,
+              "tip_m": -0.187085918951025,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.32495793601029116,
+              "floating": 7,
+              "max_float_m": 0.19966965956817084,
+              "tip_m": -0.18763409520377147,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.2880686842696444,
+              "floating": 6,
+              "max_float_m": 0.10301389202692345,
+              "tip_m": -0.18699980338144379,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.2741168858470184,
+              "floating": 6,
+              "max_float_m": 0.11540759910199028,
+              "tip_m": -0.1872425893018792,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.29940813571548797,
+              "floating": 5,
+              "max_float_m": 0.07655875372376403,
+              "tip_m": -0.18608288853007796,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-16"
+      },
+      {
+        "age_parameter": 0.906,
+        "collision": {
+          "aabb_pairs": 7701,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 41,
+          "max_float_m": 0.20477920495588592,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.2867468574277366,
+              "floating": 5,
+              "max_float_m": 0.09463457838958467,
+              "tip_m": -0.1868557880489519,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.2686253284786449,
+              "floating": 6,
+              "max_float_m": 0.11519722978061232,
+              "tip_m": -0.18749149400408321,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.28088857821576674,
+              "floating": 6,
+              "max_float_m": 0.10662526052352678,
+              "tip_m": -0.18713073328319244,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.33015840556701315,
+              "floating": 7,
+              "max_float_m": 0.20477920495588592,
+              "tip_m": -0.1878165843447697,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.2922962261397164,
+              "floating": 6,
+              "max_float_m": 0.1072457577985306,
+              "tip_m": -0.1869995376454506,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.2783345377491841,
+              "floating": 6,
+              "max_float_m": 0.119591772759748,
+              "tip_m": -0.18729992383477478,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.3036496056862992,
+              "floating": 5,
+              "max_float_m": 0.08066120835925014,
+              "tip_m": -0.1862298588270171,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-17"
+      },
+      {
+        "age_parameter": 0.9305,
+        "collision": {
+          "aabb_pairs": 7756,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 42,
+          "max_float_m": 0.20828815236857487,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.2895942297055587,
+              "floating": 6,
+              "max_float_m": 0.09748641365407065,
+              "tip_m": -0.1868563657986555,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.27145673500845313,
+              "floating": 6,
+              "max_float_m": 0.11804134978369651,
+              "tip_m": -0.18749168334248267,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.28373251253768766,
+              "floating": 6,
+              "max_float_m": 0.10947126679973394,
+              "tip_m": -0.1871310608572545,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.3336550397947729,
+              "floating": 7,
+              "max_float_m": 0.20828815236857487,
+              "tip_m": -0.18781657360661738,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.2951922788328503,
+              "floating": 6,
+              "max_float_m": 0.11014519217177321,
+              "tip_m": -0.18699936131836062,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.2812085151559043,
+              "floating": 6,
+              "max_float_m": 0.12247298648353527,
+              "tip_m": -0.18729989336507677,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.30650290726216767,
+              "floating": 5,
+              "max_float_m": 0.08352704430508048,
+              "tip_m": -0.1862297081278259,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-17"
+      },
+      {
+        "age_parameter": 0.955,
+        "collision": {
+          "aabb_pairs": 7778,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 43,
+          "max_float_m": 0.21179721266329798,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.29244184016309444,
+              "floating": 6,
+              "max_float_m": 0.10033844820735233,
+              "tip_m": -0.186856887085315,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.2742883449175334,
+              "floating": 6,
+              "max_float_m": 0.12088564753544376,
+              "tip_m": -0.18749175981349878,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.2865765988040052,
+              "floating": 6,
+              "max_float_m": 0.1123174239829382,
+              "tip_m": -0.18713139120665717,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.337151784703046,
+              "floating": 7,
+              "max_float_m": 0.21179721266329798,
+              "tip_m": -0.1878165064002181,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.2980885790352991,
+              "floating": 6,
+              "max_float_m": 0.11304485733807795,
+              "tip_m": -0.18699917333868513,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.28408263154916935,
+              "floating": 6,
+              "max_float_m": 0.12535434569312623,
+              "tip_m": -0.18729979139974404,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.30935632839325816,
+              "floating": 6,
+              "max_float_m": 0.08639301016245306,
+              "tip_m": -0.1862295201431758,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-18"
+      },
+      {
+        "age_parameter": 0.9775,
+        "collision": {
+          "aabb_pairs": 7814,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 43,
+          "max_float_m": 0.21289086328121337,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.29332926479710086,
+              "floating": 6,
+              "max_float_m": 0.10122733292776792,
+              "tip_m": -0.18685706093847848,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.27517071068618504,
+              "floating": 6,
+              "max_float_m": 0.12177218761326379,
+              "tip_m": -0.1874917882616123,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.28746293037428966,
+              "floating": 6,
+              "max_float_m": 0.11320443953581606,
+              "tip_m": -0.18713148979269215,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.33824148129879056,
+              "floating": 7,
+              "max_float_m": 0.21289086328121337,
+              "tip_m": -0.1878165080877151,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.29899123396890126,
+              "floating": 6,
+              "max_float_m": 0.11394865177234025,
+              "tip_m": -0.18699912010548164,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.2849783300084374,
+              "floating": 6,
+              "max_float_m": 0.1262524285445338,
+              "tip_m": -0.18729976723405495,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.31024547926030616,
+              "floating": 6,
+              "max_float_m": 0.08728631244211654,
+              "tip_m": -0.18622947085527414,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "mid-18"
+      },
+      {
+        "age_parameter": 1.0,
+        "collision": {
+          "aabb_pairs": 7820,
+          "role_pairs": {},
+          "transverse_triangle_pairs": 0,
+          "witnesses": []
+        },
+        "grades": {
+          "floating": 43,
+          "max_float_m": 0.21398452634759424,
+          "root_rows": [
+            {
+              "axis": 1,
+              "crest_m": 0.29421670970538494,
+              "floating": 6,
+              "max_float_m": 0.10211623629050683,
+              "tip_m": -0.18685721576204709,
+              "visible": 7
+            },
+            {
+              "axis": 2,
+              "crest_m": 0.276053066439666,
+              "floating": 6,
+              "max_float_m": 0.12265873742786496,
+              "tip_m": -0.18749182109097443,
+              "visible": 7
+            },
+            {
+              "axis": 3,
+              "crest_m": 0.2883492465951512,
+              "floating": 6,
+              "max_float_m": 0.11409146932987921,
+              "tip_m": -0.1871315891743898,
+              "visible": 7
+            },
+            {
+              "axis": 4,
+              "crest_m": 0.33933119155989633,
+              "floating": 7,
+              "max_float_m": 0.21398452634759424,
+              "tip_m": -0.1878164894235206,
+              "visible": 7
+            },
+            {
+              "axis": 5,
+              "crest_m": 0.29989394247547346,
+              "floating": 6,
+              "max_float_m": 0.11485247607423277,
+              "tip_m": -0.1869990820760955,
+              "visible": 7
+            },
+            {
+              "axis": 6,
+              "crest_m": 0.2858740451396641,
+              "floating": 6,
+              "max_float_m": 0.12715051908082237,
+              "tip_m": -0.1872997362702141,
+              "visible": 7
+            },
+            {
+              "axis": 7,
+              "crest_m": 0.3111346447036844,
+              "floating": 6,
+              "max_float_m": 0.08817961979238313,
+              "tip_m": -0.18622941623365902,
+              "visible": 7
+            }
+          ]
+        },
+        "sample": "key-19"
+      }
+    ]
+  },
+  "scope": "Actual source key/linear midpoint transverse local triangle and grade tests; coplanar tangencies and other geometry not certified. No Blender or optical claim.",
+  "source_sha256": "da1d9cd76dab85053fa06b97471511786b0c6ab7771cecf6d4c9f2a4b2d960bd",
+  "species": "ginkgo",
+  "stock_source_sha256": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67"
+}
