@@ -1,0 +1,135 @@
+{
+  "species": "jac",
+  "owner_axis": 1,
+  "source_case": "separate_crest_and_cap_source",
+  "source_input_sha256": "dcff01b8a1c3f716c5799bcf56c41de760956f52467df519e9ac25d4f00c64ed",
+  "candidate_new_only_float32_sha256": "c8738fd861247ad21615796b2f71b488b08195a3196d52dab47e8fc202457525",
+  "source_terrain_sha256": "b7f990f6f12a238de26e41ed4e2d59b9a95fa7883f81292a1084762fa604c352",
+  "exact_source_ground_fans_candidate_rectangle_triangle_counts": [
+    17,
+    15
+  ],
+  "source_half_date_range": [
+    220.0,
+    840.0
+  ],
+  "source_half_dates_processed": 7,
+  "source_half_dates_requested": 1241,
+  "source_actual_old_56_vertices_and_clock_retained": true,
+  "exact_source_body_closed_candidate_topology": 250,
+  "earliest_full_new_body_grade_upper_m": -0.009603664399377569,
+  "existing_four_socket_vertices_not_reconstructed": true,
+  "worst_new_body_entire_terminal_cap_grade_upper_m": -0.009086484937932276,
+  "worst_preserved_unbroken_longitudinal_edge_grade_clearance_m": -0.009029996244302799,
+  "actual_max_rounded_body_crest_above_grade_m": -0.008963423477268837,
+  "first_actual_exposed_date": null,
+  "exposed_dates": 0,
+  "source_new_body_min_triangle_double_area_m2": 8.897257029648951e-14,
+  "old_body_narrow_comparisons": 6029,
+  "new_body_narrow_comparisons": 27158,
+  "old_body_SAT_contacts": 0,
+  "new_body_SAT_contacts": 38,
+  "physical_body_and_terrain_gate_pass": false,
+  "failures": [
+    {
+      "frame": 220.0,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 0,
+      "old_contact_count": 0,
+      "rounded_contact_count": 7
+    },
+    {
+      "frame": 220.0,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 1,
+      "old_contact_count": 0,
+      "rounded_contact_count": 7
+    },
+    {
+      "frame": 220.5,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 0,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    },
+    {
+      "frame": 220.5,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 1,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    },
+    {
+      "frame": 221.0,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 0,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    },
+    {
+      "frame": 221.0,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 1,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    },
+    {
+      "frame": 221.5,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 0,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    },
+    {
+      "frame": 221.5,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 1,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    },
+    {
+      "frame": 222.0,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 0,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    },
+    {
+      "frame": 222.0,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 1,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    },
+    {
+      "frame": 222.5,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 0,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    },
+    {
+      "frame": 222.5,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 1,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    },
+    {
+      "frame": 223.0,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 0,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    },
+    {
+      "frame": 223.0,
+      "gate": "nonadjacent body self-contact under exact existing SAT tolerance",
+      "fan": 1,
+      "old_contact_count": 0,
+      "rounded_contact_count": 2
+    }
+  ],
+  "old_whole_tree_and_collar_seat_unverified": true,
+  "native_author_held": true
+}

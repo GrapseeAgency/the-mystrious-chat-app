@@ -1,0 +1,36 @@
+{
+  "scope": "Actual physical V1 hold retained, distinct V2 source active topology uses exact old 8-sided body f220\u2013244.5 and native-visible 16-sided body only starting exact f245 with both bodies buried. Old 56 source points, source clock, existing genuine collar remain exact; old 143 parent positions unavailable and not reconstructed. Jac root1 crest full 1241 half dates PASS exact terrain/self source only, 4,431,983 SAT comparisons zero contacts; 12 Jac new-only pair combinations continuously separated, other cases now queued. Native whole root/branch/organ/optic acceptance held.",
+  "parent_readable_manifest_sha256": "8cd125a20da134c80e4239f755f920afc2ae646e3da79d8f5ae7f9288d8d1e9a",
+  "source_members": [
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/verify_recovered_curved_section_physical_coverage_v1.py",
+      "bytes": 10722,
+      "sha256": "77489172a32fa49490b6e82a460fe72b6afd2e30a9906a5cd192dead6e6c6d7f"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/ACTUAL-JAC-ROOT1-CREST-PHYSICAL-v1.json",
+      "bytes": 4248,
+      "sha256": "7e22427e5437a3f48817d437799d509ee72a28ace1efc4c2d977e173cc66fe55"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/ACTUAL-CONTINUOUS-NEW-PAIR-SEPARATION-v1.json",
+      "bytes": 3227,
+      "sha256": "46f2024ac1b928aafcf2038b643cfbc22c3c29836f11ba54039b226837733363"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/verify_recovered_curved_section_hidden_resolution_switch_v2.py",
+      "bytes": 6519,
+      "sha256": "34c0db84fbb0fbf305396d3b7ce2c9bbfba80f15fd63931968b49c89351189e2"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v2-source/jac-root1-separate_crest_and_cap_source.json",
+      "bytes": 2617,
+      "sha256": "9e1ba08ea860d956611960f46fb10994d3762a64b1b044f2dfa29660d18438ee"
+    }
+  ],
+  "held_v1_true_contacts": 38,
+  "source_all_12_jac_new_only_pair_cases_pass": true,
+  "actual_jac_root1_crest_1241_half_dates_pass": true,
+  "old_parent_missing": true,
+  "native_author_held": true
+}

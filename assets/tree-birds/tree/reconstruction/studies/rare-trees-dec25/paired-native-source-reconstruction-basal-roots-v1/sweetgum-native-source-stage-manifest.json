@@ -1,0 +1,70 @@
+{
+  "actual_source_adult_gate_sha256": "04c88419ed25c3d063aa9b8fa1b01dd0deba52bad0af1ad5c97a920a0bfcbeb9",
+  "actual_source_lifecycle_gate_sha256": "b54e63198f4b21943db837cfee8efa762e951448f68c3281a08d4295f3073d72",
+  "candidate_source_sha256": "f1cbf956abc7b5de86c64159af77c5259f5b1e0487bf658109695de205ee4cd8",
+  "files": {
+    "author_rare_tree.py": {
+      "bytes": 28695,
+      "sha256": "72597e34212ed83c461657e3b42ed9ffe150d524f39ccbf6e679ef504d78144c"
+    },
+    "botanical_geometry.py": {
+      "bytes": 19121,
+      "sha256": "f8a2cccd8f3057bb600c48934014ccfccf306254149ea4a5575ce2bb68e58dcf"
+    },
+    "botanical_nodes.py": {
+      "bytes": 8002,
+      "sha256": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937"
+    },
+    "botanical_presets.py": {
+      "bytes": 5283,
+      "sha256": "857d9d0ba8be609e428f0e7b53b145c8c76be55ffea6fd9bd1e078d9d45e2748"
+    },
+    "grounded_bark.py": {
+      "bytes": 9902,
+      "sha256": "7e8cb59282257299da83ac7bde98e584d997e09fcb89720c506ec68f00f4407b"
+    },
+    "paired_root_r4_curvilinear_grain.py": {
+      "bytes": 13321,
+      "sha256": "f39342d52b52463b57912994b6886e8fa8e5911d385e089de8953e0d21c6e001"
+    },
+    "r7_native_bark_stratified_atlas_v2.py": {
+      "bytes": 14258,
+      "sha256": "2ba468821ccd4c138297e653c7eb8951b6c7800241ae7b0b44f8cd9f166e5227"
+    },
+    "reconstructed_bark_assembly.py": {
+      "bytes": 5894,
+      "sha256": "310fec6aabfa97c5f3961ed61ff407bb7d1b40f20ce7a449734347901fadfff2"
+    },
+    "reconstructed_cambial_geometry.py": {
+      "bytes": 22389,
+      "sha256": "f1cbf956abc7b5de86c64159af77c5259f5b1e0487bf658109695de205ee4cd8"
+    },
+    "reconstructed_source_cache.py": {
+      "bytes": 10766,
+      "sha256": "0ea00ed0ec3066d2689a3162b82da05c5bf5456df2ba4f25549ed2b73c310ca6"
+    }
+  },
+  "previous_metric_bark_sources": {
+    "grounded_bark.py": [
+      "grounded-cambial-pair-v52-v41-source/grounded_bark.py",
+      "3165cb306535a35afc29c6e187a5b6a5f30b97caf7527ca63d391de99efdf3bc"
+    ],
+    "paired_root_r4_curvilinear_grain.py": [
+      "paired-r4-curvilinear-root-source-study/paired_root_r4_curvilinear_grain.py",
+      "de4b8c7cfd11d447a7f191e2b49c8fab4eb7e90be580963c23e906e12b2e6191"
+    ],
+    "r7_native_bark_stratified_atlas_v2.py": [
+      "paired-native-r7-living-stratified-bark-source-study/r7_native_bark_stratified_atlas_v2.py",
+      "2ba468821ccd4c138297e653c7eb8951b6c7800241ae7b0b44f8cd9f166e5227"
+    ]
+  },
+  "schema": "anuxeve.sweetgum.rooted-reconstruction-v1.native-source-stage",
+  "scope": "Fresh derivation of native author source, no native invocation or acceptance.",
+  "stock_source_sha256": {
+    "author_rare_tree.py": "59ad1e8897685c020f8b39c54d7f86feae2d74509f81fd1c18c6961aa36a25d5",
+    "botanical_geometry.py": "f8a2cccd8f3057bb600c48934014ccfccf306254149ea4a5575ce2bb68e58dcf",
+    "botanical_nodes.py": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937",
+    "botanical_presets.py": "857d9d0ba8be609e428f0e7b53b145c8c76be55ffea6fd9bd1e078d9d45e2748",
+    "cambial_geometry.py": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67"
+  }
+}

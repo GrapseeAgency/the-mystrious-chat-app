@@ -1,0 +1,125 @@
+{
+  "scope": "New body only. Entire source-key intervals via separating convex endpoint AABB; original parent/collar wood excluded.",
+  "pairs": [
+    {
+      "jac_owner_pair": [
+        1,
+        2
+      ],
+      "case": "original",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.18222835659980774,
+      "all_new_body_intervals_continuously_separated": true
+    },
+    {
+      "jac_owner_pair": [
+        1,
+        5
+      ],
+      "case": "original",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.556594505906105,
+      "all_new_body_intervals_continuously_separated": true
+    },
+    {
+      "jac_owner_pair": [
+        1,
+        6
+      ],
+      "case": "original",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.40466929599642754,
+      "all_new_body_intervals_continuously_separated": true
+    },
+    {
+      "jac_owner_pair": [
+        2,
+        5
+      ],
+      "case": "original",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.70152947306633,
+      "all_new_body_intervals_continuously_separated": true
+    },
+    {
+      "jac_owner_pair": [
+        2,
+        6
+      ],
+      "case": "original",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.6842092275619507,
+      "all_new_body_intervals_continuously_separated": true
+    },
+    {
+      "jac_owner_pair": [
+        5,
+        6
+      ],
+      "case": "original",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.4433510899543762,
+      "all_new_body_intervals_continuously_separated": true
+    },
+    {
+      "jac_owner_pair": [
+        1,
+        2
+      ],
+      "case": "separate_crest_and_cap_source",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.1705360859632492,
+      "all_new_body_intervals_continuously_separated": true
+    },
+    {
+      "jac_owner_pair": [
+        1,
+        5
+      ],
+      "case": "separate_crest_and_cap_source",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.5513592660427094,
+      "all_new_body_intervals_continuously_separated": true
+    },
+    {
+      "jac_owner_pair": [
+        1,
+        6
+      ],
+      "case": "separate_crest_and_cap_source",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.4043601490557194,
+      "all_new_body_intervals_continuously_separated": true
+    },
+    {
+      "jac_owner_pair": [
+        2,
+        5
+      ],
+      "case": "separate_crest_and_cap_source",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.70152947306633,
+      "all_new_body_intervals_continuously_separated": true
+    },
+    {
+      "jac_owner_pair": [
+        2,
+        6
+      ],
+      "case": "separate_crest_and_cap_source",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.6838484406471252,
+      "all_new_body_intervals_continuously_separated": true
+    },
+    {
+      "jac_owner_pair": [
+        5,
+        6
+      ],
+      "case": "separate_crest_and_cap_source",
+      "interval_count": 43,
+      "smallest_strict_axis_separation_m": 0.4398147761821747,
+      "all_new_body_intervals_continuously_separated": true
+    }
+  ]
+}
