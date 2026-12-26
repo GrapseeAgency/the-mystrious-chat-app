@@ -1,0 +1,511 @@
+{
+  "actual_17762_driver_inventory_20_exact_path_substitutions_only_and_old_26_legacy_hidden": true,
+  "actual_48_peel_shape_hashes": [
+    "3b75c62a0aa52d82c1fee9139384c50966ef1f5307acb67169dc3a2691b03cf6",
+    "a4e203a4a7078ca1ff581710851d422be7a6f017ed182dcf001721af258abdf2",
+    "8ce432e568926a5b81febd6e3fe4ad6c1002809033cd9ec90684ae13e84e3ef7",
+    "a45da1969ac756f0c62ab3c032125058e7927c47e8346744a58bbfba1455822d",
+    "5719bfd96f686c44ba4304eea8b5963802fdfe2fe453253ca7f31b3611e1dd34",
+    "a55a94c1849fc53fc839689062ffe6d9d025b6522ebe5de302c8e2b64b323c67",
+    "6b9a4c44a054b754672ab959422c211d1a0d737b27ada0488cc00e369a8aa070",
+    "caebdda7556f09a3a1883e629562f2f3c5dfc034b264ec7fdf7e61d179018c82",
+    "c972f1376dfa48e0bea1835225fa22242b0f9abb7b603e7e841214a33b4d9712",
+    "f811be523aac7bd3b04f1c9c0ffb045a9da8620d40180262c5a17a670ebe8443",
+    "f9c72b12722597e8a45475109e198a8792c473c74a32363fd02fa9a304680952",
+    "e779cc9159fb3c9fa9447af78b259a876d1bd6b757e8f9a46e5f2773b1d7dfc4",
+    "2735bcb101897ed0a8c0b314582acf8775f7e76fb3c3b8a287132ae131342612",
+    "689c548254731458e03f39cc585882a85f501df3788be0fa1dfe537fdafe939c",
+    "f4d0f53313d709279c78587fab46313b3b0aff9c222ebbbb94fe40805a0a0104",
+    "15e816b17cfadc962d71761c4d83a8ca39804af85505eb4994bb9517ec814bab",
+    "46a7aca66b3515e0da3704a49a0eb34f157c3873476d369be7e343e6e3e63cdc",
+    "88e2651eb60d537e824f786ab5d1967c7847f73c3775c70c94b8c6e6c99d4f02",
+    "6d5368355cdbc771a7ce30170074eba90f4f38fb6f923ea733ab4ea8106818f3",
+    "19607e4e0d31c9d2523da3f5ecc8c4e839bf0ced889377c9c94521145dbe2c9d",
+    "6c19adaac02b2fc490785a231a6cbcca0ec826745036a14cb619d96e97918d1b",
+    "87a9fcc197ad720b72d445e823780865022423e1b32237468d55f83c042ac147",
+    "896a1c11459f031dd7288ff7bcc5d0fb59ada1c17ae3aab3fb39b3d4c884b344",
+    "1c42aa9b2db65cbf9baaacea194815f64eb3845375231eff3fc2c9677565976d",
+    "8fe844c72ab5cf07ac1001d85ecae69a6ecdfd14a63039cbee405ed25d596b78",
+    "62a399e269321c1975b36110da17615905abbed73682c8cfd77bbacc1a28d39f",
+    "fb96b9c26adc2499f7dae63608d00c9bb74382123efe59b125379f739bae91ca",
+    "94ea110e83a3d97ba158df2127d0afefd6192a919aa7e9d335c05e07cf85105a",
+    "df2e5450f3d4f934a22861cd5c4285283698b7923ab505c4a4a4905fe002fd65",
+    "9008bb272d4cc49c2dd4938c3a0f30b06bdf634855700306d0dc0ece634b1655",
+    "fb2568085424b6b7a1266d0500020c174e9aa86b0d44bfb2c9d0a9133862e077",
+    "0efba417ea53e1f0016ff461e56884eef5b37a367804b71bb4e93783cc09639f",
+    "3ef87efa5effe6d63a90fa4622ea16b3b751dd9b5e3d975fe8dfdca5d55a3004",
+    "a5f174ab2ba12c7605820a20c541f4ae69ab623c29a6cba3184ef16edbacebaa",
+    "14ebfb9a566187465bb565a1dc8c7ad6ddd5b436f057ab0857d6f20559a65789",
+    "861b8e9ff6ad07c1bd5feb84c00dba2a5321d245fcd4b517c161981188eaab19",
+    "59a0f9fd798760360aeccbb521e1e920d737dd29c901dc6581594df19fc3607c",
+    "0f84bafcc1f397dfe48d8dff8366342c5de973eb0ae6f3af9e8558d282e1f45f",
+    "7c5636047378e9172d268d16d8c1f2f54faba2982b6dda4b94c068bb2f6564b0",
+    "7f725786bf38ec4987af62ccc3b6beef30412f7460c5d2f3964507d2929b3f6d",
+    "4439d717f3ae68d5fa12a8210badb5d74b5c9632accabfb4fef3d08c3c67ea9b",
+    "118b016d89bb99b96c980daa3a8a4990b65d382f6a97bd030af8257909ca36f7",
+    "70488cd35abba98b71c98542461db072b15beb4438f0487214e30b78b04e5bb1",
+    "1d51eb1240a952e8fcd24e993e5bbab4e82f7cfeffcb39d8518e7e28a202b4b5",
+    "9d0fabeda0eb23db046a692c09f483329304679f5121899ea66afbaa27535568",
+    "fbe8b6f5dd697cacf5504efd2d5ac83f102058f62724e3a1963cb84d3740c25b",
+    "41e6b959f58843fa0c4cf765a81ff788c5c165c00efcfcec6eddd97821dbed98",
+    "03613eed83d420a40454490fdffb211ca7e4fbd70b9d792c61b3c011157d82c8"
+  ],
+  "actual_all_20_native_scars_world_and_geometry_exact_after_restore": true,
+  "actual_all_6416_world_basis_parent_rows_exact_after_restore": true,
+  "actual_all_9_pair_dates_passed": true,
+  "actual_artistic_visual_acceptance": false,
+  "actual_final_production_film": false,
+  "actual_known_derived_matrix_local_row_count": 92,
+  "actual_native_restored_row_digest_sha256": "0b036c5c9cbaf388b0b0a571b1794d3c3f70c5c5c73050ad575527912721e330",
+  "actual_native_root_shape_sha256": "48f7fc170bd38336186fbcf0f5d1dc3ad2ea121da828782703f690280695c37c",
+  "actual_per_date_measurements": [
+    {
+      "actual_6396_unchanged_old_world_rows": true,
+      "actual_all_6416_world_rows": 6416,
+      "actual_dormant_scar_geometry_empty_count": 20,
+      "actual_live_scar_count": 0,
+      "actual_mature_root_crest_m": -1.0,
+      "actual_max_parent_product_gap": 0.0,
+      "actual_native_20_scar_geometry_and_parent_conditions_exact": true,
+      "actual_new_date_proof_sha256": "9637db80bd9f8c42a9ca0ba8ed7a29bdb723b2b2bfbf72fed06e531594a9ce3f",
+      "actual_old_reference_sha256": "af50b4d1ef1a0076c9187cbf0c68d91b03116b8c89067ae0fef6d3e62ecb638c",
+      "actual_root_tip_highest_m": -0.012628711760044098,
+      "actual_visible_peel_ids": [],
+      "age_years": 2.799999952316284,
+      "frame": 43,
+      "local_day": 100.0
+    },
+    {
+      "actual_6396_unchanged_old_world_rows": true,
+      "actual_all_6416_world_rows": 6416,
+      "actual_dormant_scar_geometry_empty_count": 20,
+      "actual_live_scar_count": 0,
+      "actual_mature_root_crest_m": -1.0,
+      "actual_max_parent_product_gap": 0.0,
+      "actual_native_20_scar_geometry_and_parent_conditions_exact": true,
+      "actual_new_date_proof_sha256": "0728622caf267d4a99107ef0636757a5e8b36b463fc6c2b87ca57c481b7d61db",
+      "actual_old_reference_sha256": "38f429c67cd451bb75aff06a874d1bb7365cb753e4e7eac5e77189cb6a085568",
+      "actual_root_tip_highest_m": -0.013313930481672287,
+      "actual_visible_peel_ids": [],
+      "age_years": 5.300000190734863,
+      "frame": 85,
+      "local_day": 100.0
+    },
+    {
+      "actual_6396_unchanged_old_world_rows": true,
+      "actual_all_6416_world_rows": 6416,
+      "actual_dormant_scar_geometry_empty_count": 0,
+      "actual_live_scar_count": 20,
+      "actual_mature_root_crest_m": 0.20281243324279785,
+      "actual_max_parent_product_gap": 0.0,
+      "actual_native_20_scar_geometry_and_parent_conditions_exact": true,
+      "actual_new_date_proof_sha256": "1279ac1d344f6c112c75736614e889d02e76547182ea63e2353c519b1273f3ad",
+      "actual_old_reference_sha256": "0236da0a1508efb840bb136c5939cdfae4cd535802f3c2a1488d2a5cc2d57120",
+      "actual_root_tip_highest_m": -0.06649041175842285,
+      "actual_visible_peel_ids": [
+        3,
+        4,
+        5,
+        10,
+        16,
+        28,
+        32,
+        37
+      ],
+      "age_years": 27.5,
+      "frame": 241,
+      "local_day": 100.03807067871094
+    },
+    {
+      "actual_6396_unchanged_old_world_rows": true,
+      "actual_all_6416_world_rows": 6416,
+      "actual_dormant_scar_geometry_empty_count": 0,
+      "actual_live_scar_count": 20,
+      "actual_mature_root_crest_m": 0.20352965593338013,
+      "actual_max_parent_product_gap": 0.0,
+      "actual_native_20_scar_geometry_and_parent_conditions_exact": true,
+      "actual_new_date_proof_sha256": "693c203115169bea893ddd005a227de1decb80c1cca6c0bf2640e5b7dd076d08",
+      "actual_old_reference_sha256": "92da8939f92665e13004d951bc4c61eb61654e1cb8e2da2b91e69651a21404e5",
+      "actual_root_tip_highest_m": -0.06577372923493385,
+      "actual_visible_peel_ids": [
+        3,
+        4,
+        5,
+        10,
+        16,
+        24,
+        28,
+        32,
+        35,
+        37
+      ],
+      "age_years": 27.5,
+      "frame": 261,
+      "local_day": 103.96784210205078
+    },
+    {
+      "actual_6396_unchanged_old_world_rows": true,
+      "actual_all_6416_world_rows": 6416,
+      "actual_dormant_scar_geometry_empty_count": 0,
+      "actual_live_scar_count": 20,
+      "actual_mature_root_crest_m": 0.20259779691696167,
+      "actual_max_parent_product_gap": 0.0,
+      "actual_native_20_scar_geometry_and_parent_conditions_exact": true,
+      "actual_new_date_proof_sha256": "afc59556c9c74979b587e37c7fe07f78aa466824b3d904e9874f51795d43880d",
+      "actual_old_reference_sha256": "bae8f8b87367fa9a594eeb5e140ccbc33b4f77b7f75d0d1cfcddd2b30d4a7768",
+      "actual_root_tip_highest_m": -0.06675386428833008,
+      "actual_visible_peel_ids": [
+        0,
+        13,
+        17,
+        20,
+        21,
+        30,
+        31,
+        39,
+        47
+      ],
+      "age_years": 27.5,
+      "frame": 423,
+      "local_day": 203.0
+    },
+    {
+      "actual_6396_unchanged_old_world_rows": true,
+      "actual_all_6416_world_rows": 6416,
+      "actual_dormant_scar_geometry_empty_count": 0,
+      "actual_live_scar_count": 20,
+      "actual_mature_root_crest_m": 0.20213539898395538,
+      "actual_max_parent_product_gap": 0.0,
+      "actual_native_20_scar_geometry_and_parent_conditions_exact": true,
+      "actual_new_date_proof_sha256": "3c5f337531b7108eaf40e40bb31fe6335811fdb98ecedd2e1264cc8f5806a538",
+      "actual_old_reference_sha256": "732accc4b3d8aa11fecd7be126b3fcb1975a635e4071b585054261fdd154f8e9",
+      "actual_root_tip_highest_m": -0.06628058850765228,
+      "actual_visible_peel_ids": [
+        12,
+        13,
+        14,
+        29,
+        34,
+        41,
+        42
+      ],
+      "age_years": 27.5,
+      "frame": 506,
+      "local_day": 253.0
+    },
+    {
+      "actual_6396_unchanged_old_world_rows": true,
+      "actual_all_6416_world_rows": 6416,
+      "actual_dormant_scar_geometry_empty_count": 0,
+      "actual_live_scar_count": 20,
+      "actual_mature_root_crest_m": 0.2023961991071701,
+      "actual_max_parent_product_gap": 0.0,
+      "actual_native_20_scar_geometry_and_parent_conditions_exact": true,
+      "actual_new_date_proof_sha256": "cb09d28d2a212dc036b67fb5f453203558d4fb0d84badbdd5e6855b8e924363b",
+      "actual_old_reference_sha256": "ef82e99a3ca0e9528e82774759bff88ec47c914c014bd9263b8ea3b3adb7d0a4",
+      "actual_root_tip_highest_m": -0.06643937528133392,
+      "actual_visible_peel_ids": [
+        11,
+        19,
+        22,
+        26,
+        27,
+        34,
+        36,
+        41,
+        43,
+        45,
+        46
+      ],
+      "age_years": 27.5,
+      "frame": 593,
+      "local_day": 307.0
+    },
+    {
+      "actual_6396_unchanged_old_world_rows": true,
+      "actual_all_6416_world_rows": 6416,
+      "actual_dormant_scar_geometry_empty_count": 0,
+      "actual_live_scar_count": 20,
+      "actual_mature_root_crest_m": 0.20278871059417725,
+      "actual_max_parent_product_gap": 0.0,
+      "actual_native_20_scar_geometry_and_parent_conditions_exact": true,
+      "actual_new_date_proof_sha256": "ae7c4299971113f7dfddf3994a7e112241849e23f8be496b361389034516cf84",
+      "actual_old_reference_sha256": "40e2bb7e7058acbaf03bf7769a1f48655f4c421528fc3e8236a7e149fff8b58a",
+      "actual_root_tip_highest_m": -0.06664659082889557,
+      "actual_visible_peel_ids": [
+        1,
+        6,
+        15,
+        19,
+        26,
+        43
+      ],
+      "age_years": 27.5,
+      "frame": 672,
+      "local_day": 357.0
+    },
+    {
+      "actual_6396_unchanged_old_world_rows": true,
+      "actual_all_6416_world_rows": 6416,
+      "actual_dormant_scar_geometry_empty_count": 0,
+      "actual_live_scar_count": 20,
+      "actual_mature_root_crest_m": 0.20304594933986664,
+      "actual_max_parent_product_gap": 0.0,
+      "actual_native_20_scar_geometry_and_parent_conditions_exact": true,
+      "actual_new_date_proof_sha256": "cf0fead6a441ac83159bc543cee04236ff273f2440ed7c636d6c3653b9f069e8",
+      "actual_old_reference_sha256": "9abee2452f4f39455a6d40c114e66ffd0cecc72e203260933f42d305f2bb445f",
+      "actual_root_tip_highest_m": -0.06632024794816971,
+      "actual_visible_peel_ids": [
+        1,
+        6,
+        7,
+        8,
+        15,
+        19,
+        26
+      ],
+      "age_years": 27.5,
+      "frame": 696,
+      "local_day": 365.0
+    }
+  ],
+  "actual_persistent_source_original_mesh_group_action_exact": true,
+  "actual_previous_known_nonpersisted_derived_matrix_local_rows": [
+    "Alive axis 0006 \u00b7 leader",
+    "Alive axis 0119 \u00b7 square leafy shoot",
+    "Alive axis 0120 \u00b7 square leafy shoot",
+    "Alive axis 0121 \u00b7 square leafy shoot",
+    "Alive axis 0122 \u00b7 square leafy shoot",
+    "Alive axis 0123 \u00b7 square leafy shoot",
+    "Alive axis 0137 \u00b7 square leafy shoot",
+    "Alive axis 0138 \u00b7 square leafy shoot",
+    "Alive axis 0139 \u00b7 square leafy shoot",
+    "Alive axis 0140 \u00b7 square leafy shoot",
+    "Alive axis 0141 \u00b7 square leafy shoot",
+    "Alive axis 0149 \u00b7 square leafy shoot",
+    "Alive axis 0150 \u00b7 square leafy shoot",
+    "Alive axis 0151 \u00b7 square leafy shoot",
+    "Alive axis 0152 \u00b7 square leafy shoot",
+    "Alive axis 0153 \u00b7 square leafy shoot",
+    "Alive axis 0154 \u00b7 lateral scaffold",
+    "Alive axis 0167 \u00b7 square leafy shoot",
+    "Alive axis 0168 \u00b7 square leafy shoot",
+    "Alive axis 0169 \u00b7 square leafy shoot",
+    "Alive axis 0170 \u00b7 square leafy shoot",
+    "Alive axis 0171 \u00b7 square leafy shoot",
+    "Alive axis 0172 \u00b7 lateral scaffold",
+    "Alive axis 0179 \u00b7 square leafy shoot",
+    "Alive axis 0180 \u00b7 square leafy shoot",
+    "Alive axis 0181 \u00b7 square leafy shoot",
+    "Alive axis 0182 \u00b7 square leafy shoot",
+    "Alive axis 0183 \u00b7 square leafy shoot",
+    "Alive axis 0184 \u00b7 lateral scaffold",
+    "Alive axis 0197 \u00b7 square leafy shoot",
+    "Alive axis 0198 \u00b7 square leafy shoot",
+    "Alive axis 0199 \u00b7 square leafy shoot",
+    "Alive axis 0200 \u00b7 square leafy shoot",
+    "Alive axis 0201 \u00b7 square leafy shoot",
+    "Alive axis 0202 \u00b7 lateral scaffold",
+    "Alive axis 0214 \u00b7 lateral scaffold",
+    "Alive axis 0232 \u00b7 lateral scaffold",
+    "Native organs on 0113",
+    "Native organs on 0114",
+    "Native organs on 0115",
+    "Native organs on 0116",
+    "Native organs on 0117",
+    "Native organs on 0118",
+    "Native organs on 0131",
+    "Native organs on 0132",
+    "Native organs on 0133",
+    "Native organs on 0134",
+    "Native organs on 0135",
+    "Native organs on 0136",
+    "Native organs on 0143",
+    "Native organs on 0144",
+    "Native organs on 0145",
+    "Native organs on 0146",
+    "Native organs on 0147",
+    "Native organs on 0148",
+    "Native organs on 0161",
+    "Native organs on 0162",
+    "Native organs on 0163",
+    "Native organs on 0164",
+    "Native organs on 0165",
+    "Native organs on 0166",
+    "Native organs on 0178",
+    "Native organs on 0196",
+    "Wood 0005 \u00b7 leader",
+    "Wood 0113 \u00b7 square leafy shoot",
+    "Wood 0114 \u00b7 square leafy shoot",
+    "Wood 0115 \u00b7 square leafy shoot",
+    "Wood 0116 \u00b7 square leafy shoot",
+    "Wood 0117 \u00b7 square leafy shoot",
+    "Wood 0118 \u00b7 lateral scaffold",
+    "Wood 0131 \u00b7 square leafy shoot",
+    "Wood 0132 \u00b7 square leafy shoot",
+    "Wood 0133 \u00b7 square leafy shoot",
+    "Wood 0134 \u00b7 square leafy shoot",
+    "Wood 0135 \u00b7 square leafy shoot",
+    "Wood 0136 \u00b7 lateral scaffold",
+    "Wood 0143 \u00b7 square leafy shoot",
+    "Wood 0144 \u00b7 square leafy shoot",
+    "Wood 0145 \u00b7 square leafy shoot",
+    "Wood 0146 \u00b7 square leafy shoot",
+    "Wood 0147 \u00b7 square leafy shoot",
+    "Wood 0161 \u00b7 square leafy shoot",
+    "Wood 0162 \u00b7 square leafy shoot",
+    "Wood 0163 \u00b7 square leafy shoot",
+    "Wood 0164 \u00b7 square leafy shoot",
+    "Wood 0165 \u00b7 square leafy shoot",
+    "Wood scar 0178 \u00b7 retained shoulder",
+    "Wood scar 0196 \u00b7 retained shoulder",
+    "Wood seamless proximal support 0148",
+    "Wood seamless proximal support 0166",
+    "Wood seamless proximal support 0178",
+    "Wood seamless proximal support 0196"
+  ],
+  "actual_source_proof_receipts": [
+    {
+      "path": "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f043/proof.json",
+      "sha256": "5eaf51508e36f2ae875602327e1cc590794ceea127a575efb3a9e72e32697d44"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/reference-043/proof.json",
+      "sha256": "af50b4d1ef1a0076c9187cbf0c68d91b03116b8c89067ae0fef6d3e62ecb638c"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/date-043/proof.json",
+      "sha256": "9637db80bd9f8c42a9ca0ba8ed7a29bdb723b2b2bfbf72fed06e531594a9ce3f"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f085/proof.json",
+      "sha256": "41a3876a8dda6a8a534b2b38ab290bb97fa7ed3f61a0032b77762b9279480793"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/reference-085/proof.json",
+      "sha256": "38f429c67cd451bb75aff06a874d1bb7365cb753e4e7eac5e77189cb6a085568"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/date-085/proof.json",
+      "sha256": "0728622caf267d4a99107ef0636757a5e8b36b463fc6c2b87ca57c481b7d61db"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f241/proof.json",
+      "sha256": "28152f32d810f9fab5da05891f71c8b61825bc3130bef7948f6bb7fec30db9ea"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/reference-241/proof.json",
+      "sha256": "0236da0a1508efb840bb136c5939cdfae4cd535802f3c2a1488d2a5cc2d57120"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/date-241/proof.json",
+      "sha256": "1279ac1d344f6c112c75736614e889d02e76547182ea63e2353c519b1273f3ad"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f261/proof.json",
+      "sha256": "c3e7abad15e7a25941a0a19413be4f53dd5275718b949effaec0debf08a661fc"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/reference-261/proof.json",
+      "sha256": "92da8939f92665e13004d951bc4c61eb61654e1cb8e2da2b91e69651a21404e5"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/date-261/proof.json",
+      "sha256": "693c203115169bea893ddd005a227de1decb80c1cca6c0bf2640e5b7dd076d08"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f423/proof.json",
+      "sha256": "bd6c3af5310ba7f48e0387287982f9cd410c20bb8d05ad2662849faee9a26cf5"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/reference-423/proof.json",
+      "sha256": "bae8f8b87367fa9a594eeb5e140ccbc33b4f77b7f75d0d1cfcddd2b30d4a7768"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/date-423/proof.json",
+      "sha256": "afc59556c9c74979b587e37c7fe07f78aa466824b3d904e9874f51795d43880d"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f506/proof.json",
+      "sha256": "b936ed4a3590aa67ef8987d5db9d979c6d11e25058e4cdc3ef6a783fd450eb5b"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/reference-506/proof.json",
+      "sha256": "732accc4b3d8aa11fecd7be126b3fcb1975a635e4071b585054261fdd154f8e9"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/date-506/proof.json",
+      "sha256": "3c5f337531b7108eaf40e40bb31fe6335811fdb98ecedd2e1264cc8f5806a538"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f593/proof.json",
+      "sha256": "daeb9bee12c2f499f571bbe612d0ec6c98e46217aa41000457161554a2108caa"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/reference-593/proof.json",
+      "sha256": "ef82e99a3ca0e9528e82774759bff88ec47c914c014bd9263b8ea3b3adb7d0a4"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/date-593/proof.json",
+      "sha256": "cb09d28d2a212dc036b67fb5f453203558d4fb0d84badbdd5e6855b8e924363b"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f672/proof.json",
+      "sha256": "c33d04c635f8da0946e636bc159a932051379cc4461193ac5fb302b8e07db9b9"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/reference-672/proof.json",
+      "sha256": "40e2bb7e7058acbaf03bf7769a1f48655f4c421528fc3e8236a7e149fff8b58a"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/date-672/proof.json",
+      "sha256": "ae7c4299971113f7dfddf3994a7e112241849e23f8be496b361389034516cf84"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f696/proof.json",
+      "sha256": "840775a9fc888d8b727d05b53676442c2301eea9251456ca6eafeac9b6665f14"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/reference-696/proof.json",
+      "sha256": "9abee2452f4f39455a6d40c114e66ffd0cecc72e203260933f42d305f2bb445f"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/date-696/proof.json",
+      "sha256": "cf0fead6a441ac83159bc543cee04236ff273f2440ed7c636d6c3653b9f069e8"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/author-proof.json",
+      "sha256": "0a992caee31afb64c323bd67cbc9228dbef39e358e5b170e29d47b7c6eedc443"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/baseline/proof.json",
+      "sha256": "8f034f3606fc3a939786edc26ffeeabb3a83f56fb576b9575097317dfcded3bf"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/static/proof.json",
+      "sha256": "408358323f4c579b741d9a1793546d7b40c47dd1f9d6ff12b7e9f20b1367d603"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/acceptance-inputs.json",
+      "sha256": "a1e00229ddeb0220c8a566160601c5a19fd0c3c4608bb8903460a16d6398347b"
+    },
+    {
+      "path": "rainbow-eucalyptus/native-e61-scar-continuity/restore/proof.json",
+      "sha256": "16d6b07d3e56f6aeeea51e198afdd5bc66829371b1b23d1799f57fa8243e45f4"
+    }
+  ],
+  "actual_two_native_packed_bark_atlas_hashes": [
+    "1bdca16ed96f4ad26803cf75f308909eceedb41dba5cc7206169ea1774efd1ab",
+    "7a835f77563e0679490bf6b07b02d706cf60a42fdbc5cdc1d80bc47cae79fc54"
+  ],
+  "baseline_sha256": "8f034f3606fc3a939786edc26ffeeabb3a83f56fb576b9575097317dfcded3bf",
+  "derived_matrix_local_disclosure": "These previously catalogued dormant rows concern runtime derived/nonpersisted matrix_local only. All 6416 evaluated world/basis/parent state and persistent source transforms matched exactly, without a hidden-world exception.",
+  "final_native_restore_sha256": "16d6b07d3e56f6aeeea51e198afdd5bc66829371b1b23d1799f57fa8243e45f4",
+  "final_native_source_acceptance": true,
+  "native_author_sha256": "0a992caee31afb64c323bd67cbc9228dbef39e358e5b170e29d47b7c6eedc443",
+  "native_source_bytes": 23860227,
+  "native_source_sha256": "62af37814ede928acc8842643393a4dd380d3d18b8f184b8883071fd015fc262",
+  "retained_original_held_E6_sha256": "98c7c5ba537bc327183b8c3a075ce9b50cf2c94168c73083fe80e94f58d9fe3d",
+  "scope": "Exact actual E6.1 independent native source/geometry/parent/world continuity across all nine chronology dates and complete restore. New optical artwork and production film not accepted here.",
+  "static_sha256": "408358323f4c579b741d9a1793546d7b40c47dd1f9d6ff12b7e9f20b1367d603"
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Actual known locally neutral V248 Camellia source, prior actual V24731 f180 matched image. Future stock actual observed SHA and exact guard SHA required before rendering. One genuine same-camera frame, no prior source edits, unchanged 420s CPU OIDN optical supervisor and all original physical source proof. No native launched here.",
+  "prior_camera_signature": "19c9c313a9b2e81d609067cdad9996b6b7005df16d6cca3aa4624366624d9d96",
+  "actual_prior_local_optic_receipt_sha256": "9f611610cff5988e50df677907559c898ef5eeb78206df1002f5e618db3c9216",
+  "actual_prior_local_optic_png_sha256": "961b3b3fbaae03deabd239e50daf00b620b2811404da1133efb46a4129b3b0bd",
+  "actual_known_new_neutral_local_source_sha256": "41e311496bd821c4c3242a96f7fdef67cf10d58d40f708b47c80360544dc0128",
+  "future_observed_stock_sha_and_guard_required": true,
+  "source_files": [
+    {
+      "path": "render_v248_camellia_exact_whole_young_f180.py",
+      "bytes": 20486,
+      "sha256": "5b9b79011e082332d4b49dc22d64b409cffb0a1426df0f147195d47e4dc48b6c"
+    },
+    {
+      "path": "guard_v248_camellia_exact_f180.py",
+      "bytes": 15280,
+      "sha256": "5a9454503bb62af9e95e46242b7780678fda4ffab595b8aec8c594abec8e441c"
+    }
+  ]
+}

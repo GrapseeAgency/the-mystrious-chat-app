@@ -1,0 +1,138 @@
+{
+  "archive": {
+    "metadata_safe_per_slot_zip_max_bytes": 8000000
+  },
+  "code": {
+    "archive_e61_matched.py": "c924c6382223ded0b5b81333af94d1d3cc22ea23ac14cf510cc100c636201c49",
+    "bind_after_full_acceptance.py": "5c27373dd8836e9e324b85d0906fa8db1619063f9e29f8fb4e438070dfc2d56d",
+    "guarded_e61_matched.sh": "490af1cc6621cf5854b9edd9795e2a17d5d611b14c7e56a87ffc85b175c9ceef",
+    "render_e61_matched.py": "1cdf46ae7a39486a63c4f2d3b2f077233b8e08d44a63655fa59dea4081802530"
+  },
+  "guard": {
+    "lock_wait_seconds": 260,
+    "max_virtual_bytes": 7516192768,
+    "min_disk_bytes": 4000000000,
+    "minimum_host_memavailable_kib": 4900000,
+    "no_retry": true,
+    "one_shot_only": true,
+    "threads": 2,
+    "wall_seconds_per_slot": 120
+  },
+  "kind": "eucalyptus",
+  "official_runtime": {
+    "binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "build_hash": "32f5fdce0a0a",
+    "oidn": {
+      "lib/libOpenImageDenoise.so.2.3.0": "008de166cfbaa56740891569fb61b22c8561aa8ff2ef9ec603647b54e13c2be8",
+      "lib/libOpenImageDenoise_core.so.2.3.0": "09b308ca836ffc8dfc8500cc72702d147ed161da587ac6934c7dff94f5d1db64",
+      "lib/libOpenImageDenoise_device_cpu.so.2.3.0": "5ef78fa226bddb5c961f345cea7581aaa53807e4c7dbad9950dcd30e57a28d3c"
+    },
+    "version": "4.3.2"
+  },
+  "output_root": "rainbow-eucalyptus/native-structural-scout-e61-matched-v1",
+  "provenance": {
+    "e5-structural-scout-v1/visual-plan.json": "d71b037d37e725e49cae800f9eec8e6a1f4c0a882f14aca3032e43dbcae587f0",
+    "e6-saved-source-composable-v1/e6_saved_source_composable.py": "4cf67d0cd895a71d0b9fdac14bb5aee2c64e10bb91270dad0f04e650fc8aed29",
+    "e6-saved-source-reopen-v1/e6_transform_authority.py": "2c448f0f3f04eb98181ead54ddda7f814bcc27fb6fdebc882f5f9345e83e895d",
+    "eucalyptus-d-grounded-film-first-v1/safe_native_png.py": "62540db74358b35f309fe482b312f3aabd97227b8ca94632120982a4f6dc9941",
+    "eucalyptus-e2-structural-scout-portable-v2/structural_close_framing_portable.py": "bd636bc8dc12916bcdd62019162728bdc0271cd308f24ba50338922bb94a8a43",
+    "eucalyptus-e6-structural-v1/e6-pure-expected.json": "e71dc2d276a36a4ddebf4b046f4e148520d2cebd1d4ba07de84ec9edc0bd6b57",
+    "eucalyptus-e6-structural-v1/e6_author_cached_legacy.py": "76d958b2ce33a6a13dbe26cf4447160cc63d8fb463e268f578f15ea08676d47b",
+    "eucalyptus-e6-structural-v1/e6_material.py": "b3d45030e79f04ecec57a241835e026b5f99fdb8797db7e095d2ef6bff6aae5d",
+    "eucalyptus-e6-structural-v1/e6_original_driver_ledger.py": "56c2949f0c74ab2dfa41541831076981e383d33922c4147a28ca1ae323809d57",
+    "eucalyptus-e6-structural-v1/e6_surface.py": "1c0a71dde01eb9a5883c18f928455b4354173fdfafe3550b7369ebe3e41c5675",
+    "eucalyptus-e61-matched-optical-v1/SOURCE_INPUTS.sha256": "1397f426da3f5ce32fb8ee5349f138fdcb9ee48e469428e6a1c2405356283e24",
+    "eucalyptus-e61-scar-continuity-v1/e61_scar_continuity.py": "8ef6c40c2b88666d7122bba7d481fa3becd51f7daf5e5949b51e6606b8cd9b31",
+    "no_network_official_blender_432_exec.py": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd",
+    "rainbow-eucalyptus/e5-pure-expectations/source-expectations.json": "c5bf44ec968d6eda1025ce8beecaa9335754597ed9cc00e2e084c50a6b089c49",
+    "rainbow-eucalyptus/e6-native-expectations/cache-receipt.json": "a777ea63e34158ad3b12c4f2037126299d07eab3cf491af8dd0b86e96f22b09d",
+    "rainbow-eucalyptus/e6-native-expectations/phase-neighbor.raw": "7a835f77563e0679490bf6b07b02d706cf60a42fdbc5cdc1d80bc47cae79fc54",
+    "rainbow-eucalyptus/e6-native-expectations/phase-primary.raw": "1bdca16ed96f4ad26803cf75f308909eceedb41dba5cc7206169ea1774efd1ab",
+    "rainbow-eucalyptus/e6-native-expectations/rind-curls.f32": "14e954ce0c246cf95ad47370c963d5c732a654073a1a3e441447365f85535a92",
+    "rainbow-eucalyptus/e6-native-expectations/root-full.f32": "48f7fc170bd38336186fbcf0f5d1dc3ad2ea121da828782703f690280695c37c",
+    "rainbow-eucalyptus/native-author-guarded-e6-cache-legacy-v1/author-proof.json": "9c2734d0fb9e8033f9c05df8ead9996ed364f37f8cb92f558ddb3c55a4ab8e38",
+    "rainbow-eucalyptus/native-driver-diagnostic-e5-for-e6/driver-proof.json": "2a35e2cc20752fad14362f2bc825cb50168bad4ffdf6353c9e8894c293de4814",
+    "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f043/proof.json": "5eaf51508e36f2ae875602327e1cc590794ceea127a575efb3a9e72e32697d44",
+    "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f085/proof.json": "41a3876a8dda6a8a534b2b38ab290bb97fa7ed3f61a0032b77762b9279480793",
+    "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f241/proof.json": "28152f32d810f9fab5da05891f71c8b61825bc3130bef7948f6bb7fec30db9ea",
+    "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f261/proof.json": "c3e7abad15e7a25941a0a19413be4f53dd5275718b949effaec0debf08a661fc",
+    "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f423/proof.json": "bd6c3af5310ba7f48e0387287982f9cd410c20bb8d05ad2662849faee9a26cf5",
+    "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f506/proof.json": "b936ed4a3590aa67ef8987d5db9d979c6d11e25058e4cdc3ef6a783fd450eb5b",
+    "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f593/proof.json": "daeb9bee12c2f499f571bbe612d0ec6c98e46217aa41000457161554a2108caa",
+    "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f672/proof.json": "c33d04c635f8da0946e636bc159a932051379cc4461193ac5fb302b8e07db9b9",
+    "rainbow-eucalyptus/native-e6-per-date-reopen-v1/f696/proof.json": "840775a9fc888d8b727d05b53676442c2301eea9251456ca6eafeac9b6665f14",
+    "rainbow-eucalyptus/native-e6-reopen-composable-v1/static/proof.json": "f79eb9c055cfef746a17f3a61eab34c40737f090a7b51e3bf763edc399ff80c6",
+    "rainbow-eucalyptus/native-e61-scar-continuity/Rainbow-Eucalyptus-Native-E6-1.blend": "62af37814ede928acc8842643393a4dd380d3d18b8f184b8883071fd015fc262",
+    "rainbow-eucalyptus/native-e61-scar-continuity/acceptance-inputs.json": "a1e00229ddeb0220c8a566160601c5a19fd0c3c4608bb8903460a16d6398347b",
+    "rainbow-eucalyptus/native-e61-scar-continuity/author-proof.json": "0a992caee31afb64c323bd67cbc9228dbef39e358e5b170e29d47b7c6eedc443",
+    "rainbow-eucalyptus/native-e61-scar-continuity/baseline/proof.json": "8f034f3606fc3a939786edc26ffeeabb3a83f56fb576b9575097317dfcded3bf",
+    "rainbow-eucalyptus/native-e61-scar-continuity/date-043/proof.json": "9637db80bd9f8c42a9ca0ba8ed7a29bdb723b2b2bfbf72fed06e531594a9ce3f",
+    "rainbow-eucalyptus/native-e61-scar-continuity/date-085/proof.json": "0728622caf267d4a99107ef0636757a5e8b36b463fc6c2b87ca57c481b7d61db",
+    "rainbow-eucalyptus/native-e61-scar-continuity/date-241/proof.json": "1279ac1d344f6c112c75736614e889d02e76547182ea63e2353c519b1273f3ad",
+    "rainbow-eucalyptus/native-e61-scar-continuity/date-261/proof.json": "693c203115169bea893ddd005a227de1decb80c1cca6c0bf2640e5b7dd076d08",
+    "rainbow-eucalyptus/native-e61-scar-continuity/date-423/proof.json": "afc59556c9c74979b587e37c7fe07f78aa466824b3d904e9874f51795d43880d",
+    "rainbow-eucalyptus/native-e61-scar-continuity/date-506/proof.json": "3c5f337531b7108eaf40e40bb31fe6335811fdb98ecedd2e1264cc8f5806a538",
+    "rainbow-eucalyptus/native-e61-scar-continuity/date-593/proof.json": "cb09d28d2a212dc036b67fb5f453203558d4fb0d84badbdd5e6855b8e924363b",
+    "rainbow-eucalyptus/native-e61-scar-continuity/date-672/proof.json": "ae7c4299971113f7dfddf3994a7e112241849e23f8be496b361389034516cf84",
+    "rainbow-eucalyptus/native-e61-scar-continuity/date-696/proof.json": "cf0fead6a441ac83159bc543cee04236ff273f2440ed7c636d6c3653b9f069e8",
+    "rainbow-eucalyptus/native-e61-scar-continuity/reference-043/proof.json": "af50b4d1ef1a0076c9187cbf0c68d91b03116b8c89067ae0fef6d3e62ecb638c",
+    "rainbow-eucalyptus/native-e61-scar-continuity/reference-085/proof.json": "38f429c67cd451bb75aff06a874d1bb7365cb753e4e7eac5e77189cb6a085568",
+    "rainbow-eucalyptus/native-e61-scar-continuity/reference-241/proof.json": "0236da0a1508efb840bb136c5939cdfae4cd535802f3c2a1488d2a5cc2d57120",
+    "rainbow-eucalyptus/native-e61-scar-continuity/reference-261/proof.json": "92da8939f92665e13004d951bc4c61eb61654e1cb8e2da2b91e69651a21404e5",
+    "rainbow-eucalyptus/native-e61-scar-continuity/reference-423/proof.json": "bae8f8b87367fa9a594eeb5e140ccbc33b4f77b7f75d0d1cfcddd2b30d4a7768",
+    "rainbow-eucalyptus/native-e61-scar-continuity/reference-506/proof.json": "732accc4b3d8aa11fecd7be126b3fcb1975a635e4071b585054261fdd154f8e9",
+    "rainbow-eucalyptus/native-e61-scar-continuity/reference-593/proof.json": "ef82e99a3ca0e9528e82774759bff88ec47c914c014bd9263b8ea3b3adb7d0a4",
+    "rainbow-eucalyptus/native-e61-scar-continuity/reference-672/proof.json": "40e2bb7e7058acbaf03bf7769a1f48655f4c421528fc3e8236a7e149fff8b58a",
+    "rainbow-eucalyptus/native-e61-scar-continuity/reference-696/proof.json": "9abee2452f4f39455a6d40c114e66ffd0cecc72e203260933f42d305f2bb445f",
+    "rainbow-eucalyptus/native-e61-scar-continuity/restore/proof.json": "16d6b07d3e56f6aeeea51e198afdd5bc66829371b1b23d1799f57fa8243e45f4",
+    "rainbow-eucalyptus/native-e61-scar-continuity/static/proof.json": "408358323f4c579b741d9a1793546d7b40c47dd1f9d6ff12b7e9f20b1367d603",
+    "rainbow-eucalyptus/native-reopen-clean-e5/reopen-clean.json": "927aa80e220e41436c8d9836c9ba1ffa8679e3a51a3eed53adc381552866d83d",
+    "rainbow-eucalyptus/native-structural-scout-e2-portable-v2/bark-root-before/native-exposures.jsonl": "d1f52c93be5698743c74ba34027f71bfa7c8f93b01113f3bf97677029ea8c0bb",
+    "rainbow-eucalyptus/native-structural-scout-e5/matched-bark-root-f261/matched-bark-root-f261-f0261.png": "14aa5c54b5079082fbcc402696c0c315b50f3188db269f95541b5db78191dd1a",
+    "rainbow-eucalyptus/native-structural-scout-e5/matched-bark-root-f261/native-exposures.jsonl": "2a1d246c8d2c0c68a650344f8b8f8db00ab372a2b0230427a86d6338af4f4f08",
+    "rainbow-eucalyptus/native-structural-scout-e5/matched-bark-root-f261/safe-archive/archive-receipt.json": "ea6724d11df4dbb210dbe345598cc855fd150c9d13548e29316f29672c9f9ff9",
+    "rainbow-eucalyptus/revision-e5/checks/wood-genome-final.json": "bbadb64bd5dcd12f289a2624b7f1fee22ec36cee4524b970d56779abe18beecb"
+  },
+  "scope": "Exactly one new actual E6.1 matched f261 lower-bole/root/peeling optic after complete stock acceptance. Exact earlier camera, native raster/quality and original immutable E6.1 source. No source changes or art acceptance claim.",
+  "settings": {
+    "denoising": "OPENIMAGEDENOISE CPU",
+    "native_seed": 579,
+    "samples": 16,
+    "scout_exposure_ev": 0.95,
+    "source_exposure_ev": 0.4,
+    "source_geometry_material_lights_and_clocks_untouched": true,
+    "source_look": "AgX - Medium High Contrast",
+    "source_raster": [
+      540,
+      1040,
+      100
+    ],
+    "source_timeline": [
+      1,
+      696,
+      24
+    ],
+    "source_view_transform": "AgX"
+  },
+  "shots": {
+    "matched-bark-root-f261": {
+      "frame": 261,
+      "height": 832,
+      "priority": 1,
+      "width": 432
+    }
+  },
+  "source": {
+    "author": "rainbow-eucalyptus/native-e61-scar-continuity/author-proof.json",
+    "date261": "rainbow-eucalyptus/native-e61-scar-continuity/date-261/proof.json",
+    "e2_reference_receipt": "rainbow-eucalyptus/native-structural-scout-e2-portable-v2/bark-root-before/native-exposures.jsonl",
+    "e5_reference_receipt": "rainbow-eucalyptus/native-structural-scout-e5/matched-bark-root-f261/native-exposures.jsonl",
+    "independent_reopen": "rainbow-eucalyptus/native-e61-scar-continuity/restore/proof.json",
+    "native_bytes": 23860227,
+    "native_path": "rainbow-eucalyptus/native-e61-scar-continuity/Rainbow-Eucalyptus-Native-E6-1.blend",
+    "native_sha256": "62af37814ede928acc8842643393a4dd380d3d18b8f184b8883071fd015fc262",
+    "old_E6_author": "rainbow-eucalyptus/native-author-guarded-e6-cache-legacy-v1/author-proof.json",
+    "old_E6_static": "rainbow-eucalyptus/native-e6-reopen-composable-v1/static/proof.json",
+    "static": "rainbow-eucalyptus/native-e61-scar-continuity/static/proof.json"
+  }
+}

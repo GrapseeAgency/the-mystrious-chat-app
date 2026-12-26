@@ -1,0 +1,656 @@
+{
+  "actual_3306_old_mount_pose_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+  "actual_mature_wood_pose_sha256": "84084f90485105a615f52e93f9d3847364f9d13960407e12142ed4882264ce5b",
+  "actual_maximum_triangle_enclosing_radius_m": 0.3310797181944046,
+  "actual_native_prototype_dimensions": [
+    564,
+    1559,
+    998,
+    2994
+  ],
+  "actual_native_prototype_nearest_origin_unit_distance": 0.0051162452436983585,
+  "actual_native_prototype_nearest_origin_unit_position": [
+    -5.337610894154746e-19,
+    0.00469616986811161,
+    0.002030258998274803
+  ],
+  "actual_original_prototype_nearest_origin_vertex": 0,
+  "actual_source_adult_distance_summary": {
+    "actual_count_exceeding_own_leaf_prototype_nearest_origin_plus3mm": 0,
+    "actual_counts_above_m": {
+      "0.001": 1060,
+      "0.003": 2,
+      "0.006": 0,
+      "0.01": 0,
+      "0.015": 0,
+      "0.02": 0,
+      "0.03": 0,
+      "0.04": 0,
+      "0.05": 0
+    },
+    "actual_surface_distance_percentile_m": {
+      "0": 7.876965509836018e-09,
+      "10": 2.1973257394649253e-05,
+      "100": 0.0031813541700695495,
+      "25": 0.0002076138725371265,
+      "50": 0.0005416752824188597,
+      "75": 0.001106821153906158,
+      "90": 0.0015699237293374626,
+      "95": 0.0017322718266340445,
+      "99": 0.0018934874257178177
+    },
+    "count": 3304
+  },
+  "actual_triangle_count": 99652,
+  "actual_worst_20_source_mounts": [
+    {
+      "actual_all_possible_nearer_triangles_considered": 100,
+      "actual_exact_source_wood_surface_point_m": [
+        0.48733560352352423,
+        -0.6791618272247786,
+        2.138442363039632
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.0031813541700695495,
+      "actual_nearest_triangle_index": 89338,
+      "actual_old_source_leaf_mount_m": [
+        0.48857876658439636,
+        -0.6802504658699036,
+        2.135723829269409
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.0332139903067963,
+      "actual_original_leaf_size_m": 0.14694644510746002,
+      "actual_source_barycentric": [
+        0.39660979413983666,
+        0.09239094905424165,
+        0.5109992568059217
+      ],
+      "actual_source_native_polygon_id": 44669,
+      "actual_source_triangle_vertex_ids": [
+        50051,
+        50047,
+        50052
+      ],
+      "leaf_index": 1862
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 100,
+      "actual_exact_source_wood_surface_point_m": [
+        0.48733560352352423,
+        -0.6791618272247786,
+        2.138442363039632
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.0031813541700695495,
+      "actual_nearest_triangle_index": 89338,
+      "actual_old_source_leaf_mount_m": [
+        0.48857876658439636,
+        -0.6802504658699036,
+        2.135723829269409
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.0332139903067963,
+      "actual_original_leaf_size_m": 0.1490948349237442,
+      "actual_source_barycentric": [
+        0.39660979413983666,
+        0.09239094905424165,
+        0.5109992568059217
+      ],
+      "actual_source_native_polygon_id": 44669,
+      "actual_source_triangle_vertex_ids": [
+        50051,
+        50047,
+        50052
+      ],
+      "leaf_index": 1863
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 61,
+      "actual_exact_source_wood_surface_point_m": [
+        -1.3560643989041092,
+        0.01776010458016924,
+        1.2431061943767512
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.002800046751835571,
+      "actual_nearest_triangle_index": 88994,
+      "actual_old_source_leaf_mount_m": [
+        -1.3563605546951294,
+        0.01777445711195469,
+        1.245890498161316
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.016933656207431615,
+      "actual_original_leaf_size_m": 0.14587226510047913,
+      "actual_source_barycentric": [
+        0.2664633610212124,
+        0.002056142819902836,
+        0.7314804961588848
+      ],
+      "actual_source_native_polygon_id": 44497,
+      "actual_source_triangle_vertex_ids": [
+        49849,
+        49850,
+        49855
+      ],
+      "leaf_index": 668
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 61,
+      "actual_exact_source_wood_surface_point_m": [
+        -1.3560643989041092,
+        0.01776010458016924,
+        1.2431061943767512
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.002800046751835571,
+      "actual_nearest_triangle_index": 88994,
+      "actual_old_source_leaf_mount_m": [
+        -1.3563605546951294,
+        0.01777445711195469,
+        1.245890498161316
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.016933656207431615,
+      "actual_original_leaf_size_m": 0.1480206400156021,
+      "actual_source_barycentric": [
+        0.2664633610212124,
+        0.002056142819902836,
+        0.7314804961588848
+      ],
+      "actual_source_native_polygon_id": 44497,
+      "actual_source_triangle_vertex_ids": [
+        49849,
+        49850,
+        49855
+      ],
+      "leaf_index": 669
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 65,
+      "actual_exact_source_wood_surface_point_m": [
+        -1.4165865290062598,
+        0.011977946290719433,
+        1.2580540080660574
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.0025571178402264494,
+      "actual_nearest_triangle_index": 88815,
+      "actual_old_source_leaf_mount_m": [
+        -1.4168680906295776,
+        0.011968560516834259,
+        1.2605955600738525
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.024861798582380468,
+      "actual_original_leaf_size_m": 0.1501690298318863,
+      "actual_source_barycentric": [
+        0.268600886098044,
+        0.540630931264164,
+        0.19076818263779205
+      ],
+      "actual_source_native_polygon_id": 44407,
+      "actual_source_triangle_vertex_ids": [
+        49744,
+        49750,
+        49749
+      ],
+      "leaf_index": 2358
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 65,
+      "actual_exact_source_wood_surface_point_m": [
+        -1.4165865290062598,
+        0.011977946290719433,
+        1.2580540080660574
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.0025571178402264494,
+      "actual_nearest_triangle_index": 88815,
+      "actual_old_source_leaf_mount_m": [
+        -1.4168680906295776,
+        0.011968560516834259,
+        1.2605955600738525
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.024861798582380468,
+      "actual_original_leaf_size_m": 0.1509999930858612,
+      "actual_source_barycentric": [
+        0.268600886098044,
+        0.540630931264164,
+        0.19076818263779205
+      ],
+      "actual_source_native_polygon_id": 44407,
+      "actual_source_triangle_vertex_ids": [
+        49744,
+        49750,
+        49749
+      ],
+      "leaf_index": 2359
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 35,
+      "actual_exact_source_wood_surface_point_m": [
+        1.4239368854306782,
+        0.10488531126013662,
+        1.4027390717974921
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.002370002278509214,
+      "actual_nearest_triangle_index": 88271,
+      "actual_old_source_leaf_mount_m": [
+        1.4241852760314941,
+        0.10483376681804657,
+        1.4050954580307007
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.023808168059173667,
+      "actual_original_leaf_size_m": 0.12975935637950897,
+      "actual_source_barycentric": [
+        0.26563950299752276,
+        0.0,
+        0.7343604970024773
+      ],
+      "actual_source_native_polygon_id": 44135,
+      "actual_source_triangle_vertex_ids": [
+        49427,
+        49433,
+        49432
+      ],
+      "leaf_index": 1436
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 35,
+      "actual_exact_source_wood_surface_point_m": [
+        1.4239368854306782,
+        0.10488531126013662,
+        1.4027390717974921
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.002370002278509214,
+      "actual_nearest_triangle_index": 88271,
+      "actual_old_source_leaf_mount_m": [
+        1.4241852760314941,
+        0.10483376681804657,
+        1.4050954580307007
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.023808168059173667,
+      "actual_original_leaf_size_m": 0.13190774619579315,
+      "actual_source_barycentric": [
+        0.26563950299752276,
+        0.0,
+        0.7343604970024773
+      ],
+      "actual_source_native_polygon_id": 44135,
+      "actual_source_triangle_vertex_ids": [
+        49427,
+        49433,
+        49432
+      ],
+      "leaf_index": 1437
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 46,
+      "actual_exact_source_wood_surface_point_m": [
+        -1.2667093839796177,
+        0.016574301257766978,
+        1.2354545776503674
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.002369242632502659,
+      "actual_nearest_triangle_index": 88984,
+      "actual_old_source_leaf_mount_m": [
+        -1.2657724618911743,
+        0.016594039276242256,
+        1.2376306056976318
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.018694610866789755,
+      "actual_original_leaf_size_m": 0.13405613601207733,
+      "actual_source_barycentric": [
+        0.3225667711192922,
+        0.07157579101335762,
+        0.6058574378673501
+      ],
+      "actual_source_native_polygon_id": 44492,
+      "actual_source_triangle_vertex_ids": [
+        49844,
+        49845,
+        49850
+      ],
+      "leaf_index": 2912
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 46,
+      "actual_exact_source_wood_surface_point_m": [
+        -1.2667093839796177,
+        0.016574301257766978,
+        1.2354545776503674
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.002369242632502659,
+      "actual_nearest_triangle_index": 88984,
+      "actual_old_source_leaf_mount_m": [
+        -1.2657724618911743,
+        0.016594039276242256,
+        1.2376306056976318
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.018694610866789755,
+      "actual_original_leaf_size_m": 0.13620451092720032,
+      "actual_source_barycentric": [
+        0.3225667711192922,
+        0.07157579101335762,
+        0.6058574378673501
+      ],
+      "actual_source_native_polygon_id": 44492,
+      "actual_source_triangle_vertex_ids": [
+        49844,
+        49845,
+        49850
+      ],
+      "leaf_index": 2913
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 35,
+      "actual_exact_source_wood_surface_point_m": [
+        -1.2920291225725489,
+        -0.3151911748451962,
+        2.454571910601725
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.002056438393615313,
+      "actual_nearest_triangle_index": 90435,
+      "actual_old_source_leaf_mount_m": [
+        -1.2922652959823608,
+        -0.3149890601634979,
+        2.4566047191619873
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.024631956450972613,
+      "actual_original_leaf_size_m": 0.14479807019233704,
+      "actual_source_barycentric": [
+        0.27170089257266394,
+        0.37383705241744286,
+        0.35446205500989325
+      ],
+      "actual_source_native_polygon_id": 45217,
+      "actual_source_triangle_vertex_ids": [
+        50689,
+        50695,
+        50694
+      ],
+      "leaf_index": 2102
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 35,
+      "actual_exact_source_wood_surface_point_m": [
+        -1.2920291225725489,
+        -0.3151911748451962,
+        2.454571910601725
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.002056438393615313,
+      "actual_nearest_triangle_index": 90435,
+      "actual_old_source_leaf_mount_m": [
+        -1.2922652959823608,
+        -0.3149890601634979,
+        2.4566047191619873
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.024631956450972613,
+      "actual_original_leaf_size_m": 0.14694644510746002,
+      "actual_source_barycentric": [
+        0.27170089257266394,
+        0.37383705241744286,
+        0.35446205500989325
+      ],
+      "actual_source_native_polygon_id": 45217,
+      "actual_source_triangle_vertex_ids": [
+        50689,
+        50695,
+        50694
+      ],
+      "leaf_index": 2103
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 35,
+      "actual_exact_source_wood_surface_point_m": [
+        0.2873593818054752,
+        1.3686437975050503,
+        2.3425405627795657
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.0020452854982847962,
+      "actual_nearest_triangle_index": 89894,
+      "actual_old_source_leaf_mount_m": [
+        0.28718236088752747,
+        1.3688585758209229,
+        2.344566822052002
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.02313130960488965,
+      "actual_original_leaf_size_m": 0.12438838928937912,
+      "actual_source_barycentric": [
+        0.2674693379043986,
+        0.0,
+        0.7325306620956014
+      ],
+      "actual_source_native_polygon_id": 44947,
+      "actual_source_triangle_vertex_ids": [
+        50374,
+        50375,
+        50380
+      ],
+      "leaf_index": 1190
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 35,
+      "actual_exact_source_wood_surface_point_m": [
+        0.2873593818054752,
+        1.3686437975050503,
+        2.3425405627795657
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.0020452854982847962,
+      "actual_nearest_triangle_index": 89894,
+      "actual_old_source_leaf_mount_m": [
+        0.28718236088752747,
+        1.3688585758209229,
+        2.344566822052002
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.02313130960488965,
+      "actual_original_leaf_size_m": 0.1265367716550827,
+      "actual_source_barycentric": [
+        0.2674693379043986,
+        0.0,
+        0.7325306620956014
+      ],
+      "actual_source_native_polygon_id": 44947,
+      "actual_source_triangle_vertex_ids": [
+        50374,
+        50375,
+        50380
+      ],
+      "leaf_index": 1191
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 35,
+      "actual_exact_source_wood_surface_point_m": [
+        0.5515683961050796,
+        0.9443364474695957,
+        1.8625139003313416
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.0020226610496935603,
+      "actual_nearest_triangle_index": 88454,
+      "actual_old_source_leaf_mount_m": [
+        0.5514184236526489,
+        0.9446196556091309,
+        1.8645110130310059
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.022844365621055344,
+      "actual_original_leaf_size_m": 0.1254625767469406,
+      "actual_source_barycentric": [
+        0.2653849507598504,
+        0.0,
+        0.7346150492401495
+      ],
+      "actual_source_native_polygon_id": 44227,
+      "actual_source_triangle_vertex_ids": [
+        49534,
+        49535,
+        49540
+      ],
+      "leaf_index": 2714
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 35,
+      "actual_exact_source_wood_surface_point_m": [
+        0.5515683961050796,
+        0.9443364474695957,
+        1.8625139003313416
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.0020226610496935603,
+      "actual_nearest_triangle_index": 88454,
+      "actual_old_source_leaf_mount_m": [
+        0.5514184236526489,
+        0.9446196556091309,
+        1.8645110130310059
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.022844365621055344,
+      "actual_original_leaf_size_m": 0.1276109665632248,
+      "actual_source_barycentric": [
+        0.2653849507598504,
+        0.0,
+        0.7346150492401495
+      ],
+      "actual_source_native_polygon_id": 44227,
+      "actual_source_triangle_vertex_ids": [
+        49534,
+        49535,
+        49540
+      ],
+      "leaf_index": 2715
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 35,
+      "actual_exact_source_wood_surface_point_m": [
+        1.5188196191235843,
+        0.031467615820777686,
+        1.8136491377769695
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.001991151929075275,
+      "actual_nearest_triangle_index": 89531,
+      "actual_old_source_leaf_mount_m": [
+        1.5189943313598633,
+        0.031737059354782104,
+        1.8156142234802246
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.023183169709615873,
+      "actual_original_leaf_size_m": 0.13298194110393524,
+      "actual_source_barycentric": [
+        0.26443542966830347,
+        0.0,
+        0.7355645703316965
+      ],
+      "actual_source_native_polygon_id": 44765,
+      "actual_source_triangle_vertex_ids": [
+        50162,
+        50168,
+        50167
+      ],
+      "leaf_index": 1564
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 35,
+      "actual_exact_source_wood_surface_point_m": [
+        1.5188196191235843,
+        0.031467615820777686,
+        1.8136491377769695
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.001991151929075275,
+      "actual_nearest_triangle_index": 89531,
+      "actual_old_source_leaf_mount_m": [
+        1.5189943313598633,
+        0.031737059354782104,
+        1.8156142234802246
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.023183169709615873,
+      "actual_original_leaf_size_m": 0.13513031601905823,
+      "actual_source_barycentric": [
+        0.26443542966830347,
+        0.0,
+        0.7355645703316965
+      ],
+      "actual_source_native_polygon_id": 44765,
+      "actual_source_triangle_vertex_ids": [
+        50162,
+        50168,
+        50167
+      ],
+      "leaf_index": 1565
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 44,
+      "actual_exact_source_wood_surface_point_m": [
+        0.27913746108030923,
+        -1.2349399024390333,
+        2.7981178203332244
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.0019331040517516287,
+      "actual_nearest_triangle_index": 91498,
+      "actual_old_source_leaf_mount_m": [
+        0.28060391545295715,
+        -1.2355504035949707,
+        2.797016143798828
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.028316496793764974,
+      "actual_original_leaf_size_m": 0.12868516147136688,
+      "actual_source_barycentric": [
+        0.20391815576421168,
+        0.28347551442460456,
+        0.5126063298111837
+      ],
+      "actual_source_native_polygon_id": 45749,
+      "actual_source_triangle_vertex_ids": [
+        51311,
+        51307,
+        51312
+      ],
+      "leaf_index": 2504
+    },
+    {
+      "actual_all_possible_nearer_triangles_considered": 44,
+      "actual_exact_source_wood_surface_point_m": [
+        0.27913746108030923,
+        -1.2349399024390333,
+        2.7981178203332244
+      ],
+      "actual_leaf_early": false,
+      "actual_nearest_closed_wood_surface_distance_m": 0.0019331040517516287,
+      "actual_nearest_triangle_index": 91498,
+      "actual_old_source_leaf_mount_m": [
+        0.28060391545295715,
+        -1.2355504035949707,
+        2.797016143798828
+      ],
+      "actual_old_source_wood_nearest_vertex_m": 0.028316496793764974,
+      "actual_original_leaf_size_m": 0.13083355128765106,
+      "actual_source_barycentric": [
+        0.20391815576421168,
+        0.28347551442460456,
+        0.5126063298111837
+      ],
+      "actual_source_native_polygon_id": 45749,
+      "actual_source_triangle_vertex_ids": [
+        51311,
+        51307,
+        51312
+      ],
+      "leaf_index": 2505
+    }
+  ],
+  "local_all_exact_triangle_correspondences": {
+    "bytes": 2310597,
+    "name": "all-source-seat-distance-records.json",
+    "sha256": "86982f20978521c62ba4484b7898bc12abc962c82361852333440665b3ce607b"
+  },
+  "scope": "Exact immutable V11 stored adult source mount vs closed woody mesh nearest triangles; V12 reuses these same inherited points. Source-only geometric distance, not evaluated wind or final visual proof. Native source seat diagnosis separately required before any remapping.",
+  "source_V11_native_sha256": "e80fac8c82ca68e5a26c05452dd0ce3ab4ff1e6881b419b1c66c23a8264deb54",
+  "source_V11_stock_sha256": "b8cbaca95a32075f175aeda15a3da69cf49b31cd80e9d9ed91801a64f84c6f20",
+  "source_V12_pure_sha256": "c714f385d76b10d0dde1c8fe58ffbd1eef3bbb7f609f0360911f4ec47dea730b"
+}

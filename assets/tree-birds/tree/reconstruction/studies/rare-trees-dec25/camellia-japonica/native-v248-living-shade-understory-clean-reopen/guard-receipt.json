@@ -1,0 +1,48 @@
+{
+  "species": "camellia-japonica",
+  "mode": "reopen",
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 96.905,
+    "peak_rss_kib": 1480932,
+    "min_host_kib": 7969908,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "unchanged_reviewed_supervisor_sha256": "65262eb19bcff8ff65d1217921bf1260f4ce62b8c40bc174e9771c4982009023",
+  "actual_all_original_native_physical_witnesses_identical": true,
+  "actual_original_native_scene_inventory_identical": true,
+  "actual_new_native_shape_key_count": 6,
+  "actual_new_real_ground_blade_count": 8200,
+  "actual_new_native_intermediate_frame": 132,
+  "actual_original_master_sha256": "a5142cfb0a2b79b387f5ef25ce6f35b6f399ea62c770fb795cb2dc8c8e1b680a",
+  "actual_neutral_master_sha256": "41e311496bd821c4c3242a96f7fdef67cf10d58d40f708b47c80360544dc0128",
+  "actual_author_receipt_sha256": "748597f54562970ba3971e32c98464f3bf2644e035ef00ed6f0491d51de97a67",
+  "actual_author_guard_receipt_sha256": "92d7f68dc070d7b4adbcd8c05d9fb42bcadd34f0b97b156866f16b189a572b35",
+  "actual_metadata_receipt_sha256": "b305ec9e17a82e82e262411268cf7df44b706b19c98f5057eec62fe13342e1a8",
+  "actual_prior_stock_master_sha256": "39c27e4a53e2aa0879774c47078cc479b0ef89c277501bd84560a12cb663bccb",
+  "actual_prior_stock_receipt_sha256": "d9604607b4fe861531dc47be9b57b23d380c455b67f85f471f49c0820d606f23",
+  "actual_prior_stock_guard_sha256": "a4d335ea0833b5331fa7ef293fcb3c514ffe069c19ab5c754dc4e2503bc307eb",
+  "source_pins": {
+    "v248_actual_local_custody.py": "13a2365b5c8accf27284995640b3f206b7d95bedf7f20cb43209cab49e473bbd",
+    "neutralize_actual_v248_local.py": "6ff52d0ab31444d87db1a9be857df02554a9747d697593345916ba7efc3e9f43"
+  },
+  "output_files": {
+    "native-reopen-receipt.json": {
+      "bytes": 223153,
+      "sha256": "0a5f8b8918eb4de4fc619838e05c45f25d545ceefc44eeac672ca395150f7981"
+    }
+  },
+  "local_only": true,
+  "remote_readback_verified": false,
+  "scope": "Native local source readback only, no new art/remote/app claim."
+}

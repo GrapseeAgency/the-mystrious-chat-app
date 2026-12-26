@@ -1,0 +1,3973 @@
+{
+  "scope": "Actual local root collar source spatial order of true parent openings / measured original child rings. Native-free read only, no optical/production or new source edits.",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "actual_native_source_sha256": "39c27e4a53e2aa0879774c47078cc479b0ef89c277501bd84560a12cb663bccb",
+      "actual_full_stock_receipt_sha256": "d9604607b4fe861531dc47be9b57b23d380c455b67f85f471f49c0820d606f23",
+      "source_scope": "Current actual accepted V24731 source",
+      "all_source_native_original_geometry_exact": true,
+      "source_root_frames": [
+        {
+          "frame": 1,
+          "root_opening_measured_actual_native_loop_order": [
+            {
+              "root": 1,
+              "actual_original_parent_loop_center_m": [
+                0.002102246828144416,
+                0.0013759211225874424,
+                0.010882446669711499
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.010557942849118263,
+                -0.001243491075001657,
+                -0.024797467049211264
+              ],
+              "actual_second_root_ring_center_m": [
+                0.010558191919699311,
+                -0.001243538958078716,
+                -0.024797562742605805
+              ],
+              "actual_own_root_axis_tangent": [
+                0.918797129686166,
+                -0.17663601047162475,
+                -0.3530036179490668
+              ],
+              "actual_root_first_to_next_center_spacing_m": 2.7108332514469457e-07,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.020826890384822633,
+              "actual_all_corresponding_panel_spans_m": [
+                0.023289578380291852,
+                0.021594549094022322,
+                0.018991647525696397,
+                0.01803119323933522,
+                0.017995924859607812,
+                0.01803174080901401,
+                0.01810897521682415,
+                0.019010980849210806,
+                0.019474740605102684,
+                0.020728184213900613,
+                0.02072793913364168,
+                0.020728655411827526,
+                0.02415359833726635,
+                0.025861428359792105,
+                0.02585602448200209,
+                0.02585640540177263
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.017995924859607812,
+              "actual_min_horizontal_outward_span_m": 0.006610454302920799,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.007204509557198777,
+                0.0007043301586214613
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.018668194864771833,
+                0.018679313846025468
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.018668666293214616,
+                0.018679452489004263
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 2,
+              "actual_original_parent_loop_center_m": [
+                0.004471825514337979,
+                0.003979208297096193,
+                0.02878962014347053
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.009531790914479643,
+                0.008256566303316504,
+                -0.024863735074177384
+              ],
+              "actual_second_root_ring_center_m": [
+                0.009532035503070801,
+                0.008256786735728383,
+                -0.02486377558670938
+              ],
+              "actual_own_root_axis_tangent": [
+                0.7372770740537858,
+                0.6644617514140141,
+                -0.12211919170429199
+              ],
+              "actual_root_first_to_next_center_spacing_m": 3.3174582496314923e-07,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.013124841648670164,
+              "actual_all_corresponding_panel_spans_m": [
+                0.012396349886154512,
+                0.013097722429652143,
+                0.013095158110869441,
+                0.013091077989579258,
+                0.013777860231540897,
+                0.014464957218331218,
+                0.014461510124820609,
+                0.014459009179310318,
+                0.014458285723356147,
+                0.014845138795178434,
+                0.014962452499534033,
+                0.015002201530273358,
+                0.015052785416742168,
+                0.014776975791134666,
+                0.014225316342575683,
+                0.011385077152317877
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.011385077152317877,
+              "actual_min_horizontal_outward_span_m": 0.0014431206750015325,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.0004987905601366311,
+                0.005621892443547664
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.015538271867545155,
+                0.01556126783190855
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.015539163741188682,
+                0.015561095991953652
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 3,
+              "actual_original_parent_loop_center_m": [
+                0.005193682884055306,
+                0.005094228404535291,
+                0.03789470353088594
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.010424127453006804,
+                0.012298079149331897,
+                -0.0235189744271338
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.010424365696962923,
+                0.012298358138650656,
+                -0.023519033333286643
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6411798208371973,
+                0.7508367655198355,
+                -0.1585326114554712
+              ],
+              "actual_root_first_to_next_center_spacing_m": 3.7157120105206013e-07,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.025158811572067733,
+              "actual_all_corresponding_panel_spans_m": [
+                0.02135710892525771,
+                0.028244279845530632,
+                0.019998173973058128,
+                0.01917629096237297,
+                0.019108906505252016,
+                0.018996862231331218,
+                0.019154019366291283,
+                0.019152648295139334,
+                0.019151960459394317,
+                0.019152582351805274,
+                0.019153808548343632,
+                0.019155635439876976,
+                0.019157742301344677,
+                0.019159904390358303,
+                0.01916179497436893,
+                0.01998508166617382
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.018996862231331218,
+              "actual_min_horizontal_outward_span_m": 0.015459744339684972,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.012515281033377033,
+                0.0007104968850542644
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.019640130512049978,
+                0.01965188233623913
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.01964076732346295,
+                0.019652019817514767
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 4,
+              "actual_original_parent_loop_center_m": [
+                0.0063151374886122845,
+                0.005882809872158153,
+                0.04655924738011284
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.023204064927995205,
+                -0.0012205676612211391,
+                -0.01648028485942632
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.023204625817015767,
+                -0.0012204950107843615,
+                -0.016539018019102514
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.00954934180756102,
+                0.0012369003988752694,
+                -0.9999536389995516
+              ],
+              "actual_root_first_to_next_center_spacing_m": 5.8735882730479796e-05,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.06330971244701511,
+              "actual_all_corresponding_panel_spans_m": [
+                0.03726091976303062,
+                0.08018406881429485,
+                0.02012111006448528,
+                0.017807123194391525,
+                0.02679586911850025,
+                0.02681005661357126,
+                0.026821415004965467,
+                0.026829743812857774,
+                0.026833814286721172,
+                0.02683096574676829,
+                0.026822980733208487,
+                0.02681000191399714,
+                0.02679550765667664,
+                0.026781366702094498,
+                0.026769404945775347,
+                0.026762366160949326
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.017807123194391525,
+              "actual_min_horizontal_outward_span_m": 0.022351019020778684,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.0810606279569282,
+                -6.435394678089247e-05
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.016663915355678082,
+                0.01673720739604797
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.01672315804493146,
+                0.01679477768358946
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 5,
+              "actual_original_parent_loop_center_m": [
+                0.0025437068195767803,
+                0.001969594518110777,
+                0.019121366857386118
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.0048420242965221405,
+                -0.008637628809083253,
+                -0.0250655795680359
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.004842094873310998,
+                -0.008637879509478807,
+                -0.025065663387067616
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.25795533886843214,
+                -0.9162999129949172,
+                -0.30635520657364307
+              ],
+              "actual_root_first_to_next_center_spacing_m": 2.736008068961748e-07,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.02516148768468863,
+              "actual_all_corresponding_panel_spans_m": [
+                0.03287486985556881,
+                0.04045426826481707,
+                0.040449072667122304,
+                0.04044482254066581,
+                0.03319070702796252,
+                0.021104825093033727,
+                0.021104831120918488,
+                0.021107136795458743,
+                0.021111222336320262,
+                0.02111657354282093,
+                0.021121744384936303,
+                0.02112609640856143,
+                0.018821969854785042,
+                0.018001612926035398,
+                0.016338525021934405,
+                0.017963093361308934
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.016338525021934405,
+              "actual_min_horizontal_outward_span_m": 0.009057098059376042,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.023621141443388276,
+                0.0005962608613939727
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.016830029525803016,
+                0.01685549458835077
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.016830426022886247,
+                0.016855655065996664
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 6,
+              "actual_original_parent_loop_center_m": [
+                0.006080615626370463,
+                0.004892724063560868,
+                0.04122579722913473
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.009743727452587336,
+                -0.017307843430899084,
+                -0.022062503267079592
+              ],
+              "actual_second_root_ring_center_m": [
+                0.009743967850226909,
+                -0.017308216425590217,
+                -0.022062558797188103
+              ],
+              "actual_own_root_axis_tangent": [
+                0.5375459237506942,
+                -0.8340421984005928,
+                -0.12416920369447028
+              ],
+              "actual_root_first_to_next_center_spacing_m": 4.4721321277121847e-07,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.028343758825037237,
+              "actual_all_corresponding_panel_spans_m": [
+                0.022103701755595048,
+                0.023525392004836006,
+                0.023522577556851935,
+                0.023519927719690588,
+                0.023517727869624777,
+                0.023516379119301923,
+                0.023516253203073944,
+                0.023517537479456823,
+                0.023519642903200626,
+                0.023522501033398473,
+                0.023525365207505446,
+                0.023527968035757425,
+                0.023530111961844877,
+                0.02353132915859443,
+                0.02514847767162756,
+                0.03127740678484939
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.022103701755595048,
+              "actual_min_horizontal_outward_span_m": 0.019285448462565864,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.012287480356065363,
+                0.0007245799815882553
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.02240500601972057,
+                0.022420109745221573
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.022405667802556137,
+                0.02242042959092875
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            }
+          ]
+        },
+        {
+          "frame": 85,
+          "root_opening_measured_actual_native_loop_order": [
+            {
+              "root": 1,
+              "actual_original_parent_loop_center_m": [
+                0.028063521720468998,
+                0.0031637412266718457,
+                0.024707958684302866
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.10228616930544376,
+                0.002107991553202737,
+                -0.039562713354825974
+              ],
+              "actual_second_root_ring_center_m": [
+                0.11609111027792096,
+                0.0038219787365960656,
+                -0.044630326330661774
+              ],
+              "actual_own_root_axis_tangent": [
+                0.9324367507697787,
+                0.11576903105421515,
+                -0.34228531558141057
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.014805230447084424,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.09108460849247346,
+              "actual_all_corresponding_panel_spans_m": [
+                0.09841359345348394,
+                0.09610536657083375,
+                0.09220237779425504,
+                0.08629636532572012,
+                0.08363760122198688,
+                0.08412484228706356,
+                0.08597464746607164,
+                0.08965240228404696,
+                0.09184286618262327,
+                0.09474282744070443,
+                0.09478216614773997,
+                0.09482196672926384,
+                0.0963751256493812,
+                0.09723883064322082,
+                0.09722736633393407,
+                0.0984536705379164
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.08363760122198688,
+              "actual_min_horizontal_outward_span_m": 0.06913055867670537,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.009639390095434727,
+                0.025680575653734435
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.10905577947470863,
+                0.1092679082366057
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.12390428487824538,
+                0.12402687092992368
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 2,
+              "actual_original_parent_loop_center_m": [
+                0.021583947399631143,
+                0.020594621542841196,
+                0.03306308729806915
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.09862680733203888,
+                0.07466815132647753,
+                -0.03517429274506867
+              ],
+              "actual_second_root_ring_center_m": [
+                0.11259055370464921,
+                0.08332174411043525,
+                -0.03991103917360306
+              ],
+              "actual_own_root_axis_tangent": [
+                0.8167363089770296,
+                0.5061466486975927,
+                -0.27705120756057594
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.01709700697658472,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.10919808547918725,
+              "actual_all_corresponding_panel_spans_m": [
+                0.1109290110816332,
+                0.11060587314172377,
+                0.11061257613436554,
+                0.1106007450254126,
+                0.10989923684568471,
+                0.10918904087835309,
+                0.10915531122147434,
+                0.1091203623103273,
+                0.10909026015490562,
+                0.10519193823807499,
+                0.10764808708879245,
+                0.10827878462057001,
+                0.10928090503028658,
+                0.11085267988525388,
+                0.11182857008974306,
+                0.11274930598293402
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.10519193823807499,
+              "actual_min_horizontal_outward_span_m": 0.0895236366213363,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.013186711804746964,
+                0.025245753112936226
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.12800002889157694,
+                0.1281815669464205
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.14515419128504062,
+                0.14522067817307419
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 3,
+              "actual_original_parent_loop_center_m": [
+                -0.007700664074945962,
+                0.024060740911712248,
+                0.04375398994913363
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.0906028188765049,
+                0.10995017876848578,
+                -0.015274428005795926
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.10411509079858661,
+                0.12430476769804955,
+                -0.02042671211529523
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6631461463854518,
+                0.7044848110280586,
+                -0.2528603163109733
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.020376009113122012,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.1304099933169591,
+              "actual_all_corresponding_panel_spans_m": [
+                0.1297916114524291,
+                0.13610394032970494,
+                0.12862344250931018,
+                0.125015940940478,
+                0.12274860015756375,
+                0.1187830778608096,
+                0.12408643792518378,
+                0.12412482209991509,
+                0.12414961338590709,
+                0.12414514302858955,
+                0.12412560495986408,
+                0.12409001205133051,
+                0.12404525432824283,
+                0.12399595200150844,
+                0.12394915288441868,
+                0.1275664968178096
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.1187830778608096,
+              "actual_min_horizontal_outward_span_m": 0.11672588716414359,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.0016683870179200304,
+                0.024756259238187715
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.14127421170424265,
+                0.1415357032372512
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.1617095618790536,
+                0.16184702532250134
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 4,
+              "actual_original_parent_loop_center_m": [
+                -0.015507860823223989,
+                0.00816115581962246,
+                0.0645568412806218
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.14921655412763357,
+                -0.009401764342328534,
+                -0.00010260495150760107
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.17902202624827623,
+                -0.01243206824437948,
+                -0.004535370233497815
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.984156988229763,
+                -0.10005863183753702,
+                -0.1463669795866626
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.030285282203050542,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.1428116745118245,
+              "actual_all_corresponding_panel_spans_m": [
+                0.14022584097511112,
+                0.14982637970070486,
+                0.13214868842085137,
+                0.12602462977175652,
+                0.13839804928701294,
+                0.138361308378186,
+                0.13832656428695272,
+                0.138296861640327,
+                0.1382754243272656,
+                0.1382705115456406,
+                0.13827962713390077,
+                0.13830513395987315,
+                0.1383379088261557,
+                0.13837548267249927,
+                0.13841113054070217,
+                0.13843832397849945
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.12602462977175652,
+              "actual_min_horizontal_outward_span_m": 0.12572415585221608,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.015338725506078527,
+                0.026654019064960642
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.14771189301773666,
+                0.14790028586472892
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.17797327460030138,
+                0.17821835097086872
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 5,
+              "actual_original_parent_loop_center_m": [
+                -0.0037663970094096535,
+                -0.016185418909622565,
+                0.036853414067688085
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.049034449737519026,
+                -0.07417131587862968,
+                -0.04315842059440911
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.05762311862781644,
+                -0.08432636642828584,
+                -0.048416365403681993
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6005382800485459,
+                -0.7100630690031602,
+                -0.3676468580501507
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.014301617691387013,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.0977749421075481,
+              "actual_all_corresponding_panel_spans_m": [
+                0.11123281327585091,
+                0.11467754431032445,
+                0.1146778680261814,
+                0.11466413363882985,
+                0.11119397455867377,
+                0.10493390737908383,
+                0.10490458940832968,
+                0.10487553129718118,
+                0.10485171058935007,
+                0.10484141076585313,
+                0.10484498014098248,
+                0.10485749690381649,
+                0.09774665101421856,
+                0.09238541419192604,
+                0.08284285054154328,
+                0.0954723471924014
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.08284285054154328,
+              "actual_min_horizontal_outward_span_m": 0.06861037796694217,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.019013546069780552,
+                0.020416650807384022
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.09790291392718588,
+                0.09805643763290708
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.1122497021098529,
+                0.11231436497735894
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 6,
+              "actual_original_parent_loop_center_m": [
+                0.01873544340308469,
+                -0.013892635685176803,
+                0.05050140666851523
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.061379547929391265,
+                -0.12875844910740852,
+                -0.013326156826224178
+              ],
+              "actual_second_root_ring_center_m": [
+                0.06683412962593138,
+                -0.15230651758611202,
+                -0.017816685896832496
+              ],
+              "actual_own_root_axis_tangent": [
+                0.22186503314389475,
+                -0.9578173513866682,
+                -0.18265220625737305
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.024585134571442114,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.13113995013342464,
+              "actual_all_corresponding_panel_spans_m": [
+                0.12052375169351276,
+                0.13212377881930426,
+                0.1321742260326154,
+                0.132199485900345,
+                0.13218504035465226,
+                0.1321281027008797,
+                0.13203373613816022,
+                0.13191937861741185,
+                0.13180717464282693,
+                0.13172324248480646,
+                0.1316631771038436,
+                0.1316469802429241,
+                0.13166388917078592,
+                0.13172371659761514,
+                0.13341291755091864,
+                0.13719338208123524
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.12052375169351276,
+              "actual_min_horizontal_outward_span_m": 0.11838177788343342,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.005148716456349425,
+                0.024365840292734024
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.13910284797349787,
+                0.13965535363091877
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.16370960977267715,
+                0.16421685238508948
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            }
+          ]
+        },
+        {
+          "frame": 180,
+          "root_opening_measured_actual_native_loop_order": [
+            {
+              "root": 1,
+              "actual_original_parent_loop_center_m": [
+                0.08839175570756197,
+                0.0028858220248366706,
+                0.02168761065331637
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.10313102370128036,
+                0.0028659678937401623,
+                -0.030284958891570568
+              ],
+              "actual_second_root_ring_center_m": [
+                0.11693756747990847,
+                0.004578378128371696,
+                -0.0353492870926857
+              ],
+              "actual_own_root_axis_tangent": [
+                0.9325331588076001,
+                0.11566104818696937,
+                -0.3420591025782103
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.014805418604398034,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.03152025028828815,
+              "actual_all_corresponding_panel_spans_m": [
+                0.04589472398033718,
+                0.042467257302321586,
+                0.03657499910489063,
+                0.024958003694212416,
+                0.017789733969138917,
+                0.01863783334030169,
+                0.021968635897228413,
+                0.02794698874809586,
+                0.03146232946221358,
+                0.035958027402520985,
+                0.036011398538631716,
+                0.036065725870129045,
+                0.03801171854476256,
+                0.039274931205783944,
+                0.039211361424087536,
+                0.043476743898020094
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.017789733969138917,
+              "actual_min_horizontal_outward_span_m": 0.009802508410566279,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.059481750293949885,
+                0.08977245611142862
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.10672044981469177,
+                0.10700909409898879
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.12158552252512218,
+                0.12175080325278592
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 2,
+              "actual_original_parent_loop_center_m": [
+                0.06269776467233897,
+                0.0607027979567647,
+                0.029051645984873177
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.0995944943279028,
+                0.07551835430786014,
+                -0.02475530607625842
+              ],
+              "actual_second_root_ring_center_m": [
+                0.11356022441759706,
+                0.08417437830939889,
+                -0.0294831704813987
+              ],
+              "actual_own_root_axis_tangent": [
+                0.8168335819013653,
+                0.506277226094943,
+                -0.2765253511267915
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.017097399518254206,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.0525182529292533,
+              "actual_all_corresponding_panel_spans_m": [
+                0.05326287403746156,
+                0.0527304689812557,
+                0.05273902669212167,
+                0.05272098628199959,
+                0.051628153591245375,
+                0.050523197677985784,
+                0.05047453882727323,
+                0.050424496652903744,
+                0.05038187526700936,
+                0.044715790994784566,
+                0.05323458912798487,
+                0.05445631047540253,
+                0.056301617929738076,
+                0.059029121141780064,
+                0.06060200327252055,
+                0.05909778623936245
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.044715790994784566,
+              "actual_min_horizontal_outward_span_m": 0.0313756025058637,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.060959853076594246,
+                0.08824866376520983
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.1263003163683527,
+                0.1265619310978379
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.14347988206275797,
+                0.1435772598126718
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 3,
+              "actual_original_parent_loop_center_m": [
+                -0.04124475037679076,
+                0.0707210327188174,
+                0.050525775465454593
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.08966164663434029,
+                0.11077492730692029,
+                -0.004819921090529533
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.10317430598661304,
+                0.12513011181727052,
+                -0.009966866040485911
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6631870603075898,
+                0.7045373058998174,
+                -0.2526066262709756
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.02037533625279948,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.0743096117677834,
+              "actual_all_corresponding_panel_spans_m": [
+                0.07333434440899116,
+                0.0827592733565261,
+                0.07392234919905434,
+                0.06873131170346518,
+                0.06526204097182302,
+                0.05706300926729929,
+                0.06521387162634468,
+                0.06526965583516126,
+                0.06530575621017214,
+                0.0652994112609686,
+                0.0652711866472354,
+                0.06521963845802362,
+                0.06515475318516316,
+                0.0650832181877999,
+                0.06501526799679659,
+                0.07026036240058904
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.05706300926729929,
+              "actual_min_horizontal_outward_span_m": 0.05563295299468216,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.04982186871947995,
+                0.08654569882017944
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.13853749046322356,
+                0.13891689008995
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.15899607243495303,
+                0.1592012874178977
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 4,
+              "actual_original_parent_loop_center_m": [
+                -0.07408838880558809,
+                0.010404831275809556,
+                0.08222672675425807
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.14791769441217184,
+                -0.008352156117325649,
+                0.012917145871142566
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.17772868368774652,
+                -0.011364200618118048,
+                0.008511379703691091
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.9843499194936771,
+                -0.09945680549070657,
+                -0.14547707666287174
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.030284951199984502,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.08462233628846999,
+              "actual_all_corresponding_panel_spans_m": [
+                0.08163472299493522,
+                0.09462487378909804,
+                0.0723878001178607,
+                0.06117085617814729,
+                0.07926895667961589,
+                0.07920744472775763,
+                0.07914696859560624,
+                0.07909371865432056,
+                0.0790531421886141,
+                0.07903954363100933,
+                0.07904977033786789,
+                0.07908897039253408,
+                0.0791417820783945,
+                0.07920512276986998,
+                0.07926682270278607,
+                0.07931626652304612
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.06117085617814729,
+              "actual_min_horizontal_outward_span_m": 0.060596868275883085,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.032151243200363194,
+                0.09320683325917602
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.1443902052106733,
+                0.14471105493394287
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.1746672734294758,
+                0.17501798428008322
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 5,
+              "actual_original_parent_loop_center_m": [
+                -0.02393604321211266,
+                -0.0658246994846397,
+                0.05231978490741716
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.04820186668075621,
+                -0.0734033863991499,
+                -0.03293798246886581
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.05678835674189031,
+                -0.08356404444202781,
+                -0.03818967146798968
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6003701515026835,
+                -0.710436483957668,
+                -0.3671997868279759
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.014301993594522862,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.05125928580276777,
+              "actual_all_corresponding_panel_spans_m": [
+                0.07027000011581781,
+                0.07068151654390316,
+                0.0706801551056999,
+                0.07065705894506692,
+                0.06572333041804687,
+                0.05801411271689157,
+                0.0579680661671433,
+                0.05792325654703796,
+                0.05788731739077639,
+                0.057873082838879035,
+                0.05788056052726748,
+                0.05790178906126199,
+                0.04889652595200747,
+                0.04188842147039356,
+                0.032235975359667254,
+                0.05248887995384781
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.032235975359667254,
+              "actual_min_horizontal_outward_span_m": 0.014140515742374783,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.014340279777060847,
+                0.07140671985545037
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.09306017137524876,
+                0.09330149143972429
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.10743629254318168,
+                0.10753236943575052
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 6,
+              "actual_original_parent_loop_center_m": [
+                0.048641493615622707,
+                -0.06265337134783085,
+                0.060889876185683534
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.06241638772189617,
+                -0.12782776774838567,
+                -0.0014767762913834304
+              ],
+              "actual_second_root_ring_center_m": [
+                0.06787532195448875,
+                -0.15137622691690922,
+                -0.005961668246527552
+              ],
+              "actual_own_root_axis_tangent": [
+                0.22203926112270667,
+                -0.9578211151802,
+                -0.1824206069363894
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.024585445857594458,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.07686094294843375,
+              "actual_all_corresponding_panel_spans_m": [
+                0.06192970571030382,
+                0.08149524771177732,
+                0.08157501412785265,
+                0.08161425198601975,
+                0.08158970219910697,
+                0.08149710842190873,
+                0.08134481996940814,
+                0.08116110502165345,
+                0.08098132234357099,
+                0.0808475578904689,
+                0.08075229902363289,
+                0.08072764552586416,
+                0.08075612456429773,
+                0.08085331860182131,
+                0.083051925690242,
+                0.08548074091067255
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.06192970571030382,
+              "actual_min_horizontal_outward_span_m": 0.06064356523975865,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.03923791412177162,
+                0.08518346946685729
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.13612113419395389,
+                0.13700774065410948
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.1607366807367773,
+                0.16155981584576765
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            }
+          ]
+        },
+        {
+          "frame": 365,
+          "root_opening_measured_actual_native_loop_order": [
+            {
+              "root": 1,
+              "actual_original_parent_loop_center_m": [
+                0.15866085048764944,
+                0.0017561138811288401,
+                0.0117779933498241
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.10311888717114925,
+                0.002880741158151068,
+                -0.023382671759463847
+              ],
+              "actual_second_root_ring_center_m": [
+                0.11692875158041716,
+                0.004589887692418415,
+                -0.028440203750506043
+              ],
+              "actual_own_root_axis_tangent": [
+                0.9327324519992508,
+                0.11543751556773726,
+                -0.34159091467281966
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.014805815300697819,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.03966540369906613,
+              "actual_all_corresponding_panel_spans_m": [
+                -0.018081518851945564,
+                -0.022496487896602906,
+                -0.030086263230996977,
+                -0.047301146856898874,
+                -0.05943505099508977,
+                -0.058376945137559456,
+                -0.05379748520360218,
+                -0.045909814046757744,
+                -0.041266678855283366,
+                -0.0353424066150097,
+                -0.035260317525292954,
+                -0.03517565801848707,
+                -0.03290015853208867,
+                -0.0312319684099475,
+                -0.031354247248720636,
+                -0.023505853306686024
+              ],
+              "actual_corresponding_negative_root_span_count": 16,
+              "actual_min_corresponding_root_span_m": -0.05943505099508977,
+              "actual_min_horizontal_outward_span_m": -0.06303057017127822,
+              "actual_root_projected_intersect_m": 0.060974206421423496,
+              "actual_parent_projected_minmax_m": [
+                0.12078801005353819,
+                0.16525453066139464
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.10428032423997115,
+                0.10472707871786711
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.1191809465564141,
+                0.11943185004508454
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 2,
+              "actual_original_parent_loop_center_m": [
+                0.11009449958801269,
+                0.10704494491219521,
+                0.016420959098468302
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.09958174778148532,
+                0.07549960562027991,
+                -0.01774804265005514
+              ],
+              "actual_second_root_ring_center_m": [
+                0.11355132702738047,
+                0.08416034001857042,
+                -0.02245868230238557
+              ],
+              "actual_own_root_axis_tangent": [
+                0.8170216524658471,
+                0.5065297533380149,
+                -0.27550540536495105
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.017098175065169523,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.01515405410578749,
+              "actual_all_corresponding_panel_spans_m": [
+                -0.016080224537400777,
+                -0.016814242817741205,
+                -0.016803612246362964,
+                -0.016835903573633758,
+                -0.018360230636814724,
+                -0.019903070376499826,
+                -0.019982298266419635,
+                -0.020062684012893753,
+                -0.02012966757317749,
+                -0.026848205605376242,
+                -0.011253499893523035,
+                -0.00952121082041111,
+                -0.006906126173194033,
+                -0.00305752222001043,
+                -0.0008823486621363265,
+                -0.005552754426665836
+              ],
+              "actual_corresponding_negative_root_span_count": 16,
+              "actual_min_corresponding_root_span_m": -0.026848205605376242,
+              "actual_min_horizontal_outward_span_m": -0.03730154877957631,
+              "actual_root_projected_intersect_m": 0.038165861946502094,
+              "actual_parent_projected_minmax_m": [
+                0.1187745190939822,
+                0.1624450813003977
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.1242792193538956,
+                0.12470438557109957
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.14150824278041493,
+                0.1416732255637648
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 3,
+              "actual_original_parent_loop_center_m": [
+                -0.08213177571694057,
+                0.12467582151293755,
+                0.04954912574733802
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.08965700259432197,
+                0.11076810490339994,
+                0.0023677236604271457
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.10317037533968687,
+                0.1251243893057108,
+                -0.0027693764204741456
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6632623226632643,
+                0.7046340478365871,
+                -0.25213875141429226
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.02037409978468744,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.007087608618686786,
+              "actual_all_corresponding_panel_spans_m": [
+                0.005368184615092602,
+                0.017717115914514428,
+                0.008344938137672713,
+                0.001887234431993629,
+                -0.0024424852387476374,
+                -0.014713059710739464,
+                -0.004653298965331299,
+                -0.004566224339626317,
+                -0.004509677470073404,
+                -0.0045191355257042385,
+                -0.004562674622244047,
+                -0.004642594767662351,
+                -0.00474338499633814,
+                -0.00485465012014634,
+                -0.004960506136112204,
+                0.0015989475385296665
+              ],
+              "actual_corresponding_negative_root_span_count": 11,
+              "actual_min_corresponding_root_span_m": -0.014713059710739464,
+              "actual_min_horizontal_outward_span_m": -0.01692581005010942,
+              "actual_root_projected_intersect_m": 0.022692588972708178,
+              "actual_parent_projected_minmax_m": [
+                0.1103953329052283,
+                0.15932069635837473
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.13662810738566655,
+                0.13721831019844724
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.1571232419174966,
+                0.1574595150325674
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 4,
+              "actual_original_parent_loop_center_m": [
+                -0.14482851202289262,
+                0.011670200536415602,
+                0.09214080764601627
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.147885262966156,
+                -0.008495357498759404,
+                0.020152916506049223
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.1777060553431511,
+                -0.011474975355667993,
+                0.01579509803559631
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.9846896691766098,
+                -0.0983876915375139,
+                -0.14389620415694648
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.030284457439196055,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.015352778059028679,
+              "actual_all_corresponding_panel_spans_m": [
+                0.011744132215060656,
+                0.027851345861182725,
+                0.0025939814510839063,
+                -0.013353295990754549,
+                0.008923992017924784,
+                0.00880878810097863,
+                0.00868959026213281,
+                0.00858079355332826,
+                0.00849267787308494,
+                0.008453376992896569,
+                0.008459515132094619,
+                0.008523838029870305,
+                0.008617421687038655,
+                0.008737139915226446,
+                0.008857945528992054,
+                0.008960606740604548
+              ],
+              "actual_corresponding_negative_root_span_count": 1,
+              "actual_min_corresponding_root_span_m": -0.013353295990754549,
+              "actual_min_horizontal_outward_span_m": -0.014805240073416203,
+              "actual_root_projected_intersect_m": 0.02842447617671301,
+              "actual_parent_projected_minmax_m": [
+                0.09383353250047154,
+                0.17166708795447944
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.14324261177776643,
+                0.14385749098915857
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.17358276483705062,
+                0.17410267088399897
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 5,
+              "actual_original_parent_loop_center_m": [
+                -0.04876635402130584,
+                -0.12531148807870018,
+                0.06338690500706434
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.04822167847305536,
+                -0.0733636689838022,
+                -0.0254645204404369
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.05680440249852836,
+                -0.0835340186022222,
+                -0.030705396202392876
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6000790754247505,
+                -0.7110812345421534,
+                -0.3664267745667388
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.014302655061581574,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.004708426490788189,
+              "actual_all_corresponding_panel_spans_m": [
+                0.018409476862089953,
+                0.01454399909031029,
+                0.014536535710756126,
+                0.014494563062140444,
+                0.008201243960463686,
+                -0.0004960023431148809,
+                -0.0005711685611150194,
+                -0.000641989022870805,
+                -0.000696523647314793,
+                -0.000714307177629589,
+                -0.0006968649958139402,
+                -0.0006578305909230482,
+                -0.010708864164264847,
+                -0.01853701995408605,
+                -0.02570434549904154,
+                0.000918310713531819
+              ],
+              "actual_corresponding_negative_root_span_count": 9,
+              "actual_min_corresponding_root_span_m": -0.02570434549904154,
+              "actual_min_horizontal_outward_span_m": -0.05215988075987878,
+              "actual_root_projected_intersect_m": 0.041286552584960404,
+              "actual_parent_projected_minmax_m": [
+                0.06087129373808043,
+                0.1315217269459135
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.09023517436095309,
+                0.09063101513403314
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.10466362851489414,
+                0.10481283313354176
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 6,
+              "actual_original_parent_loop_center_m": [
+                0.08257109528550735,
+                -0.1214562041255144,
+                0.06347654334520204
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.06238872231915593,
+                -0.12782577937468886,
+                0.006141872661828529
+              ],
+              "actual_second_root_ring_center_m": [
+                0.0678550333250314,
+                -0.15137489698827267,
+                0.0016665400326019153
+              ],
+              "actual_own_root_axis_tangent": [
+                0.22233453479464274,
+                -0.957827336171103,
+                -0.18202787896643377
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.02458597361370053,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.0120502232846659,
+              "actual_all_corresponding_panel_spans_m": [
+                -0.006202388996928716,
+                0.020664453131856327,
+                0.02079113670276395,
+                0.020851461837491373,
+                0.020807634417535414,
+                0.020653313149384057,
+                0.020402805818857908,
+                0.020102854752525115,
+                0.01981065660348885,
+                0.01959530400778476,
+                0.019443269364406754,
+                0.019406855098460015,
+                0.01945704380433589,
+                0.01961871654372777,
+                0.022281438583411577,
+                0.022654584050875476
+              ],
+              "actual_corresponding_negative_root_span_count": 1,
+              "actual_min_corresponding_root_span_m": -0.006202388996928716,
+              "actual_min_horizontal_outward_span_m": -0.006613873239666815,
+              "actual_root_projected_intersect_m": 0.022352148304352615,
+              "actual_parent_projected_minmax_m": [
+                0.0960430229786561,
+                0.15681815695954598
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.13446600865519337,
+                0.13591061539422475
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.15908809228685997,
+                0.1604549908268185
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            }
+          ]
+        },
+        {
+          "frame": 720,
+          "root_opening_measured_actual_native_loop_order": [
+            {
+              "root": 1,
+              "actual_original_parent_loop_center_m": [
+                0.1642415774986148,
+                0.0016663933492964134,
+                0.010990978196787182
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.10311764804646373,
+                0.0028822523745475337,
+                -0.022676668828353286
+              ],
+              "actual_second_root_ring_center_m": [
+                0.11692784912884235,
+                0.0045910648186691105,
+                -0.027733505936339498
+              ],
+              "actual_own_root_axis_tangent": [
+                0.9327527898790339,
+                0.11541465364093621,
+                -0.34154310225478346
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.014805853418213449,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.04537423516600208,
+              "actual_all_corresponding_panel_spans_m": [
+                -0.02321711862449556,
+                -0.027710895359095274,
+                -0.0354359463533154,
+                -0.053095557002433576,
+                -0.06562372890298292,
+                -0.06454930286082794,
+                -0.05987093854537186,
+                -0.05183188393638299,
+                -0.047099068143879194,
+                -0.04106097166446604,
+                -0.040975976898091133,
+                -0.040888194524486686,
+                -0.038586037255512844,
+                -0.036885434012963916,
+                -0.037012209108209335,
+                -0.02887972763163066
+              ],
+              "actual_corresponding_negative_root_span_count": 16,
+              "actual_min_corresponding_root_span_m": -0.06562372890298292,
+              "actual_min_horizontal_outward_span_m": -0.06902281393235453,
+              "actual_root_projected_intersect_m": 0.06721920133008946,
+              "actual_parent_projected_minmax_m": [
+                0.12565955648183613,
+                0.1712503102597214
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.10403110892963194,
+                0.10449401457358089
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.11893545825708005,
+                0.11919491515355082
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 2,
+              "actual_original_parent_loop_center_m": [
+                0.11385871805250644,
+                0.11072540879249573,
+                0.015417838035500609
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.09958047093823552,
+                0.07549772690981627,
+                -0.0170461090747267
+              ],
+              "actual_second_root_ring_center_m": [
+                0.11355043528601527,
+                0.08415893465280533,
+                -0.021755023451987654
+              ],
+              "actual_own_root_axis_tangent": [
+                0.8170403920563313,
+                0.5065550916125133,
+                -0.27540322603389095
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.017098254240062814,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.020569990479548054,
+              "actual_all_corresponding_panel_spans_m": [
+                -0.021627517167755256,
+                -0.022377300766169998,
+                -0.022366586446116894,
+                -0.022400459978880564,
+                -0.02395955124113657,
+                -0.02553778479206592,
+                -0.025620188091975336,
+                -0.025703691998892365,
+                -0.02577312374511289,
+                -0.03257459546998255,
+                -0.016417858093894358,
+                -0.014644706222524749,
+                -0.011968002035063248,
+                -0.008029932035272608,
+                -0.005806392254622509,
+                -0.010728033629667243
+              ],
+              "actual_corresponding_negative_root_span_count": 16,
+              "actual_min_corresponding_root_span_m": -0.03257459546998255,
+              "actual_min_horizontal_outward_span_m": -0.04277875110817264,
+              "actual_root_projected_intersect_m": 0.044261475263563804,
+              "actual_parent_projected_minmax_m": [
+                0.12336901946576541,
+                0.16833865087842143
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.12407717561485762,
+                0.12451931824055816
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.14131113113560795,
+                0.14148348335439093
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 3,
+              "actual_original_parent_loop_center_m": [
+                -0.08537899718309443,
+                0.12896087455252805,
+                0.04947156040240467
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.08965654764324427,
+                0.11076743621379137,
+                0.0030730753351235762
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.10316998930647969,
+                0.1251238281838596,
+                -0.0020630587241612375
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6632696783079856,
+                0.7046435483239191,
+                -0.25209284726603826
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.02037397774267096,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.001714006779871565,
+              "actual_all_corresponding_panel_spans_m": [
+                -6.63974353352706e-05,
+                0.012514752646355314,
+                0.0031007772598417374,
+                -0.0034569826075882258,
+                -0.007854387838527956,
+                -0.020447835657982853,
+                -0.010236149175959077,
+                -0.010146051135961521,
+                -0.010087535126836359,
+                -0.010097269275284556,
+                -0.010142261204760188,
+                -0.010224894056813571,
+                -0.010329122867790882,
+                -0.010444199237420659,
+                -0.010553704844105602,
+                -0.0038905104165112055
+              ],
+              "actual_corresponding_negative_root_span_count": 13,
+              "actual_min_corresponding_root_span_m": -0.020447835657982853,
+              "actual_min_horizontal_outward_span_m": -0.02269598740380353,
+              "actual_root_projected_intersect_m": 0.028660239163680545,
+              "actual_parent_projected_minmax_m": [
+                0.11520753010925522,
+                0.16510155658434114
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.1364413174206606,
+                0.13705173747716887
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.15693960476977495,
+                0.15728915546630715
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 4,
+              "actual_original_parent_loop_center_m": [
+                -0.15044664740562438,
+                0.01177069551583069,
+                0.09292817898094655
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.14788214396685362,
+                -0.008509129518643022,
+                0.020848813033808256
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.17770387884229422,
+                -0.011485629016533494,
+                0.016495606309035793
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.984722150705181,
+                -0.09828485832155306,
+                -0.14374412174163836
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.030284415613160122,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.009828861542347501,
+              "actual_all_corresponding_panel_spans_m": [
+                0.0061764691601966255,
+                0.022529436793831317,
+                -0.0029680274479164607,
+                -0.0192884952944039,
+                0.0033206565566574744,
+                0.003199627324867826,
+                0.003073915187609742,
+                0.002958838919873849,
+                0.0028652392898617512,
+                0.002822773354222431,
+                0.0028281102346132524,
+                0.0028948966265310975,
+                0.0029927499866279077,
+                0.003118620564562688,
+                0.0032459705737894777,
+                0.003354669630760628
+              ],
+              "actual_corresponding_negative_root_span_count": 2,
+              "actual_min_corresponding_root_span_m": -0.0192884952944039,
+              "actual_min_horizontal_outward_span_m": -0.020783243907845642,
+              "actual_root_projected_intersect_m": 0.03477279925878918,
+              "actual_parent_projected_minmax_m": [
+                0.09874264617751242,
+                0.1779041785649948
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.14313137930620562,
+                0.1437785032294234
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.17347965399511023,
+                0.17401638201399894
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 5,
+              "actual_original_parent_loop_center_m": [
+                -0.050738361198455095,
+                -0.13003588964541754,
+                0.0642658481374383
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.048223546938970685,
+                -0.07335992576554418,
+                -0.024759778869338334
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.05680591566488147,
+                -0.08353118598461151,
+                -0.029999634134583175
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6000516984082989,
+                -0.7111418961734746,
+                -0.3663538763874499
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.014302715497142047,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.009198787436821662,
+              "actual_all_corresponding_panel_spans_m": [
+                0.014245962491090631,
+                0.01004158548401458,
+                0.010033334980703341,
+                0.009989410259835272,
+                0.0035880504588935904,
+                -0.005187925578101601,
+                -0.0052658477248860285,
+                -0.005339046353039407,
+                -0.0053951806333215994,
+                -0.005413093138536662,
+                -0.005394499693960535,
+                -0.0053536027549814375,
+                -0.015487110863904946,
+                -0.02337985085978561,
+                -0.03035028405621356,
+                -0.00322248021849951
+              ],
+              "actual_corresponding_negative_root_span_count": 11,
+              "actual_min_corresponding_root_span_m": -0.03035028405621356,
+              "actual_min_horizontal_outward_span_m": -0.057431035125115326,
+              "actual_root_projected_intersect_m": 0.04633068563376688,
+              "actual_parent_projected_minmax_m": [
+                0.06457296268613971,
+                0.13629997876337194
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.08996929312960505,
+                0.09037986208726435
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.10440288432562764,
+                0.10455683991824559
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 6,
+              "actual_original_parent_loop_center_m": [
+                0.08526576152787758,
+                -0.12612628535582468,
+                0.06368197479661411
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.062386162811890244,
+                -0.12782559404149652,
+                0.006846704618510557
+              ],
+              "actual_second_root_ring_center_m": [
+                0.06785315624438226,
+                -0.15137477405369282,
+                0.002372256261878647
+              ],
+              "actual_own_root_axis_tangent": [
+                0.2223618342877292,
+                -0.9578279045228294,
+                -0.18199153818131825
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.02458602417093709,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.00688363398194425,
+              "actual_all_corresponding_panel_spans_m": [
+                -0.011630733791481001,
+                0.01581642109257972,
+                0.01594726485863962,
+                0.016009359761186216,
+                0.015963628228937307,
+                0.015803511199369416,
+                0.015543906185935371,
+                0.015233301605377097,
+                0.014930838587391842,
+                0.014708127546359239,
+                0.014551025750422966,
+                0.014513685418983888,
+                0.014566019570896049,
+                0.014733721277371634,
+                0.01743455227904276,
+                0.017646176271304347
+              ],
+              "actual_corresponding_negative_root_span_count": 1,
+              "actual_min_corresponding_root_span_m": -0.011630733791481001,
+              "actual_min_horizontal_outward_span_m": -0.011939795682029032,
+              "actual_root_projected_intersect_m": 0.028195095597851383,
+              "actual_parent_projected_minmax_m": [
+                0.10055664882710202,
+                0.1625085558322098
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.13431346023435842,
+                0.13580913457656074
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.15893561559142896,
+                0.1603533443993856
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "actual_native_source_sha256": "3ec935547ab83c2b77beb7930c777953c82e25b262a013a7a5cf919bd3bb2aaf",
+      "actual_full_stock_receipt_sha256": "4eb8767457402052c84334144f8aa05f3fc8d327697fe1b4b2eccbaa226c805e",
+      "source_scope": "Earlier actual accepted V246 root/body source; not current V24731 native",
+      "all_source_native_original_geometry_exact": true,
+      "source_root_frames": [
+        {
+          "frame": 1,
+          "root_opening_measured_actual_native_loop_order": [
+            {
+              "root": 1,
+              "actual_original_parent_loop_center_m": [
+                0.00630516776436707,
+                0.004873622699108182,
+                0.03926344343682331
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.019167313468642533,
+                -0.003935559027013369,
+                -0.039393434301018715
+              ],
+              "actual_second_root_ring_center_m": [
+                0.019167761085554957,
+                -0.003935678512789309,
+                -0.03939362638629973
+              ],
+              "actual_own_root_axis_tangent": [
+                0.8924989250191934,
+                -0.23824150433460978,
+                -0.3829969379146083
+              ],
+              "actual_root_first_to_next_center_spacing_m": 5.01532158612895e-07,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.04370350724041146,
+              "actual_all_corresponding_panel_spans_m": [
+                0.06868085124536517,
+                0.0686824233081315,
+                0.06868198598786744,
+                0.06868093314080521,
+                0.05088363061919738,
+                0.03308582568883296,
+                0.03308285844624414,
+                0.03308020739614524,
+                0.03238150360350285,
+                0.03205012186976079,
+                0.032045026421009405,
+                0.032071037498708384,
+                0.03225884767417904,
+                0.032596622962767816,
+                0.056717231536584416,
+                0.0686785138044832
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.032045026421009405,
+              "actual_min_horizontal_outward_span_m": 0.0062805952829142605,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.03554319497668589,
+                0.0010952301058011578
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.03312466101096878,
+                0.03313922833144561
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.033125380947469765,
+                0.03313942823222532
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 2,
+              "actual_original_parent_loop_center_m": [
+                0.01105344088968455,
+                0.010029042719647155,
+                0.07589146449832437
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.01359912648331374,
+                0.032703872537240386,
+                -0.03846911550499499
+              ],
+              "actual_second_root_ring_center_m": [
+                0.013599450292531401,
+                0.032704619225114584,
+                -0.03877243469469249
+              ],
+              "actual_own_root_axis_tangent": [
+                0.0010675488495079687,
+                0.0024617142983081475,
+                -0.9999964001446042
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.00030332028160665644,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.11441870491826873,
+              "actual_all_corresponding_panel_spans_m": [
+                0.16325399080025982,
+                0.16325673063831758,
+                0.16326299319918666,
+                0.16327693930519946,
+                0.1632931101647106,
+                0.16330882273783243,
+                0.1633219033865125,
+                0.05806213950766583,
+                0.16333948713314994,
+                0.1633369842092032,
+                0.16332573582036103,
+                0.16331109382830686,
+                0.16329482240850887,
+                0.1632794933739102,
+                0.163266077673343,
+                0.1632587252792395
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.05806213950766583,
+              "actual_min_horizontal_outward_span_m": 0.013745508649317879,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.12473327750422533,
+                0.00022771263539191378
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.038522194725603705,
+                0.0386077931631099
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.03882601882805666,
+                0.03890991645651442
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 3,
+              "actual_original_parent_loop_center_m": [
+                0.00882353159746346,
+                0.00844687564844767,
+                0.06256696449432078
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.008138397242873907,
+                0.030430426471866667,
+                -0.037715230137109756
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.00813859049230814,
+                0.030431102612055838,
+                -0.03771539102308452
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.2678869710075933,
+                0.9372816431398203,
+                -0.2230239722484903
+              ],
+              "actual_root_first_to_next_center_spacing_m": 7.213842222555651e-07,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.047513991769804094,
+              "actual_all_corresponding_panel_spans_m": [
+                0.05688441042954785,
+                0.05688233054262935,
+                0.05688097117466153,
+                0.056879282542291666,
+                0.056877445601527535,
+                0.056875675119271274,
+                0.05687404313597554,
+                0.05687325442732255,
+                0.056873049917732316,
+                0.056873910076480405,
+                0.03963795619120184,
+                0.038063055073034785,
+                0.03824685938385679,
+                0.038562479738557275,
+                0.04467098020215938,
+                0.0508416023234256
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.038063055073034785,
+              "actual_min_horizontal_outward_span_m": 0.02115288836191437,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.01776864086765423,
+                0.0012137017236143138
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.03910843254470694,
+                0.039118303839754856
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.03910926835270953,
+                0.039118927778536886
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 4,
+              "actual_original_parent_loop_center_m": [
+                0.007691055439257373,
+                0.00740569294399999,
+                0.057489239687432324
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.018115528277121484,
+                0.0031470035755774006,
+                -0.03879318409599364
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.01811595819890499,
+                0.003147191440802999,
+                -0.038793345680460334
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.8663911543048755,
+                0.3785915855021643,
+                -0.3256298191646811
+              ],
+              "actual_root_first_to_next_center_spacing_m": 4.962213445632486e-07,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.05209872013988075,
+              "actual_all_corresponding_panel_spans_m": [
+                0.07188425333746258,
+                0.02939582087320398,
+                0.029040367394653266,
+                0.029041875290480187,
+                0.028622731722117906,
+                0.02889379767614536,
+                0.029790286547715712,
+                0.029782977588695123,
+                0.029775631985840104,
+                0.029769051412043654,
+                0.029765148924764673,
+                0.029764217914623373,
+                0.05467669850412212,
+                0.07959256128177786,
+                0.0795989740449791,
+                0.07960649705803721
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.028622731722117906,
+              "actual_min_horizontal_outward_span_m": 0.016849487109834763,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.05008649804425551,
+                0.0010222222359750597
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.02949905890702119,
+                0.029538469188159736
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.02949975467715101,
+                0.029538492832137376
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 5,
+              "actual_original_parent_loop_center_m": [
+                0.010988917796930764,
+                0.009745966068536897,
+                0.07931071341057153
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.034475448774173856,
+                -0.026341486955061555,
+                -0.037755200173705816
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.03447618614882231,
+                -0.026342157507315278,
+                -0.0393299269489944
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.0004682555172946268,
+                -0.00042582124717667355,
+                -0.9999997997064979
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.0015747270906961857,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.1171025458814767,
+              "actual_all_corresponding_panel_spans_m": [
+                0.08034310630111079,
+                0.048791975100540626,
+                0.15236372158928513,
+                0.1626003626519256,
+                0.1626163630266974,
+                0.16263231929051247,
+                0.1626467192758886,
+                0.16265879936967786,
+                0.1626620081060472,
+                0.16265869887971843,
+                0.1626466029201846,
+                0.16263261448568375,
+                0.1626163719210782,
+                0.16260078059975822,
+                0.16258626907183732,
+                0.13804637551402846
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.048791975100540626,
+              "actual_min_horizontal_outward_span_m": 0.04433389431321005,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.12483488755575511,
+                -0.00023002977187720219
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.03773870221287001,
+                0.037827499172113324
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.03931404571173104,
+                0.039401475763771406
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 6,
+              "actual_original_parent_loop_center_m": [
+                0.009465702048729732,
+                0.007989135808851902,
+                0.06713687486262643
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.006768795981770381,
+                -0.024238764308393,
+                -0.038485245080664754
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.006768946768715978,
+                -0.024239314952865243,
+                -0.03848544624634087
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.2491024000712989,
+                -0.909673308115996,
+                -0.33232885336668944
+              ],
+              "actual_root_first_to_next_center_spacing_m": 6.053211271877692e-07,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.06846219094754932,
+              "actual_all_corresponding_panel_spans_m": [
+                0.08405573716318049,
+                0.036078635211645095,
+                0.03607749173615454,
+                0.035608053983617036,
+                0.03549546945568098,
+                0.03550046773200076,
+                0.035499444430497726,
+                0.03549894207006778,
+                0.03549900389799562,
+                0.035499778320267086,
+                0.03550079364027518,
+                0.03552200408415679,
+                0.03553263741655337,
+                0.03561829149715488,
+                0.035778968666055184,
+                0.0362393770037528
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.03549546945568098,
+              "actual_min_horizontal_outward_span_m": 0.024005537246377724,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.06020750746036654,
+                0.0010353517555850922
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.03652145794460418,
+                0.036529024975543105
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.03652217546736845,
+                0.036529462703175246
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 7,
+              "actual_original_parent_loop_center_m": [
+                0.007636445915770971,
+                0.005974246300783389,
+                0.051330021503500495
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.010390629642643034,
+                -0.019645265652798116,
+                -0.037927765399217606
+              ],
+              "actual_second_root_ring_center_m": [
+                0.01039088994730264,
+                -0.01964574761223048,
+                -0.03792785294353962
+              ],
+              "actual_own_root_axis_tangent": [
+                0.46925937611646934,
+                -0.8688433886950729,
+                -0.15781889572432242
+              ],
+              "actual_root_first_to_next_center_spacing_m": 5.547138168218915e-07,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.03763833548362966,
+              "actual_all_corresponding_panel_spans_m": [
+                0.04656220875581368,
+                0.027300248497497657,
+                0.027297804753771016,
+                0.026983722265062883,
+                0.026873489824698567,
+                0.0268588404224949,
+                0.026855445559081557,
+                0.026852845061646466,
+                0.026852471071835998,
+                0.02685359104921524,
+                0.026857092691471313,
+                0.02685644565420275,
+                0.026891364017919785,
+                0.027128206344944727,
+                0.027325486702753195,
+                0.03595666680430296
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.026852471071835998,
+              "actual_min_horizontal_outward_span_m": 0.021118736733800273,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.024947644508567082,
+                0.001075571755177884
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.027918425181454,
+                0.027941794473787706
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.02791946413281547,
+                0.027941903394790128
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            }
+          ]
+        },
+        {
+          "frame": 85,
+          "root_opening_measured_actual_native_loop_order": [
+            {
+              "root": 1,
+              "actual_original_parent_loop_center_m": [
+                0.04485635389573872,
+                0.000860858601754444,
+                0.045555178163340315
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.18291325867176056,
+                -0.0569194124545902,
+                -0.05563096050173044
+              ],
+              "actual_second_root_ring_center_m": [
+                0.20534093491733074,
+                -0.07028304366394877,
+                -0.06412464519962668
+              ],
+              "actual_own_root_axis_tangent": [
+                0.8169140830857164,
+                -0.48676191044291045,
+                -0.30937715396937626
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.02745414323236353,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.1722105445054017,
+              "actual_all_corresponding_panel_spans_m": [
+                0.18832827884731618,
+                0.18820206449750576,
+                0.1882606466302596,
+                0.18830223279340425,
+                0.18286931548466245,
+                0.17740850730655175,
+                0.1773266164228378,
+                0.17723064335792404,
+                0.16248435505753878,
+                0.15582916414964904,
+                0.15772744913774234,
+                0.1607263540612111,
+                0.16508920939689464,
+                0.17223439336730034,
+                0.18563989095860517,
+                0.1885563528545798
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.15582916414964904,
+              "actual_min_horizontal_outward_span_m": 0.1426605683585762,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.0014117769865541405,
+                0.038891470373056285
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.194091061289535,
+                0.19459318212181234
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.22175345693723242,
+                0.22183766938992294
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 2,
+              "actual_original_parent_loop_center_m": [
+                0.028902310944561447,
+                0.04882401839963028,
+                0.08785815080461491
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.08272988209500909,
+                0.21715635061264038,
+                -0.003906518570147455
+              ],
+              "actual_second_root_ring_center_m": [
+                0.0913314139470458,
+                0.26038274355232716,
+                -0.011410060429625446
+              ],
+              "actual_own_root_axis_tangent": [
+                0.19239331899995882,
+                0.9668590838378991,
+                -0.16783421225816456
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.04470805897391144,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.18851096056875305,
+              "actual_all_corresponding_panel_spans_m": [
+                0.1895227002739198,
+                0.19178477005972439,
+                0.19075803632519672,
+                0.19056779947128197,
+                0.19045658597994866,
+                0.19040856403208023,
+                0.19045342309211724,
+                0.18425014792075614,
+                0.18879987816675214,
+                0.18903677637520236,
+                0.18927053695010193,
+                0.1894579089045604,
+                0.1895776284630744,
+                0.1896007610679026,
+                0.18956865175673152,
+                0.18949228747695332
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.18425014792075614,
+              "actual_min_horizontal_outward_span_m": 0.17007218270180033,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.032043421916360185,
+                0.045812493431525096
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.2259664158256528,
+                0.22709223424480907
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2707577061943647,
+                0.27172059987144603
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 3,
+              "actual_original_parent_loop_center_m": [
+                0.0009253744663230743,
+                0.04681468525758156,
+                0.07119854411352068
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.03773397620534524,
+                0.2219871487468481,
+                -0.01897980601643212
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.04250965837854892,
+                0.2607904765754938,
+                -0.026631713844835758
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.11987790438130182,
+                0.9740308199777494,
+                -0.1920761561845218
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.039837885036874014,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.19257889105725745,
+              "actual_all_corresponding_panel_spans_m": [
+                0.20042270777469628,
+                0.19624811998868358,
+                0.1962586179516248,
+                0.19623949621549816,
+                0.19607635915290111,
+                0.19588535356787376,
+                0.19580822766087383,
+                0.1957260146491498,
+                0.1956526811731318,
+                0.19561308263672378,
+                0.18456882971139288,
+                0.18662027479098064,
+                0.18896775052546208,
+                0.1931562346660807,
+                0.195594085212544,
+                0.19895107856970626
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.18456882971139288,
+              "actual_min_horizontal_outward_span_m": 0.1721307296526417,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.019862097440144753,
+                0.044336446959206355
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.22418843061893173,
+                0.22459342071076557
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2640088343159903,
+                0.26445401962101445
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 4,
+              "actual_original_parent_loop_center_m": [
+                -0.025783116774012644,
+                0.018233457160628557,
+                0.06959708427893929
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.16759953927248716,
+                0.04182286071591079,
+                -0.05298784398473799
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.19158566277474165,
+                0.04841084987856448,
+                -0.061147495405748487
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.9162516000065902,
+                0.2516561548822243,
+                -0.31169245290070346
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.026178533824205014,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.1740847395952876,
+              "actual_all_corresponding_panel_spans_m": [
+                0.19438028582537073,
+                0.16999141100379084,
+                0.16142553831602602,
+                0.16143567090365477,
+                0.1474690125817383,
+                0.15393799059540156,
+                0.17827173774520796,
+                0.17821941127498422,
+                0.17816686356425515,
+                0.17812018088359033,
+                0.1780931304770204,
+                0.17808741370343098,
+                0.18643360206528184,
+                0.19480348203024106,
+                0.19484940302925388,
+                0.1953420204417077
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.1474690125817383,
+              "actual_min_horizontal_outward_span_m": 0.13479752779328133,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.02138702931153995,
+                0.037458693937555826
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.18046392977360567,
+                0.1807442533227759
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2067174399118562,
+                0.20684893433071266
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 5,
+              "actual_original_parent_loop_center_m": [
+                -0.01690889443270862,
+                -0.010736690011496346,
+                0.1116550315481921
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.17709169909358025,
+                -0.14987678080797195,
+                0.008782996403169818
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.21339074429124594,
+                -0.19101179763674736,
+                0.0005992896258248948
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6544158373992921,
+                -0.7416009522522691,
+                -0.14753961969420737
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.055467858696576465,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.22319028902271074,
+              "actual_all_corresponding_panel_spans_m": [
+                0.21336930871968968,
+                0.1948570667251795,
+                0.2404405629730097,
+                0.26496525728837417,
+                0.2649078275189545,
+                0.26493386237150174,
+                0.26504634087927925,
+                0.2652333286906279,
+                0.2655040159572562,
+                0.26577975146380817,
+                0.26598798962635056,
+                0.2661400588342659,
+                0.2661834526994574,
+                0.26614751551141913,
+                0.24487073586225727,
+                0.227195527357888
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.1948570667251795,
+              "actual_min_horizontal_outward_span_m": 0.19485593124612177,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.03979969150024657,
+                0.04327131269167148
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.22510813601870788,
+                0.2263837611992109
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.28070078792252084,
+                0.2817463166393528
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 6,
+              "actual_original_parent_loop_center_m": [
+                0.0015936462123785791,
+                -0.02577971214694636,
+                0.08584034580936921
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.07324292859993875,
+                -0.21760814264416695,
+                -0.0419999782461673
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.08787187188863754,
+                -0.24692646693438292,
+                -0.04886874416843057
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.4369769908849791,
+                -0.8757592994448001,
+                -0.2051749469917362
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.03347760544341662,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.22692702488696756,
+              "actual_all_corresponding_panel_spans_m": [
+                0.24241473556337784,
+                0.2062724028197644,
+                0.20630762751245318,
+                0.19469622509323553,
+                0.19331911983977978,
+                0.19408167644826102,
+                0.19401082413389428,
+                0.19392778669540883,
+                0.19384531624052861,
+                0.1937832383045296,
+                0.1937365495791208,
+                0.195000434093582,
+                0.19553108573095204,
+                0.19878501721545333,
+                0.20298489870671474,
+                0.21329748136816964
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.19331911983977978,
+              "actual_min_horizontal_outward_span_m": 0.18617314878114882,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.02673060381353764,
+                0.040342867328386336
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.23099348863451372,
+                0.23140116289964077
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2645808432379085,
+                0.26476624878521293
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 7,
+              "actual_original_parent_loop_center_m": [
+                0.0265998066064309,
+                -0.02393138213929805,
+                0.06087082956351382
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.09462492307648063,
+                -0.18407262116670609,
+                -0.05133425653912127
+              ],
+              "actual_second_root_ring_center_m": [
+                0.10502444114536047,
+                -0.21068392880260944,
+                -0.05903195822611451
+              ],
+              "actual_own_root_axis_tangent": [
+                0.3514541692783862,
+                -0.8993354265689917,
+                -0.2601456465421042
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.029589969270338645,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.19711806498053014,
+              "actual_all_corresponding_panel_spans_m": [
+                0.2132218601197988,
+                0.1885956980516641,
+                0.1886005976419024,
+                0.17840687594475316,
+                0.17527111417249264,
+                0.1751268701454141,
+                0.1750944895266706,
+                0.1750623238487934,
+                0.17503803381045044,
+                0.17502205031485438,
+                0.17502540111909137,
+                0.17512135431390002,
+                0.17662162140223753,
+                0.18460171394920763,
+                0.19073660025428485,
+                0.20277899729543566
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.17502205031485438,
+              "actual_min_horizontal_outward_span_m": 0.16507685868693905,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                -0.007928796992362491,
+                0.03704563225209413
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.21206768256694852,
+                0.21223799423201076
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.24168443277276153,
+                0.24180423541638027
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            }
+          ]
+        },
+        {
+          "frame": 180,
+          "root_opening_measured_actual_native_loop_order": [
+            {
+              "root": 1,
+              "actual_original_parent_loop_center_m": [
+                0.1392351621761918,
+                -0.01155526185175404,
+                0.04303478125075344
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.1844902327284217,
+                -0.05551273631863296,
+                -0.03952099476009607
+              ],
+              "actual_second_root_ring_center_m": [
+                0.20691955368965864,
+                -0.06887889606878161,
+                -0.04800703306682408
+              ],
+              "actual_own_root_axis_tangent": [
+                0.8169677417505862,
+                -0.48685028698944227,
+                -0.3090962746414865
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.02745435323208202,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.08389032466644036,
+              "actual_all_corresponding_panel_spans_m": [
+                0.1039265905250354,
+                0.10331221724134344,
+                0.10339152004541352,
+                0.10344741002184395,
+                0.09608097422377053,
+                0.08867637519827329,
+                0.08856349834757424,
+                0.08843167691244505,
+                0.0653510638091977,
+                0.055365341427115786,
+                0.06214520138780291,
+                0.07268073650521144,
+                0.07983276643932112,
+                0.09084589702304169,
+                0.10631753548622186,
+                0.1049180918111346
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.055365341427115786,
+              "actual_min_horizontal_outward_span_m": 0.0463261329820686,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.07000880387544356,
+                0.13625158529669357
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.18962262944296576,
+                0.19030966844782748
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.21735864419675902,
+                0.21747936611545063
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 2,
+              "actual_original_parent_loop_center_m": [
+                0.06873449470315661,
+                0.14139286428689957,
+                0.08532085426018707
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.08482262026518583,
+                0.21900659427046776,
+                0.01624172406445723
+              ],
+              "actual_second_root_ring_center_m": [
+                0.0934301211964339,
+                0.26224016956984997,
+                0.008828667771012988
+              ],
+              "actual_own_root_axis_tangent": [
+                0.19255698819600045,
+                0.967171205102262,
+                -0.16583626357924247
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.04470105713580565,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.08961947060759651,
+              "actual_all_corresponding_panel_spans_m": [
+                0.09219110849677817,
+                0.09928090839570755,
+                0.09751141376663819,
+                0.09722809810097488,
+                0.0970534381046973,
+                0.09696819416010521,
+                0.09701652909694439,
+                0.0777730425778084,
+                0.09071173124869472,
+                0.09104768540761561,
+                0.09138917921934187,
+                0.09166927252164239,
+                0.09185605893845712,
+                0.09190588998519261,
+                0.0918758806822366,
+                0.09186254770698472
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.0777730425778084,
+              "actual_min_horizontal_outward_span_m": 0.07258302652994171,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.11874210275370889,
+                0.16013061503064027
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.22464453041599078,
+                0.22626294919611792
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2694884277228388,
+                0.27082594393882464
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 3,
+              "actual_original_parent_loop_center_m": [
+                -0.021406474441811534,
+                0.14054636714550164,
+                0.07483719620638742
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.03588350570316834,
+                0.22360257431864738,
+                -0.0002203037229264737
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.04066119535127655,
+                0.262409333139658,
+                -0.007859238918172196
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.11992500487718902,
+                0.9740902159101877,
+                -0.19174525932405764
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.03983897814305592,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.09703231661075798,
+              "actual_all_corresponding_panel_spans_m": [
+                0.1130445349534651,
+                0.10208678015193955,
+                0.1021002425098507,
+                0.10206988168843273,
+                0.10177367446450877,
+                0.10143680587927868,
+                0.10132164105311323,
+                0.10120024377163474,
+                0.10109265877847644,
+                0.1010359400678649,
+                0.07981077190408768,
+                0.08967230464921488,
+                0.09491637691643662,
+                0.10369438812688066,
+                0.1081704860590332,
+                0.11450709499465574
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.07981077190408768,
+              "actual_min_horizontal_outward_span_m": 0.07674457976461187,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.09791172047780212,
+                0.1549762025344662
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.22185380026132717,
+                0.2224543086068636
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2616735784117637,
+                0.2623200712708301
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 4,
+              "actual_original_parent_loop_center_m": [
+                -0.11111683646837871,
+                0.044086747317730136,
+                0.08981050601384293
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.16598685551434755,
+                0.043175651691854,
+                -0.03548153268638998
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.18997463770210743,
+                0.04977873619645834,
+                -0.043628111481666565
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.916271153136015,
+                0.25222072661538436,
+                -0.31117821099235854
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.026179785433230844,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.08903417087739424,
+              "actual_all_corresponding_panel_spans_m": [
+                0.1165056479528133,
+                0.0864749358901767,
+                0.07489829351079204,
+                0.07491446074041466,
+                0.05270463965849362,
+                0.06223134494564841,
+                0.09714631548043134,
+                0.09706192002684605,
+                0.09697723833161015,
+                0.09690207490390321,
+                0.09685864296995769,
+                0.0968496165085705,
+                0.10726266530235375,
+                0.11771386040233238,
+                0.11778799427226917,
+                0.11841935286920457
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.05270463965849362,
+              "actual_min_horizontal_outward_span_m": 0.03754019524051914,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.04716536939974306,
+                0.13098542349950312
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.17379366407163263,
+                0.17424556554552112
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2001085922228208,
+                0.20028935635743678
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 5,
+              "actual_original_parent_loop_center_m": [
+                -0.09304040074348449,
+                -0.06763996550192436,
+                0.1453240338092049
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.17481383215636015,
+                -0.1477342313155532,
+                0.03117831438430585
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.21110510732978582,
+                -0.18889226950705051,
+                0.02339607019075629
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.654816493726287,
+                -0.7426292443133483,
+                -0.14041782306600753
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.05542205414971635,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.1290550291667015,
+              "actual_all_corresponding_panel_spans_m": [
+                0.1200910737926888,
+                0.08986794159376554,
+                0.1511929687320052,
+                0.184761281142986,
+                0.1846043939664438,
+                0.18458065570067286,
+                0.18470104777572563,
+                0.18494978665061598,
+                0.18536854913565504,
+                0.18582238350181163,
+                0.1862042688776255,
+                0.18650402774124805,
+                0.18663940526487072,
+                0.18664566170184999,
+                0.16109003304485223,
+                0.13882435465061904
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.08986794159376554,
+              "actual_min_horizontal_outward_span_m": 0.08932751368391947,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.034188092011168056,
+                0.15163831991468749
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.21876874771184093,
+                0.22083375371301806
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.274549357494247,
+                0.27592016693921917
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 6,
+              "actual_original_parent_loop_center_m": [
+                -0.020875906529389403,
+                -0.11262056417763233,
+                0.11300182123003262
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.07145580206997693,
+                -0.21602823492139578,
+                -0.02272955304943025
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.08608558587729931,
+                -0.24534885119646788,
+                -0.02958858583588153
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.43699715026456415,
+                -0.8758178470001883,
+                -0.20488189167567866
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.03347798446389252,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.14047845448813925,
+              "actual_all_corresponding_panel_spans_m": [
+                0.1624160793096054,
+                0.10863507751811953,
+                0.1086908289538112,
+                0.09165998240766833,
+                0.09230315079277465,
+                0.09503814857165127,
+                0.09492247063223849,
+                0.09478760638542415,
+                0.09465429707994888,
+                0.09455469875599765,
+                0.09448028428539983,
+                0.09891498808314844,
+                0.1005993278166761,
+                0.10752591125127893,
+                0.11386126697098689,
+                0.1288924522973536
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.09165998240766833,
+              "actual_min_horizontal_outward_span_m": 0.08290684478757444,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.037737885866291544,
+                0.1410488543587703
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.22475746614249056,
+                0.22541806385054564
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2584121914685311,
+                0.2587133005721175
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            },
+            {
+              "root": 7,
+              "actual_original_parent_loop_center_m": [
+                0.07271121002056381,
+                -0.10033327002416957,
+                0.07437185513712889
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.09618076542392373,
+                -0.18266484793275595,
+                -0.033376533654518425
+              ],
+              "actual_second_root_ring_center_m": [
+                0.10658382624387741,
+                -0.2092816885560751,
+                -0.041052020504139364
+              ],
+              "actual_own_root_axis_tangent": [
+                0.3515685377392355,
+                -0.8995087022109961,
+                -0.2593909364619076
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.029590420368246405,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.11025808354101238,
+              "actual_all_corresponding_panel_spans_m": [
+                0.13317009086866502,
+                0.09947960549729737,
+                0.09948577164023899,
+                0.08324394913794918,
+                0.07772214449311601,
+                0.07727100520777049,
+                0.07721447787397281,
+                0.07715892640515748,
+                0.07711828453559093,
+                0.07709263349269715,
+                0.07710104049286405,
+                0.07741806877755206,
+                0.08109432581756287,
+                0.09444796163832282,
+                0.1032899497302072,
+                0.12002402202449608
+              ],
+              "actual_corresponding_negative_root_span_count": 0,
+              "actual_min_corresponding_root_span_m": 0.07709263349269715,
+              "actual_min_horizontal_outward_span_m": 0.06621223119474852,
+              "actual_root_projected_intersect_m": 0.0,
+              "actual_parent_projected_minmax_m": [
+                0.06400852453940936,
+                0.12953610305652477
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.20662873654922193,
+                0.20692636868731837
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.23626697265921115,
+                0.23647686235475815
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": false
+            }
+          ]
+        },
+        {
+          "frame": 365,
+          "root_opening_measured_actual_native_loop_order": [
+            {
+              "root": 1,
+              "actual_original_parent_loop_center_m": [
+                0.24913131445646286,
+                -0.027567833370994776,
+                0.029347211064305156
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.1844785613939166,
+                -0.0554922993760556,
+                -0.02905973221641034
+              ],
+              "actual_second_root_ring_center_m": [
+                0.20691128261387348,
+                -0.06886369129642844,
+                -0.037529944675043225
+              ],
+              "actual_own_root_axis_tangent": [
+                0.8170785355616328,
+                -0.4870330808996651,
+                -0.30851490212603644
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.027454791973622664,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.021206825691719524,
+              "actual_all_corresponding_panel_spans_m": [
+                0.0005448459320936859,
+                -0.0006226644265426092,
+                -0.0005012280870805418,
+                -0.0004169800748806728,
+                -0.00950285326064298,
+                -0.018648505553234187,
+                -0.01882784709018566,
+                -0.019035802185732878,
+                -0.04902131893274546,
+                -0.06123021224306392,
+                -0.04871131960449566,
+                -0.029294391539247688,
+                -0.02014769467374045,
+                -0.006089311570378822,
+                0.009588407965894608,
+                0.0024100344323372707
+              ],
+              "actual_corresponding_negative_root_span_count": 12,
+              "actual_min_corresponding_root_span_m": -0.06123021224306392,
+              "actual_min_horizontal_outward_span_m": -0.07056164812138023,
+              "actual_root_projected_intersect_m": 0.06486322600581729,
+              "actual_parent_projected_minmax_m": [
+                0.15663547446366258,
+                0.2510550781475775
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.1861918521417602,
+                0.1872673898790854
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.21407643414637664,
+                0.21428365330790755
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 2,
+              "actual_original_parent_loop_center_m": [
+                0.11339922728283065,
+                0.24866140580603055,
+                0.06540079271923917
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.08477246423717588,
+                0.21896767430007458,
+                0.026608059844875243
+              ],
+              "actual_second_root_ring_center_m": [
+                0.0933915392961353,
+                0.26221517473459244,
+                0.019370471069123596
+              ],
+              "actual_own_root_axis_tangent": [
+                0.19287224426711633,
+                0.9677653820960669,
+                -0.16195821253588674
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.04468800107402976,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.027975071775723774,
+              "actual_all_corresponding_panel_spans_m": [
+                -0.02366005935341367,
+                -0.011041556388655878,
+                -0.013621625176731997,
+                -0.014109353548111103,
+                -0.01443618201171215,
+                -0.01462258876151133,
+                -0.014592690389597747,
+                -0.0485659968705577,
+                -0.026377528736962686,
+                -0.025847705222909665,
+                -0.025278981801690484,
+                -0.024793743164868265,
+                -0.02444761899518318,
+                -0.024317400673321263,
+                -0.02431766113206207,
+                -0.02428329359473198
+              ],
+              "actual_corresponding_negative_root_span_count": 16,
+              "actual_min_corresponding_root_span_m": -0.0485659968705577,
+              "actual_min_horizontal_outward_span_m": -0.049590120870309874,
+              "actual_root_projected_intersect_m": 0.07210102207258642,
+              "actual_parent_projected_minmax_m": [
+                0.22209884277951342,
+                0.29474004293894607
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.22263902086635964,
+                0.22525734354112303
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2676243092877779,
+                0.26965162808015597
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 3,
+              "actual_original_parent_loop_center_m": [
+                -0.04979431407907843,
+                0.24950617379867113,
+                0.06512027871436797
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.03586776793235913,
+                0.2235836749896407,
+                0.010646799195342282
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.04064915880007902,
+                0.26239676773548126,
+                0.003031786094652489
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.12001178046596328,
+                0.9741994525622557,
+                -0.19113502864935747
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.03984101268355026,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.01651324367911318,
+              "actual_all_corresponding_panel_spans_m": [
+                0.008171733197422116,
+                -0.010585244927254482,
+                -0.010569559051152436,
+                -0.010624502063175084,
+                -0.011082348358698268,
+                -0.011604234953392481,
+                -0.011792970172963121,
+                -0.011988090432045875,
+                -0.012158961284590215,
+                -0.012245026517483359,
+                -0.04363951778483561,
+                -0.024294078790548637,
+                -0.016213158047215185,
+                -0.002743109650308411,
+                0.0039221487370937926,
+                0.013422184771816344
+              ],
+              "actual_corresponding_negative_root_span_count": 13,
+              "actual_min_corresponding_root_span_m": -0.04363951778483561,
+              "actual_min_horizontal_outward_span_m": -0.046063555335344716,
+              "actual_root_projected_intersect_m": 0.0656638448911423,
+              "actual_parent_projected_minmax_m": [
+                0.19256530209483966,
+                0.2852614942987963
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.21959764940765403,
+                0.22056996925602296
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.25942698102751943,
+                0.2604345234287454
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 4,
+              "actual_original_parent_loop_center_m": [
+                -0.21374601063628992,
+                0.07299577751352142,
+                0.10081414959859103
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.1659855954349041,
+                0.04305147274862975,
+                -0.02438885992160067
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.1899763261899352,
+                0.04968136386014521,
+                -0.03251222101971507
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.9163046056816606,
+                0.2532227893631598,
+                -0.31026454607917614
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.026182047548679338,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.012499613879875608,
+              "actual_all_corresponding_panel_spans_m": [
+                0.019960429583604312,
+                -0.013583590359353751,
+                -0.027275924928754164,
+                -0.02724774075310096,
+                -0.055462797349281646,
+                -0.043794682355740286,
+                -0.001462490492775373,
+                -0.0016123043234758747,
+                -0.0017623457296943989,
+                -0.0018953628205559555,
+                -0.001971934649463598,
+                -0.0019874190098534365,
+                0.009937755361364738,
+                0.02193043518760627,
+                0.022062167234070947,
+                0.022837876680733706
+              ],
+              "actual_corresponding_negative_root_span_count": 11,
+              "actual_min_corresponding_root_span_m": -0.055462797349281646,
+              "actual_min_horizontal_outward_span_m": -0.07580603970514008,
+              "actual_root_projected_intersect_m": 0.07105451996993503,
+              "actual_parent_projected_minmax_m": [
+                0.13794400486442826,
+                0.2412154772362832
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.17016095726634817,
+                0.17096221901724157
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.1966202441324693,
+                0.1968667269231635
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 5,
+              "actual_original_parent_loop_center_m": [
+                -0.18556901862223943,
+                -0.13715572555859884,
+                0.16727185783286888
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.17490989295765758,
+                -0.1475921398960054,
+                0.0417011259978608
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.21118774823844433,
+                -0.18878995720297098,
+                0.034612672450748505
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6554300449144993,
+                -0.7443187321546147,
+                -0.12806670600559814
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.05534969835799821,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.016863137471594295,
+              "actual_all_corresponding_panel_spans_m": [
+                0.009989126339485043,
+                -0.03079945908475324,
+                0.04226055179470113,
+                0.08457743765502218,
+                0.08413419706198194,
+                0.08391398085565031,
+                0.08395254939996888,
+                0.08423232554160281,
+                0.08489784957824296,
+                0.08569683762888142,
+                0.08647396395891091,
+                0.08713414017474606,
+                0.08754378092770497,
+                0.08773001787891127,
+                0.058754864598440606,
+                0.03272421671669163
+              ],
+              "actual_corresponding_negative_root_span_count": 1,
+              "actual_min_corresponding_root_span_m": -0.03079945908475324,
+              "actual_min_horizontal_outward_span_m": -0.03227029789006452,
+              "actual_root_projected_intersect_m": 0.0630253878353417,
+              "actual_parent_projected_minmax_m": [
+                0.13333432116123703,
+                0.28027368985222906
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.21724830201688736,
+                0.22106433904014833
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2736991213748413,
+                0.27530035380818185
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 6,
+              "actual_original_parent_loop_center_m": [
+                -0.04954335478422373,
+                -0.2170994249837739,
+                0.1302943831043584
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.07144734263420105,
+                -0.2160163465887308,
+                -0.011161673042806797
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.08607854833826423,
+                -0.24534084275364876,
+                -0.01800419935170794
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.43703124355078976,
+                -0.8759169466051215,
+                -0.20438491825575314
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.033478626345310264,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.037535524800496434,
+              "actual_all_corresponding_panel_spans_m": [
+                0.06450102354046935,
+                -0.005719043918672231,
+                -0.00563034132464508,
+                -0.025703246758086638,
+                -0.0218027943902842,
+                -0.016759820287436597,
+                -0.016953890443944197,
+                -0.017178107084785177,
+                -0.017398088111359348,
+                -0.01756026042542746,
+                -0.01768011904251123,
+                -0.009509533501968082,
+                -0.006521343548629554,
+                0.003836290343689829,
+                0.011646183243415771,
+                0.030064373514068717
+              ],
+              "actual_corresponding_negative_root_span_count": 12,
+              "actual_min_corresponding_root_span_m": -0.025703246758086638,
+              "actual_min_horizontal_outward_span_m": -0.03827500129351627,
+              "actual_root_projected_intersect_m": 0.03750623025206776,
+              "actual_parent_projected_minmax_m": [
+                0.12360246818680279,
+                0.2596833855658291
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.22217715531376134,
+                0.22327142541055908
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.255945536099326,
+                0.25644613781660264
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 7,
+              "actual_original_parent_loop_center_m": [
+                0.1254603195596825,
+                -0.19205421818928284,
+                0.078425479110923
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.09615553799085319,
+                -0.18262916430830956,
+                -0.02167890252894722
+              ],
+              "actual_second_root_ring_center_m": [
+                0.10656453529372811,
+                -0.2092552650719881,
+                -0.029317181615624577
+              ],
+              "actual_own_root_axis_tangent": [
+                0.35175975964842426,
+                -0.8997976012943575,
+                -0.2581266127252352
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.029591211096114223,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.007050721156283114,
+              "actual_all_corresponding_panel_spans_m": [
+                0.03516310440536846,
+                -0.005852123865536292,
+                -0.005847278698175724,
+                -0.026473715556825334,
+                -0.03392692883071584,
+                -0.03475527410615099,
+                -0.034857258266758034,
+                -0.0349558366382936,
+                -0.03502454886415732,
+                -0.035064851134706865,
+                -0.03504293899979861,
+                -0.034451085509805954,
+                -0.028529504993444886,
+                -0.01107194833746703,
+                -0.0001331082513707964,
+                0.02019482054215539
+              ],
+              "actual_corresponding_negative_root_span_count": 13,
+              "actual_min_corresponding_root_span_m": -0.035064851134706865,
+              "actual_min_horizontal_outward_span_m": -0.05002408455746103,
+              "actual_root_projected_intersect_m": 0.035064851134706865,
+              "actual_parent_projected_minmax_m": [
+                0.1565604444490109,
+                0.23853656598118125
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.2034717148464744,
+                0.20400964691451176
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.23314801262597362,
+                0.233532770795039
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            }
+          ]
+        },
+        {
+          "frame": 720,
+          "root_opening_measured_actual_native_loop_order": [
+            {
+              "root": 1,
+              "actual_original_parent_loop_center_m": [
+                0.2578591937199235,
+                -0.028839541162597016,
+                0.028260152641450986
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.18447737116366625,
+                -0.05549020890612155,
+                -0.027989698515739292
+              ],
+              "actual_second_root_ring_center_m": [
+                0.20691043511033058,
+                -0.06886213715188205,
+                -0.03645829181186855
+              ],
+              "actual_own_root_axis_tangent": [
+                0.8170897759769222,
+                -0.4870518748881188,
+                -0.3084554573385783
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.02745483373579494,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.029628705697848468,
+              "actual_all_corresponding_panel_spans_m": [
+                -0.0077404872594284534,
+                -0.008950657570323269,
+                -0.008824982766375306,
+                -0.00873792207357895,
+                -0.017960480310753858,
+                -0.027245029708186166,
+                -0.02743134448776244,
+                -0.027647237179076453,
+                -0.058182283142558675,
+                -0.07056854745122905,
+                -0.05759413903598529,
+                -0.03747124630938846,
+                -0.028166198374835135,
+                -0.013865176042987355,
+                0.0018291666321912994,
+                -0.005807491492734203
+              ],
+              "actual_corresponding_negative_root_span_count": 15,
+              "actual_min_corresponding_root_span_m": -0.07056854745122905,
+              "actual_min_horizontal_outward_span_m": -0.07989833823255679,
+              "actual_root_projected_intersect_m": 0.0743332971810178,
+              "actual_parent_projected_minmax_m": [
+                0.16351697302597432,
+                0.2601747691029262
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.1858414719219084,
+                0.18695718824547616
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2137409823610448,
+                0.2139578481397304
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 2,
+              "actual_original_parent_loop_center_m": [
+                0.11694647238722869,
+                0.25718060455151964,
+                0.06381875501496584
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.08476744021754712,
+                0.21896377857774496,
+                0.027646479284157977
+              ],
+              "actual_second_root_ring_center_m": [
+                0.09338767500594258,
+                0.2622126657515764,
+                0.020426467854122166
+              ],
+              "actual_own_root_axis_tangent": [
+                0.19290371096158537,
+                0.9678240831702346,
+                -0.1615694969136931
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.04468672347165,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.03735028288837869,
+              "actual_all_corresponding_panel_spans_m": [
+                -0.03288671697628414,
+                -0.019835029605906294,
+                -0.022481315708725982,
+                -0.022991265330477864,
+                -0.023335452477624627,
+                -0.02353409121190405,
+                -0.023507874007024924,
+                -0.05864558748121961,
+                -0.03572824146804262,
+                -0.03517887641153873,
+                -0.03458606498788144,
+                -0.03407841933194669,
+                -0.033714217065573704,
+                -0.033573855887270125,
+                -0.033569270370265254,
+                -0.0335316239534007
+              ],
+              "actual_corresponding_negative_root_span_count": 16,
+              "actual_min_corresponding_root_span_m": -0.05864558748121961,
+              "actual_min_horizontal_outward_span_m": -0.05954735004829637,
+              "actual_root_projected_intersect_m": 0.08299020515243774,
+              "actual_parent_projected_minmax_m": [
+                0.23032362357926392,
+                0.30543105963448175
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.222440854482044,
+                0.22516716307604603
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.26743855572791686,
+                0.2695369147102631
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 3,
+              "actual_original_parent_loop_center_m": [
+                -0.05204885808416293,
+                0.25815968903211445,
+                0.06434856845925634
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.03586622281000018,
+                0.2235818188637495,
+                0.011713230327586643
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.040647977864864515,
+                0.26239553466439247,
+                0.004100565187400207
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.12002031300381069,
+                0.9742101520853181,
+                -0.19107512669201265
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.03984121466765806,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.02557105320435501,
+              "actual_all_corresponding_panel_spans_m": [
+                -0.00019448211668227414,
+                -0.01956952254651863,
+                -0.01955384296232286,
+                -0.019611470896952327,
+                -0.02008319476303465,
+                -0.020621230918954885,
+                -0.020817417145498934,
+                -0.021019874633632463,
+                -0.021196964138914604,
+                -0.021285752617763665,
+                -0.05348704977843937,
+                -0.03338833894804644,
+                -0.025081108041929142,
+                -0.011237347027352932,
+                -0.004396888969819971,
+                0.005355615585732575
+              ],
+              "actual_corresponding_negative_root_span_count": 14,
+              "actual_min_corresponding_root_span_m": -0.05348704977843937,
+              "actual_min_horizontal_outward_span_m": -0.055847584037657674,
+              "actual_root_projected_intersect_m": 0.0762330120067316,
+              "actual_parent_projected_minmax_m": [
+                0.20008607212937554,
+                0.2956095758072554
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.21937656380052378,
+                0.22038616222864307
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.2592075917791189,
+                0.2602498285415673
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 4,
+              "actual_original_parent_loop_center_m": [
+                -0.22189675519863764,
+                0.07529171304001163,
+                0.10168805279924224
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.1659854743629694,
+                0.0430395295843482,
+                -0.02332202740944922
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.18997648917138577,
+                0.049671999644488096,
+                -0.03144315612735227
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.9163077231051403,
+                0.2533191525202916,
+                -0.31017666505440816
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.026182268471029304,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.02062682444102486,
+              "actual_all_corresponding_panel_spans_m": [
+                0.01223038170755066,
+                -0.021592854582691327,
+                -0.03545212632000477,
+                -0.0354227099650068,
+                -0.06411319501874946,
+                -0.05227249698548506,
+                -0.009353446698613094,
+                -0.009510117356158122,
+                -0.009667012493030584,
+                -0.009806091573900642,
+                -0.009886111432752778,
+                -0.009902259347850731,
+                0.0021431776313191784,
+                0.014259216423740919,
+                0.014397001013331755,
+                0.015185834688818452
+              ],
+              "actual_corresponding_negative_root_span_count": 11,
+              "actual_min_corresponding_root_span_m": -0.06411319501874946,
+              "actual_min_horizontal_outward_span_m": -0.08480540532440307,
+              "actual_root_projected_intersect_m": 0.08016471015121149,
+              "actual_parent_projected_minmax_m": [
+                0.14516354463394937,
+                0.24997582652348352
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.16981111637227203,
+                0.17064897771695162
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.19628669067363685,
+                0.1965377454635145
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 5,
+              "actual_original_parent_loop_center_m": [
+                -0.19291757941246032,
+                -0.14267662117878596,
+                0.16901493879655996
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.17491895286366343,
+                -0.1475787404924631,
+                0.04269341920462466
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.21119554340839386,
+                -0.18878030963242054,
+                0.0356703887518961
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.6554827087620699,
+                -0.7444722819749678,
+                -0.12689932972606022
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.05534332189058288,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.007881819633958474,
+              "actual_all_corresponding_panel_spans_m": [
+                0.001210808772316589,
+                -0.040420587506204156,
+                0.03354203341296183,
+                0.07653471921391684,
+                0.07605697631688692,
+                0.07581099987231443,
+                0.07583559821590427,
+                0.07611335221043562,
+                0.07680153858695477,
+                0.0776355128518413,
+                0.07845613524859883,
+                0.07915718422489373,
+                0.07960024811895133,
+                0.07981046537630718,
+                0.05057970489820391,
+                0.02425924082730161
+              ],
+              "actual_corresponding_negative_root_span_count": 1,
+              "actual_min_corresponding_root_span_m": -0.040420587506204156,
+              "actual_min_horizontal_outward_span_m": -0.04189933185282038,
+              "actual_root_projected_intersect_m": 0.07344295906975545,
+              "actual_parent_projected_minmax_m": [
+                0.14129674824460323,
+                0.2905507071866731
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.21710774811691763,
+                0.2211072136209104
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.27363527221089823,
+                0.27525338985933706
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 6,
+              "actual_original_parent_loop_center_m": [
+                -0.05182010413435429,
+                -0.2253970674106053,
+                0.13166774569877557
+              ],
+              "actual_true_first_root_ring_center_m": [
+                -0.07144655857700855,
+                -0.21601524483412504,
+                -0.010091482108691707
+              ],
+              "actual_second_root_ring_center_m": [
+                -0.08607789780944586,
+                -0.2453401042148471,
+                -0.01693248189985752
+              ],
+              "actual_own_root_axis_tangent": [
+                -0.4370343894679284,
+                -0.8759261071108257,
+                -0.20433892752989907
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.033478690888033714,
+              "actual_parent_to_first_mean_signed_root_span_m": 0.029326580785389203,
+              "actual_all_corresponding_panel_spans_m": [
+                0.0566930201780382,
+                -0.014831699543962336,
+                -0.014740066816452027,
+                -0.03505427717010513,
+                -0.030895390855077434,
+                -0.025669828916815837,
+                -0.02587130341139473,
+                -0.026103878722000422,
+                -0.026331912527531264,
+                -0.026499797579702916,
+                -0.026623765284243133,
+                -0.018156247557764685,
+                -0.015064118851428401,
+                -0.004433041667780182,
+                0.003495031506258876,
+                0.022183358844192536
+              ],
+              "actual_corresponding_negative_root_span_count": 13,
+              "actual_min_corresponding_root_span_m": -0.03505427717010513,
+              "actual_min_horizontal_outward_span_m": -0.04788729582878543,
+              "actual_root_projected_intersect_m": 0.047169198648148475,
+              "actual_parent_projected_minmax_m": [
+                0.1304247284867846,
+                0.2691080700810252
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.22193887143287674,
+                0.22307356088493444
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.25571773753719307,
+                0.25623701773391383
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            },
+            {
+              "root": 7,
+              "actual_original_parent_loop_center_m": [
+                0.1296496188098734,
+                -0.19933863322843204,
+                0.07874741513197395
+              ],
+              "actual_true_first_root_ring_center_m": [
+                0.09615324856713414,
+                -0.1826259233057499,
+                -0.02061645242429222
+              ],
+              "actual_second_root_ring_center_m": [
+                0.10656278301030397,
+                -0.20925286505371332,
+                -0.02825135283637792
+              ],
+              "actual_own_root_axis_tangent": [
+                0.3517770350119372,
+                -0.8998237789279895,
+                -0.2580117914242734
+              ],
+              "actual_root_first_to_next_center_spacing_m": 0.029591284839888977,
+              "actual_parent_to_first_mean_signed_root_span_m": -0.0011846981353715851,
+              "actual_all_corresponding_panel_spans_m": [
+                0.027342405976048038,
+                -0.014254306510901392,
+                -0.014249800551604415,
+                -0.03522472643850151,
+                -0.0428318317312396,
+                -0.04369091311446274,
+                -0.04379734227215298,
+                -0.04390006767936713,
+                -0.043971374686433466,
+                -0.04401290989448428,
+                -0.04398945776900498,
+                -0.04337496056058476,
+                -0.03727386458645812,
+                -0.019489496145768562,
+                -0.008383511989312836,
+                0.012229980327728159
+              ],
+              "actual_corresponding_negative_root_span_count": 14,
+              "actual_min_corresponding_root_span_m": -0.04401290989448428,
+              "actual_min_horizontal_outward_span_m": -0.059281540602604044,
+              "actual_root_projected_intersect_m": 0.04401290989448428,
+              "actual_parent_projected_minmax_m": [
+                0.1639166567481732,
+                0.24719835161907647
+              ],
+              "actual_first_ring_projected_minmax_m": [
+                0.2031854417245922,
+                0.20374688014424475
+              ],
+              "actual_next_ring_projected_minmax_m": [
+                0.23286512144365815,
+                0.2332674519595698
+              ],
+              "actual_parent_and_child_plane_crosses_or_overlaps_in_root_direction": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "scope": "Separate performance-only candidate for original root and upper full source proof. Exact source archive differential passed actual six real poses; unchanged original SAT/old-contact and shell tests, ordered pair/count results and station visibility all unchanged. No native or shared lane held by worker. Only actual full accepted original receipt byte-equivalence warrants activation; original proof source and central proof paths untouched.",
+  "files": [
+    {
+      "path": "exact_source_proof_acceleration_v1.py",
+      "bytes": 3415,
+      "sha256": "605fa3a96c219adc1ce983877b62ac6f8c652a13690befd65dad9484a2b56e77"
+    },
+    {
+      "path": "differential_actual_source_proof_acceleration_v1.py",
+      "bytes": 10847,
+      "sha256": "76a7848802738f96be825fc2b40ef02f39d890d865d634c10f71d2240ca62c5c"
+    },
+    {
+      "path": "execute_original_proof_exact_accelerated_v1.py",
+      "bytes": 3530,
+      "sha256": "89c833e02c39efa3764818f2d5919712041d91179a94fff731bf68d9c7db22ac"
+    },
+    {
+      "path": "no_network_exact_proof_accelerated_replay_v1_exec.py",
+      "bytes": 3616,
+      "sha256": "519de05941c49b16f2603fc1e949f40970811faa17baa9a247d8e5d28f550525"
+    },
+    {
+      "path": "replay_existing_full_integer_proof_exact_acceleration_guarded_v1.sh",
+      "bytes": 5605,
+      "sha256": "d7de380e28bf7106f8fcf27c0f88ed78f68ad5329c32f4a798404f5ada95a8ac"
+    },
+    {
+      "path": "actual-archive-differential-v1-attempt1/jac-actual-archive-differential.json",
+      "bytes": 7095,
+      "sha256": "c1b5661d8f963a17d51b68bf9ace25340792124946e8234d8080210ae774e0fb"
+    },
+    {
+      "path": "actual-archive-differential-v1-attempt1/silk-actual-archive-differential.json",
+      "bytes": 7092,
+      "sha256": "46eb530b32d86177511fff0d5f390bbd408195f6616645a70397f5068f95f4f0"
+    }
+  ],
+  "actual_archive_component_differential": {
+    "jac": [
+      {
+        "source_frame": 401,
+        "actual_geometry_scope": "upper",
+        "actual_both_fan_changed_pair_checks": 72,
+        "actual_ordered_pair_and_count_payload_sha256": "7acc5073064ea11fbe41810bdf3295f37f2580d62d7f4cb3a36ec85195657ed5",
+        "actual_possible_candidate_contacts": 383,
+        "actual_new_possible_contacts": 3,
+        "actual_shape_and_order_and_count_equal": true,
+        "actual_original_and_accelerated_pair_cpu_s": [
+          0.5518681870000013,
+          0.32620724399999856
+        ],
+        "actual_station_count": 7006,
+        "actual_station_float64_payload_sha256": "80f7f98d4dff8c69ca9893941036571bdacc93cbd77d07533da7c9ecc6cc67e1",
+        "actual_station_exact": true,
+        "actual_original_and_accelerated_station_cpu_s": [
+          0.042547754000000104,
+          0.01711739099999976
+        ],
+        "actual_root_shell_subset_rows": [],
+        "actual_original_and_accelerated_root_shell_cpu_s": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "source_frame": 474,
+        "actual_geometry_scope": "upper",
+        "actual_both_fan_changed_pair_checks": 82,
+        "actual_ordered_pair_and_count_payload_sha256": "3735d589ab84f3355a3fd0f64dfa72ef1bc5e06ad201c063be6b5d40988b08b2",
+        "actual_possible_candidate_contacts": 454,
+        "actual_new_possible_contacts": 20,
+        "actual_shape_and_order_and_count_equal": true,
+        "actual_original_and_accelerated_pair_cpu_s": [
+          0.5906670159999994,
+          0.371845791999998
+        ],
+        "actual_station_count": 9081,
+        "actual_station_float64_payload_sha256": "30a4089e3f55362902c51860ab7185edf1fb0260efa7a0ebd692bd5f283ba5dd",
+        "actual_station_exact": true,
+        "actual_original_and_accelerated_station_cpu_s": [
+          0.03960125900000033,
+          0.0239534589999999
+        ],
+        "actual_root_shell_subset_rows": [],
+        "actual_original_and_accelerated_root_shell_cpu_s": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "source_frame": 474,
+        "actual_geometry_scope": "root",
+        "actual_both_fan_changed_pair_checks": 29,
+        "actual_ordered_pair_and_count_payload_sha256": "f09a82721bf7e058ec20fd6f2818587b74e30fbe1654e225b24e50f4177ce39a",
+        "actual_possible_candidate_contacts": 167,
+        "actual_new_possible_contacts": 3,
+        "actual_shape_and_order_and_count_equal": true,
+        "actual_original_and_accelerated_pair_cpu_s": [
+          0.2054154360000009,
+          0.1097782569999981
+        ],
+        "actual_station_count": 9092,
+        "actual_station_float64_payload_sha256": "bbdfe326db7794ca51c43aee741dd95886f180dfe5e9414d83eab8752253b97c",
+        "actual_station_exact": true,
+        "actual_original_and_accelerated_station_cpu_s": [
+          0.06117333700000005,
+          0.025316410999999928
+        ],
+        "actual_root_shell_subset_rows": [
+          {
+            "axis": 1,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 30,
+            "four_actual_signed_distance_payloads_sha256": [
+              "274da7114e1ff5563579681b4af8eba6de5048841aa1ab71d78785a05f6fd4fe",
+              "54f9d73e226ee9dc954b4f5b36409bd629a04a7c66b813d457c1edd6163b72e6",
+              "4e8f8009e4979ff7962b4cdb9573dfee1a4afdf252aa31b27cb3e903fc5165c3",
+              "0cb9a8f491a8d443df08718c14220ef26297a4c5700925aaeca982e6aec8d822"
+            ]
+          },
+          {
+            "axis": 2,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 25,
+            "four_actual_signed_distance_payloads_sha256": [
+              "444aca40023a86f172c840fa7a37ca6862d97a8d9cee7f913df06caa0e29b3d3",
+              "639df816b794e2954a226d3a4c5a3d06c608af188396b3d487e06e7919884682",
+              "b04030ae4d2572eaae76800b825d782cb7bf4f1884b98a80b7083ee644458039",
+              "ca5396025d3f9f5848b89a1ebec37913a4f286359459feebfc13e3c8dc7fb017"
+            ]
+          },
+          {
+            "axis": 3,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 0,
+            "four_actual_signed_distance_payloads_sha256": [
+              "e10f60d4413306b7eff454f78ae8c331e3d186cab28d4b29b372c702be394391",
+              "6d5bf366279520b718fa2d6999a561255135ea668813b082a7479a90ecdbf9e7",
+              "e10f60d4413306b7eff454f78ae8c331e3d186cab28d4b29b372c702be394391",
+              "6d5bf366279520b718fa2d6999a561255135ea668813b082a7479a90ecdbf9e7"
+            ]
+          },
+          {
+            "axis": 4,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 20,
+            "four_actual_signed_distance_payloads_sha256": [
+              "0fd6032eac78e1898ef2f89dec788c322105783fc83c8137e7c429218faa117d",
+              "bb048f56c7d376a88af073269ae0aedc850095b96079705c0b3adba68859045b",
+              "174d8e6a7501788473378779960753d139cd10a5783625d8be53e7c831d54672",
+              "d3fff527886cce1e268ac50aac09b320853b22c77feca19610d565a4c42e3252"
+            ]
+          },
+          {
+            "axis": 5,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 20,
+            "four_actual_signed_distance_payloads_sha256": [
+              "01176ef98c0d6c07374d69f3a6c5699b3b87ba967fd8821c9c81e29b5760d8b6",
+              "daea7a209dd13266339663220e9cb21e05510c42e05ed8f4d9340fd7fc099520",
+              "12b088f3929dcb6c4d44d97f188f652050e4d1c716a7ebf5e394ba77bba6ab8f",
+              "fa369f034e984fc63ae0190f6f9f7cbf204ff6bfc346d97e90d4bbca6d201527"
+            ]
+          },
+          {
+            "axis": 6,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 20,
+            "four_actual_signed_distance_payloads_sha256": [
+              "ac654d0851b23f637ff55951610f5b55ebe5a99b779f7d9f05086b9716a10cdd",
+              "a72aeee3b20730a20eb7458def841e4f3fcab5c0eb4caa429af43cfc654ede58",
+              "4f5b0fc404679cc692be38b9ece431531ea5fbe740afd518ecba743b5650ffcc",
+              "bc01f8b3c34fb196c2e7ac1d6172f6805d0ab2dec4eb8f163f9f2389011f2ae0"
+            ]
+          }
+        ],
+        "actual_original_and_accelerated_root_shell_cpu_s": [
+          1.2389712169999991,
+          0.5118122150000017
+        ]
+      }
+    ],
+    "silk": [
+      {
+        "source_frame": 401,
+        "actual_geometry_scope": "upper",
+        "actual_both_fan_changed_pair_checks": 54,
+        "actual_ordered_pair_and_count_payload_sha256": "084072f916ecc1c58f5b0dbe685cd7f26c28bc69d5d414647c629653578f79b4",
+        "actual_possible_candidate_contacts": 0,
+        "actual_new_possible_contacts": 0,
+        "actual_shape_and_order_and_count_equal": true,
+        "actual_original_and_accelerated_pair_cpu_s": [
+          0.39210654000000034,
+          0.2147783470000002
+        ],
+        "actual_station_count": 3884,
+        "actual_station_float64_payload_sha256": "ecf16b4314b0052a11078a3cc58c7be232fd068e53e2d482709b0dfa695c0b77",
+        "actual_station_exact": true,
+        "actual_original_and_accelerated_station_cpu_s": [
+          0.0290369290000001,
+          0.01694751399999994
+        ],
+        "actual_root_shell_subset_rows": [],
+        "actual_original_and_accelerated_root_shell_cpu_s": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "source_frame": 738,
+        "actual_geometry_scope": "upper",
+        "actual_both_fan_changed_pair_checks": 58,
+        "actual_ordered_pair_and_count_payload_sha256": "a95d27a806972beee17e896f2193091dba838f434decbbabb221086ac0373360",
+        "actual_possible_candidate_contacts": 0,
+        "actual_new_possible_contacts": 0,
+        "actual_shape_and_order_and_count_equal": true,
+        "actual_original_and_accelerated_pair_cpu_s": [
+          0.4652036810000002,
+          0.25721912500000155
+        ],
+        "actual_station_count": 4596,
+        "actual_station_float64_payload_sha256": "acc168bb8d079023a7c36be65463ac106082fa68ec090f523f2e288898bd1e77",
+        "actual_station_exact": true,
+        "actual_original_and_accelerated_station_cpu_s": [
+          0.030293491000000117,
+          0.017304499999999834
+        ],
+        "actual_root_shell_subset_rows": [],
+        "actual_original_and_accelerated_root_shell_cpu_s": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "source_frame": 738,
+        "actual_geometry_scope": "root",
+        "actual_both_fan_changed_pair_checks": 12,
+        "actual_ordered_pair_and_count_payload_sha256": "7fc5399a4bdbc341058987a08e6bb26f5d7547dadb733ecf5f06257274dca170",
+        "actual_possible_candidate_contacts": 52,
+        "actual_new_possible_contacts": 1,
+        "actual_shape_and_order_and_count_equal": true,
+        "actual_original_and_accelerated_pair_cpu_s": [
+          0.08341058600000073,
+          0.04334647300000061
+        ],
+        "actual_station_count": 4607,
+        "actual_station_float64_payload_sha256": "5bbcf52745f4c635a50d5a0483d2f9c9a77ac75c9040cd30b22fe5d84a55cd9d",
+        "actual_station_exact": true,
+        "actual_original_and_accelerated_station_cpu_s": [
+          0.027857290000000035,
+          0.01359839900000015
+        ],
+        "actual_root_shell_subset_rows": [
+          {
+            "axis": 1,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 32,
+            "four_actual_signed_distance_payloads_sha256": [
+              "c0cd27ce0a0a2c1a15ebd6f11de561ac054833276349b237b2de978b893ad836",
+              "1f662b77450e3f1f79ad059eb4d2bbd9eadb62dceb231748246d13637520fa12",
+              "733d1aeae7d9dcc9b0717c9be2af6ceca89718ff4cb36a15ff960c078ea0c13c",
+              "f2256daee7ee0cbb2ac1af469f11dbc62cb0b3d1a5388651f2dd90c545dc9020"
+            ]
+          },
+          {
+            "axis": 2,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 0,
+            "four_actual_signed_distance_payloads_sha256": [
+              "5a775c91ac3acd04634f290c7bf11afdc0e53d679fe997a90e837799e2ad989c",
+              "1be98f437e1cac184692c6bec5c218f25e486164f5f1d7d292fe4754ca404ae0",
+              "5a775c91ac3acd04634f290c7bf11afdc0e53d679fe997a90e837799e2ad989c",
+              "1be98f437e1cac184692c6bec5c218f25e486164f5f1d7d292fe4754ca404ae0"
+            ]
+          },
+          {
+            "axis": 3,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 20,
+            "four_actual_signed_distance_payloads_sha256": [
+              "414606733582879ae0fdedcac7bedccc8bff3b46b309cc4dde56f9edbf49eb15",
+              "031e1c7234db40a066445bca8ceb7a64309ebe4d63011732998305a8abbd3157",
+              "1e8086602e6e776b54d5b7b1faf31875f23fe4b5fc6831bdc7cc3fd5b7ea9f92",
+              "0cb5658c47f46114391e019bb943881deea2a7970aad6fed5301ed32108f42b5"
+            ]
+          },
+          {
+            "axis": 4,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 0,
+            "four_actual_signed_distance_payloads_sha256": [
+              "60f09924b8bfea3a8ef0181fdb21cb75dabe396158c1cbc0d51202c8c2e3201c",
+              "a204b7b9d7bd2177c38afc992cb25b751333080ccded9259283309809f71b274",
+              "60f09924b8bfea3a8ef0181fdb21cb75dabe396158c1cbc0d51202c8c2e3201c",
+              "a204b7b9d7bd2177c38afc992cb25b751333080ccded9259283309809f71b274"
+            ]
+          },
+          {
+            "axis": 5,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 0,
+            "four_actual_signed_distance_payloads_sha256": [
+              "5e21009c702fa4ce78de7c0e0eed49931ab17c6a81e3253855bb6212e18f7b22",
+              "bc368d96676178e35783b8fc319cf0fecd92b4a4a1ad9de21a1b9c7ef00e93a6",
+              "5e21009c702fa4ce78de7c0e0eed49931ab17c6a81e3253855bb6212e18f7b22",
+              "bc368d96676178e35783b8fc319cf0fecd92b4a4a1ad9de21a1b9c7ef00e93a6"
+            ]
+          },
+          {
+            "axis": 6,
+            "old_and_candidate_root_points": 143,
+            "actual_changed_candidate_points": 0,
+            "four_actual_signed_distance_payloads_sha256": [
+              "1baab94102c6d10a70c3b4ac0f7fc6ef0e06b5f29529fb27a802d1d303f4afeb",
+              "d821e5fd42d1e724e8212f091c39399f936120330d24cabf2f22fe2040045ef6",
+              "1baab94102c6d10a70c3b4ac0f7fc6ef0e06b5f29529fb27a802d1d303f4afeb",
+              "d821e5fd42d1e724e8212f091c39399f936120330d24cabf2f22fe2040045ef6"
+            ]
+          }
+        ],
+        "actual_original_and_accelerated_root_shell_cpu_s": [
+          0.7218154389999998,
+          0.3846692009999999
+        ]
+      }
+    ]
+  },
+  "actual_reference_original_full_upper_jac_receipt": {
+    "relative_to_structural_realism": "native-upper-cambium-source-study/stagger-v5-jac-integer-339-401-attempt1/actual-source-proof.json",
+    "bytes": 13485,
+    "sha256": "aee8c8532af5ac2a1c3d7a8d26ee6abe67ae19a40202d006cff6c8f28d048953",
+    "actual_existing_63_date_gate_passed": true
+  },
+  "future_single_root_replay_command": "bash replay_existing_full_integer_proof_exact_acceleration_guarded_v1.sh upper jac 339 401 aee8c8532af5ac2a1c3d7a8d26ee6abe67ae19a40202d006cff6c8f28d048953",
+  "actual_full_receipt_replay_pending": true,
+  "unchanged_original_v5_upper_source_sha256": "58ca2ce99c75fec7b8d6202f029f73c0f61e5b8442cb8d657176f5e249e1c5c6",
+  "unchanged_original_v2_root_source_sha256": "f81e35943e8b5ea48c8a3f4dd848ceede235324040425160db70deef3d467fde",
+  "actual_no_fewer_dates_or_tolerances_or_actors": true
+}

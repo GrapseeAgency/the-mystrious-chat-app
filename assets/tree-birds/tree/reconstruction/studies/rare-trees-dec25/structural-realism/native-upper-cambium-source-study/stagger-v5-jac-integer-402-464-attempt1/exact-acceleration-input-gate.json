@@ -1,0 +1,20 @@
+{
+  "scope": "Actual full integer pure source proof via prior verified receipt-exact acceleration. All original source proof logic and receipt format unchanged; source evidence only, no native or visual acceptance.",
+  "variant": "upper",
+  "species_slug": "jac",
+  "actual_source_integer_range": [
+    402,
+    464
+  ],
+  "actual_proof_sha256": "36077368998814331d5cfc0ec08f264071b7eb9023e0742f79e1b8e1afb500b4",
+  "exact_source_plan_sha256": "e1b5d46472bb0eb5ae9eeb163f8f9612e149805d98f3167252cac732653d9938",
+  "exact_original_proof_script_sha256": "58ca2ce99c75fec7b8d6202f029f73c0f61e5b8442cb8d657176f5e249e1c5c6",
+  "accelerator_full_reference_equivalence_receipt_sha256": "42bf0d2d041c1220d4e8666186db37cfeba23c5bfb760db1ae364d84e969b970",
+  "actual_reference_species_slug": "jac",
+  "actual_reference_frames": [
+    339,
+    401
+  ],
+  "actual_proof_passed": true,
+  "actual_failure_count": 0
+}
