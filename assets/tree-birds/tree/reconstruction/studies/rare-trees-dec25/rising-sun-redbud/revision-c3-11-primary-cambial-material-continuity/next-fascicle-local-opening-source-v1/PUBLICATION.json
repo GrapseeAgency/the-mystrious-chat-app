@@ -1,0 +1,38 @@
+{
+  "actualOriginalParentSourceManifestSHA256": "ed225ae4e17d22a88a305592af67171487f0d6b0c24a8ddf777d1a3c7d973ec3",
+  "actualPriorSourceFileSHA256": {
+    "src/build_species.py": "499528d1711c2a2068ce6c15b1f41e76752fadb1d240c21f9cf37e2c9d072d48",
+    "src/species_anatomy.py": "a09ff08034c62ccfa022ec45d1b985fe483f9eb2aa96afecfd78054c418f2334"
+  },
+  "bytes": 155761,
+  "fileCount": 6,
+  "files": {
+    "ACTUAL-C39-FASCICLE-OWN-OPENING-FIELD-BANK-BOUND-V1.json": {
+      "bytes": 68654,
+      "sha256": "bc79899208e227d46371c30333577006526f76ccf01664da9306c6496d174341"
+    },
+    "C311-ADD-OWN-FASCICLE-AGE.patch": {
+      "bytes": 2426,
+      "sha256": "d550704db90b895be87b093928e52ab71afbc996fa19618952d948accf73bcc3"
+    },
+    "FASCICLE-OWN-AGE-POLICY.json": {
+      "bytes": 66624,
+      "sha256": "4c9632593f8ec7e554e91ddfea480d524e57476cdbbc1b7c091a12d43135f954"
+    },
+    "README.md": {
+      "bytes": 1861,
+      "sha256": "f081f7e14810c2caa4fd413908b3150a6bb234155a9b243116bbc7066e0ad265"
+    },
+    "audit_actual_fascicle_own_opening_field_bank_v1.py": {
+      "bytes": 10611,
+      "sha256": "7bf470270ecc3d7e161f04cedd56b52f367a596a26f19a40789d8fe587c5847f"
+    },
+    "fascicle_own_age_bank.py": {
+      "bytes": 5585,
+      "sha256": "67f46339d1a5e4943f002b724ec7450ad182dd0e3266846a76e5ba159a68c4f7"
+    }
+  },
+  "kind": "Additive actual source flower local age component; no scene authored or native run",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-11-primary-cambial-material-continuity/next-fascicle-local-opening-source-v1/"
+}

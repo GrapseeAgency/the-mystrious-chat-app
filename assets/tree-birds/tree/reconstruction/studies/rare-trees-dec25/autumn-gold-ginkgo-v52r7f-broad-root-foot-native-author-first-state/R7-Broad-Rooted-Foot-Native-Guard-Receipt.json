@@ -1,0 +1,38 @@
+{
+  "edition": "native-v5.2r7f-broad-root-foot",
+  "guards": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "author",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 63.3,
+  "outputs": {
+    "Autumn-Gold-Ginkgo-Broad-Rooted-Foot-v5.2r7f.author.json": {
+      "bytes": 8147,
+      "sha256": "d1f0af1cd69f5efae92b00d6a7e3349eb78e01dd5913412a5ad9ad2b726bd408"
+    },
+    "Autumn-Gold-Ginkgo-Broad-Rooted-Foot-v5.2r7f.blend": {
+      "bytes": 72127693,
+      "sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 779380,
+  "prior_native_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+  "prior_native_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+  "result": "success",
+  "runtime_guard_sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40",
+  "schema": "anuxeve.rare-tree.r7-broad-rooted-foot-native-slot.v1",
+  "scope": "Actual one root-coordinated author or independent native stock; same bounded no-network guard. No visual acceptance.",
+  "source_manifest_sha256": "37343ff6ec7cfbc991135faa3ad54243bf5bb3f9ff69604846e2be24eb1114b1",
+  "species": "ginkgo"
+}

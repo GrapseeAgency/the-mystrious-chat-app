@@ -1,0 +1,50 @@
+{
+  "actual_native_author": {
+    "bytes": 8147,
+    "sha256": "d1f0af1cd69f5efae92b00d6a7e3349eb78e01dd5913412a5ad9ad2b726bd408"
+  },
+  "actual_native_author_guard": {
+    "bytes": 1523,
+    "sha256": "abcd934af6fba4712f6e20f4e3f1407c41ee1ed1b8d770a8682bb68591ae30e7"
+  },
+  "actual_native_master": {
+    "bytes": 72127693,
+    "sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e"
+  },
+  "actual_native_stock": {
+    "bytes": 24911,
+    "sha256": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a"
+  },
+  "actual_native_stock_guard": {
+    "bytes": 1325,
+    "sha256": "ca2628b82cab8a997848bae8dec02ebe90cced1ef21d2166c738c05543b87d3d"
+  },
+  "actual_previous_optical_png": {
+    "bytes": 281715,
+    "sha256": "f56f98ba279c867a0972680597e39ba5f609bad9dd6a2eca9601fdf70f68c36f"
+  },
+  "actual_previous_optical_receipt": {
+    "bytes": 4967,
+    "sha256": "9b55ecca9ef1946cf0c86a0aaf2f4db8a118a21bdbf76bc2e7a3858272836f04"
+  },
+  "actual_projection_source": {
+    "bytes": 5152,
+    "sha256": "45623c49c3b6127a8ab97487022022f2a74a5335ea45e95c1526aa55fb19be6c"
+  },
+  "scope": "Actual prior independently guarded R6 same 522x416 crop, rejected as production art; matched exact lens/ray lattice, no full-frame claim.",
+  "source_only_members": {
+    "r7_broad_foot_optical_guard.py": {
+      "bytes": 14741,
+      "sha256": "e026a5208a9de371fc985209128db6708ef81d00b67ef9ef6da4d4a14b55da8a"
+    },
+    "r7_broad_foot_optical_renderer.py": {
+      "bytes": 12550,
+      "sha256": "907fb767363f16e60b84cbdff498af412f458849dda32df7d3f1c211e12a9082"
+    },
+    "root-run-r7-matched-optics-local.sh": {
+      "bytes": 583,
+      "sha256": "b88ab047c1aa7c7350096c7e11508d2bfc0d7581df8e8cb4037e25dcd1235488"
+    }
+  },
+  "species": "ginkgo"
+}

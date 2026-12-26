@@ -1,0 +1,50 @@
+{
+  "actual_native_author": {
+    "bytes": 8069,
+    "sha256": "ec720c5fb8ef5d944cdc0cac5ab1b3c3617e572d54e3bf58cee9e5685fbb495f"
+  },
+  "actual_native_author_guard": {
+    "bytes": 1525,
+    "sha256": "7237a93bac2431258cbde150e939ee6a1a927a9f8d9d2c9a6b075f961f7dc03a"
+  },
+  "actual_native_master": {
+    "bytes": 47828362,
+    "sha256": "5d7c64979fda431761899995250117d1cabcc47ef6360a70ecc809a5e6d5d84a"
+  },
+  "actual_native_stock": {
+    "bytes": 30618,
+    "sha256": "4ef0de49585158a7d6f9d8c2550e5b38695c547df84a2c279806172c3450b6b9"
+  },
+  "actual_native_stock_guard": {
+    "bytes": 1326,
+    "sha256": "c2a353c3de5251ff6587e0eb0349f275703c641005174eec0e422d880a02bd16"
+  },
+  "actual_previous_optical_png": {
+    "bytes": 502023,
+    "sha256": "f4b8e391239dd04aae47b0d2e01e80e9d594b9544bce0ee94896f6febf562faa"
+  },
+  "actual_previous_optical_receipt": {
+    "bytes": 4331,
+    "sha256": "4be96835621a7926f8071260c5825ec4962aa600967db25d644900eccc417c6e"
+  },
+  "actual_projection_source": {
+    "bytes": 5168,
+    "sha256": "ccacf62a3c48222995f6f7ec699341589f6c60f0773b1a86dabc5c69e784cc95"
+  },
+  "scope": "Actual prior independently guarded R5 full root view rejected as production; R6 full native optical timeout retained, no R6 optical image claimed. Distinct R7 same-lens crop, not a retry or full-frame replacement.",
+  "source_only_members": {
+    "r7_broad_foot_optical_guard.py": {
+      "bytes": 14726,
+      "sha256": "3817ea460c7943e5f45fbe107e86d351404b378c423cc27c4f118aa8a011a445"
+    },
+    "r7_broad_foot_optical_renderer.py": {
+      "bytes": 12685,
+      "sha256": "0db488e4d80a1094db72354b3d1c6663394b082db7a4e1eab4c413728c337398"
+    },
+    "root-run-r7-matched-optics-local.sh": {
+      "bytes": 589,
+      "sha256": "1a14aaa79bff9902c3207739896ec5cf4bf706e8fd8e86005f603f6a894ee68b"
+    }
+  },
+  "species": "sweetgum"
+}

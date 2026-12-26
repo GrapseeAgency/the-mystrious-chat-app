@@ -1,0 +1,26 @@
+{
+  "actual_full_decoded_sha256": "72aa7dc6d5cfbf61ae8861a24add5962972265978430a6c50761081b73ef691a",
+  "actual_independent_stock_source_sha256": "4ef0de49585158a7d6f9d8c2550e5b38695c547df84a2c279806172c3450b6b9",
+  "actual_master": {
+    "decoded_bytes": 143406812,
+    "encoded_bytes": 47828362,
+    "encoded_sha": "5d7c64979fda431761899995250117d1cabcc47ef6360a70ecc809a5e6d5d84a",
+    "frames": 201,
+    "readback_sha": "4ef0de49585158a7d6f9d8c2550e5b38695c547df84a2c279806172c3450b6b9",
+    "vertices": 290447
+  },
+  "exact_factory_ui_relative_neutral": [
+    {
+      "bytes": 1090,
+      "exact_relative_neutral": true,
+      "field": "dir[1090]",
+      "field_offset": 171624,
+      "sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+      "structure": "FileSelectParams"
+    }
+  ],
+  "host_prefix_hits": 0,
+  "schema": "anuxeve.rare-tree.r7-broad-foot-actual-native-local-neutral-identity.v1",
+  "scope": "Actual exact local native editable fully decoded and factory UI metadata relative. No rewrite, transfer, native launch or visual acceptance.",
+  "species": "sweetgum"
+}

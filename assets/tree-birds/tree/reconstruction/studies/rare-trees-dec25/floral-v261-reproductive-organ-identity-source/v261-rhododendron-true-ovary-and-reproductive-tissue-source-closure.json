@@ -1,0 +1,30 @@
+{
+  "scope": "Actual accepted local Rhododendron V24731 composed graph; original native-source all8 donor variants with all152 actual true bell-level ovaries, unique exact source tissue IDs. Original donor V257 residual omitted male drop for all190 true stamens (7600 donor faces per variant). Candidate true male tissue transfer with each own corolla; true persistent style/calyx/pedicel separate. Source genuinely missing superior ovary body added from exact previous mature capsule shape, 4\u20136mm true anthesis source and actual style root ring seated. Source schedule all unfruiting sites and actual old variant0 fruit source contact-only candidate; other original fruiting cohorts held until V260 continuous clearance. No new true native or visual claim.",
+  "files": [
+    {
+      "path": "reproductive_tissue.py",
+      "bytes": 7448,
+      "sha256": "8e430a50ac035141d850444c25c7a0cd8067d8ffef24045fe665d2f96e0bef91"
+    },
+    {
+      "path": "true_ovary_body.py",
+      "bytes": 8672,
+      "sha256": "1400670b0bc9ab8cb1f9639c6bec2bd249c239547597e9c2c28731c8d2fcaa11"
+    },
+    {
+      "path": "reproductive_lifecycle_calendar.py",
+      "bytes": 4046,
+      "sha256": "4805f7df5d81da882c8997a314da3c5b449e20ffe1cd68d717fc33d88d0f0ffa"
+    },
+    {
+      "path": "audit_reproductive_source.py",
+      "bytes": 12557,
+      "sha256": "3c1994d5373e67b28cda2b5dcce33efa735cc3d424b7df2d4faa27cace569d7d"
+    },
+    {
+      "path": "v261-actual-real-reproductive-identity-rhododendron-arboreum.json",
+      "bytes": 774274,
+      "sha256": "d70665b4fd81804425c05d8954a299e39fd94f8b3b098e8de727983744a29526"
+    }
+  ]
+}

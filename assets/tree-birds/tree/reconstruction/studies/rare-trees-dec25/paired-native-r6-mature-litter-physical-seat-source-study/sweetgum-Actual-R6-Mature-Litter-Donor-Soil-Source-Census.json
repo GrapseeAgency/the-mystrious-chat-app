@@ -1,0 +1,107 @@
+{
+  "actual_existing_native_stock_readback_sha256": "6ab037fdd1edf648247c374b281b74039f0c71715fe6623e0cb309b303e961fa",
+  "actual_existing_old_mature_litter_visible_rows": 12229,
+  "actual_native_source": {
+    "actual_exact_key_sha256s": [
+      "f900fdd2b5e389d5ab3628a8c288e98210af15e6a62c1243aae1c93c7293a539"
+    ],
+    "block_header_counts": 39615,
+    "native_frames_decoded": 67,
+    "requested_keys": [
+      19
+    ],
+    "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+    "source_compressed_sha256": "52f6203dbdf174651d756acb8946e7a0d5a1878ac6bb0e7e67caa8b243c65064",
+    "total_native_frames": 201
+  },
+  "actual_new_conservative_floor_gap_gt5mm": 1885,
+  "actual_new_donor_global_cell_conservative_floor_contact_gap_m_percentiles": [
+    0.0003003283078360439,
+    0.0004343570333507063,
+    0.0007194205095014193,
+    0.0017254065781512375,
+    0.0065056360543193185,
+    0.010221303122403541,
+    0.014260825050163503
+  ],
+  "actual_old_source_floor_gap_gt10mm": 11446,
+  "actual_old_source_floor_gap_gt5mm": 12172,
+  "actual_old_source_floor_penetration_below_1mm": 0,
+  "actual_old_source_min_floor_gap_m_percentiles": [
+    0.002373579634490315,
+    0.005984849991688001,
+    0.01126956801538961,
+    0.014669624484162555,
+    0.01829685088713858,
+    0.020193812530372873,
+    0.024290569041503715
+  ],
+  "actual_old_source_stock_visible_litter_at_f615": 12229,
+  "actual_source_grounded_litter_original_stable_ids_sha256": "0a36f4c710f770b29067e86efcb2f26676da2828241d5962507b04e0a1c1aca0",
+  "exact_native_donor_and_old_ground_field_matches": {
+    "actual_old_mature_litter_ground_0": {
+      "actual_matching_native_DATA_payloads": 1,
+      "bytes": 40032,
+      "sha256": "dd52f3b2fa0c288ea9e736cb7d77a8bd4723750d9ed3f74657b8e25ba1f67f71"
+    },
+    "actual_old_mature_litter_ground_1": {
+      "actual_matching_native_DATA_payloads": 1,
+      "bytes": 38664,
+      "sha256": "dbf901273f12f5cc775fc4f348d8ce4c13b61b07260389eeecc916aa0e3d26c1"
+    },
+    "actual_old_mature_litter_ground_2": {
+      "actual_matching_native_DATA_payloads": 1,
+      "bytes": 39696,
+      "sha256": "c15fcd3328fa7c1599f1d89c349bf1ed7f50443dc0c092893c6c86b27ee13aef"
+    },
+    "actual_old_mature_litter_ground_3": {
+      "actual_matching_native_DATA_payloads": 1,
+      "bytes": 30972,
+      "sha256": "3ff43d05bb3a11226782503653a6bdd8d0d4476f1e1d221721f61704f2e05231"
+    },
+    "actual_old_mature_live_ground_0": {
+      "actual_matching_native_DATA_payloads": 1,
+      "bytes": 157428,
+      "sha256": "239ee471078ab7493e1eae1382d945b2986de3012e6dee6c9fae362c62e2a56c"
+    },
+    "actual_old_mature_live_ground_1": {
+      "actual_matching_native_DATA_payloads": 1,
+      "bytes": 156768,
+      "sha256": "a3a78af8b2843ab5642a2c023401989995c744e469191214c9fd6be554e24ce3"
+    },
+    "actual_old_mature_live_ground_2": {
+      "actual_matching_native_DATA_payloads": 1,
+      "bytes": 157152,
+      "sha256": "0ff0de845d954b85d56518e9c9339c386a4abafe766dedc588b3e935f0e9d6a6"
+    },
+    "actual_old_mature_live_ground_3": {
+      "actual_matching_native_DATA_payloads": 1,
+      "bytes": 125376,
+      "sha256": "bdc26669bb675ed69ea356a46ce96515b685eed34b0f81787b922db18ce92939"
+    },
+    "actual_original_donor_0": {
+      "actual_matching_native_DATA_payloads": 2,
+      "bytes": 9252,
+      "sha256": "11d5646dc78e4f9d054c514fdc3bace133ea875fd63d840f0a427c5f2bfeb6e0"
+    },
+    "actual_original_donor_1": {
+      "actual_matching_native_DATA_payloads": 2,
+      "bytes": 9252,
+      "sha256": "77eb73264defe958a3a28cb027f21c7e203308bb633cd372ebdb4f47ac51ab0c"
+    },
+    "actual_original_donor_2": {
+      "actual_matching_native_DATA_payloads": 2,
+      "bytes": 9252,
+      "sha256": "be06c18da94d94c5c431bd98299dda2806d299a9a030427c4cbc3574ea6f2249"
+    },
+    "actual_original_donor_3": {
+      "actual_matching_native_DATA_payloads": 2,
+      "bytes": 9252,
+      "sha256": "9da3e45355bb329486a59e0e013e41e2fba03f15ad73939cae73124ca1e66212"
+    }
+  },
+  "old_landing_center_within_1p25m_root_room_requires_root_check": 725,
+  "schema": "anuxeve.rare-tree.r6-actual-native-mature-litter-donor-floor-census.v1",
+  "scope": "Actual exact R6 native donor and original old ground-seat DATA payloads, actual sampled original mature litter stable rows and actual ground orientation/source scale. Conservative true native soil upper bound; root clearance separately required, no actual rendered pixel or art claim.",
+  "species": "sweetgum"
+}

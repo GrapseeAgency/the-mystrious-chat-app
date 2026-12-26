@@ -1,0 +1,26 @@
+{
+  "actualSourceManifestSHA256": "ed225ae4e17d22a88a305592af67171487f0d6b0c24a8ddf777d1a3c7d973ec3",
+  "bytes": 62610,
+  "fileCount": 4,
+  "files": {
+    "ACTUAL-C311-BUNDLED-HELPER-CONTRACT.json": {
+      "bytes": 11734,
+      "sha256": "c1c3d55b28cfbc1bcf5c84f69c69e6b9f583fd9830994dde7c1276187bd15c4f"
+    },
+    "prepare_local_primary_material.py": {
+      "bytes": 16527,
+      "sha256": "1cdb42f568961b22b39113a25e3083bc87ac9c7e316b196d409598a71b7d8e15"
+    },
+    "probe_primary_material_stock.py": {
+      "bytes": 26761,
+      "sha256": "2d4075a56abd99b85dd624d8d463ca94c3da5fe1cf1bd6a46ff9bf27bc9f1ce8"
+    },
+    "run_primary_material_stock.py": {
+      "bytes": 7588,
+      "sha256": "84f2021b52828abd2b410dc5eff4b885a22cc0b1ffb67c14fa6daecb90bfe9b5"
+    }
+  },
+  "kind": "Source-only native local binding and independent stock readiness, exact original source; no native run",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-11-primary-cambial-material-continuity/native-primary-material-stock-v1-ready/"
+}

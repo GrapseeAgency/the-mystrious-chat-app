@@ -1,0 +1,229 @@
+{
+  "actual_native_bark_fields": {
+    "birth": {
+      "bytes": 2119856,
+      "sha256": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+    },
+    "flow": {
+      "bytes": 6359568,
+      "sha256": "606f6bd1d38cdf48828d024b50ad2986f561591fc3be99d1f6f0de1ee1ad1b64"
+    },
+    "rest": {
+      "bytes": 6359568,
+      "sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778"
+    }
+  },
+  "actual_native_curvilinear_chart": {
+    "axial": {
+      "bytes": 2119856,
+      "sha256": "78bad5113216acd8bae8d4105ff505b5473459571c0f506c3cc589e9b3d4acf5"
+    },
+    "radial": {
+      "bytes": 6359568,
+      "sha256": "68f4c7f81704aaeb106cea29a5df86c13d8176805ffda5f2f9ad599ab2694985"
+    }
+  },
+  "actual_native_grass": {
+    "actual_clock_drivers_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+    "actual_node_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+    "face_sizes_sha256": "745dbbf553a0dd205d09f169e28aca942f44e979885948c740c6a44f5f9a400c",
+    "faces": 111718,
+    "faces_flat_sha256": "a15384a50bb2ffffe0d4ea3e3705a372120ff26114e9cb0df8b4aa086a2f5d9d",
+    "fade_sha256": "f0c8d87f68dd5bf3d187f2799e1ac211c30a75e03542e41dff077d6325c1d5b4",
+    "near_sha256": "c84e260ff623a1cfa60b7c15e306b7d8a19ee9b2a374e84e1a7cf17ae3afb270",
+    "origin_sha256": "906f229225c3e4892f246daf32a92ec12e6986fd980175944546091c4499b90b",
+    "roles_sha256": "66a1e033bc1b9e79894c371c86c3887732022cc39c3850ca7f75b1d4627c93e3",
+    "smooth_sha256": "5b97d52589a0f8af6731567aa40c019b8786783082f8d2b97abfa1f9d480278d",
+    "vertices": 193040,
+    "vertices_sha256": "91b1a786630842e3d7b33764196fc4c797b70b074a17e41a8fc6188340282604"
+  },
+  "actual_new_native_keys": [
+    {
+      "actual_changed_original_vertices": 0,
+      "age": 0.0,
+      "index": 0,
+      "sha256": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c"
+    },
+    {
+      "actual_changed_original_vertices": 0,
+      "age": 0.038,
+      "index": 1,
+      "sha256": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1"
+    },
+    {
+      "actual_changed_original_vertices": 0,
+      "age": 0.083,
+      "index": 2,
+      "sha256": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377"
+    },
+    {
+      "actual_changed_original_vertices": 0,
+      "age": 0.13,
+      "index": 3,
+      "sha256": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083"
+    },
+    {
+      "actual_changed_original_vertices": 0,
+      "age": 0.18,
+      "index": 4,
+      "sha256": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61"
+    },
+    {
+      "actual_changed_original_vertices": 0,
+      "age": 0.236,
+      "index": 5,
+      "sha256": "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca"
+    },
+    {
+      "actual_changed_original_vertices": 0,
+      "age": 0.29,
+      "index": 6,
+      "sha256": "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d"
+    },
+    {
+      "actual_changed_original_vertices": 0,
+      "age": 0.345,
+      "index": 7,
+      "sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f"
+    },
+    {
+      "actual_changed_original_vertices": 0,
+      "age": 0.404,
+      "index": 8,
+      "sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc"
+    },
+    {
+      "actual_changed_original_vertices": 0,
+      "age": 0.46,
+      "index": 9,
+      "sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954"
+    },
+    {
+      "actual_changed_original_vertices": 0,
+      "age": 0.516,
+      "index": 10,
+      "sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07"
+    },
+    {
+      "actual_changed_original_vertices": 759,
+      "age": 0.576,
+      "index": 11,
+      "sha256": "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698"
+    },
+    {
+      "actual_changed_original_vertices": 744,
+      "age": 0.635,
+      "index": 12,
+      "sha256": "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9"
+    },
+    {
+      "actual_changed_original_vertices": 761,
+      "age": 0.691,
+      "index": 13,
+      "sha256": "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e"
+    },
+    {
+      "actual_changed_original_vertices": 710,
+      "age": 0.748,
+      "index": 14,
+      "sha256": "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0"
+    },
+    {
+      "actual_changed_original_vertices": 716,
+      "age": 0.807,
+      "index": 15,
+      "sha256": "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e"
+    },
+    {
+      "actual_changed_original_vertices": 744,
+      "age": 0.86,
+      "index": 16,
+      "sha256": "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab"
+    },
+    {
+      "actual_changed_original_vertices": 755,
+      "age": 0.906,
+      "index": 17,
+      "sha256": "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43"
+    },
+    {
+      "actual_changed_original_vertices": 762,
+      "age": 0.955,
+      "index": 18,
+      "sha256": "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef"
+    },
+    {
+      "actual_changed_original_vertices": 763,
+      "age": 1.0,
+      "index": 19,
+      "sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778"
+    }
+  ],
+  "chart_proof_sha256": "50cec199ad549212303a8c7aa6c818a4d575ea027b80857025bcc8d608e7a02c",
+  "edition": "native-v5.2r7f-broad-root-foot",
+  "geometry_proof_sha256": "fd536a472ff76413b05cf673db30d536672b50ed7c9ea8a1736736b87c9c6d5c",
+  "new_master": {
+    "bytes": 72127693,
+    "name": "Autumn-Gold-Ginkgo-Broad-Rooted-Foot-v5.2r7f.blend",
+    "sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e"
+  },
+  "original_exact_scene_state": {
+    "actual_original_bark_graphs": {
+      "0": "3d23d4a8fc83c2a92fc48bd531d5993bf5ff0721267fa9e1b911ed8c5f0f6200",
+      "1": "d2c8935f73c40688ba9177024298a2facca5a4e761579ef947a7cd6dc7b5ecdb",
+      "2": "0bd9ae2a7dc58b9cd50958ce8ee17f3477d636ba90c835a4954a9eeccaae7ace",
+      "3": "f1fa8f2eb521b6e1607489b4864f656c48b02c28140423fe6c074efe0b6ceb94"
+    },
+    "old_meadow_fixed": {
+      "driver_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+      "hide_render": false,
+      "material_slots": [
+        "Young meadow blade 0",
+        "Young meadow blade 1",
+        "Young meadow blade 2",
+        "Young meadow blade 3",
+        "Young meadow blade 4"
+      ],
+      "modifier_ids": [
+        [
+          "Rooted fine meadow | curved true blade tufts",
+          "NODES",
+          "Rooted fine meadow | curved true blade tufts"
+        ]
+      ],
+      "native_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+      "parent": null,
+      "transform": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "original_topology": [
+      "8d41c8e184de43ffb02cc48b32eeed96f931c30340f57013e8b6fcc9fa65b730",
+      "a41c8439670421a3ec585ed9d3ef61204b919523e05962077aaffe92dfdd211e",
+      "b7dedb41b452329d3e955436734df0e27bd9985310622f6c2fb56b9c74e8c24d",
+      "81e1baf7e57fc61f49532816b98f8362ed5cd95d52d6a7c385adf7598b5f76df"
+    ],
+    "prior_note_sha256": "70b5fe939bcb4548b2d4a7960ca163f80dac797c5f30a645ecafaed987e45ffb",
+    "protected_scene": "01360c6d884bba80d9d261e4fe44d0bd15ac41c07a36347291c73768b2a9f8e8"
+  },
+  "prior_native_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+  "prior_native_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+  "schema": "anuxeve.rare-tree.r7-broad-rooted-foot-native-author.v1",
+  "scope": "Actual original R6 real broad root foot shape keys and dependent true native material fields, original topology/old material graphs and all earlier source exact, no optical acceptance.",
+  "species": "ginkgo",
+  "turf_proof_sha256": "5c37361d06b5653583c41f84b62c682fdf4276d66b30dc680f0d464a325fd8cf"
+}

@@ -1,0 +1,101 @@
+{
+  "actual_local_safe_native_receipts": {
+    "american-sweetgum-v41r7f-broad-root-foot-native-author-first-state/R7-Broad-Rooted-Foot-Native-Guard-Receipt.json": {
+      "bytes": 1525,
+      "sha256": "7237a93bac2431258cbde150e939ee6a1a927a9f8d9d2c9a6b075f961f7dc03a"
+    },
+    "american-sweetgum-v41r7f-broad-root-foot-native-author-first/American-Sweetgum-Broad-Rooted-Foot-v4.1r7f.author.json": {
+      "bytes": 8069,
+      "sha256": "ec720c5fb8ef5d944cdc0cac5ab1b3c3617e572d54e3bf58cee9e5685fbb495f"
+    },
+    "american-sweetgum-v41r7f-broad-root-foot-native-reopen-first-state/R7-Broad-Rooted-Foot-Native-Guard-Receipt.json": {
+      "bytes": 1326,
+      "sha256": "c2a353c3de5251ff6587e0eb0349f275703c641005174eec0e422d880a02bd16"
+    },
+    "american-sweetgum-v41r7f-broad-root-foot-native-reopen-first/Native-Lifecycle-Readback.json": {
+      "bytes": 30618,
+      "sha256": "4ef0de49585158a7d6f9d8c2550e5b38695c547df84a2c279806172c3450b6b9"
+    },
+    "autumn-gold-ginkgo-v52r7f-broad-root-foot-native-author-first-state/R7-Broad-Rooted-Foot-Native-Guard-Receipt.json": {
+      "bytes": 1523,
+      "sha256": "abcd934af6fba4712f6e20f4e3f1407c41ee1ed1b8d770a8682bb68591ae30e7"
+    },
+    "autumn-gold-ginkgo-v52r7f-broad-root-foot-native-author-first/Autumn-Gold-Ginkgo-Broad-Rooted-Foot-v5.2r7f.author.json": {
+      "bytes": 8147,
+      "sha256": "d1f0af1cd69f5efae92b00d6a7e3349eb78e01dd5913412a5ad9ad2b726bd408"
+    },
+    "autumn-gold-ginkgo-v52r7f-broad-root-foot-native-reopen-first-state/R7-Broad-Rooted-Foot-Native-Guard-Receipt.json": {
+      "bytes": 1325,
+      "sha256": "ca2628b82cab8a997848bae8dec02ebe90cced1ef21d2166c738c05543b87d3d"
+    },
+    "autumn-gold-ginkgo-v52r7f-broad-root-foot-native-reopen-first/Native-Lifecycle-Readback.json": {
+      "bytes": 24911,
+      "sha256": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a"
+    }
+  },
+  "files": {
+    "paired-native-r7-broad-root-foot-matched-optical-source/ginkgo/Actual-R7-Native-Local-Neutral-Proof.json": {
+      "bytes": 1108,
+      "sha256": "bf5025fc39da5960e1051aa04f747b8a4d418e229ae0845239c94eaa1d9a47cd"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/ginkgo/r7_broad_foot_optical_guard.py": {
+      "bytes": 14741,
+      "sha256": "e026a5208a9de371fc985209128db6708ef81d00b67ef9ef6da4d4a14b55da8a"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/ginkgo/r7_broad_foot_optical_renderer.py": {
+      "bytes": 12550,
+      "sha256": "907fb767363f16e60b84cbdff498af412f458849dda32df7d3f1c211e12a9082"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/ginkgo/root-run-r7-matched-optics-local.sh": {
+      "bytes": 583,
+      "sha256": "b88ab047c1aa7c7350096c7e11508d2bfc0d7581df8e8cb4037e25dcd1235488"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/ginkgo/source-handoff-manifest.json": {
+      "bytes": 1774,
+      "sha256": "85a1250f6580f9b37fc28acdab4b725045b24261b6045e6d9fc4543691463998"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/prepare_r7_exact_broad_foot_optics.py": {
+      "bytes": 8603,
+      "sha256": "8242403b48b0a0d47342844df46d9e0f0ccced355493531bd0fd93e97de37100"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/r7_actual_native_local_neutral_read.py": {
+      "bytes": 3564,
+      "sha256": "0ccb204a4d50bb6f48ff2f370ee4e0a79afbc16f4c8069da647014020f9ea9c1"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/r7_broad_foot_optical_guard_template.py": {
+      "bytes": 12827,
+      "sha256": "8476e5d614a1a6a1f1c3b23fdab4ddbd73d43e023199f56e0b02e97e73d4a3d9"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/r7_broad_foot_optical_renderer_template.py": {
+      "bytes": 11241,
+      "sha256": "1d409d675dd45d3cd374678e0336f12a9113678fd1589f2e3c6df5299da3488f"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/root-run-r7-broad-foot-stock-local.sh": {
+      "bytes": 1412,
+      "sha256": "9625eba8e4d9ebc4b9b594ab09dc76ae21debf63b0f2d8fea8bdd00757d1acea"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/sweetgum/Actual-R7-Native-Local-Neutral-Proof.json": {
+      "bytes": 1110,
+      "sha256": "58dd995cf3644fe55a44c4a7a7098cda2e33673fe692d3d086cbbd816dea0425"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/sweetgum/r7_broad_foot_optical_guard.py": {
+      "bytes": 14726,
+      "sha256": "3817ea460c7943e5f45fbe107e86d351404b378c423cc27c4f118aa8a011a445"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/sweetgum/r7_broad_foot_optical_renderer.py": {
+      "bytes": 12685,
+      "sha256": "0db488e4d80a1094db72354b3d1c6663394b082db7a4e1eab4c413728c337398"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/sweetgum/root-run-r7-matched-optics-local.sh": {
+      "bytes": 589,
+      "sha256": "1a14aaa79bff9902c3207739896ec5cf4bf706e8fd8e86005f603f6a894ee68b"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/sweetgum/source-handoff-manifest.json": {
+      "bytes": 1852,
+      "sha256": "0012d7a0696c3241062d03b084f436455b939d68ec0ac54e0d3393e827b7a920"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r7-broad-foot-local-exact-readable-source-and-native-receipts.v1",
+  "scope": "Exact readable source for one root-coordinated optical each, both actual native author and independent stock complete, exact local source neutral metadata proved. No native binary upload, no optical acceptance yet. Preserved prior source and actual R6 Sweetgum optical timeout.",
+  "stage": "paired-native-r7-broad-root-foot-matched-optical-source"
+}

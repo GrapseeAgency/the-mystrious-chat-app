@@ -1,0 +1,142 @@
+{
+  "scope": "Separate actual existing Silk adult donor source true-arc correction and exact held original recipe focal contact. Actual stock source input/preflight/native pilot future only; no native/editable/visual claim. Existing original native master untouched. No opaque binary/raw logs/private path.",
+  "positive_members": [
+    {
+      "path": "actual_source_nyctinasty_rotational_correction_kernel_v2.py",
+      "bytes": 2990,
+      "sha256": "a3f2c4fe78e6829c2902273471588fea25002accd0a404e27ef18c56ba957023"
+    },
+    {
+      "path": "replay_existing_silk_leaf_source_fold_correction_v2.py",
+      "bytes": 12787,
+      "sha256": "5543c98968e22ec81e03fd5c4d8b1c39d88026a0bc9f3acfada62bdc3fb948e6"
+    },
+    {
+      "path": "analytic_all_original_adult_silk_rotational_response_v1.py",
+      "bytes": 4778,
+      "sha256": "a9805bed908a14e2cd57f43e84fe0c830d1cac4aa4be527be68c7e23de0748a5"
+    },
+    {
+      "path": "focal_silk_original_donor_rotation_full_surrounding_source_v2.py",
+      "bytes": 6583,
+      "sha256": "0a2cdce5f9215beab325f54f449ea613cb1c7b3cc0bd74094c9601c4db5f30ac"
+    },
+    {
+      "path": "focal_silk_paired_leaf_arc_amplitude_source_v1.py",
+      "bytes": 6034,
+      "sha256": "f583c654332bfdf74a3985b157f1a516b55c173ea6608b826c4c446bd45398b2"
+    },
+    {
+      "path": "exact_existing_native_silk_leaf_fold_input_preflight_v2.py",
+      "bytes": 7377,
+      "sha256": "3e1dbe0309119d8e27919b1850190467d878c1d731ffe5a90435e644b476d5e4"
+    },
+    {
+      "path": "replay_actual_stock_silk_focal_arc_source_v1.py",
+      "bytes": 7778,
+      "sha256": "e55fb6204e18f660d54dc57b0f61c9035c05ff99f8b7356c5e6145079d346771"
+    },
+    {
+      "path": "native_shared_silk_leaf_arc_corrective_key_pilot_v2.py",
+      "bytes": 9629,
+      "sha256": "4c601d2d4158fe5f5a17f6407b95571a528ad96120f6e903c02b59246f7081cc"
+    },
+    {
+      "path": "README-living-silk-pulvinule-arc-source.md",
+      "bytes": 5284,
+      "sha256": "071d88ae84231aeb30e535f860ef25c50e7561785e86fc74a9c26da0036a9b5c"
+    },
+    {
+      "path": "actual-all-adult-native-source-analytic-fold-response-attempt1/proof.json",
+      "bytes": 1879626,
+      "sha256": "4592d90db7fe5e292ad8cd91bf3f52528f1cf906dd7858eb50310dbb2934ca13"
+    },
+    {
+      "path": "actual-focal-paired-blade-full-surrounding-source-attempt1/actual-original-recipe-donor03-readable-source-forecast.json",
+      "bytes": 980668,
+      "sha256": "931610188ef5d5e5a1847b847527a5ed2dff9c4107adb94749c52843ee820061"
+    },
+    {
+      "path": "actual-focal-paired-blade-full-surrounding-source-v2-attempt1/proof.json",
+      "bytes": 3019,
+      "sha256": "5bfbd9e6f38784798ee1267a73fc20df86367a8bdaad0f5d2742c2ee1b104f27"
+    },
+    {
+      "path": "actual-focal-paired-blade-partial-arc-source-attempt1/proof.json",
+      "bytes": 6895,
+      "sha256": "c7b025ccad5db8277b71d8933f459cbac6ac1083e814b20a64cc56db7e1456e8"
+    }
+  ],
+  "preserved_held_source": [
+    {
+      "path": "actual_source_nyctinasty_rotational_correction_kernel_v1.py",
+      "bytes": 2798,
+      "sha256": "dcfffdd7793d398e8ab4794b8e387bb5695577e1a8a06410d5acf5939a6c59bb"
+    },
+    {
+      "path": "replay_existing_silk_leaf_source_fold_correction_v1.py",
+      "bytes": 12787,
+      "sha256": "e14c31146ab9fc4efbff8cc950e0e462d3d1a3a1fbf1d0e56836bdd74b5f7dc9"
+    },
+    {
+      "path": "focal_silk_original_donor_rotation_full_surrounding_source_v1.py",
+      "bytes": 6662,
+      "sha256": "f1c194867be7ea046830f559c3769d26de7faef53b63c09ddf154793a24ea3fd"
+    },
+    {
+      "path": "exact_existing_native_silk_leaf_fold_input_preflight.py",
+      "bytes": 7320,
+      "sha256": "75bd94737bb47837033bf0de37db19124a890d645f97b114db74e1dbc84571e2"
+    },
+    {
+      "path": "native_shared_silk_leaf_arc_corrective_key_pilot_v1.py",
+      "bytes": 9507,
+      "sha256": "e0eb0d1c76d889ad95e9926b092ada87ed8bb0077bebfa96ef02e424ce8bd9e5"
+    }
+  ],
+  "exact_preexisting_readable_dependency_members": [
+    {
+      "path": "../../author_native_tree.py",
+      "bytes": 30845,
+      "sha256": "7fa6aea85a77d03c1e3a31a2ee1fb62489fa7381c3a58ddd4e65281a4c747837"
+    },
+    {
+      "path": "../../persian-silk-tree/specimen.json",
+      "bytes": 1569,
+      "sha256": "33ab9d24ab8fcbfc092c5dd90f73427e82f6cca03d02cd85b7dd24c75d473b67"
+    },
+    {
+      "path": "../../persian-silk-tree/v3-1-fruit-binding-source/author_living_crown_v3_1.py",
+      "bytes": 19817,
+      "sha256": "6f0d0302f57f6b675b2390539594602a06234c1c8ab4dc1799d83aae2e8b034d"
+    },
+    {
+      "path": "../actual-mature-organ-wood-seat-study/actual-leaf-pinna-source-recipe-seat-forecast-v2-attempt1/silk-source-recipe-seat-forecast.json",
+      "bytes": 53200,
+      "sha256": "de1684148db92ccb26b8ac7b7767765764a996f3bf69963860e8ed42c974e51f"
+    },
+    {
+      "path": "../actual-mature-organ-wood-seat-study/actual-mature-terminal-donor-support-attempt1/silk-actual-mature-terminal-donor-support.json",
+      "bytes": 525441,
+      "sha256": "4a8ec2ae027e58acad26c3f85a34dd024f7e57ddb077d7d35ba78745a1bcbf60"
+    },
+    {
+      "path": "../actual-mature-organ-wood-seat-study/actual-native-leaf-pinna-selective-seat-v3-attempt2/silk-actual-leaf-pinna-seat-candidate.json",
+      "bytes": 135119,
+      "sha256": "ff3053915bf8321f041b0faec70c125d88f453cf61fb8f19980b89d86184f0cc"
+    },
+    {
+      "path": "../native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py",
+      "bytes": 3906,
+      "sha256": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+    }
+  ],
+  "known_held_attempts": [
+    "V1 full source field sub-ULP fixed-anchor arithmetic assertion failed; explicit fixed-anchor source V2 also wall-capped on full contact with no receipt. Do not claim all-donor pass.",
+    "V1 focal completed source recipe cache but final int32 JSON serialization failed; distinct V2 consumed cached exact source and succeeded.",
+    "V1 native pilot was not run; source inspection found a vacuous fixed-root assertion, corrected V2 to explicitly test all actual fixed pinna/rachis and leaflet anchor indexes."
+  ],
+  "actual_source_positive_member_count": 13,
+  "positive_and_held_readable_source_bytes": 2972522,
+  "native_preflight_actual_contact_and_native_pilot_not_run": true
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "Exact same original Rhododendron 19 individual flowering pedicels, nine fruiting original body identities, fixed true flower ovary base source remapping. Actual prior accepted V24731 local composed graph; actual variant0 local contact window 0,.25,.5,.75,1 passed after correction only two genuinely contacting valve angles. Old source 175 fruiting sites untouched; all old real mature capsule body edge metrics unchanged; source old unrelated stalk faces removed only on candidate, original sources untouched. Continuous whole-neighbor and newly transformed seed path proof remains HELD (bounded pure computation timed out twice before proof); no native execution, no visual or production claim. All8 variants not yet verified.",
+  "files": [
+    {
+      "path": "rhododendron_true_fruit_lineage.py",
+      "bytes": 10570,
+      "sha256": "0f81d5bdffdd32efdece0aa73f35606b69c014f52be568b22381955332f5fc81"
+    },
+    {
+      "path": "exact_capsule_neighbor_surface.py",
+      "bytes": 1273,
+      "sha256": "8f72538cf126a11c96a1e5fa0af07a8aed8d277af9054021b2f7b1784d1acf98"
+    },
+    {
+      "path": "continuous_capsule_neighbors.py",
+      "bytes": 7308,
+      "sha256": "33cce49eb9022c4ab1c9ea76845a2c3d670286399f1d1a46d7eb901cfd21e152"
+    },
+    {
+      "path": "audit_actual_ovary_local_contact.py",
+      "bytes": 8242,
+      "sha256": "4fabc84a3bc87908a1878e19edcf8b0ef5b1e7e8bc5e4a0e2a7c63ed00c28e04"
+    },
+    {
+      "path": "audit_true_rhodo_ovary_variant.py",
+      "bytes": 11263,
+      "sha256": "8e06aa2220d8b45ce2d9a1cc589bf7374f9e2b6abbc82d3634804641eff4fed8"
+    },
+    {
+      "path": "v260-actual-source-local-contact-only-variant-00.json",
+      "bytes": 18281,
+      "sha256": "8407032a2d81e157ab3b96dd08cf0e0c494b9817beff29078c1136ddc2726b91"
+    }
+  ],
+  "prior_native_composed_receipt_sha256": "fd8f869db020a71587b3509417a2a2be0e89414e87fb650ff1e648bcb5cac716",
+  "status": "SOURCE_CANDIDATE_ACTUAL_ONE_LOCAL_CONTACT_SCREEN_PASS_CONTINUOUS_AND_NATIVE_HELD"
+}

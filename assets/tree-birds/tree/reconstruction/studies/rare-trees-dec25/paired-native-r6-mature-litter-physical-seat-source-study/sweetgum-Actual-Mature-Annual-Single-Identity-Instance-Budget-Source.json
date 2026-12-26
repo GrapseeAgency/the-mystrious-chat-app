@@ -1,0 +1,1854 @@
+{
+  "actual_later_mature_leaf_release_eligible_rows": 48985,
+  "actual_latest_source_settling_clock": 0.9689980149650573,
+  "actual_native_R6_source": {
+    "actual_exact_key_sha256s": [
+      "f900fdd2b5e389d5ab3628a8c288e98210af15e6a62c1243aae1c93c7293a539"
+    ],
+    "block_header_counts": 39615,
+    "native_frames_decoded": 67,
+    "requested_keys": [
+      19
+    ],
+    "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+    "source_compressed_sha256": "52f6203dbdf174651d756acb8946e7a0d5a1878ac6bb0e7e67caa8b243c65064",
+    "total_native_frames": 201
+  },
+  "actual_old_native_full_mature_leaf_count": 48985,
+  "actual_old_sampled_persistent_release_eligible_rows": 12260,
+  "actual_original_row_cache_sha256": "60d923a1f78842a9836c2ac5b2e674d5fbfa324860c72443c0e8183d158bbd0d",
+  "actual_peak_combined_count": {
+    "actual_combined_visible_instanced_rows": 59343,
+    "actual_current_attached_source": 47258,
+    "actual_current_falling_source": 0,
+    "actual_current_settled_source": 0,
+    "actual_previous_sampled_litter_source": 12085,
+    "actual_previous_unsampled_litter_source": 0,
+    "season_phase": 0.3
+  },
+  "actual_peak_ratio_to_original_mature_canopy": 1.211452485454731,
+  "actual_previous_layer_decay_clock": {
+    "sampled": [
+      0.135,
+      0.32
+    ],
+    "unsampled": [
+      0.04,
+      0.16
+    ]
+  },
+  "actual_source_exact_shape_count_samples": [
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36725,
+      "season_phase": 0.0
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36725,
+      "season_phase": 0.005
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36725,
+      "season_phase": 0.01
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36725,
+      "season_phase": 0.015
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36725,
+      "season_phase": 0.02
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36725,
+      "season_phase": 0.025
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36725,
+      "season_phase": 0.03
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36725,
+      "season_phase": 0.035
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36725,
+      "season_phase": 0.04
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48984,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36724,
+      "season_phase": 0.045
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48983,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36723,
+      "season_phase": 0.05
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48983,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36723,
+      "season_phase": 0.055
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48978,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36718,
+      "season_phase": 0.06
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48976,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36716,
+      "season_phase": 0.065
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48968,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36708,
+      "season_phase": 0.07
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48963,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36703,
+      "season_phase": 0.075
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48957,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36697,
+      "season_phase": 0.08
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48950,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36690,
+      "season_phase": 0.085
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48945,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36685,
+      "season_phase": 0.09
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48931,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36671,
+      "season_phase": 0.095
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48915,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36655,
+      "season_phase": 0.1
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48904,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36644,
+      "season_phase": 0.105
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48892,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36632,
+      "season_phase": 0.11
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48879,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36619,
+      "season_phase": 0.115
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48860,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36600,
+      "season_phase": 0.12
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48822,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36562,
+      "season_phase": 0.125
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48773,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36513,
+      "season_phase": 0.13
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48720,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36460,
+      "season_phase": 0.135
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48610,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36350,
+      "season_phase": 0.14
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48514,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12260,
+      "actual_previous_unsampled_litter_source": 36254,
+      "season_phase": 0.145
+    },
+    {
+      "actual_combined_visible_instanced_rows": 36748,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12259,
+      "actual_previous_unsampled_litter_source": 24489,
+      "season_phase": 0.15
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12259,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12259,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.155
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12259,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12259,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.16
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12258,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12258,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.165
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12257,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12257,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.17
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12255,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12255,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.17500000000000002
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12254,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12254,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.18
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12252,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12252,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.185
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12250,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12250,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.19
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12249,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12249,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.195
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12248,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12248,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.2
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12246,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12246,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.20500000000000002
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12244,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12244,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.21
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12241,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12241,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.215
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12238,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12238,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.22
+    },
+    {
+      "actual_combined_visible_instanced_rows": 12236,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12236,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.225
+    },
+    {
+      "actual_combined_visible_instanced_rows": 14478,
+      "actual_current_attached_source": 2245,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12233,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.23
+    },
+    {
+      "actual_combined_visible_instanced_rows": 17676,
+      "actual_current_attached_source": 5445,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12231,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.23500000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 20796,
+      "actual_current_attached_source": 8567,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12229,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.24
+    },
+    {
+      "actual_combined_visible_instanced_rows": 24040,
+      "actual_current_attached_source": 11811,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12229,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.245
+    },
+    {
+      "actual_combined_visible_instanced_rows": 27273,
+      "actual_current_attached_source": 15049,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12224,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.25
+    },
+    {
+      "actual_combined_visible_instanced_rows": 30431,
+      "actual_current_attached_source": 18212,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12219,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.255
+    },
+    {
+      "actual_combined_visible_instanced_rows": 33584,
+      "actual_current_attached_source": 21374,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12210,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.26
+    },
+    {
+      "actual_combined_visible_instanced_rows": 36832,
+      "actual_current_attached_source": 24628,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12204,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.265
+    },
+    {
+      "actual_combined_visible_instanced_rows": 40079,
+      "actual_current_attached_source": 27885,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12194,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.27
+    },
+    {
+      "actual_combined_visible_instanced_rows": 43239,
+      "actual_current_attached_source": 31054,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12185,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.275
+    },
+    {
+      "actual_combined_visible_instanced_rows": 46410,
+      "actual_current_attached_source": 34233,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12177,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.28
+    },
+    {
+      "actual_combined_visible_instanced_rows": 49549,
+      "actual_current_attached_source": 37389,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12160,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.28500000000000003
+    },
+    {
+      "actual_combined_visible_instanced_rows": 52767,
+      "actual_current_attached_source": 40625,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12142,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.29
+    },
+    {
+      "actual_combined_visible_instanced_rows": 56053,
+      "actual_current_attached_source": 43939,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12114,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.295
+    },
+    {
+      "actual_combined_visible_instanced_rows": 59343,
+      "actual_current_attached_source": 47258,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 12085,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.3
+    },
+    {
+      "actual_combined_visible_instanced_rows": 55534,
+      "actual_current_attached_source": 48875,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 6659,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.305
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48916,
+      "actual_current_attached_source": 48916,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.31
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48942,
+      "actual_current_attached_source": 48942,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.315
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48957,
+      "actual_current_attached_source": 48957,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.32
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48966,
+      "actual_current_attached_source": 48966,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.325
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48972,
+      "actual_current_attached_source": 48972,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.33
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48976,
+      "actual_current_attached_source": 48976,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.335
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48980,
+      "actual_current_attached_source": 48980,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.34
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48982,
+      "actual_current_attached_source": 48982,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.34500000000000003
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.35000000000000003
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.355
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.36
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.365
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.37
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.375
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.38
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.385
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.39
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.395
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.4
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.405
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.41000000000000003
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.41500000000000004
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.42
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.425
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.43
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.435
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.44
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.445
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.45
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.455
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.46
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.465
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.47000000000000003
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.47500000000000003
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.48
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.485
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.49
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.495
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.5
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.505
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.51
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.515
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.52
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.525
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.53
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.535
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.54
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.545
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.55
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.555
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.56
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.5650000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.5700000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.5750000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.58
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.585
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.59
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.595
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.6
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.605
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.61
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.615
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.62
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.625
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.63
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.635
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.64
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.645
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.65
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.655
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.66
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.665
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.67
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.675
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.68
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.685
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.6900000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.6950000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.7000000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.705
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.71
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.715
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.72
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.725
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.73
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.735
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.74
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.745
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.75
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.755
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.76
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.765
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48985,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.77
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 48245,
+      "actual_current_falling_source": 740,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.775
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 46376,
+      "actual_current_falling_source": 2609,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.78
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 44502,
+      "actual_current_falling_source": 4483,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.785
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 42679,
+      "actual_current_falling_source": 6306,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.79
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 40863,
+      "actual_current_falling_source": 8122,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.795
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 38985,
+      "actual_current_falling_source": 10000,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.8
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 37135,
+      "actual_current_falling_source": 11850,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.805
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 35336,
+      "actual_current_falling_source": 13649,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.81
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 33371,
+      "actual_current_falling_source": 15614,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.8150000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 31584,
+      "actual_current_falling_source": 17401,
+      "actual_current_settled_source": 0,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.8200000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 29770,
+      "actual_current_falling_source": 18080,
+      "actual_current_settled_source": 1135,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.8250000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 27964,
+      "actual_current_falling_source": 18238,
+      "actual_current_settled_source": 2783,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.8300000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 26110,
+      "actual_current_falling_source": 18406,
+      "actual_current_settled_source": 4469,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.835
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 24224,
+      "actual_current_falling_source": 18666,
+      "actual_current_settled_source": 6095,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.84
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 22326,
+      "actual_current_falling_source": 18936,
+      "actual_current_settled_source": 7723,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.845
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 20450,
+      "actual_current_falling_source": 19184,
+      "actual_current_settled_source": 9351,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.85
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 18630,
+      "actual_current_falling_source": 19272,
+      "actual_current_settled_source": 11083,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.855
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 16843,
+      "actual_current_falling_source": 19436,
+      "actual_current_settled_source": 12706,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.86
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 14995,
+      "actual_current_falling_source": 19643,
+      "actual_current_settled_source": 14347,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.865
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 13140,
+      "actual_current_falling_source": 19736,
+      "actual_current_settled_source": 16109,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.87
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 11334,
+      "actual_current_falling_source": 19956,
+      "actual_current_settled_source": 17695,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.875
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 9478,
+      "actual_current_falling_source": 20194,
+      "actual_current_settled_source": 19313,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.88
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 7580,
+      "actual_current_falling_source": 20468,
+      "actual_current_settled_source": 20937,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.885
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 5636,
+      "actual_current_falling_source": 20766,
+      "actual_current_settled_source": 22583,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.89
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 3764,
+      "actual_current_falling_source": 20935,
+      "actual_current_settled_source": 24286,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.895
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 1851,
+      "actual_current_falling_source": 21165,
+      "actual_current_settled_source": 25969,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.9
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 21316,
+      "actual_current_settled_source": 27669,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.905
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 19636,
+      "actual_current_settled_source": 29349,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.91
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 18034,
+      "actual_current_settled_source": 30951,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.915
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 16459,
+      "actual_current_settled_source": 32526,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.92
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 14769,
+      "actual_current_settled_source": 34216,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.925
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 13109,
+      "actual_current_settled_source": 35876,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.93
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 11495,
+      "actual_current_settled_source": 37490,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.935
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 9861,
+      "actual_current_settled_source": 39124,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.9400000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 8161,
+      "actual_current_settled_source": 40824,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.9450000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 6403,
+      "actual_current_settled_source": 42582,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.9500000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 4699,
+      "actual_current_settled_source": 44286,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.9550000000000001
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 3026,
+      "actual_current_settled_source": 45959,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.96
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 1344,
+      "actual_current_settled_source": 47641,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.965
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 48985,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.97
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 48985,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.975
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 48985,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.98
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 48985,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.985
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 48985,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.99
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 48985,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 0.995
+    },
+    {
+      "actual_combined_visible_instanced_rows": 48985,
+      "actual_current_attached_source": 0,
+      "actual_current_falling_source": 0,
+      "actual_current_settled_source": 48985,
+      "actual_previous_sampled_litter_source": 0,
+      "actual_previous_unsampled_litter_source": 0,
+      "season_phase": 1.0
+    }
+  ],
+  "schema": "anuxeve.rare-tree.actual-original-mature-leaf-annual-carry-instance-budget-source.v1",
+  "scope": "Actual R6 mature original row eligibility count equals independently evaluated stock summer. Mathematical source count envelope for one current and one previous annual source identity per row/epoch; all current leaves persist through settle, prior winter layer thins smoothly. Native allocation/optics still require independent bound; opacity/decay is a performance-conscious approximation.",
+  "species": "sweetgum"
+}

@@ -1,0 +1,33 @@
+{
+  "actual_current_R6_master_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+  "actual_current_R6_stock_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+  "actual_exact_source_geometry_proof_sha256": "bcbc6ac1868ea5b98934c8698448ab11874b3c898d40b0301652a0205a94dbdf",
+  "actual_original_actor_tables": [
+    {
+      "bytes": 522663,
+      "file": "ginkgo-Actual-R6-Mature-Ground-Contact-Actor0-Readable-Field.json",
+      "rows": 23327,
+      "sha256": "4848b1bfcd8fc99418716ca2cb567644c188342a57a65e0f9e5e613002f5e10b"
+    },
+    {
+      "bytes": 526068,
+      "file": "ginkgo-Actual-R6-Mature-Ground-Contact-Actor1-Readable-Field.json",
+      "rows": 23319,
+      "sha256": "b9a1a4b532f622c51dd6f4a85e3872eb882e787b153d7ab4d0a832b35c29c3a5"
+    },
+    {
+      "bytes": 534295,
+      "file": "ginkgo-Actual-R6-Mature-Ground-Contact-Actor2-Readable-Field.json",
+      "rows": 23696,
+      "sha256": "372c034b214903f2268a4b7336933effdcea6d3ca6df34efde422aa1742fe5af"
+    },
+    {
+      "bytes": 271951,
+      "file": "ginkgo-Actual-R6-Mature-Ground-Contact-Actor3-Readable-Field.json",
+      "rows": 12022,
+      "sha256": "c86fe7acf252b7e2deb5e98d5881787d37f3252bd4b8b2e671c997fe7aa1815d"
+    }
+  ],
+  "scope": "Exact four natural actor-source readable metric contact tables, per-native source actor stable row order, independently rebuilt whole f32 fields. Preserve earlier native and source; native author separate.",
+  "species": "ginkgo"
+}

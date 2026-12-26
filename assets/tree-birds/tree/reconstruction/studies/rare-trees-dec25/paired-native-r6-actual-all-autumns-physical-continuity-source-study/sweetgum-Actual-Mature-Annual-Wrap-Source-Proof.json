@@ -1,0 +1,67 @@
+{
+  "actual_exact_native_geometry_source": {
+    "actual_exact_key_sha256s": [
+      "f900fdd2b5e389d5ab3628a8c288e98210af15e6a62c1243aae1c93c7293a539"
+    ],
+    "block_header_counts": 39615,
+    "native_frames_decoded": 67,
+    "requested_keys": [
+      19
+    ],
+    "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+    "source_compressed_sha256": "52f6203dbdf174651d756acb8946e7a0d5a1878ac6bb0e7e67caa8b243c65064",
+    "total_native_frames": 201
+  },
+  "actual_original_native_visible_mature_stable_unique_source_ids": 48985,
+  "actual_physical_ground_proof_sha256": "eccf8fd5dadb30d9ee3886ff560bc6b95e6c72c1aca4ec44c1a80f0d0e884f70",
+  "actual_readable_field_manifest_sha256": "c61b14aa41fcd746c6b99ccf1cfbd1c4b4812f5f670ecc9f17721741f200a7e7",
+  "exact_all_four_original_actor_wrap_witnesses": [
+    {
+      "actual_original_mature_visible_source_ids": 12890,
+      "all_current_previous_source_euler_equivalence_max_sin_cos": 4.746203430272544e-15,
+      "all_current_previous_source_ground_position_and_scale_exact_at_annual_wrap": true,
+      "mature_ground_field_sha256": "7a83d78ccc9339d4e519a12f24d461f2bec74811acb266bc92da8d4f85ba4b58",
+      "mature_scale_field_sha256": "1d661b0abe2134410f02c8055f17efcc9e295addded80b60ed0e9f4ae6c06347",
+      "original_actor": 0,
+      "original_rows": 13119,
+      "source_latest_settle_clock": 0.9689908301925659,
+      "source_physical_ground_max_existing_triangle_bound_gap_m": 0.0011573844587524397
+    },
+    {
+      "actual_original_mature_visible_source_ids": 12845,
+      "all_current_previous_source_euler_equivalence_max_sin_cos": 4.937023012629993e-15,
+      "all_current_previous_source_ground_position_and_scale_exact_at_annual_wrap": true,
+      "mature_ground_field_sha256": "2f6fe3041e5c7c7790a297103e133d6cfab410698592bac33087e5d88d42e2c8",
+      "mature_scale_field_sha256": "3832ebe3dbd70f579a1f914039638a18ae85e3b3ce35ae5c3d9d8f421549c9d0",
+      "original_actor": 1,
+      "original_rows": 13064,
+      "source_latest_settle_clock": 0.9689980149650573,
+      "source_physical_ground_max_existing_triangle_bound_gap_m": 0.0012432249320559682
+    },
+    {
+      "actual_original_mature_visible_source_ids": 12849,
+      "all_current_previous_source_euler_equivalence_max_sin_cos": 4.864598307507961e-15,
+      "all_current_previous_source_ground_position_and_scale_exact_at_annual_wrap": true,
+      "mature_ground_field_sha256": "29fd13df170b4f1794b267df3e762318b8f7002c8ec4525d82cb8a13ef648b75",
+      "mature_scale_field_sha256": "39ce2c48fb5ec82edb3e3c01e3bb02a06b591db7a5bb8a4cee88948462033ed3",
+      "original_actor": 2,
+      "original_rows": 13096,
+      "source_latest_settle_clock": 0.9689087937927245,
+      "source_physical_ground_max_existing_triangle_bound_gap_m": 0.0013532903626033987
+    },
+    {
+      "actual_original_mature_visible_source_ids": 10401,
+      "all_current_previous_source_euler_equivalence_max_sin_cos": 4.829470157119431e-15,
+      "all_current_previous_source_ground_position_and_scale_exact_at_annual_wrap": true,
+      "mature_ground_field_sha256": "fc9e66d4f5b072b964ef5a4c7420266bbe72bd00448fc8811add164b23d005ea",
+      "mature_scale_field_sha256": "524bd1c68ca6b7be03355059cc1541f981693b2a600ca560e5d624144ea8d208",
+      "original_actor": 3,
+      "original_rows": 10448,
+      "source_latest_settle_clock": 0.9689912693595886,
+      "source_physical_ground_max_existing_triangle_bound_gap_m": 0.0011432798430017835
+    }
+  ],
+  "schema": "anuxeve.rare-tree.exact-original-mature-annual-wrap-readable-source.v1",
+  "scope": "Pure exact original native donor and old fields authenticated already. All actual mature affected rows settle before next annual phase and carry exactly identical source position, full scale and geometric orientation at the annual handoff; no duplicate legacy sampled actor in new source. Native evaluated GN and optical art review separate.",
+  "species": "sweetgum"
+}

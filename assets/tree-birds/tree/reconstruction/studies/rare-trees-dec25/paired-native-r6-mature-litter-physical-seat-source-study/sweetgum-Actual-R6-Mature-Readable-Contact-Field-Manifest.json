@@ -1,0 +1,33 @@
+{
+  "actual_current_R6_master_sha256": "52f6203dbdf174651d756acb8946e7a0d5a1878ac6bb0e7e67caa8b243c65064",
+  "actual_current_R6_stock_sha256": "6ab037fdd1edf648247c374b281b74039f0c71715fe6623e0cb309b303e961fa",
+  "actual_exact_source_geometry_proof_sha256": "eccf8fd5dadb30d9ee3886ff560bc6b95e6c72c1aca4ec44c1a80f0d0e884f70",
+  "actual_original_actor_tables": [
+    {
+      "bytes": 316541,
+      "file": "sweetgum-Actual-R6-Mature-Ground-Contact-Actor0-Readable-Field.json",
+      "rows": 13119,
+      "sha256": "39127db8ef43348801d47ab707acb078a83996d7534b28bdf79109143b855026"
+    },
+    {
+      "bytes": 316524,
+      "file": "sweetgum-Actual-R6-Mature-Ground-Contact-Actor1-Readable-Field.json",
+      "rows": 13064,
+      "sha256": "826c8486314aaef588c10125f9575f30746e1f89719304f5c2bf52d39f7182cd"
+    },
+    {
+      "bytes": 320692,
+      "file": "sweetgum-Actual-R6-Mature-Ground-Contact-Actor2-Readable-Field.json",
+      "rows": 13096,
+      "sha256": "ef85000d2d60a7963c41cf3cde880f22f89b7bf49afa8ae2f4de0383b22fd7ac"
+    },
+    {
+      "bytes": 254394,
+      "file": "sweetgum-Actual-R6-Mature-Ground-Contact-Actor3-Readable-Field.json",
+      "rows": 10448,
+      "sha256": "ae40cf6c6bd09231699235cbc86fe4781a9b3319d957e92e6687c8aa524f0c8f"
+    }
+  ],
+  "scope": "Exact four natural actor-source readable metric contact tables, per-native source actor stable row order, independently rebuilt whole f32 fields. Preserve earlier native and source; native author separate.",
+  "species": "sweetgum"
+}

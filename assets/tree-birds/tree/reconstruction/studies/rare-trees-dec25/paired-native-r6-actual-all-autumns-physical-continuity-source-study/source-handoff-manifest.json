@@ -1,0 +1,141 @@
+{
+  "files": {
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/README-annual-source.md": {
+      "bytes": 2919,
+      "sha256": "54d6ae513ae57937a9e94155fe4d9ac178b99d6268a778f4306b7abb9ca118e6"
+    },
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/annual_true_leaf_cohort_author_reopen.py": {
+      "bytes": 11386,
+      "sha256": "97124cdb71f2873497b0bf71488d4ef03b6814467003e67ce6271e8d9fb8e342"
+    },
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/annual_true_leaf_cohort_native_guard.py": {
+      "bytes": 13899,
+      "sha256": "29b1a3f4e284016098cc0c29e1f504eaf5903bc0a858e43494a9eeb5587122d3"
+    },
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/annual_true_leaf_cohort_operation.py": {
+      "bytes": 10791,
+      "sha256": "1138e1be8c02c9a2ac7476d68cecb828392849b059bb4c660a2b16ebfd98d539"
+    },
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/annual_true_leaf_cohort_readback.py": {
+      "bytes": 8131,
+      "sha256": "3664b0e722496a1566741264db710149410f41521054350e80343a773d172611"
+    },
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/ginkgo-Actual-Mature-Annual-Wrap-Source-Proof.json": {
+      "bytes": 4013,
+      "sha256": "8bcfcb7a28eca122f02e7fa1a731fc92f71ff58158e8a8138cdf9e87456f1ba5"
+    },
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/ginkgo-Actual-R6-First-Autumn-Mature-Cohort-Source-Census.json": {
+      "bytes": 7343,
+      "sha256": "a514bcdf27f2ac32167b3599a588f2d2add6a907ad9a6c789808bf75068fe757"
+    },
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/root-run-r6-all-annual-physical-continuity-author-local.sh": {
+      "bytes": 816,
+      "sha256": "4b252debf4979287c6e0dacfc52f990ce81d3c949b0cb65336f454ca7b311d7c"
+    },
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/source-manifest.json": {
+      "bytes": 39738,
+      "sha256": "7f9bb134db97ecb0c96bc9f5951bb912c5f785f0ea4bd6e907d61f75214e4114"
+    },
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/sweetgum-Actual-Mature-Annual-Wrap-Source-Proof.json": {
+      "bytes": 4013,
+      "sha256": "d7a06a248b587411a014a437630d416f932f3a78408fc085213bfb59df91bcf8"
+    },
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/sweetgum-Actual-R6-First-Autumn-Mature-Cohort-Source-Census.json": {
+      "bytes": 7345,
+      "sha256": "8975ecf309f6b46794932536ee7dfc9f800f93ea39e737dc9b0f9053c04e8116"
+    },
+    "paired-native-r6-actual-all-autumns-physical-continuity-source-study/verify_annual_ground_wrap_source.py": {
+      "bytes": 6072,
+      "sha256": "f097d32fe73ccbb875ecb626848d487a7e95b7af3723fe296448e035fc3d850c"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/actual_mature_annual_single_identity_instance_budget.py": {
+      "bytes": 4503,
+      "sha256": "813438591e9637dc379f9cc1aefec389a5a956fab91635e60aa986dafe84e02d"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/actual_r6_mature_litter_donor_floor_census.py": {
+      "bytes": 6989,
+      "sha256": "96dc4fbeea8e8d92ec77472bbccb440e09ccd7e092b9d7278452ab3ae508de61"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/emit_exact_readable_mature_ground_fields.py": {
+      "bytes": 4425,
+      "sha256": "349bd4f5c380329a03388e6b7d0ccb122d0a2f403a38bac041d10b5403567b9f"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/ginkgo-Actual-Mature-Annual-Single-Identity-Instance-Budget-Source.json": {
+      "bytes": 68611,
+      "sha256": "343910b195b914fa786709b7a616f22396771f4b69290fac14180ef2d3f6fffa"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/ginkgo-Actual-R6-Mature-Ground-Contact-Actor0-Readable-Field.json": {
+      "bytes": 522663,
+      "sha256": "4848b1bfcd8fc99418716ca2cb567644c188342a57a65e0f9e5e613002f5e10b"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/ginkgo-Actual-R6-Mature-Ground-Contact-Actor1-Readable-Field.json": {
+      "bytes": 526068,
+      "sha256": "b9a1a4b532f622c51dd6f4a85e3872eb882e787b153d7ab4d0a832b35c29c3a5"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/ginkgo-Actual-R6-Mature-Ground-Contact-Actor2-Readable-Field.json": {
+      "bytes": 534295,
+      "sha256": "372c034b214903f2268a4b7336933effdcea6d3ca6df34efde422aa1742fe5af"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/ginkgo-Actual-R6-Mature-Ground-Contact-Actor3-Readable-Field.json": {
+      "bytes": 271951,
+      "sha256": "c86fe7acf252b7e2deb5e98d5881787d37f3252bd4b8b2e671c997fe7aa1815d"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/ginkgo-Actual-R6-Mature-Litter-Donor-Soil-Source-Census.json": {
+      "bytes": 4554,
+      "sha256": "6c9f6054836e3d2d75940cd6d7e67969acda4494bf78f7537d0f6aea26dbfa5a"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/ginkgo-Actual-R6-Mature-Physical-Ground-Contact-Source-v2-Proof.json": {
+      "bytes": 115862,
+      "sha256": "bcbc6ac1868ea5b98934c8698448ab11874b3c898d40b0301652a0205a94dbdf"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/ginkgo-Actual-R6-Mature-Readable-Contact-Field-Manifest.json": {
+      "bytes": 1502,
+      "sha256": "ef35787305fc1a63ce76df37005a9661c1cb6ea1645d5eefaa411e99b21a9692"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/r6_actual_mature_donor_ground_contact_source.py": {
+      "bytes": 9950,
+      "sha256": "acc292a72eb752e3a175644eef6cbf8db95942f609e19ed05d8d4692b4cc45e8"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/r6_actual_mature_donor_ground_contact_source_v2.py": {
+      "bytes": 11940,
+      "sha256": "4640fed73425f4cebe4c84855e9ecc49cee915060c0f99c14f65576d3b4973da"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/sweetgum-Actual-Mature-Annual-Single-Identity-Instance-Budget-Source.json": {
+      "bytes": 68755,
+      "sha256": "304ec0cd12439bad47d90698655798aa87ea71cc3f3096bb28b1669bc50befa1"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/sweetgum-Actual-R6-Mature-Ground-Contact-Actor0-Readable-Field.json": {
+      "bytes": 316541,
+      "sha256": "39127db8ef43348801d47ab707acb078a83996d7534b28bdf79109143b855026"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/sweetgum-Actual-R6-Mature-Ground-Contact-Actor1-Readable-Field.json": {
+      "bytes": 316524,
+      "sha256": "826c8486314aaef588c10125f9575f30746e1f89719304f5c2bf52d39f7182cd"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/sweetgum-Actual-R6-Mature-Ground-Contact-Actor2-Readable-Field.json": {
+      "bytes": 320692,
+      "sha256": "ef85000d2d60a7963c41cf3cde880f22f89b7bf49afa8ae2f4de0383b22fd7ac"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/sweetgum-Actual-R6-Mature-Ground-Contact-Actor3-Readable-Field.json": {
+      "bytes": 254394,
+      "sha256": "ae40cf6c6bd09231699235cbc86fe4781a9b3319d957e92e6687c8aa524f0c8f"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/sweetgum-Actual-R6-Mature-Litter-Donor-Soil-Source-Census.json": {
+      "bytes": 4558,
+      "sha256": "67bd638112347a88cfad667adc675b8985bfef0c9b20fa41d4ba5a22c4b13002"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/sweetgum-Actual-R6-Mature-Physical-Ground-Contact-Source-v2-Proof.json": {
+      "bytes": 218771,
+      "sha256": "eccf8fd5dadb30d9ee3886ff560bc6b95e6c72c1aca4ec44c1a80f0d0e884f70"
+    },
+    "paired-native-r6-mature-litter-physical-seat-source-study/sweetgum-Actual-R6-Mature-Readable-Contact-Field-Manifest.json": {
+      "bytes": 1512,
+      "sha256": "c61b14aa41fcd746c6b99ccf1cfbd1c4b4812f5f670ecc9f17721741f200a7e7"
+    }
+  },
+  "schema": "anuxeve.rare-tree.source-only-exact-handoff.v1",
+  "scope": "Exact readable Python/JSON/Markdown/sh source and original native actor metre values. Source-only, existing Blender scene files remain in place; no opaque binary or alternate upload, native run or Git write.",
+  "stage": "paired-native-r6-actual-all-autumns-physical-continuity-source-study",
+  "total_bytes": 3701526,
+  "total_members": 33
+}

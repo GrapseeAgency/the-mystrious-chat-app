@@ -1,0 +1,38 @@
+{
+  "edition": "native-v4.1r7f-broad-root-foot",
+  "guards": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "author",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 58.881,
+  "outputs": {
+    "American-Sweetgum-Broad-Rooted-Foot-v4.1r7f.author.json": {
+      "bytes": 8069,
+      "sha256": "ec720c5fb8ef5d944cdc0cac5ab1b3c3617e572d54e3bf58cee9e5685fbb495f"
+    },
+    "American-Sweetgum-Broad-Rooted-Foot-v4.1r7f.blend": {
+      "bytes": 47828362,
+      "sha256": "5d7c64979fda431761899995250117d1cabcc47ef6360a70ecc809a5e6d5d84a"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 583740,
+  "prior_native_readback_sha256": "6ab037fdd1edf648247c374b281b74039f0c71715fe6623e0cb309b303e961fa",
+  "prior_native_sha256": "52f6203dbdf174651d756acb8946e7a0d5a1878ac6bb0e7e67caa8b243c65064",
+  "result": "success",
+  "runtime_guard_sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40",
+  "schema": "anuxeve.rare-tree.r7-broad-rooted-foot-native-slot.v1",
+  "scope": "Actual one root-coordinated author or independent native stock; same bounded no-network guard. No visual acceptance.",
+  "source_manifest_sha256": "37343ff6ec7cfbc991135faa3ad54243bf5bb3f9ff69604846e2be24eb1114b1",
+  "species": "sweetgum"
+}

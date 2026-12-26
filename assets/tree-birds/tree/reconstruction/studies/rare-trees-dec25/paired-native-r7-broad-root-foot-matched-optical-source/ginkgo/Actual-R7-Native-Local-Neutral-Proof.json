@@ -1,0 +1,26 @@
+{
+  "actual_full_decoded_sha256": "e116e611f545aa7485a07ad81c4b9b5372bf4dbfce0bd2204cf42192fcc76eb9",
+  "actual_independent_stock_source_sha256": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a",
+  "actual_master": {
+    "decoded_bytes": 231207590,
+    "encoded_bytes": 72127693,
+    "encoded_sha": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e",
+    "frames": 293,
+    "readback_sha": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a",
+    "vertices": 529964
+  },
+  "exact_factory_ui_relative_neutral": [
+    {
+      "bytes": 1090,
+      "exact_relative_neutral": true,
+      "field": "dir[1090]",
+      "field_offset": 171624,
+      "sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+      "structure": "FileSelectParams"
+    }
+  ],
+  "host_prefix_hits": 0,
+  "schema": "anuxeve.rare-tree.r7-broad-foot-actual-native-local-neutral-identity.v1",
+  "scope": "Actual exact local native editable fully decoded and factory UI metadata relative. No rewrite, transfer, native launch or visual acceptance.",
+  "species": "ginkgo"
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "Actual immutable V24731 guarded local current-fit whole-young frame180 source closure. No native launch by worker; no remote native readback, visual or production claim. The new wrapper changes only previous independent stock path to actual five-scope composition; existing native optical renderer/supervisor and original caps unchanged. Pure custody pin preflight passed.",
+  "source_sha256": "8915716d147a68f3860437f54f823e1d7f5904ecb45470811eb5743293695f4d",
+  "stock_sha256": "fd8f869db020a71587b3509417a2a2be0e89414e87fb650ff1e648bcb5cac716",
+  "stock_guard_sha256": "357b8d5523d2417773dd07b08251b20facde8cd5a08bee7b288e0f9f572c9c15",
+  "historical_context_camera_matched": false,
+  "original_core_numeric_supervisor_metrics_unavailable": true,
+  "actual_original_core_guard_predicates_observed_pass": true,
+  "files": {
+    "guard_actual_composed_rhodo_f180.py": {
+      "sha256": "470cbf97ee915a2e39ae3693905a1814254db4957cf21b9f8ed98d6b4ab952d7",
+      "bytes": 11337
+    },
+    "render_exact_composed_rhodo_f180.py": {
+      "sha256": "16852829f83d8064ed07505d8ec43bae883b5364a2912cd30c4c5aed06b8bb5e",
+      "bytes": 1424
+    }
+  }
+}
