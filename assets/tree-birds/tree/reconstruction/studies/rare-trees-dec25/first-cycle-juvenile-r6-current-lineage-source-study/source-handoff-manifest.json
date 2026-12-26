@@ -1,0 +1,58 @@
+{
+  "files": {
+    "actual_r6_first_cycle_juvenile_plan_rebind.py": {
+      "bytes": 3974,
+      "sha256": "383561d04e59589569d2e1e4d00d772ad03ae2b85b2795dc3a345e6c42d1de41"
+    },
+    "first_cycle_native_true_ground_contact.py": {
+      "bytes": 4815,
+      "sha256": "1cf43eccc0b5ed3c71f658ba987952b2438412aafde4fff19d19dd743471ef64"
+    },
+    "first_cycle_single_identity_continuity_source.py": {
+      "bytes": 3896,
+      "sha256": "9bf0f93ee24db55409776abc59370e23bce086fa750ebe2d7df0a191b9532f34"
+    },
+    "ginkgo-Actual-First-Cycle-Single-Identity-Continuity-Source-Proof.json": {
+      "bytes": 19263,
+      "sha256": "fa263ed5dc80877c9ce7e9f085bfbd2cb19deabbc7f9213e3cd6f12b2ce9e46a"
+    },
+    "ginkgo-Actual-R6-First-Cycle-Juvenile-Source-Rebind.json": {
+      "bytes": 31909,
+      "sha256": "57d172b0fda348c7ad2cb4b01ae62742af2c8ae73c34f0fb82fcabde4542c8fc"
+    },
+    "juvenile_native_single_identity_r6_author_reopen.py": {
+      "bytes": 16123,
+      "sha256": "a31d57227bf526741a767e8b68abac8ab0a71bce0638dc7d05da6e1e28210a65"
+    },
+    "juvenile_native_single_identity_r6_guard.py": {
+      "bytes": 11958,
+      "sha256": "ebe7587fa35848de764b944ba1ab0e5d51aadda08398e36dabd8ec7db09fe9bd"
+    },
+    "juvenile_native_single_identity_r6_operation.py": {
+      "bytes": 18618,
+      "sha256": "94bab86b0ac9a8dd5c7db20aa28ed9522b5141c8ca56f35842eab97f3534fe31"
+    },
+    "juvenile_organ_plan.py": {
+      "bytes": 8988,
+      "sha256": "bcb2099af5bcade2fd76d7c42630e6d1360ea072f7981459e65f09a44b30b4a2"
+    },
+    "root-run-r6-single-identity-first-cycle-author-local.sh": {
+      "bytes": 797,
+      "sha256": "b5548123197349c478e4d48bb5df6ad8fb69753a679be1a5d2f6bb89636bbf23"
+    },
+    "source-manifest.json": {
+      "bytes": 31015,
+      "sha256": "47401c226743aed4be9a8c09ca158c5c8520a4bd8a38a053c1f62836163d2b98"
+    },
+    "sweetgum-Actual-First-Cycle-Single-Identity-Continuity-Source-Proof.json": {
+      "bytes": 22278,
+      "sha256": "a9a9567c687ef83051023f380bb44d995d596370cad61c7323d2e8920546fc44"
+    },
+    "sweetgum-Actual-R6-First-Cycle-Juvenile-Source-Rebind.json": {
+      "bytes": 35736,
+      "sha256": "aa5083c9b39f9ddaed19c179f881a7f0ef8e9d4c9a012c69659305d18caeaf84"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r6-single-identity-first-cycle-readable-handoff.v1",
+  "scope": "Exact current R6 juvenile plan source and strengthened one genuine leaf geometric/seasonal persistence, physically grounded native source operation. No native rendered or app acceptance."
+}

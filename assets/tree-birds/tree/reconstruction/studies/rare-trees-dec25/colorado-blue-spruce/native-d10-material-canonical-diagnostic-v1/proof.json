@@ -1,0 +1,263 @@
+{
+  "actual_all_5_material_rows": [
+    {
+      "actual_diffuse_RGBA": [
+        0.15199999511241913,
+        0.2639999985694885,
+        0.23499999940395355,
+        1.0
+      ],
+      "actual_diffuse_equal": true,
+      "actual_driver_canonical_bytes_equal": true,
+      "actual_exact_raw_type_or_value_differences": [
+        [
+          [
+            "actual_native_shader_drivers",
+            0,
+            0,
+            5,
+            0
+          ],
+          "sequence_type",
+          "tuple",
+          "list"
+        ],
+        [
+          [
+            "actual_native_shader_drivers",
+            0,
+            0,
+            5,
+            0,
+            2,
+            0
+          ],
+          "sequence_type",
+          "tuple",
+          "list"
+        ]
+      ],
+      "actual_full_material_canonical_bytes_equal": true,
+      "actual_full_material_canonical_sha256": "b4eaba40d595a66e2e3f902fafd4c990306bd920c25ca3423d83ea3077ecf400",
+      "actual_graph_equal": true,
+      "actual_graph_sha256": "d3fdb280f9a950d70ec1f55c864ceb3b2355e4224de78eec9a03f204ca199dbc",
+      "actual_live_shader_driver_rows": [
+        {
+          "actual_absolute_age_error": 0.0,
+          "actual_driven_node_value": 2.799999952316284,
+          "actual_driver_expression": "a",
+          "actual_exact_source_target": true,
+          "actual_exact_target_name": "Clock \u00b7 plant age apart from local weather",
+          "actual_exact_target_path": "[\"Years\"]",
+          "actual_native_plant_age": 2.799999952316284,
+          "actual_simple_expression": true,
+          "actual_valid": true,
+          "data_path": "nodes[\"D10 actual plant age\"].outputs[0].default_value"
+        }
+      ],
+      "actual_old_python_raw_equality": false,
+      "expected_diffuse_RGBA": [
+        0.15199999511241913,
+        0.2639999985694885,
+        0.23499999940395355,
+        1.0
+      ],
+      "expected_full_material_canonical_sha256": "b4eaba40d595a66e2e3f902fafd4c990306bd920c25ca3423d83ea3077ecf400",
+      "expected_graph_sha256": "d3fdb280f9a950d70ec1f55c864ceb3b2355e4224de78eec9a03f204ca199dbc",
+      "name": "D10 bright new wax needle"
+    },
+    {
+      "actual_diffuse_RGBA": [
+        0.1120000034570694,
+        0.2199999988079071,
+        0.19599999487400055,
+        1.0
+      ],
+      "actual_diffuse_equal": true,
+      "actual_driver_canonical_bytes_equal": true,
+      "actual_exact_raw_type_or_value_differences": [
+        [
+          [
+            "actual_native_shader_drivers",
+            0,
+            0,
+            5,
+            0
+          ],
+          "sequence_type",
+          "tuple",
+          "list"
+        ],
+        [
+          [
+            "actual_native_shader_drivers",
+            0,
+            0,
+            5,
+            0,
+            2,
+            0
+          ],
+          "sequence_type",
+          "tuple",
+          "list"
+        ]
+      ],
+      "actual_full_material_canonical_bytes_equal": true,
+      "actual_full_material_canonical_sha256": "2a5bf66de13c6f7f448e3b9dd1fa6cdfdfe8e35eff6cb9e5ab0d95c38abd2dad",
+      "actual_graph_equal": true,
+      "actual_graph_sha256": "2f06341b233007b9df4adc0761f16b4fa6be8457a2a511a91f7d4cc7d252e14c",
+      "actual_live_shader_driver_rows": [
+        {
+          "actual_absolute_age_error": 0.0,
+          "actual_driven_node_value": 2.799999952316284,
+          "actual_driver_expression": "a",
+          "actual_exact_source_target": true,
+          "actual_exact_target_name": "Clock \u00b7 plant age apart from local weather",
+          "actual_exact_target_path": "[\"Years\"]",
+          "actual_native_plant_age": 2.799999952316284,
+          "actual_simple_expression": true,
+          "actual_valid": true,
+          "data_path": "nodes[\"D10 actual plant age\"].outputs[0].default_value"
+        }
+      ],
+      "actual_old_python_raw_equality": false,
+      "expected_diffuse_RGBA": [
+        0.1120000034570694,
+        0.2199999988079071,
+        0.19599999487400055,
+        1.0
+      ],
+      "expected_full_material_canonical_sha256": "2a5bf66de13c6f7f448e3b9dd1fa6cdfdfe8e35eff6cb9e5ab0d95c38abd2dad",
+      "expected_graph_sha256": "2f06341b233007b9df4adc0761f16b4fa6be8457a2a511a91f7d4cc7d252e14c",
+      "name": "D10 glaucous blue green needle"
+    },
+    {
+      "actual_diffuse_RGBA": [
+        0.1899999976158142,
+        0.09700000286102295,
+        0.04800000041723251,
+        1.0
+      ],
+      "actual_diffuse_equal": true,
+      "actual_driver_canonical_bytes_equal": true,
+      "actual_exact_raw_type_or_value_differences": [],
+      "actual_full_material_canonical_bytes_equal": true,
+      "actual_full_material_canonical_sha256": "2122b71b8275e04940bff211e139c183ce054e6df915938ccdd29a8fc48d617e",
+      "actual_graph_equal": true,
+      "actual_graph_sha256": "2738e9965f691a29688fb0936c662bddb61e8c948ce37db6385d7b838a90b3cd",
+      "actual_live_shader_driver_rows": [],
+      "actual_old_python_raw_equality": true,
+      "expected_diffuse_RGBA": [
+        0.1899999976158142,
+        0.09700000286102295,
+        0.04800000041723251,
+        1.0
+      ],
+      "expected_full_material_canonical_sha256": "2122b71b8275e04940bff211e139c183ce054e6df915938ccdd29a8fc48d617e",
+      "expected_graph_sha256": "2738e9965f691a29688fb0936c662bddb61e8c948ce37db6385d7b838a90b3cd",
+      "name": "D10 papery small vegetative bud"
+    },
+    {
+      "actual_diffuse_RGBA": [
+        0.0820000022649765,
+        0.17299999296665192,
+        0.15299999713897705,
+        1.0
+      ],
+      "actual_diffuse_equal": true,
+      "actual_driver_canonical_bytes_equal": true,
+      "actual_exact_raw_type_or_value_differences": [
+        [
+          [
+            "actual_native_shader_drivers",
+            0,
+            0,
+            5,
+            0
+          ],
+          "sequence_type",
+          "tuple",
+          "list"
+        ],
+        [
+          [
+            "actual_native_shader_drivers",
+            0,
+            0,
+            5,
+            0,
+            2,
+            0
+          ],
+          "sequence_type",
+          "tuple",
+          "list"
+        ]
+      ],
+      "actual_full_material_canonical_bytes_equal": true,
+      "actual_full_material_canonical_sha256": "7114ae5f8e03111c1cc213831bf7ce707557dd66b9fa1050453eaf516c6d97fa",
+      "actual_graph_equal": true,
+      "actual_graph_sha256": "00cd40e42ac687fba6bff106a6553eae1b3e5dbe34c0c81a577c760017e8ed95",
+      "actual_live_shader_driver_rows": [
+        {
+          "actual_absolute_age_error": 0.0,
+          "actual_driven_node_value": 2.799999952316284,
+          "actual_driver_expression": "a",
+          "actual_exact_source_target": true,
+          "actual_exact_target_name": "Clock \u00b7 plant age apart from local weather",
+          "actual_exact_target_path": "[\"Years\"]",
+          "actual_native_plant_age": 2.799999952316284,
+          "actual_simple_expression": true,
+          "actual_valid": true,
+          "data_path": "nodes[\"D10 actual plant age\"].outputs[0].default_value"
+        }
+      ],
+      "actual_old_python_raw_equality": false,
+      "expected_diffuse_RGBA": [
+        0.0820000022649765,
+        0.17299999296665192,
+        0.15299999713897705,
+        1.0
+      ],
+      "expected_full_material_canonical_sha256": "7114ae5f8e03111c1cc213831bf7ce707557dd66b9fa1050453eaf516c6d97fa",
+      "expected_graph_sha256": "00cd40e42ac687fba6bff106a6553eae1b3e5dbe34c0c81a577c760017e8ed95",
+      "name": "D10 slate green needle"
+    },
+    {
+      "actual_diffuse_RGBA": [
+        0.20000000298023224,
+        0.14499999582767487,
+        0.09300000220537186,
+        1.0
+      ],
+      "actual_diffuse_equal": true,
+      "actual_driver_canonical_bytes_equal": true,
+      "actual_exact_raw_type_or_value_differences": [],
+      "actual_full_material_canonical_bytes_equal": true,
+      "actual_full_material_canonical_sha256": "5a6b4a66791c17548feaa2f694144c2600378a72a2681a38895054c9a35bc41a",
+      "actual_graph_equal": true,
+      "actual_graph_sha256": "d3551be0af967f604ade71ccdc247541684d391d97d612b743142bdd0fd26da6",
+      "actual_live_shader_driver_rows": [],
+      "actual_old_python_raw_equality": true,
+      "expected_diffuse_RGBA": [
+        0.20000000298023224,
+        0.14499999582767487,
+        0.09300000220537186,
+        1.0
+      ],
+      "expected_full_material_canonical_sha256": "5a6b4a66791c17548feaa2f694144c2600378a72a2681a38895054c9a35bc41a",
+      "expected_graph_sha256": "d3551be0af967f604ade71ccdc247541684d391d97d612b743142bdd0fd26da6",
+      "name": "D10 young twig cortex"
+    }
+  ],
+  "actual_native_material_and_driver_canonical_exact_tuple_list_only": true,
+  "actual_original_native_source_unchanged": true,
+  "actual_shader_driver_material_count": 3,
+  "complete": true,
+  "native_sha256": "8b97dff73a6b78b50e665d4fcdfadb4962fcb50185b4626c79b5d1b03e182a66",
+  "scope": "Actual existing saved D10 narrow material graph/runtime/canonical driver forensic only; no stock acceptance, no render/save.",
+  "source_author_sha256": "6d8fb9cf6c72b47887fc2716335d375ec3c784c37371835b51dd6b6e92372b4e",
+  "source_exact_original_raw_baseline_sha256": "fb997766209479bddab3c33424a757bd60d0cb52e886ffff4aab33247c9eb5ff",
+  "source_failed_verify_native_log_sha256": "49ec12344e2c49d40b1b82d0432b74e0865a3a1ec32a1555532bedcf4ed0b7c1"
+}

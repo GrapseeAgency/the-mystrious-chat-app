@@ -1,0 +1,1237 @@
+{
+  "actual_corrected_old_nursery_radial_dots": [
+    0.11520086799725394,
+    -0.26087913473433055,
+    -0.2716755063562072,
+    -0.06911019272674995,
+    -0.2208014870238639,
+    -0.3341661890937193,
+    0.16690684408665046,
+    -0.19880751800191943,
+    -0.34427460551333494,
+    -0.07026988829688152
+  ],
+  "actual_current_plan": {
+    "actual_radial_dot_witness": [
+      {
+        "host": 1518,
+        "new_radial_dot": 0.8811505059767079,
+        "old_radial_dot": 0.11520086799725394,
+        "opposite": 1539,
+        "stable_id": 0
+      },
+      {
+        "host": 1691,
+        "new_radial_dot": 0.9413808485644948,
+        "old_radial_dot": -0.26087913473433055,
+        "opposite": 1712,
+        "stable_id": 1
+      },
+      {
+        "host": 1867,
+        "new_radial_dot": 0.989538935187779,
+        "old_radial_dot": -0.2716755063562072,
+        "opposite": 1846,
+        "stable_id": 2
+      },
+      {
+        "host": 2006,
+        "new_radial_dot": 0.9922381841066314,
+        "old_radial_dot": -0.06911019272674995,
+        "opposite": 2027,
+        "stable_id": 3
+      },
+      {
+        "host": 2189,
+        "new_radial_dot": 0.9425444893442892,
+        "old_radial_dot": -0.2208014870238639,
+        "opposite": 2168,
+        "stable_id": 4
+      },
+      {
+        "host": 2372,
+        "new_radial_dot": 0.9983345512533047,
+        "old_radial_dot": -0.3341661890937193,
+        "opposite": 2351,
+        "stable_id": 5
+      },
+      {
+        "host": 2600,
+        "new_radial_dot": 0.9124429190594039,
+        "old_radial_dot": 0.16690684408665046,
+        "opposite": 2621,
+        "stable_id": 6
+      },
+      {
+        "host": 2783,
+        "new_radial_dot": 0.989623557961619,
+        "old_radial_dot": -0.19880751800191943,
+        "opposite": 2762,
+        "stable_id": 7
+      },
+      {
+        "host": 2924,
+        "new_radial_dot": 0.999976193863889,
+        "old_radial_dot": -0.34427460551333494,
+        "opposite": 2945,
+        "stable_id": 8
+      },
+      {
+        "host": 3110,
+        "new_radial_dot": 0.9971756465748469,
+        "old_radial_dot": -0.07026988829688152,
+        "opposite": 3131,
+        "stable_id": 9
+      }
+    ],
+    "corrected_original_nursery": [
+      {
+        "age": 0.09096,
+        "birth_age": 0.0,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 1518,
+        "index": 0,
+        "kind": "leaf",
+        "land": [
+          0.5949579292641038,
+          0.35387891241180036,
+          0.007128251783807188
+        ],
+        "landing_age": 0.46097719274037213,
+        "old_angles": [
+          0.5082706809262049,
+          0.23898214454053873,
+          0.0
+        ],
+        "opposite": 1539,
+        "phase": 0.08493075537612971,
+        "roll": 0.23898214454053873,
+        "scale": 0.782212473016934,
+        "source_kind": "nursery-existing",
+        "source_ring": 38,
+        "spin": -1.4396818346740274,
+        "spur": -1,
+        "tilt": 0.5082706809262049,
+        "variant": 0
+      },
+      {
+        "age": 0.093851,
+        "birth_age": 0.0,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 1691,
+        "index": 1,
+        "kind": "leaf",
+        "land": [
+          0.37043866934459996,
+          -0.3213499291273286,
+          0.009076245324421733
+        ],
+        "landing_age": 0.46726082828194004,
+        "old_angles": [
+          0.36519061652925666,
+          -0.33439547929121627,
+          2.399963229728653
+        ],
+        "opposite": 1712,
+        "phase": 0.6729970816033018,
+        "roll": -0.33439547929121627,
+        "scale": 0.8126221932267026,
+        "source_kind": "nursery-existing",
+        "source_ring": 42,
+        "spin": 0.5483674250244412,
+        "spur": -1,
+        "tilt": 0.36519061652925666,
+        "variant": 1
+      },
+      {
+        "age": 0.096742,
+        "birth_age": 0.0,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 1867,
+        "index": 2,
+        "kind": "leaf",
+        "land": [
+          0.6083600267178685,
+          -0.14956852579261976,
+          0.008123535682278221
+        ],
+        "landing_age": 0.46925449528806207,
+        "old_angles": [
+          -0.1486416887889228,
+          -0.22788764475467102,
+          4.799926459457306
+        ],
+        "opposite": 1846,
+        "phase": 0.859578309024064,
+        "roll": -0.22788764475467102,
+        "scale": 0.9592903967398401,
+        "source_kind": "nursery-existing",
+        "source_ring": 46,
+        "spin": 2.951010975851453,
+        "spur": -1,
+        "tilt": -0.1486416887889228,
+        "variant": 2
+      },
+      {
+        "age": 0.099633,
+        "birth_age": 0.0,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2006,
+        "index": 3,
+        "kind": "leaf",
+        "land": [
+          0.7242694479965248,
+          0.4103458159982073,
+          0.005927832943846393
+        ],
+        "landing_age": 0.46070647933761316,
+        "old_angles": [
+          -0.13450246483268447,
+          0.3835935269865473,
+          7.199889689185959
+        ],
+        "opposite": 2027,
+        "phase": 0.05959551192227086,
+        "roll": 0.3835935269865473,
+        "scale": 0.864105450615461,
+        "source_kind": "nursery-existing",
+        "source_ring": 50,
+        "spin": -0.7237991929817076,
+        "spur": -1,
+        "tilt": -0.13450246483268447,
+        "variant": 3
+      },
+      {
+        "age": 0.102524,
+        "birth_age": 0.0,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2189,
+        "index": 4,
+        "kind": "leaf",
+        "land": [
+          0.4024376996984196,
+          0.08208679184934349,
+          0.009012368913322251
+        ],
+        "landing_age": 0.4644895258210849,
+        "old_angles": [
+          -0.3459040363476778,
+          0.17137526091666083,
+          9.599852918914612
+        ],
+        "opposite": 2168,
+        "phase": 0.4136393186906575,
+        "roll": 0.17137526091666083,
+        "scale": 0.8826135439983809,
+        "source_kind": "nursery-existing",
+        "source_ring": 54,
+        "spin": 1.5094128597238345,
+        "spur": -1,
+        "tilt": -0.3459040363476778,
+        "variant": 0
+      },
+      {
+        "age": 0.10541500000000001,
+        "birth_age": 0.0,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2372,
+        "index": 5,
+        "kind": "leaf",
+        "land": [
+          0.8011921723630417,
+          -0.07765651434187135,
+          0.006743327108679649
+        ],
+        "landing_age": 0.469414229146139,
+        "old_angles": [
+          -0.05862719286009854,
+          0.17585984369667945,
+          11.999816148643266
+        ],
+        "opposite": 2351,
+        "phase": 0.874527314654961,
+        "roll": 0.17585984369667945,
+        "scale": 0.8021548116669784,
+        "source_kind": "nursery-existing",
+        "source_ring": 58,
+        "spin": -2.478662745074394,
+        "spur": -1,
+        "tilt": -0.05862719286009854,
+        "variant": 1
+      },
+      {
+        "age": 0.108306,
+        "birth_age": 0.0,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2600,
+        "index": 6,
+        "kind": "leaf",
+        "land": [
+          0.8069614710251016,
+          0.48088475312202283,
+          0.004897775069287056
+        ],
+        "landing_age": 0.4612729159286848,
+        "old_angles": [
+          0.4734157081768714,
+          0.4566901154443728,
+          14.399779378371917
+        ],
+        "opposite": 2621,
+        "phase": 0.11260658854321903,
+        "roll": 0.4566901154443728,
+        "scale": 0.8783283259428062,
+        "source_kind": "nursery-existing",
+        "source_ring": 64,
+        "spin": 0.446571289936446,
+        "spur": -1,
+        "tilt": 0.4734157081768714,
+        "variant": 2
+      },
+      {
+        "age": 0.111197,
+        "birth_age": 0.0,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2783,
+        "index": 7,
+        "kind": "leaf",
+        "land": [
+          0.4882976318903934,
+          0.03866335880019292,
+          0.008657867664406784
+        ],
+        "landing_age": 0.4645693916212217,
+        "old_angles": [
+          0.14440851990003312,
+          -0.05564136704729283,
+          16.799742608100573
+        ],
+        "opposite": 2762,
+        "phase": 0.42111371585563706,
+        "roll": -0.05564136704729283,
+        "scale": 0.9271303338066523,
+        "source_kind": "nursery-existing",
+        "source_ring": 68,
+        "spin": 2.460307203580202,
+        "spur": -1,
+        "tilt": 0.14440851990003312,
+        "variant": 3
+      },
+      {
+        "age": 0.114088,
+        "birth_age": 0.0,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2924,
+        "index": 8,
+        "kind": "leaf",
+        "land": [
+          0.8638218161172231,
+          0.39785519707502176,
+          0.004811708707048395
+        ],
+        "landing_age": 0.4609249721705492,
+        "old_angles": [
+          0.00702621487451871,
+          -0.1896925900346484,
+          19.199705837829224
+        ],
+        "opposite": 2945,
+        "phase": 0.08004359117857285,
+        "roll": -0.1896925900346484,
+        "scale": 0.997502331408549,
+        "source_kind": "nursery-existing",
+        "source_ring": 72,
+        "spin": -1.572121189877129,
+        "spur": -1,
+        "tilt": 0.00702621487451871,
+        "variant": 0
+      },
+      {
+        "age": 0.116979,
+        "birth_age": 0.0,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 3110,
+        "index": 9,
+        "kind": "leaf",
+        "land": [
+          0.5502711907380995,
+          -0.3771236393529369,
+          0.00824203493358094
+        ],
+        "landing_age": 0.46689419120991216,
+        "old_angles": [
+          0.07632489133161868,
+          -0.17359348558193816,
+          21.599669067557876
+        ],
+        "opposite": 3131,
+        "phase": 0.6386846338841683,
+        "roll": -0.17359348558193816,
+        "scale": 0.8276978930994241,
+        "source_kind": "nursery-existing",
+        "source_ring": 76,
+        "spin": 1.1087894478535638,
+        "spur": -1,
+        "tilt": 0.07632489133161868,
+        "variant": 1
+      }
+    ],
+    "growth_before_season": [
+      {
+        "age": 0.0,
+        "new_growth_enabled_candidates_before_season": 0
+      },
+      {
+        "age": 0.088,
+        "new_growth_enabled_candidates_before_season": 0
+      },
+      {
+        "age": 0.13,
+        "new_growth_enabled_candidates_before_season": 0
+      },
+      {
+        "age": 0.221,
+        "new_growth_enabled_candidates_before_season": 10
+      },
+      {
+        "age": 0.29,
+        "new_growth_enabled_candidates_before_season": 20
+      },
+      {
+        "age": 0.36,
+        "new_growth_enabled_candidates_before_season": 21
+      },
+      {
+        "age": 0.52,
+        "new_growth_enabled_candidates_before_season": 21
+      },
+      {
+        "age": 0.782,
+        "new_growth_enabled_candidates_before_season": 21
+      },
+      {
+        "age": 1.0,
+        "new_growth_enabled_candidates_before_season": 21
+      }
+    ],
+    "new_juvenile_rows": [
+      {
+        "age": 0.18,
+        "birth_age": 0.18,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 1619,
+        "index": 83128,
+        "kind": "leaf",
+        "land": [
+          0.2631549781155034,
+          -0.02350368762929957,
+          0.009630503008343927
+        ],
+        "landing_age": 0.4647763508111739,
+        "opposite": 1598,
+        "phase": 0.4404823965674658,
+        "roll": 0.3691384291471823,
+        "scale": 0.908199698022919,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 40,
+        "spin": 1.7060763704418704,
+        "spur": -2,
+        "tilt": -0.42983271744541485,
+        "variant": 3
+      },
+      {
+        "age": 0.18,
+        "birth_age": 0.18,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 1778,
+        "index": 83129,
+        "kind": "leaf",
+        "land": [
+          0.2889510627462048,
+          -0.11765248461314182,
+          0.009557916262298075
+        ],
+        "landing_age": 0.4653163045976638,
+        "opposite": 1799,
+        "phase": 0.49101502810745123,
+        "roll": -0.05957376539834247,
+        "scale": 0.8654156577754208,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 44,
+        "spin": 1.311216372267121,
+        "spur": -2,
+        "tilt": -0.5883160477108,
+        "variant": 3
+      },
+      {
+        "age": 0.18,
+        "birth_age": 0.18,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 1955,
+        "index": 83130,
+        "kind": "leaf",
+        "land": [
+          0.7252581221328114,
+          0.03844799993000245,
+          0.0071478342818037085
+        ],
+        "landing_age": 0.46991423331413223,
+        "opposite": 1934,
+        "phase": 0.9213211829856345,
+        "roll": 0.3539252526121426,
+        "scale": 0.9183772410285272,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 48,
+        "spin": -2.110403795673454,
+        "spur": -2,
+        "tilt": -0.2566834586764579,
+        "variant": 3
+      },
+      {
+        "age": 0.18,
+        "birth_age": 0.18,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2097,
+        "index": 83131,
+        "kind": "leaf",
+        "land": [
+          0.5553388619221512,
+          -0.27995444614504067,
+          0.008358336079767622
+        ],
+        "landing_age": 0.4679967372043221,
+        "opposite": 2118,
+        "phase": 0.7418685579262241,
+        "roll": 0.3019626819441591,
+        "scale": 0.809604369051525,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 52,
+        "spin": 0.24671312443860405,
+        "spur": -2,
+        "tilt": -0.40642625242233926,
+        "variant": 3
+      },
+      {
+        "age": 0.18,
+        "birth_age": 0.18,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2281,
+        "index": 83132,
+        "kind": "leaf",
+        "land": [
+          0.801228283492446,
+          0.22175834718393292,
+          0.0060646171973805195
+        ],
+        "landing_age": 0.4706842113077204,
+        "opposite": 2260,
+        "phase": 0.9933810799942661,
+        "roll": 0.05594405202447661,
+        "scale": 0.8999344515286114,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 56,
+        "spin": 2.786051249440672,
+        "spur": -2,
+        "tilt": 0.3179144753942695,
+        "variant": 3
+      },
+      {
+        "age": 0.18,
+        "birth_age": 0.18,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2423,
+        "index": 83133,
+        "kind": "leaf",
+        "land": [
+          0.716782445623831,
+          -0.24937960444709478,
+          0.007419513594675667
+        ],
+        "landing_age": 0.4683586879969266,
+        "opposite": 2444,
+        "phase": 0.7757424310167134,
+        "roll": 0.04483098776078909,
+        "scale": 0.8790567849984782,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 60,
+        "spin": -1.157825349079529,
+        "spur": -2,
+        "tilt": -0.6744442880466424,
+        "variant": 3
+      },
+      {
+        "age": 0.18,
+        "birth_age": 0.18,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2524,
+        "index": 83134,
+        "kind": "leaf",
+        "land": [
+          0.5669857186138788,
+          -0.34343790658738105,
+          0.0082157427437391
+        ],
+        "landing_age": 0.46748186765919125,
+        "opposite": 2545,
+        "phase": 0.6936834841916985,
+        "roll": -0.2666123306732576,
+        "scale": 0.7905428143838892,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 62,
+        "spin": 1.5003193129732884,
+        "spur": -2,
+        "tilt": -0.2925479753758242,
+        "variant": 3
+      },
+      {
+        "age": 0.18,
+        "birth_age": 0.18,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2706,
+        "index": 83135,
+        "kind": "leaf",
+        "land": [
+          0.6710724989117747,
+          0.40140275840738243,
+          0.0063784536746385465
+        ],
+        "landing_age": 0.462794098051436,
+        "opposite": 2685,
+        "phase": 0.25496939372677463,
+        "roll": -0.3092263679009478,
+        "scale": 0.8658102077142169,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 66,
+        "spin": -2.6530416057720547,
+        "spur": -2,
+        "tilt": -0.3619000354867891,
+        "variant": 3
+      },
+      {
+        "age": 0.18,
+        "birth_age": 0.18,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 2846,
+        "index": 83136,
+        "kind": "leaf",
+        "land": [
+          0.789256247907726,
+          0.4836748696483424,
+          0.005033712822330122
+        ],
+        "landing_age": 0.46179500323289047,
+        "opposite": 2867,
+        "phase": 0.16146715038245374,
+        "roll": -0.4281630173095159,
+        "scale": 0.8884193647655936,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 70,
+        "spin": -0.4241163725716146,
+        "spur": -2,
+        "tilt": -0.5500447700324769,
+        "variant": 3
+      },
+      {
+        "age": 0.18,
+        "birth_age": 0.18,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 3043,
+        "index": 83137,
+        "kind": "leaf",
+        "land": [
+          0.5171898758647074,
+          0.02649700165845647,
+          0.008518814692918718
+        ],
+        "landing_age": 0.46455696507367644,
+        "opposite": 3022,
+        "phase": 0.41995075309080165,
+        "roll": 0.29685345764429294,
+        "scale": 0.8150757056952765,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 74,
+        "spin": -2.399416543344904,
+        "spur": -2,
+        "tilt": 0.6497833981603973,
+        "variant": 3
+      },
+      {
+        "age": 0.236,
+        "birth_age": 0.236,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 3185,
+        "index": 83138,
+        "kind": "leaf",
+        "land": [
+          0.6488886100852667,
+          -0.37300892164115257,
+          0.00772399665352007
+        ],
+        "landing_age": 0.46770961430062086,
+        "opposite": 3206,
+        "phase": 0.7149975992211379,
+        "roll": 0.4056566464857343,
+        "scale": 0.9277093608286763,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 78,
+        "spin": -0.3786629731683009,
+        "spur": -2,
+        "tilt": -0.3732843329799847,
+        "variant": 3
+      },
+      {
+        "age": 0.236,
+        "birth_age": 0.236,
+        "branch": 0,
+        "early_leaf_shape": false,
+        "host": 3261,
+        "index": 83139,
+        "kind": "leaf",
+        "land": [
+          0.5550390173001145,
+          -0.3852937878901712,
+          0.00820351263043533
+        ],
+        "landing_age": 0.4666969959369138,
+        "opposite": 3282,
+        "phase": 0.6202297284437803,
+        "roll": 0.12121667396393387,
+        "scale": 0.9879788465433417,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 80,
+        "spin": -1.462299295965807,
+        "spur": -2,
+        "tilt": -0.3244048596554884,
+        "variant": 3
+      },
+      {
+        "age": 0.236,
+        "birth_age": 0.236,
+        "branch": 8,
+        "early_leaf_shape": false,
+        "host": 4956,
+        "index": 83140,
+        "kind": "leaf",
+        "land": [
+          0.657548463726135,
+          0.12134326114261094,
+          0.007458125921784185
+        ],
+        "landing_age": 0.4609186684908638,
+        "opposite": 4966,
+        "phase": 0.07945364898192653,
+        "roll": 0.19287049324741712,
+        "scale": 0.7907209735345944,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 6,
+        "spin": 2.66096108911037,
+        "spur": -2,
+        "tilt": -0.295030060086641,
+        "variant": 3
+      },
+      {
+        "age": 0.236,
+        "birth_age": 0.236,
+        "branch": 8,
+        "early_leaf_shape": false,
+        "host": 5018,
+        "index": 83141,
+        "kind": "leaf",
+        "land": [
+          0.6276907183167668,
+          -0.2399157924592084,
+          0.007988279978558069
+        ],
+        "landing_age": 0.4658870881331817,
+        "opposite": 5008,
+        "phase": 0.5444329220292782,
+        "roll": 0.317317647128586,
+        "scale": 0.894580993155924,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 9,
+        "spin": -2.581075511632953,
+        "spur": -2,
+        "tilt": 0.5017871299659968,
+        "variant": 3
+      },
+      {
+        "age": 0.236,
+        "birth_age": 0.236,
+        "branch": 9,
+        "early_leaf_shape": false,
+        "host": 5528,
+        "index": 83142,
+        "kind": "leaf",
+        "land": [
+          0.03335099124767016,
+          0.23425363681378825,
+          0.009733545092528061
+        ],
+        "landing_age": 0.46927954825338664,
+        "opposite": 5518,
+        "phase": 0.8619229398006323,
+        "roll": -0.19619749399196496,
+        "scale": 0.8876338897877162,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 6,
+        "spin": 1.3363233083480033,
+        "spur": -2,
+        "tilt": 0.35037948506569694,
+        "variant": 3
+      },
+      {
+        "age": 0.236,
+        "birth_age": 0.236,
+        "branch": 9,
+        "early_leaf_shape": false,
+        "host": 5573,
+        "index": 83143,
+        "kind": "leaf",
+        "land": [
+          -0.18471545419242874,
+          0.5626265701946076,
+          0.008689640964098981
+        ],
+        "landing_age": 0.4637320220316429,
+        "opposite": 5583,
+        "phase": 0.34274684448309345,
+        "roll": 0.018359701637619907,
+        "scale": 0.7901394781408091,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 9,
+        "spin": 2.5083732206906832,
+        "spur": -2,
+        "tilt": 0.5910390714435325,
+        "variant": 3
+      },
+      {
+        "age": 0.236,
+        "birth_age": 0.236,
+        "branch": 10,
+        "early_leaf_shape": false,
+        "host": 6094,
+        "index": 83144,
+        "kind": "leaf",
+        "land": [
+          -0.04570727649061604,
+          -0.6602087749681353,
+          0.008060228851488693
+        ],
+        "landing_age": 0.4661084940893851,
+        "opposite": 6104,
+        "phase": 0.5651536316261427,
+        "roll": -0.23632719305177985,
+        "scale": 0.7912514828261161,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 6,
+        "spin": -2.143498583847346,
+        "spur": -2,
+        "tilt": 0.7225416496294901,
+        "variant": 3
+      },
+      {
+        "age": 0.236,
+        "birth_age": 0.236,
+        "branch": 10,
+        "early_leaf_shape": false,
+        "host": 6159,
+        "index": 83145,
+        "kind": "leaf",
+        "land": [
+          -0.21414058216910137,
+          -0.5456362454938455,
+          0.008210513654726028
+        ],
+        "landing_age": 0.4646691058404697,
+        "opposite": 6169,
+        "phase": 0.4304456661569963,
+        "roll": 0.3980372309746145,
+        "scale": 0.8156101139307174,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 9,
+        "spin": 0.424751174442215,
+        "spur": -2,
+        "tilt": 0.34013889738063835,
+        "variant": 3
+      },
+      {
+        "age": 0.236,
+        "birth_age": 0.236,
+        "branch": 11,
+        "early_leaf_shape": false,
+        "host": 6684,
+        "index": 83146,
+        "kind": "leaf",
+        "land": [
+          0.6408445670066985,
+          0.46129020899184264,
+          0.006316684394024407
+        ],
+        "landing_age": 0.4638626956418914,
+        "opposite": 6674,
+        "phase": 0.3549761899639581,
+        "roll": 0.15076341586626563,
+        "scale": 0.8945317261774107,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 6,
+        "spin": -1.9955928390102664,
+        "spur": -2,
+        "tilt": -0.2898658716694535,
+        "variant": 3
+      },
+      {
+        "age": 0.236,
+        "birth_age": 0.236,
+        "branch": 11,
+        "early_leaf_shape": false,
+        "host": 6749,
+        "index": 83147,
+        "kind": "leaf",
+        "land": [
+          0.8591666541147897,
+          0.24175035084592805,
+          0.00550082031290068
+        ],
+        "landing_age": 0.4684976521718555,
+        "opposite": 6739,
+        "phase": 0.7887476652138642,
+        "roll": -0.07377053633883968,
+        "scale": 0.9486120908192441,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 9,
+        "spin": 0.09446339972866324,
+        "spur": -2,
+        "tilt": -0.41786464025656844,
+        "variant": 3
+      },
+      {
+        "age": 0.29,
+        "birth_age": 0.29,
+        "branch": 32,
+        "early_leaf_shape": false,
+        "host": 18839,
+        "index": 83148,
+        "kind": "leaf",
+        "land": [
+          0.777112067534625,
+          0.39984031991393587,
+          0.005548546573823766
+        ],
+        "landing_age": 0.4633136551401095,
+        "opposite": 18832,
+        "phase": 0.30359316039502215,
+        "roll": 0.16506360316243784,
+        "scale": 0.9552149036301136,
+        "source_kind": "new-first-cycle-alternate",
+        "source_ring": 7,
+        "spin": -1.9132886034279573,
+        "spur": -2,
+        "tilt": -0.4460137721725297,
+        "variant": 3
+      }
+    ],
+    "scope": "Native key-driven physical candidate supports and original stable source IDs; season rendering and actual attachment/shape/leaf visibility require separately guarded native author/reopen.",
+    "species": "ginkgo"
+  },
+  "actual_current_r6_native_stock_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+  "actual_current_rebound_candidate_address_sha256": "b44ddc9eb6d49118acd4534989ca08d3b589b9bf21aad22d180a43d8b360a935",
+  "actual_growth_before_season": [
+    {
+      "age": 0.0,
+      "new_growth_enabled_candidates_before_season": 0
+    },
+    {
+      "age": 0.088,
+      "new_growth_enabled_candidates_before_season": 0
+    },
+    {
+      "age": 0.13,
+      "new_growth_enabled_candidates_before_season": 0
+    },
+    {
+      "age": 0.221,
+      "new_growth_enabled_candidates_before_season": 10
+    },
+    {
+      "age": 0.29,
+      "new_growth_enabled_candidates_before_season": 20
+    },
+    {
+      "age": 0.36,
+      "new_growth_enabled_candidates_before_season": 21
+    },
+    {
+      "age": 0.52,
+      "new_growth_enabled_candidates_before_season": 21
+    },
+    {
+      "age": 0.782,
+      "new_growth_enabled_candidates_before_season": 21
+    },
+    {
+      "age": 1.0,
+      "new_growth_enabled_candidates_before_season": 21
+    }
+  ],
+  "actual_new_candidate_count": 21,
+  "actual_new_nursery_radial_dots": [
+    0.8811505059767079,
+    0.9413808485644948,
+    0.989538935187779,
+    0.9922381841066314,
+    0.9425444893442892,
+    0.9983345512533047,
+    0.9124429190594039,
+    0.989623557961619,
+    0.999976193863889,
+    0.9971756465748469
+  ],
+  "actual_original_first_cycle_algorithm_sha256": "bcb2099af5bcade2fd76d7c42630e6d1360ea072f7981459e65f09a44b30b4a2",
+  "actual_predecessor_juvenile_source_replay_sha256": "800b2a9531b6b490ec0c7d488995c9daa6041ce48a10df8c6aa7e8f22f27e8fa",
+  "actual_r6_current_exact_master": {
+    "actual_exact_key_sha256s": [
+      "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "82c77dfb32ec435dabd0781791f653e0f8ad889027788cc067e13389866d9bf1",
+      "cbdb61797459bfcb330ad0c271b7daaed786ca06aabd6e6e7e47c9c8fcab9079",
+      "aa5ec1abccac64ba2a949678aa63da0613bc72686102d106ab570fcd4567b58e",
+      "3685eb7f8cea8920b9b96cd9a79494e8debe1e4258253bf922e761e7b9e31285",
+      "ee0621e9e39101059413217237681a819da579a9f58f65c9e4940be25416e938",
+      "5a16ce02285f13f07354b97a389a14e2cdf8f72f9d975c6529fec67330502c5f",
+      "e63ac13384e11d163af61c327e4690767f13b20ebced6140ba2319fa1d56d80b",
+      "82784ac8b2a612d077e1116d330662ebbd5428469824411a3c6e838b0f5e067c",
+      "f7db201cb2bcb1322f789bd2a0d6be728e37a979f7e53888a6574878c67f113b"
+    ],
+    "block_header_counts": 34601,
+    "native_frames_decoded": 205,
+    "requested_keys": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+    "source_compressed_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+    "total_native_frames": 293
+  },
+  "actual_same_original_organs_sha256": "3e87e6b607e6df528a61dadc1bdaf30943fde704ddff4dbaabfc993ca8993d41",
+  "actual_source_candidates": [
+    [
+      83128,
+      0,
+      40,
+      1619,
+      1598,
+      0.18
+    ],
+    [
+      83129,
+      0,
+      44,
+      1778,
+      1799,
+      0.18
+    ],
+    [
+      83130,
+      0,
+      48,
+      1955,
+      1934,
+      0.18
+    ],
+    [
+      83131,
+      0,
+      52,
+      2097,
+      2118,
+      0.18
+    ],
+    [
+      83132,
+      0,
+      56,
+      2281,
+      2260,
+      0.18
+    ],
+    [
+      83133,
+      0,
+      60,
+      2423,
+      2444,
+      0.18
+    ],
+    [
+      83134,
+      0,
+      62,
+      2524,
+      2545,
+      0.18
+    ],
+    [
+      83135,
+      0,
+      66,
+      2706,
+      2685,
+      0.18
+    ],
+    [
+      83136,
+      0,
+      70,
+      2846,
+      2867,
+      0.18
+    ],
+    [
+      83137,
+      0,
+      74,
+      3043,
+      3022,
+      0.18
+    ],
+    [
+      83138,
+      0,
+      78,
+      3185,
+      3206,
+      0.236
+    ],
+    [
+      83139,
+      0,
+      80,
+      3261,
+      3282,
+      0.236
+    ],
+    [
+      83140,
+      8,
+      6,
+      4956,
+      4966,
+      0.236
+    ],
+    [
+      83141,
+      8,
+      9,
+      5018,
+      5008,
+      0.236
+    ],
+    [
+      83142,
+      9,
+      6,
+      5528,
+      5518,
+      0.236
+    ],
+    [
+      83143,
+      9,
+      9,
+      5573,
+      5583,
+      0.236
+    ],
+    [
+      83144,
+      10,
+      6,
+      6094,
+      6104,
+      0.236
+    ],
+    [
+      83145,
+      10,
+      9,
+      6159,
+      6169,
+      0.236
+    ],
+    [
+      83146,
+      11,
+      6,
+      6684,
+      6674,
+      0.236
+    ],
+    [
+      83147,
+      11,
+      9,
+      6749,
+      6739,
+      0.236
+    ],
+    [
+      83148,
+      32,
+      7,
+      18839,
+      18832,
+      0.29
+    ]
+  ],
+  "schema": "anuxeve.rare-tree.r6-first-cycle-juvenile-authenticated-source-rebind.v1",
+  "scope": "Actual exact R6 original current native full 20 stored key source; same old first-cycle real leaf stations and birth addresses independently replayed, corrected ten original nursery petiole roots and restrained original living shoot leaf cohort. Landing is pure source-linear estimate; native actual original FCurve inversion and native optical/physics acceptance separate.",
+  "species": "ginkgo"
+}

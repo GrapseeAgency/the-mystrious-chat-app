@@ -1,0 +1,583 @@
+{
+  "actual_exact_original_timing": "39d3f74be716589e5123ad3e0fb115a8c8748016ad6b448a3255418a187bc71e",
+  "actual_independent_full_raw_D9_baseline_sha256": "fb997766209479bddab3c33424a757bd60d0cb52e886ffff4aab33247c9eb5ff",
+  "actual_new_individual_needle_count": 501,
+  "actual_new_native_materials": {
+    "D10 bright new wax needle": {
+      "actual_native_shader_drivers": [
+        [
+          [
+            "nodes[\"D10 actual plant age\"].outputs[0].default_value",
+            0,
+            false,
+            "SCRIPTED",
+            "a",
+            [
+              [
+                "a",
+                "SINGLE_PROP",
+                [
+                  [
+                    "Clock \u00b7 plant age apart from local weather",
+                    "[\"Years\"]",
+                    "",
+                    "LOC_X",
+                    "WORLD_SPACE",
+                    "AUTO"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        null
+      ],
+      "diffuse": [
+        0.15199999511241913,
+        0.2639999985694885,
+        0.23499999940395355,
+        1.0
+      ],
+      "graph": "d3fdb280f9a950d70ec1f55c864ceb3b2355e4224de78eec9a03f204ca199dbc"
+    },
+    "D10 glaucous blue green needle": {
+      "actual_native_shader_drivers": [
+        [
+          [
+            "nodes[\"D10 actual plant age\"].outputs[0].default_value",
+            0,
+            false,
+            "SCRIPTED",
+            "a",
+            [
+              [
+                "a",
+                "SINGLE_PROP",
+                [
+                  [
+                    "Clock \u00b7 plant age apart from local weather",
+                    "[\"Years\"]",
+                    "",
+                    "LOC_X",
+                    "WORLD_SPACE",
+                    "AUTO"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        null
+      ],
+      "diffuse": [
+        0.1120000034570694,
+        0.2199999988079071,
+        0.19599999487400055,
+        1.0
+      ],
+      "graph": "2f06341b233007b9df4adc0761f16b4fa6be8457a2a511a91f7d4cc7d252e14c"
+    },
+    "D10 papery small vegetative bud": {
+      "actual_native_shader_drivers": null,
+      "diffuse": [
+        0.1899999976158142,
+        0.09700000286102295,
+        0.04800000041723251,
+        1.0
+      ],
+      "graph": "2738e9965f691a29688fb0936c662bddb61e8c948ce37db6385d7b838a90b3cd"
+    },
+    "D10 slate green needle": {
+      "actual_native_shader_drivers": [
+        [
+          [
+            "nodes[\"D10 actual plant age\"].outputs[0].default_value",
+            0,
+            false,
+            "SCRIPTED",
+            "a",
+            [
+              [
+                "a",
+                "SINGLE_PROP",
+                [
+                  [
+                    "Clock \u00b7 plant age apart from local weather",
+                    "[\"Years\"]",
+                    "",
+                    "LOC_X",
+                    "WORLD_SPACE",
+                    "AUTO"
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ],
+        null
+      ],
+      "diffuse": [
+        0.0820000022649765,
+        0.17299999296665192,
+        0.15299999713897705,
+        1.0
+      ],
+      "graph": "00cd40e42ac687fba6bff106a6553eae1b3e5dbe34c0c81a577c760017e8ed95"
+    },
+    "D10 young twig cortex": {
+      "actual_native_shader_drivers": null,
+      "diffuse": [
+        0.20000000298023224,
+        0.14499999582767487,
+        0.09300000220537186,
+        1.0
+      ],
+      "graph": "d3551be0af967f604ade71ccdc247541684d391d97d612b743142bdd0fd26da6"
+    }
+  },
+  "actual_new_native_twigs": [
+    {
+      "actual_new_point_source_count": 580,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "0ef6cf8230b27056789acf026e6a2ee4999658d773e414c787839dc0fecbc52a",
+      "exact_native_mesh_sha256": "78b0f66073b0d21c273186e2cdfb73240916a885239b16a79f4b04ad90874438",
+      "group": "D10 actual interwhorl twig 00 live geometry",
+      "host": "Alive axis 0000 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 00",
+      "object": "D10 actual interwhorl twig 00"
+    },
+    {
+      "actual_new_point_source_count": 628,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "cef63d8f6ca722307a70640ae280da5a9bedccb48dde408debebbdad2b79403d",
+      "exact_native_mesh_sha256": "d6152a53b98aa55a750e9a8c79168da02a64e9efe281a0879d023ba5e14eb00c",
+      "group": "D10 actual interwhorl twig 01 live geometry",
+      "host": "Alive axis 0000 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 01",
+      "object": "D10 actual interwhorl twig 01"
+    },
+    {
+      "actual_new_point_source_count": 652,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "ea6d4c08db50ce4e460ffacf934b1ea9b525a03f70eb4b06f5f148979df95725",
+      "exact_native_mesh_sha256": "8ce81c0994492dc636742042c158021b15ac19f0558151255df08b9221edced6",
+      "group": "D10 actual interwhorl twig 02 live geometry",
+      "host": "Alive axis 0000 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 02",
+      "object": "D10 actual interwhorl twig 02"
+    },
+    {
+      "actual_new_point_source_count": 772,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "563902c103ed77baec515b06e5905c2d3e8e989961d0e55d73fd73c1bfc9d6b5",
+      "exact_native_mesh_sha256": "4d3b34253a72de759da0a17147cc02d9731b07fd6638cb8fc205c7995e9b532f",
+      "group": "D10 actual interwhorl twig 03 live geometry",
+      "host": "Alive axis 0001 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 03",
+      "object": "D10 actual interwhorl twig 03"
+    },
+    {
+      "actual_new_point_source_count": 556,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "845ce356d4dd6ee00bf4f52de2b5b7c3c26e94d9fc1d29ecc189738d6ce8ab0d",
+      "exact_native_mesh_sha256": "3bfcf5caf94f321c2dbe0f34e3f0b0d52409fd1017562a4f50af7312f7b85c34",
+      "group": "D10 actual interwhorl twig 04 live geometry",
+      "host": "Alive axis 0001 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 04",
+      "object": "D10 actual interwhorl twig 04"
+    },
+    {
+      "actual_new_point_source_count": 748,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "63c781bb557e63b1b687cbf4de5af4169e4e276d8b3972434b52296604677daa",
+      "exact_native_mesh_sha256": "1205c040793ba6a48e9dfe09a6848194a746f04c0c276c762e2073fa6814ac87",
+      "group": "D10 actual interwhorl twig 05 live geometry",
+      "host": "Alive axis 0001 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 05",
+      "object": "D10 actual interwhorl twig 05"
+    },
+    {
+      "actual_new_point_source_count": 556,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "8b3d7bbfeebad161df776ec11d7b7c5a0b090fa67ba9e7c8b2dbfa47ec9638ef",
+      "exact_native_mesh_sha256": "02ccd3b6f85e782f9c015bce91196c86fc2520c183e625e1570f334765825cc9",
+      "group": "D10 actual interwhorl twig 06 live geometry",
+      "host": "Alive axis 0002 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 06",
+      "object": "D10 actual interwhorl twig 06"
+    },
+    {
+      "actual_new_point_source_count": 652,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "83c7f45f626dd3cdf723984e1b431067d9a64ab344a8df25c4092bd02893ffe9",
+      "exact_native_mesh_sha256": "b10b622cf7fc42bef65337d4f023f3b3a26f0cef5be5f90816074e9cb7ac5f33",
+      "group": "D10 actual interwhorl twig 07 live geometry",
+      "host": "Alive axis 0002 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 07",
+      "object": "D10 actual interwhorl twig 07"
+    },
+    {
+      "actual_new_point_source_count": 844,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "4dfd7ebbc8fa6160e1db3c5de76ad4416f70c8eb512214319d0568270dc961f9",
+      "exact_native_mesh_sha256": "ea9364162eebb440d645eb2a4d717a2e60c785b04a4cb7de8677849e053b437d",
+      "group": "D10 actual interwhorl twig 08 live geometry",
+      "host": "Alive axis 0003 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 08",
+      "object": "D10 actual interwhorl twig 08"
+    },
+    {
+      "actual_new_point_source_count": 700,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "a3f7203d081567d86d62d5af3dee963a95d63c71e8834de38453e606043cfd95",
+      "exact_native_mesh_sha256": "ea97c5759466ccbff9daaa53fba6744afcdd756b264c87afbb9321839fc5c882",
+      "group": "D10 actual interwhorl twig 09 live geometry",
+      "host": "Alive axis 0003 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 09",
+      "object": "D10 actual interwhorl twig 09"
+    },
+    {
+      "actual_new_point_source_count": 940,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "154e3a00be3ce8a60ffcd1591714949dd6591530cda286a8d333175715893cea",
+      "exact_native_mesh_sha256": "0e4c4c04498e19233471f914522be2ca29bb1bdad7f0e1684bcf0c8d7c3bf62d",
+      "group": "D10 actual interwhorl twig 10 live geometry",
+      "host": "Alive axis 0003 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 10",
+      "object": "D10 actual interwhorl twig 10"
+    },
+    {
+      "actual_new_point_source_count": 700,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "dd25ea09c722e033af8194ceec22d8105f34c74f8ba008aa89b589cc3f658d25",
+      "exact_native_mesh_sha256": "0cc4678c0e8252d2a681b63d823cc3f3ccb21d975e5fdaafd7832451b26d0449",
+      "group": "D10 actual interwhorl twig 11 live geometry",
+      "host": "Alive axis 0004 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 11",
+      "object": "D10 actual interwhorl twig 11"
+    },
+    {
+      "actual_new_point_source_count": 820,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "26f12c5f018348822895d3ede91870e9f58d624dd7c4916a59a3dadd82d2aef8",
+      "exact_native_mesh_sha256": "ffa83ab278131006c22b1dbdb52a9368406605282a005dc05f9d2e02e08cac0e",
+      "group": "D10 actual interwhorl twig 12 live geometry",
+      "host": "Alive axis 0004 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 12",
+      "object": "D10 actual interwhorl twig 12"
+    },
+    {
+      "actual_new_point_source_count": 940,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "72ef41df48fa66c108773cade77ac2ed1d1474348bd6d70911edc43c7258c59c",
+      "exact_native_mesh_sha256": "f57f60527762b5e7e4602af9932f8c241b74a82c7bc8f8f74b46d0b81e012bbc",
+      "group": "D10 actual interwhorl twig 13 live geometry",
+      "host": "Alive axis 0005 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 13",
+      "object": "D10 actual interwhorl twig 13"
+    },
+    {
+      "actual_new_point_source_count": 772,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "7cc7746d8e68b0a8b37443e2e971206af3b90cba05d36dd5f42894d51f0a3326",
+      "exact_native_mesh_sha256": "3126b33deb4cbead3d201ef50746d9973ca3bc63974616dc5859e0950bae081c",
+      "group": "D10 actual interwhorl twig 14 live geometry",
+      "host": "Alive axis 0005 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 14",
+      "object": "D10 actual interwhorl twig 14"
+    },
+    {
+      "actual_new_point_source_count": 1084,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "ae4c37034f74ecbc0349c6bf9a5f21c807c41d8c5f6277687011ed96f8fa8664",
+      "exact_native_mesh_sha256": "2fcb4c54b39c20b031301f4736f5b2fd3c43977fcf15c0a2049f6e2b088b7983",
+      "group": "D10 actual interwhorl twig 15 live geometry",
+      "host": "Alive axis 0005 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 15",
+      "object": "D10 actual interwhorl twig 15"
+    },
+    {
+      "actual_new_point_source_count": 892,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "e436591d1331036d98c234d0ef24e920f2c8e63e435a71ff622638f92c2f8600",
+      "exact_native_mesh_sha256": "71c15619416526e84c13dd5ecaef6298e5727d5530721581e3b3b4401363e647",
+      "group": "D10 actual interwhorl twig 16 live geometry",
+      "host": "Alive axis 0006 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 16",
+      "object": "D10 actual interwhorl twig 16"
+    },
+    {
+      "actual_new_point_source_count": 988,
+      "age_identifier": "Socket_1",
+      "exact_native_group_sha256": "6e898c30b9c3342260844cbedacd2ad158b3b75e362462c7d0d0d4cef0d2449f",
+      "exact_native_mesh_sha256": "3770edd7e05364e82c67846492627157ec8696ba00ea72ef07e17bf9b5fb783c",
+      "group": "D10 actual interwhorl twig 17 live geometry",
+      "host": "Alive axis 0006 \u00b7 leader",
+      "mesh": "D10 actual interwhorl twig 17",
+      "object": "D10 actual interwhorl twig 17"
+    }
+  ],
+  "actual_new_taper_keys": {
+    "actual_new_exact_keys": [
+      {
+        "age": 0.08,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+        "index": 0,
+        "key_name": "D10 natural juvenile bole taper 00.08",
+        "offset_bytes": 0,
+        "sha256": "503eb14bdf1850aab501c130e72f229940989d0074ab05485619846bb234b929"
+      },
+      {
+        "age": 0.85,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+        "index": 1,
+        "key_name": "D10 natural juvenile bole taper 00.85",
+        "offset_bytes": 117504,
+        "sha256": "a4fed7546f292b40a5922917effbd32adaca0a18443b6adda6c0506cf420ea00"
+      },
+      {
+        "age": 1.35,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+        "index": 2,
+        "key_name": "D10 natural juvenile bole taper 01.35",
+        "offset_bytes": 235008,
+        "sha256": "f37f33b31e716f06ef123bebc2a0169733284b6dbee0341e08df66fbc5a90051"
+      },
+      {
+        "age": 1.75,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+        "index": 3,
+        "key_name": "D10 natural juvenile bole taper 01.75",
+        "offset_bytes": 352512,
+        "sha256": "5e39a0eff67bb33db6e7f0e03821a1fd2b1e2c7ef2280af7809d4ad38e6add9e"
+      },
+      {
+        "age": 2.1,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+        "index": 4,
+        "key_name": "D10 natural juvenile bole taper 02.10",
+        "offset_bytes": 470016,
+        "sha256": "512015dc55b929b0e76590c4b20a6dc7c18568e85592171f4abefc93b6158ba3"
+      },
+      {
+        "age": 2.8,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+        "index": 5,
+        "key_name": "D10 natural juvenile bole taper 02.80",
+        "offset_bytes": 587520,
+        "sha256": "ce8a7bf183160d0a32d5d28aeef9f821c3b75d42b94454b4901c860f01ae62f1"
+      },
+      {
+        "age": 3.15,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+        "index": 6,
+        "key_name": "D10 natural juvenile bole taper 03.15",
+        "offset_bytes": 705024,
+        "sha256": "c147fb17dc1b17d8d80578d345f3ef6d50591059ebcb6e64e6e2ce95b0b48ba7"
+      },
+      {
+        "age": 3.75,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+        "index": 7,
+        "key_name": "D10 natural juvenile bole taper 03.75",
+        "offset_bytes": 822528,
+        "sha256": "017a390a995afeb2e665d4e30ac0b186c15b1e2a9c353d40f9f4e958d32bdd40"
+      },
+      {
+        "age": 4.5,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+        "index": 8,
+        "key_name": "D10 natural juvenile bole taper 04.50",
+        "offset_bytes": 940032,
+        "sha256": "13f7dfbd4f0148fbd6698ba5b3c70ab83ed8f1e71501d99d75b3e4454990770c"
+      },
+      {
+        "age": 5.2,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+        "index": 9,
+        "key_name": "D10 natural juvenile bole taper 05.20",
+        "offset_bytes": 1057536,
+        "sha256": "8d3f6131899d6aed40cd413036ee468bc1da51a73c56355ac45eb1472039ef23"
+      },
+      {
+        "age": 6.2,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+        "index": 10,
+        "key_name": "D10 natural juvenile bole taper 06.20",
+        "offset_bytes": 1175040,
+        "sha256": "29deb7024aa24901b1b2d79221bb63a7ad5550a59a0bec407ca0471653deaca9"
+      },
+      {
+        "age": 7.5,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+        "index": 11,
+        "key_name": "D10 natural juvenile bole taper 07.50",
+        "offset_bytes": 1292544,
+        "sha256": "9ce7639941ec2952887ce40de57aaf0a3054b22564e68678e59d9e250e07a202"
+      },
+      {
+        "age": 9.5,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+        "index": 12,
+        "key_name": "D10 natural juvenile bole taper 09.50",
+        "offset_bytes": 1410048,
+        "sha256": "71ccb367cf2904f8358f38901c0865f16943cd9a1ff62bbc87691c2a14d6be2b"
+      },
+      {
+        "age": 12.0,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+        "index": 13,
+        "key_name": "D10 natural juvenile bole taper 12.00",
+        "offset_bytes": 1527552,
+        "sha256": "2243175bd6e07b5e3e8089e3f9ba730341d56d5d375b64e181b315db06afba00"
+      },
+      {
+        "age": 15.0,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+        "index": 14,
+        "key_name": "D10 natural juvenile bole taper 15.00",
+        "offset_bytes": 1645056,
+        "sha256": "29f4c54caf20fd831ff61c756a3f667fae03d6a3d84831587589a71a1d907521"
+      },
+      {
+        "age": 18.0,
+        "bytes": 117504,
+        "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+        "index": 15,
+        "key_name": "D10 natural juvenile bole taper 18.00",
+        "offset_bytes": 1762560,
+        "sha256": "48d21095861a8099bfc4dc98261b6c78ac6ccf7569571385af3289e95f9427ec"
+      }
+    ],
+    "actual_original_driver_ledger_sha256": "49ee1f8effeac8d1f70602cf33abe86c8ada1a28f75695d08746d68e98f2fbbf",
+    "actual_original_key_count": 18,
+    "actual_original_keys_and_names": [
+      [
+        "Young continuous skin",
+        "503eb14bdf1850aab501c130e72f229940989d0074ab05485619846bb234b929"
+      ],
+      [
+        "Mature radial cambium",
+        "a6ce6d018f8acafaa3627fd5740eb17b46ce4b65716de53a853c086c4d70786e"
+      ],
+      [
+        "D8 living cambium correction 00.08",
+        "91a5cc2d286a1e39eb1ead2f330378adc0ecb5dd1511cab438e3d054e564566b"
+      ],
+      [
+        "D8 living cambium correction 00.85",
+        "1377149c852da685c9645656ba3f7c24f61fba45b7dd433265df2a32b416c90c"
+      ],
+      [
+        "D8 living cambium correction 01.35",
+        "808894571b3acb9312e4daf9c9854e17251678f4a829e458fa7c89df27314221"
+      ],
+      [
+        "D8 living cambium correction 01.75",
+        "75d05c0e2aafe4033f97004f5493c0148cbf1e738adc04006e565e8aeb5327d8"
+      ],
+      [
+        "D8 living cambium correction 02.10",
+        "f09fc19a6ddef8bbf8b390c4807a8a471662f556faaffb8a828b715b2b9ab137"
+      ],
+      [
+        "D8 living cambium correction 02.80",
+        "ea19736b96a1819bcfa5bca83e8a0ba9739f754b6739f943afede4988fbc45fc"
+      ],
+      [
+        "D8 living cambium correction 03.15",
+        "1d95de4f50450a4b5975f9877b87f4873d5fb41665803cdbdd117f2966c25a37"
+      ],
+      [
+        "D8 living cambium correction 03.75",
+        "cafc36dc153e6451c7b5272874ac4a352e2ec736516470988a657c036c5c2eac"
+      ],
+      [
+        "D8 living cambium correction 04.50",
+        "458983e4dcf3645d8533fae835cdf8bf89cbd7dd9cdb0df7f4538ab4fc683bc4"
+      ],
+      [
+        "D8 living cambium correction 05.20",
+        "930e5a6b3e8678974ee5025ea6295c4ab8e0fc2091524c4d7cb8f84529038611"
+      ],
+      [
+        "D8 living cambium correction 06.20",
+        "b869e35c771ab6a346930d982091e9093ad3d8cb98a627beb3c3d9ae340bc7ce"
+      ],
+      [
+        "D8 living cambium correction 07.50",
+        "baba797ba588282bc5a50bd3a1901a89180355ffbe8e797f1183751ce6d81415"
+      ],
+      [
+        "D8 living cambium correction 09.50",
+        "ca352e5441f3998bdc86d70d07cdc6d3696d5b3be56ee9c6734f1508a0bd78f2"
+      ],
+      [
+        "D8 living cambium correction 12.00",
+        "460ddd718d5a857c5d47b40e5ae95f08ddce3238858110691c19c1bbb157cb77"
+      ],
+      [
+        "D8 living cambium correction 15.00",
+        "4c21647c918e872c8247c05be3563875d2f05b385e6d746badc7f6d75da676d7"
+      ],
+      [
+        "D8 living cambium correction 18.00",
+        "2d465c7ee60380a2b740921bc66c1cbe30c8dae692d7441c9ccaf5af227821ac"
+      ]
+    ]
+  },
+  "actual_orig_D9_roots_2379_needle_sites_3110_axes_5488_adult_sprays_remain_exact": true,
+  "actual_original_D9_full_normalized_scene": {
+    "actual_all_inherited_mesh_source_sha256": "a4c0787755d7bc9397f8b4afc3339e9128090828217ad673a37b40a3c3350455",
+    "actual_all_inherited_object_source_sha256": "c6cd0c6308df601fbe1a7bc64a037a393c60605f734c535f6cc977faaafe6ec3",
+    "actual_all_original_object_names_sha256": "b01833e20576ee86c0ef308357c4ab5f46faf6e19aec8000fa84a3f30859c4d4",
+    "actual_inherited_unique_mesh_count": 8813,
+    "actual_original_material_graphs": {
+      "D5.1 Blue spruce \u00b7 local cambial age and naturally scaled bark": "a915df1b344fe3ba2384eff6b126e72a499afd0d89cf866aa7931902a14ad234",
+      "D6 individually opened glaucous early needles": "f07939e93a1182e3ac2ba3e8edfb6e5fdc7bbf8b654bfc3f8e0cbb8c481c2d30",
+      "D6 papery young vegetative bud scales": "3c84df94c9950618988ed26475b40533f1fb34737e8cddd84a07f4dda471464a",
+      "D6 real conifer shade \u00b7 dark needle duff and moss": "59f1f3c6f928bf4c1a1623061c30ef76c4cf4ddefa56701e44611dd523b137c1",
+      "D8 living juvenile individual needle tissue": "f11ae210c0e614c58fba107d5f67c3ed8220545da9ce2e94df3d5aedc1a33d13",
+      "D8 living juvenile wood, exact old adult shader": "b62cbc059a9d05cf0374a7721ca4e2a187b976394636ff9b814e7eb471b89432",
+      "Fine curved rooted ground blades 0": "803954f02839445134c7d8e5e2c8ce87e892ff3c21ccbbf4038129cad01d3313",
+      "Fine curved rooted ground blades 1": "40afbf36478d262855a197968ded0d0cf1b1218166fc798f1bdd89cc47361391",
+      "Fine curved rooted ground blades 2": "098d10d85227d837f65de4eeca6597b9fd9b3b5e337e31df475cff0fca472457",
+      "Fine curved rooted ground blades 3": "7f20b19df0db5eb60bf6b80a33e1d55965a81aefe0cbbb75bd3be9638ef74f68",
+      "Glaucous shared needles \u00b7 same wax palette on linked shoots": "4b61f7eacaefcf4a37c5056b986065ef7422619c525d7986bd5300c9d8b1d020",
+      "Glaucous single needles \u00b7 new green to wax bloom": "c09c45e2884746b0b20fad3b5900928df41cfcf1514c2b378cca38cb12b98896",
+      "Individual fallen spruce needles 0": "2a6953f768f9e81c2516dfb5f05925dc0bf218bd2b44bf84d02a58f8b1e59c30",
+      "Individual fallen spruce needles 1": "9a237efaebd0770e6ba0b5e010b9566f0625c62223012a3f729c1ceac007187d",
+      "Individual fallen spruce needles 2": "8f3d2dd8e501577f92ab1d1aea57be176a1de2ee325f278e8f56d29642923bba",
+      "Pollen cones \u00b7 pale apricot and ochre wax": "f81ed33b860e93399b69a597ca0a6519fa3b20154c718c802df00a49bc86e5c1",
+      "Seed cone scales \u00b7 damp green to papery chestnut": "577461b2a48f186d77bbe3bbdcb2746ca025966bf2f74b63e62fefdf0d71642a"
+    },
+    "actual_original_native_modifier_groups": {
+      "Cohorts from fixed organic sites \u00b7 spruce": "882d0dbbd71207fd22039df1f42a2b281406cdab42b2bffb491b3d98050e2c86",
+      "D8 \u00b7 actual evaluated wood surface and juvenile needles": "3b1005acf9dd3d69f664c00d8065617c6191c95e7a4f83c0295c6b1ad66773e1"
+    },
+    "scene_object_count": 17555
+  },
+  "actual_original_source_geometry_not_overwritten": true,
+  "native_bytes": 29001913,
+  "native_sha256": "8b97dff73a6b78b50e665d4fcdfadb4962fcb50185b4626c79b5d1b03e182a66",
+  "scope": "D10 distinct juvenile Picea pungens source; actual visual separate.",
+  "source_D10_pure_sha256": "b1499c9c562d6e8da0a83c3689192d696a0277af3a2e192a5736df6c31bb16ac",
+  "source_D9_optic_RGB_sha256": "da0c5d050bd0ed29d9a639ff3056926ec60af2371ceb29e75fd3f47bb74babab",
+  "source_D9_sha256": "6bfd43e2e57769f5be4bb55633551d212bee6adca0fb4843299e9848e86bde60",
+  "source_D9_stock_sha256": "9fc22ddb5bdd86d11e3eab50f4139be988d41b092f0fa7cc12642de61bd76e7b"
+}

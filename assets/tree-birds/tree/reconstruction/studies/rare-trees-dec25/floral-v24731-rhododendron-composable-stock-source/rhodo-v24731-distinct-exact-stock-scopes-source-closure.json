@@ -1,0 +1,30 @@
+{
+  "scope": "Actual exact local Rhodo V24731 unchanged master/metadata pin verified read-only; old all-in-one stock stopped at unchanged 150s cap. New distinct original native AST exact scopes and final original postconditions composition only; all original source logic/caps intact. No native execution, no remote transfer. Old failed run not retried.",
+  "files": [
+    {
+      "path": "exact_stock_scope_plan.py",
+      "bytes": 6827,
+      "sha256": "448c30ad38ce7f689ad0d257ac901c626181c395e98fd22bed335f34d48f8d38"
+    },
+    {
+      "path": "native_exact_stock_scope.py",
+      "bytes": 3281,
+      "sha256": "7864f58891baf0afd90fca3a5458fa3528568e7c86c97903ec94937465789c28"
+    },
+    {
+      "path": "transparent-exact-stock-scope-coverage.json",
+      "bytes": 15280,
+      "sha256": "a1769ff7c81e3142dfd474bac66ec5a1e08d86e6315374589d2fa7862c39bae4"
+    },
+    {
+      "path": "root_guard_distinct_stock_scope.py",
+      "bytes": 6468,
+      "sha256": "5502e0adf66c299bec6428bd943ebc58ed107321f791c82ae4b5e2309f5433bc"
+    },
+    {
+      "path": "compose_exact_stock_scope_receipts.py",
+      "bytes": 5534,
+      "sha256": "7c4c9f35bdaed8aa295778d62c909e608fb0abdf5114bf17f8177bb7171c34ee"
+    }
+  ]
+}

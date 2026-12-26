@@ -1,0 +1,39 @@
+{
+  "actual_exact_full_raw_D9_ledger_with_roster": {
+    "actual_all_inherited_mesh_source_sha256": "a4c0787755d7bc9397f8b4afc3339e9128090828217ad673a37b40a3c3350455",
+    "actual_all_inherited_object_source_sha256": "c6cd0c6308df601fbe1a7bc64a037a393c60605f734c535f6cc977faaafe6ec3",
+    "actual_all_original_object_names_sha256": "b01833e20576ee86c0ef308357c4ab5f46faf6e19aec8000fa84a3f30859c4d4",
+    "actual_inherited_unique_mesh_count": 8813,
+    "actual_original_material_graphs": {
+      "D5.1 Blue spruce \u00b7 local cambial age and naturally scaled bark": "a915df1b344fe3ba2384eff6b126e72a499afd0d89cf866aa7931902a14ad234",
+      "D6 individually opened glaucous early needles": "f07939e93a1182e3ac2ba3e8edfb6e5fdc7bbf8b654bfc3f8e0cbb8c481c2d30",
+      "D6 papery young vegetative bud scales": "3c84df94c9950618988ed26475b40533f1fb34737e8cddd84a07f4dda471464a",
+      "D6 real conifer shade \u00b7 dark needle duff and moss": "59f1f3c6f928bf4c1a1623061c30ef76c4cf4ddefa56701e44611dd523b137c1",
+      "D8 living juvenile individual needle tissue": "f11ae210c0e614c58fba107d5f67c3ed8220545da9ce2e94df3d5aedc1a33d13",
+      "D8 living juvenile wood, exact old adult shader": "b62cbc059a9d05cf0374a7721ca4e2a187b976394636ff9b814e7eb471b89432",
+      "Fine curved rooted ground blades 0": "803954f02839445134c7d8e5e2c8ce87e892ff3c21ccbbf4038129cad01d3313",
+      "Fine curved rooted ground blades 1": "40afbf36478d262855a197968ded0d0cf1b1218166fc798f1bdd89cc47361391",
+      "Fine curved rooted ground blades 2": "098d10d85227d837f65de4eeca6597b9fd9b3b5e337e31df475cff0fca472457",
+      "Fine curved rooted ground blades 3": "7f20b19df0db5eb60bf6b80a33e1d55965a81aefe0cbbb75bd3be9638ef74f68",
+      "Glaucous shared needles \u00b7 same wax palette on linked shoots": "4b61f7eacaefcf4a37c5056b986065ef7422619c525d7986bd5300c9d8b1d020",
+      "Glaucous single needles \u00b7 new green to wax bloom": "c09c45e2884746b0b20fad3b5900928df41cfcf1514c2b378cca38cb12b98896",
+      "Individual fallen spruce needles 0": "2a6953f768f9e81c2516dfb5f05925dc0bf218bd2b44bf84d02a58f8b1e59c30",
+      "Individual fallen spruce needles 1": "9a237efaebd0770e6ba0b5e010b9566f0625c62223012a3f729c1ceac007187d",
+      "Individual fallen spruce needles 2": "8f3d2dd8e501577f92ab1d1aea57be176a1de2ee325f278e8f56d29642923bba",
+      "Pollen cones \u00b7 pale apricot and ochre wax": "f81ed33b860e93399b69a597ca0a6519fa3b20154c718c802df00a49bc86e5c1",
+      "Seed cone scales \u00b7 damp green to papery chestnut": "577461b2a48f186d77bbe3bbdcb2746ca025966bf2f74b63e62fefdf0d71642a"
+    },
+    "actual_original_native_modifier_groups": {
+      "Cohorts from fixed organic sites \u00b7 spruce": "882d0dbbd71207fd22039df1f42a2b281406cdab42b2bffb491b3d98050e2c86",
+      "D8 \u00b7 actual evaluated wood surface and juvenile needles": "3b1005acf9dd3d69f664c00d8065617c6191c95e7a4f83c0295c6b1ad66773e1"
+    },
+    "scene_object_count": 17555
+  },
+  "author_sha256": "cd91ef1825559b112007bff3e72838a53c4eb4fb206424aad7be59195aaeea8f",
+  "complete": true,
+  "mode": "baseline-raw",
+  "native_sha256": "6bfd43e2e57769f5be4bb55633551d212bee6adca0fb4843299e9848e86bde60",
+  "previous_source_sha256": "-",
+  "source_D10_pure_sha256": "b1499c9c562d6e8da0a83c3689192d696a0277af3a2e192a5736df6c31bb16ac",
+  "source_D9_independent_stock_sha256": "9fc22ddb5bdd86d11e3eab50f4139be988d41b092f0fa7cc12642de61bd76e7b"
+}

@@ -1,0 +1,11 @@
+{
+  "actualOriginalC310LeafFixtureAllBytesExact": true,
+  "actualSourceNativeGuardResourceAndNetworkConstraintsUnchanged": true,
+  "allExecutionFileHashesMatch": true,
+  "allNewSourcePythonASTValid": true,
+  "kind": "Pure exact execution source and predecessor preservation check, no guard execution or Blender",
+  "nativeStarted": false,
+  "newExecutionClosureSHA256": "8cb460b1b5ceff2d05b74b1b08667cff06ac444f338139a990c127e40101863e",
+  "newNativeGuardSHA256": "71bfac473c08ec4f2060ca39167d226c8796027085006f5703353609cfce5731",
+  "priorC310SourceManifestSHA256": "b59c0a45708fa12cf0171cc812593fb2eb14c95ac0ca9365f3d0c6758b3bd80a"
+}

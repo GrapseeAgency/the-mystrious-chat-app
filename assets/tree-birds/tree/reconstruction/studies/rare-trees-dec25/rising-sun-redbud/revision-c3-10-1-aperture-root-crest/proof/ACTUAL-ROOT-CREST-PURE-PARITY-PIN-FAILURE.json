@@ -1,0 +1,10 @@
+{
+  "actualCorrectRedbudC310SourceManifestSHA256": "b59c0a45708fa12cf0171cc812593fb2eb14c95ac0ca9365f3d0c6758b3bd80a",
+  "actualFailedParitySourceSHA256": "82661e7d9704fee7169dbff6b11936a98c1044f5de841c69e4c30321a9d99355",
+  "actualSingleExactPinDiff": true,
+  "incorrectPriorSourcePinWasOtherSpeciesC210": true,
+  "kind": "Pure source parity attempt held before old native source read, no Blender/native",
+  "nativeStarted": false,
+  "newDistinctCorrectPinParitySourceSHA256": "2b042ee24363a250912441334492aa9da5cca2d987be0fb93e30e56140479612",
+  "noOutputFileWritten": true
+}

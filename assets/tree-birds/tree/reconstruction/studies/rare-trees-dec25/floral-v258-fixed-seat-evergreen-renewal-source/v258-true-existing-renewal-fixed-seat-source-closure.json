@@ -1,0 +1,25 @@
+{
+  "scope": "Source-only actual verified prior local adult graph/census and exact source renewal geometry and clocks; fixed individual true petiole insertion, continuous biological leaf expansion and material age. No native or external transfer.",
+  "files": [
+    {
+      "path": "fixed_seat_renewal_leaf.py",
+      "bytes": 9711,
+      "sha256": "4aba0236d2af22f2f4de9265647bacc7df691d242143830f3912578188949d5c"
+    },
+    {
+      "path": "audit_existing_renewal_leaf_seat_and_age_source.py",
+      "bytes": 10399,
+      "sha256": "223b55911b9faf8ce876982fcb5d898b4e2f062ba6e5a6b117d9809d922e1eab"
+    },
+    {
+      "path": "v258-true-fixed-evergreen-renewal-source-proof-camellia-japonica.json",
+      "bytes": 1808115,
+      "sha256": "8f7f45c332429acf524a4453e4fbf9bad31766bd7dcc134e5c4fc29329e992ea"
+    },
+    {
+      "path": "v258-true-fixed-evergreen-renewal-source-proof-rhododendron-arboreum.json",
+      "bytes": 2416052,
+      "sha256": "c6766c067f2cfe74c9475275af11ad4b84788d62973ecb789d06f700eb765e0a"
+    }
+  ]
+}

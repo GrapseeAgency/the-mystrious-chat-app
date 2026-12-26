@@ -1,0 +1,2621 @@
+{
+  "actualDirectPrimaryAerialBranches": [
+    {
+      "actualNativeSourceBranchCrossSections": [
+        {
+          "centerM": [
+            -0.09543392733162777,
+            0.13090069507333366,
+            0.11664690771563486
+          ],
+          "maxRadiusM": 0.10039461167855247,
+          "meanRadiusM": 0.09336720950856275,
+          "minRadiusM": 0.08610434711743938,
+          "sourceRingParameter": 0.0
+        },
+        {
+          "centerM": [
+            -0.10528412249616602,
+            0.15964471684260803,
+            0.16246229308572682
+          ],
+          "maxRadiusM": 0.09372753483463656,
+          "meanRadiusM": 0.0886518468082,
+          "minRadiusM": 0.08228341737687767,
+          "sourceRingParameter": 0.03571428571428571
+        },
+        {
+          "centerM": [
+            -0.13365971093828027,
+            0.22049036622047424,
+            0.2318772402676669
+          ],
+          "maxRadiusM": 0.08973343356518731,
+          "meanRadiusM": 0.08418855485792208,
+          "minRadiusM": 0.07631430248154475,
+          "sourceRingParameter": 0.07142857142857142
+        },
+        {
+          "centerM": [
+            -0.17995233833789825,
+            0.2998574416745793,
+            0.31482453508810565
+          ],
+          "maxRadiusM": 0.08576109478105853,
+          "meanRadiusM": 0.08034272306577607,
+          "minRadiusM": 0.0747927523027098,
+          "sourceRingParameter": 0.10714285714285714
+        },
+        {
+          "centerM": [
+            -0.2341463484547355,
+            0.37194409289143304,
+            0.39869433641433716
+          ],
+          "maxRadiusM": 0.0825346296290919,
+          "meanRadiusM": 0.07686224373892146,
+          "minRadiusM": 0.07114845508391697,
+          "sourceRingParameter": 0.14285714285714285
+        },
+        {
+          "centerM": [
+            -0.2905422882600264,
+            0.42875047705390235,
+            0.48117590763352136
+          ],
+          "maxRadiusM": 0.07913893863608538,
+          "meanRadiusM": 0.07349881611585049,
+          "minRadiusM": 0.0686904029019101,
+          "sourceRingParameter": 0.17857142857142855
+        },
+        {
+          "centerM": [
+            -0.3511053987524726,
+            0.4787685938856818,
+            0.5674672614444386
+          ],
+          "maxRadiusM": 0.07577858231153795,
+          "meanRadiusM": 0.07018551498253915,
+          "minRadiusM": 0.0661564917977221,
+          "sourceRingParameter": 0.21428571428571427
+        },
+        {
+          "centerM": [
+            -0.4154889393936504,
+            0.5184766013513912,
+            0.6556996350938623
+          ],
+          "maxRadiusM": 0.07175307251622831,
+          "meanRadiusM": 0.06690553181332382,
+          "minRadiusM": 0.06264661332136266,
+          "sourceRingParameter": 0.25
+        }
+      ],
+      "actualNativeSourceWindEmulatedShaftDihedralDegrees": {
+        "max": 73.44510536932879,
+        "mean": 52.20644472905788,
+        "median": 49.30353985330353,
+        "n": 22,
+        "over120": 0,
+        "over90": 0
+      },
+      "actualNativeSourceWindEmulatedSharedHostDihedralDegrees": {
+        "max": 176.35834746145932,
+        "mean": 152.42116741671128,
+        "median": 155.54207630456412,
+        "n": 22,
+        "over120": 20,
+        "over90": 22
+      },
+      "actualProximalCenterlineTurnDegrees": 11.152671533381767,
+      "actualSocketAngularCells": 7,
+      "actualSocketAxialCells": 4,
+      "axis": "arm/00",
+      "hostAxis": "stem",
+      "hostSeatParameter": 0.038,
+      "sharedParentSocket": true
+    },
+    {
+      "actualNativeSourceBranchCrossSections": [
+        {
+          "centerM": [
+            0.17324181578376077,
+            -0.02680255693849176,
+            0.13592557168819688
+          ],
+          "maxRadiusM": 0.09286141478085183,
+          "meanRadiusM": 0.0866634111477112,
+          "minRadiusM": 0.07982330898636225,
+          "sourceRingParameter": 0.0
+        },
+        {
+          "centerM": [
+            0.19021142680536618,
+            -0.03393920800987293,
+            0.1959066783840006
+          ],
+          "maxRadiusM": 0.08786549427593686,
+          "meanRadiusM": 0.0821092370295069,
+          "minRadiusM": 0.075555752078937,
+          "sourceRingParameter": 0.03571428571428571
+        },
+        {
+          "centerM": [
+            0.23504837195981632,
+            -0.04814483135388317,
+            0.28083490512587805
+          ],
+          "maxRadiusM": 0.08244386527524798,
+          "meanRadiusM": 0.07803364814449978,
+          "minRadiusM": 0.07274613320122948,
+          "sourceRingParameter": 0.07142857142857142
+        },
+        {
+          "centerM": [
+            0.3020660159262744,
+            -0.0626902527345175,
+            0.3771567710421302
+          ],
+          "maxRadiusM": 0.0808608342796013,
+          "meanRadiusM": 0.07452369125155016,
+          "minRadiusM": 0.0686945593717608,
+          "sourceRingParameter": 0.10714285714285714
+        },
+        {
+          "centerM": [
+            0.37232269888574426,
+            -0.06864520721402104,
+            0.47186255861412396
+          ],
+          "maxRadiusM": 0.0761461255432056,
+          "meanRadiusM": 0.07128923522236463,
+          "minRadiusM": 0.06753166678573058,
+          "sourceRingParameter": 0.14285714285714285
+        },
+        {
+          "centerM": [
+            0.4376131580634551,
+            -0.06440393517153677,
+            0.5638955560597506
+          ],
+          "maxRadiusM": 0.07363035753587335,
+          "meanRadiusM": 0.0681524198484207,
+          "minRadiusM": 0.06419110975131848,
+          "sourceRingParameter": 0.17857142857142855
+        },
+        {
+          "centerM": [
+            0.5031832917170092,
+            -0.053488170601088895,
+            0.6596376543695276
+          ],
+          "maxRadiusM": 0.07000657918669757,
+          "meanRadiusM": 0.06505317937670661,
+          "minRadiusM": 0.060579307864261266,
+          "sourceRingParameter": 0.21428571428571427
+        },
+        {
+          "centerM": [
+            0.5669181292707269,
+            -0.03407785259398886,
+            0.7573730457912792
+          ],
+          "maxRadiusM": 0.0666602112835473,
+          "meanRadiusM": 0.06197647941671987,
+          "minRadiusM": 0.0576249805386179,
+          "sourceRingParameter": 0.25
+        }
+      ],
+      "actualNativeSourceWindEmulatedShaftDihedralDegrees": {
+        "max": 76.12458382990701,
+        "mean": 53.16551041577654,
+        "median": 49.635817746024955,
+        "n": 22,
+        "over120": 0,
+        "over90": 0
+      },
+      "actualNativeSourceWindEmulatedSharedHostDihedralDegrees": {
+        "max": 173.6779524566476,
+        "mean": 138.9585138080632,
+        "median": 140.20381371128434,
+        "n": 22,
+        "over120": 19,
+        "over90": 21
+      },
+      "actualProximalCenterlineTurnDegrees": 12.078810403519006,
+      "actualSocketAngularCells": 7,
+      "actualSocketAxialCells": 4,
+      "axis": "arm/01",
+      "hostAxis": "stem",
+      "hostSeatParameter": 0.055,
+      "sharedParentSocket": true
+    },
+    {
+      "actualNativeSourceBranchCrossSections": [
+        {
+          "centerM": [
+            0.03289070628075437,
+            -0.13350691002878276,
+            0.5244259712370959
+          ],
+          "maxRadiusM": 0.0814657272900657,
+          "meanRadiusM": 0.07630941216549834,
+          "minRadiusM": 0.07054353137639395,
+          "sourceRingParameter": 0.0
+        },
+        {
+          "centerM": [
+            0.03380803183906458,
+            -0.16486994312568146,
+            0.5569754486734216
+          ],
+          "maxRadiusM": 0.07807851852823716,
+          "meanRadiusM": 0.07248604829601649,
+          "minRadiusM": 0.06620538423612359,
+          "sourceRingParameter": 0.03571428571428571
+        },
+        {
+          "centerM": [
+            0.03535316222008656,
+            -0.23033839531920172,
+            0.6123091578483582
+          ],
+          "maxRadiusM": 0.07348130041512915,
+          "meanRadiusM": 0.06882463019615202,
+          "minRadiusM": 0.0634867103880909,
+          "sourceRingParameter": 0.07142857142857142
+        },
+        {
+          "centerM": [
+            0.04133524634579027,
+            -0.3174975175749172,
+            0.6839169995351271
+          ],
+          "maxRadiusM": 0.07053102808206539,
+          "meanRadiusM": 0.06571247836270987,
+          "minRadiusM": 0.06133633786898574,
+          "sourceRingParameter": 0.10714285714285714
+        },
+        {
+          "centerM": [
+            0.05504174814136191,
+            -0.40106080201539124,
+            0.7595287913625891
+          ],
+          "maxRadiusM": 0.0672903675894186,
+          "meanRadiusM": 0.06288909905697021,
+          "minRadiusM": 0.05904843043080898,
+          "sourceRingParameter": 0.14285714285714285
+        },
+        {
+          "centerM": [
+            0.07612711817703464,
+            -0.47257422452623193,
+            0.8355330689386888
+          ],
+          "maxRadiusM": 0.06421353850989452,
+          "meanRadiusM": 0.06015578425964692,
+          "minRadiusM": 0.05671250607744753,
+          "sourceRingParameter": 0.17857142857142855
+        },
+        {
+          "centerM": [
+            0.10301533239808949,
+            -0.5401210419156335,
+            0.9159124764529142
+          ],
+          "maxRadiusM": 0.06093399878833863,
+          "meanRadiusM": 0.057452285616646566,
+          "minRadiusM": 0.053584611724877634,
+          "sourceRingParameter": 0.21428571428571427
+        },
+        {
+          "centerM": [
+            0.13705929707397113,
+            -0.6007060923359611,
+            0.9986809952692552
+          ],
+          "maxRadiusM": 0.05812868459141277,
+          "meanRadiusM": 0.05476461528468017,
+          "minRadiusM": 0.05113706404951063,
+          "sourceRingParameter": 0.25
+        }
+      ],
+      "actualNativeSourceWindEmulatedShaftDihedralDegrees": {
+        "max": 177.67213614381458,
+        "mean": 56.815954327648484,
+        "median": 30.699495151527877,
+        "n": 22,
+        "over120": 5,
+        "over90": 5
+      },
+      "actualNativeSourceWindEmulatedSharedHostDihedralDegrees": {
+        "max": 170.80403210388747,
+        "mean": 67.49076179922463,
+        "median": 45.52561488351424,
+        "n": 22,
+        "over120": 5,
+        "over90": 7
+      },
+      "actualProximalCenterlineTurnDegrees": 5.859465186098787,
+      "actualSocketAngularCells": 7,
+      "actualSocketAxialCells": 4,
+      "axis": "arm/02",
+      "hostAxis": "stem",
+      "hostSeatParameter": 0.14,
+      "sharedParentSocket": true
+    },
+    {
+      "actualNativeSourceBranchCrossSections": [
+        {
+          "centerM": [
+            0.047546409578485924,
+            0.12391782992265442,
+            0.8370416137305173
+          ],
+          "maxRadiusM": 0.09366945180045626,
+          "meanRadiusM": 0.08615308712809043,
+          "minRadiusM": 0.07971528683843494,
+          "sourceRingParameter": 0.0
+        },
+        {
+          "centerM": [
+            0.06494661077687686,
+            0.14993317357518457,
+            0.8718750910325483
+          ],
+          "maxRadiusM": 0.08717713001249248,
+          "meanRadiusM": 0.0818805279541705,
+          "minRadiusM": 0.07658273845059477,
+          "sourceRingParameter": 0.03571428571428571
+        },
+        {
+          "centerM": [
+            0.10018297911367634,
+            0.2044685422019525,
+            0.928010572086681
+          ],
+          "maxRadiusM": 0.08435172275999986,
+          "meanRadiusM": 0.07774070974497374,
+          "minRadiusM": 0.07227994149834582,
+          "sourceRingParameter": 0.07142857142857142
+        },
+        {
+          "centerM": [
+            0.1444065161049366,
+            0.2796949561346661,
+            0.9979283051057295
+          ],
+          "maxRadiusM": 0.07932477839097009,
+          "meanRadiusM": 0.07415016150142893,
+          "minRadiusM": 0.07013400135187277,
+          "sourceRingParameter": 0.10714285714285714
+        },
+        {
+          "centerM": [
+            0.1827563772147352,
+            0.35722420703281055,
+            1.070142540064725
+          ],
+          "maxRadiusM": 0.07686184474578765,
+          "meanRadiusM": 0.07090730719405207,
+          "minRadiusM": 0.06595378010047005,
+          "sourceRingParameter": 0.14285714285714285
+        },
+        {
+          "centerM": [
+            0.21140265126119961,
+            0.4301324351267381,
+            1.1418750502846458
+          ],
+          "maxRadiusM": 0.07276452394314574,
+          "meanRadiusM": 0.06778817337038885,
+          "minRadiusM": 0.06268814815476273,
+          "sourceRingParameter": 0.17857142857142855
+        },
+        {
+          "centerM": [
+            0.23541722649877722,
+            0.5039238008585843,
+            1.2172934467142278
+          ],
+          "maxRadiusM": 0.06876984556753654,
+          "meanRadiusM": 0.06472164658697209,
+          "minRadiusM": 0.06030230997374953,
+          "sourceRingParameter": 0.21428571428571427
+        },
+        {
+          "centerM": [
+            0.2521934935992414,
+            0.5769484016028318,
+            1.2946228059855374
+          ],
+          "maxRadiusM": 0.06561864103388282,
+          "meanRadiusM": 0.06169400923354335,
+          "minRadiusM": 0.0567908217667547,
+          "sourceRingParameter": 0.25
+        }
+      ],
+      "actualNativeSourceWindEmulatedShaftDihedralDegrees": {
+        "max": 177.19396328622568,
+        "mean": 54.042251228977186,
+        "median": 34.03974939544243,
+        "n": 22,
+        "over120": 4,
+        "over90": 5
+      },
+      "actualNativeSourceWindEmulatedSharedHostDihedralDegrees": {
+        "max": 177.28824231532806,
+        "mean": 67.83544942051991,
+        "median": 40.763411588507296,
+        "n": 22,
+        "over120": 6,
+        "over90": 7
+      },
+      "actualProximalCenterlineTurnDegrees": 7.243291651687936,
+      "actualSocketAngularCells": 7,
+      "actualSocketAxialCells": 4,
+      "axis": "arm/03",
+      "hostAxis": "stem",
+      "hostSeatParameter": 0.236,
+      "sharedParentSocket": true
+    },
+    {
+      "actualNativeSourceBranchCrossSections": [
+        {
+          "centerM": [
+            -0.03141259770332412,
+            -0.06205664507367394,
+            1.201868322762576
+          ],
+          "maxRadiusM": 0.044054087005182874,
+          "meanRadiusM": 0.040387728206471525,
+          "minRadiusM": 0.036928698765602334,
+          "sourceRingParameter": 0.0
+        },
+        {
+          "centerM": [
+            -0.0215570326809856,
+            -0.08566665801812302,
+            1.2436158494515852
+          ],
+          "maxRadiusM": 0.041792127216136135,
+          "meanRadiusM": 0.03813967358031345,
+          "minRadiusM": 0.03557013334776411,
+          "sourceRingParameter": 0.03571428571428571
+        },
+        {
+          "centerM": [
+            0.0009954579343849962,
+            -0.13468346304514192,
+            1.3032113259488887
+          ],
+          "maxRadiusM": 0.03961233425956933,
+          "meanRadiusM": 0.03641655719028093,
+          "minRadiusM": 0.03452893499494189,
+          "sourceRingParameter": 0.07142857142857142
+        },
+        {
+          "centerM": [
+            0.030295144935900516,
+            -0.20197217234156348,
+            1.3711532625285061
+          ],
+          "maxRadiusM": 0.037969174285387264,
+          "meanRadiusM": 0.03500096302616021,
+          "minRadiusM": 0.03267815541943935,
+          "sourceRingParameter": 0.10714285714285714
+        },
+        {
+          "centerM": [
+            0.05542177131230181,
+            -0.2710672759196975,
+            1.4379767829721624
+          ],
+          "maxRadiusM": 0.0361921949875035,
+          "meanRadiusM": 0.03365468305529863,
+          "minRadiusM": 0.031375957512475204,
+          "sourceRingParameter": 0.14285714285714285
+        },
+        {
+          "centerM": [
+            0.07339982654560696,
+            -0.33582666380838916,
+            1.5027662244710056
+          ],
+          "maxRadiusM": 0.034576680150025095,
+          "meanRadiusM": 0.032320393382876796,
+          "minRadiusM": 0.02994750470924264,
+          "sourceRingParameter": 0.17857142857142855
+        },
+        {
+          "centerM": [
+            0.08774740604514425,
+            -0.4012430635365573,
+            1.570056140422821
+          ],
+          "maxRadiusM": 0.03294306742483749,
+          "meanRadiusM": 0.030994639339269704,
+          "minRadiusM": 0.028692893903982022,
+          "sourceRingParameter": 0.21428571428571427
+        },
+        {
+          "centerM": [
+            0.09632485393773425,
+            -0.46575031090866437,
+            1.6385558518496426
+          ],
+          "maxRadiusM": 0.031241259122484915,
+          "meanRadiusM": 0.02967821370240525,
+          "minRadiusM": 0.027457553130454577,
+          "sourceRingParameter": 0.25
+        }
+      ],
+      "actualNativeSourceWindEmulatedShaftDihedralDegrees": {
+        "max": 131.80725262361634,
+        "mean": 44.027782322766114,
+        "median": 11.749887488112552,
+        "n": 22,
+        "over120": 2,
+        "over90": 7
+      },
+      "actualNativeSourceWindEmulatedSharedHostDihedralDegrees": {
+        "max": 134.72468404739152,
+        "mean": 27.380048621485123,
+        "median": 13.893887033097897,
+        "n": 20,
+        "over120": 1,
+        "over90": 1
+      },
+      "actualProximalCenterlineTurnDegrees": 10.724690544428691,
+      "actualSocketAngularCells": 7,
+      "actualSocketAxialCells": 3,
+      "axis": "arm/04",
+      "hostAxis": "stem",
+      "hostSeatParameter": 0.347,
+      "sharedParentSocket": true
+    },
+    {
+      "actualNativeSourceBranchCrossSections": [
+        {
+          "centerM": [
+            0.011167495596137915,
+            0.10084456374699419,
+            1.5842248580672524
+          ],
+          "maxRadiusM": 0.04253852368654763,
+          "meanRadiusM": 0.03909833667038592,
+          "minRadiusM": 0.03631596035744714,
+          "sourceRingParameter": 0.0
+        },
+        {
+          "centerM": [
+            0.022307670294222506,
+            0.1051717373457822,
+            1.624291560866616
+          ],
+          "maxRadiusM": 0.04027114881785348,
+          "meanRadiusM": 0.03698916431150864,
+          "minRadiusM": 0.0343834096919033,
+          "sourceRingParameter": 0.03571428571428571
+        },
+        {
+          "centerM": [
+            0.048569638790054756,
+            0.11521320688453587,
+            1.681468210437081
+          ],
+          "maxRadiusM": 0.03798224522096285,
+          "meanRadiusM": 0.03530650558857004,
+          "minRadiusM": 0.032643248064433576,
+          "sourceRingParameter": 0.07142857142857142
+        },
+        {
+          "centerM": [
+            0.08773093535141512,
+            0.13097408346154474,
+            1.7465936216441067
+          ],
+          "maxRadiusM": 0.03608094348404612,
+          "meanRadiusM": 0.033906945811792294,
+          "minRadiusM": 0.0315209548392284,
+          "sourceRingParameter": 0.10714285714285714
+        },
+        {
+          "centerM": [
+            0.13117717341943222,
+            0.14996911890127443,
+            1.8105739626017483
+          ],
+          "maxRadiusM": 0.034741985550430406,
+          "meanRadiusM": 0.03259097528202255,
+          "minRadiusM": 0.03014941873876044,
+          "sourceRingParameter": 0.14285714285714285
+        },
+        {
+          "centerM": [
+            0.17478010397065769,
+            0.17078195647759872,
+            1.8725431778214194
+          ],
+          "maxRadiusM": 0.03302260956772502,
+          "meanRadiusM": 0.0312961869765768,
+          "minRadiusM": 0.028829994303204175,
+          "sourceRingParameter": 0.17857142857142855
+        },
+        {
+          "centerM": [
+            0.22100252590396188,
+            0.19393144344741647,
+            1.9368676272305576
+          ],
+          "maxRadiusM": 0.03171247437899407,
+          "meanRadiusM": 0.03000974389896709,
+          "minRadiusM": 0.027718552826453337,
+          "sourceRingParameter": 0.21428571428571427
+        },
+        {
+          "centerM": [
+            0.2691583965312351,
+            0.21905901079828088,
+            2.00231411782178
+          ],
+          "maxRadiusM": 0.030618061413572848,
+          "meanRadiusM": 0.028729759361547258,
+          "minRadiusM": 0.02661523681335045,
+          "sourceRingParameter": 0.25
+        }
+      ],
+      "actualNativeSourceWindEmulatedShaftDihedralDegrees": {
+        "max": 157.43009989209745,
+        "mean": 65.82934522060796,
+        "median": 27.644725343754363,
+        "n": 22,
+        "over120": 8,
+        "over90": 8
+      },
+      "actualNativeSourceWindEmulatedSharedHostDihedralDegrees": {
+        "max": 177.14688682807488,
+        "mean": 39.95492180978993,
+        "median": 18.263339768512385,
+        "n": 20,
+        "over120": 2,
+        "over90": 2
+      },
+      "actualProximalCenterlineTurnDegrees": 9.577156553718952,
+      "actualSocketAngularCells": 7,
+      "actualSocketAxialCells": 3,
+      "axis": "arm/05",
+      "hostAxis": "stem",
+      "hostSeatParameter": 0.437,
+      "sharedParentSocket": true
+    },
+    {
+      "actualNativeSourceBranchCrossSections": [
+        {
+          "centerM": [
+            -0.24362701245329596,
+            0.12201531570066106,
+            2.0920614437623457
+          ],
+          "maxRadiusM": 0.04898553604460285,
+          "meanRadiusM": 0.045941965460704566,
+          "minRadiusM": 0.04313382947075109,
+          "sourceRingParameter": 0.0
+        },
+        {
+          "centerM": [
+            -0.25224342332644895,
+            0.12764117020097646,
+            2.137424869970842
+          ],
+          "maxRadiusM": 0.04691284621555585,
+          "meanRadiusM": 0.04345888325799564,
+          "minRadiusM": 0.04018455456757197,
+          "sourceRingParameter": 0.03571428571428571
+        },
+        {
+          "centerM": [
+            -0.27277291362935846,
+            0.13572734662077643,
+            2.197898517955433
+          ],
+          "maxRadiusM": 0.045246511429637495,
+          "meanRadiusM": 0.04147232425034287,
+          "minRadiusM": 0.038037844190731404,
+          "sourceRingParameter": 0.07142857142857142
+        },
+        {
+          "centerM": [
+            -0.30321855030276557,
+            0.14635851538994096,
+            2.2626751878044824
+          ],
+          "maxRadiusM": 0.04247113501372142,
+          "meanRadiusM": 0.03979641503821423,
+          "minRadiusM": 0.036756190979154446,
+          "sourceRingParameter": 0.10714285714285714
+        },
+        {
+          "centerM": [
+            -0.3364581912755966,
+            0.1594431366432797,
+            2.323755816979842
+          ],
+          "maxRadiusM": 0.04047938790052395,
+          "meanRadiusM": 0.03822442007587708,
+          "minRadiusM": 0.03572642238407288,
+          "sourceRingParameter": 0.14285714285714285
+        },
+        {
+          "centerM": [
+            -0.36917739429257135,
+            0.1748024814508178,
+            2.381524085998535
+          ],
+          "maxRadiusM": 0.03915178870897099,
+          "meanRadiusM": 0.0366827449104103,
+          "minRadiusM": 0.03403660734965289,
+          "sourceRingParameter": 0.17857142857142855
+        },
+        {
+          "centerM": [
+            -0.403495118021965,
+            0.19246032969518143,
+            2.4406019015745684
+          ],
+          "maxRadiusM": 0.03794021206707761,
+          "meanRadiusM": 0.035154546853431744,
+          "minRadiusM": 0.03277750424267852,
+          "sourceRingParameter": 0.21428571428571427
+        },
+        {
+          "centerM": [
+            -0.43880651755766437,
+            0.21257712150161917,
+            2.5002258040688257
+          ],
+          "maxRadiusM": 0.03643549175224897,
+          "meanRadiusM": 0.033635805936078005,
+          "minRadiusM": 0.0315539935632063,
+          "sourceRingParameter": 0.25
+        }
+      ],
+      "actualNativeSourceWindEmulatedShaftDihedralDegrees": {
+        "max": 143.26713106022964,
+        "mean": 68.40364740842716,
+        "median": 46.421203074434615,
+        "n": 22,
+        "over120": 3,
+        "over90": 9
+      },
+      "actualNativeSourceWindEmulatedSharedHostDihedralDegrees": {
+        "max": 157.02442466196246,
+        "mean": 45.49589274134274,
+        "median": 25.83309143730853,
+        "n": 18,
+        "over120": 3,
+        "over90": 3
+      },
+      "actualProximalCenterlineTurnDegrees": 7.940213874234202,
+      "actualSocketAngularCells": 7,
+      "actualSocketAxialCells": 2,
+      "axis": "arm/06",
+      "hostAxis": "stem",
+      "hostSeatParameter": 0.556,
+      "sharedParentSocket": true
+    },
+    {
+      "actualNativeSourceBranchCrossSections": [
+        {
+          "centerM": [
+            -0.3370172936807979,
+            0.11664540591565045,
+            2.640165914188732
+          ],
+          "maxRadiusM": 0.041140755690339745,
+          "meanRadiusM": 0.03824120146698752,
+          "minRadiusM": 0.035155199110573396,
+          "sourceRingParameter": 0.0
+        },
+        {
+          "centerM": [
+            -0.34946081990545447,
+            0.106012569909746,
+            2.667695175517689
+          ],
+          "maxRadiusM": 0.03900283852507613,
+          "meanRadiusM": 0.036280810036481814,
+          "minRadiusM": 0.03356080221205854,
+          "sourceRingParameter": 0.03571428571428571
+        },
+        {
+          "centerM": [
+            -0.3701236275109378,
+            0.08050899901850657,
+            2.7063999392769555
+          ],
+          "maxRadiusM": 0.03709449872880459,
+          "meanRadiusM": 0.0346131867658119,
+          "minRadiusM": 0.03219220507380381,
+          "sourceRingParameter": 0.07142857142857142
+        },
+        {
+          "centerM": [
+            -0.3932787938551469,
+            0.0433016356758096,
+            2.7499570087953047
+          ],
+          "maxRadiusM": 0.03550716238614601,
+          "meanRadiusM": 0.03323335282560788,
+          "minRadiusM": 0.030171374192670082,
+          "sourceRingParameter": 0.10714285714285714
+        },
+        {
+          "centerM": [
+            -0.4116440442475406,
+            0.003970916552299803,
+            2.7924664562398736
+          ],
+          "maxRadiusM": 0.03410489889525212,
+          "meanRadiusM": 0.031977635262829734,
+          "minRadiusM": 0.028965397776611532,
+          "sourceRingParameter": 0.14285714285714285
+        },
+        {
+          "centerM": [
+            -0.42389751835302875,
+            -0.03345132394778458,
+            2.8335239670493384
+          ],
+          "maxRadiusM": 0.03313168998096619,
+          "meanRadiusM": 0.03073950177965342,
+          "minRadiusM": 0.02821750693333017,
+          "sourceRingParameter": 0.17857142857142855
+        },
+        {
+          "centerM": [
+            -0.43300397423180664,
+            -0.0715853346681053,
+            2.876082593744451
+          ],
+          "maxRadiusM": 0.03184913966535424,
+          "meanRadiusM": 0.02951085168002845,
+          "minRadiusM": 0.02730805230499723,
+          "sourceRingParameter": 0.21428571428571427
+        },
+        {
+          "centerM": [
+            -0.43777345391837036,
+            -0.10953970761461691,
+            2.9193602150136773
+          ],
+          "maxRadiusM": 0.030598346348983764,
+          "meanRadiusM": 0.028290231481478433,
+          "minRadiusM": 0.02628979761139025,
+          "sourceRingParameter": 0.25
+        }
+      ],
+      "actualNativeSourceWindEmulatedShaftDihedralDegrees": {
+        "max": 126.66016675737481,
+        "mean": 47.225960959122546,
+        "median": 34.737195863872024,
+        "n": 22,
+        "over120": 2,
+        "over90": 3
+      },
+      "actualNativeSourceWindEmulatedSharedHostDihedralDegrees": {
+        "max": 154.48696372615896,
+        "mean": 35.693374352325996,
+        "median": 17.962652603913845,
+        "n": 18,
+        "over120": 2,
+        "over90": 3
+      },
+      "actualProximalCenterlineTurnDegrees": 11.30747704514925,
+      "actualSocketAngularCells": 7,
+      "actualSocketAxialCells": 2,
+      "axis": "arm/07",
+      "hostAxis": "stem",
+      "hostSeatParameter": 0.663,
+      "sharedParentSocket": true
+    },
+    {
+      "actualNativeSourceBranchCrossSections": [
+        {
+          "centerM": [
+            -0.20863154598257758,
+            0.2906294207681309,
+            3.08595009283586
+          ],
+          "maxRadiusM": 0.03988473863843318,
+          "meanRadiusM": 0.03669935433761358,
+          "minRadiusM": 0.03420671957900614,
+          "sourceRingParameter": 0.0
+        },
+        {
+          "centerM": [
+            -0.20108924806118011,
+            0.2945269278504632,
+            3.104857152158564
+          ],
+          "maxRadiusM": 0.03756648473568804,
+          "meanRadiusM": 0.034984288717009294,
+          "minRadiusM": 0.03202542420816464,
+          "sourceRingParameter": 0.03571428571428571
+        },
+        {
+          "centerM": [
+            -0.1836841736327518,
+            0.3028854470361363,
+            3.1324198571118442
+          ],
+          "maxRadiusM": 0.0355442266035884,
+          "meanRadiusM": 0.03337237947794241,
+          "minRadiusM": 0.030308805045777546,
+          "sourceRingParameter": 0.07142857142857142
+        },
+        {
+          "centerM": [
+            -0.15884749388152902,
+            0.31554711948741565,
+            3.1643341129476372
+          ],
+          "maxRadiusM": 0.03413851765691717,
+          "meanRadiusM": 0.031968694186425194,
+          "minRadiusM": 0.029417269046656806,
+          "sourceRingParameter": 0.10714285714285714
+        },
+        {
+          "centerM": [
+            -0.13311582295732063,
+            0.330542808229273,
+            3.1959671649065884
+          ],
+          "maxRadiusM": 0.032834748070880916,
+          "meanRadiusM": 0.03070267985290229,
+          "minRadiusM": 0.028459406098296867,
+          "sourceRingParameter": 0.14285714285714285
+        },
+        {
+          "centerM": [
+            -0.10906728865070776,
+            0.3466501655903729,
+            3.2267251664941963
+          ],
+          "maxRadiusM": 0.03158515703469806,
+          "meanRadiusM": 0.029489538875560238,
+          "minRadiusM": 0.02730527887050621,
+          "sourceRingParameter": 0.17857142857142855
+        },
+        {
+          "centerM": [
+            -0.08477058718827638,
+            0.3643423887816342,
+            3.258718902414495
+          ],
+          "maxRadiusM": 0.030509136927836154,
+          "meanRadiusM": 0.028295071353385246,
+          "minRadiusM": 0.026293637066686432,
+          "sourceRingParameter": 0.21428571428571427
+        },
+        {
+          "centerM": [
+            -0.06107010556892915,
+            0.3837232820012353,
+            3.291289036924189
+          ],
+          "maxRadiusM": 0.029385859210596443,
+          "meanRadiusM": 0.027111087319802118,
+          "minRadiusM": 0.0255069462580172,
+          "sourceRingParameter": 0.25
+        }
+      ],
+      "actualNativeSourceWindEmulatedShaftDihedralDegrees": {
+        "max": 168.70868787338588,
+        "mean": 73.03659246664667,
+        "median": 53.187900246237625,
+        "n": 22,
+        "over120": 5,
+        "over90": 10
+      },
+      "actualNativeSourceWindEmulatedSharedHostDihedralDegrees": {
+        "max": 157.2879942570133,
+        "mean": 43.33097287950981,
+        "median": 26.75572022170337,
+        "n": 18,
+        "over120": 2,
+        "over90": 3
+      },
+      "actualProximalCenterlineTurnDegrees": 10.86022348736773,
+      "actualSocketAngularCells": 7,
+      "actualSocketAxialCells": 2,
+      "axis": "arm/08",
+      "hostAxis": "stem",
+      "hostSeatParameter": 0.765,
+      "sharedParentSocket": true
+    },
+    {
+      "actualNativeSourceBranchCrossSections": [
+        {
+          "centerM": [
+            -0.2649810273538936,
+            0.29042941467328504,
+            3.5139571645043115
+          ],
+          "maxRadiusM": 0.028170184764461134,
+          "meanRadiusM": 0.02625434212818518,
+          "minRadiusM": 0.024422883553258733,
+          "sourceRingParameter": 0.0
+        },
+        {
+          "centerM": [
+            -0.2635243596001105,
+            0.280950817194852,
+            3.517391800880432
+          ],
+          "maxRadiusM": 0.026847697827220074,
+          "meanRadiusM": 0.025171112494848224,
+          "minRadiusM": 0.02340644077817039,
+          "sourceRingParameter": 0.03571428571428571
+        },
+        {
+          "centerM": [
+            -0.26217379895123566,
+            0.26206255568699405,
+            3.5269860245964746
+          ],
+          "maxRadiusM": 0.025550296829719786,
+          "meanRadiusM": 0.024047138506095356,
+          "minRadiusM": 0.022279883390614343,
+          "sourceRingParameter": 0.07142857142857142
+        },
+        {
+          "centerM": [
+            -0.2622453590685671,
+            0.23682823912663895,
+            3.542276046492837
+          ],
+          "maxRadiusM": 0.024599818326161087,
+          "meanRadiusM": 0.023056518264970228,
+          "minRadiusM": 0.021529456935095975,
+          "sourceRingParameter": 0.10714285714285714
+        },
+        {
+          "centerM": [
+            -0.2645082345063036,
+            0.2115839130499146,
+            3.5598504651676524
+          ],
+          "maxRadiusM": 0.023789960895296138,
+          "meanRadiusM": 0.022178284340407743,
+          "minRadiusM": 0.020802579875678427,
+          "sourceRingParameter": 0.14285714285714285
+        },
+        {
+          "centerM": [
+            -0.26866086707873776,
+            0.18850633163343777,
+            3.5781410282308403
+          ],
+          "maxRadiusM": 0.023122114617062196,
+          "meanRadiusM": 0.02135377417322128,
+          "minRadiusM": 0.020036535257464284,
+          "sourceRingParameter": 0.17857142857142855
+        },
+        {
+          "centerM": [
+            -0.2742160639979623,
+            0.165572698820721,
+            3.5978104201230137
+          ],
+          "maxRadiusM": 0.022269036507515792,
+          "meanRadiusM": 0.020544552008471634,
+          "minRadiusM": 0.01920623549802832,
+          "sourceRingParameter": 0.21428571428571427
+        },
+        {
+          "centerM": [
+            -0.28154720907861536,
+            0.14348530837080695,
+            3.618200410496105
+          ],
+          "maxRadiusM": 0.021326419505983647,
+          "meanRadiusM": 0.01973927237415614,
+          "minRadiusM": 0.018263922816521623,
+          "sourceRingParameter": 0.25
+        }
+      ],
+      "actualNativeSourceWindEmulatedShaftDihedralDegrees": {
+        "max": 62.37334724190116,
+        "mean": 39.63467795839409,
+        "median": 38.693009684172026,
+        "n": 22,
+        "over120": 0,
+        "over90": 0
+      },
+      "actualNativeSourceWindEmulatedSharedHostDihedralDegrees": {
+        "max": 163.07511491448201,
+        "mean": 33.47966941113927,
+        "median": 17.590650825326353,
+        "n": 18,
+        "over120": 2,
+        "over90": 2
+      },
+      "actualProximalCenterlineTurnDegrees": 8.33541021995024,
+      "actualSocketAngularCells": 7,
+      "actualSocketAxialCells": 2,
+      "axis": "arm/09",
+      "hostAxis": "stem",
+      "hostSeatParameter": 0.856,
+      "sharedParentSocket": true
+    }
+  ],
+  "actualMatchedAfterPNG256": "5861feffda28325d82e38c2b5bdf65a311e776b4c06c2df884d52c28a479f13b",
+  "actualNativeNeutralRawSHA256": "4e6c928fae3ebedbfd0aca5444241862cd1de6ddb3037966ad0611a649ee7e73",
+  "actualNativePriorStockSHA256": "dce8ca3aa1c476b5b6b09c8357f3de723ab2bbc13cd7e283b42d4b5176c1d0f7",
+  "actualOriginalNativeFaceCornerSHA256": "1e6a83b033c365c83a88304ed2bb5caa215c0329dad56335e7e226199b5dfd07",
+  "actualOriginalNativeFaceOffsetSHA256": "bcd91628755478cf7f48ea398af144a203b45d100e18411a8c1c691a1f5815ff",
+  "actualOriginalNativeOpticReceiptSHA256": "029d11d3c89a215e3629f6887419d8a68437fc6d7ebdcd29d8ef053b579b75d2",
+  "actualOriginalSourceWoodBasisSHA256": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16",
+  "actualOriginalSourceWoodPoseSHA256": "617c920b498cda1f804e010a9a386dac118db75caaf58dab3bc7f2b157511913",
+  "actualOriginalVisibleCameraWoodOnlyRaySamples": [
+    {
+      "actualOriginalRingStations": [
+        [
+          "arm/01",
+          0.03571428571428571
+        ],
+        [
+          "arm/01",
+          0.07142857142857142
+        ]
+      ],
+      "faceOrdinal": 9643,
+      "facePointOwnerOrdinals": {
+        "arm/01": 4
+      },
+      "pixelXY": [
+        227,
+        328
+      ],
+      "pointM": [
+        0.27197607582708905,
+        -0.05698511069535739,
+        0.18842435905768218
+      ],
+      "sourceWoodRayDistanceM": 4.160285578767927
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "arm/01",
+          0.03571428571428571
+        ],
+        [
+          "arm/01",
+          0.07142857142857142
+        ]
+      ],
+      "faceOrdinal": 9640,
+      "facePointOwnerOrdinals": {
+        "arm/01": 4
+      },
+      "pixelXY": [
+        214,
+        327
+      ],
+      "pointM": [
+        0.23825825180517302,
+        -0.10065119172015935,
+        0.20424384856204725
+      ],
+      "sourceWoodRayDistanceM": 4.135826494198755
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "arm/01",
+          0.0
+        ],
+        [
+          "arm/01",
+          0.03571428571428571
+        ]
+      ],
+      "faceOrdinal": 9617,
+      "facePointOwnerOrdinals": {
+        "arm/01": 4
+      },
+      "pixelXY": [
+        203,
+        332
+      ],
+      "pointM": [
+        0.19206625149862244,
+        -0.10951100526547641,
+        0.16709399192779362
+      ],
+      "sourceWoodRayDistanceM": 4.171416906966123
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "arm/01",
+          0.03571428571428571
+        ],
+        [
+          "arm/01",
+          0.07142857142857142
+        ]
+      ],
+      "faceOrdinal": 9644,
+      "facePointOwnerOrdinals": {
+        "arm/01": 4
+      },
+      "pixelXY": [
+        234,
+        320
+      ],
+      "pointM": [
+        0.2896571028502586,
+        -0.03452431518447163,
+        0.22133307375232691
+      ],
+      "sourceWoodRayDistanceM": 4.150178376218689
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "arm/01",
+          0.07142857142857142
+        ],
+        [
+          "arm/01",
+          0.10714285714285714
+        ]
+      ],
+      "faceOrdinal": 9661,
+      "facePointOwnerOrdinals": {
+        "arm/01": 4
+      },
+      "pixelXY": [
+        221,
+        308
+      ],
+      "pointM": [
+        0.28561433631680044,
+        -0.1271605405700318,
+        0.32579522543796147
+      ],
+      "sourceWoodRayDistanceM": 4.028990419705906
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "arm/02",
+          0.07142857142857142
+        ],
+        [
+          "arm/02",
+          0.10714285714285714
+        ]
+      ],
+      "faceOrdinal": 10348,
+      "facePointOwnerOrdinals": {
+        "arm/02": 4
+      },
+      "pixelXY": [
+        147,
+        245
+      ],
+      "pointM": [
+        0.08560459087621197,
+        -0.32922227401406445,
+        0.6334735312826685
+      ],
+      "sourceWoodRayDistanceM": 3.825241706595519
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "arm/02",
+          0.07142857142857142
+        ],
+        [
+          "arm/02",
+          0.10714285714285714
+        ]
+      ],
+      "faceOrdinal": 10350,
+      "facePointOwnerOrdinals": {
+        "arm/02": 4
+      },
+      "pixelXY": [
+        161,
+        244
+      ],
+      "pointM": [
+        0.104671510059966,
+        -0.2683549822652149,
+        0.6158062958571116
+      ],
+      "sourceWoodRayDistanceM": 3.8665125482279037
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "arm/02",
+          0.03571428571428571
+        ],
+        [
+          "arm/02",
+          0.07142857142857142
+        ]
+      ],
+      "faceOrdinal": 10328,
+      "facePointOwnerOrdinals": {
+        "arm/02": 4
+      },
+      "pixelXY": [
+        173,
+        250
+      ],
+      "pointM": [
+        0.10634113687069324,
+        -0.1942270898644649,
+        0.5562033068840178
+      ],
+      "sourceWoodRayDistanceM": 3.947305276739416
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "arm/02",
+          0.0
+        ],
+        [
+          "arm/02",
+          0.03571428571428571
+        ]
+      ],
+      "faceOrdinal": 10307,
+      "facePointOwnerOrdinals": {
+        "arm/02": 4
+      },
+      "pixelXY": [
+        182,
+        249
+      ],
+      "pointM": [
+        0.11080474228616577,
+        -0.14109763454290825,
+        0.5372680365359934
+      ],
+      "sourceWoodRayDistanceM": 3.9921602248422614
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "stem",
+          0.18133928571428573
+        ],
+        [
+          "stem",
+          0.19678571428571429
+        ]
+      ],
+      "faceOrdinal": 2246,
+      "facePointOwnerOrdinals": {
+        "stem": 4
+      },
+      "pixelXY": [
+        175,
+        219
+      ],
+      "pointM": [
+        0.0588097627518378,
+        -0.11361939325705706,
+        0.6389446387859039
+      ],
+      "sourceWoodRayDistanceM": 3.9890485326606533
+    },
+    {
+      "pixelXY": [
+        223,
+        183
+      ],
+      "sourceWoodRayMiss": true
+    },
+    {
+      "pixelXY": [
+        216,
+        176
+      ],
+      "sourceWoodRayMiss": true
+    },
+    {
+      "pixelXY": [
+        235,
+        161
+      ],
+      "sourceWoodRayMiss": true
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "stem",
+          0.19678571428571429
+        ],
+        [
+          "stem",
+          0.21223214285714287
+        ]
+      ],
+      "faceOrdinal": 2315,
+      "facePointOwnerOrdinals": {
+        "stem": 4
+      },
+      "pixelXY": [
+        205,
+        201
+      ],
+      "pointM": [
+        0.13303807129260448,
+        -0.020230191699252664,
+        0.6983738524994378
+      ],
+      "sourceWoodRayDistanceM": 3.992683294874288
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "root/03",
+          0.3939393939393939
+        ],
+        [
+          "root/03",
+          0.42424242424242425
+        ]
+      ],
+      "faceOrdinal": 8384,
+      "facePointOwnerOrdinals": {
+        "root/03": 4
+      },
+      "pixelXY": [
+        171,
+        395
+      ],
+      "pointM": [
+        0.20496417967399916,
+        -0.3499516472085453,
+        0.006432949033442714
+      ],
+      "sourceWoodRayDistanceM": 4.099463853508314
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "root/03",
+          0.24242424242424243
+        ],
+        [
+          "root/03",
+          0.2727272727272727
+        ]
+      ],
+      "faceOrdinal": 8266,
+      "facePointOwnerOrdinals": {
+        "root/03": 4
+      },
+      "pixelXY": [
+        173,
+        381
+      ],
+      "pointM": [
+        0.15703306345657309,
+        -0.2688929284737309,
+        0.0046394001008862595
+      ],
+      "sourceWoodRayDistanceM": 4.1751864684526785
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "root/03",
+          0.06060606060606061
+        ],
+        [
+          "root/03",
+          0.09090909090909091
+        ]
+      ],
+      "faceOrdinal": 8117,
+      "facePointOwnerOrdinals": {
+        "root/03": 4
+      },
+      "pixelXY": [
+        184,
+        366
+      ],
+      "pointM": [
+        0.1489275401197523,
+        -0.18024695131209567,
+        0.022688233388516554
+      ],
+      "sourceWoodRayDistanceM": 4.226473092497641
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "stem",
+          0.0017
+        ],
+        [
+          "stem",
+          0.003
+        ]
+      ],
+      "faceOrdinal": 71,
+      "facePointOwnerOrdinals": {
+        "stem": 4
+      },
+      "pixelXY": [
+        152,
+        353
+      ],
+      "pointM": [
+        -0.026085968342163035,
+        -0.16197549554282586,
+        0.005362497741381311
+      ],
+      "sourceWoodRayDistanceM": 4.331866366102099
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "root/03",
+          0.0
+        ],
+        [
+          "root/03",
+          0.030303030303030304
+        ]
+      ],
+      "faceOrdinal": 8067,
+      "facePointOwnerOrdinals": {
+        "root/03": 4
+      },
+      "pixelXY": [
+        190,
+        362
+      ],
+      "pointM": [
+        0.15723922019051084,
+        -0.14945209727947883,
+        0.027946385359024273
+      ],
+      "sourceWoodRayDistanceM": 4.240088756953544
+    },
+    {
+      "actualOriginalRingStations": [
+        [
+          "stem",
+          0.06831578947368422
+        ],
+        [
+          "stem",
+          0.0746842105263158
+        ]
+      ],
+      "faceOrdinal": 1221,
+      "facePointOwnerOrdinals": {
+        "stem": 4
+      },
+      "pixelXY": [
+        160,
+        312
+      ],
+      "pointM": [
+        0.000862143907967905,
+        -0.13888094981924937,
+        0.20683587208754872
+      ],
+      "sourceWoodRayDistanceM": 4.220537400409498
+    }
+  ],
+  "actualPrimaryRootSourceGradeWitnesses": [
+    {
+      "actualMeanRootRadiiM": [
+        0.039079280068751554,
+        0.03804938760569279,
+        0.03701597570446792,
+        0.03597842690828613,
+        0.03493620534700286,
+        0.03389005439560725,
+        0.032840999722937886,
+        0.03178866640429804,
+        0.030731989843004178,
+        0.02967139729271304,
+        0.028609487937207898,
+        0.027543439934879694,
+        0.02647358506052493,
+        0.02540327120332082,
+        0.024331144613848252,
+        0.02325616046621425,
+        0.02217851299287733,
+        0.02110297582359268,
+        0.02003425756724163,
+        0.0189643910287038,
+        0.017888743325002534,
+        0.016807393305012405,
+        0.015724109948549485,
+        0.014620089510820772,
+        0.013496150183111288,
+        0.012370196653695585,
+        0.011225442030588261,
+        0.01006457358009563,
+        0.00889938762958975,
+        0.0077156071391733935,
+        0.0065132536344608164,
+        0.005294620970647461,
+        0.004043752247187814,
+        0.0026838796956064753
+      ],
+      "actualRootCenterlineM": [
+        [
+          0.19800593393544355,
+          0.05002633012675991,
+          -0.006765326044842368
+        ],
+        [
+          0.20645979046821594,
+          0.051624431003195546,
+          -0.0063755578036458855
+        ],
+        [
+          0.2211271319538355,
+          0.054632075829431415,
+          -0.005930068873567507
+        ],
+        [
+          0.23828986659646034,
+          0.058680873441820346,
+          -0.005634869361529127
+        ],
+        [
+          0.2554550611724456,
+          0.0633183482568711,
+          -0.005416603589158815
+        ],
+        [
+          0.27406348536411923,
+          0.06872594154750307,
+          -0.005306546263454948
+        ],
+        [
+          0.2939603701233864,
+          0.07487949713443716,
+          -0.00556786305969581
+        ],
+        [
+          0.3150659476717313,
+          0.08175173867493868,
+          -0.006330339616397396
+        ],
+        [
+          0.3373630754649639,
+          0.08933077286928892,
+          -0.00744196575639459
+        ],
+        [
+          0.36088113114237785,
+          0.09763542997340362,
+          -0.008742441660918606
+        ],
+        [
+          0.3853934779763222,
+          0.106580867121617,
+          -0.010262444004183635
+        ],
+        [
+          0.41051918392380077,
+          0.11611746499935786,
+          -0.01197591242089402
+        ],
+        [
+          0.4361005276441574,
+          0.12632691177229086,
+          -0.013637322284921538
+        ],
+        [
+          0.46206992988785106,
+          0.13714681224276623,
+          -0.015190377554972656
+        ],
+        [
+          0.4883269965648651,
+          0.1485968086247643,
+          -0.01668544796120841
+        ],
+        [
+          0.5146743580698967,
+          0.16088405499855676,
+          -0.01803738938300133
+        ],
+        [
+          0.5410634353756905,
+          0.17396840701500574,
+          -0.01881481803987602
+        ],
+        [
+          0.5674244736631712,
+          0.18786003378530344,
+          -0.019444964765474044
+        ],
+        [
+          0.5935326417287191,
+          0.20284222128490606,
+          -0.021130843767120194
+        ],
+        [
+          0.619334081808726,
+          0.21891595299045244,
+          -0.02431450508690129
+        ],
+        [
+          0.6447995776931444,
+          0.23605863687892756,
+          -0.028550800130081672
+        ],
+        [
+          0.6697439526518186,
+          0.2545181183765332,
+          -0.033711972646415234
+        ],
+        [
+          0.6941013559699059,
+          0.2743450154860814,
+          -0.03999177428583304
+        ],
+        [
+          0.7178806116183599,
+          0.2954738313953082,
+          -0.04719410138204694
+        ],
+        [
+          0.7410131047169367,
+          0.31797974556684494,
+          -0.05460717513536414
+        ],
+        [
+          0.7634233186642329,
+          0.34195136775573093,
+          -0.06222966142619649
+        ],
+        [
+          0.7851499343911806,
+          0.3672907054424286,
+          -0.07006153898934524
+        ],
+        [
+          0.8063005730509758,
+          0.3937951400876045,
+          -0.0773942085603873
+        ],
+        [
+          0.8268018489082655,
+          0.42156242579221725,
+          -0.08430019983400901
+        ],
+        [
+          0.846703457335631,
+          0.4504888504743576,
+          -0.09070608050872882
+        ],
+        [
+          0.8663016259670258,
+          0.4800712118546168,
+          -0.09568514364461105
+        ],
+        [
+          0.8876780023177465,
+          0.5137654567758242,
+          -0.09865329725046952
+        ],
+        [
+          0.9087486242254575,
+          0.5481154372294744,
+          -0.1001945740232865
+        ],
+        [
+          0.9235017026464144,
+          0.5722343449791273,
+          -0.10113255307078362
+        ]
+      ],
+      "axis": "root/00",
+      "sourceApproxTopAboveAuthoredAnalyticGradeM": [
+        0.033237973960284634,
+        0.0328912421224594,
+        0.03257211128766433,
+        0.031875163656626744,
+        0.030840243078230273,
+        0.02946733969735571,
+        0.027570411636394596,
+        0.025696279079627224,
+        0.02361619973035726,
+        0.021390718023058863,
+        0.019114989605449405,
+        0.01672526886613711,
+        0.014476143542291257,
+        0.012381154373509697,
+        0.01033728979206873,
+        0.008391858363237019,
+        0.006962730283159783,
+        0.005630907696473,
+        0.003198670252980062,
+        -0.0007528917544319166,
+        -0.005755227257575778,
+        -0.011673487335230779,
+        -0.01864766798214392,
+        -0.026521718188352708,
+        -0.03458757011755807,
+        -0.042802057150642114,
+        -0.05121192201598236,
+        -0.059154732359749544,
+        -0.06672751645635092,
+        -0.07383607233119699,
+        -0.07956726205951653,
+        -0.0833404322789083,
+        -0.08576947158495511,
+        -0.08777562807807913
+      ]
+    },
+    {
+      "actualMeanRootRadiiM": [
+        0.04705331690145179,
+        0.04580911381688486,
+        0.044308444297474346,
+        0.042557863648793624,
+        0.040782618914027985,
+        0.03891527976883657,
+        0.03701334258816962,
+        0.035137057587087066,
+        0.03378003211822978,
+        0.03260202070791094,
+        0.031427055240245395,
+        0.030242902220809137,
+        0.02904907789381476,
+        0.027855101291980388,
+        0.026670047134440766,
+        0.02549153696094351,
+        0.024306809938025625,
+        0.023121964299480952,
+        0.02193875625913294,
+        0.020751188171010404,
+        0.0195522455572165,
+        0.01834182059556844,
+        0.017126679944267944,
+        0.015897771641670437,
+        0.014656151479411508,
+        0.013410628880070352,
+        0.012141524738126672,
+        0.010853063599431062,
+        0.009560923406220697,
+        0.008250508815209107,
+        0.006921156508125411,
+        0.005573647949352199,
+        0.004189246463997786,
+        0.0026832982687261288
+      ],
+      "actualRootCenterlineM": [
+        [
+          -0.16565440346797308,
+          0.17122656106948853,
+          0.012614855174130449
+        ],
+        [
+          -0.16951844468712807,
+          0.17462309015293917,
+          0.012876535115841156
+        ],
+        [
+          -0.17480356991291046,
+          0.17890206103523573,
+          0.013125109394119741
+        ],
+        [
+          -0.17910970250765482,
+          0.18263566804428896,
+          0.012710009039437864
+        ],
+        [
+          -0.1821227204054594,
+          0.18557094472150007,
+          0.01131670871109236
+        ],
+        [
+          -0.18470913668473563,
+          0.18841876772542795,
+          0.009291464043296097
+        ],
+        [
+          -0.1875063062955936,
+          0.19201482397814593,
+          0.006895289853370438
+        ],
+        [
+          -0.1915495420495669,
+          0.19755497698982558,
+          0.004291409779398236
+        ],
+        [
+          -0.19834940880537033,
+          0.20654648542404175,
+          0.001564710313687101
+        ],
+        [
+          -0.20701925456523895,
+          0.21832682813207308,
+          -0.0011991036590188742
+        ],
+        [
+          -0.21560785050193468,
+          0.23090821504592896,
+          -0.003975958776815484
+        ],
+        [
+          -0.22411839477717876,
+          0.24421883560717106,
+          -0.006781503073095034
+        ],
+        [
+          -0.23250879844029745,
+          0.25823128906389076,
+          -0.009336114783460895
+        ],
+        [
+          -0.240704491113623,
+          0.27294569090008736,
+          -0.011385399052718034
+        ],
+        [
+          -0.24871781468391418,
+          0.28829916566610336,
+          -0.013189121959536957
+        ],
+        [
+          -0.25664318228761357,
+          0.3041758860150973,
+          -0.01523832808015868
+        ],
+        [
+          -0.26442905391256016,
+          0.32056931033730507,
+          -0.017634224216938794
+        ],
+        [
+          -0.27208273112773895,
+          0.33744152014454204,
+          -0.020278941325765725
+        ],
+        [
+          -0.27979298184315365,
+          0.35463497787714005,
+          -0.023363848701895524
+        ],
+        [
+          -0.2875448738535245,
+          0.37213113779822987,
+          -0.027011245062264305
+        ],
+        [
+          -0.29532257840037346,
+          0.3899169750511646,
+          -0.031100972671993077
+        ],
+        [
+          -0.3033180733521779,
+          0.4078480588893096,
+          -0.03546032883847753
+        ],
+        [
+          -0.31155070786674816,
+          0.4258924089372158,
+          -0.04009748770234486
+        ],
+        [
+          -0.3199779229859511,
+          0.4440585561096668,
+          -0.045006024496008955
+        ],
+        [
+          -0.3287013831237952,
+          0.46226617445548374,
+          -0.04999161371961236
+        ],
+        [
+          -0.3377588540315628,
+          0.4804738648235798,
+          -0.05517778918147087
+        ],
+        [
+          -0.3470935660103957,
+          0.4987036722401778,
+          -0.06044232084726294
+        ],
+        [
+          -0.3566661737859249,
+          0.5169721320271492,
+          -0.0652229362167418
+        ],
+        [
+          -0.366512943059206,
+          0.5352423091729482,
+          -0.06950196406493585
+        ],
+        [
+          -0.37658070276180905,
+          0.5535341128706932,
+          -0.07329843441645305
+        ],
+        [
+          -0.38669545700152713,
+          0.571949690580368,
+          -0.07610567814360063
+        ],
+        [
+          -0.39790212363004684,
+          0.5926003803809484,
+          -0.07750161457806826
+        ],
+        [
+          -0.4091562243799369,
+          0.6133753458658854,
+          -0.07790821635474761
+        ],
+        [
+          -0.41707782447338104,
+          0.627970926463604,
+          -0.07809076551347971
+        ]
+      ],
+      "axis": "root/01",
+      "sourceApproxTopAboveAuthoredAnalyticGradeM": [
+        0.049505073831174216,
+        0.048838738665081344,
+        0.04839237014070288,
+        0.047615064404234735,
+        0.04557928525384983,
+        0.042687140243194185,
+        0.03983523819228711,
+        0.03638023932232335,
+        0.03294406710794524,
+        0.02947936562945354,
+        0.025911826596254406,
+        0.022252067155939352,
+        0.018806302855752563,
+        0.01584716107309687,
+        0.013130878203757709,
+        0.010182186109717582,
+        0.006914091659521187,
+        0.0034076184316328487,
+        -0.0005331518376768471,
+        -0.004992169024287135,
+        -0.009891060026150329,
+        -0.015040776433017775,
+        -0.02045242324354509,
+        -0.02608582113641236,
+        -0.03169321245440957,
+        -0.03754863260836593,
+        -0.043495974538395196,
+        -0.04898451180000645,
+        -0.05403081770531888,
+        -0.05863184881126312,
+        -0.06229011365726413,
+        -0.06457283862377661,
+        -0.06593585155110203,
+        -0.06728914833167089
+      ]
+    },
+    {
+      "actualMeanRootRadiiM": [
+        0.05002217070324446,
+        0.048665177240760506,
+        0.0470652185832231,
+        0.04534329726217104,
+        0.04346626265667364,
+        0.04149331249013586,
+        0.03944268816810199,
+        0.03750248063250466,
+        0.0357583429739189,
+        0.03443604692965473,
+        0.033184783880154195,
+        0.03193040798261595,
+        0.030673047843621012,
+        0.029414803936426027,
+        0.028156551161910393,
+        0.02689621930483807,
+        0.02563127986447722,
+        0.024368106781472238,
+        0.02312477166972297,
+        0.021889032233510502,
+        0.02063882035887749,
+        0.01937209034919629,
+        0.018108237078032344,
+        0.016805873215980812,
+        0.015469081973438695,
+        0.014136538414213015,
+        0.012777194664048147,
+        0.011396281310536653,
+        0.010015744553860685,
+        0.00861427309016682,
+        0.007192209463085651,
+        0.005755205009740916,
+        0.004283438891142127,
+        0.0026835931422009712
+      ],
+      "actualRootCenterlineM": [
+        [
+          -0.23208673236270747,
+          -0.051725616370580006,
+          0.005064660389810645
+        ],
+        [
+          -0.23820972753067812,
+          -0.05250263498358739,
+          0.0029907343341619708
+        ],
+        [
+          -0.24707524416347346,
+          -0.05399119743378833,
+          0.0004225747422121155
+        ],
+        [
+          -0.25563837463657063,
+          -0.05581052682828158,
+          -0.001436990816728212
+        ],
+        [
+          -0.26298701638976735,
+          -0.05768385929210732,
+          -0.002163988960091956
+        ],
+        [
+          -0.27024001255631447,
+          -0.059618537003795304,
+          -0.0021740415759268217
+        ],
+        [
+          -0.2778060659766197,
+          -0.06192048251007994,
+          -0.0020470185118028894
+        ],
+        [
+          -0.2865201806028684,
+          -0.06459363169657688,
+          -0.0023405821484629996
+        ],
+        [
+          -0.2976071486870448,
+          -0.0677193464556088,
+          -0.0030986509494444667
+        ],
+        [
+          -0.3125487056871255,
+          -0.07160070693741243,
+          -0.0044862535141874105
+        ],
+        [
+          -0.3302791578074296,
+          -0.07614095648750663,
+          -0.006327439116527482
+        ],
+        [
+          -0.3485150982936223,
+          -0.08114831428974867,
+          -0.008112206647638232
+        ],
+        [
+          -0.3670855623980363,
+          -0.08684256579726934,
+          -0.009701107051417543
+        ],
+        [
+          -0.3859366935988267,
+          -0.09319322897742192,
+          -0.010995175762521589
+        ],
+        [
+          -0.40500546743472415,
+          -0.10019998718053102,
+          -0.01210135108946512
+        ],
+        [
+          -0.4241057373583317,
+          -0.1081273773064216,
+          -0.013189136089446643
+        ],
+        [
+          -0.4431823901832104,
+          -0.11698068367938201,
+          -0.013885928642897246
+        ],
+        [
+          -0.4621996494630973,
+          -0.12673089963694414,
+          -0.014570602788808174
+        ],
+        [
+          -0.48099949583411217,
+          -0.13759027204165855,
+          -0.0165397850566175
+        ],
+        [
+          -0.49951478838920593,
+          -0.14960015503068766,
+          -0.020354861005519826
+        ],
+        [
+          -0.5177421420812607,
+          -0.1627003892014424,
+          -0.02545845756928126
+        ],
+        [
+          -0.5356209402283033,
+          -0.17695094148317972,
+          -0.031468695340057216
+        ],
+        [
+          -0.5530856649080912,
+          -0.1924202541510264,
+          -0.03853733177917699
+        ],
+        [
+          -0.5701531867186228,
+          -0.2090274908890327,
+          -0.04651570459827781
+        ],
+        [
+          -0.5868941272298495,
+          -0.22661001173158488,
+          -0.05457187940677007
+        ],
+        [
+          -0.6032537048061689,
+          -0.24523895047605038,
+          -0.06267918941254418
+        ],
+        [
+          -0.6192573780814806,
+          -0.2648356705904007,
+          -0.07086639913419883
+        ],
+        [
+          -0.6351035932699839,
+          -0.285013431062301,
+          -0.07838480329761903
+        ],
+        [
+          -0.6507561032970747,
+          -0.3058182510236899,
+          -0.08524993093063434
+        ],
+        [
+          -0.6662316645185152,
+          -0.3271990877886613,
+          -0.09144755080342293
+        ],
+        [
+          -0.6818120454748472,
+          -0.3486231602728367,
+          -0.09618400533994038
+        ],
+        [
+          -0.6993438874681791,
+          -0.3722849227488041,
+          -0.0988830579444766
+        ],
+        [
+          -0.71698247641325,
+          -0.3959900302191575,
+          -0.10012062887350719
+        ],
+        [
+          -0.729388510187467,
+          -0.4126000019411246,
+          -0.10083695811529954
+        ]
+      ],
+      "axis": "root/02",
+      "sourceApproxTopAboveAuthoredAnalyticGradeM": [
+        0.0408720611604577,
+        0.03777233705355038,
+        0.03465383119357684,
+        0.0326911814494425,
+        0.03179349843378603,
+        0.031196472183215754,
+        0.031059082885147225,
+        0.03038051001725394,
+        0.028838707986988454,
+        0.027098824423853116,
+        0.024405452733432132,
+        0.021772127342643464,
+        0.019377559426538408,
+        0.017367087995654774,
+        0.015697921918611787,
+        0.013957580093544964,
+        0.012534194006062736,
+        0.011084395560503474,
+        0.00830276686485753,
+        0.0036463761699402934,
+        -0.002281506631164245,
+        -0.009077848668555958,
+        -0.016908616512995505,
+        -0.025626552257746505,
+        -0.034401975124361724,
+        -0.04329134165101064,
+        -0.05225595448669516,
+        -0.06056251257571862,
+        -0.06828259113407256,
+        -0.07536945114380757,
+        -0.08104803842599387,
+        -0.08474620477231583,
+        -0.08707226139102937,
+        -0.08909627389692792
+      ]
+    },
+    {
+      "actualMeanRootRadiiM": [
+        0.0399370840854678,
+        0.038881976356531595,
+        0.03781324268191153,
+        0.036731851178678,
+        0.03565192460424226,
+        0.03457626925365123,
+        0.033500338955972,
+        0.03242102489973643,
+        0.03133801926740373,
+        0.03025237818452625,
+        0.0291657882889173,
+        0.02807807494638005,
+        0.02698911979681484,
+        0.02589884701909013,
+        0.024807744437671832,
+        0.023714510755192514,
+        0.02261729369587906,
+        0.021521040520714133,
+        0.020451322246671403,
+        0.019394604572435702,
+        0.018325284714188338,
+        0.017241829709219184,
+        0.016167121915830755,
+        0.01504250771226188,
+        0.013873080793118114,
+        0.012715444788522845,
+        0.01152519156273675,
+        0.010308319757886729,
+        0.009098847280003238,
+        0.00786606644622897,
+        0.006612850040657242,
+        0.005354538095513083,
+        0.004074203774347646,
+        0.0026846836542368767
+      ],
+      "actualRootCenterlineM": [
+        [
+          0.13245477930953106,
+          -0.16216707043349743,
+          -0.004802574267766128
+        ],
+        [
+          0.13564747106283903,
+          -0.16714557074010372,
+          -0.006311921014760931
+        ],
+        [
+          0.14114116070171198,
+          -0.17544688594837984,
+          -0.008390917423336456
+        ],
+        [
+          0.1473454205940167,
+          -0.18512851806978384,
+          -0.009969445066720558
+        ],
+        [
+          0.1533360512306293,
+          -0.19495314297576746,
+          -0.010519048732627804
+        ],
+        [
+          0.15966388459006944,
+          -0.20571770891547203,
+          -0.010574703977908939
+        ],
+        [
+          0.16606357507407665,
+          -0.21749519184231758,
+          -0.010691783662574986
+        ],
+        [
+          0.1724762817223867,
+          -0.23032203937570253,
+          -0.011112493770876123
+        ],
+        [
+          0.17898311652243137,
+          -0.24423828969399133,
+          -0.011656334851674425
+        ],
+        [
+          0.18556967501839003,
+          -0.2593827707072099,
+          -0.01225929811092404
+        ],
+        [
+          0.1920632210870584,
+          -0.27560849984486896,
+          -0.012862117844633758
+        ],
+        [
+          0.19831009892125925,
+          -0.2925953653951486,
+          -0.013428460219680952
+        ],
+        [
+          0.204349580531319,
+          -0.3102583500246207,
+          -0.01393592415843159
+        ],
+        [
+          0.2101152160515388,
+          -0.3285657117764155,
+          -0.014315393806706803
+        ],
+        [
+          0.21560371418793997,
+          -0.34746427461504936,
+          -0.01463388135501494
+        ],
+        [
+          0.22095922442773977,
+          -0.36684929703672725,
+          -0.015073453585500829
+        ],
+        [
+          0.22616179349521795,
+          -0.38669251278042793,
+          -0.015194040543671386
+        ],
+        [
+          0.23118483275175095,
+          -0.4069657785197099,
+          -0.015434300904416887
+        ],
+        [
+          0.23617145294944444,
+          -0.427575013289849,
+          -0.01729467514633143
+        ],
+        [
+          0.2411352631946405,
+          -0.4484842966000239,
+          -0.021406699379440397
+        ],
+        [
+          0.2460294502476851,
+          -0.4696880703171094,
+          -0.027137532519797485
+        ],
+        [
+          0.25091160275042057,
+          -0.4911435196797053,
+          -0.0340910581095765
+        ],
+        [
+          0.2558132552852233,
+          -0.5128160715103149,
+          -0.04250122637798389
+        ],
+        [
+          0.26067777040104073,
+          -0.534709150592486,
+          -0.052133540312449135
+        ],
+        [
+          0.2654325154920419,
+          -0.5568415770928065,
+          -0.06188897384951512
+        ],
+        [
+          0.2701038544376691,
+          -0.5791892632842064,
+          -0.07169748501231273
+        ],
+        [
+          0.27464701731999713,
+          -0.6017541040976843,
+          -0.08162861969321966
+        ],
+        [
+          0.27888186648488045,
+          -0.6245950907468796,
+          -0.09079156101991732
+        ],
+        [
+          0.2828034659226735,
+          -0.6476998925209045,
+          -0.09919334078828494
+        ],
+        [
+          0.28639983137448627,
+          -0.6710602616270384,
+          -0.10682639045019944
+        ],
+        [
+          0.28947801515460014,
+          -0.6947392970323563,
+          -0.1127767435585459
+        ],
+        [
+          0.29198285440603894,
+          -0.7215217997630438,
+          -0.11643093110372622
+        ],
+        [
+          0.293965470045805,
+          -0.7486172666152319,
+          -0.11840193532407284
+        ],
+        [
+          0.29533371950189274,
+          -0.7676552832126617,
+          -0.11961345840245485
+        ]
+      ],
+      "axis": "root/03",
+      "sourceApproxTopAboveAuthoredAnalyticGradeM": [
+        0.03372192479685552,
+        0.030959850237134427,
+        0.027494220870891335,
+        0.024394311084202293,
+        0.022259940514046662,
+        0.02060109596673459,
+        0.0190562635097052,
+        0.017941223267101642,
+        0.01698935798472081,
+        0.016018068460277705,
+        0.014935689205859673,
+        0.013792489796409728,
+        0.01262202175186991,
+        0.011527511329301642,
+        0.010613846862044394,
+        0.009662850758968772,
+        0.008964218745188744,
+        0.00810686882503957,
+        0.005562043891600366,
+        0.0007147393512129474,
+        -0.005747942485548525,
+        -0.013420357073685076,
+        -0.022570870220705766,
+        -0.03285756407522751,
+        -0.04321059181333893,
+        -0.05369772291917752,
+        -0.06428066094381218,
+        -0.0740874077375986,
+        -0.08321200738328881,
+        -0.0915836068974428,
+        -0.09831079004893065,
+        -0.10280073152376745,
+        -0.10568776087871294,
+        -0.10801135717086355
+      ]
+    }
+  ],
+  "actualSourceWoodLayoutSHA256": "78ee28a7f3f4419933693d9e919f396cf5277a9d5473ec297ee340f162684b38",
+  "kind": "Actual C3.9 saved mature source+actual matched f282 optical camera, source diagnosis only; exact source face/corner order and stored mature/initial shape key bytes; source wind arithmetic and own wood-only ray intersections, no native launch",
+  "limit": "Actual saved indexed wood/current f282 camera and source wind; no lighting/grass/leaf/optical ray tracing and not exact Blender native evaluated tessellation. Rays identify wood surface owners under selected visible image coordinates; the image is an existing native proof. Root grade here is source analytic near-root grade, not native terrain loop triangles; contact redesign must check the exact actual original soil source. All original wood topology/geometry immutable.",
+  "nativeStarted": false
+}

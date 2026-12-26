@@ -1,0 +1,509 @@
+{
+  "actual_R6_source_rebind_sha256": "57d172b0fda348c7ad2cb4b01ae62742af2c8ae73c34f0fb82fcabde4542c8fc",
+  "actual_latest_settled_clock": 0.8687921659118201,
+  "actual_release_and_annual_boundary_cases": [
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8129534073736511,
+      "actual_full_leaf_scale": 0.782212473016934,
+      "actual_ground_pose_formula_modular_error": 3.3306690738754696e-16,
+      "actual_scale_at_release_and_landing": [
+        0.782212473016934,
+        0.782212473016934
+      ],
+      "actual_settled_clock": 0.8402668257188106,
+      "actual_source_birth": 0.0,
+      "original_actual_host": 1518,
+      "original_actual_phase": 0.08493075537612971,
+      "stable_id": 0
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.826478932876876,
+      "actual_full_leaf_scale": 0.8126221932267026,
+      "actual_ground_pose_formula_modular_error": 4.996003610813204e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8126221932267026,
+        0.8126221932267026
+      ],
+      "actual_settled_clock": 0.8587321083623437,
+      "actual_source_birth": 0.0,
+      "original_actual_host": 1691,
+      "original_actual_phase": 0.6729970816033018,
+      "stable_id": 1
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8307703011075536,
+      "actual_full_leaf_scale": 0.9592903967398401,
+      "actual_ground_pose_formula_modular_error": 4.85722573273506e-16,
+      "actual_scale_at_release_and_landing": [
+        0.9592903967398401,
+        0.9592903967398401
+      ],
+      "actual_settled_clock": 0.8645907589033557,
+      "actual_source_birth": 0.0,
+      "original_actual_host": 1867,
+      "original_actual_phase": 0.859578309024064,
+      "stable_id": 2
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8123706967742123,
+      "actual_full_leaf_scale": 0.864105450615461,
+      "actual_ground_pose_formula_modular_error": 2.8622937353617317e-16,
+      "actual_scale_at_release_and_landing": [
+        0.864105450615461,
+        0.864105450615461
+      ],
+      "actual_settled_clock": 0.8394712990743594,
+      "actual_source_birth": 0.0,
+      "original_actual_host": 2006,
+      "original_actual_phase": 0.05959551192227086,
+      "stable_id": 3
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8205137043298851,
+      "actual_full_leaf_scale": 0.8826135439983809,
+      "actual_ground_pose_formula_modular_error": 8.881784197001252e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8826135439983809,
+        0.8826135439983809
+      ],
+      "actual_settled_clock": 0.8505882746068867,
+      "actual_source_birth": 0.0,
+      "original_actual_host": 2189,
+      "original_actual_phase": 0.4136393186906575,
+      "stable_id": 4
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8311141282370642,
+      "actual_full_leaf_scale": 0.8021548116669784,
+      "actual_ground_pose_formula_modular_error": 5.412337245047638e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8021548116669784,
+        0.8021548116669784
+      ],
+      "actual_settled_clock": 0.8650601576801659,
+      "actual_source_birth": 0.0,
+      "original_actual_host": 2372,
+      "original_actual_phase": 0.874527314654961,
+      "stable_id": 5
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.813589951536494,
+      "actual_full_leaf_scale": 0.8783283259428062,
+      "actual_ground_pose_formula_modular_error": 4.891920202254596e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8783283259428062,
+        0.8783283259428062
+      ],
+      "actual_settled_clock": 0.8411358468802571,
+      "actual_source_birth": 0.0,
+      "original_actual_host": 2600,
+      "original_actual_phase": 0.11260658854321903,
+      "stable_id": 6
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8206856154646797,
+      "actual_full_leaf_scale": 0.9271303338066523,
+      "actual_ground_pose_formula_modular_error": 5.551115123125783e-16,
+      "actual_scale_at_release_and_landing": [
+        0.9271303338066523,
+        0.9271303338066523
+      ],
+      "actual_settled_clock": 0.850822970677867,
+      "actual_source_birth": 0.0,
+      "original_actual_host": 2783,
+      "original_actual_phase": 0.42111371585563706,
+      "stable_id": 7
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8128410025971072,
+      "actual_full_leaf_scale": 0.997502331408549,
+      "actual_ground_pose_formula_modular_error": 6.661338147750939e-16,
+      "actual_scale_at_release_and_landing": [
+        0.997502331408549,
+        0.997502331408549
+      ],
+      "actual_settled_clock": 0.8401133687630072,
+      "actual_source_birth": 0.0,
+      "original_actual_host": 2924,
+      "original_actual_phase": 0.08004359117857285,
+      "stable_id": 8
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8256897465793359,
+      "actual_full_leaf_scale": 0.8276978930994241,
+      "actual_ground_pose_formula_modular_error": 6.522560269672795e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8276978930994241,
+        0.8276978930994241
+      ],
+      "actual_settled_clock": 0.857654697503963,
+      "actual_source_birth": 0.0,
+      "original_actual_host": 3110,
+      "original_actual_phase": 0.6386846338841683,
+      "stable_id": 9
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8211310951210518,
+      "actual_full_leaf_scale": 0.908199698022919,
+      "actual_ground_pose_formula_modular_error": 6.106226635438361e-16,
+      "actual_scale_at_release_and_landing": [
+        0.908199698022919,
+        0.908199698022919
+      ],
+      "actual_settled_clock": 0.8514311472522185,
+      "actual_source_birth": 0.18,
+      "original_actual_host": 1619,
+      "original_actual_phase": 0.4404823965674658,
+      "stable_id": 83128
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8222933456464714,
+      "actual_full_leaf_scale": 0.8654156577754208,
+      "actual_ground_pose_formula_modular_error": 6.453171330633722e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8654156577754208,
+        0.8654156577754208
+      ],
+      "actual_settled_clock": 0.8530178718825739,
+      "actual_source_birth": 0.18,
+      "original_actual_host": 1778,
+      "original_actual_phase": 0.49101502810745123,
+      "stable_id": 83129
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8321903872086697,
+      "actual_full_leaf_scale": 0.9183772410285272,
+      "actual_ground_pose_formula_modular_error": 4.3021142204224816e-16,
+      "actual_scale_at_release_and_landing": [
+        0.9183772410285272,
+        0.9183772410285272
+      ],
+      "actual_settled_clock": 0.866529485145749,
+      "actual_source_birth": 0.18,
+      "original_actual_host": 1955,
+      "original_actual_phase": 0.9213211829856345,
+      "stable_id": 83130
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8280629768323032,
+      "actual_full_leaf_scale": 0.809604369051525,
+      "actual_ground_pose_formula_modular_error": 5.828670879282072e-16,
+      "actual_scale_at_release_and_landing": [
+        0.809604369051525,
+        0.809604369051525
+      ],
+      "actual_settled_clock": 0.8608946727188835,
+      "actual_source_birth": 0.18,
+      "original_actual_host": 2097,
+      "original_actual_phase": 0.7418685579262241,
+      "stable_id": 83131
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8338477648398682,
+      "actual_full_leaf_scale": 0.8999344515286114,
+      "actual_ground_pose_formula_modular_error": 2.0816681711721685e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8999344515286114,
+        0.8999344515286114
+      ],
+      "actual_settled_clock": 0.8687921659118201,
+      "actual_source_birth": 0.18,
+      "original_actual_host": 2281,
+      "original_actual_phase": 0.9933810799942661,
+      "stable_id": 83132
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8288420759133844,
+      "actual_full_leaf_scale": 0.8790567849984782,
+      "actual_ground_pose_formula_modular_error": 2.0816681711721685e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8790567849984782,
+        0.8790567849984782
+      ],
+      "actual_settled_clock": 0.8619583123339248,
+      "actual_source_birth": 0.18,
+      "original_actual_host": 2423,
+      "original_actual_phase": 0.7757424310167134,
+      "stable_id": 83133
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8269547201364091,
+      "actual_full_leaf_scale": 0.7905428143838892,
+      "actual_ground_pose_formula_modular_error": 1.3183898417423734e-16,
+      "actual_scale_at_release_and_landing": [
+        0.7905428143838892,
+        0.7905428143838892
+      ],
+      "actual_settled_clock": 0.8593816614036194,
+      "actual_source_birth": 0.18,
+      "original_actual_host": 2524,
+      "original_actual_phase": 0.6936834841916985,
+      "stable_id": 83134
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8168642960557159,
+      "actual_full_leaf_scale": 0.8658102077142169,
+      "actual_ground_pose_formula_modular_error": 8.673617379884035e-17,
+      "actual_scale_at_release_and_landing": [
+        0.8658102077142169,
+        0.8658102077142169
+      ],
+      "actual_settled_clock": 0.8456060389630208,
+      "actual_source_birth": 0.18,
+      "original_actual_host": 2706,
+      "original_actual_phase": 0.25496939372677463,
+      "stable_id": 83135
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8147137444587965,
+      "actual_full_leaf_scale": 0.8884193647655936,
+      "actual_ground_pose_formula_modular_error": 5.273559366969494e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8884193647655936,
+        0.8884193647655936
+      ],
+      "actual_settled_clock": 0.8426700685220091,
+      "actual_source_birth": 0.18,
+      "original_actual_host": 2846,
+      "original_actual_phase": 0.16146715038245374,
+      "stable_id": 83136
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8206588673210885,
+      "actual_full_leaf_scale": 0.8150757056952765,
+      "actual_ground_pose_formula_modular_error": 3.3306690738754696e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8150757056952765,
+        0.8150757056952765
+      ],
+      "actual_settled_clock": 0.8507864536470512,
+      "actual_source_birth": 0.18,
+      "original_actual_host": 3043,
+      "original_actual_phase": 0.41995075309080165,
+      "stable_id": 83137
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8274449447820862,
+      "actual_full_leaf_scale": 0.9277093608286763,
+      "actual_ground_pose_formula_modular_error": 5.689893001203927e-16,
+      "actual_scale_at_release_and_landing": [
+        0.9277093608286763,
+        0.9277093608286763
+      ],
+      "actual_settled_clock": 0.8600509246155438,
+      "actual_source_birth": 0.236,
+      "original_actual_host": 3185,
+      "original_actual_phase": 0.7149975992211379,
+      "stable_id": 83138
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.825265283754207,
+      "actual_full_leaf_scale": 0.9879788465433417,
+      "actual_ground_pose_formula_modular_error": 4.3021142204224816e-16,
+      "actual_scale_at_release_and_landing": [
+        0.9879788465433417,
+        0.9879788465433417
+      ],
+      "actual_settled_clock": 0.8570752134731348,
+      "actual_source_birth": 0.236,
+      "original_actual_host": 3261,
+      "original_actual_phase": 0.6202297284437803,
+      "stable_id": 83139
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8128274339265844,
+      "actual_full_leaf_scale": 0.7907209735345944,
+      "actual_ground_pose_formula_modular_error": 3.5561831257524545e-16,
+      "actual_scale_at_release_and_landing": [
+        0.7907209735345944,
+        0.7907209735345944
+      ],
+      "actual_settled_clock": 0.8400948445780326,
+      "actual_source_birth": 0.236,
+      "original_actual_host": 4956,
+      "original_actual_phase": 0.07945364898192653,
+      "stable_id": 83140
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8235219572066734,
+      "actual_full_leaf_scale": 0.894580993155924,
+      "actual_ground_pose_formula_modular_error": 5.551115123125783e-17,
+      "actual_scale_at_release_and_landing": [
+        0.894580993155924,
+        0.894580993155924
+      ],
+      "actual_settled_clock": 0.8546951937517193,
+      "actual_source_birth": 0.236,
+      "original_actual_host": 5018,
+      "original_actual_phase": 0.5444329220292782,
+      "stable_id": 83141
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8308242276154146,
+      "actual_full_leaf_scale": 0.8876338897877162,
+      "actual_ground_pose_formula_modular_error": 4.996003610813204e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8876338897877162,
+        0.8876338897877162
+      ],
+      "actual_settled_clock": 0.8646643803097399,
+      "actual_source_birth": 0.236,
+      "original_actual_host": 5528,
+      "original_actual_phase": 0.8619229398006323,
+      "stable_id": 83142
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8188831774231112,
+      "actual_full_leaf_scale": 0.7901394781408091,
+      "actual_ground_pose_formula_modular_error": 3.8163916471489756e-16,
+      "actual_scale_at_release_and_landing": [
+        0.7901394781408091,
+        0.7901394781408091
+      ],
+      "actual_settled_clock": 0.8483622509167692,
+      "actual_source_birth": 0.236,
+      "original_actual_host": 5573,
+      "original_actual_phase": 0.34274684448309345,
+      "stable_id": 83143
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8239985335274014,
+      "actual_full_leaf_scale": 0.7912514828261161,
+      "actual_ground_pose_formula_modular_error": 5.412337245047638e-16,
+      "actual_scale_at_release_and_landing": [
+        0.7912514828261161,
+        0.7912514828261161
+      ],
+      "actual_settled_clock": 0.855345824033061,
+      "actual_source_birth": 0.236,
+      "original_actual_host": 6094,
+      "original_actual_phase": 0.5651536316261427,
+      "stable_id": 83144
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.820900250321611,
+      "actual_full_leaf_scale": 0.8156101139307174,
+      "actual_ground_pose_formula_modular_error": 2.220446049250313e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8156101139307174,
+        0.8156101139307174
+      ],
+      "actual_settled_clock": 0.8511159939173297,
+      "actual_source_birth": 0.236,
+      "original_actual_host": 6159,
+      "original_actual_phase": 0.4304456661569963,
+      "stable_id": 83145
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8191644523691711,
+      "actual_full_leaf_scale": 0.8945317261774107,
+      "actual_ground_pose_formula_modular_error": 6.245004513516506e-16,
+      "actual_scale_at_release_and_landing": [
+        0.8945317261774107,
+        0.8945317261774107
+      ],
+      "actual_settled_clock": 0.8487462523648683,
+      "actual_source_birth": 0.236,
+      "original_actual_host": 6684,
+      "original_actual_phase": 0.3549761899639581,
+      "stable_id": 83146
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8291411962999189,
+      "actual_full_leaf_scale": 0.9486120908192441,
+      "actual_ground_pose_formula_modular_error": 5.689893001203927e-16,
+      "actual_scale_at_release_and_landing": [
+        0.9486120908192441,
+        0.9486120908192441
+      ],
+      "actual_settled_clock": 0.8623666766877154,
+      "actual_source_birth": 0.236,
+      "original_actual_host": 6749,
+      "original_actual_phase": 0.7887476652138642,
+      "stable_id": 83147
+    },
+    {
+      "actual_boundary_scale_difference": 0.0,
+      "actual_dry_factor_at_clock1": 0.9109738300357021,
+      "actual_fall_start_clock": 0.8179826426890856,
+      "actual_full_leaf_scale": 0.9552149036301136,
+      "actual_ground_pose_formula_modular_error": 6.175615574477433e-16,
+      "actual_scale_at_release_and_landing": [
+        0.9552149036301136,
+        0.9552149036301136
+      ],
+      "actual_settled_clock": 0.8471328252364038,
+      "actual_source_birth": 0.29,
+      "original_actual_host": 18839,
+      "original_actual_phase": 0.30359316039502215,
+      "stable_id": 83148
+    }
+  ],
+  "actual_species_dry_pigment_clock": [
+    0.8225,
+    1.04
+  ],
+  "actual_stable_first_cycle_rows": 31,
+  "scope": "Actual current source rows with exact unique IDs, actual original leaf geometry source and fall/settle clock; mathematical path/pose/scale continuity only. Analytic derivative check uses arbitrary origin as stated, not a rendered host or native instance count.",
+  "species": "ginkgo"
+}
