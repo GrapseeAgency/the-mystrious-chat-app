@@ -1,0 +1,33 @@
+{
+  "scope": "Future distinct V248 additive native local author and complete independent readback source preparation; depends on actual full successful original V24731 clean independent receipt per species, not yet claimed. Root sole native execution, same exact original guard supervisor, no cap changes, no retry, no transfer. Preserve every old verified native source object and all previous physical witnesses.",
+  "requires_actual_observed_prior_full_native_master_stock_guard_receipts": true,
+  "original_source_guard_and_full_stock_pins_unchanged": true,
+  "native_source_not_executed_here": true,
+  "files": [
+    {
+      "path": "derive_v248_from_verified_native.py",
+      "bytes": 6428,
+      "sha256": "ab21284911772cd33c7cf158282a209731311f0d3838bb2f433c18aed9b310ec"
+    },
+    {
+      "path": "guard_v248_additive_author_only.py",
+      "bytes": 7902,
+      "sha256": "de7c9db6267621f762d8c94f747d69542d1b6bfcaee97c12557b2c22c04099dc"
+    },
+    {
+      "path": "v248_actual_native_inventory.py",
+      "bytes": 1616,
+      "sha256": "0e781be6fa329a16046c2644210721ca24350b7e40b1962f111c1b280deaa434"
+    },
+    {
+      "path": "v248_prior_exact_binding.py",
+      "bytes": 4852,
+      "sha256": "1dd0439ff0bb5902e76c469e436c826947e75e7fb95076c123374b8ff1296b04"
+    },
+    {
+      "path": "verify_v248_from_verified_native.py",
+      "bytes": 6877,
+      "sha256": "db838eb677dc5bde9d765006c86d687bb5497fc66f0d24dfca48b06a4e974475"
+    }
+  ]
+}

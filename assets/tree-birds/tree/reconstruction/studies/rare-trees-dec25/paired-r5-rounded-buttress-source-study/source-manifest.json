@@ -1,0 +1,278 @@
+{
+  "actual_parents": {
+    "ginkgo": {
+      "actual_prior_optical_png": {
+        "bytes": 281597,
+        "name": "Cambial-ginkgo-adult-root-front-cropped-f0506.png",
+        "sha256": "1cf79f14114427abe7df94a34ed2a5c2b50202c60acbe7ff2d3ef43bdebb49c4"
+      },
+      "actual_prior_optical_receipt": {
+        "bytes": 5053,
+        "sha256": "866999b1e129975e121d147f2fd130fd0961ee73b1b529f09353f82682be6cff"
+      },
+      "author": {
+        "bytes": 8313,
+        "sha256": "58798f8a98efe44e8ce6a2b184a3b3a481d2d9f60ba46de5f803f4123db68a3c"
+      },
+      "author_guard": {
+        "bytes": 1590,
+        "sha256": "208d712715d31204f7232e3ff5b3dc8ced23a41bed732eff1e66de9d953eb2ca"
+      },
+      "bark_proof": "ginkgo-r5-actual-dependent-bark-stock-proof.json",
+      "edition": "native-v5.2r4-root-grain-turf",
+      "future_edition": "native-v5.2r5-rounded-root-bodies",
+      "future_name": "Autumn-Gold-Ginkgo-Rounded-Root-Bodies-v5.2r5.blend",
+      "future_title": "Autumn Gold Ginkgo | Rounded Root Bodies and Living Fissures V5.2r5",
+      "geometry_proof": "ginkgo-r5-rounded-original-root-body-all-age-stock-proof.json",
+      "master": {
+        "bytes": 72107285,
+        "sha256": "4a98be675bbcfb4cc24d778a724f573fec9d22049a7f74b1eb379e8db78de72e"
+      },
+      "name": "Autumn-Gold-Ginkgo-Root-and-Grain-v5.2r4.blend",
+      "old_source_proof_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+      "original_body_record_manifest": "ginkgo-actual-original-root-body-record-manifest.json",
+      "peak": 572,
+      "reopen": {
+        "bytes": 24829,
+        "sha256": "ea15997b52aefd6211617ca6a78a16b20e9ce5b4af9088a38ffd85cdcae22f11"
+      },
+      "reopen_guard": {
+        "bytes": 1398,
+        "sha256": "6ade38385012cd8680593b1bd780223cff68625a3568b6e74a6fae28348a671d"
+      },
+      "turf_proof": "ginkgo-r5-actual-existing-turf-contact-proof.json",
+      "welded_sockets": 19091,
+      "wood_faces": 572794,
+      "wood_vertices": 529964
+    },
+    "sweetgum": {
+      "actual_prior_optical_png": {
+        "bytes": 496223,
+        "name": "Cambial-sweetgum-adult-root-front-f0506.png",
+        "sha256": "86ccf238f24886b7279e80f5ebb61d349b2a7fcad70abbceb3bd7a57adfc3dba"
+      },
+      "actual_prior_optical_receipt": {
+        "bytes": 4372,
+        "sha256": "1da1fc4a9a9b98ad76f435f95899e8b71ec8bfc83a9f85b86d66cfbfdebf3202"
+      },
+      "author": {
+        "bytes": 8160,
+        "sha256": "ba4b1bcea013080ac5696a4ebf3c85777a56b8467a05fe5abf4ab14845c4c47c"
+      },
+      "author_guard": {
+        "bytes": 1591,
+        "sha256": "099e16dac33ac9699d3191532eb9e8fe4c1afff6d78bb5a9bc12a77d08f2dc9a"
+      },
+      "bark_proof": "sweetgum-r5-actual-dependent-bark-stock-proof.json",
+      "edition": "native-v4.1r4-root-grain-turf",
+      "future_edition": "native-v4.1r5-rounded-root-bodies",
+      "future_name": "American-Sweetgum-Rounded-Root-Bodies-v4.1r5.blend",
+      "future_title": "American Sweetgum | Rounded Root Bodies and Living Fissures V4.1r5",
+      "geometry_proof": "sweetgum-r5-rounded-original-root-body-all-age-stock-proof.json",
+      "master": {
+        "bytes": 47809440,
+        "sha256": "013fe0820ab4f9345fb704efdef22e08112a0ded44fa879e18a6c00f77a04a79"
+      },
+      "name": "American-Sweetgum-Root-and-Grain-v4.1r4.blend",
+      "old_source_proof_sha256": "31a3d104c512862d3a5398eec1b8059736b3e3985903ebdb72a2d791907b92ca",
+      "original_body_record_manifest": "sweetgum-actual-original-root-body-record-manifest.json",
+      "peak": 566,
+      "reopen": {
+        "bytes": 30541,
+        "sha256": "220a348f99df861e19a797348a33614a9218ec67e4de0a2ba4b10a284e2ec5c4"
+      },
+      "reopen_guard": {
+        "bytes": 1400,
+        "sha256": "7ab60a8e94d9eea47246f7caf257c7fcc287b740b6048b24b122b929efaf55f9"
+      },
+      "turf_proof": "sweetgum-r5-actual-existing-turf-contact-proof.json",
+      "welded_sockets": 5864,
+      "wood_faces": 308379,
+      "wood_vertices": 290447
+    }
+  },
+  "exact_prior_source_closures": {
+    "asymmetric_roots": {
+      "bytes": 4266,
+      "sha256": "f2fd9a8decbb491c838cbadcd6b500d5cf923c86ffa1100c653583a7994ea1e8"
+    },
+    "ginkgo_original_v51": {
+      "bytes": 3301,
+      "sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d"
+    },
+    "guard_runtime": {
+      "bytes": 21833,
+      "sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40"
+    },
+    "primary_c1_stock_source": {
+      "bytes": 6450,
+      "sha256": "2747abfe15b74198e332269e3be1d43539de642af438f8eee189ae0df2f5bda0"
+    },
+    "root_garden_r3": {
+      "bytes": 7297,
+      "sha256": "ebb872f8338d42bf8556d08e63968b38d136fe6859ea8059939fe3c017721e8e"
+    },
+    "root_r4": {
+      "bytes": 7891,
+      "sha256": "a895b94165e82a22a53639844a392d14ae746642068184ced065cf7b4616e1b1"
+    },
+    "sweetgum_original_v4": {
+      "bytes": 3051,
+      "sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555"
+    }
+  },
+  "exact_stock_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "files": {
+    "R5-Actual-Art-Evidence-and-Source-Decision.json": {
+      "bytes": 8188,
+      "sha256": "443351037c7b87a958cafa570ac10d7a353c4f8a4bfa9e98f1c494dd613ee7a2"
+    },
+    "actual_original_root_body.py": {
+      "bytes": 3890,
+      "sha256": "a317ec844c0dfce0fd58653257ebb9c481cc27856a2e2fb044df7ffba7bbf992"
+    },
+    "ginkgo-actual-original-root-body-record-manifest.json": {
+      "bytes": 9636,
+      "sha256": "600cf011ddd3bbd38838d6ae810ea57155499642c150bab94e80e3300dbbb263"
+    },
+    "ginkgo-original-native-root-body-age-0.691.json": {
+      "bytes": 79607,
+      "sha256": "8636485d60626830d5e741f53642887c02c82ace90236a9a32d2c0e6cc64417c"
+    },
+    "ginkgo-original-native-root-body-age-0.748.json": {
+      "bytes": 79380,
+      "sha256": "0a832275f5b0f9c10b0593c96e8fb431d786831ebb473cc88aa944b1cb0293c4"
+    },
+    "ginkgo-original-native-root-body-age-0.807.json": {
+      "bytes": 79343,
+      "sha256": "a44fd8b7a2fc6239e7a8501ae0655955fe2135f8fb5cd6e33738e41a41fd1850"
+    },
+    "ginkgo-original-native-root-body-age-0.860.json": {
+      "bytes": 79308,
+      "sha256": "c230f2059e0d0c5d274ebac873f6833691be6b16afc314381f96a88e26dac08e"
+    },
+    "ginkgo-original-native-root-body-age-0.906.json": {
+      "bytes": 79199,
+      "sha256": "e5e7a0d3b59c4548cf9b05f6c92e547ed83d024a2fbf8363402c3676c2b0d606"
+    },
+    "ginkgo-original-native-root-body-age-0.955.json": {
+      "bytes": 79160,
+      "sha256": "06a1c97250ff47bcec1ea8789264d26859728a77a6d62a4e2c24acd20fac67d5"
+    },
+    "ginkgo-original-native-root-body-age-1.000.json": {
+      "bytes": 79216,
+      "sha256": "9f1f4db2044b0f073b0792b2fa38b8a2da230070cd8fb9292b9bd7a192bdfa90"
+    },
+    "ginkgo-r5-actual-dependent-bark-stock-proof.json": {
+      "bytes": 4912,
+      "sha256": "f9c32019bdc4aab806e840df1c72cf7f7b9cb7e1f5a5f50b128141401f512f43"
+    },
+    "ginkgo-r5-actual-existing-turf-contact-proof.json": {
+      "bytes": 14333,
+      "sha256": "0fd50dfc826be302d2031a7a43b0a35d20ef2c140c85131e7a10da5a3b155ab8"
+    },
+    "ginkgo-r5-rounded-original-root-body-all-age-stock-proof.json": {
+      "bytes": 62400,
+      "sha256": "31e33843d80e3f2dd63a6ce5a85eaec895d78310d764f5a25b9af05d08eafa7b"
+    },
+    "r5_actual_turf_contact_gate.py": {
+      "bytes": 4692,
+      "sha256": "0660a86d9276414eb8c4026c745f89449c9ced6d1235b4c4804a5c32a278a172"
+    },
+    "r5_bark_actual_stock_source.py": {
+      "bytes": 4607,
+      "sha256": "b9055eec75a8d06014434e6fd24f492e3f3a1630a1c01a1230e638a12b5716be"
+    },
+    "r5_exact_native_inputs.py": {
+      "bytes": 5264,
+      "sha256": "e87076637ed32d4ee34d2911afa803b80ad1b064f158e802e0b8f40fae1dafcc"
+    },
+    "r5_exact_original_root_body_read.py": {
+      "bytes": 3885,
+      "sha256": "cbfdd0450fd96758c3fa2f40e52cd38abe306b29cd0f7f381559a25d76948f99"
+    },
+    "r5_existing_turf_contact_source.py": {
+      "bytes": 3124,
+      "sha256": "74790924297e1383dce8548e2ac23e27cd42709cc3e4b438fb533edcb5924664"
+    },
+    "r5_native_author_reopen.py": {
+      "bytes": 15140,
+      "sha256": "3650f8a18b73c53c7320b0a446caa0be28a46328cdd2f782f27a3f37bf61fdcb"
+    },
+    "r5_original_body_sparse_source.py": {
+      "bytes": 3668,
+      "sha256": "472c9bba29afc6b4e6e31af52f84681d283fa4761f7915455f17c744916198ae"
+    },
+    "r5_root_body_actual_all_age_stock.py": {
+      "bytes": 4646,
+      "sha256": "2e7eb5ff6e7f757ae058e3b9a6c12bd6d665f78b28b4b8e9b9243edd7ea6afa3"
+    },
+    "r5_root_body_subset_loader.py": {
+      "bytes": 1775,
+      "sha256": "8c5ca49ad60869fc82756b9204c789fbe6a267ffa11b4802301ebf7d91faf327"
+    },
+    "r5_root_section_support.py": {
+      "bytes": 1261,
+      "sha256": "5d9e2806d2a5611e1a6306615bac360c20390dd837634bb503a601fe411e9355"
+    },
+    "r5_rounded_original_root_body.py": {
+      "bytes": 4498,
+      "sha256": "830a88eac80fe1dd1c180d8f7dfc7907db2db58ac9103b6d5c5c35cb3a1b30e8"
+    },
+    "r5_species_interrupted_metric_bark.py": {
+      "bytes": 8632,
+      "sha256": "8ffe943c7a365478430e093710d58ac1f7bc2cf9dda6aab6ae0f742f6ee3dde3"
+    },
+    "root_r4_actual_section_read.py": {
+      "bytes": 4079,
+      "sha256": "a71276b78cf48b4d258bca191fb90514b44c8b55b007de7c1729200185712d4e"
+    },
+    "sweetgum-actual-original-root-body-record-manifest.json": {
+      "bytes": 9734,
+      "sha256": "27c9dd64c41642fc68472be20a747a78a666db4d741b7c0bd3bb2674ffc5c8c7"
+    },
+    "sweetgum-original-native-root-body-age-0.691.json": {
+      "bytes": 79215,
+      "sha256": "3a1fbf1a9f3cc778e1d8f7bced640d6bb4e51f153cbac693fc8b209366023227"
+    },
+    "sweetgum-original-native-root-body-age-0.748.json": {
+      "bytes": 79072,
+      "sha256": "b69e3d93c88a9a406c009b692efd1c5b8af2a7ff30764637c147d776f143d9e6"
+    },
+    "sweetgum-original-native-root-body-age-0.807.json": {
+      "bytes": 78936,
+      "sha256": "ca445d1a2d013d115a9fa84614794f5e6a66ead34efcc1390d025ceb56f849e1"
+    },
+    "sweetgum-original-native-root-body-age-0.860.json": {
+      "bytes": 78877,
+      "sha256": "2d4b446b4de0f2d6631431aafd70499b944e259c8ca27776ac43eaa34dc367a6"
+    },
+    "sweetgum-original-native-root-body-age-0.906.json": {
+      "bytes": 78800,
+      "sha256": "2bc486b4a4071bb21ebd290458d69cf73edd2d2334480469a1df6ce38fc6b4c3"
+    },
+    "sweetgum-original-native-root-body-age-0.955.json": {
+      "bytes": 78697,
+      "sha256": "67c62dbfb82eeb5c491f3a1929f6665c5c82778d24a80cb403384a02d10967bd"
+    },
+    "sweetgum-original-native-root-body-age-1.000.json": {
+      "bytes": 78702,
+      "sha256": "ce8906422a1bb4df8b18c4ee35d3ad182b6a86b73bb089cc59f6fe01a79ad3e9"
+    },
+    "sweetgum-r5-actual-dependent-bark-stock-proof.json": {
+      "bytes": 4910,
+      "sha256": "d8a92fecc5ee3a496a45f7f90ebb8238d6ed224b67467fd0c0c14bf3da46f99e"
+    },
+    "sweetgum-r5-actual-existing-turf-contact-proof.json": {
+      "bytes": 13363,
+      "sha256": "da3980b464104ac68dbdd1e08d3c2accc7b8971e9d7a9f7aa44d48a91c94a474"
+    },
+    "sweetgum-r5-rounded-original-root-body-all-age-stock-proof.json": {
+      "bytes": 62473,
+      "sha256": "f488e5c13203fee852c0ca93ff9f667d4deee608661b197d87498698cf6ca08a"
+    }
+  },
+  "limitations": "Source-only all 39 structural samples; whole actual original affected-face strict gates at each changed key and midpoint, not arbitrary continuous-time root collision theorem. Stock NumPy2.2.4 source round-body and old physical bark/chart actual raw byte proof, managed SciPy1.17 exact prior R4 contact replay and new earlier blade withdrawal. Root art may still need real matched native optics. No opaque source upload, native launch or production claim.",
+  "schema": "anuxeve.rare-tree.r5-rounded-original-root-bodies-readable-source-closure.v1",
+  "scope": "Separate additive R5 exact R4 parent source; do not combine C1 collars or Ginkgo fan-spur. Actual previously native-proved R4 root art rejected both. Original true rounded root body restored from exact older native coordinate source, actual root/trunk attachment and deepest ends retained; native author/stock/art still pending."
+}

@@ -1,0 +1,187 @@
+{
+  "schema": "anuxeve.rare-tree.r5-physical-art-evidence-source-decision.v1",
+  "source_decision": "Rejected arbitrary ellipse reparameterization had actual underground self-crossings; rejected upper-cap-only trial improved width but inherited flattened older body. Selected actual exact pre-burial native original ring body transported through the same existing R4 rooted centerline, rounded physical cross-section and actual real early burial. Older root shoulder collars and deeper end remain exact, all local/global changed face gates passed. New bark uses actual chart with shorter interrupted physically metric fissures, separate species pigment and aged tissue. No shaded visual acceptance yet.",
+  "species": {
+    "ginkgo": {
+      "actual_candidate_root_7_same_existing_station_after_round_body": {
+        "bottom_m": -0.13856,
+        "full_width_m": 0.19182,
+        "grade_width_m": 0.08165,
+        "grade_width_over_top": 6.4757,
+        "half_cap_over_grade_width": 0.7083,
+        "half_cap_width_m": 0.05783,
+        "phase_lateral_alignment": 0.9764,
+        "phase_upper_a": 0.00997,
+        "ring": 3,
+        "station_m": 0.17629,
+        "top_m": 0.01261
+      },
+      "actual_earlier_existing_grass_retirements": 29,
+      "actual_original_root_7_current_before_restoration": {
+        "bottom_m": -0.12565,
+        "full_width_m": 0.23105,
+        "grade_width_m": 0.04187,
+        "grade_width_over_top": 2.2031,
+        "half_cap_over_grade_width": 0.5,
+        "half_cap_width_m": 0.02094,
+        "phase_lateral_alignment": 0.9764,
+        "phase_upper_a": -0.04958,
+        "ring": 3,
+        "station_m": 0.17629,
+        "top_m": 0.01901
+      },
+      "actual_original_root_body_candidate": {
+        "all_39_age_witnesses": 39,
+        "all_original_organ_hosts_exact": 29486,
+        "saved_key_changes": [
+          {
+            "age": 0.691,
+            "changed": 784
+          },
+          {
+            "age": 0.748,
+            "changed": 784
+          },
+          {
+            "age": 0.807,
+            "changed": 784
+          },
+          {
+            "age": 0.86,
+            "changed": 784
+          },
+          {
+            "age": 0.906,
+            "changed": 784
+          },
+          {
+            "age": 0.955,
+            "changed": 784
+          },
+          {
+            "age": 1.0,
+            "changed": 784
+          }
+        ],
+        "strict_failures": 0,
+        "true_original_body_readback": {
+          "actual_earlier_native_wood_key_witness_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+          "actual_exact_original_key_sha256s": [
+            "8e5e1285cb4b6f7f1fa750f6d5de0b2b1b4f741fbb2a4785f474f531de98dec9",
+            "f9a5d5824ea99df6af5aaf9d76843d33305bb488ac0606eaadeff89d3c9bf671",
+            "e5666b3eba7772a5aa895f22bff0763fccccaf4e396eb4c57b36267eee98f660",
+            "9ff64e74f32193170998b0a74c8712079ae306e59feb73bf5a976aa34e6dd63d",
+            "1032025f4927b636c195fddb24721f4131b5121f201d073425797b3759c693d8",
+            "53e2efb9755a9e9f6acdadfc6c25002049ea800261b2fdd93e4d01d31b5cdf3e",
+            "64bf711ef524f290b199d5dc47e0dcdc10264203c3bc24bfe695a14ba4916ec0",
+            "5ff3261ea825f61972e5ca1ed3b657f4a24413628350b678817e1ff9605f75e7",
+            "ae69af77608df70790e410f32a1210738f6de33dc4973e710984a86902f852b9"
+          ],
+          "actual_original_cache_manifest_sha256": "2888154105dbeaa30751b839f484ecbfc9187ae308399b39dd5234c9cd095481",
+          "scope": "Exact independently witnessed prior actual source key bytes; no regenerated geometry."
+        }
+      },
+      "actual_previous_r4_matched_native_optics_sha256": "1cf79f14114427abe7df94a34ed2a5c2b50202c60acbe7ff2d3ef43bdebb49c4",
+      "actual_previous_r4_optical_receipt_sha256": "866999b1e129975e121d147f2fd130fd0961ee73b1b529f09353f82682be6cff",
+      "actual_r4_master_sha256": "4a98be675bbcfb4cc24d778a724f573fec9d22049a7f74b1eb379e8db78de72e",
+      "actual_root_bark_chart_changes": {
+        "all_unrelated_exact": 528494,
+        "axial": 1470,
+        "radial": 1176
+      },
+      "all_prior_grass_geometry_and_origins_exact": true,
+      "observed_r4_art_flaw": "Thin, raised paper-like radial root fins and stretched vertical monotone bark streaks at actual same f506 lens. Not accepted as realistic. Ground grass density improved but root tissue physically wrong."
+    },
+    "sweetgum": {
+      "actual_candidate_root_7_same_existing_station_after_round_body": {
+        "bottom_m": -0.14659,
+        "full_width_m": 0.1961,
+        "grade_width_m": 0.07438,
+        "grade_width_over_top": 9.3434,
+        "half_cap_over_grade_width": 0.7726,
+        "half_cap_width_m": 0.05746,
+        "phase_lateral_alignment": 1.0592,
+        "phase_upper_a": 0.00697,
+        "ring": 3,
+        "station_m": 0.18604,
+        "top_m": 0.00796
+      },
+      "actual_earlier_existing_grass_retirements": 14,
+      "actual_original_root_7_current_before_restoration": {
+        "bottom_m": -0.11759,
+        "full_width_m": 0.23431,
+        "grade_width_m": 0.05436,
+        "grade_width_over_top": 3.1552,
+        "half_cap_over_grade_width": 0.6441,
+        "half_cap_width_m": 0.03502,
+        "phase_lateral_alignment": 1.0704,
+        "phase_upper_a": 0.01607,
+        "ring": 3,
+        "station_m": 0.18604,
+        "top_m": 0.01723
+      },
+      "actual_original_root_body_candidate": {
+        "all_39_age_witnesses": 39,
+        "all_original_organ_hosts_exact": 49907,
+        "saved_key_changes": [
+          {
+            "age": 0.691,
+            "changed": 784
+          },
+          {
+            "age": 0.748,
+            "changed": 784
+          },
+          {
+            "age": 0.807,
+            "changed": 784
+          },
+          {
+            "age": 0.86,
+            "changed": 784
+          },
+          {
+            "age": 0.906,
+            "changed": 784
+          },
+          {
+            "age": 0.955,
+            "changed": 784
+          },
+          {
+            "age": 1.0,
+            "changed": 784
+          }
+        ],
+        "strict_failures": 0,
+        "true_original_body_readback": {
+          "actual_earlier_native_wood_key_witness_sha256": "31a3d104c512862d3a5398eec1b8059736b3e3985903ebdb72a2d791907b92ca",
+          "actual_exact_original_key_sha256s": [
+            "f505144dd806bff8f9463262fdfd6b0644670e277222c19a4c494e7920f82c7d",
+            "2521353fdcb1a8f2825dbcc0e6b442b66c5c4c8ab2a8f50f524ee5dcc0926e32",
+            "0021826457515ff658f3e2773481a8520c061a262ece98b8adf5ec3add6e82e0",
+            "892e082f48106c368219d5941ff0ccd1b50650a8cd8530314e968510acf25779",
+            "4abefbea27450ff47ecd9e7833808331c8b3de209c8a8732c80bd72eb867c994",
+            "3c7e4de0eb4e9da8cb93338d21de19f07c76f5a40d9f6af7f72a25fcaedae9f4",
+            "e89b7a2a082a12ebcb6612f91d597640202b3f31ee0fe26f3746ab9ada47d541",
+            "5f6a1dcd62171c4baac1e4d7092c30ab50c7e1471aedc84cb005b18f96a453f4",
+            "a09dd3b0f305f115d11e66646a39daa35eaa8269d85eaedb8e92868ba6c31f35"
+          ],
+          "actual_native_frames_decoded": 84,
+          "actual_original_native_master_sha256": "ee4547f1bf104ca9c6613f79e2ad62ade1256e322875e9013457152b1835481b",
+          "scope": "Exact actual original native V4 KeyBlock-address payloads matching prior exact native grounded author source witness; no regeneration."
+        }
+      },
+      "actual_previous_r4_matched_native_optics_sha256": "86ccf238f24886b7279e80f5ebb61d349b2a7fcad70abbceb3bd7a57adfc3dba",
+      "actual_previous_r4_optical_receipt_sha256": "1da1fc4a9a9b98ad76f435f95899e8b71ec8bfc83a9f85b86d66cfbfdebf3202",
+      "actual_r4_master_sha256": "013fe0820ab4f9345fb704efdef22e08112a0ded44fa879e18a6c00f77a04a79",
+      "actual_root_bark_chart_changes": {
+        "all_unrelated_exact": 288977,
+        "axial": 1470,
+        "radial": 1176
+      },
+      "all_prior_grass_geometry_and_origins_exact": true,
+      "observed_r4_art_flaw": "Thin, raised paper-like radial root fins and stretched vertical monotone bark streaks at actual same f506 lens. Not accepted as realistic. Ground grass density improved but root tissue physically wrong."
+    }
+  }
+}

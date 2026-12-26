@@ -1,0 +1,138 @@
+{
+  "scope": "Exact source-derived fixed basal diagnostic camera, original profile azimuth, all true existing old and proposed candidate root toes and lowest three bole rings within the same uncropped root field. Intentional macro crop of upper tree. Native evaluated camera and terrain BVH verification and actual before-after rendering still needed. No image output.",
+  "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "source_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+  "source_actual_original_camera_proof_sha256": "a335d2461e0a060a8f72e5bd348f851541b4e73762997a301e60624a353ad1ad",
+  "source_root_foot_patch_sha256": "36c5e079065a2695d994eead7e4304e27678f7a8324716fe535c548a91bfb666",
+  "source_root_crest_plan_sha256": "24eeae0c229847292e5eef43884bf573738c32e304f685b6efb76641df5cd1fc",
+  "source_exact_archive_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+  "source_frame": 738,
+  "actual_original_root_key_geometry_sha256": {
+    "0": "c118543cd6c19effb2b4866449cf3f5bc4cad063ac026a5458615ab58eccff7d",
+    "1": "2d2b2c1fdd24f952901f577012643092472f01ead193755bd654838c087f31e3",
+    "2": "4dfdab3b0beb92b5bf57f73c7414e7441617d15f73f5eeed60359cdcb0765196",
+    "3": "1deb0f3ea3951c4a72b5251a21cc725ed4d98fa2ad3f9cbe4cc51e36601a22f8",
+    "4": "18a381a80a213b14e3f3bfc524c912b3df3e1991b4b6c07afa1c79bd085c1235",
+    "5": "ac878841e1ad0b92adb814fd2f810c285c71ee0a09bcb3757fbbdbf97153facf",
+    "6": "21c81e730f56726cd4e0ddc90e83cf0468f8a7ebaf70653eb728420b7681c1ab"
+  },
+  "actual_candidate_root_key_geometry_sha256": {
+    "0": "687291dc6e53826319f976fef6c81ca396f8e075a5dcb462569a7809c91e6c21",
+    "1": "32141800b70ebea2ac064a336a87b5ce1c3aaaa171ea5c642457f960743bb158",
+    "2": "4dfdab3b0beb92b5bf57f73c7414e7441617d15f73f5eeed60359cdcb0765196",
+    "3": "9bf276a8ee34a8e5447f478821ba01f2982dc80f3a3a567a1ea7cf405360042c",
+    "4": "18a381a80a213b14e3f3bfc524c912b3df3e1991b4b6c07afa1c79bd085c1235",
+    "5": "ac878841e1ad0b92adb814fd2f810c285c71ee0a09bcb3757fbbdbf97153facf",
+    "6": "21c81e730f56726cd4e0ddc90e83cf0468f8a7ebaf70653eb728420b7681c1ab"
+  },
+  "fixed_camera": {
+    "type": "ORTHO",
+    "matrix_world": [
+      [
+        0.9975589513778687,
+        0.037003811448812485,
+        -0.059218473732471466,
+        -0.05393439158797264
+      ],
+      [
+        -0.06982914358377457,
+        0.5286257266998291,
+        -0.8459779620170593,
+        -2.400956630706787
+      ],
+      [
+        0.0,
+        0.8480480909347534,
+        0.5299192667007446,
+        1.6584110260009766
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ortho_scale_m": 1.5625851154327393,
+    "clip_start_m": 0.004,
+    "clip_end_m": 100.0,
+    "resolution": [
+      512,
+      512
+    ],
+    "pitch_down_degrees": 32.0,
+    "same_actual_original_profile_azimuth": true,
+    "no_visible_source_geometries_hidden": true
+  },
+  "actual_projected_old_root_and_basal_bbox_pixel_depth": [
+    [
+      51.19999999999999,
+      97.96623287077014,
+      2.473051440670554
+    ],
+    [
+      460.79999999999995,
+      414.0337671292299,
+      3.5269485593294454
+    ]
+  ],
+  "actual_projected_candidate_root_and_basal_bbox_pixel_depth": [
+    [
+      51.19999999999999,
+      97.96623287077014,
+      2.473051440670554
+    ],
+    [
+      460.79999999999995,
+      414.0337671292299,
+      3.5269485593294454
+    ]
+  ],
+  "actual_plan_ground_reference_plane_hits": [
+    {
+      "actual_plan_origin_z_m": 0.995837302362387,
+      "actual_plan_dist_to_local_reference_plane_m": 1.9018695308709703,
+      "actual_plan_hit_xy_radius_m": 1.3731319079863111
+    },
+    {
+      "actual_plan_origin_z_m": 1.6584109689349809,
+      "actual_plan_dist_to_local_reference_plane_m": 3.1521989891354103,
+      "actual_plan_hit_xy_radius_m": 0.7216263209577671
+    },
+    {
+      "actual_plan_origin_z_m": 2.3209846355075747,
+      "actual_plan_dist_to_local_reference_plane_m": 4.402528447399851,
+      "actual_plan_hit_xy_radius_m": 1.8717589292045445
+    },
+    {
+      "actual_plan_origin_z_m": 0.995837302362387,
+      "actual_plan_dist_to_local_reference_plane_m": 1.9018695308709703,
+      "actual_plan_hit_xy_radius_m": 1.2053961020833626
+    },
+    {
+      "actual_plan_origin_z_m": 1.6584109689349809,
+      "actual_plan_dist_to_local_reference_plane_m": 3.1521989891354103,
+      "actual_plan_hit_xy_radius_m": 0.29704052465392616
+    },
+    {
+      "actual_plan_origin_z_m": 2.3209846355075747,
+      "actual_plan_dist_to_local_reference_plane_m": 4.402528447399851,
+      "actual_plan_hit_xy_radius_m": 1.7524183334023247
+    },
+    {
+      "actual_plan_origin_z_m": 0.995837302362387,
+      "actual_plan_dist_to_local_reference_plane_m": 1.9018695308709703,
+      "actual_plan_hit_xy_radius_m": 1.4970986648470066
+    },
+    {
+      "actual_plan_origin_z_m": 1.6584109689349809,
+      "actual_plan_dist_to_local_reference_plane_m": 3.1521989891354103,
+      "actual_plan_hit_xy_radius_m": 0.936246614229182
+    },
+    {
+      "actual_plan_origin_z_m": 2.3209846355075747,
+      "actual_plan_dist_to_local_reference_plane_m": 4.402528447399851,
+      "actual_plan_hit_xy_radius_m": 1.96450875910837
+    }
+  ]
+}

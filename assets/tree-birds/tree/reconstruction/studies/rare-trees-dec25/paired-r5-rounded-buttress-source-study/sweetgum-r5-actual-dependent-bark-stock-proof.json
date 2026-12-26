@@ -1,0 +1,118 @@
+{
+  "actual_local_bark_update": {
+    "changed_flow_vertices": 1176,
+    "changed_rest_vertices": 784,
+    "prior_flow_vertices_verified": 6177,
+    "selected_axes": 36,
+    "unchanged_birth_vertices": 290447,
+    "unrelated_saved_flow_vertices_exact": 284270
+  },
+  "actual_old_native_fields": {
+    "birth": {
+      "bytes": 1161788,
+      "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+    },
+    "flow": {
+      "bytes": 3485364,
+      "sha256": "3b93284cac864ac2f888dace4966570d9e2f0024f073a81b385aa8930a5dae0f"
+    },
+    "rest": {
+      "bytes": 3485364,
+      "sha256": "a54643b05c771fcdc9f3370bd5bb287e8d47a174be99a69d21f1ace3616bd0be"
+    }
+  },
+  "actual_r4_parent_sha256": "013fe0820ab4f9345fb704efdef22e08112a0ded44fa879e18a6c00f77a04a79",
+  "actual_r4_stock_readback_sha256": "220a348f99df861e19a797348a33614a9218ec67e4de0a2ba4b10a284e2ec5c4",
+  "actual_r5_future_native_original_fields": {
+    "birth": {
+      "bytes": 1161788,
+      "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+    },
+    "flow": {
+      "bytes": 3485364,
+      "sha256": "19f5ce44f7f753625917dcc4107ba6182d09f954cc9542b5173a8ec1e033c66d"
+    },
+    "rest": {
+      "bytes": 3485364,
+      "sha256": "ad28374543028f51a192ae6191ceed83a3aef17d610b8d78261524d403164d83"
+    }
+  },
+  "actual_saved_native_five_fields": {
+    "actual_block_header_count": 38225,
+    "actual_r4_master_sha256": "013fe0820ab4f9345fb704efdef22e08112a0ded44fa879e18a6c00f77a04a79",
+    "actual_r4_stock_readback_sha256": "220a348f99df861e19a797348a33614a9218ec67e4de0a2ba4b10a284e2ec5c4",
+    "actual_saved_native_five_fields": {
+      "axial": {
+        "bytes": 1161788,
+        "sha256": "5756a0e8484ce9907862e11636d9b9a53340a597a9b268b5ee9dec5425a30825"
+      },
+      "birth": {
+        "bytes": 1161788,
+        "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+      },
+      "flow": {
+        "bytes": 3485364,
+        "sha256": "3b93284cac864ac2f888dace4966570d9e2f0024f073a81b385aa8930a5dae0f"
+      },
+      "radial": {
+        "bytes": 3485364,
+        "sha256": "51e4214ddc1385e3e82494227beecd42f53677a3eda18fd0e21843281404f4f1"
+      },
+      "rest": {
+        "bytes": 3485364,
+        "sha256": "a54643b05c771fcdc9f3370bd5bb287e8d47a174be99a69d21f1ace3616bd0be"
+      }
+    },
+    "duplicate_actual_exact_payloads": 1,
+    "native_frames_decoded": 163,
+    "scope": "Exact saved current actual independently reopened R4 bark source arrays and curvilinear chart matched by physical native DATA SHA, no new Blender."
+  },
+  "all_unrelated_chart_vertices_exact": 288977,
+  "changed_native_axial_chart_vertices": 1470,
+  "changed_native_radial_chart_vertices": 1176,
+  "new_curvilinear_chart": {
+    "active_native_material_faces": 97362,
+    "actual_axial_m_range": [
+      -0.003884195815771818,
+      19.961076736450195
+    ],
+    "axial": {
+      "bytes": 1161788,
+      "sha256": "883525925b8b24c9b841eec9ae6ff6c69287f2f67f048c5b673cff71b18a1265"
+    },
+    "covered_active_native_vertices": 93337,
+    "exact_existing_original_scaffold_axes": 1706,
+    "maximum_chart_radius_m": 0.6505049467086792,
+    "radial": {
+      "bytes": 3485364,
+      "sha256": "57c6b221af059751bd672a8c94c15605a8b5d412953b7cea5d42d8c259fbad40"
+    },
+    "scope": "Actual source ring-based physical radius and centerline arc station plus existing collar blend. Material charts physically follow authored tissue; arbitrary subpixel bark texture and photorealism await actual native optics.",
+    "source_assigned_existing_vertices": 168937
+  },
+  "new_species_material_source_sha256": "8ffe943c7a365478430e093710d58ac1f7bc2cf9dda6aab6ae0f742f6ee3dde3",
+  "numpy": "2.2.4",
+  "old_chart_exact_replay": {
+    "active_native_material_faces": 97362,
+    "actual_axial_m_range": [
+      -0.003884195815771818,
+      19.961076736450195
+    ],
+    "axial": {
+      "bytes": 1161788,
+      "sha256": "5756a0e8484ce9907862e11636d9b9a53340a597a9b268b5ee9dec5425a30825"
+    },
+    "covered_active_native_vertices": 93337,
+    "exact_existing_original_scaffold_axes": 1706,
+    "maximum_chart_radius_m": 0.6505049467086792,
+    "radial": {
+      "bytes": 3485364,
+      "sha256": "51e4214ddc1385e3e82494227beecd42f53677a3eda18fd0e21843281404f4f1"
+    },
+    "scope": "Actual source ring-based physical radius and centerline arc station plus existing collar blend. Material charts physically follow authored tissue; arbitrary subpixel bark texture and photorealism await actual native optics.",
+    "source_assigned_existing_vertices": 168937
+  },
+  "schema": "anuxeve.rare-tree.r5-rounded-root-metric-bark-actual-stock-proof.v1",
+  "scope": "Actual R4 exact old field and metric chart bytes, new physical root-dependent chart same original index/native material surface. No material graph authored or optics yet; future additive native author required.",
+  "species": "sweetgum"
+}

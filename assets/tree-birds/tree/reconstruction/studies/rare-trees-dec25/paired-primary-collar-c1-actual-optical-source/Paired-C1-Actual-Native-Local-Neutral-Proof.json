@@ -1,0 +1,54 @@
+{
+  "ginkgo": {
+    "actual_full_decoded_sha256": "8afed7bdc821c935636749c52560d952d842446486bf435de5360143f00e3b17",
+    "actual_independent_stock_source_sha256": "ad56f3c2158bdecde0355e251e6246a57cf69cd7cf9f3c89f2f55e4d09ff0601",
+    "actual_master": {
+      "decoded_bytes": 209122130,
+      "encoded_bytes": 64489140,
+      "encoded_sha": "6be4ad2574863d9d95e2609dc051a0331a2d75e9b2253446c3e6c81abfdb61bd",
+      "frames": 262,
+      "readback_sha": "ad56f3c2158bdecde0355e251e6246a57cf69cd7cf9f3c89f2f55e4d09ff0601",
+      "vertices": 529964
+    },
+    "exact_factory_ui_relative_neutral": [
+      {
+        "bytes": 1090,
+        "exact_relative_neutral": true,
+        "field": "dir[1090]",
+        "field_offset": 171624,
+        "sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+        "structure": "FileSelectParams"
+      }
+    ],
+    "host_prefix_hits": 0,
+    "schema": "anuxeve.rare-tree.c1-actual-native-local-neutral-identity.v1",
+    "scope": "Actual exact local native editable fully decoded and factory UI metadata relative. No rewrite, transfer, native launch or visual acceptance.",
+    "species": "ginkgo"
+  },
+  "sweetgum": {
+    "actual_full_decoded_sha256": "53a4f59316e69234925b8debd6806d2529291ee0db8b6586f199948ae71a0bf5",
+    "actual_independent_stock_source_sha256": "03865ee49af69b2bac7a00134ae71a1da375826be4199ce939645435854caf31",
+    "actual_master": {
+      "decoded_bytes": 125218076,
+      "encoded_bytes": 40655795,
+      "encoded_sha": "08c90a2c713842262abe9b0c3c5737002791752a3f46ff966ece31808d679311",
+      "frames": 174,
+      "readback_sha": "03865ee49af69b2bac7a00134ae71a1da375826be4199ce939645435854caf31",
+      "vertices": 290447
+    },
+    "exact_factory_ui_relative_neutral": [
+      {
+        "bytes": 1090,
+        "exact_relative_neutral": true,
+        "field": "dir[1090]",
+        "field_offset": 171624,
+        "sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+        "structure": "FileSelectParams"
+      }
+    ],
+    "host_prefix_hits": 0,
+    "schema": "anuxeve.rare-tree.c1-actual-native-local-neutral-identity.v1",
+    "scope": "Actual exact local native editable fully decoded and factory UI metadata relative. No rewrite, transfer, native launch or visual acceptance.",
+    "species": "sweetgum"
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "actual_earlier_updated_blades": 14,
+  "actual_exact_old_r4_raw_contact_replayed": {
+    "actual_prior_exact_basal_ring_count": 10,
+    "actual_prior_raw_contact_proof_exact": true,
+    "actual_prior_triangles": 3758,
+    "prior_contact": {
+      "contacted_actual_curved_and_wind_envelopes": 392,
+      "covered_adult": 343,
+      "covered_first_key": 0,
+      "near_blades": 6588,
+      "scope": "Conservative actual curved blade envelope plus full original source wind projected contact with real above-grade root triangles across all original structural source keys. Might suppress some blades that would not physically collide; not a continuous 3D swept-volume or native beauty guarantee.",
+      "source_contact_ends_sha256": "f1ecb52ee2108e77d7c2c6cf52051240db8fefe4a5e6186f91e96297d406c946",
+      "source_contact_samples": [
+        {
+          "age": 0.0,
+          "covered_actual_curved_and_wind_envelopes": 0
+        },
+        {
+          "age": 0.019,
+          "covered_actual_curved_and_wind_envelopes": 0
+        },
+        {
+          "age": 0.038,
+          "covered_actual_curved_and_wind_envelopes": 0
+        },
+        {
+          "age": 0.0605,
+          "covered_actual_curved_and_wind_envelopes": 0
+        },
+        {
+          "age": 0.083,
+          "covered_actual_curved_and_wind_envelopes": 0
+        },
+        {
+          "age": 0.10650000000000001,
+          "covered_actual_curved_and_wind_envelopes": 0
+        },
+        {
+          "age": 0.13,
+          "covered_actual_curved_and_wind_envelopes": 0
+        },
+        {
+          "age": 0.155,
+          "covered_actual_curved_and_wind_envelopes": 0
+        },
+        {
+          "age": 0.18,
+          "covered_actual_curved_and_wind_envelopes": 0
+        },
+        {
+          "age": 0.208,
+          "covered_actual_curved_and_wind_envelopes": 0
+        },
+        {
+          "age": 0.236,
+          "covered_actual_curved_and_wind_envelopes": 0
+        },
+        {
+          "age": 0.263,
+          "covered_actual_curved_and_wind_envelopes": 3
+        },
+        {
+          "age": 0.29,
+          "covered_actual_curved_and_wind_envelopes": 2
+        },
+        {
+          "age": 0.3175,
+          "covered_actual_curved_and_wind_envelopes": 7
+        },
+        {
+          "age": 0.345,
+          "covered_actual_curved_and_wind_envelopes": 11
+        },
+        {
+          "age": 0.3745,
+          "covered_actual_curved_and_wind_envelopes": 14
+        },
+        {
+          "age": 0.404,
+          "covered_actual_curved_and_wind_envelopes": 18
+        },
+        {
+          "age": 0.43200000000000005,
+          "covered_actual_curved_and_wind_envelopes": 25
+        },
+        {
+          "age": 0.46,
+          "covered_actual_curved_and_wind_envelopes": 31
+        },
+        {
+          "age": 0.488,
+          "covered_actual_curved_and_wind_envelopes": 40
+        },
+        {
+          "age": 0.516,
+          "covered_actual_curved_and_wind_envelopes": 55
+        },
+        {
+          "age": 0.546,
+          "covered_actual_curved_and_wind_envelopes": 66
+        },
+        {
+          "age": 0.576,
+          "covered_actual_curved_and_wind_envelopes": 82
+        },
+        {
+          "age": 0.6054999999999999,
+          "covered_actual_curved_and_wind_envelopes": 98
+        },
+        {
+          "age": 0.635,
+          "covered_actual_curved_and_wind_envelopes": 124
+        },
+        {
+          "age": 0.663,
+          "covered_actual_curved_and_wind_envelopes": 146
+        },
+        {
+          "age": 0.691,
+          "covered_actual_curved_and_wind_envelopes": 173
+        },
+        {
+          "age": 0.7195,
+          "covered_actual_curved_and_wind_envelopes": 193
+        },
+        {
+          "age": 0.748,
+          "covered_actual_curved_and_wind_envelopes": 209
+        },
+        {
+          "age": 0.7775000000000001,
+          "covered_actual_curved_and_wind_envelopes": 229
+        },
+        {
+          "age": 0.807,
+          "covered_actual_curved_and_wind_envelopes": 268
+        },
+        {
+          "age": 0.8335,
+          "covered_actual_curved_and_wind_envelopes": 277
+        },
+        {
+          "age": 0.86,
+          "covered_actual_curved_and_wind_envelopes": 296
+        },
+        {
+          "age": 0.883,
+          "covered_actual_curved_and_wind_envelopes": 297
+        },
+        {
+          "age": 0.906,
+          "covered_actual_curved_and_wind_envelopes": 308
+        },
+        {
+          "age": 0.9305,
+          "covered_actual_curved_and_wind_envelopes": 308
+        },
+        {
+          "age": 0.955,
+          "covered_actual_curved_and_wind_envelopes": 338
+        },
+        {
+          "age": 0.9775,
+          "covered_actual_curved_and_wind_envelopes": 341
+        },
+        {
+          "age": 1.0,
+          "covered_actual_curved_and_wind_envelopes": 343
+        }
+      ],
+      "source_envelope_sha256": "7f1e12f2030c1d8931e2c7337be0c329d8632e1f18f5904e250cbba3895af745",
+      "withdraw_before_first_sampled_contact": true
+    }
+  },
+  "actual_native_changed_grass_fade_vertices": 308,
+  "actual_new_rounded_root_source_contact": {
+    "contacted_actual_curved_and_wind_envelopes": 361,
+    "covered_adult": 311,
+    "covered_first_key": 0,
+    "near_blades": 6588,
+    "scope": "Conservative actual curved blade envelope plus full original source wind projected contact with real above-grade root triangles across all original structural source keys. Might suppress some blades that would not physically collide; not a continuous 3D swept-volume or native beauty guarantee.",
+    "source_contact_ends_sha256": "ccc598a85084a722bf94a55aa043e3c837e293c3177fce7b419a210435bfd7d3",
+    "source_contact_samples": [
+      {
+        "age": 0.0,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.019,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.038,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.0605,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.083,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.10650000000000001,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.13,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.155,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.18,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.208,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.236,
+        "covered_actual_curved_and_wind_envelopes": 0
+      },
+      {
+        "age": 0.263,
+        "covered_actual_curved_and_wind_envelopes": 3
+      },
+      {
+        "age": 0.29,
+        "covered_actual_curved_and_wind_envelopes": 2
+      },
+      {
+        "age": 0.3175,
+        "covered_actual_curved_and_wind_envelopes": 7
+      },
+      {
+        "age": 0.345,
+        "covered_actual_curved_and_wind_envelopes": 11
+      },
+      {
+        "age": 0.3745,
+        "covered_actual_curved_and_wind_envelopes": 14
+      },
+      {
+        "age": 0.404,
+        "covered_actual_curved_and_wind_envelopes": 18
+      },
+      {
+        "age": 0.43200000000000005,
+        "covered_actual_curved_and_wind_envelopes": 25
+      },
+      {
+        "age": 0.46,
+        "covered_actual_curved_and_wind_envelopes": 31
+      },
+      {
+        "age": 0.488,
+        "covered_actual_curved_and_wind_envelopes": 40
+      },
+      {
+        "age": 0.516,
+        "covered_actual_curved_and_wind_envelopes": 55
+      },
+      {
+        "age": 0.546,
+        "covered_actual_curved_and_wind_envelopes": 66
+      },
+      {
+        "age": 0.576,
+        "covered_actual_curved_and_wind_envelopes": 82
+      },
+      {
+        "age": 0.6054999999999999,
+        "covered_actual_curved_and_wind_envelopes": 98
+      },
+      {
+        "age": 0.635,
+        "covered_actual_curved_and_wind_envelopes": 124
+      },
+      {
+        "age": 0.663,
+        "covered_actual_curved_and_wind_envelopes": 146
+      },
+      {
+        "age": 0.691,
+        "covered_actual_curved_and_wind_envelopes": 173
+      },
+      {
+        "age": 0.7195,
+        "covered_actual_curved_and_wind_envelopes": 193
+      },
+      {
+        "age": 0.748,
+        "covered_actual_curved_and_wind_envelopes": 196
+      },
+      {
+        "age": 0.7775000000000001,
+        "covered_actual_curved_and_wind_envelopes": 218
+      },
+      {
+        "age": 0.807,
+        "covered_actual_curved_and_wind_envelopes": 254
+      },
+      {
+        "age": 0.8335,
+        "covered_actual_curved_and_wind_envelopes": 266
+      },
+      {
+        "age": 0.86,
+        "covered_actual_curved_and_wind_envelopes": 281
+      },
+      {
+        "age": 0.883,
+        "covered_actual_curved_and_wind_envelopes": 283
+      },
+      {
+        "age": 0.906,
+        "covered_actual_curved_and_wind_envelopes": 291
+      },
+      {
+        "age": 0.9305,
+        "covered_actual_curved_and_wind_envelopes": 296
+      },
+      {
+        "age": 0.955,
+        "covered_actual_curved_and_wind_envelopes": 307
+      },
+      {
+        "age": 0.9775,
+        "covered_actual_curved_and_wind_envelopes": 310
+      },
+      {
+        "age": 1.0,
+        "covered_actual_curved_and_wind_envelopes": 311
+      }
+    ],
+    "source_envelope_sha256": "7f1e12f2030c1d8931e2c7337be0c329d8632e1f18f5904e250cbba3895af745",
+    "withdraw_before_first_sampled_contact": true
+  },
+  "actual_old_native_mesh_witness": {
+    "exact_old_far_vertices": 47335,
+    "exact_old_far_vertices_sha256": "b9358f60f4f944d54ec3a444765acb97b7b15ffee62418c718db245b8440a9f3",
+    "face_sizes_sha256": "f1a9fab3a00d4957a68337b6cd2674520d46ed8a1d53214c7319dfd67362f1d5",
+    "faces": 111166,
+    "faces_flat_sha256": "4372a9a621ae1f2513e07a3c39895c331ea6dbf353f530edd20888b1e0139bf0",
+    "fade_sha256": "c4152bd84ee397d971467b3fba502c3f0f4decd170b838737c877be8c093fc03",
+    "near_sha256": "f71b4b5250ab3a258e1232a77ec2a63f7b23f1c5d1c7f8ee2723228ac7f02dd3",
+    "origin_sha256": "c662d32d1ddaa76850d16fba242371e40f2167f9a652386eb9a27d1f36498497",
+    "roles_sha256": "9413206ae8e946a4fbfa6fb18cec27020955ce520745d62c8be50d42d3eb42cf",
+    "smooth_sha256": "644f6a692e6510eeb8220285c816b8a920e1760faa3aa0647bb41418383fbe4e",
+    "vertices": 192271,
+    "vertices_sha256": "2e7f3d4822df571a405ded227c52d374a00051360a16fb3ed82aaf986819a8c8"
+  },
+  "actual_r4_parent_master_sha256": "013fe0820ab4f9345fb704efdef22e08112a0ded44fa879e18a6c00f77a04a79",
+  "actual_r4_parent_stock_readback_sha256": "220a348f99df861e19a797348a33614a9218ec67e4de0a2ba4b10a284e2ec5c4",
+  "actual_r5_source_geometry_proof_sha256": "f488e5c13203fee852c0ca93ff9f667d4deee608661b197d87498698cf6ca08a",
+  "all_old_rooted_grass_coordinates_origins_faces_roles_and_far_exact": true,
+  "earlier_actual_blade_contact_records": [
+    [
+      529,
+      2,
+      0.883,
+      0.7775000000000001
+    ],
+    [
+      538,
+      0,
+      0.8335,
+      0.807
+    ],
+    [
+      10000,
+      2,
+      2.0,
+      0.8335
+    ],
+    [
+      10392,
+      2,
+      0.7775000000000001,
+      0.748
+    ],
+    [
+      10448,
+      1,
+      0.86,
+      0.8335
+    ],
+    [
+      10448,
+      3,
+      0.883,
+      0.86
+    ],
+    [
+      10448,
+      4,
+      0.86,
+      0.8335
+    ],
+    [
+      10665,
+      4,
+      2.0,
+      0.883
+    ],
+    [
+      10731,
+      1,
+      0.9305,
+      0.906
+    ],
+    [
+      10731,
+      2,
+      2.0,
+      0.9305
+    ],
+    [
+      10731,
+      4,
+      2.0,
+      0.906
+    ],
+    [
+      10794,
+      4,
+      0.7775000000000001,
+      0.748
+    ],
+    [
+      10804,
+      1,
+      2.0,
+      0.9305
+    ],
+    [
+      10804,
+      2,
+      2.0,
+      0.9305
+    ]
+  ],
+  "future_full_source_contact_end_sha256": "0d111477361b92444312e910c7a8876cf211ab2a65abc617d34bb67fc5d6c29f",
+  "future_native_mesh_witness": {
+    "exact_old_far_vertices": 47335,
+    "exact_old_far_vertices_sha256": "b9358f60f4f944d54ec3a444765acb97b7b15ffee62418c718db245b8440a9f3",
+    "face_sizes_sha256": "f1a9fab3a00d4957a68337b6cd2674520d46ed8a1d53214c7319dfd67362f1d5",
+    "faces": 111166,
+    "faces_flat_sha256": "4372a9a621ae1f2513e07a3c39895c331ea6dbf353f530edd20888b1e0139bf0",
+    "fade_sha256": "f78d52522a2214c2430ceb394f03cbc43810d3d07e8eb31e1596f2fc894b0284",
+    "near_sha256": "f71b4b5250ab3a258e1232a77ec2a63f7b23f1c5d1c7f8ee2723228ac7f02dd3",
+    "origin_sha256": "c662d32d1ddaa76850d16fba242371e40f2167f9a652386eb9a27d1f36498497",
+    "roles_sha256": "9413206ae8e946a4fbfa6fb18cec27020955ce520745d62c8be50d42d3eb42cf",
+    "smooth_sha256": "644f6a692e6510eeb8220285c816b8a920e1760faa3aa0647bb41418383fbe4e",
+    "vertices": 192271,
+    "vertices_sha256": "2e7f3d4822df571a405ded227c52d374a00051360a16fb3ed82aaf986819a8c8"
+  },
+  "schema": "anuxeve.rare-tree.r5-rounded-root-existing-turf-contact-proof.v1",
+  "scope": "Actual older original R4 fine grass complete same physical source geometry, earlier contact with actual R5 root triangles projected conservative wind envelope only. All native prior blade IDs, positions, donor roles/clock graph and earlier fade protected. Finite source samples, no native evaluated visibility or art guarantee.",
+  "species": "sweetgum"
+}

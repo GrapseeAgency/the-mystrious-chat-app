@@ -1,0 +1,38 @@
+{
+  "scope": "Actual pure execution of pinned candidate native renderer focal source calculation against exact retained original archive and patch receipts. No Blender execution, native candidate, visual or full-age check claim.",
+  "candidate_native_renderer_sha256": "1e8cd13b527c84d2537e6ffc59769d904e148ad6be907aa152f71cda44919681",
+  "actual_species_source_focal_replays": [
+    {
+      "species_slug": "jac",
+      "source_native_frame": 474,
+      "actual_fixed_macro_plan_sha256": "71123066439ed7feff760e8b02e59beacee8ec1bbab924215f737836b805a56b",
+      "actual_replayed_scope_source_trunk_payloads": {
+        "root": {
+          "full_key_sha256": "fd0182a7bc3165d28580d41e5468b2a019e7cd178d2f8e3b31d2789f559dad03",
+          "lowest_three_ring_float32_sha256": "e63094a89d45c4555b9d24912093d0e5d0092e7e368f9f568c1aa21cc5dc6e4f"
+        },
+        "combined": {
+          "full_key_sha256": "e8d4f3b1a2ef294531f06640aec0c6a45fb4171e9d9705fb87ba1aee05adc268",
+          "lowest_three_ring_float32_sha256": "e63094a89d45c4555b9d24912093d0e5d0092e7e368f9f568c1aa21cc5dc6e4f"
+        }
+      },
+      "actual_first_three_basal_rings_equal_by_scope": true
+    },
+    {
+      "species_slug": "silk",
+      "source_native_frame": 738,
+      "actual_fixed_macro_plan_sha256": "41d124ca8d379e390785a1af12c752af7b4e3ae5e4ed9cc26daedbdaeb6fb5f9",
+      "actual_replayed_scope_source_trunk_payloads": {
+        "root": {
+          "full_key_sha256": "687291dc6e53826319f976fef6c81ca396f8e075a5dcb462569a7809c91e6c21",
+          "lowest_three_ring_float32_sha256": "e65c65328fa475a4f9f2e4f2335ca6c39308bdd2a68257c13e217057fabf0a3f"
+        },
+        "combined": {
+          "full_key_sha256": "d2745dbc975d1bf86151e268f8622c94d385294916ed875c96818db7f03d4690",
+          "lowest_three_ring_float32_sha256": "e65c65328fa475a4f9f2e4f2335ca6c39308bdd2a68257c13e217057fabf0a3f"
+        }
+      },
+      "actual_first_three_basal_rings_equal_by_scope": true
+    }
+  ]
+}

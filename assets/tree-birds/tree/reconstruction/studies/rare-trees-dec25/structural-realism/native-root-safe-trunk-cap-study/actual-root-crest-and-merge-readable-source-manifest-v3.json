@@ -1,0 +1,223 @@
+{
+  "scope": "Actual source-ground root crest and merged-source compatibility checkpoint. Existing caps, lower root arc, XY, distal tips, terrain and old clocks kept. Gradual source root crest visible at maturity; actual focal and six noncontiguous developmental landmarks pass. Individual complete integer source proof and native visual acceptance still pending.",
+  "base": "structural-realism/native-root-safe-trunk-cap-study",
+  "files": [
+    {
+      "path": "actual_root_exterior_crest_and_parent_seat.py",
+      "bytes": 4585,
+      "sha256": "170ffa59be6c1d0de0adea77851299ece8ed344ace4f4da5f6708aa353ba4158"
+    },
+    {
+      "path": "actual_root_crest_relief_focal_candidate.py",
+      "bytes": 8732,
+      "sha256": "b43028c0bd87759626a0ea87ff7823e6dac46e0c18eb40a1b49d51cd18b7f897"
+    },
+    {
+      "path": "plan_verify_actual_root_crest_relief.py",
+      "bytes": 16881,
+      "sha256": "b8e830057cb6235a9908061b497b4909d97a26de6a225be07560d78c0bfc1e2e"
+    },
+    {
+      "path": "plan_verify_actual_root_crest_relief_v2.py",
+      "bytes": 17139,
+      "sha256": "f81e35943e8b5ea48c8a3f4dd848ceede235324040425160db70deef3d467fde"
+    },
+    {
+      "path": "no_network_root_crest_relief_v2_pure_exec.py",
+      "bytes": 3864,
+      "sha256": "21fda3624d8930a42e1336c9c5b1c2964f96af973a76b1e2426dc3ae5882f6e6"
+    },
+    {
+      "path": "run_root_crest_relief_v2_pure_chunk_guarded.sh",
+      "bytes": 3932,
+      "sha256": "1d2e87e39fe5f9989573569e4a9e3c4c5a7b905ed3e9faefd96535a4fd9cb2e1"
+    },
+    {
+      "path": "actual_root_and_upper_cambium_source_merge_witness.py",
+      "bytes": 8362,
+      "sha256": "3395d9c4f561dec0f98a9952cc18ba9fdea0ae3dcef9ddc70332e7a330645628"
+    },
+    {
+      "path": "actual-root-exterior-crest-attempt1/jac-actual-root-exterior-crest.json",
+      "bytes": 25300,
+      "sha256": "706e481cad02a3ef42e5cc1324fff6c4b4b5ddff4052a71dc7d44dff959d9f9d"
+    },
+    {
+      "path": "actual-root-crest-relief-focal-attempt1/jac-root-crest-relief-focal.json",
+      "bytes": 6191,
+      "sha256": "24788899bf6a483c476ac22b75d58f5acbc40b8848f390545a421c033c155ab0"
+    },
+    {
+      "path": "root-crest-readable-plan-and-focal-attempt1/jac-readable-root-crest-plan.json",
+      "bytes": 325393,
+      "sha256": "e02234e087a05964a55f2719177df4ed0cb17fac7f226b376dcdcd6a349ebe12"
+    },
+    {
+      "path": "root-crest-readable-plan-and-focal-attempt1/jac-actual-root-crest-focal-source-proof.json",
+      "bytes": 1633,
+      "sha256": "1a9e085f1e57a4c1817d8e0ed48c18f81f028285813574c5622633d7a12cc01f"
+    },
+    {
+      "path": "root-crest-landmarks-v2-attempt1/jac-actual-root-crest-landmarks.json",
+      "bytes": 3077,
+      "sha256": "3895040422e9752f269cd2061f9bedd18d77b2d2545531912cd311cb68e452d7"
+    },
+    {
+      "path": "actual-root-upper-merge-witness-attempt1/jac-root-upper-merge-witness.json",
+      "bytes": 9315,
+      "sha256": "fd89923a57ace1b31d5342fe3ec3f5cf848652a3696eced9f98ff2484bc35ff2"
+    },
+    {
+      "path": "actual-root-exterior-crest-attempt1/silk-actual-root-exterior-crest.json",
+      "bytes": 25280,
+      "sha256": "ccab5d81ef323ae2e9ec7a7eff4d85186023ec5da181a2c8300774299c1dc1f7"
+    },
+    {
+      "path": "actual-root-crest-relief-focal-attempt1/silk-root-crest-relief-focal.json",
+      "bytes": 5712,
+      "sha256": "c8d4ff9e0cfcf6cbd388c88487594f7694de3a422cc207ff881a2bf7219c9853"
+    },
+    {
+      "path": "root-crest-readable-plan-and-focal-attempt1/silk-readable-root-crest-plan.json",
+      "bytes": 142196,
+      "sha256": "24eeae0c229847292e5eef43884bf573738c32e304f685b6efb76641df5cd1fc"
+    },
+    {
+      "path": "root-crest-readable-plan-and-focal-attempt1/silk-actual-root-crest-focal-source-proof.json",
+      "bytes": 1632,
+      "sha256": "c7e56b538a27217b8d9c59882f3505ee6e49e15a7a3848878ef13ea9b610131f"
+    },
+    {
+      "path": "root-crest-landmarks-v2-attempt1/silk-actual-root-crest-landmarks.json",
+      "bytes": 3073,
+      "sha256": "cc3ba846d7befe5f861fc9a262b027b2939a6e026705c53815165d9c9f39f15a"
+    },
+    {
+      "path": "actual-root-upper-merge-witness-attempt1/silk-root-upper-merge-witness.json",
+      "bytes": 8776,
+      "sha256": "5f499262150580a7a0c8649745cbd5098be4adcf8208407b365725f79dbae2ef"
+    },
+    {
+      "path": "seal_actual_root_upper_integer_proof.py",
+      "bytes": 6289,
+      "sha256": "685c935670a9bbcdc26f02af3664eacc39f1b3aab1712d9f7dff7592eb0c6156"
+    },
+    {
+      "path": "author_native_root_crest_and_optional_upper_cambium.py",
+      "bytes": 13694,
+      "sha256": "d7ed2145e8e5e9a8787191021c929d61a7e68bc488b4368852be1e21dfe54bdc"
+    },
+    {
+      "path": "author_native_root_crest_and_optional_upper_cambium_guarded_slot.sh",
+      "bytes": 7937,
+      "sha256": "c883a88297728e7a0291b95ff59ab6aa1224a3ef1816f691d4bc3ebd80d17a66"
+    },
+    {
+      "path": "verify_native_root_crest_and_optional_upper_stock.py",
+      "bytes": 14532,
+      "sha256": "aec360693faaa2c0f8be2ce2b6ad8204cc58726307ddb145a52f7e2361cd198b"
+    },
+    {
+      "path": "reopen_native_root_crest_and_optional_upper_guarded_slot.sh",
+      "bytes": 4288,
+      "sha256": "2bdfd6030c1fb9b7ee0e80cc0be385998cd593964002528d8ce091ca9ae158f0"
+    },
+    {
+      "path": "actual_root_crest_fixed_macro_camera_plan.py",
+      "bytes": 6490,
+      "sha256": "a1e11efbd689faa03ed53c85437a55eb9f10b746a9cb5a2ec1e3af2b86b34879"
+    },
+    {
+      "path": "actual-root-crest-macro-plan-attempt1/jac-fixed-root-crest-macro-camera-plan.json",
+      "bytes": 5253,
+      "sha256": "71123066439ed7feff760e8b02e59beacee8ec1bbab924215f737836b805a56b"
+    },
+    {
+      "path": "actual-root-crest-macro-plan-attempt1/silk-fixed-root-crest-macro-camera-plan.json",
+      "bytes": 5256,
+      "sha256": "41d124ca8d379e390785a1af12c752af7b4e3ae5e4ed9cc26daedbdaeb6fb5f9"
+    },
+    {
+      "path": "render_actual_original_root_crest_macro.py",
+      "bytes": 9816,
+      "sha256": "f47849c7185785eb875fff7c690bedde6ed12c5cc953bb1f4d60798dc811ff12"
+    },
+    {
+      "path": "render_actual_original_root_crest_macro_guarded_slot.sh",
+      "bytes": 5109,
+      "sha256": "453ac35ae2c409ff94329ab21762ff79253d10e135986b3a79ed68f4cdd24199"
+    },
+    {
+      "path": "seal_actual_original_root_crest_macro_strict.py",
+      "bytes": 4427,
+      "sha256": "6bd60c23b12432486d93fd195eac842e84bb88d35ff679129132a0530eac7c48"
+    }
+  ],
+  "actual_root_foot_patch_jac": "4c8434924f4d1454cb07a6a4397977409e20769fde0c13193e9a03460b26904c",
+  "actual_root_foot_patch_silk": "36c5e079065a2695d994eead7e4304e27678f7a8324716fe535c548a91bfb666",
+  "actual_original_mature_eligible_exterior_root_vertices": {
+    "jac": 13,
+    "silk": 0
+  },
+  "actual_candidate_mature_eligible_exterior_root_vertices": {
+    "jac": 29,
+    "silk": 6
+  },
+  "exact_current_root_plans": {
+    "jac": "e02234e087a05964a55f2719177df4ed0cb17fac7f226b376dcdcd6a349ebe12",
+    "silk": "24eeae0c229847292e5eef43884bf573738c32e304f685b6efb76641df5cd1fc"
+  },
+  "future_complete_source_chunks": [
+    [
+      221,
+      283
+    ],
+    [
+      284,
+      346
+    ],
+    [
+      347,
+      409
+    ],
+    [
+      410,
+      472
+    ],
+    [
+      473,
+      535
+    ],
+    [
+      536,
+      598
+    ],
+    [
+      599,
+      661
+    ],
+    [
+      662,
+      724
+    ],
+    [
+      725,
+      787
+    ],
+    [
+      788,
+      840
+    ]
+  ],
+  "required_existing_source_dependencies": [
+    "prior exact original V33 and V42 masters and independently verified native source author receipts",
+    "actual original corrected native wood ring/owner transform archives",
+    "actual relative soil shape key pressure source receipts",
+    "native upper V5 source plans and exact native topology",
+    "exact original root-foot source patch and all 840 preliminary foot proof"
+  ],
+  "future_root_native_only": "After actual full age geometry/collision acceptance root can author candidate root-foot plus crest independently or combine with V5 upper once its full proof passes. No earlier master, source, reference optics or release overwritten. No native result yet.",
+  "additive_manifest_note": "Future exact author and complete-source consolidator added, no actual native result or full-age collision completion. Root-only native slot must bind actual complete 620-date source proof and root+upper scope additionally actual complete 502-date proof and exact merge witness.",
+  "exact_future_root_author_source_order": "Complete actual root and optional upper chunks, independently consolidate into verified-root-crest-source-input/<slug>-<root|combined>-full-integer-proof.json, root reviews exact SHA and native parent, use one guarded author slot. Independent native readback and rendering required; source input guard will deny incomplete proofs.",
+  "independent_future_native_stock_and_visual_gate": "After actual successful candidate author, independently reopen all wood key payloads, same topology/owner/soil/camera lineage under original native guard. The fixed macro original baseline can be separately rendered on the actual stock-verified source, native evaluated root geometry and nine local bed rays checked, strict RGB derivative only. No future candidate result or image is claimed."
+}
