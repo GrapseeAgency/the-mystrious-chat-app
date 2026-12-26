@@ -1,0 +1,74 @@
+{
+  "scope": "Root-coordinated stock mathutils exact-coordinate recovery preflight, no native scene opening/edit/save/render. Actual frozen prior original V1 and Jac V2/Silk V3.1 mathematical artist wood source AST and per-axis original SHA witnesses; coordinate probe 18 actual axes per species before all-coordinate archive. No native launch, no exact old archive reconstructed yet. Independent pure kernel gate for complete corrected-coordinate reconstruction included. Old native master not reconstructed; any mismatch held without bypass.",
+  "source_commit": "feec6fed69040ee585a6f072eb1e638821e55fb1",
+  "actual_readable_preflight_passed": true,
+  "exact_fixed_base_author": [
+    "author_native_tree.py",
+    "7fa6aea85a77d03c1e3a31a2ee1fb62489fa7381c3a58ddd4e65281a4c747837"
+  ],
+  "source_pins": {
+    "jac": {
+      "recipe": [
+        "cerrado-jacaranda-study/v2-additive-source/existing_jacaranda_axis_recipe.py",
+        "299ade3512f8feb4ea442fdfa70622acfec783b91bcda327a5cebd273f2834f5"
+      ],
+      "adapt": [
+        "cerrado-jacaranda-study/v2-additive-source/author_jacaranda_dry_crown_v2_reviewed.py",
+        "ba9a30cdb3608ae7326e04d6a557226fe68ada3536e5058cc2b485ca0994a5f2"
+      ],
+      "author": [
+        "cerrado-jacaranda-study/v2-publish-source/cerrado-jacaranda-native-v2-dry-living-crown.author.json",
+        "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3"
+      ],
+      "receipt": [
+        "structural-realism/persian-jacaranda-reviewed-v4-v3/jacaranda-v3-offline-precompute-attempt1/structural-precompute-receipt.json",
+        "a6bc4f3fa039b6a07222d037288b82edcb20cbf16b9f4e4ffca3c9ed9a74acf9"
+      ],
+      "old_count": 593,
+      "total_axes": 802,
+      "total_keys": 31427,
+      "expected_ring_archive": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849"
+    },
+    "silk": {
+      "recipe": [
+        "persian-silk-tree/v3-1-fruit-binding-source/existing_axis_recipe.py",
+        "0999c0eec3a67692f1c2524d82e8e902e8b95a735484e32b2dd68ec3cfb2ea81"
+      ],
+      "adapt": [
+        "persian-silk-tree/v3-1-fruit-binding-source/author_living_crown_v3_1.py",
+        "6f0d0302f57f6b675b2390539594602a06234c1c8ab4dc1799d83aae2e8b034d"
+      ],
+      "author": [
+        "persian-silk-tree/v3-1-publish-source/persian-silk-tree-native-v3-1-living-crown.author.json",
+        "cdfaf6f0f9ad16931fbb8b7934738618f596e28d642c6d51a2ea48b3c2204583"
+      ],
+      "receipt": [
+        "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/structural-precompute-receipt.json",
+        "820a36b788efb42574314b1ffb2bdcd46238b3643cdbbfa0e1be98dd165842b4"
+      ],
+      "old_count": 461,
+      "total_axes": 576,
+      "total_keys": 22731,
+      "expected_ring_archive": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a"
+    }
+  },
+  "source_members": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/reconstruct_archived_prior_wood_key_coordinates_v1.py",
+      "sha256": "0bc1d5b3a13d8c5d160ed79b48a1edb6f841e25937f9e39c21791dc163c82635",
+      "bytes": 12954
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/reconstruct_corrected_ring_archive_from_exact_values_v1.py",
+      "sha256": "1d7751f88891b7eb28837e1f127ddded0356b87f17bb4a1a56dc3feb3d2a66e9",
+      "bytes": 5189
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_stock_mathutils_coordinate_probe_guarded_v1.sh",
+      "sha256": "02f1dc7a0ef331f4db10a79f4a4b4e934cbc62cc6fd50e8dbd9b0d311c359e00",
+      "bytes": 2297
+    }
+  ],
+  "scope_of_future_root_guard": "explicit native executable stock mathutils, 90+6s, 1 thread and no_network guard same 7GiB/seccomp, root sole lock",
+  "native_or_archive_recovery_not_run": true
+}
