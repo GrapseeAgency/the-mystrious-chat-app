@@ -1,0 +1,579 @@
+{
+  "actualOriginalSourceFourDonorProof": {
+    "0": {
+      "allOriginalMidRingRadiusesAndSectionOrientationsRetainedWithinM": 3.7252902932577436e-10,
+      "baseAndTipRingsByteExact": true,
+      "correctedPetioleInteriorFacePlaneMarginsM": [
+        0.00254263974012632,
+        0.0023705728360833792,
+        0.0021985054536482053,
+        0.002026438107184784,
+        0.0018543711416122996,
+        0.001613016334265964,
+        0.0012972629583607436,
+        0.000981508950097052,
+        0.0006657562065503046,
+        0.00035000219828661486
+      ],
+      "correctedTwigSHA256": "fbdc85f969d25f952949f59fa41e63c83c33d0179d208024714db7ead7bdbe35",
+      "maximumActualMidRingDisplacementM": 0.010374293787980573,
+      "originalActualNativeFoldedSHA256": "e0c586b87582a1d01cfba997433dfc364bc7832ebe6bc4b190f410d9418706fc",
+      "originalActualNativeFullBasisSHA256": "412e39f4fb3fd57286a14d93c60f4a56925a00f91f11851ca066a3256e8e039a",
+      "originalCurvatureFractionRetained": 0.05793142318725586,
+      "originalFullNativeBladeBasisAndFoldedSubsetsPreserveExactSHA256": [
+        {
+          "alternate": "74b7aa740627bdf2f5a4d0f335b924c83544cd6290f458569c5bc55e3886ea4e",
+          "basis": "7231b72985ba27a2fbe31a98313b9ea07e1f0a7a3efd526c84b6aeaac078dfd4",
+          "j": 0
+        },
+        {
+          "alternate": "fc83f22f6f044d8794681b6484828bfdc5f5c01b01bd25348a65fdf71dc8710e",
+          "basis": "c50a35301cb59395cbf843b2b1d6e845ab1a4ad52199e1853b7c045a8043662c",
+          "j": 1
+        },
+        {
+          "alternate": "4f810131c1393939a59bc66280b08749536a6ba23040dc3bbfadf26769c93bc1",
+          "basis": "2bfb8416a83b64e239e66cf0a1105b615d217cd41853f516a7a7a2f0687fc41e",
+          "j": 2
+        },
+        {
+          "alternate": "2593526b510a68678d60faa3e24bf5d10b0b84fa486544ba2ba7b69d16e65f6e",
+          "basis": "0108b0bf58f62ac4608a6053fdcee9d8789a6ba6978953e8aaf2aedbaceddea4",
+          "j": 3
+        },
+        {
+          "alternate": "0839fbc044eb2c65d1c78090f70e5ca863177a6cdf1b5983c25b7c078e4950c2",
+          "basis": "77ba81470355bf9e535ebe607f312c41d8687116385edf856b8643203666903d",
+          "j": 4
+        },
+        {
+          "alternate": "2dab17b62edd4b6eb395c7803f5dc513a9263bf517c0202c375dd8ecd2a8f5fc",
+          "basis": "6f9b1bb8329e2da6b6a896b2e13decf54dcdaf0e1ddb42c0f42cfde71eb8b8b5",
+          "j": 5
+        },
+        {
+          "alternate": "6e05e0a13a813075b725c704835d8e71431ac9bafc6c4632e9e238391376ed85",
+          "basis": "2e604e1bf0e2ffeb4442eacabcfb5c650902b0208a6dcb651e28d0bd1569a6ae",
+          "j": 6
+        },
+        {
+          "alternate": "0f9f2b8300d3d89806d63bce0e9a10bd4806199b5e10787ab391358ff760674b",
+          "basis": "fc76bd526d0c8457ac498c7b492316bab4297fd42897a0b0c5f1455b444a7fff",
+          "j": 7
+        },
+        {
+          "alternate": "2b7d4775e92cf1a587e8912d79fccaa7d793f67d224bc99cf6a6e31bee7a77e4",
+          "basis": "6d584bdfc5845db2c11e59c330cfd2b585ef14ac4db09541b81d6de2f9b4ca6f",
+          "j": 8
+        },
+        {
+          "alternate": "b067c5f7e038f78c71492a0a2a81991bc1f27e0ec7920e57746fed5d8268d03b",
+          "basis": "ee2349a4c8c123683176134b690812b13f8a4ce96a2f011d1d4ea921b7f48676",
+          "j": 9
+        }
+      ],
+      "originalNativeMatchedCoordinateBlocks": [
+        "412e39f4fb3fd57286a14d93c60f4a56925a00f91f11851ca066a3256e8e039a",
+        "e0c586b87582a1d01cfba997433dfc364bc7832ebe6bc4b190f410d9418706fc"
+      ],
+      "originalPetioleInteriorFacePlaneMarginsM": [
+        -0.0026477509391469524,
+        -0.0009271860573029231,
+        0.0007933792940963856,
+        0.0025139445292769115,
+        0.0036064370699349932,
+        0.0033720220986598673,
+        0.0028336016989260397,
+        0.002191405170564955,
+        0.0010108274631290637,
+        -0.0001697512407683205
+      ],
+      "originalPetiolePivotSHA256": "2ff0296fa834c877fd69620f5b826a8cd9b790fabeb3cf9d6b722769e927e402",
+      "originalTwigSHA256": "8ff6388f958f60088970e06bc983782b76cb7dac858102168d5ff5545b7f46ed",
+      "pureSourceExpectedOriginalLerpPivots": [
+        [
+          0.000439546158304438,
+          0.01910078339278698,
+          0.0005496237426996231
+        ],
+        [
+          0.0015665875980630517,
+          0.06807714700698853,
+          0.0019589154981076717
+        ],
+        [
+          0.002693628892302513,
+          0.11705351620912552,
+          0.0033682070206850767
+        ],
+        [
+          0.0038206703029572964,
+          0.1660298854112625,
+          0.004777498543262482
+        ],
+        [
+          0.00494771171361208,
+          0.2150062620639801,
+          0.006186790764331818
+        ],
+        [
+          0.006074753124266863,
+          0.2639826238155365,
+          0.007596081588417292
+        ],
+        [
+          0.007201794534921646,
+          0.3129589855670929,
+          0.00900537334382534
+        ],
+        [
+          0.008328836411237717,
+          0.3619353771209717,
+          0.010414665564894676
+        ],
+        [
+          0.009455877356231213,
+          0.4109117090702057,
+          0.011823956854641438
+        ],
+        [
+          0.010582919232547283,
+          0.4598881006240845,
+          0.013233249075710773
+        ]
+      ]
+    },
+    "1": {
+      "allOriginalMidRingRadiusesAndSectionOrientationsRetainedWithinM": 5.607304411549325e-10,
+      "baseAndTipRingsByteExact": true,
+      "correctedPetioleInteriorFacePlaneMarginsM": [
+        0.0025300135301519755,
+        0.002359121056172761,
+        0.002188228719581498,
+        0.002017336197496507,
+        0.0018464438056763834,
+        0.0016111380253056604,
+        0.0012958542188867444,
+        0.0009805702648049315,
+        0.000665286768719093,
+        0.00035000296995584055
+      ],
+      "correctedTwigSHA256": "6df00d768989470abf4fbaecc2c0a909a3a07966fda20df453b0856d140a6de9",
+      "maximumActualMidRingDisplacementM": 0.016422464013545187,
+      "originalActualNativeFoldedSHA256": "bcecd4bb1a637bfd6d8c69313b9101386cc20303ab5cb0d77591b6961256c9af",
+      "originalActualNativeFullBasisSHA256": "95262df00ea3c92f339fdf1a4fe3c6f2c369144bfb592e60ae8bef69edbf868b",
+      "originalCurvatureFractionRetained": 0.03604865074157715,
+      "originalFullNativeBladeBasisAndFoldedSubsetsPreserveExactSHA256": [
+        {
+          "alternate": "6f0d058da0b2aee24502362d7e736280234ca47595b07b976be3f6b0af093165",
+          "basis": "a84a8e716469cd44030a7d35ab19e5e4352065f15c795c652b4bcf84e47b2731",
+          "j": 0
+        },
+        {
+          "alternate": "ae1af4d3e3e2dfa2c8239942ee4ec67a21ad37644c32f6ff9888ade38e88eb06",
+          "basis": "67e8803a073c602cad693942996ad52767671cd618ab81eec218483a8ae38cf2",
+          "j": 1
+        },
+        {
+          "alternate": "99f0da1d0921eb5fdbab96cec916e9da0ebf61c569736d28a30e6294f66ce672",
+          "basis": "815c3c8170f2b3ed28d040ec28fade33e9f58e02d80d7174443b2e928048324c",
+          "j": 2
+        },
+        {
+          "alternate": "faeb70b297c571f718226239dd6ee81658ee70259b55645c0abb282cf1b456d6",
+          "basis": "8688c893e6020522ffe3d8c6f5a37666861b205460951214c8f888d468290cc5",
+          "j": 3
+        },
+        {
+          "alternate": "31592bb72b06378378cf3448d6375b47cc29af245bd3133d62748c71ba7b70dc",
+          "basis": "a5c7f6e83eeb1c237ce4454e6b8cb4559eb89f7315c0a5d811aff8b1bf740919",
+          "j": 4
+        },
+        {
+          "alternate": "48ec926d959c44f54811b7f2a81d843bb9b70329a53b863105f9f1969be3d7f6",
+          "basis": "47aeccc594dd9cdd5d6b71987ff3006221ca305dc5613c32e41ded9769f2f140",
+          "j": 5
+        },
+        {
+          "alternate": "893dc51250bbb01f6ad8790304eb306fc8f265726969efcfec46c2ca0d69a2a1",
+          "basis": "c50c014df850d2f31ccf0b619fc4368d9b7f2fa88d1b36e9668116f4bf08c3e9",
+          "j": 6
+        },
+        {
+          "alternate": "ebf1eff90ca91da0478457a58ec49078a822a11074031a244fb26875123a058b",
+          "basis": "63147d133fc6aeb8afc8e8db81dc82b2b3435871a6d63cda5a72e149903c2d5d",
+          "j": 7
+        },
+        {
+          "alternate": "84051bba9330878399562a4765ceaeec49885cf71aa4b2f33c4f383df42d59f7",
+          "basis": "6649b711849f7c0f37eb210a232f5385157350868e83d747a91a06b021221460",
+          "j": 8
+        },
+        {
+          "alternate": "680449d9e4b3cea315078e5a52f47b76673f2e4a1ebc221aba86eaaf488c3fc6",
+          "basis": "f5096c11d4bab1fa678a493bc5409bb428145e3e1564b134ebfcd70a5f201508",
+          "j": 9
+        }
+      ],
+      "originalNativeMatchedCoordinateBlocks": [
+        "95262df00ea3c92f339fdf1a4fe3c6f2c369144bfb592e60ae8bef69edbf868b",
+        "bcecd4bb1a637bfd6d8c69313b9101386cc20303ab5cb0d77591b6961256c9af"
+      ],
+      "originalPetioleInteriorFacePlaneMarginsM": [
+        -0.002367783498345094,
+        9.023555235234716e-05,
+        0.00254825430868591,
+        0.0035386248426963057,
+        0.0036080704002190746,
+        0.0032376565274141924,
+        0.0027283808361625774,
+        0.0022191080281667268,
+        0.0017098336110890622,
+        0.00023666483312049721
+      ],
+      "originalPetiolePivotSHA256": "43bd4d93ec5652aa763a88b0bfc5b306c1cb488cfb1b13fe8835e819e4879aeb",
+      "originalTwigSHA256": "2749086fa72e9331876595aa04058606891b6acd480eb37d3242df47b32c958d",
+      "pureSourceExpectedOriginalLerpPivots": [
+        [
+          -0.00021939155703876168,
+          0.01803996041417122,
+          0.0017135654343292117
+        ],
+        [
+          -0.0007819340098649263,
+          0.06429626792669296,
+          0.006107322871685028
+        ],
+        [
+          -0.0013444763608276844,
+          0.110552579164505,
+          0.010501080192625523
+        ],
+        [
+          -0.0019070188282057643,
+          0.15680888295173645,
+          0.014894837513566017
+        ],
+        [
+          -0.002469561295583844,
+          0.2030652016401291,
+          0.019288595765829086
+        ],
+        [
+          -0.0030321036465466022,
+          0.24932149052619934,
+          0.023682352155447006
+        ],
+        [
+          -0.003594646230340004,
+          0.2955778241157532,
+          0.028076110407710075
+        ],
+        [
+          -0.004157188814133406,
+          0.3418341279029846,
+          0.032469868659973145
+        ],
+        [
+          -0.00471973093226552,
+          0.38809043169021606,
+          0.036863625049591064
+        ],
+        [
+          -0.005282273516058922,
+          0.4343467652797699,
+          0.04125738516449928
+        ]
+      ]
+    },
+    "2": {
+      "allOriginalMidRingRadiusesAndSectionOrientationsRetainedWithinM": 7.450580603862722e-10,
+      "baseAndTipRingsByteExact": true,
+      "correctedPetioleInteriorFacePlaneMarginsM": [
+        0.002544426538189154,
+        0.002371055929553747,
+        0.002197685756473026,
+        0.0020243155888782583,
+        0.0018509444836252533,
+        0.0015955669891425809,
+        0.0012841773456559484,
+        0.0009727849104489435,
+        0.0006613915148408131,
+        0.00035000187135417356
+      ],
+      "correctedTwigSHA256": "1f0ff0f0197edb055bfd287fea456243093f65d599b7cd3078c11197d9470e19",
+      "maximumActualMidRingDisplacementM": 0.03225227305781819,
+      "originalActualNativeFoldedSHA256": "6fc6348a2d70630e540868ed12c11e14d11dedfe2f47e30dd3bd9ff2af48593f",
+      "originalActualNativeFullBasisSHA256": "2d7f18e201fba614cd4f2908438f60cee8183bb90a0853b2478e459786cc7ee3",
+      "originalCurvatureFractionRetained": 0.016750454902648926,
+      "originalFullNativeBladeBasisAndFoldedSubsetsPreserveExactSHA256": [
+        {
+          "alternate": "32ce5086eea87480da4f508dad5bae3a2c4021277ead34d99bc42b901911701d",
+          "basis": "e8e7a042b3e867069b855d28a03be85fcfde460a691abfed1d2f915af9cc7a8e",
+          "j": 0
+        },
+        {
+          "alternate": "ddf669e8833dad44b12c6dca8a73267722837ca49690a5dfd800ee983572c2af",
+          "basis": "f00c2cf87f3cb82bb9d478917dad532c943d81f61e658f5a4730c2718b74145a",
+          "j": 1
+        },
+        {
+          "alternate": "440c3d1d407e3ba06db19f77f7c9ccb355b8cd12e414ea3a867245ffc502752e",
+          "basis": "6c799ce4d1fe76effc53a1a283af8d736fe3c0316313131f7f8083d20559dbcb",
+          "j": 2
+        },
+        {
+          "alternate": "ecc7d3eff72d4b8306af9479319f7a930a30d6e705103cb90ff229576fe5b5e8",
+          "basis": "f059794b1633e30eb92b79d6d62d350dfda919bdcec3b1054d22e6a5d71c64a1",
+          "j": 3
+        },
+        {
+          "alternate": "8bbd6930042ba7c22b6c185616ac0fc6c84484ed753ccdfa2be32dbfe7dc5ebf",
+          "basis": "de9273197e92c39f17815ceea961466c4fb0628e5c67c5c7dd98fc41bd8225ee",
+          "j": 4
+        },
+        {
+          "alternate": "10a23e678ac21f3413d9bc664a60c1ff75cb96ee1419985323adfc912ebf5031",
+          "basis": "31c7e48a4f48ac23dc143d509b4b9d73019c7968c41cfeeb7851c7d94c8c28ea",
+          "j": 5
+        },
+        {
+          "alternate": "818f672e233c4a8a96fb2f31755bb1382ae4ca024d888fb80b68e622d56d1eb9",
+          "basis": "67d653e266abd6c76365e8d90a6214ca15fa03f65905b0d96738a4bdd9f1e50e",
+          "j": 6
+        },
+        {
+          "alternate": "4ebe3f456941aca882b320c9753af0d955813fb375024c802dfe8eb8d63f2ca4",
+          "basis": "5610487bcf8e52cf707e29f14e4c63fbbbc8eb5dcb83249f43c5d032e5085203",
+          "j": 7
+        },
+        {
+          "alternate": "6f22cada01291ffe4ae7ca972ad31ee036580bb91b0f98423d1936d0a4da6c5a",
+          "basis": "f9a47967059d2874995c577c0cdfc835cca5b205d668ef8a13e06de6e33d6797",
+          "j": 8
+        },
+        {
+          "alternate": "3d016e85427c32b8182512ad8cd9c868de6552caf3cb70adddf4f35f3ae53343",
+          "basis": "379cb573b2e4283d7ffcc226dd97b1ff9272b11de42faae0319c7e13f0ffa27c",
+          "j": 9
+        }
+      ],
+      "originalNativeMatchedCoordinateBlocks": [
+        "2d7f18e201fba614cd4f2908438f60cee8183bb90a0853b2478e459786cc7ee3",
+        "6fc6348a2d70630e540868ed12c11e14d11dedfe2f47e30dd3bd9ff2af48593f"
+      ],
+      "originalPetioleInteriorFacePlaneMarginsM": [
+        -0.002465748272435057,
+        -0.0002337151668294307,
+        0.001998318119670736,
+        0.004230350963293865,
+        0.0064623849769360805,
+        0.0060842604320599245,
+        0.004571425260427263,
+        0.003058594262260783,
+        0.0015457651437409377,
+        3.2929972108276806e-05
+      ],
+      "originalPetiolePivotSHA256": "f57b966fceb38747b37418af2f229ddf4fd43e57b8c30a98bf2900189494de36",
+      "originalTwigSHA256": "c6875025dba37785b321403599eb5c36e172aa8e6ce5883f9d38e1eb99e01922",
+      "pureSourceExpectedOriginalLerpPivots": [
+        [
+          -0.0015896732220426202,
+          0.015441820956766605,
+          0.0011837513884529471
+        ],
+        [
+          -0.00566575862467289,
+          0.05503623187541962,
+          0.004219010937958956
+        ],
+        [
+          -0.009741843678057194,
+          0.0946306437253952,
+          0.00725427083671093
+        ],
+        [
+          -0.013817928731441498,
+          0.1342250555753708,
+          0.010289530269801617
+        ],
+        [
+          -0.017894014716148376,
+          0.17381946742534637,
+          0.013324790634214878
+        ],
+        [
+          -0.021970098838210106,
+          0.21341386437416077,
+          0.016360050067305565
+        ],
+        [
+          -0.026046184822916985,
+          0.25300830602645874,
+          0.019395310431718826
+        ],
+        [
+          -0.030122270807623863,
+          0.2926027178764343,
+          0.022430570796132088
+        ],
+        [
+          -0.03419835492968559,
+          0.3321970999240875,
+          0.0254658292979002
+        ],
+        [
+          -0.03827444091439247,
+          0.3717915415763855,
+          0.02850108966231346
+        ]
+      ]
+    },
+    "3": {
+      "allOriginalMidRingRadiusesAndSectionOrientationsRetainedWithinM": 1.1175870888446848e-09,
+      "baseAndTipRingsByteExact": true,
+      "correctedPetioleInteriorFacePlaneMarginsM": [
+        0.0025593375158884206,
+        0.0023854561076996662,
+        0.0022115750328093216,
+        0.002037692931764092,
+        0.0018638127171829145,
+        0.0016118826981768412,
+        0.00129641190168963,
+        0.0009809423844620788,
+        0.0006654716972351385,
+        0.0003500009007479238
+      ],
+      "correctedTwigSHA256": "030636eeb4ff94375d346d1c5978f1d417d99a529e5f8d3483c588877642beed",
+      "maximumActualMidRingDisplacementM": 0.01567053102140017,
+      "originalActualNativeFoldedSHA256": "7e2534da2c7466adf829d350da1620304b0f054a113375236cd8e908649ef81a",
+      "originalActualNativeFullBasisSHA256": "cd99497db70c6b8f97b8a9dfad17e615e39ac9605bcf94420bb30e38e69c4060",
+      "originalCurvatureFractionRetained": 0.03865540027618408,
+      "originalFullNativeBladeBasisAndFoldedSubsetsPreserveExactSHA256": [
+        {
+          "alternate": "2b21eff252d97807136f1d20cf365f14b89b2a7878c2d325eeb4e2fbb68f59b9",
+          "basis": "43e06bc42354197202d301c06176005421c9974793e054cf67fe2b9977c94cc0",
+          "j": 0
+        },
+        {
+          "alternate": "5de06551241cf46ee2d6c788030dfbf3b53313258223d088a9ddc100140cbade",
+          "basis": "f1821d3475b6b3d95e58573b81de0a8765d29551671eded666c6371e5124ae56",
+          "j": 1
+        },
+        {
+          "alternate": "bc8a7e1c1a38e420d86478bf647d3b71a4202645ddf7ab95b32a89c49677eccf",
+          "basis": "f336fa608422c9d0f4289aa5653802f5f62cc3e8b8af4d7ab206a752101e9ad1",
+          "j": 2
+        },
+        {
+          "alternate": "968e1833e13b1674a97f88983aa8d3a02b746185365a6f30ab61eb56e2571dee",
+          "basis": "8cebb13dd9ca45920eaea0dc0673143520425fe125138cc3e479d523de51ffed",
+          "j": 3
+        },
+        {
+          "alternate": "ded432a6d0429163943223465efdc1117ecf81bd4c47809e5385da87412670ba",
+          "basis": "59b80708ac3b09dd391be070a46cb19fa16692fe0dde79f84af99fadbb4b4e32",
+          "j": 4
+        },
+        {
+          "alternate": "bf5cef9d0ddabcbbbe57de9fdfe5e4c0216e192b4b70166e651c51c9f5ee2275",
+          "basis": "fca5b96f7892ebf4bac615895f1c20da33688ccaab97d362469273d6f21c5dfa",
+          "j": 5
+        },
+        {
+          "alternate": "67b5498c0de2dd0aebaee41ec3527e394617a1ed0d0b49e9399ce3abfa5ec1ec",
+          "basis": "a8126f5ac4a33fe1c2a8cc7ec8de7729629cb45c9c29dce837d9e88653dccd1c",
+          "j": 6
+        },
+        {
+          "alternate": "1a6f78b0e2923516ac67cd9d30bedebd60a6a8c7adf111aa690d8e4aec437dd3",
+          "basis": "aee53c5126d2b55bd7e77d910cd7bfe7c315d9df88ffb165cfb522ae17918da2",
+          "j": 7
+        },
+        {
+          "alternate": "ae872ddda3139530387b33f9709586d5e618738a14e8a77cc2a637bea0aa242f",
+          "basis": "a3bd00f0a62dfdb2544f7f72e93642a62a9ffaca255d48362475f939ea86e0ef",
+          "j": 8
+        },
+        {
+          "alternate": "ffcfce01f2777c7ae450b7c57f4977e75dae87dbf0da832aca8b54d5347ab1cf",
+          "basis": "7c0fc4e05612fcbef4076f16c2b5cb09b8f61bb791e88cd29ec5474c5c55212e",
+          "j": 9
+        }
+      ],
+      "originalNativeMatchedCoordinateBlocks": [
+        "7e2534da2c7466adf829d350da1620304b0f054a113375236cd8e908649ef81a",
+        "cd99497db70c6b8f97b8a9dfad17e615e39ac9605bcf94420bb30e38e69c4060"
+      ],
+      "originalPetioleInteriorFacePlaneMarginsM": [
+        -0.002322357811007852,
+        0.00023714529631097556,
+        0.0027940436014135105,
+        0.004368147385653378,
+        0.004678237393615513,
+        0.004430344759113708,
+        0.003662226189788829,
+        0.002894111825412112,
+        0.0021259937472612976,
+        0.0002982690959231725
+      ],
+      "originalPetiolePivotSHA256": "64f6bef8f4c26a9352f5332b7840c7f046f23f1bcfd95f258ef9838ed8bbba1c",
+      "originalTwigSHA256": "ecfbbecc80954475ac51c8e0d15762dcda1d5a1cd6670edf64430ce9c073be9c",
+      "pureSourceExpectedOriginalLerpPivots": [
+        [
+          0.0012336812214925885,
+          0.019410524517297745,
+          0.002488048980012536
+        ],
+        [
+          0.004396966192871332,
+          0.06918109953403473,
+          0.008867661468684673
+        ],
+        [
+          0.007560251280665398,
+          0.11895167082548141,
+          0.01524727325886488
+        ],
+        [
+          0.010723535902798176,
+          0.1687222421169281,
+          0.02162688598036766
+        ],
+        [
+          0.013886822387576103,
+          0.21849283576011658,
+          0.028006499633193016
+        ],
+        [
+          0.017050106078386307,
+          0.26826339960098267,
+          0.03438610956072807
+        ],
+        [
+          0.02021339163184166,
+          0.31803399324417114,
+          0.04076572507619858
+        ],
+        [
+          0.02337667904794216,
+          0.36780455708503723,
+          0.047145336866378784
+        ],
+        [
+          0.026539962738752365,
+          0.4175751209259033,
+          0.05352494865655899
+        ],
+        [
+          0.029703248292207718,
+          0.4673457145690918,
+          0.059904564172029495
+        ]
+      ]
+    }
+  },
+  "actualParentNeutralRawSHA256": "0162c2225f0207a3bea4a7bac96f62f80fb9b6666e3dc3e1ab5beca190c2b3d2",
+  "kind": "Exact stored C2.8.1 native donor coordinate readback, conservative local twig and root-ring interior geometry; not native Blender evaluation or optics",
+  "nativeLaunched": false
+}

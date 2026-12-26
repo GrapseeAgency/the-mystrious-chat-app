@@ -1,0 +1,2057 @@
+{
+  "actual_r5_native_source": {
+    "actual_exact_key_sha256s": [
+      "8abd079494c1828725ca633e1d1701dbf15b7e21f6a54d6ac7f616c29dd84ae0"
+    ],
+    "block_header_counts": 34042,
+    "native_frames_decoded": 72,
+    "requested_keys": [
+      19
+    ],
+    "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+    "source_compressed_sha256": "543a057960a4078ffee219d9c6519d8b7e45383f19030f349b004380f896c8aa",
+    "total_native_frames": 293
+  },
+  "actual_r5_optical_receipt_sha": "ee3f26cddb0be8671d60bf1325e3031db302a2654c780e772d6b4618a386df97",
+  "actual_roots": [
+    {
+      "axis": 1,
+      "recorded_root_original_radius": 0.1294136847910693,
+      "section_rows": [
+        {
+          "actual_center_m": [
+            0.4057140605790274,
+            -0.06190119317865798,
+            0.054746063825275214
+          ],
+          "actual_ground_profile_xy": [
+            [
+              369.18758856090363,
+              146.37264513347242
+            ],
+            [
+              364.88879663513364,
+              175.30174969196585
+            ],
+            [
+              361.3981349897375,
+              206.62846621208257
+            ],
+            [
+              356.22205347439285,
+              194.70989460091448
+            ],
+            [
+              348.4884273664084,
+              181.91368939339722
+            ],
+            [
+              338.9175292690749,
+              169.9400110342828
+            ],
+            [
+              329.13865378077065,
+              166.19215686195426
+            ],
+            [
+              330.38568500487656,
+              141.07168810758168
+            ]
+          ],
+          "bottom_m": -0.09339,
+          "full_width_m": 0.19132,
+          "grade_width_m": 0.17684,
+          "grade_width_over_top": 0.686,
+          "half_cap_over_grade_width": 0.8702,
+          "half_cap_width_m": 0.15388,
+          "original_ring_stage": -2,
+          "phase_lateral_alignment": 0.8849,
+          "phase_upper_a": 0.21008,
+          "ring": 0,
+          "station_m": 0.0,
+          "top_m": 0.2578
+        },
+        {
+          "actual_center_m": [
+            0.47973494231700897,
+            -0.07286179717630148,
+            0.019726136765841926
+          ],
+          "actual_ground_profile_xy": [
+            [
+              383.15665986338877,
+              129.31035869917625
+            ],
+            [
+              379.4326392396255,
+              143.6897412562024
+            ],
+            [
+              374.37703820568606,
+              156.69417295423045
+            ],
+            [
+              368.3565127774301,
+              156.48747455179594
+            ],
+            [
+              360.0596936008612,
+              153.60999482526216
+            ],
+            [
+              351.9458194954901,
+              147.32329351382128
+            ],
+            [
+              344.81413022837205,
+              140.64406240402482
+            ],
+            [
+              344.1232394823482,
+              123.96630527030084
+            ]
+          ],
+          "bottom_m": -0.08111,
+          "full_width_m": 0.18807,
+          "grade_width_m": 0.175,
+          "grade_width_over_top": 1.4041,
+          "half_cap_over_grade_width": 0.86,
+          "half_cap_width_m": 0.1505,
+          "original_ring_stage": -1,
+          "phase_lateral_alignment": 0.8998,
+          "phase_upper_a": 0.12391,
+          "ring": 1,
+          "station_m": 0.07483,
+          "top_m": 0.12464
+        },
+        {
+          "actual_center_m": [
+            0.5352275499275753,
+            -0.0812005553328033,
+            0.01037041936069727
+          ],
+          "actual_ground_profile_xy": [
+            [
+              392.0911901181164,
+              123.4514459435149
+            ],
+            [
+              389.21160289008174,
+              131.97448426324212
+            ],
+            [
+              383.8287591674372,
+              136.80954825210375
+            ],
+            [
+              377.7361610957404,
+              140.85243100296464
+            ],
+            [
+              369.82318044124906,
+              138.9948642238525
+            ],
+            [
+              363.49240316554096,
+              130.23592825982718
+            ],
+            [
+              358.9874772278919,
+              120.45580548971324
+            ],
+            [
+              356.88045054585336,
+              110.22862997579443
+            ]
+          ],
+          "bottom_m": -0.07432,
+          "full_width_m": 0.18315,
+          "grade_width_m": 0.15969,
+          "grade_width_over_top": 1.5864,
+          "half_cap_over_grade_width": 0.7688,
+          "half_cap_width_m": 0.12276,
+          "original_ring_stage": 0,
+          "phase_lateral_alignment": 0.819,
+          "phase_upper_a": 0.09944,
+          "ring": 2,
+          "station_m": 0.13094,
+          "top_m": 0.10066
+        },
+        {
+          "actual_center_m": [
+            0.6154576412269047,
+            -0.09817947440647654,
+            -0.0051741035588617834
+          ],
+          "actual_ground_profile_xy": [
+            [
+              403.9680986565839,
+              113.72783353986608
+            ],
+            [
+              399.9771217842837,
+              116.20862504992888
+            ],
+            [
+              395.1614961415985,
+              117.94506854780354
+            ],
+            [
+              387.6620383914932,
+              115.23791961239476
+            ],
+            [
+              380.67041684683386,
+              109.080462447571
+            ],
+            [
+              375.04127014880265,
+              102.25157485085873
+            ]
+          ],
+          "bottom_m": -0.06993,
+          "full_width_m": 0.17176,
+          "grade_width_m": 0.1419,
+          "grade_width_over_top": 2.1815,
+          "half_cap_over_grade_width": 0.7648,
+          "half_cap_width_m": 0.10852,
+          "original_ring_stage": 1,
+          "phase_lateral_alignment": 0.8181,
+          "phase_upper_a": 0.06464,
+          "ring": 3,
+          "station_m": 0.21295,
+          "top_m": 0.06505
+        },
+        {
+          "actual_center_m": [
+            0.6994079692023141,
+            -0.11321490710335118,
+            -0.042909274476447275
+          ],
+          "actual_ground_profile_xy": [
+            [
+              421.02296234096707,
+              93.96882207779032
+            ],
+            [
+              414.5051324114562,
+              95.51197899255553
+            ],
+            [
+              403.61941485917373,
+              92.15850312129956
+            ],
+            [
+              393.13630045134244,
+              85.3732825128686
+            ]
+          ],
+          "bottom_m": -0.10791,
+          "full_width_m": 0.18507,
+          "grade_width_m": 0.141,
+          "grade_width_over_top": 4.2746,
+          "half_cap_over_grade_width": 0.7062,
+          "half_cap_width_m": 0.09958,
+          "original_ring_stage": 2,
+          "phase_lateral_alignment": 1.0326,
+          "phase_upper_a": 0.03254,
+          "ring": 4,
+          "station_m": 0.29824,
+          "top_m": 0.03299
+        },
+        {
+          "actual_center_m": [
+            0.7842904244150434,
+            -0.13579288657222474,
+            -0.06489903370051511
+          ],
+          "actual_ground_profile_xy": [
+            [
+              427.3032754916701,
+              76.26532192620374
+            ],
+            [
+              417.10738805863775,
+              73.14301804681992
+            ]
+          ],
+          "bottom_m": -0.12563,
+          "full_width_m": 0.16738,
+          "grade_width_m": 0.06471,
+          "grade_width_over_top": 8.2801,
+          "half_cap_over_grade_width": 0.796,
+          "half_cap_width_m": 0.05151,
+          "original_ring_stage": 3,
+          "phase_lateral_alignment": 1.0345,
+          "phase_upper_a": 0.00764,
+          "ring": 5,
+          "station_m": 0.38607,
+          "top_m": 0.00781
+        },
+        {
+          "actual_center_m": [
+            0.8713013870375497,
+            -0.15644278590168273,
+            -0.08217146819723505
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.13521,
+          "full_width_m": 0.14792,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 4,
+          "phase_lateral_alignment": 1.036,
+          "phase_upper_a": -0.0171,
+          "ring": 6,
+          "station_m": 0.4755,
+          "top_m": -0.01709
+        },
+        {
+          "actual_center_m": [
+            0.9564736442906516,
+            -0.18495537606733187,
+            -0.1187384980065482
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.16369,
+          "full_width_m": 0.12701,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 5,
+          "phase_lateral_alignment": 1.0369,
+          "phase_upper_a": -0.06161,
+          "ring": 7,
+          "station_m": 0.56532,
+          "top_m": -0.06149
+        }
+      ]
+    },
+    {
+      "axis": 2,
+      "recorded_root_original_radius": 0.10168053281194601,
+      "section_rows": [
+        {
+          "actual_center_m": [
+            0.25056315532752443,
+            0.2694778474313872,
+            0.026396534355756427
+          ],
+          "actual_ground_profile_xy": [
+            [
+              380.93853208484086,
+              194.78108741893885
+            ],
+            [
+              378.38690057690883,
+              216.5570527970379
+            ],
+            [
+              378.04912017734256,
+              217.31589354544562
+            ],
+            [
+              377.25426053996364,
+              215.79257678605433
+            ],
+            [
+              376.8972276117935,
+              212.2017234642591
+            ],
+            [
+              378.1795859297238,
+              196.6492103148881
+            ],
+            [
+              381.6032977266514,
+              176.89084872369546
+            ]
+          ],
+          "bottom_m": -0.10056,
+          "full_width_m": 0.13334,
+          "grade_width_m": 0.12399,
+          "grade_width_over_top": 0.7057,
+          "half_cap_over_grade_width": 0.8943,
+          "half_cap_width_m": 0.11089,
+          "original_ring_stage": -2,
+          "phase_lateral_alignment": 0.9195,
+          "phase_upper_a": 0.1719,
+          "ring": 0,
+          "station_m": 0.0,
+          "top_m": 0.1757
+        },
+        {
+          "actual_center_m": [
+            0.2867489052670343,
+            0.30786730561937603,
+            0.002146964617298051
+          ],
+          "actual_ground_profile_xy": [
+            [
+              394.79121872120936,
+              190.788687468408
+            ],
+            [
+              393.4119007388781,
+              198.0020969030654
+            ],
+            [
+              393.2895495474555,
+              196.42065185813837
+            ],
+            [
+              393.51440425147246,
+              192.54477762921044
+            ],
+            [
+              394.15091619758994,
+              187.4767601674891
+            ],
+            [
+              395.5826591495502,
+              179.7634348357931
+            ],
+            [
+              398.01905773812655,
+              169.13893717089738
+            ]
+          ],
+          "bottom_m": -0.0783,
+          "full_width_m": 0.14948,
+          "grade_width_m": 0.13539,
+          "grade_width_over_top": 1.6432,
+          "half_cap_over_grade_width": 0.8504,
+          "half_cap_width_m": 0.11514,
+          "original_ring_stage": -1,
+          "phase_lateral_alignment": 0.8623,
+          "phase_upper_a": 0.08155,
+          "ring": 1,
+          "station_m": 0.05276,
+          "top_m": 0.0824
+        },
+        {
+          "actual_center_m": [
+            0.3140405629362379,
+            0.33652626616614206,
+            -0.006198589432252837
+          ],
+          "actual_ground_profile_xy": [
+            [
+              405.34738955927185,
+              186.81857708876458
+            ],
+            [
+              405.0219928438819,
+              188.9974040579005
+            ],
+            [
+              405.12719866907423,
+              189.40777095396965
+            ],
+            [
+              406.0655558244033,
+              185.77288156521385
+            ],
+            [
+              407.3242201319615,
+              180.20793088536703
+            ],
+            [
+              408.5956088531343,
+              173.6405306456668
+            ]
+          ],
+          "bottom_m": -0.06702,
+          "full_width_m": 0.15785,
+          "grade_width_m": 0.12685,
+          "grade_width_over_top": 2.2906,
+          "half_cap_over_grade_width": 0.7345,
+          "half_cap_width_m": 0.09317,
+          "original_ring_stage": 0,
+          "phase_lateral_alignment": 0.7693,
+          "phase_upper_a": 0.0542,
+          "ring": 2,
+          "station_m": 0.09233,
+          "top_m": 0.05538
+        },
+        {
+          "actual_center_m": [
+            0.34591282478400637,
+            0.3721459699528558,
+            -0.037020243280234615
+          ],
+          "actual_ground_profile_xy": [
+            [
+              423.3983994130066,
+              180.94814663806326
+            ],
+            [
+              425.58750138815526,
+              181.4251786980878
+            ],
+            [
+              426.0229190690991,
+              177.4864556936768
+            ]
+          ],
+          "bottom_m": -0.08632,
+          "full_width_m": 0.1674,
+          "grade_width_m": 0.08502,
+          "grade_width_over_top": 3.8757,
+          "half_cap_over_grade_width": 0.641,
+          "half_cap_width_m": 0.0545,
+          "original_ring_stage": 1,
+          "phase_lateral_alignment": 0.952,
+          "phase_upper_a": 0.02019,
+          "ring": 3,
+          "station_m": 0.14013,
+          "top_m": 0.02194
+        },
+        {
+          "actual_center_m": [
+            0.37951541585581644,
+            0.40722799726894926,
+            -0.06228421961090395
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.11181,
+          "full_width_m": 0.14322,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 2,
+          "phase_lateral_alignment": 0.9678,
+          "phase_upper_a": -0.00841,
+          "ring": 4,
+          "station_m": 0.18871,
+          "top_m": -0.00705
+        },
+        {
+          "actual_center_m": [
+            0.41447311639785767,
+            0.44209593747343334,
+            -0.09255375287362508
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.13348,
+          "full_width_m": 0.13131,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 3,
+          "phase_lateral_alignment": 0.971,
+          "phase_upper_a": -0.04752,
+          "ring": 5,
+          "station_m": 0.23808,
+          "top_m": -0.04657
+        },
+        {
+          "actual_center_m": [
+            0.4524749219417572,
+            0.474510731441634,
+            -0.14221764089805738
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.17559,
+          "full_width_m": 0.11577,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 4,
+          "phase_lateral_alignment": 0.9739,
+          "phase_upper_a": -0.10466,
+          "ring": 6,
+          "station_m": 0.28803,
+          "top_m": -0.10404
+        },
+        {
+          "actual_center_m": [
+            0.4912388005426952,
+            0.5061736639056887,
+            -0.19161096108811243
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.22765,
+          "full_width_m": 0.09949,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 5,
+          "phase_lateral_alignment": 0.9765,
+          "phase_upper_a": -0.15106,
+          "ring": 7,
+          "station_m": 0.33808,
+          "top_m": -0.15023
+        }
+      ]
+    },
+    {
+      "axis": 3,
+      "recorded_root_original_radius": 0.1171272949894647,
+      "section_rows": [
+        {
+          "actual_center_m": [
+            -0.02486774026017104,
+            0.3976993901388986,
+            0.05080787158970322
+          ],
+          "actual_ground_profile_xy": [
+            [
+              339.58219901034596,
+              218.03064614264784
+            ],
+            [
+              338.0901599346394,
+              238.49661560218004
+            ],
+            [
+              337.542394459369,
+              263.758784227129
+            ],
+            [
+              345.17533639465057,
+              258.9420764305806
+            ],
+            [
+              353.27859119679056,
+              252.84757568046672
+            ],
+            [
+              361.7675171519911,
+              243.47632792648687
+            ],
+            [
+              368.2569059377269,
+              234.12883388118252
+            ],
+            [
+              371.3635478697905,
+              214.56752772339877
+            ]
+          ],
+          "bottom_m": -0.09575,
+          "full_width_m": 0.18864,
+          "grade_width_m": 0.17459,
+          "grade_width_over_top": 0.7288,
+          "half_cap_over_grade_width": 0.8982,
+          "half_cap_width_m": 0.15682,
+          "original_ring_stage": -2,
+          "phase_lateral_alignment": 0.9141,
+          "phase_upper_a": 0.21751,
+          "ring": 0,
+          "station_m": 0.0,
+          "top_m": 0.23956
+        },
+        {
+          "actual_center_m": [
+            -0.031112528872784293,
+            0.460509791970253,
+            0.018055048139233674
+          ],
+          "actual_ground_profile_xy": [
+            [
+              350.7978978841167,
+              229.64306869536807
+            ],
+            [
+              353.0810106936299,
+              238.71179648119988
+            ],
+            [
+              359.15382488568366,
+              239.39456119790123
+            ],
+            [
+              366.4232152854102,
+              237.4797464501887
+            ],
+            [
+              373.28745411889315,
+              232.64755487138626
+            ],
+            [
+              378.4326566693014,
+              226.74347249327815
+            ],
+            [
+              380.6681376464114,
+              214.76630817632343
+            ]
+          ],
+          "bottom_m": -0.07856,
+          "full_width_m": 0.17802,
+          "grade_width_m": 0.16902,
+          "grade_width_over_top": 1.4222,
+          "half_cap_over_grade_width": 0.8761,
+          "half_cap_width_m": 0.14808,
+          "original_ring_stage": -1,
+          "phase_lateral_alignment": 0.9433,
+          "phase_upper_a": 0.11802,
+          "ring": 1,
+          "station_m": 0.06312,
+          "top_m": 0.11885
+        },
+        {
+          "actual_center_m": [
+            -0.03573896363377571,
+            0.5076214671134949,
+            0.010682365923587765
+          ],
+          "actual_ground_profile_xy": [
+            [
+              359.60271719916074,
+              225.40826743800932
+            ],
+            [
+              361.576562506354,
+              231.35991797322004
+            ],
+            [
+              365.5475917470175,
+              234.4719924341283
+            ],
+            [
+              370.00011482301136,
+              237.012933909637
+            ],
+            [
+              375.95803143633304,
+              235.3822448703965
+            ],
+            [
+              380.9100843587759,
+              229.10429942133436
+            ],
+            [
+              384.4953482719055,
+              222.01003417766455
+            ],
+            [
+              386.10251443657364,
+              214.5792729126364
+            ]
+          ],
+          "bottom_m": -0.06648,
+          "full_width_m": 0.16775,
+          "grade_width_m": 0.15398,
+          "grade_width_over_top": 1.67,
+          "half_cap_over_grade_width": 0.8068,
+          "half_cap_width_m": 0.12423,
+          "original_ring_stage": 0,
+          "phase_lateral_alignment": 0.891,
+          "phase_upper_a": 0.09078,
+          "ring": 2,
+          "station_m": 0.11046,
+          "top_m": 0.09221
+        },
+        {
+          "actual_center_m": [
+            -0.04344701441004872,
+            0.6234412917069027,
+            -0.0008857968828773924
+          ],
+          "actual_ground_profile_xy": [
+            [
+              381.2610830885367,
+              235.04471235032526
+            ],
+            [
+              385.22847911660364,
+              237.52965468603117
+            ],
+            [
+              389.57279334696045,
+              239.5405975891448
+            ],
+            [
+              394.7669236127199,
+              237.814687566864
+            ],
+            [
+              398.5759852002821,
+              232.7348303682889
+            ],
+            [
+              401.111802366862,
+              227.00216718070345
+            ]
+          ],
+          "bottom_m": -0.05883,
+          "full_width_m": 0.14816,
+          "grade_width_m": 0.13231,
+          "grade_width_over_top": 2.1195,
+          "half_cap_over_grade_width": 0.7746,
+          "half_cap_width_m": 0.10249,
+          "original_ring_stage": 1,
+          "phase_lateral_alignment": 0.907,
+          "phase_upper_a": 0.06199,
+          "ring": 3,
+          "station_m": 0.22653,
+          "top_m": 0.06243
+        },
+        {
+          "actual_center_m": [
+            -0.049861931549717804,
+            0.7393827651228223,
+            -0.034804949803011756
+          ],
+          "actual_ground_profile_xy": [
+            [
+              400.9820126079147,
+              239.35557080164966
+            ],
+            [
+              406.7297587126158,
+              241.45513593156852
+            ],
+            [
+              413.36369284811065,
+              239.2560383955635
+            ],
+            [
+              418.0643885826314,
+              233.59840814303953
+            ]
+          ],
+          "bottom_m": -0.09255,
+          "full_width_m": 0.15935,
+          "grade_width_m": 0.12911,
+          "grade_width_over_top": 3.9519,
+          "half_cap_over_grade_width": 0.7066,
+          "half_cap_width_m": 0.09124,
+          "original_ring_stage": 2,
+          "phase_lateral_alignment": 1.0362,
+          "phase_upper_a": 0.03204,
+          "ring": 4,
+          "station_m": 0.34265,
+          "top_m": 0.03267
+        },
+        {
+          "actual_center_m": [
+            -0.05346388649195433,
+            0.8555245995521545,
+            -0.05530847595738513
+          ],
+          "actual_ground_profile_xy": [
+            [
+              422.73651493521186,
+              243.89472915277514
+            ],
+            [
+              428.79044537631125,
+              241.68146321474887
+            ]
+          ],
+          "bottom_m": -0.11093,
+          "full_width_m": 0.15148,
+          "grade_width_m": 0.0732,
+          "grade_width_over_top": 6.3029,
+          "half_cap_over_grade_width": 0.7316,
+          "half_cap_width_m": 0.05355,
+          "original_ring_stage": 3,
+          "phase_lateral_alignment": 1.0382,
+          "phase_upper_a": 0.01121,
+          "ring": 5,
+          "station_m": 0.45885,
+          "top_m": 0.01161
+        },
+        {
+          "actual_center_m": [
+            -0.05082613885003541,
+            0.9718581182616097,
+            -0.0690448131811406
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.11831,
+          "full_width_m": 0.13387,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 4,
+          "phase_lateral_alignment": 1.0398,
+          "phase_upper_a": -0.00813,
+          "ring": 6,
+          "station_m": 0.57521,
+          "top_m": -0.00791
+        },
+        {
+          "actual_center_m": [
+            -0.04112665152310261,
+            1.0881630097116743,
+            -0.09043369708316666
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.13144,
+          "full_width_m": 0.11499,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 5,
+          "phase_lateral_alignment": 1.0408,
+          "phase_upper_a": -0.03705,
+          "ring": 7,
+          "station_m": 0.69192,
+          "top_m": -0.03688
+        }
+      ]
+    },
+    {
+      "axis": 4,
+      "recorded_root_original_radius": 0.08461896304856911,
+      "section_rows": [
+        {
+          "actual_center_m": [
+            -0.318573249237878,
+            0.12669075333646365,
+            0.014099530526436865
+          ],
+          "actual_ground_profile_xy": [
+            [
+              248.54593027747734,
+              215.04708085526786
+            ],
+            [
+              250.35690680254078,
+              228.82970355890888
+            ],
+            [
+              255.677371877854,
+              231.28750699060896
+            ],
+            [
+              261.61219208194166,
+              233.99926203596488
+            ],
+            [
+              267.48458894817827,
+              236.70607399454173
+            ],
+            [
+              273.1041837104053,
+              239.4491435698971
+            ],
+            [
+              274.22255341784313,
+              226.74159837911606
+            ]
+          ],
+          "bottom_m": -0.0771,
+          "full_width_m": 0.11809,
+          "grade_width_m": 0.11503,
+          "grade_width_over_top": 0.9357,
+          "half_cap_over_grade_width": 0.9193,
+          "half_cap_width_m": 0.10574,
+          "original_ring_stage": -2,
+          "phase_lateral_alignment": 0.9983,
+          "phase_upper_a": 0.09753,
+          "ring": 0,
+          "station_m": 0.0,
+          "top_m": 0.12293
+        },
+        {
+          "actual_center_m": [
+            -0.3614359732185091,
+            0.142997821526868,
+            -0.008021878111841423
+          ],
+          "actual_ground_profile_xy": [
+            [
+              245.67200627508953,
+              218.70602691838022
+            ],
+            [
+              248.77922340308396,
+              223.8824576449496
+            ],
+            [
+              253.64402309030612,
+              225.72300096258112
+            ],
+            [
+              259.37772207281574,
+              226.31633331298565
+            ],
+            [
+              264.2892872487353,
+              225.54132512421415
+            ],
+            [
+              268.83211420117823,
+              224.58342977486717
+            ],
+            [
+              271.0279905251178,
+              220.17700971480002
+            ]
+          ],
+          "bottom_m": -0.06336,
+          "full_width_m": 0.13356,
+          "grade_width_m": 0.11868,
+          "grade_width_over_top": 2.6421,
+          "half_cap_over_grade_width": 0.8422,
+          "half_cap_width_m": 0.09995,
+          "original_ring_stage": -1,
+          "phase_lateral_alignment": 0.9253,
+          "phase_upper_a": 0.04457,
+          "ring": 1,
+          "station_m": 0.04586,
+          "top_m": 0.04492
+        },
+        {
+          "actual_center_m": [
+            -0.3936144007103784,
+            0.1551456382232053,
+            -0.012987117150000163
+          ],
+          "actual_ground_profile_xy": [
+            [
+              244.74842915933743,
+              220.17228350693549
+            ],
+            [
+              248.44177360723546,
+              223.29560189964542
+            ],
+            [
+              252.4250909658765,
+              226.1417213881606
+            ],
+            [
+              257.3187203561724,
+              226.80001311082094
+            ],
+            [
+              261.02136992553494,
+              225.36956672462458
+            ],
+            [
+              264.4621171331262,
+              223.64920250528982
+            ]
+          ],
+          "bottom_m": -0.05551,
+          "full_width_m": 0.14329,
+          "grade_width_m": 0.10121,
+          "grade_width_over_top": 3.4074,
+          "half_cap_over_grade_width": 0.6589,
+          "half_cap_width_m": 0.06669,
+          "original_ring_stage": 0,
+          "phase_lateral_alignment": 0.8373,
+          "phase_upper_a": 0.02948,
+          "ring": 2,
+          "station_m": 0.08026,
+          "top_m": 0.0297
+        },
+        {
+          "actual_center_m": [
+            -0.4600388833454677,
+            0.17905234492250852,
+            -0.039993663817378025
+          ],
+          "actual_ground_profile_xy": [
+            [
+              245.64695372032963,
+              229.60151146756436
+            ],
+            [
+              250.67988926836148,
+              230.43658949148204
+            ]
+          ],
+          "bottom_m": -0.08081,
+          "full_width_m": 0.14033,
+          "grade_width_m": 0.04882,
+          "grade_width_over_top": 5.6748,
+          "half_cap_over_grade_width": 0.7345,
+          "half_cap_width_m": 0.03585,
+          "original_ring_stage": 1,
+          "phase_lateral_alignment": 1.0001,
+          "phase_upper_a": 0.00855,
+          "ring": 3,
+          "station_m": 0.15085,
+          "top_m": 0.0086
+        },
+        {
+          "actual_center_m": [
+            -0.5297173368079322,
+            0.20115780298198974,
+            -0.06427599769085646
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.10335,
+          "full_width_m": 0.12101,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 2,
+          "phase_lateral_alignment": 0.9947,
+          "phase_upper_a": -0.01917,
+          "ring": 4,
+          "station_m": 0.22395,
+          "top_m": -0.0184
+        },
+        {
+          "actual_center_m": [
+            -0.5999994363103595,
+            0.22785402515104838,
+            -0.13431570838604653
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.16687,
+          "full_width_m": 0.10945,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 3,
+          "phase_lateral_alignment": 0.9965,
+          "phase_upper_a": -0.09572,
+          "ring": 5,
+          "station_m": 0.29913,
+          "top_m": -0.09488
+        },
+        {
+          "actual_center_m": [
+            -0.6727942185742515,
+            0.2508781871625355,
+            -0.18317200349909918
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.21653,
+          "full_width_m": 0.09672,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 4,
+          "phase_lateral_alignment": 0.9979,
+          "phase_upper_a": -0.143,
+          "ring": 6,
+          "station_m": 0.37548,
+          "top_m": -0.14182
+        },
+        {
+          "actual_center_m": [
+            -0.7458094315869468,
+            0.2736351788043976,
+            -0.20655055237667902
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.23821,
+          "full_width_m": 0.08311,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 5,
+          "phase_lateral_alignment": 0.9989,
+          "phase_upper_a": -0.1675,
+          "ring": 7,
+          "station_m": 0.45196,
+          "top_m": -0.1662
+        }
+      ]
+    },
+    {
+      "axis": 5,
+      "recorded_root_original_radius": 0.12347571944333455,
+      "section_rows": [
+        {
+          "actual_center_m": [
+            -0.3474895166499274,
+            -0.20318589891706193,
+            0.05408714685056891
+          ],
+          "actual_ground_profile_xy": [
+            [
+              185.2868340268032,
+              192.8150285926005
+            ],
+            [
+              190.4754869756439,
+              227.71934850309242
+            ],
+            [
+              190.16794518626364,
+              234.82540425183583
+            ],
+            [
+              193.91207708678792,
+              238.97103939806027
+            ],
+            [
+              200.43472134929618,
+              243.14325106457665
+            ],
+            [
+              208.0538540843429,
+              248.66447477373094
+            ],
+            [
+              209.3497381057557,
+              231.49812017183814
+            ],
+            [
+              205.55237409626488,
+              206.3488070406404
+            ]
+          ],
+          "bottom_m": -0.09569,
+          "full_width_m": 0.21842,
+          "grade_width_m": 0.2077,
+          "grade_width_over_top": 0.9393,
+          "half_cap_over_grade_width": 0.9098,
+          "half_cap_width_m": 0.18896,
+          "original_ring_stage": -2,
+          "phase_lateral_alignment": 0.9774,
+          "phase_upper_a": 0.21112,
+          "ring": 0,
+          "station_m": 0.0,
+          "top_m": 0.22112
+        },
+        {
+          "actual_center_m": [
+            -0.4120729629482542,
+            -0.24061574361154012,
+            0.015942318198670234
+          ],
+          "actual_ground_profile_xy": [
+            [
+              167.83396576763187,
+              195.72543283228268
+            ],
+            [
+              171.82797311887623,
+              209.67180435641444
+            ],
+            [
+              173.47342428114325,
+              216.68141518345223
+            ],
+            [
+              177.1485572334999,
+              221.39745985463796
+            ],
+            [
+              181.58071665131274,
+              222.2543877492186
+            ],
+            [
+              185.92816680466382,
+              221.06692261869412
+            ],
+            [
+              186.7333895207895,
+              212.0040839988383
+            ]
+          ],
+          "bottom_m": -0.08184,
+          "full_width_m": 0.18918,
+          "grade_width_m": 0.18534,
+          "grade_width_over_top": 1.5764,
+          "half_cap_over_grade_width": 0.8591,
+          "half_cap_width_m": 0.15924,
+          "original_ring_stage": -1,
+          "phase_lateral_alignment": 0.9951,
+          "phase_upper_a": 0.11628,
+          "ring": 1,
+          "station_m": 0.07465,
+          "top_m": 0.11757
+        },
+        {
+          "actual_center_m": [
+            -0.46056489859308514,
+            -0.2686023765376636,
+            0.008573282909180437
+          ],
+          "actual_ground_profile_xy": [
+            [
+              154.36202214083767,
+              191.1499134323988
+            ],
+            [
+              155.75551328573306,
+              199.95845333609847
+            ],
+            [
+              158.30687549689588,
+              207.40709499158868
+            ],
+            [
+              160.9491342323758,
+              214.34946112079487
+            ],
+            [
+              164.17325123908756,
+              218.55695217575052
+            ],
+            [
+              166.76257274050465,
+              216.84070042076303
+            ],
+            [
+              168.46163080076167,
+              212.4567560410743
+            ],
+            [
+              168.95945299179704,
+              206.01073165528746
+            ]
+          ],
+          "bottom_m": -0.07227,
+          "full_width_m": 0.17124,
+          "grade_width_m": 0.15489,
+          "grade_width_over_top": 1.669,
+          "half_cap_over_grade_width": 0.8102,
+          "half_cap_width_m": 0.12549,
+          "original_ring_stage": 0,
+          "phase_lateral_alignment": 0.8886,
+          "phase_upper_a": 0.09081,
+          "ring": 2,
+          "station_m": 0.13063,
+          "top_m": 0.09281
+        },
+        {
+          "actual_center_m": [
+            -0.541707456111908,
+            -0.3194734475442341,
+            -0.009413998407710875
+          ],
+          "actual_ground_profile_xy": [
+            [
+              133.02916070557637,
+              198.42817359748489
+            ],
+            [
+              134.28808127846204,
+              204.3502279265691
+            ],
+            [
+              135.76324959516847,
+              209.90333178275233
+            ],
+            [
+              138.6335320707696,
+              213.06722574440286
+            ],
+            [
+              141.97302965091183,
+              212.09586775603827
+            ],
+            [
+              144.91518476913552,
+              209.0540051850085
+            ]
+          ],
+          "bottom_m": -0.06878,
+          "full_width_m": 0.15179,
+          "grade_width_m": 0.12712,
+          "grade_width_over_top": 2.3231,
+          "half_cap_over_grade_width": 0.7581,
+          "half_cap_width_m": 0.09637,
+          "original_ring_stage": 1,
+          "phase_lateral_alignment": 0.8896,
+          "phase_upper_a": 0.05402,
+          "ring": 3,
+          "station_m": 0.2264,
+          "top_m": 0.05472
+        },
+        {
+          "actual_center_m": [
+            -0.6255705314023154,
+            -0.37124735755579813,
+            -0.046491223986127546
+          ],
+          "actual_ground_profile_xy": [
+            [
+              109.47682153844428,
+              198.60214871740902
+            ],
+            [
+              111.646023098597,
+              205.88682431701696
+            ],
+            [
+              116.12424208171348,
+              210.46016437844153
+            ],
+            [
+              121.30856863575346,
+              210.27422582392813
+            ]
+          ],
+          "bottom_m": -0.10822,
+          "full_width_m": 0.1706,
+          "grade_width_m": 0.1198,
+          "grade_width_over_top": 4.6352,
+          "half_cap_over_grade_width": 0.7001,
+          "half_cap_width_m": 0.08387,
+          "original_ring_stage": 2,
+          "phase_lateral_alignment": 1.049,
+          "phase_upper_a": 0.02455,
+          "ring": 4,
+          "station_m": 0.32496,
+          "top_m": 0.02585
+        },
+        {
+          "actual_center_m": [
+            -0.7143242529460362,
+            -0.4191434511116573,
+            -0.06601187591773591
+          ],
+          "actual_ground_profile_xy": [
+            [
+              96.76855560425662,
+              209.0937206676718
+            ]
+          ],
+          "bottom_m": -0.12466,
+          "full_width_m": 0.15968,
+          "grade_width_m": 0.05257,
+          "grade_width_over_top": 10.0407,
+          "half_cap_over_grade_width": 0.8168,
+          "half_cap_width_m": 0.04294,
+          "original_ring_stage": 3,
+          "phase_lateral_alignment": 1.0518,
+          "phase_upper_a": 0.00416,
+          "ring": 5,
+          "station_m": 0.42581,
+          "top_m": 0.00524
+        },
+        {
+          "actual_center_m": [
+            -0.8056031295231411,
+            -0.4654735390629087,
+            -0.08092058995472533
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.13155,
+          "full_width_m": 0.1411,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 4,
+          "phase_lateral_alignment": 1.0542,
+          "phase_upper_a": -0.01671,
+          "ring": 6,
+          "station_m": 0.52818,
+          "top_m": -0.01587
+        },
+        {
+          "actual_center_m": [
+            -0.900525050503867,
+            -0.505020986710276,
+            -0.10774189819182668
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.1498,
+          "full_width_m": 0.12117,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 5,
+          "phase_lateral_alignment": 1.0559,
+          "phase_upper_a": -0.05084,
+          "ring": 7,
+          "station_m": 0.63101,
+          "top_m": -0.05011
+        }
+      ]
+    },
+    {
+      "axis": 6,
+      "recorded_root_original_radius": 0.10571023882328456,
+      "section_rows": [
+        {
+          "actual_center_m": [
+            -0.07970460853123638,
+            -0.3584317650113787,
+            0.027834059138383185
+          ],
+          "actual_ground_profile_xy": [
+            [
+              213.33950237105768,
+              158.88565685041746
+            ],
+            [
+              216.54886624948904,
+              186.7402052457729
+            ],
+            [
+              211.42970697326405,
+              192.18832268362226
+            ],
+            [
+              205.94866527447704,
+              196.1249112129881
+            ],
+            [
+              201.610070087135,
+              201.44669045358168
+            ],
+            [
+              198.8693055607098,
+              208.15375196032025
+            ],
+            [
+              194.54859808635365,
+              178.17578890071525
+            ]
+          ],
+          "bottom_m": -0.10146,
+          "full_width_m": 0.17764,
+          "grade_width_m": 0.15854,
+          "grade_width_over_top": 0.8611,
+          "half_cap_over_grade_width": 0.9041,
+          "half_cap_width_m": 0.14334,
+          "original_ring_stage": -2,
+          "phase_lateral_alignment": 0.8986,
+          "phase_upper_a": 0.16384,
+          "ring": 0,
+          "station_m": 0.0,
+          "top_m": 0.1841
+        },
+        {
+          "actual_center_m": [
+            -0.09153404712144818,
+            -0.4154299965926579,
+            -0.005379991539354835
+          ],
+          "actual_ground_profile_xy": [
+            [
+              195.48024945325085,
+              149.01397495636724
+            ],
+            [
+              196.04083285898855,
+              159.71336201721806
+            ],
+            [
+              192.54433495395057,
+              164.83918191777127
+            ],
+            [
+              188.26789977010304,
+              168.13996692330113
+            ],
+            [
+              184.7599318548339,
+              169.69553842426558
+            ],
+            [
+              182.0781533977514,
+              171.27243991372137
+            ],
+            [
+              178.64606871526672,
+              162.49106741725794
+            ]
+          ],
+          "bottom_m": -0.08087,
+          "full_width_m": 0.17436,
+          "grade_width_m": 0.15154,
+          "grade_width_over_top": 2.3068,
+          "half_cap_over_grade_width": 0.8573,
+          "half_cap_width_m": 0.12992,
+          "original_ring_stage": -1,
+          "phase_lateral_alignment": 0.889,
+          "phase_upper_a": 0.06538,
+          "ring": 1,
+          "station_m": 0.05821,
+          "top_m": 0.06569
+        },
+        {
+          "actual_center_m": [
+            -0.10013656876981258,
+            -0.4582298057419913,
+            -0.011891614313104324
+          ],
+          "actual_ground_profile_xy": [
+            [
+              181.11081362260916,
+              143.91627097116407
+            ],
+            [
+              179.6184862297505,
+              150.92943219476467
+            ],
+            [
+              177.5543232132003,
+              157.14279301928246
+            ],
+            [
+              174.5723995124066,
+              159.89487779614427
+            ],
+            [
+              171.91729957500706,
+              159.35704106884498
+            ],
+            [
+              169.4316034407364,
+              158.33402036368386
+            ]
+          ],
+          "bottom_m": -0.07058,
+          "full_width_m": 0.17299,
+          "grade_width_m": 0.12783,
+          "grade_width_over_top": 2.8882,
+          "half_cap_over_grade_width": 0.7003,
+          "half_cap_width_m": 0.08952,
+          "original_ring_stage": 0,
+          "phase_lateral_alignment": 0.8178,
+          "phase_upper_a": 0.04369,
+          "ring": 2,
+          "station_m": 0.10187,
+          "top_m": 0.04426
+        },
+        {
+          "actual_center_m": [
+            -0.11173860555780786,
+            -0.5245703501360757,
+            -0.04364076433661727
+          ],
+          "actual_ground_profile_xy": [
+            [
+              154.16528246038666,
+              143.19298381507465
+            ],
+            [
+              151.3909865968321,
+              146.37011604855593
+            ]
+          ],
+          "bottom_m": -0.09706,
+          "full_width_m": 0.17105,
+          "grade_width_m": 0.07727,
+          "grade_width_over_top": 4.9515,
+          "half_cap_over_grade_width": 0.6704,
+          "half_cap_width_m": 0.0518,
+          "original_ring_stage": 1,
+          "phase_lateral_alignment": 0.9955,
+          "phase_upper_a": 0.0152,
+          "ring": 3,
+          "station_m": 0.16922,
+          "top_m": 0.0156
+        },
+        {
+          "actual_center_m": [
+            -0.12638617679476738,
+            -0.5904644046510968,
+            -0.07418200160775866
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.12414,
+          "full_width_m": 0.15116,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 2,
+          "phase_lateral_alignment": 0.9757,
+          "phase_upper_a": -0.01866,
+          "ring": 4,
+          "station_m": 0.23672,
+          "top_m": -0.01735
+        },
+        {
+          "actual_center_m": [
+            -0.13775977279458726,
+            -0.6570409664085933,
+            -0.1315458310501916
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.17365,
+          "full_width_m": 0.13672,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 3,
+          "phase_lateral_alignment": 0.9781,
+          "phase_upper_a": -0.08361,
+          "ring": 5,
+          "station_m": 0.30426,
+          "top_m": -0.08205
+        },
+        {
+          "actual_center_m": [
+            -0.14858874731830188,
+            -0.7237432684217181,
+            -0.17826651143176214
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.21914,
+          "full_width_m": 0.12083,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 4,
+          "phase_lateral_alignment": 0.9804,
+          "phase_upper_a": -0.13109,
+          "ring": 6,
+          "station_m": 0.37184,
+          "top_m": -0.12928
+        },
+        {
+          "actual_center_m": [
+            -0.1579115092754364,
+            -0.7906958418233054,
+            -0.21152979348387038
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.25132,
+          "full_width_m": 0.10382,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 5,
+          "phase_lateral_alignment": 0.9822,
+          "phase_upper_a": -0.1649,
+          "ring": 7,
+          "station_m": 0.43943,
+          "top_m": -0.16285
+        }
+      ]
+    },
+    {
+      "axis": 7,
+      "recorded_root_original_radius": 0.14830860736716328,
+      "section_rows": [
+        {
+          "actual_center_m": [
+            0.2543468305042812,
+            -0.3114168399146625,
+            0.06112754265112536
+          ],
+          "actual_ground_profile_xy": [
+            [
+              302.93908759853116,
+              134.0293048482747
+            ],
+            [
+              301.0908655599235,
+              165.7152485892676
+            ],
+            [
+              287.2078567613592,
+              173.64458916274796
+            ],
+            [
+              272.7164705133699,
+              181.16626373859006
+            ],
+            [
+              258.87260491540974,
+              186.56451246978543
+            ],
+            [
+              247.21109518575378,
+              194.42980985603384
+            ],
+            [
+              239.74585638082908,
+              177.50297268973415
+            ],
+            [
+              234.54845742991427,
+              141.8293269884315
+            ]
+          ],
+          "bottom_m": -0.09217,
+          "full_width_m": 0.26529,
+          "grade_width_m": 0.25306,
+          "grade_width_over_top": 1.0124,
+          "half_cap_over_grade_width": 0.885,
+          "half_cap_width_m": 0.22395,
+          "original_ring_stage": -2,
+          "phase_lateral_alignment": 0.9921,
+          "phase_upper_a": 0.20094,
+          "ring": 0,
+          "station_m": 0.0,
+          "top_m": 0.24996
+        },
+        {
+          "actual_center_m": [
+            0.30778842312949045,
+            -0.378089930330004,
+            0.021769324051482335
+          ],
+          "actual_ground_profile_xy": [
+            [
+              292.66983383070976,
+              121.88462840927502
+            ],
+            [
+              287.63771508761937,
+              141.20008410231168
+            ],
+            [
+              275.6000894846113,
+              146.03015795780877
+            ],
+            [
+              261.95782569290253,
+              146.0424042183184
+            ],
+            [
+              250.35258963185896,
+              142.94970157570356
+            ],
+            [
+              240.30733647817567,
+              141.18270822482617
+            ],
+            [
+              234.51956219166016,
+              131.60769478962948
+            ]
+          ],
+          "bottom_m": -0.08746,
+          "full_width_m": 0.23568,
+          "grade_width_m": 0.22971,
+          "grade_width_over_top": 1.7454,
+          "half_cap_over_grade_width": 0.8517,
+          "half_cap_width_m": 0.19564,
+          "original_ring_stage": -1,
+          "phase_lateral_alignment": 0.9622,
+          "phase_upper_a": 0.13067,
+          "ring": 1,
+          "station_m": 0.08545,
+          "top_m": 0.13161
+        },
+        {
+          "actual_center_m": [
+            0.34814079318727764,
+            -0.4278753825596401,
+            0.0071928983836966965
+          ],
+          "actual_ground_profile_xy": [
+            [
+              281.6314283206497,
+              109.26530772756922
+            ],
+            [
+              275.0346077186039,
+              121.48279929766949
+            ],
+            [
+              265.72654239670004,
+              130.15554925462834
+            ],
+            [
+              254.25241030183213,
+              130.27002487302704
+            ],
+            [
+              245.44465949311905,
+              124.12952592921386
+            ],
+            [
+              237.54755372203567,
+              117.21193237857761
+            ],
+            [
+              233.4390006539901,
+              106.38176506300422
+            ]
+          ],
+          "bottom_m": -0.09182,
+          "full_width_m": 0.23488,
+          "grade_width_m": 0.19099,
+          "grade_width_over_top": 1.7083,
+          "half_cap_over_grade_width": 0.7418,
+          "half_cap_width_m": 0.14167,
+          "original_ring_stage": 0,
+          "phase_lateral_alignment": 0.7736,
+          "phase_upper_a": 0.10997,
+          "ring": 2,
+          "station_m": 0.14953,
+          "top_m": 0.1118
+        },
+        {
+          "actual_center_m": [
+            0.38674210011959076,
+            -0.47107139016900745,
+            -0.008706578169949353
+          ],
+          "actual_ground_profile_xy": [
+            [
+              281.02245574561255,
+              91.35020733486033
+            ],
+            [
+              270.9978845298371,
+              99.46252786635046
+            ],
+            [
+              261.09964173833396,
+              105.90544097230963
+            ],
+            [
+              249.69379225089523,
+              106.78908885551601
+            ],
+            [
+              241.27685581904404,
+              104.14617797090358
+            ],
+            [
+              233.72990156732618,
+              100.52249213313155
+            ]
+          ],
+          "bottom_m": -0.09004,
+          "full_width_m": 0.22211,
+          "grade_width_m": 0.19762,
+          "grade_width_over_top": 2.5441,
+          "half_cap_over_grade_width": 0.7022,
+          "half_cap_width_m": 0.13876,
+          "original_ring_stage": 1,
+          "phase_lateral_alignment": 0.9932,
+          "phase_upper_a": 0.07709,
+          "ring": 3,
+          "station_m": 0.20746,
+          "top_m": 0.07768
+        },
+        {
+          "actual_center_m": [
+            0.42164010660988943,
+            -0.5184400081634521,
+            -0.039668848438720615
+          ],
+          "actual_ground_profile_xy": [
+            [
+              271.4893987163136,
+              77.0181937974032
+            ],
+            [
+              258.18571876715873,
+              82.01096002517926
+            ],
+            [
+              243.0456500255882,
+              82.98171336003065
+            ],
+            [
+              232.01141282928467,
+              80.99473582501386
+            ]
+          ],
+          "bottom_m": -0.11346,
+          "full_width_m": 0.21204,
+          "grade_width_m": 0.17854,
+          "grade_width_over_top": 4.2905,
+          "half_cap_over_grade_width": 0.693,
+          "half_cap_width_m": 0.12373,
+          "original_ring_stage": 2,
+          "phase_lateral_alignment": 0.9737,
+          "phase_upper_a": 0.03979,
+          "ring": 4,
+          "station_m": 0.2663,
+          "top_m": 0.04161
+        },
+        {
+          "actual_center_m": [
+            0.46008251181670595,
+            -0.5638864700283323,
+            -0.06726832933990019
+          ],
+          "actual_ground_profile_xy": [
+            [
+              254.97629958330356,
+              65.7426791680715
+            ],
+            [
+              241.0169029156537,
+              65.64525434833592
+            ]
+          ],
+          "bottom_m": -0.13856,
+          "full_width_m": 0.19182,
+          "grade_width_m": 0.08165,
+          "grade_width_over_top": 6.4757,
+          "half_cap_over_grade_width": 0.7083,
+          "half_cap_width_m": 0.05783,
+          "original_ring_stage": 3,
+          "phase_lateral_alignment": 0.9764,
+          "phase_upper_a": 0.00997,
+          "ring": 5,
+          "station_m": 0.32582,
+          "top_m": 0.01261
+        },
+        {
+          "actual_center_m": [
+            0.5020012812955039,
+            -0.606867790222168,
+            -0.08563316520303488
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.14802,
+          "full_width_m": 0.16953,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 4,
+          "phase_lateral_alignment": 0.9787,
+          "phase_upper_a": -0.01748,
+          "ring": 6,
+          "station_m": 0.38586,
+          "top_m": -0.01476
+        },
+        {
+          "actual_center_m": [
+            0.5423051054988589,
+            -0.6514889086995806,
+            -0.12196519332272666
+          ],
+          "actual_ground_profile_xy": [],
+          "bottom_m": -0.17376,
+          "full_width_m": 0.14567,
+          "grade_width_m": 0.0,
+          "grade_width_over_top": 0.0,
+          "half_cap_over_grade_width": 0.0,
+          "half_cap_width_m": 0.0,
+          "original_ring_stage": 5,
+          "phase_lateral_alignment": 0.9807,
+          "phase_upper_a": -0.06444,
+          "ring": 7,
+          "station_m": 0.44599,
+          "top_m": -0.06187
+        }
+      ]
+    }
+  ],
+  "original_lens": {
+    "lens_mm": 42.0,
+    "location": [
+      2.293846607208252,
+      -2.0101661682128906,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1350672245025635,
+      4.201550396487619e-08,
+      0.851213812828064
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "schema": "anuxeve.rare-tree.r5-exact-collar-source-projection-scope.v1",
+  "scope": "Exact existing mature saved roots and original weld collars, same actual optical lens. Source-only projection omits native wind/shading, no manufactured pixels.",
+  "species": "ginkgo"
+}

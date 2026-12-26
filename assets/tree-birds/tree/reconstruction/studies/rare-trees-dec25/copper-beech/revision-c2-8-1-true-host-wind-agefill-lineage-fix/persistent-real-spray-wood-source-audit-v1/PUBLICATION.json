@@ -1,0 +1,17 @@
+{
+  "files": {
+    "ACTUAL-PERSISTENT-SPRAY-WOOD-SOURCE-AUDIT.json": {
+      "bytes": 17350,
+      "sha256": "f79b8dfe6e05be106bc84beb9dd255b8b44481b169680e2dd5d17fa4f3ad16be"
+    },
+    "audit_native_spray_wood_persistence.py": {
+      "bytes": 5341,
+      "sha256": "24147e476fc1914a16615db34a6cdb0cc333cc51e6433ea88e86bfe9661041c9"
+    }
+  },
+  "kind": "Actual C2.8.1 native stored season-spray visibility defect evidence",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-8-1-true-host-wind-agefill-lineage-fix/persistent-real-spray-wood-source-audit-v1/",
+  "totalBytes": 22691,
+  "totalFiles": 2
+}

@@ -1,0 +1,227 @@
+{
+  "actualCurrentSealedPersistentSpraySourceManifestSHA256": "e6e221005245475c80f412bbbad3fa7606c79415bb70cbf219c4ce5693aa490f",
+  "actualExistingDetachedRepresentativesSummary": {
+    "associatedActuatorNearestActualBladeNodeMoreThanOneCentimetreFromOldFrozenBase": 11988,
+    "originalDistinctRepresentativeFallRows": 11988,
+    "originalDropAlreadyPastAllAttachedBladeExit": 1714,
+    "originalReleaseNotWithinHalfFrameOfAnyRealBladeRemoval": 10902,
+    "originalReleaseNotWithinOneFrameOfAnyRealBladeRemoval": 9826,
+    "originalStartBeforeRelease": 11988
+  },
+  "actualParentNeutralNativeRawSHA256": "0162c2225f0207a3bea4a7bac96f62f80fb9b6666e3dc3e1ab5beca190c2b3d2",
+  "actualParentStoredNativePointDeckExpectationSHA256": "5096d5fce6cb99441269d18db431e93bb185570ac4b1b9c5e6fc1ec2da0c7041",
+  "allActualNearestPhysicalBladeRootOffsetMQuantiles": [
+    0.045217217864158964,
+    0.17353047692493648,
+    0.22915077422686397,
+    0.2942394373958327,
+    0.3775955480078108,
+    0.5234756917837734
+  ],
+  "allActualOldRepresentativeClosestBladeRemovalAbsFrameGapQuantiles": [
+    0.00079345703125,
+    1.3816715453536972,
+    2.6806424410160616,
+    3.0,
+    3.460906982421876,
+    5.08050537109375
+  ],
+  "allOldReleaseVsOriginalAttachedRowExitFrameQuantiles": [
+    -8.9080810546875,
+    -3.6441802978515625,
+    -3.0,
+    -1.3484954833984375,
+    0.6413879394531267,
+    3.82452392578125
+  ],
+  "groupActualNativeSourceEvidence": [
+    {
+      "actualCorrespondingOriginalAnnualSprayGroup": "young spray",
+      "actualDistinctRepresentativeRowToSameSprayRowIndexSHA256": "dd53abf9c714304ecdf0c8d5c2db5d66c906f46724d70431aaae009f8b0b7f47",
+      "actualNearestBladeOriginalIDChoiceSHA256": "cd2221775b179237168d68f83c41f4f04abea9cc8235802b10e62edacefedf98",
+      "actualNearestOriginalAbscissionTimingAbsErrorFramesQuantiles": [
+        2.943355835409818,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0000152587890625
+      ],
+      "actualOldFrozenHostReleaseAnchorVersusSameSourceSprayBaseMaxErrorM": 0.0,
+      "actualOldRepresentativeReleaseAtOrAfterEntireAttachedGroupExitCount": 0,
+      "actualOneToOneExactSameNativePhysicalHostAndStoredPointRows": 3075,
+      "actualOriginalRepresentativeBeforeReleaseCount": 3075,
+      "actualSuggestedClosestExistingBladeLossEventIndexSHA256": "0b48733e25229092f9cd8fbf84140eebcc5199738dd3886a09f868ea43eae59b",
+      "nearestOldActualBladeRootOffsetFromFrozenHostMQuantiles": [
+        0.045217217864158964,
+        0.20954211439218895,
+        0.23039052120484527,
+        0.25235075974699994,
+        0.26623499496409564,
+        0.27611166978153157
+      ],
+      "oldActualRepresentativeSourceReleaseVsAttachedRowExitFrameQuantiles": [
+        -3.0000152587890625,
+        -3.0,
+        -3.0,
+        -3.0,
+        -3.0,
+        -2.9999847412109375
+      ],
+      "originalActualSeparateDetachedDonorPolygonCount": 462,
+      "originalAttachedSingleSprayBladePolygonCount": 60,
+      "originalDetachedGroup": "young detached leaf"
+    },
+    {
+      "actualCorrespondingOriginalAnnualSprayGroup": "adult spray 0",
+      "actualDistinctRepresentativeRowToSameSprayRowIndexSHA256": "f03142903841e7158a9e046c67144d453fbf73d6739abb1f1e64ef76f8e7e0b4",
+      "actualNearestBladeOriginalIDChoiceSHA256": "3ce3eac51148ca9ca48559070ab93bff3d0e83683a624ed52cf232f190054e18",
+      "actualNearestOriginalAbscissionTimingAbsErrorFramesQuantiles": [
+        0.00079345703125,
+        1.037506103515625,
+        2.0394459314430833,
+        2.919189453125,
+        3.6059882431010015,
+        4.9837646484375
+      ],
+      "actualOldFrozenHostReleaseAnchorVersusSameSourceSprayBaseMaxErrorM": 0.0,
+      "actualOldRepresentativeReleaseAtOrAfterEntireAttachedGroupExitCount": 421,
+      "actualOneToOneExactSameNativePhysicalHostAndStoredPointRows": 2255,
+      "actualOriginalRepresentativeBeforeReleaseCount": 2255,
+      "actualSuggestedClosestExistingBladeLossEventIndexSHA256": "833fe5e30fdbf9998d947ce1900b3f7bab31cc763f1f997c8b79e8e402deb36f",
+      "nearestOldActualBladeRootOffsetFromFrozenHostMQuantiles": [
+        0.12805217481021813,
+        0.1546631598345235,
+        0.17995997495013746,
+        0.3404076277997746,
+        0.43219134385900054,
+        0.5234756917837734
+      ],
+      "oldActualRepresentativeSourceReleaseVsAttachedRowExitFrameQuantiles": [
+        -8.9080810546875,
+        -4.33837890625,
+        -2.471923828125,
+        -0.673431396484375,
+        1.156823730468753,
+        3.82452392578125
+      ],
+      "originalActualSeparateDetachedDonorPolygonCount": 462,
+      "originalAttachedSingleSprayBladePolygonCount": 60,
+      "originalDetachedGroup": "falling leaf 0"
+    },
+    {
+      "actualCorrespondingOriginalAnnualSprayGroup": "adult spray 1",
+      "actualDistinctRepresentativeRowToSameSprayRowIndexSHA256": "e916c411cd8a260068daabdbd01e7718cf6eb8c16ba860ce1cfeb016b43da1e3",
+      "actualNearestBladeOriginalIDChoiceSHA256": "7669e8e131a78d33085368f323d8c1a562cc01829d7f8d01af789621c3c0bfa1",
+      "actualNearestOriginalAbscissionTimingAbsErrorFramesQuantiles": [
+        0.0033118359458512714,
+        1.0026838897844357,
+        2.017547607421875,
+        2.950820138179921,
+        3.658514404296875,
+        4.966966644291119
+      ],
+      "actualOldFrozenHostReleaseAnchorVersusSameSourceSprayBaseMaxErrorM": 0.0,
+      "actualOldRepresentativeReleaseAtOrAfterEntireAttachedGroupExitCount": 440,
+      "actualOneToOneExactSameNativePhysicalHostAndStoredPointRows": 2214,
+      "actualOriginalRepresentativeBeforeReleaseCount": 2214,
+      "actualSuggestedClosestExistingBladeLossEventIndexSHA256": "30dc1433e9d1ae61fe5a584ef7778c87d3d7640ed98bb2e433d167bd232f514e",
+      "nearestOldActualBladeRootOffsetFromFrozenHostMQuantiles": [
+        0.1213513650147646,
+        0.1826978892502541,
+        0.27050067249511833,
+        0.31733259089678423,
+        0.3428798083952365,
+        0.37948347309173014
+      ],
+      "oldActualRepresentativeSourceReleaseVsAttachedRowExitFrameQuantiles": [
+        -8.7803955078125,
+        -4.4391632080078125,
+        -2.49346923828125,
+        -0.50494384765625,
+        1.1609558105468751,
+        3.73876953125
+      ],
+      "originalActualSeparateDetachedDonorPolygonCount": 462,
+      "originalAttachedSingleSprayBladePolygonCount": 60,
+      "originalDetachedGroup": "falling leaf 1"
+    },
+    {
+      "actualCorrespondingOriginalAnnualSprayGroup": "adult spray 2",
+      "actualDistinctRepresentativeRowToSameSprayRowIndexSHA256": "5081bf61fca390ce6ee55f9c42fdd94e677708e11a6f856c5e690854666cfffa",
+      "actualNearestBladeOriginalIDChoiceSHA256": "597a6b111eddf15f2c4b729c364210c3410129c1e1b531ca0c151cd56cd54c4b",
+      "actualNearestOriginalAbscissionTimingAbsErrorFramesQuantiles": [
+        0.011962890625,
+        1.0202178955078125,
+        2.0506293469134675,
+        2.9831487408357305,
+        3.629241943359375,
+        5.08050537109375
+      ],
+      "actualOldFrozenHostReleaseAnchorVersusSameSourceSprayBaseMaxErrorM": 0.0,
+      "actualOldRepresentativeReleaseAtOrAfterEntireAttachedGroupExitCount": 426,
+      "actualOneToOneExactSameNativePhysicalHostAndStoredPointRows": 2232,
+      "actualOriginalRepresentativeBeforeReleaseCount": 2232,
+      "actualSuggestedClosestExistingBladeLossEventIndexSHA256": "55c55998cff8a7ab698e988b9acd90a3681aad383aa055826923447c33a78bba",
+      "nearestOldActualBladeRootOffsetFromFrozenHostMQuantiles": [
+        0.07361049534884834,
+        0.11049226322546868,
+        0.34200054936987745,
+        0.3969383500050091,
+        0.4315623277051718,
+        0.4790542156784327
+      ],
+      "oldActualRepresentativeSourceReleaseVsAttachedRowExitFrameQuantiles": [
+        -8.85772705078125,
+        -4.3430328369140625,
+        -2.581268310546875,
+        -0.640655517578125,
+        1.08824462890625,
+        3.697998046875
+      ],
+      "originalActualSeparateDetachedDonorPolygonCount": 462,
+      "originalAttachedSingleSprayBladePolygonCount": 60,
+      "originalDetachedGroup": "falling leaf 2"
+    },
+    {
+      "actualCorrespondingOriginalAnnualSprayGroup": "adult spray 3",
+      "actualDistinctRepresentativeRowToSameSprayRowIndexSHA256": "8b30eb73d5e84bd812b8d5399e80ca2124f236f20af9d46107d68b08335a8f28",
+      "actualNearestBladeOriginalIDChoiceSHA256": "1ec38baf47c1fde414aa8a0de809359956f7fc47ec2154b263f58ab22011a643",
+      "actualNearestOriginalAbscissionTimingAbsErrorFramesQuantiles": [
+        0.00177001953125,
+        1.0630340576171875,
+        2.0194091796875,
+        2.9952392578125,
+        3.6896900015643386,
+        5.049560546875
+      ],
+      "actualOldFrozenHostReleaseAnchorVersusSameSourceSprayBaseMaxErrorM": 0.0,
+      "actualOldRepresentativeReleaseAtOrAfterEntireAttachedGroupExitCount": 427,
+      "actualOneToOneExactSameNativePhysicalHostAndStoredPointRows": 2212,
+      "actualOriginalRepresentativeBeforeReleaseCount": 2212,
+      "actualSuggestedClosestExistingBladeLossEventIndexSHA256": "fa971f7f7e72f0c133c8885536174102ba084c233842fd687cabec2acf795c4f",
+      "nearestOldActualBladeRootOffsetFromFrozenHostMQuantiles": [
+        0.055931873253737975,
+        0.13737234443180163,
+        0.20179751880602897,
+        0.23414723799297743,
+        0.25379679060705884,
+        0.2818271977535419
+      ],
+      "oldActualRepresentativeSourceReleaseVsAttachedRowExitFrameQuantiles": [
+        -8.78765869140625,
+        -4.4785308837890625,
+        -2.6181640625,
+        -0.6865234375,
+        1.059283447265625,
+        3.6536865234375
+      ],
+      "originalActualSeparateDetachedDonorPolygonCount": 462,
+      "originalAttachedSingleSprayBladePolygonCount": 60,
+      "originalDetachedGroup": "falling leaf 3"
+    }
+  ],
+  "kind": "Exact parent saved native source old detached representative versus corresponding genuine original attached blade node and event; source diagnostic only",
+  "limits": "This proves exact old frozen host position, old actual native source scalar fields and existing donor physical local geometry; not rendered motion or current C2.9 native author. Original falling actors were illustrative independent leaf geometry, not every attached blade. A next true exact handoff should retain existing representative row identities and original attached blade membership clocks, set only each represented detached leaf to its closest actual existing abscission event and exact own original leaf donor, pivot/root, source orientation and frozen routed wind, keep real flight duration/grade and test no duplicate or pop; no added leaf count. Requires separate source and native review.",
+  "nativeStarted": false
+}

@@ -1,0 +1,22 @@
+{
+  "files": {
+    "prepare_local_persistent_spray.py": {
+      "bytes": 12618,
+      "sha256": "7f62f0746527ea182c6f02ada6a61d849f85f714e580f4fe7ac8159ada1dbe4e"
+    },
+    "probe_persistent_spray_stock.py": {
+      "bytes": 21065,
+      "sha256": "83ecff4161a95972a68addbdee5b2f272b21f31163464c2e1ccaf1261da8f906"
+    },
+    "run_persistent_spray_stock.py": {
+      "bytes": 6289,
+      "sha256": "67558b87be99bc2f235249f46e6356427954adf365e2a842a033cd44804c80d7"
+    }
+  },
+  "kind": "Source-only exact C2.9 native materialization and independent genuine stock measured annual node readiness; no native launch",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/native-persistent-spray-stock-v7/",
+  "sourceManifestSHA256": "e6e221005245475c80f412bbbad3fa7606c79415bb70cbf219c4ce5693aa490f",
+  "totalBytes": 39972,
+  "totalFiles": 3
+}

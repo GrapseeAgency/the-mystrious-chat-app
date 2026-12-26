@@ -1,0 +1,137 @@
+{
+  "actualExactPersistentAnnualGrowthAndLeafSourceExpectationSHA256": "4edf538a988769b04c262354229cf0e379ea8ee3f96c7a7f131d8febe2f8a5a5",
+  "actualParentRawDonorClosedShellCoordinateEvidenceSHA256": "fa7a9cc6d0c75e048840e8c2e36548b53d94cb492bd9adebeb3a4bb409093b94",
+  "actualParentSeasonalDisappearanceEvidenceSHA256": "f79b8dfe6e05be106bc84beb9dd255b8b44481b169680e2dd5d17fa4f3ad16be",
+  "edition": "revision-c2-9-persistent-spray-wood-node-leaves",
+  "executionClosureSHA256": "fcfddf04a35ef9af53004cb5476b3e2586105f683ac5ec80aa3c1db9d2e34cd1",
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 2190,
+      "sha256": "fcfddf04a35ef9af53004cb5476b3e2586105f683ac5ec80aa3c1db9d2e34cd1"
+    },
+    "README-C2-9-PERSISTENT-ANNUAL-WOOD.md": {
+      "bytes": 3361,
+      "sha256": "fa9050e9a414b51581d2abd4e0477a7758001045b365a2e018a116671ffd87c2"
+    },
+    "proof/ACTUAL-PARENT-DONOR-MESH-CLOSED-SHELL-READBACK.json": {
+      "bytes": 23174,
+      "sha256": "fa7a9cc6d0c75e048840e8c2e36548b53d94cb492bd9adebeb3a4bb409093b94"
+    },
+    "proof/BUNDLED-PYTHON-PARENT-DONOR-MESH-CLOSED-SHELL-READBACK.json": {
+      "bytes": 23174,
+      "sha256": "fa7a9cc6d0c75e048840e8c2e36548b53d94cb492bd9adebeb3a4bb409093b94"
+    },
+    "proof/actual_bundled_parent_donor_mesh_readback.py": {
+      "bytes": 3581,
+      "sha256": "0bec8677860256dde3939ddb488771f519a3e9e87ee8f9b87d457b38c5000088"
+    },
+    "proof/actual_parent_donor_mesh_closed_shell_readback.py": {
+      "bytes": 3573,
+      "sha256": "0947a08b7f6b67971ee65f47fc97408a072648d0667341b8dff9859fe448999e"
+    },
+    "proof/audit_actual_annual_wood_and_leaf_schedules.py": {
+      "bytes": 9595,
+      "sha256": "e2cc415842e4244d2c0ec64136bf7af867dbc3bd11f74bd48af91f056e222655"
+    },
+    "src/DISTAL-HOST-SEAT-POLICY.json": {
+      "bytes": 17251,
+      "sha256": "5c4786b4ecc33d7546e1a9f1980656e48f7a6c23b323cc9fac78780da9c32911"
+    },
+    "src/DISTAL-HOST-STATION-EXPECTATIONS.json": {
+      "bytes": 36071,
+      "sha256": "d20dcbe25f14dfa054846e399ea844e5f36460d253a963410e9c9dd20ff662ac"
+    },
+    "src/PERSISTENT-ANNUAL-SPRAY-EXPECTATIONS.json": {
+      "bytes": 86104,
+      "sha256": "4edf538a988769b04c262354229cf0e379ea8ee3f96c7a7f131d8febe2f8a5a5"
+    },
+    "src/TRUE-HOST-WIND-MOTION-POLICY.json": {
+      "bytes": 4280,
+      "sha256": "bbfed18e6e76fdc151b7e16bf0ef23478012ace999e5c588d7faff85d9e5ea19"
+    },
+    "src/apical_growth.py": {
+      "bytes": 6442,
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    "src/bark_age_fields.py": {
+      "bytes": 2732,
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 8006,
+      "sha256": "d58bfba1c3b3cef70a6ca5017a72aabf36cee7c4df639f9d96e1d1c7d2239fab"
+    },
+    "src/build_species.py": {
+      "bytes": 59597,
+      "sha256": "5cd10de6f4a7028f0d0068aba9465d69ed3b14199291c0caaf8c2e7c1b13ae85"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 28655,
+      "sha256": "dbfef2c55b099894153bebb5cfe76841e896520ecd16c6bb5749ec11d3970a2d"
+    },
+    "src/fast_exact_author.py": {
+      "bytes": 4374,
+      "sha256": "5f0d148240031a78e368cd3b92cbf2c0d937bb2cc9cf5edbc7d6935d11a20479"
+    },
+    "src/host_wind_routes.py": {
+      "bytes": 3225,
+      "sha256": "4de2e753a335e5804a0357a76f676a181a20392b282872af394b0ffceae27e26"
+    },
+    "src/juvenile_node_coverage.py": {
+      "bytes": 3855,
+      "sha256": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f"
+    },
+    "src/leader_sync.py": {
+      "bytes": 1795,
+      "sha256": "deafbc865690984d62140b7aa04f306a7e8b040f8dfe37aae53534583a660528"
+    },
+    "src/leaf_fold_clock.py": {
+      "bytes": 1075,
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/persistent_spray_wood.py": {
+      "bytes": 10093,
+      "sha256": "d781f69e5ecdd1c0f6f8a1e4e97497d5ca15e3548c3f0b41fc4d93b0bedd23c3"
+    },
+    "src/plant_model.py": {
+      "bytes": 24096,
+      "sha256": "cd436c7d069fe4904f4cbf76b64166db2062315f079d1ac4af9ad71f636d6c69"
+    },
+    "src/probe_species.py": {
+      "bytes": 4050,
+      "sha256": "3d3b28e584a4a7a74c62a7caa0930c094be5ecff9d95d68a3100eb6ff6958637"
+    },
+    "src/season_handoff.py": {
+      "bytes": 3668,
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 26351,
+      "sha256": "94585e800745fd2baf2a07361d44dc8b1a7d68a6e8eef0475aad3045642c032f"
+    },
+    "src/spray_shedding.py": {
+      "bytes": 950,
+      "sha256": "09758ee9b86e682f82cc611f058ff2b937e01ec10ac4d19d1df74b265aea76ff"
+    },
+    "src/true_host_seats.py": {
+      "bytes": 9915,
+      "sha256": "c2f85d52278eedb79a8b92da676ea0ca9d94e2840be598bc9868cc9164b2902a"
+    }
+  },
+  "nativeGuardSHA256": "d58bfba1c3b3cef70a6ca5017a72aabf36cee7c4df639f9d96e1d1c7d2239fab",
+  "nativeStarted": false,
+  "parentActualIndependentStockSHA256": "8b407e3bd1cca4df5366183a3e87093efdc8e7b903c3dd1bb4dad2a254070b05",
+  "parentActualNativeCompactSHA256": "f7c92e7c0520b964eb9c95005bc36c584b9a417e744c80e6fc49fde9ad01fac0",
+  "parentEdition": "revision-c2-8-1-true-host-wind-agefill-lineage-fix",
+  "parentSourceManifestSHA256": "643275ba35936d8e7a15cd81b6fb05d065ce8b7b3c0ef31b468dc00f3a15dfcf",
+  "species": "copper-beech",
+  "stockBlenderSHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+}
