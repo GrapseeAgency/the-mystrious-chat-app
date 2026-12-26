@@ -1,0 +1,22 @@
+{
+  "actualExactPriorNativeSourceRawSHA256": "596bd700ce428ae65d8ecbabd96e6225d8d088a6bf7010716322f64885eadc45",
+  "kind": "Independent source native-like wind predicate of two actually corrected age-fill instance bases before actual native readback",
+  "nativeStarted": false,
+  "sourceExpectationSHA256": "7b3bbbe6d67cc7e22d71e41d2dfd2f9a11ff19c1368b55f9c9c06d71c6007425",
+  "witnesses": [
+    {
+      "actualOriginalHost": "arm/00/00",
+      "frame": 148,
+      "row": 0,
+      "sameSourceStrictThresholdM": 4e-06,
+      "sourcePhysicalWindPredicateMarginM": 0.0004303162820208148
+    },
+    {
+      "actualOriginalHost": "arm/00/04",
+      "frame": 169,
+      "row": 5,
+      "sameSourceStrictThresholdM": 4e-06,
+      "sourcePhysicalWindPredicateMarginM": 0.0002775380160248247
+    }
+  ]
+}

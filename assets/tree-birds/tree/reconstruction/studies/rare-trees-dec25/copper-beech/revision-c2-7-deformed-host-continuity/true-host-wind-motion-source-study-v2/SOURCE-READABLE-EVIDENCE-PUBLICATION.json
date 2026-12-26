@@ -1,0 +1,64 @@
+{
+  "actualPriorFailedStockPreserved": true,
+  "files": {
+    "actual-c27-stock-failure-source-diagnosis-v1/ACTUAL-C27-FAILED-STOCK-SOURCE-DIAGNOSIS.json": {
+      "bytes": 73920,
+      "sha256": "773f0650ca41365e4f7fb0076ba6a3d081b4d9bb9561dff620e469cb5932442e"
+    },
+    "actual-c27-stock-failure-source-diagnosis-v1/ACTUAL-C27-MATURE-WIND-SOURCE-SWEEP.json": {
+      "bytes": 10484,
+      "sha256": "0945be6049500b611723dc01a8baba520e02bd39c98b1b3d2e3f0ca80398bfd2"
+    },
+    "actual-c27-stock-failure-source-diagnosis-v1/audit_actual_c27_mature_wind_sweep.py": {
+      "bytes": 5632,
+      "sha256": "df2ff54853f43171f60cf84a5457aa17c9ce73cf0801730321d758396457ca91"
+    },
+    "actual-c27-stock-failure-source-diagnosis-v1/diagnose_actual_native_cap_failure_v2.py": {
+      "bytes": 9079,
+      "sha256": "7d8678a051ba84f4a6de129db3f87027fa709123adce9ce0fbf7f683c2b63205"
+    },
+    "true-host-wind-motion-source-study-v1/ACTUAL-F254-WIND-ADDITIONAL-SOURCE-TARGET.json": {
+      "bytes": 1656,
+      "sha256": "a9fe0691926d651143e011a15e8b311139b02bbe8e40cc693b642650915d1fbf"
+    },
+    "true-host-wind-motion-source-study-v1/MATURE-HOST-ANCHORED-WIND-SOURCE-PILOT.json": {
+      "bytes": 2936,
+      "sha256": "cbe134a9fcc8b3b98cf228a915322630e6b777a9b990e04a091e77039cb19a83"
+    },
+    "true-host-wind-motion-source-study-v1/diagnose_f254_additional_target.py": {
+      "bytes": 5435,
+      "sha256": "7d3886a709e73f44be835193ffc57d76d9a7b2c6fb69ecc3c2e97d5e1e8525ca"
+    },
+    "true-host-wind-motion-source-study-v1/host_wind_routes.py": {
+      "bytes": 3214,
+      "sha256": "d43527434107271424fcbb3582a71c30a2cf33433a196c9bb14a4bac78ec8ebc"
+    },
+    "true-host-wind-motion-source-study-v1/pilot_true_host_wind_motion.py": {
+      "bytes": 4502,
+      "sha256": "d4e8f3396f49d4b60055e28f6b09610b0fd0d99c345f592b6ab246f3fce4efa8"
+    },
+    "true-host-wind-motion-source-study-v2/BUNDLED-PYTHON-WIND-AGEFILL-SOURCE-PARITY.json": {
+      "bytes": 461,
+      "sha256": "50f05d871eef61d756534df85f85619b13e002acf41f19a1fc23df8558def8d3"
+    },
+    "true-host-wind-motion-source-study-v2/FINAL-TRUE-HOST-WIND-AGEFILL-SOURCE-PROOF.json": {
+      "bytes": 160178,
+      "sha256": "5feb08ee3869390ff7762355a169cf70f1a956aa99169d8703aed3eaddc79b74"
+    },
+    "true-host-wind-motion-source-study-v2/host_wind_routes.py": {
+      "bytes": 3225,
+      "sha256": "4de2e753a335e5804a0357a76f676a181a20392b282872af394b0ffceae27e26"
+    },
+    "true-host-wind-motion-source-study-v2/verify_bundled_wind_agefill_parity.py": {
+      "bytes": 7177,
+      "sha256": "8201ac07a661256d85b7bf6fc7ac61250a2c833a5399af5198d47db224667e1b"
+    },
+    "true-host-wind-motion-source-study-v2/verify_host_wind_and_agefill_source_v2.py": {
+      "bytes": 14881,
+      "sha256": "91949693a4cd475c658a72ed9a791d8d20506a41263f3a206985787ad5dd3e48"
+    }
+  },
+  "noNativeLaunchOrOpaqueTransfer": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-7-deformed-host-continuity/",
+  "sourceManifestSHA256": "2dffb22e62e87d527199f010fe24453a59987ec9faf552e2889c72e9c67c1e1a"
+}

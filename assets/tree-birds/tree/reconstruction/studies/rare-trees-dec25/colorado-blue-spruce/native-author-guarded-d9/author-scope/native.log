@@ -1,0 +1,14 @@
+/workspace/shared/rare-trees-dec25/colorado-blue-spruce/native-author-guarded-d8/Colorado-Blue-Spruce-Native-D8.blend: OK
+/workspace/shared/rare-trees-dec25/colorado-blue-spruce/native-author-guarded-d8/author-proof.json: OK
+/workspace/shared/rare-trees-dec25/spruce-d9-juvenile-continuity-v1/spruce_d9_native_continuity.py: OK
+D9 actual native root neck and needles author 2026-12-26T04:12:13Z
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/spruce-d9-juvenile-continuity-v1/spruce_d9_native_continuity.py", line 14, in <module>
+    import spruce_d9_native_needle_direction_strict as N,spruce_d9_root_continuity as R
+ModuleNotFoundError: No module named 'spruce_d9_native_needle_direction_strict'
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/spruce-d9-juvenile-continuity-v1/spruce_d9_native_continuity.py', exiting.
+Blender 4.3.2
+Read blend: "/workspace/shared/rare-trees-dec25/colorado-blue-spruce/native-author-guarded-d8/Colorado-Blue-Spruce-Native-D8.blend"
+
+Blender quit

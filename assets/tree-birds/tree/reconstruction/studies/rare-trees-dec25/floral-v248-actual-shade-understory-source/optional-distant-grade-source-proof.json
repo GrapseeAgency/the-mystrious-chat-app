@@ -1,0 +1,43 @@
+{
+  "scope": "Optional source-only physical landscape grade, not enabled or native rendered; original exact local root soil and outer seam untouched, original camera unchanged.",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "source_original_inner_root_grid_unchanged": true,
+      "source_exact_original_512_seam_vertices": true,
+      "source_all_original_outer_horizontal_points_and_faces_exact": true,
+      "source_prior_max_edge_grade": 0.1175666968708154,
+      "source_optional_new_max_edge_grade": 0.15481834644301196,
+      "source_outer_native_vertex_count": 2560,
+      "source_outer_native_face_count": 2048,
+      "old_altitude_bounds_m": [
+        -0.17689531699870525,
+        0.16416692035351715
+      ],
+      "new_altitude_bounds_m": [
+        -0.2518324338678679,
+        0.8925607410571365
+      ],
+      "maximum_real_outer_elevation_correction_m": 0.8713336233616461
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "source_original_inner_root_grid_unchanged": true,
+      "source_exact_original_512_seam_vertices": true,
+      "source_all_original_outer_horizontal_points_and_faces_exact": true,
+      "source_prior_max_edge_grade": 0.11764040985400061,
+      "source_optional_new_max_edge_grade": 0.15479103101396618,
+      "source_outer_native_vertex_count": 2560,
+      "source_outer_native_face_count": 2048,
+      "old_altitude_bounds_m": [
+        -0.2745298728699259,
+        0.2511680805691268
+      ],
+      "new_altitude_bounds_m": [
+        -0.39044008902954375,
+        1.3739291434938352
+      ],
+      "maximum_real_outer_elevation_correction_m": 1.3433060026825374
+    }
+  ]
+}

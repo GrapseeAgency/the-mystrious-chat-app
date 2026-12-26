@@ -1,0 +1,41 @@
+{
+  "files": {
+    "native-true-host-wind-stock-v6/EXPECTED-TRUE-HOST-WIND-NATIVE-STOCK.json": {
+      "bytes": 530242,
+      "sha256": "7b3bbbe6d67cc7e22d71e41d2dfd2f9a11ff19c1368b55f9c9c06d71c6007425"
+    },
+    "native-true-host-wind-stock-v6/SOURCE-AGEFILL-WIND-CONTACT-PREFLIGHT.json": {
+      "bytes": 795,
+      "sha256": "28477d89800127f7c6a72a3ee3125e0587e5dd50318e0ffef6e1201d55e02c9c"
+    },
+    "native-true-host-wind-stock-v6/TRUE-HOST-WIND-STOCK-READINESS.json": {
+      "bytes": 2298,
+      "sha256": "747f2913f53eae861e7a4f4933ec91d8d8f4adc38335622249973651754551ea"
+    },
+    "native-true-host-wind-stock-v6/prepare_local_true_host_wind.py": {
+      "bytes": 10796,
+      "sha256": "34f615d4bbce2f272c032d23eb65b2a9c2f4dbf240088d3eb84372fce8d8dc14"
+    },
+    "native-true-host-wind-stock-v6/prepare_true_host_wind_expectation.py": {
+      "bytes": 3887,
+      "sha256": "395380b047ae00237531d39b5352aabbfab7614e57c5127abe0faa66323f38bd"
+    },
+    "native-true-host-wind-stock-v6/probe_true_host_wind_stock.py": {
+      "bytes": 26382,
+      "sha256": "1529f273c56c85d1cd565856386a955dcb7f150008a348331e2f164abd39d79a"
+    },
+    "native-true-host-wind-stock-v6/run_true_host_wind_stock.py": {
+      "bytes": 10820,
+      "sha256": "3451e3cb3067ca6d7f4f57255c72f6bec1da80cd3f45339c8fcb0fe2e68e205e"
+    },
+    "native-true-host-wind-stock-v6/verify_agefill_source_wind_predicate.py": {
+      "bytes": 7253,
+      "sha256": "b52fb359db6bd56ac92cff3105412dd658fc3cdea2c4d10a861ef8fd8ccd65fd"
+    }
+  },
+  "nativeStarted": false,
+  "noOpaqueTransfer": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-8-true-host-wind-agefill-continuity/",
+  "sourceManifestSHA256": "ed3d8b24259d346f14d3ff973396c8a31012ceb966afdb7f0aff1d98a221d223",
+  "sourceOnly": true
+}

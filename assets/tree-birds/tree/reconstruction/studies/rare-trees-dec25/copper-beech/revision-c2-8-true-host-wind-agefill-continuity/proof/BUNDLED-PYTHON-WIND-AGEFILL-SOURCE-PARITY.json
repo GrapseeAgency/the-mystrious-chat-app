@@ -1,0 +1,11 @@
+{
+  "actualAgeFillAll23PoseBytesExact": true,
+  "actualAllControlAndSourceRouteFieldBytesMatch": true,
+  "actualAllOriginalControlSourceDates": 23,
+  "actualOriginalReleaseAndGroundFieldBytesExact": true,
+  "finalExactSourceProofSHA256": "5feb08ee3869390ff7762355a169cf70f1a956aa99169d8703aed3eaddc79b74",
+  "kind": "Bundled stock Python pure source author parity; no bpy or native launch",
+  "nativeStarted": false,
+  "numpy": "1.24.3",
+  "python": "3.11.9"
+}

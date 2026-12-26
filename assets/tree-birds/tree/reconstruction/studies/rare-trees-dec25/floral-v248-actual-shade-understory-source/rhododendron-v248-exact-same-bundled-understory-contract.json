@@ -1,0 +1,31 @@
+{
+  "species": "rhododendron-arboreum",
+  "scope": "Exact same official bundled Python expected future native float32 ground leaf stage geometry, no actual native or optical result.",
+  "same_official_bundled_python_sha256": "8cdd0a850fb71c7d83e8c8748651f7175ab9af85167ca5c08d0f0acac1ca7d85",
+  "actual_prior_native_ground_bound_physical_source_proof_sha256": "2a162363fe451d041d53d53061486c7aa877e036909a946544d4c41e6913574b",
+  "exact_new_existing_root_exclusion_radius_m": 0.48175,
+  "source_actual_seeded_new_blade_count": 9400,
+  "source_actual_real_tuft_count": 1135,
+  "source_actual_irregular_colony_count": 60,
+  "same_runtime_exact_source_genome_sha256": "8f4d0e9e0b6d1c069413258784e238b58d5fccf70a7c6f594e766a58b4f1cced",
+  "source_native_full_float32_stage_key_hashes": {
+    "1": "aba88712c2924517026b0c0cccd1f2f493d3aa2bd3924ab2d5e22988a175cd8b",
+    "85": "3a2eb3775c24b6d0adc84e97e5b94e4206908adec100dd145d3a7247c51f4f64",
+    "180": "bf35960d3a23e303f8a8b158d96d36a50e7e325be36bf9825e915993597caf37",
+    "365": "0f423015f1b9468811386ff65efd33e890f35d7ed0ab9506997c13dc13c98e3a",
+    "648": "817e3d5f8950d8c68a019b8434a23ff83cb31301974b267927a53abfb282fec3",
+    "720": "d22fb2e0c72ab83e8d6ac1b5d43ac9d60583e1342d22f8c8d372525dcb54a3ed"
+  },
+  "source_same_host_physical_proof_genome_identity": true,
+  "source_same_host_physical_proof_frame_float32_hash_count": 6,
+  "source_native_vertex_count": 103400,
+  "source_native_face_count": 47000,
+  "source_original_stage_frames": [
+    1,
+    85,
+    180,
+    365,
+    648,
+    720
+  ]
+}

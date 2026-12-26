@@ -1,0 +1,2791 @@
+{
+  "actual_all_D8_original_shape_sources": {
+    "actual_all_original_D8_key_source_records_exact": true,
+    "actual_new_root_keys": 112,
+    "actual_old_root_first_socket_and_distal_shape_key_values_exact": true,
+    "actual_original_D8_source_objects": 157
+  },
+  "actual_all_original_D8_appearance_except_documented_near_root_and_needle_direction": true,
+  "actual_exact_normalized_original_scene_source": {
+    "actual_all_inherited_mesh_source_sha256": "c5e5d0f542df87802c532648f4d1abe3dd130c6d4c7f831af1f0907a99394a43",
+    "actual_all_inherited_object_source_sha256": "c31ab0946c69a0206f30c99cf2c43f5ed94b1d2389ba10b73922562e9dabf614",
+    "actual_inherited_unique_mesh_count": 8813,
+    "actual_original_material_graphs": {
+      "D5.1 Blue spruce \u00b7 local cambial age and naturally scaled bark": "a915df1b344fe3ba2384eff6b126e72a499afd0d89cf866aa7931902a14ad234",
+      "D6 individually opened glaucous early needles": "f07939e93a1182e3ac2ba3e8edfb6e5fdc7bbf8b654bfc3f8e0cbb8c481c2d30",
+      "D6 papery young vegetative bud scales": "3c84df94c9950618988ed26475b40533f1fb34737e8cddd84a07f4dda471464a",
+      "D6 real conifer shade \u00b7 dark needle duff and moss": "59f1f3c6f928bf4c1a1623061c30ef76c4cf4ddefa56701e44611dd523b137c1",
+      "D8 living juvenile individual needle tissue": "f11ae210c0e614c58fba107d5f67c3ed8220545da9ce2e94df3d5aedc1a33d13",
+      "D8 living juvenile wood, exact old adult shader": "b62cbc059a9d05cf0374a7721ca4e2a187b976394636ff9b814e7eb471b89432",
+      "Fine curved rooted ground blades 0": "803954f02839445134c7d8e5e2c8ce87e892ff3c21ccbbf4038129cad01d3313",
+      "Fine curved rooted ground blades 1": "40afbf36478d262855a197968ded0d0cf1b1218166fc798f1bdd89cc47361391",
+      "Fine curved rooted ground blades 2": "098d10d85227d837f65de4eeca6597b9fd9b3b5e337e31df475cff0fca472457",
+      "Fine curved rooted ground blades 3": "7f20b19df0db5eb60bf6b80a33e1d55965a81aefe0cbbb75bd3be9638ef74f68",
+      "Glaucous shared needles \u00b7 same wax palette on linked shoots": "4b61f7eacaefcf4a37c5056b986065ef7422619c525d7986bd5300c9d8b1d020",
+      "Glaucous single needles \u00b7 new green to wax bloom": "c09c45e2884746b0b20fad3b5900928df41cfcf1514c2b378cca38cb12b98896",
+      "Individual fallen spruce needles 0": "2a6953f768f9e81c2516dfb5f05925dc0bf218bd2b44bf84d02a58f8b1e59c30",
+      "Individual fallen spruce needles 1": "9a237efaebd0770e6ba0b5e010b9566f0625c62223012a3f729c1ceac007187d",
+      "Individual fallen spruce needles 2": "8f3d2dd8e501577f92ab1d1aea57be176a1de2ee325f278e8f56d29642923bba",
+      "Pollen cones \u00b7 pale apricot and ochre wax": "f81ed33b860e93399b69a597ca0a6519fa3b20154c718c802df00a49bc86e5c1",
+      "Seed cone scales \u00b7 damp green to papery chestnut": "577461b2a48f186d77bbe3bbdcb2746ca025966bf2f74b63e62fefdf0d71642a"
+    },
+    "actual_original_native_modifier_groups": {
+      "Cohorts from fixed organic sites \u00b7 spruce": "882d0dbbd71207fd22039df1f42a2b281406cdab42b2bffb491b3d98050e2c86",
+      "D8 \u00b7 actual evaluated wood surface and juvenile needles": "3b1005acf9dd3d69f664c00d8065617c6191c95e7a4f83c0295c6b1ad66773e1"
+    },
+    "scene_object_count": 17555
+  },
+  "actual_new_needle_native_records": {
+    "actual_60_original_native_carrier_meshes_retained": {
+      "0:0": {
+        "all_nonrotation_data_exact_sha256": "56c7680757560024d4e36b3f0d04ba39479c8c358847b497f2cc485b931de635",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "281e99648415998369fa184dfe536f5f7132b2dd3cdfb81663a746b201004849",
+        "new_exact_full_mesh_sha256": "cdce6d6564967bd6c3fc511d7dbf4d1830d6575d1aa0632d79fa13627bf9cf10",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0000",
+        "old_exact_full_mesh_sha256": "ea53d0a030b9582a8969a30947e23541e7eda4f092b1bf158c344987b5cfe9ce",
+        "old_native_mesh": "Native organs on 0000"
+      },
+      "0:1": {
+        "all_nonrotation_data_exact_sha256": "e9401146c8ca547d9c44a3a6d0796267ab1ed2c5e91ec38a787f4cb658bfcac9",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "c1f5f38baedeb0c4a09bb225569c50d1929e93915c9bfc5afa1d613d30190850",
+        "new_exact_full_mesh_sha256": "310179a9ea8231e3e7a0f7cd44dfdb82de24b2974a4c900a8d56a2ac284b728c",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0001",
+        "old_exact_full_mesh_sha256": "0d142a2030ed89c7e147ee0863ee495a1008634e496bbce9333b1c66c1d883f4",
+        "old_native_mesh": "Native organs on 0001"
+      },
+      "0:124": {
+        "all_nonrotation_data_exact_sha256": "7abbb05ffad678b8ecb7a90f0dc128261bc92474464639b65128967eda7c9cbc",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "a81a729ea8188f4a8de6ab17ebfbcbea77b8541cc2fa6117b5aedc96b7a153bc",
+        "new_exact_full_mesh_sha256": "06a318f523a5ddfbe3bef9cbd451a85205403b858159bb98d227be55588e303d",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0124",
+        "old_exact_full_mesh_sha256": "1eb9674fb3d8668910eb2bbc5688834259b83d6cc7ca1d7365fd88d023b8956b",
+        "old_native_mesh": "Native organs on 0124"
+      },
+      "0:152": {
+        "all_nonrotation_data_exact_sha256": "bbe57e145cfbd9c4727fea3b83afa58c2eef35dc4974a7ac1220a2df9191dba9",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "f0d2f1d614a65888b08fc5a6abbf4e93ac81c4039ee7125101169332834c445b",
+        "new_exact_full_mesh_sha256": "186b28005719cc93ed745b1a742e144f67d84fbbfbda68077d896cc284d25d60",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0152",
+        "old_exact_full_mesh_sha256": "dedcc80102167a12af3db5b23b5cccfdd2a75a5d918633f8784107c29d2140c2",
+        "old_native_mesh": "Native organs on 0152"
+      },
+      "0:180": {
+        "all_nonrotation_data_exact_sha256": "cca99982b93b62670f289aec003c45409c8e9549b3c4134b5e8a5b31d477774e",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "3d7456d32f418070a110678c2b639006b656b513a3bcacf9408e46f05ce88103",
+        "new_exact_full_mesh_sha256": "aa48dae31fec15b81f0ae1617c2218905f7c0050d9fd8c6b96b8ea701109b6fd",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0180",
+        "old_exact_full_mesh_sha256": "56699dd3df9f17391c25499bcb742652143816e192698066a29c499fd4b04b3f",
+        "old_native_mesh": "Native organs on 0180"
+      },
+      "0:2": {
+        "all_nonrotation_data_exact_sha256": "041b9bdbf70effbb63911c02ff0ba7eea0770732d0745bb6a4eb2d0cde2c8b6a",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "229d8f4d6c4c35b749c03a52b84d932a65b3ad22b1933d7079c5812eac5214fb",
+        "new_exact_full_mesh_sha256": "8b4b68f3fb35a62886fd4f342959e6712e1cc210388787b0c31b6938f7c10195",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0002",
+        "old_exact_full_mesh_sha256": "5a87b5e656092efa622de20d4b77866a2703b1c549bec09d1c125b502762df5e",
+        "old_native_mesh": "Native organs on 0002"
+      },
+      "0:208": {
+        "all_nonrotation_data_exact_sha256": "bafcbc050077779fb9b8580a873a22438337f0ed84d824f20378e6ab8818215a",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "2ce6e88b14271c0bb18ee4d037f15b0889398e36a456152afc7330a231cff6d0",
+        "new_exact_full_mesh_sha256": "a10fe0cd15c3309b3eefb289063320a5476023b7c856ea21ffc69a6f25abf1e4",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0208",
+        "old_exact_full_mesh_sha256": "60e1a1bfee5d583a9ba722770212486a2102800e8c551e0fcf6e009d27e2e250",
+        "old_native_mesh": "Native organs on 0208"
+      },
+      "0:238": {
+        "all_nonrotation_data_exact_sha256": "8e60c52ef52ebc358f8879cac1216f00dba46b711ee5d0f4244b7d3cc89565f9",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "602146a1f7cf5335cdd26907aadc72bc9270088119bfb8b40ed666ad4d26e44d",
+        "new_exact_full_mesh_sha256": "a280f396dd6a8c0b57190b5b111678059c5a7efe76204bfda391cdd9b1a971cd",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0238",
+        "old_exact_full_mesh_sha256": "96876dc8cd2314a0d65bfe04074b7c0228a28fadeebd923270cf0357cc5ba29a",
+        "old_native_mesh": "Native organs on 0238"
+      },
+      "0:265": {
+        "all_nonrotation_data_exact_sha256": "30ab5c28ec4e8f3e50a3aaaf3a59a93dcb6bdf27e5897847e6a4bd3e5cca0d36",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "7feec993944ebb78f7ec509e126931cf637338f435036ec6f94631ecc77addd0",
+        "new_exact_full_mesh_sha256": "a4eb167c2291c5fd96ea60ab33455044ef66ec16cf3c301e98b37e6a33196690",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0265",
+        "old_exact_full_mesh_sha256": "883aba17d0927dbd3c62493fd2a97c9b773f4258f3bfa13d7881f25d6d09f91a",
+        "old_native_mesh": "Native organs on 0265"
+      },
+      "0:293": {
+        "all_nonrotation_data_exact_sha256": "8619d93e564555b0eb04eeeff9936e8a82455b109aa07cda73bc7da689405cba",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "5f9c897b039e7fc48a1f86df555c7b85136186661f5ab66cd7486a5453a5560a",
+        "new_exact_full_mesh_sha256": "7ddbcb338483e5ea277e3a9dcb037ab28ea761003e6ab9f3d521b34e50ead39e",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0293",
+        "old_exact_full_mesh_sha256": "e2bfb2d8dfb1a95d15dc400253dba1c20fce0aa2bee3351d68186b89c0801a58",
+        "old_native_mesh": "Native organs on 0293"
+      },
+      "0:3": {
+        "all_nonrotation_data_exact_sha256": "dbedf94c7f75a949c51c5a148d4e90b6e81a84779e618bdd8308238e6a8050a2",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "68124b7d0676588c533299dd3076eb6ac69c40545a5baa5bfc590d270858a451",
+        "new_exact_full_mesh_sha256": "37287575f89cc6308bb1d284e09b671e52b7087c1c3a097353a2f0c47d3039d5",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0003",
+        "old_exact_full_mesh_sha256": "5c74284f4ecb9d638a38c26feaaa7288cc8f3bb97f3f74360244352a004e65be",
+        "old_native_mesh": "Native organs on 0003"
+      },
+      "0:323": {
+        "all_nonrotation_data_exact_sha256": "34912ce7e3bf9d5a09acdd342676fcbb367dc3ef5d157d9870d2b066c31b321d",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "e25a8e9ff9d38bdef130ac27f50aebd3e791196690c24d6c110fe9af3a122400",
+        "new_exact_full_mesh_sha256": "589f24572d40b9d8dbcff44fd879a9403840d3604af7ae97c5759a62370e6c88",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0323",
+        "old_exact_full_mesh_sha256": "73cf8c55e2bf09cd0a09b4172f522d932a0be7287fc8bfe2de2b441ca3dd853e",
+        "old_native_mesh": "Native organs on 0323"
+      },
+      "0:353": {
+        "all_nonrotation_data_exact_sha256": "ff8eb74f9e0a739351104d6598661774bdab1662f73e5cc3d2d70df26bb40951",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "fc3e96d6b15505c523e884ab0cf8cffb0dd1928d7c0cf403d30bd215a8bdde6b",
+        "new_exact_full_mesh_sha256": "5a85ae1a4ef261fe5d8f4b7fc0fc2a1a5481089816ecd293f73738b3d98b5139",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0353",
+        "old_exact_full_mesh_sha256": "36c5049116e4a732633c852d50e38246502983f60b6febf4bf1ecd31746178c0",
+        "old_native_mesh": "Native organs on 0353"
+      },
+      "0:381": {
+        "all_nonrotation_data_exact_sha256": "b779966664759b919f7e1d26f1ab60863cc913fdde31a0ed224a59ae1b315011",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "bc7a7094632dedd2d89a9b66d6a24ddebd27287edbce230c211ab55add12265c",
+        "new_exact_full_mesh_sha256": "80c5b51948ccf134d21b9585e9bbdc8d50e5a47da4084fa91f7564b70b32b644",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0381",
+        "old_exact_full_mesh_sha256": "1d18d8b69ffeb18c0ef1ea4a131944ebf88faf38d6c78623c8cecd3c676cbdab",
+        "old_native_mesh": "Native organs on 0381"
+      },
+      "0:39": {
+        "all_nonrotation_data_exact_sha256": "af8294b4438c27e1eac55759606120d18ce02dd14f9728f6184439575ae67ae3",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "5cf4d8c1dbca82c770a49e7bd50d6963e07f12a9bb95f5158978baafbe5eacc7",
+        "new_exact_full_mesh_sha256": "1d8c7fa0b5914ebadb01a9025627d6a8aafde43e6e021219fa95337b45420cce",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0039",
+        "old_exact_full_mesh_sha256": "54ebbcb74fb285a25de5e5bc2cd01e044baf6186c488a562715e32ec3058af65",
+        "old_native_mesh": "Native organs on 0039"
+      },
+      "0:4": {
+        "all_nonrotation_data_exact_sha256": "9dfab5f080b87ee23ba8a9f0e018e6f68d37162320e7b19ab55a606e6ef49a01",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "a12ecd0da70dd398b0264836ebbbccd7f9607fe38c1646101e4e71fcd4dc37c8",
+        "new_exact_full_mesh_sha256": "957688c95f93ccc45d3d15b35fa12542aef58842cf200ad202d335ade1eb93e6",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0004",
+        "old_exact_full_mesh_sha256": "2c0a40348d011d9fc755027873612177e13372a40d5e2933b36a0dff616eceb2",
+        "old_native_mesh": "Native organs on 0004"
+      },
+      "0:408": {
+        "all_nonrotation_data_exact_sha256": "b85c5d711cee0d5f34b634d76942aa124264ac604695a9ae06c9e1bdd21a1b56",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "cc1fc0d16f32d9155cbbb394de15a52a22516f1f6098b22089921540462ad603",
+        "new_exact_full_mesh_sha256": "bd15ec6922ef65b491d63fd4cb36dca1e4cb1e4543e606561aef6eeb3829524a",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0408",
+        "old_exact_full_mesh_sha256": "a733588a3961c23da943a893b06e12341597fed82a007ac4f04af63fa86bcdac",
+        "old_native_mesh": "Native organs on 0408"
+      },
+      "0:438": {
+        "all_nonrotation_data_exact_sha256": "427eb4d31da4cab01b0d0f9957b0066758ece189c0dd6546a708eb0b0549b982",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "fb43d8b0f41a7a0d35531682c7c6c0e262814bb4616ecd52f4e0982ee4782a46",
+        "new_exact_full_mesh_sha256": "437e96fd2fa9466de39421a80b55350b592d44abddb2fab4eb5ef75c85d86ba6",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0438",
+        "old_exact_full_mesh_sha256": "69d22aab6bfa28c00f2f49f75a537a1ce07c0a59a60cfd1db6ab37509c3d4927",
+        "old_native_mesh": "Native organs on 0438"
+      },
+      "0:466": {
+        "all_nonrotation_data_exact_sha256": "2e5e3f2f18eedfbf1b7dc21c65d999d53c9de725fa26f3766ee550205e113cd0",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "5e77b5f3c362ee6577a5e3935fe28bbeb416f51b294e0c21f5c38aafd2ce43f7",
+        "new_exact_full_mesh_sha256": "e0c172d0a6ac4194e571464f77415380d9d9f7feb4eae70b07ec5edecbae5f9a",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0466",
+        "old_exact_full_mesh_sha256": "41c0e6586764aaefb06735e6d04de64279e206573325c2ba12317c3825f02cca",
+        "old_native_mesh": "Native organs on 0466"
+      },
+      "0:494": {
+        "all_nonrotation_data_exact_sha256": "1b005d8944d39fd0fee899c3b6e39cbc05775b1731b1e4ab6220d0d5fee7cacf",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "3776be39ba7466e5c0ed0b095d89eb00cc1cc4df61f3829fdc058dafc685733a",
+        "new_exact_full_mesh_sha256": "b8e9597c95582f2ac299110ec58b40142a3c958ebb5358177a4561b41452f86d",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0494",
+        "old_exact_full_mesh_sha256": "b0aa26d0ed3096207543655b1450f046753d56f9111537ea29323edd16cb9bab",
+        "old_native_mesh": "Native organs on 0494"
+      },
+      "0:5": {
+        "all_nonrotation_data_exact_sha256": "7aaa5c5c5066893c31380f21d7ce93bb5a315abefeaf523570967032a647d458",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "0fcc1c92dbeba2c5bd74890d604ff9097be235b04970ccbb738b067dfc2b685a",
+        "new_exact_full_mesh_sha256": "3e258235f74b21b94bcdad217b73cb7fe64ffd7328fbf709dc88bc338928c907",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0005",
+        "old_exact_full_mesh_sha256": "5100a41968b5bcc28477adec14cf513360768e6686ae5ee6276f0ec326b7f4e4",
+        "old_native_mesh": "Native organs on 0005"
+      },
+      "0:523": {
+        "all_nonrotation_data_exact_sha256": "4c02445ec3685ab6f29aeac26e9d87f299162eed36adc23934f282f91e6b5378",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "d7786801fce92b9213b954133cf030f69d3f2f1720f6c13e81f8523bbc2deb45",
+        "new_exact_full_mesh_sha256": "caec1a3e3f2240f3e3ea8d82dd4198c42b487bfd4a421d446f472ef4296ddff6",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0523",
+        "old_exact_full_mesh_sha256": "7772a4efa4c9e1f6e55de0cc26461c429682ed54ee2bc9b117c88b220ed99492",
+        "old_native_mesh": "Native organs on 0523"
+      },
+      "0:551": {
+        "all_nonrotation_data_exact_sha256": "1ff0325c45f66e253b6ad79abbf856371e09c6f3a84edd1205eea7b67b3bc689",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "ee35f87ec3f438867a5f06fd779a56ea0458f678dc35407bcaaffdc2e0276274",
+        "new_exact_full_mesh_sha256": "cef54629bd68cad12ab6198fc560a851c1afdd6ea5eccbe87b11a8b73071b7b3",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0551",
+        "old_exact_full_mesh_sha256": "b42b5601f5049d7facfa775a4b68756193af64bc2196ec6ad2cc183692115186",
+        "old_native_mesh": "Native organs on 0551"
+      },
+      "0:579": {
+        "all_nonrotation_data_exact_sha256": "2bddcc7ec670be5f7742a5e1804e941b1c0345cb9f1d1a62ae2c52f363f43718",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "fb6d9932712b821fb06918031d9a56625650ae1f8e18e486653e177fef75474d",
+        "new_exact_full_mesh_sha256": "81798ec1a97a9800dc2003d2615d58b61f84432c3031565d63c4283576c4d8b3",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0579",
+        "old_exact_full_mesh_sha256": "3ec1bcca1f82c8f9b315225651edbfa224891a847dd043275c862137d2619336",
+        "old_native_mesh": "Native organs on 0579"
+      },
+      "0:6": {
+        "all_nonrotation_data_exact_sha256": "394de175c28c0ec57d67d71d73e8c4189b34b3395d6bbea154d43bb47fa5071f",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "fd0be7999a95bd82cc858d640bf26dc79c90bb8768b8216d821395e904043d2d",
+        "new_exact_full_mesh_sha256": "392171a4d540c2c0b3098452fac5d2b6e761f86d58e1e825d181792ba491859b",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0006",
+        "old_exact_full_mesh_sha256": "a05c335d486570f7695e9b66cb2023be53ab4eda7713e88df795e017540f0e02",
+        "old_native_mesh": "Native organs on 0006"
+      },
+      "0:609": {
+        "all_nonrotation_data_exact_sha256": "1e93bad37ff8a27712668c3024b6c820f3295b865fd7c5f3b65011c6137b26cd",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "dbca41c679838ec8e7a161bcc15d3ed8249fc7666a3fd7077e7746c2b7b168ca",
+        "new_exact_full_mesh_sha256": "642a95cede05243a1583b8a8a3931e265df7c519d0f5d213df24ed3c9e970194",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0609",
+        "old_exact_full_mesh_sha256": "1af5dd4060e93b6b07a44f76d6b90fe5b2a91fd1ba3cd584392346db78ea4997",
+        "old_native_mesh": "Native organs on 0609"
+      },
+      "0:636": {
+        "all_nonrotation_data_exact_sha256": "ae3e5c3c50be8b6244330c3b8d3b2c5366cd12e0a34f8c46074ff915893ab35d",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "6b43f228897cac963a52ded88c247540e90b1e24ff05f019f19b0c9856ac2612",
+        "new_exact_full_mesh_sha256": "8eb93aadaa520708da2b78550b87c6640937ac10e802af27e234046d4b1c9f7b",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0636",
+        "old_exact_full_mesh_sha256": "267ced9a9780479a86bfb4d779f06a97d2982c0162d79df64ad94852a92a105c",
+        "old_native_mesh": "Native organs on 0636"
+      },
+      "0:664": {
+        "all_nonrotation_data_exact_sha256": "44cf034615152ba5f29d3bc15904ee5ee565d2035c23d18d97a07fa7e6f91ee6",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "484f3ac73279adf0265dcd40ccb7b9a0d8f5d5349065062dc0b1ce92e5623fb3",
+        "new_exact_full_mesh_sha256": "1dbd09774dde119f62457311ca87a007703c75fdc115f5d74dc00a334a6cf81f",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0664",
+        "old_exact_full_mesh_sha256": "71d6b1dc9f65b36a74cec062e30d062f1b1f72c5fef665049312faa80b01a47b",
+        "old_native_mesh": "Native organs on 0664"
+      },
+      "0:67": {
+        "all_nonrotation_data_exact_sha256": "6ded5125cf35446da1f7db71e1537f919db8611d1bca66e87ed6cf84b32dd7a9",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "11b6c048e10132c0c6faf2860f29137095076ab8066bb7eb09a877b71937615e",
+        "new_exact_full_mesh_sha256": "4f18c138e61cd3da2aea507c920ece965e3a9df19871ec1013b3486ffab75f8d",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0067",
+        "old_exact_full_mesh_sha256": "59fa3aaab1aade4d3cfa3ef81a5bd0acae52d94fc62a62f18829496f3b0f3a73",
+        "old_native_mesh": "Native organs on 0067"
+      },
+      "0:95": {
+        "all_nonrotation_data_exact_sha256": "deef3d94dbb8078b275d9319eb7ab4d6783a887ec8f59089535e97a7fb3528e2",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "9c67a132ffecbacf1c79a2d0562b3003b3dbf67740245e454aa877481962b91a",
+        "new_exact_full_mesh_sha256": "27ec69073a5c8a1ab9bfaf148a44df17ae56a456e54b4d5e9f287ac12b731c2b",
+        "new_native_mesh": "D9 actual needle orientation 0 axis 0095",
+        "old_exact_full_mesh_sha256": "73c202339cec1bcd652ca7eff35fd70674529609837aa81a367ccbc00598efd3",
+        "old_native_mesh": "Native organs on 0095"
+      },
+      "1:0": {
+        "all_nonrotation_data_exact_sha256": "02b8670e6a4bb4f81a20c10462436883e223458153eab30e2fe3bcd3f96433f6",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "781b3355943aa0cf9c3a2c1e2360cb80f390495456a5fe41d610656d57640cc3",
+        "new_exact_full_mesh_sha256": "877afa63a369d1eef29f309f918030d375acd390d2c3504a77e226cb2ff774a5",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0000",
+        "old_exact_full_mesh_sha256": "dfb81a0f169a12a7237f4165f9f6835fd526bf988c63b07e8e760edf9642df60",
+        "old_native_mesh": "D8 actual additional needle station mesh 0000"
+      },
+      "1:1": {
+        "all_nonrotation_data_exact_sha256": "cdb91230b8986a03b3d3d0407aa39c0c291e5050bfba000974156702efc287ae",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "f4eff0059c0ab8fc24b2423d65579ed571909682b80b3b665b78524bb8185009",
+        "new_exact_full_mesh_sha256": "e3e9a81fead1c7c9a561a245e40ce8c2d04b63fd13121bd7b696b7087b5ce6cd",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0001",
+        "old_exact_full_mesh_sha256": "f74908743c6dcaaf7f6070412ded0333ab407ef4bf41e568a080c23ff3bc38e4",
+        "old_native_mesh": "D8 actual additional needle station mesh 0001"
+      },
+      "1:124": {
+        "all_nonrotation_data_exact_sha256": "3b534846e2e9103fa4dd7ee01e7bda71d2d0d85e6f847aa64b226e08bd7d02bb",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "2100fffdf7c6dd6b1439031e1bab747b029c5ef48f26dad4b65c90a13e6562e1",
+        "new_exact_full_mesh_sha256": "5be1b3241686ae5d7c60cd611230227f54ad33b23893178aae36743bbde98afe",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0124",
+        "old_exact_full_mesh_sha256": "7e5b92083e9e5d3a7d05c3cf2a0258fe437170515fbb90fba1cc1cd29e0bba9b",
+        "old_native_mesh": "D8 actual additional needle station mesh 0124"
+      },
+      "1:152": {
+        "all_nonrotation_data_exact_sha256": "c3229fa8a381682225e2f1ca8697c7136e534ea3d24c033670eefb40869bef69",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "b78ddfad7d5bb9f5f9f14332635fa2f39e5015cc3080b34ad23afe947827bbb3",
+        "new_exact_full_mesh_sha256": "f51317750c26f6d93a3e143231f7be5655c2efcfef24fe2f8ca17344bfb8ac02",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0152",
+        "old_exact_full_mesh_sha256": "c259831f791c9af7df3f3db240f1187b1ce7617b12d55b4e7167ef13cce9ec39",
+        "old_native_mesh": "D8 actual additional needle station mesh 0152"
+      },
+      "1:180": {
+        "all_nonrotation_data_exact_sha256": "12f05ca36f4bb75334781b625ccbe03e513af9dfd2532063ee75a67d63e63f02",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "8ea6510d7b2d32a2f1717a4116c2a4f3f10e13426e2a219ad64f7bf990e0f932",
+        "new_exact_full_mesh_sha256": "899d3257c7ad27c32eb5fb18f726d7cb7f6543575c7c057f4e4eff44237d4065",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0180",
+        "old_exact_full_mesh_sha256": "d96392958ec15e3ad9bd0702a2f63d23be96b15b0b9f4e6079b6f7e82fd15e35",
+        "old_native_mesh": "D8 actual additional needle station mesh 0180"
+      },
+      "1:2": {
+        "all_nonrotation_data_exact_sha256": "fb875852ae17862882d2964f94386aabfa0c0ad04d3181f681f837645a081399",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "86ba87fb60d1459eeadf21a96456bb10f14a463df7ca44442ad9566baeb93b95",
+        "new_exact_full_mesh_sha256": "2ba20c502c247b8cbcc1dd395f94e453ecca7e8bb252b430e82e972a1221198a",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0002",
+        "old_exact_full_mesh_sha256": "12b0a08da589de1afe33a88f12d694950930c041dcf80f177b752a7b8dd4ddc8",
+        "old_native_mesh": "D8 actual additional needle station mesh 0002"
+      },
+      "1:208": {
+        "all_nonrotation_data_exact_sha256": "0f09b4c073aab077ba4c80a943022f1d57a84beb1dbeb1851b3cf696f60d4eaf",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "dc4cf2e89acd24ddbba93814586aa906463dddfcd59aa493f545bc1c650aa69d",
+        "new_exact_full_mesh_sha256": "6418078232565eff64fd39f1fac29192808aa3dbef834f31834fd359a92a941d",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0208",
+        "old_exact_full_mesh_sha256": "edce53db74b0a0fc142ce48c49bfd3c27654ba24430cfe8f4e44c1a8548b8f52",
+        "old_native_mesh": "D8 actual additional needle station mesh 0208"
+      },
+      "1:238": {
+        "all_nonrotation_data_exact_sha256": "926383f8f12c324ad2210eab2a80c9f44c7b721fdf5cbf199a3fc03d2ba51115",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "64599b437a4c62ad27686aa7631ce9d6101f3fba65d82a37772f499c6b90fd89",
+        "new_exact_full_mesh_sha256": "ee8bd7cdf323bf689488b4783a6f2807f8d78c3ce057c281f9bda7d6a2deda0c",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0238",
+        "old_exact_full_mesh_sha256": "9c493b82dd50806274fd2291934f3aa0a6d492f69db3d5aa3b4ce59405066c1f",
+        "old_native_mesh": "D8 actual additional needle station mesh 0238"
+      },
+      "1:265": {
+        "all_nonrotation_data_exact_sha256": "68079e3a9a8a1a071443c0e9884ad863b1f55c9ff48af0f19327ae5a07a9f86a",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "fd733f152dc01ae8b5af445ac24dc590d0065f14b9ab2144f885efec4d8a9978",
+        "new_exact_full_mesh_sha256": "71b5a258fddc0d6b3beb9ad5213ff4891e549845550ff75acc2b36c764fb5771",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0265",
+        "old_exact_full_mesh_sha256": "5f1fe9ff192364aa6b0607b63c4373ee98dd5f3890217e99398be91c8e38af66",
+        "old_native_mesh": "D8 actual additional needle station mesh 0265"
+      },
+      "1:293": {
+        "all_nonrotation_data_exact_sha256": "c1e7bbaa1c852bd55c6366f3020882acb081f5459715e76fc987677dc7c32637",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "92ade5638c6b2acaeec0dfb15f4830961fca504f955b4d3bd29e7d453a80a0a0",
+        "new_exact_full_mesh_sha256": "3b184930c38cc9826a24efd4527bb482a9d360aeb10c3781fb592592133ab436",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0293",
+        "old_exact_full_mesh_sha256": "6f7296332ff3e51e7e073212d054011c38ed92dfa688c24aa09f5b99aa9532e4",
+        "old_native_mesh": "D8 actual additional needle station mesh 0293"
+      },
+      "1:3": {
+        "all_nonrotation_data_exact_sha256": "6932d81547275c80c5c08b1323a20a25cd7ce93424572b836fb44a7b6e97e037",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "dd8f8f47f07d1b9505e74d3786b5e1c0a09b2a88237c6f239af39c0f5823dd95",
+        "new_exact_full_mesh_sha256": "b3febf2a76cefb33227edd33572cbfd31f0c2df709ace1bfdc2846068b04e73e",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0003",
+        "old_exact_full_mesh_sha256": "ab08410cca23fee0a54170ffe9a196b830bcf740df4c39a328cffe0b3f228206",
+        "old_native_mesh": "D8 actual additional needle station mesh 0003"
+      },
+      "1:323": {
+        "all_nonrotation_data_exact_sha256": "343f04adc4137656be748332d5c42f55cc40c5532de4d0227274899d5393eabf",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "6debd5168eb9fed484470b99ae9655a144f1d417629d73ee4b4e712c9c3118a7",
+        "new_exact_full_mesh_sha256": "06933685dcc9b88f250b3af77c9cccd5d7214038f3e3e85c3289dcb043495adf",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0323",
+        "old_exact_full_mesh_sha256": "a72287f3dd69ac5fbd98246f3985b596b17a47fe36b98c57c47e59d5e1ffbecc",
+        "old_native_mesh": "D8 actual additional needle station mesh 0323"
+      },
+      "1:353": {
+        "all_nonrotation_data_exact_sha256": "8257ef00b4eb34e9247a9d0d0e20ea0f63add85f2ad7655b38460459020f92f7",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "64e361efa5eb95d50eff2d010ba4c9d74640f4698805e111e0f3e1e7f6c34222",
+        "new_exact_full_mesh_sha256": "b766400489871090c27b60450cf841b0dcb80aabf324fdf06672d24e9c250b7c",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0353",
+        "old_exact_full_mesh_sha256": "e64ead3415723ce07a013b9513cf74f36dc9f3b149cb9cf3a341a5f4363b650d",
+        "old_native_mesh": "D8 actual additional needle station mesh 0353"
+      },
+      "1:381": {
+        "all_nonrotation_data_exact_sha256": "7cbe2ff9ddeababa0010abd573ba0948f0ea63cf8d23572e3e8c9b8436a9d0ac",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "abc7e2f83d428dd5c5ab184387bf76cbb80e680000afa2f3c72af207a7b29778",
+        "new_exact_full_mesh_sha256": "3d5e340c20afa058e21d98fc753802eaf17ae85a67ff4913e61c176ffa427f26",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0381",
+        "old_exact_full_mesh_sha256": "baeb72852c7538eadbff7677d6aaa9ffe35e586c47dceb34439e05aa51f378cb",
+        "old_native_mesh": "D8 actual additional needle station mesh 0381"
+      },
+      "1:39": {
+        "all_nonrotation_data_exact_sha256": "e2ebed429a1e8c8f2579130bc4ca74f7beb494d72d3ad3133534e17b9041de50",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "06afda22f4dd235a9c8cde6ac45759a3803f6df987a536b5182fcc7e2356a0f9",
+        "new_exact_full_mesh_sha256": "f3afab9bb4de13a5f061a8ea6968ce31d1f602bcb8f855abde17dfb8fcb213cf",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0039",
+        "old_exact_full_mesh_sha256": "93d203cb22c3cf203d043f532ab67da59acf29e71919c6508fcdfdc85fcd4ba1",
+        "old_native_mesh": "D8 actual additional needle station mesh 0039"
+      },
+      "1:4": {
+        "all_nonrotation_data_exact_sha256": "385a14c7ed6147742e9d1120d1fa8904e7e3092d7c3e76051d53d19f064cd903",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "46ca97492bd7625c226f18e4dea6ad2d80ddde6d37f802abb8d50a8022b3b2e9",
+        "new_exact_full_mesh_sha256": "b025e62293835090233f5b2485f1d27c3c623cd7a4ae5d6c4feec4bc59c3ffd4",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0004",
+        "old_exact_full_mesh_sha256": "4c7137300716749248041905be80d24746b986c6d2b4493006970b9701828abc",
+        "old_native_mesh": "D8 actual additional needle station mesh 0004"
+      },
+      "1:408": {
+        "all_nonrotation_data_exact_sha256": "5df654112772f5f109b7391636884b25331f842251566a10d6ceb75f979ad865",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "99ef890a1cf0ad814d6eb01a2816817ed450f0ed2ad8ac075ce41fd0ac7a0133",
+        "new_exact_full_mesh_sha256": "401e5a977323476954f02b857ed16e7c60d33f56d97006e1d6675e5bfaa1403a",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0408",
+        "old_exact_full_mesh_sha256": "d0a7118024166fea768747670b446dfde7b9e919b1ababef92936efb5afff78d",
+        "old_native_mesh": "D8 actual additional needle station mesh 0408"
+      },
+      "1:438": {
+        "all_nonrotation_data_exact_sha256": "6fbf5a8f4904102cb36064e5d47f6bacb66b4962617e1a3a01335d5ee2f65700",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "7402e2b1383b0ac42f78ecf7fe6aff7b933ed9c3e46831970a974f13502694f1",
+        "new_exact_full_mesh_sha256": "3803c03a5270198dac81145a1131b3e4c811c8600b0cd8fcc703fb7df28ff3e8",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0438",
+        "old_exact_full_mesh_sha256": "7f14afce13e06012ed7f4921e14c8bb738875a2c50a3a960a2b25c8b9643d867",
+        "old_native_mesh": "D8 actual additional needle station mesh 0438"
+      },
+      "1:466": {
+        "all_nonrotation_data_exact_sha256": "7b1843628cc0701ed4ef979db1b59f59299a2a075b1bac4147039c5cebcaf8a9",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "7797f8ee16d700938508054e105e18507e44038d841a8c05653d1bdf813cad69",
+        "new_exact_full_mesh_sha256": "1781386eaf4999319433557a32a948fabd5b7cf2308166b1ca14b4eafa2802d3",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0466",
+        "old_exact_full_mesh_sha256": "47ec7ab1de38a0968cd4a9108102318fb6f87c67eeb541d2870ad51340ac1a7b",
+        "old_native_mesh": "D8 actual additional needle station mesh 0466"
+      },
+      "1:494": {
+        "all_nonrotation_data_exact_sha256": "64f785ce486d1610bc24c026a83d681376e8e879c5570a4e023a4998e6d2f632",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "aaf637bfa4883a94d1dbc4138849e091210c7b5a6c362a4797ff05a174fb6528",
+        "new_exact_full_mesh_sha256": "a33f12db20e4fafa053e210a253a7f1d68729396f22020fefb15d658e9ae1e2c",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0494",
+        "old_exact_full_mesh_sha256": "4e563b705531aa7494be62e00400a4cc7cc3687e016f491367d42bac88a06a48",
+        "old_native_mesh": "D8 actual additional needle station mesh 0494"
+      },
+      "1:5": {
+        "all_nonrotation_data_exact_sha256": "2d521bb3d0555dd56d55cca95b07eb67b64de934e5146ee498a3d6c4a51ae4bb",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "c090a5cd050ac60ec58fbe2a709d682b433e60ae7c7a5e059ac666789f9a3248",
+        "new_exact_full_mesh_sha256": "c6d940cdfb13a2764772129e853c886ba3ece67b37652acc146e9bae22308871",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0005",
+        "old_exact_full_mesh_sha256": "61365a7fbe1c5dee75b7475709fdfe38499611f99ea8f4de847b4e8fe35e6ae4",
+        "old_native_mesh": "D8 actual additional needle station mesh 0005"
+      },
+      "1:523": {
+        "all_nonrotation_data_exact_sha256": "dbbcf5c9be78e79a069c182e23fb2b696be3a8ee2337701b4a0b219c3ecb895f",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "ab27c7f812f0f3b825c308356831823aca6a470c6de02c6bf8d819e4a0411b96",
+        "new_exact_full_mesh_sha256": "0c8b0d3c68b09b9c15b26b957a8224aff1630bf2ce2dcabb4cffb08a03e8882c",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0523",
+        "old_exact_full_mesh_sha256": "02741debc5c9a5fcb471f0fb63f0e7af9628ad7045e5dfddcfebb3acca4a4ae5",
+        "old_native_mesh": "D8 actual additional needle station mesh 0523"
+      },
+      "1:551": {
+        "all_nonrotation_data_exact_sha256": "f56c8d72ff6e915bdf5f1405479196fab79ba6b1337db9e5bc0eba782f0779a5",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "cab3e247b0b62b2f4dc567cf50c03b8cbbcdb90be964b5995c8aeea0a59493c4",
+        "new_exact_full_mesh_sha256": "a3b1953599761ac3176e064ecdff22e37149ad1b0d3ecfdd23834b6df62ff23f",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0551",
+        "old_exact_full_mesh_sha256": "d761c7094da7af2b3d9cdb2d0876eb3822342ae4901bd051e33dc4e6d426fc1c",
+        "old_native_mesh": "D8 actual additional needle station mesh 0551"
+      },
+      "1:579": {
+        "all_nonrotation_data_exact_sha256": "2edee8e4cbec19b1036ac917bae33f72728be957948f45aefb50d58a43fa1e03",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "fe7b59d9dcf86a4fa996613f8c8368b866a490b87a6db30088c75243a5399ed5",
+        "new_exact_full_mesh_sha256": "c5f1b272586df7fd374108d76186b600ac0e3c3ee1a6bf84e2f9b0a330266fa0",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0579",
+        "old_exact_full_mesh_sha256": "f79cc771aa29eb25fd9bb15af2224bced3f0a1da18d478f0da5a938756dbf01a",
+        "old_native_mesh": "D8 actual additional needle station mesh 0579"
+      },
+      "1:6": {
+        "all_nonrotation_data_exact_sha256": "d3376bf4fe11df499b33e4dd60d147a63d44ab6448f36502530406cbbbab9737",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "c3908e9afc9565ddd5cac60e25e8385f063a6531ea4acc15cffc4471956f1177",
+        "new_exact_full_mesh_sha256": "d0b92fc44f1d9060dd78e1e477b6a763c44b364e3606895fc298e2754043df17",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0006",
+        "old_exact_full_mesh_sha256": "d522abe1edc1b11317e2f21d6dc17fbe43fa0eb18adc333ab22a6d4970feeedc",
+        "old_native_mesh": "D8 actual additional needle station mesh 0006"
+      },
+      "1:609": {
+        "all_nonrotation_data_exact_sha256": "f7ba227ec871c5123ed53e3a161973bc62d8ef59af99ae0d6a48c5e1632adcec",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "a28c374e10d6928fb601e1c9a75ce097dd38c585c89a3c081606ff0475120c4a",
+        "new_exact_full_mesh_sha256": "ad27f6140b442e4edb7527a06f4a6760cbd9f3f703cc250a565c06ddcab2847c",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0609",
+        "old_exact_full_mesh_sha256": "658ce28db1067c018789baf07285d4eb539a2044345b843db8e7df9d24d57641",
+        "old_native_mesh": "D8 actual additional needle station mesh 0609"
+      },
+      "1:636": {
+        "all_nonrotation_data_exact_sha256": "4ea963b2878e7f0fbcb7b2a4a708b7099aba9798c3ec2ec4430c891f450b0da7",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "c1027200ac876cc3401ecfc25b976d6381c04d100a861584ed842cbddcd28e2d",
+        "new_exact_full_mesh_sha256": "527c74fe6f639ae7d21fa32f02dc0a2ff06c021ec6c19980e8c6b8b654c76bee",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0636",
+        "old_exact_full_mesh_sha256": "420d84390d0e65a7cdf036183a7c19a4871aeaa7d38a2fe92db49fc55997e7de",
+        "old_native_mesh": "D8 actual additional needle station mesh 0636"
+      },
+      "1:664": {
+        "all_nonrotation_data_exact_sha256": "7ee02588401d9bbdfb7da3f74c9698d086cc23d4b1690642f528c523544e90dc",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "0feedc9f4a434997aacc87fc4a906b1933dc7825ac0baec53ce7a1fcaeaaa9bb",
+        "new_exact_full_mesh_sha256": "e8075fd6fef0a1ac67a9e42f135d5ff09b5137a85590cf777f9a68fe3b87aaac",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0664",
+        "old_exact_full_mesh_sha256": "f6fc4804af70e88484268b7225ac17e000090e39787f3d76d07e1c37ee702a5e",
+        "old_native_mesh": "D8 actual additional needle station mesh 0664"
+      },
+      "1:67": {
+        "all_nonrotation_data_exact_sha256": "d47b4e56b808b29d3c1f06d4234ed685991f48f8a77af2a814ab0c04556b5e5d",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "0f2af6dfee62efb81e946ddac573a3495c4c3b66d8e6913bf23bd934b57c566c",
+        "new_exact_full_mesh_sha256": "9ce975f7f506927e5bd16ecfb941fa52a190fdf182333fed68f107c1821badb9",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0067",
+        "old_exact_full_mesh_sha256": "d62233211d61219c71e9fc6c597d0af2a8faa1b6d7a46feb9dafdc8b43ff802c",
+        "old_native_mesh": "D8 actual additional needle station mesh 0067"
+      },
+      "1:95": {
+        "all_nonrotation_data_exact_sha256": "7df1ddb0475bef64dee380e958d235713223b7807c881ab9538413a96c3b76b1",
+        "all_parent_clock_driver_and_wood_group_source_sha256": "3700cc1b905d7be914eab9647f390f2a01c6fa690b86d62e614c1a39f183345d",
+        "new_exact_full_mesh_sha256": "a9a99ec10a3b74ededf59f5d1e68e07350db4a43d53b76b5b9a65207bea16004",
+        "new_native_mesh": "D9 actual needle orientation 1 axis 0095",
+        "old_exact_full_mesh_sha256": "5ac26cf57f41269775200ab86474c66d71b590e95a55402b6d25e3334cc121f9",
+        "old_native_mesh": "D8 actual additional needle station mesh 0095"
+      }
+    },
+    "actual_all_direct_fields_except_only_rotation_exact": true,
+    "actual_exact_original_5488_linked_native_source_sha256": "98e94fb1869ab3b063bcf287c043f6d7c0d5edc03477a5ec02ea27c437833505"
+  },
+  "actual_new_root_native_shape_records": {
+    "Wood seamless proximal support 0032": {
+      "actual_new_keys": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 0,
+          "sha256": "84ed76803d8b92f6ec643932deb0daed31a1afa1e7862a6c3a139786c0269b8d"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 3192,
+          "sha256": "84ed76803d8b92f6ec643932deb0daed31a1afa1e7862a6c3a139786c0269b8d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.004222903743384526,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 6384,
+          "sha256": "cc44c6afbcab06c2ceb7815d072079ebb3edc6771a29e35a89a5a6436d962d84"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.009661193162693552,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 9576,
+          "sha256": "f538d3d04ad7917455c8e2943efa16b52ebf7aedb42c1f53b5d093d642cbc6fd"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.015300339975331206,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 12768,
+          "sha256": "588f76d7f1fe056303a390f80dd32fe368978335bdbebf40b183a07ab12bbfef"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.025256959354798093,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 15960,
+          "sha256": "fc7a31efa70f141b3b5145b8c36afc1beac1d892a5d824df31bb4c247b21482b"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.027916889715062516,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 19152,
+          "sha256": "46888eeb9589ce4a45443735fd880cb6e4e1acf8742b77d46d6d83ef3b59f1ab"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.028305679715876865,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 22344,
+          "sha256": "4e6262a5b6367c27eafb0949212a349588bca640b0d5cef53ac292b0d68f50df"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02830668948173383,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 25536,
+          "sha256": "12e8aa8bd47b89d1a4842082fea92e83103c182b2181cc9a7d64ba9604563e8a"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.028527613422262843,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 28728,
+          "sha256": "2b6402458b7bbeaf6795f607f27105f5aaa1afbe203b0df03d1d59ef6f75f733"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.029551032377571472,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 31920,
+          "sha256": "090a6954b75abb5aae35c42c01748d7b280e88a71c93e41d95dc0765fd59d196"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03196857726672162,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 35112,
+          "sha256": "21b45f16dfc7f9d50f47b4002f012942b6e83478fe55c3608c47dbe253112844"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03759664970027704,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 38304,
+          "sha256": "37210ba56809ed2eff40dacb7796405799cef16be63157842d67ebc0cfc0e79d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.04471047302789543,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 41496,
+          "sha256": "6388e74d103a52207be9e6c394e1c81b3c659dcaffbdbab47677816286d0f44d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05403272677337294,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 44688,
+          "sha256": "6430644749d9d93c1b1beb48e2c6aeb93b3bb31a8181091b152d4bde4f270b6a"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.06218645993299266,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 47880,
+          "sha256": "568ff027a40179d1a21c5db62ab22631c253426d6b653a3e98a1e47cb49cfbe5"
+        }
+      ],
+      "original_key_count": 19,
+      "original_key_driver_action_sha256": "a5ca6ee78fa7506f49ec8cfbdff024ac9f7371a6ff348bc7d5df8f8de0a82bf3",
+      "original_key_names_and_exact_hashes": [
+        [
+          "Young shoulder",
+          "84ed76803d8b92f6ec643932deb0daed31a1afa1e7862a6c3a139786c0269b8d"
+        ],
+        [
+          "Mature integrated shoulder",
+          "de2378bf2233652b661488a69ea2e31629f8423466abc401cb8bf864100083ad"
+        ],
+        [
+          "Young root remains below living soil",
+          "6122c2d8b1f58c10963c1550367815cd5220e9c718c4f4ec0bcc5dd8e9318668"
+        ],
+        [
+          "D8 living cambium correction 00.08",
+          "9ed07962dee0358b5e606212abc9db22f120b3248bde685cd2222cba7aaf8711"
+        ],
+        [
+          "D8 living cambium correction 00.85",
+          "2b64e4b6188eaa28f2339457d318f6cb922ace53897e141d755a71ff06e08b59"
+        ],
+        [
+          "D8 living cambium correction 01.35",
+          "37fdaf5ac21e4b67ef9093d61208b9bfa81c29bf7c94f5f94d1903bda05063e9"
+        ],
+        [
+          "D8 living cambium correction 01.75",
+          "5d75118aaa2dd200e16bb3e8d31dc40bb1d8b8392d16308551f6cb1f1892883d"
+        ],
+        [
+          "D8 living cambium correction 02.10",
+          "ce264cda26c0586208f54cbfe44428f223bbdcb04e9a5e848bf98bc012e02885"
+        ],
+        [
+          "D8 living cambium correction 02.80",
+          "eb27c030dcfd9e2a103dd29256a7be80857731c6c5b9da3ec2f572af95fb3e88"
+        ],
+        [
+          "D8 living cambium correction 03.15",
+          "271a915ed07b7f201fc002dba5b3ee67d13ea9d84a365897890f658f1e2c7fad"
+        ],
+        [
+          "D8 living cambium correction 03.75",
+          "1db695a8f8cc7eb8208d5a4642ea9c5f7b8230e3db8291a85bbae84c9eab0ad2"
+        ],
+        [
+          "D8 living cambium correction 04.50",
+          "11ff4b12ec9ae98bf708f34da12aba1e7f9c614943e802a96deb0d6688e32a03"
+        ],
+        [
+          "D8 living cambium correction 05.20",
+          "60af00383aed20b7935da947cd2a32bc4514e3b3c6bcd9fd4f501692324465d3"
+        ],
+        [
+          "D8 living cambium correction 06.20",
+          "6ac95fc5da540641d2d3ebda0906a717de2a401a7fbcafe333a81bf246cef63d"
+        ],
+        [
+          "D8 living cambium correction 07.50",
+          "7b6e85f995dc1946e5b8785213b4d7a597df213a0359694d42b5216a198aba78"
+        ],
+        [
+          "D8 living cambium correction 09.50",
+          "62736cee8c6caac14fea0692e9775c7f95f276f4ee3018c7a2685fa1db5a8dc1"
+        ],
+        [
+          "D8 living cambium correction 12.00",
+          "976b1c332f9b3628318854196c3aa656bad27d86573546ae9e66319a30df28a9"
+        ],
+        [
+          "D8 living cambium correction 15.00",
+          "1ba61bb6a6636b5b2f28ad9126eb837086075436a75e0cdcb5f22cb26bb94d5e"
+        ],
+        [
+          "D8 living cambium correction 18.00",
+          "7c203e85dddff49612b9662617cddfd6332e3e714cd33d05310e10f8a9100077"
+        ]
+      ]
+    },
+    "Wood seamless proximal support 0033": {
+      "actual_new_keys": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 51072,
+          "sha256": "36fb236a0e742d6318c0b3fb38a2f86d370a0890057c09abd36d2add08ddef0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 53424,
+          "sha256": "36fb236a0e742d6318c0b3fb38a2f86d370a0890057c09abd36d2add08ddef0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0030116876142815886,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 55776,
+          "sha256": "caf0c64eedc97328e3549629002ca195901ca74fc0991f5367ce001e1eeb8826"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.006867468462563253,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 58128,
+          "sha256": "b05c43ea632d0c7b4c2e4a857a2bef8d76dc7ed72d707d87a00ba1b9098183c1"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.010870300020351137,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 60480,
+          "sha256": "bc25fb93bff997be2830b72a9f226baf3ce9755708b08508c847a689750e9c43"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.017940286361105805,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 62832,
+          "sha256": "02f950f930fc9d4763f3656f8181982a8dc0c1884c3106d50f93d7711e69c1ad"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.019829670349669173,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 65184,
+          "sha256": "8b93a8a314b48a66475a1d75cc873c225a93722fdf17bb2325577c8286f5ea3a"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020107009895155296,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 67536,
+          "sha256": "9861ae50339930eb31befb6f01b20727addd03c09261d46f869ec43309a61200"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020109476803349333,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 69888,
+          "sha256": "6bf1f1901675773c56c7b26823707880906981f2ceb9cd825019636f7f5bcca1"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0203533570418634,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 72240,
+          "sha256": "42d4f213615750d3be604e06200d918963eb0fa28e066beb8d66fd25c59f5b17"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02147704353023208,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 74592,
+          "sha256": "4ed5ba0ad906dd1c13b8a30f1dc55c154e169048973cbfa6cb87d998194c1b9f"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.024125613865415986,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 76944,
+          "sha256": "1b53bdfa788870cb02701ba264bce307c0818d19d7644ff20759fb0dd04a7da9"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03030902225718933,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 79296,
+          "sha256": "9c399d11c992e87b29f754fa24ea979ac790d57635f2d82d245d2897a1e3c224"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.039897950514599545,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 81648,
+          "sha256": "38277cba7f303cbda11842011d37939fc9055fcd5f76466f9bae5825a6dab253"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05079637040672045,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 84000,
+          "sha256": "547c0cd15b89faa62e1accc0c2c2cbcde5ba5e928b2f7845227fbe4e467b6b18"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05770063003606869,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 86352,
+          "sha256": "27ecad04ed5e6e9016d66ed0324fca5d8ade133234120c8a544b9ccdb2d5c7a4"
+        }
+      ],
+      "original_key_count": 19,
+      "original_key_driver_action_sha256": "a5ca6ee78fa7506f49ec8cfbdff024ac9f7371a6ff348bc7d5df8f8de0a82bf3",
+      "original_key_names_and_exact_hashes": [
+        [
+          "Young shoulder",
+          "36fb236a0e742d6318c0b3fb38a2f86d370a0890057c09abd36d2add08ddef0f"
+        ],
+        [
+          "Mature integrated shoulder",
+          "d14333bfa894e2b2a344b78d5212f83dce14b034a5f324ff553bdadfe4f822df"
+        ],
+        [
+          "Young root remains below living soil",
+          "0fe3c86dc147d78f4d5f377fcf60b0494c892d6d1e8afc464d80fa5b51050d0c"
+        ],
+        [
+          "D8 living cambium correction 00.08",
+          "eaf5623014cd81b5eae29c632cb9090aba63c8b3b51c28c617e11edfc1c32107"
+        ],
+        [
+          "D8 living cambium correction 00.85",
+          "cab475b589bef160d787161656064f4bf6bf68db49b8d1a522feb74de7a12c1d"
+        ],
+        [
+          "D8 living cambium correction 01.35",
+          "da2e72d8b824ec7f66a898f8f6b1f1ac9d6d639b579210000fd29acac3d8970a"
+        ],
+        [
+          "D8 living cambium correction 01.75",
+          "b4e516f612daea8954bb0b7f750b3ad83f07923570504888a0536c86ed45d1d3"
+        ],
+        [
+          "D8 living cambium correction 02.10",
+          "e03e5c3a2122dfaad543085f028cb1569c4dc19c200986753b9221b706e65006"
+        ],
+        [
+          "D8 living cambium correction 02.80",
+          "cdf3a25ea2b64dcb0b1c2abf322a93385422b62130bd13d24ad027720c9952d9"
+        ],
+        [
+          "D8 living cambium correction 03.15",
+          "1e49bc5648db4c711e32c6063b7a043d3341e65204bbd95b8ae1bfa9dd9a9e56"
+        ],
+        [
+          "D8 living cambium correction 03.75",
+          "115054a5edfe9ac406492259f843bc167f5eada4a1770b5d779ab16c966c0f0e"
+        ],
+        [
+          "D8 living cambium correction 04.50",
+          "86df100eaa81c122eeabdb75e421d1482126a75ad8b5ba3ec6ad25c5914f829c"
+        ],
+        [
+          "D8 living cambium correction 05.20",
+          "f1fcae2ddc6adeab613b436e3cc575bf010f0b14ff5f1ac9d5d44aa9e02c8566"
+        ],
+        [
+          "D8 living cambium correction 06.20",
+          "0fbb3b1db28a83f4af6a24cb510f906f5dd823b4eaf4d02c3ba73243e3927073"
+        ],
+        [
+          "D8 living cambium correction 07.50",
+          "2d9b93b6b4ad010e9d0319f6067aa266b546cb07e1519f28ec00416e8e79c23e"
+        ],
+        [
+          "D8 living cambium correction 09.50",
+          "3f31e8d939f16408b0aee8a5c6d364e1abb48554648e23d7b5e2593a7c297b67"
+        ],
+        [
+          "D8 living cambium correction 12.00",
+          "5154aff5eda8ae8d03e7bf0b11462235212004ea2bcb3039b293af4848a1705d"
+        ],
+        [
+          "D8 living cambium correction 15.00",
+          "7c77f4101eb8a3ba5d58d2aee982d4168b04ac454f5298542f20fcbf2d6aa691"
+        ],
+        [
+          "D8 living cambium correction 18.00",
+          "a47fe368f998a0ff4a00dd8e102e0cd46bf2a8e08338a22a94ad420518cd739c"
+        ]
+      ]
+    },
+    "Wood seamless proximal support 0034": {
+      "actual_new_keys": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 88704,
+          "sha256": "da55dc5b1efa177de36020633029defc7c08f13c5004c683c5160870619a076c"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 91896,
+          "sha256": "da55dc5b1efa177de36020633029defc7c08f13c5004c683c5160870619a076c"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.005652284416633717,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 95088,
+          "sha256": "a60b8d30a5f46645f6353abd6bfa6697490fc55fdfd6800dc7c443136ee42798"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0131190108370724,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 98280,
+          "sha256": "3532b50e0a04c7ef7878f6e5ffbf854860f566dade5cf5ca3185b7e5fcb279de"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020785250504129372,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 101472,
+          "sha256": "d1bb4d653b2844d12c0c276ab8db64bf1a2033e7a206f3a066f908dc2ca7fe4f"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03431913674249185,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 104664,
+          "sha256": "bbd1d10c965aab7fd2683a39c8ad6f29ec2a5f98141f6f1784dc91986e9458b0"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03768603836417904,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 107856,
+          "sha256": "8674c0ad17a6319254cb0749d1c8d6a5b2604572b5101c8823cdc7e79ef908ad"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.038222494403911414,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 111048,
+          "sha256": "7e8fda18e2f1fc897c4e8fdcf9fdb3652b756247ec4ae12184a83a249d8fa1a6"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03846127342647942,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 114240,
+          "sha256": "873c9ac40ad25543bfa56173fdd0c72e83252d401bf5246b1894c7696725f983"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03862455221728797,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 117432,
+          "sha256": "413da265b42cd6ba14f6f0590744921c31192d344305b165fd45b4532637959d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03938633322644782,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 120624,
+          "sha256": "3470a6316585256faf31d2a0300a3662d1bb6e2c34f4819e31cb259c53307451"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.039842158656458,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 123816,
+          "sha256": "173878250d5292d916cc6ea09e879ac5bafb6240c8a5c2e9ea63376784c36865"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.041417258956630953,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 127008,
+          "sha256": "148f509a283b4584a6f3a8ab5f6bcf1becac6a2abe43cfcaa0355af327b65aa4"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.046751157808381245,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 130200,
+          "sha256": "0f79d7be4fde4eaecf3ff0580f72c83e69c192b0f54bbbf6b49250bbc6654027"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.055198740689430266,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 133392,
+          "sha256": "33da06a8472b462acfe0d2a9f65cf2c1339702bfae04198837f52dd30183adea"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0626747684631471,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 136584,
+          "sha256": "04da60f300d1e3de26b59172600e89df294f986a2efd005373c8336fb56ca54e"
+        }
+      ],
+      "original_key_count": 19,
+      "original_key_driver_action_sha256": "a5ca6ee78fa7506f49ec8cfbdff024ac9f7371a6ff348bc7d5df8f8de0a82bf3",
+      "original_key_names_and_exact_hashes": [
+        [
+          "Young shoulder",
+          "da55dc5b1efa177de36020633029defc7c08f13c5004c683c5160870619a076c"
+        ],
+        [
+          "Mature integrated shoulder",
+          "a3ce883db6454fa80562da639fa89ec1832c5dfabc0ed589ae86ba81ac62acfe"
+        ],
+        [
+          "Young root remains below living soil",
+          "019ade1d25195bbb388598fd3fc94082aae3f6fb8a00d4505c66ef5ac9ed4e4f"
+        ],
+        [
+          "D8 living cambium correction 00.08",
+          "f343c6c669d3b68d8d912a12ba16eb9c243eb7bcae00279266338c1dc5d40a89"
+        ],
+        [
+          "D8 living cambium correction 00.85",
+          "3c6b60118247fa7bccbc05e61aad7eeb12e010e2bba75078a8c984a6228b53c9"
+        ],
+        [
+          "D8 living cambium correction 01.35",
+          "625d23c37a3ae63a59b36f53f0175860904b1a86a224ff55779a1d81ee8b47e0"
+        ],
+        [
+          "D8 living cambium correction 01.75",
+          "6258deed6407c52363fabdee1828633a61c91287e223a602716f5cc2d7c07aa4"
+        ],
+        [
+          "D8 living cambium correction 02.10",
+          "4ee6bf9d10dc5abd5aca28901666444198d83c947e6d8875154a4b3eade85299"
+        ],
+        [
+          "D8 living cambium correction 02.80",
+          "edf5a1e63193d6e1fd8afaf9aabeb803422fca8ee1c0cc1df825cb21b30c694b"
+        ],
+        [
+          "D8 living cambium correction 03.15",
+          "feac8c6362a8d250d91840eb6a4c07b114843d54725227dd43bfff14b079127c"
+        ],
+        [
+          "D8 living cambium correction 03.75",
+          "00f22a67d17d63b6bd338b199e2f33d46711d69751f327777fc28167e1a1521a"
+        ],
+        [
+          "D8 living cambium correction 04.50",
+          "6a9d90cdbd7a142b4470c0d8c0b57abb10b90e737f77b54a9cb3bc1e44edff77"
+        ],
+        [
+          "D8 living cambium correction 05.20",
+          "f525c3d0d226dd0b501504cd64ed69d236ad4d6f568190674fe765903b4e2f66"
+        ],
+        [
+          "D8 living cambium correction 06.20",
+          "8f42a2e16d0ba616f897f48a29d37a12aa6a9fd3f74fd17f030a33f78da04f0c"
+        ],
+        [
+          "D8 living cambium correction 07.50",
+          "3d20ec598b2448ceb8400ce27756f31b575d7cc851fb2f846677208b4d5dc43b"
+        ],
+        [
+          "D8 living cambium correction 09.50",
+          "293d5a632dc347a9a04730ef22773388089820cea32b6527c1a23ed2da6a7bae"
+        ],
+        [
+          "D8 living cambium correction 12.00",
+          "76fefdd8968afe05f1e77acd0b4b2300335497ff1649cca63c8c9c5fc916d902"
+        ],
+        [
+          "D8 living cambium correction 15.00",
+          "c2d01ff861be44a33be96adccf085f16dc40fe88a16c41c37663fca478b7a19e"
+        ],
+        [
+          "D8 living cambium correction 18.00",
+          "7c80012dd6b94018f70629a5c66ce38104e57d33ab6e981967d286ab52760d4c"
+        ]
+      ]
+    },
+    "Wood seamless proximal support 0035": {
+      "actual_new_keys": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 139776,
+          "sha256": "181e30b2d5b300c14b05ddcc5e2d628fe8361da4e1852568c1421adc42f47c0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 142632,
+          "sha256": "181e30b2d5b300c14b05ddcc5e2d628fe8361da4e1852568c1421adc42f47c0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.003893468598263811,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 145488,
+          "sha256": "986ac2e3a6a3aaec07fb5a87ea51fe3f65cea6e8aba815d078b1e259ec503dd3"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.008574516590586749,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 148344,
+          "sha256": "807f8b33e192851792c18bfde94e771a47df87510ad3c44daa43473541a1abe1"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.01357852604526615,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 151200,
+          "sha256": "2959c39b117821ba03f2e60c6ca7139c93de0d9309dc32508c78a6b1255f770e"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.022413321715084422,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 154056,
+          "sha256": "39b35873a9086c57e8983f07c7d9745ce06c63c75fd57c9f01656a9aaec2457e"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02477300843214228,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 156912,
+          "sha256": "f47e090146bedde81c2b0705342479e226fb2b354063e698ff366d02d4c4d6f1"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.025116413662625164,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 159768,
+          "sha256": "7a49b24d223876f8ad21b8ff64f0748625052cfcd3c18789d5b48388f4ba9357"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02511525601124773,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 162624,
+          "sha256": "363a8d565a5b425409f7110dc9201e78f6c9a5c1fd1f38831b03862082ab4a09"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.025315536140869996,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 165480,
+          "sha256": "1d1de854176688a593939bbc06d9c54323d316fd6f5b1176eba24073bf376436"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02625050320636655,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 168336,
+          "sha256": "a99756ff1510f7e37eddc18e8d1d59b9ac8131301f18ef6e93c548fc0e5d2a5e"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02846911372667445,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 171192,
+          "sha256": "bbd66208cc572a972c6a93fcbdb32892b93809305c04bee8940a80941283daf2"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0336644435069274,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 174048,
+          "sha256": "d602b993a9a8f62ebaae7990471bdafaa06325c98bd8e15c1d86eed53ae9409d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.04139437978008497,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 176904,
+          "sha256": "fb95d21d4d9d40d236a866c3f0817a0e5904ed08c68e7f5532645d8eae79cbd9"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.049737443131774084,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 179760,
+          "sha256": "f7bc51ebccdeb554dd4e897a3560286d8853d91042dd08139d680c767c51f911"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05523375065289877,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 182616,
+          "sha256": "1e3781f92b4a1b232f5684f0772c124313a4e85676abf81d605e1e2a70ba9c33"
+        }
+      ],
+      "original_key_count": 19,
+      "original_key_driver_action_sha256": "a5ca6ee78fa7506f49ec8cfbdff024ac9f7371a6ff348bc7d5df8f8de0a82bf3",
+      "original_key_names_and_exact_hashes": [
+        [
+          "Young shoulder",
+          "181e30b2d5b300c14b05ddcc5e2d628fe8361da4e1852568c1421adc42f47c0f"
+        ],
+        [
+          "Mature integrated shoulder",
+          "03357a9c1cb56f5579a976cdcf74fb79e7602b3c4c8b23beae30e2156b035128"
+        ],
+        [
+          "Young root remains below living soil",
+          "98233fc9d356eeaf7b0175dde023899587d2efb09399a109cfb4d3ac3aa9bc18"
+        ],
+        [
+          "D8 living cambium correction 00.08",
+          "6423a3772d50b5574b72d4731e5258ec033db0f5d6c41779ed34f24db9cdf2d6"
+        ],
+        [
+          "D8 living cambium correction 00.85",
+          "d27c8d7c62837accd0b925ec262196c11d9142c19b4e63379df114e8f4a6ab8d"
+        ],
+        [
+          "D8 living cambium correction 01.35",
+          "d061d543f974df086e98973db263b4fe4db5508dbd88b01d27a3663cb6523661"
+        ],
+        [
+          "D8 living cambium correction 01.75",
+          "30a351da11afe0e705b7bbc1f3f3a6203496a06adadc67f11cc2b1f001cedb52"
+        ],
+        [
+          "D8 living cambium correction 02.10",
+          "211c7eb33c53f04616e7adf8dfcdf812927602b383a7c4b1c79fc57fe0384722"
+        ],
+        [
+          "D8 living cambium correction 02.80",
+          "0a50f111f2a36399f9ffee5c0d5ddf6a66df8319dcb0f51682ffcaf75d94e2e4"
+        ],
+        [
+          "D8 living cambium correction 03.15",
+          "758268a677b15634325f352042a125337e7c6989ec667a58ec8da8fe6063c8d1"
+        ],
+        [
+          "D8 living cambium correction 03.75",
+          "395f2e03a976f67d8b6aec83a9f1d130087aa53245d20c8f68952a2a75b5cb6a"
+        ],
+        [
+          "D8 living cambium correction 04.50",
+          "f231899703fcdb7028d7f84d00f66ccff6e3a76f1b42fed8621f857a2fd07002"
+        ],
+        [
+          "D8 living cambium correction 05.20",
+          "8104e3469dfddb36535c0aadac425f1d5a12ef9550cda0666f160f4e0aeaf106"
+        ],
+        [
+          "D8 living cambium correction 06.20",
+          "324a15f20a655a9fc306ab165fc97f142a2c7d1622bb7cc0f45371990adb57f4"
+        ],
+        [
+          "D8 living cambium correction 07.50",
+          "0019b5323f41fb945b556e6c86af35a4a8ed117e5d889a572208ff38cd772893"
+        ],
+        [
+          "D8 living cambium correction 09.50",
+          "a956772caadc050905d2fa7a22f80453c2ffe3559d2d040b00cb276b4b63bff7"
+        ],
+        [
+          "D8 living cambium correction 12.00",
+          "ef041f6d2b50b8e2f21ae944378f62cfd72198a283093408307e5369b4323447"
+        ],
+        [
+          "D8 living cambium correction 15.00",
+          "8e1ec7e0a528954041a18e9384839f26f855b07c06a8aeaddab8f349458ad805"
+        ],
+        [
+          "D8 living cambium correction 18.00",
+          "b64d61589fb14fd668cbf87b9c911e240b618d9e95e625a7fd6b3c6966f0fd0b"
+        ]
+      ]
+    },
+    "Wood seamless proximal support 0036": {
+      "actual_new_keys": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 185472,
+          "sha256": "602d882abc49e9c2c31f6273d8859d90857d0d83e0075c5ef9498e8c3c8d5d41"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 188160,
+          "sha256": "602d882abc49e9c2c31f6273d8859d90857d0d83e0075c5ef9498e8c3c8d5d41"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0032807528896763184,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 190848,
+          "sha256": "b56664cad245d61472b44c3ed697d4e29295b2aa7c2fa7e12b46f64c6f198e02"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.007034645088195339,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 193536,
+          "sha256": "adda27aae4f1206f8c6b38643b687811d27c679cac78a23236431fc95e61ddc8"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.011140540576034332,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 196224,
+          "sha256": "c2c262d6bb1dcdbce1deedc5439b468a67890085f8bb3a454a4faaa5a1b784fd"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.01839248527370849,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 198912,
+          "sha256": "a24d07f2285f1d2d7e4313080123e8261b405bf44cafdbe685019ed1f646778b"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020329933770066737,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 201600,
+          "sha256": "9c304edca168b1e50ee73ac711160b625d12f7f3306fdc605a7f4008d22b797d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02061299682096441,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 204288,
+          "sha256": "59a6a215eb503d38e2771e60817486c278425c60e1a64737c8de81beb2a25470"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020613639455118786,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 206976,
+          "sha256": "8f266a762259b8d67ac1e148c443a13df013ab219a30e46def14b2a69ef92e49"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020865057536790695,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 209664,
+          "sha256": "8b1dccceec378b322a67d324e966e86567d5565f0e99cee99779f609143ac612"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.022030115750339665,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 212352,
+          "sha256": "f0200c3c318b6bf60de966a31556a19c201cb8a24312c2c14123e0f15aa9f689"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.024780646396714207,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 215040,
+          "sha256": "39f53dfb0776f3685208e1605937b085dc98a5ad91e35ae3e4b3f26c7bc44d43"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.031193086267938114,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 217728,
+          "sha256": "c001b761d65c7dd3325dd78bcbefdccd7f00d4b96a0f57ea10cc33d7f1f5f1d1"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.04103313502817115,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 220416,
+          "sha256": "dc8e310ae316d5ea37b566a6f1f226a7398e1615b3619d7087331b454cc5b327"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0521388939215616,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 223104,
+          "sha256": "d93b2d90b0da273ab15e6320eac201ea1bb11aa88e8e51f54ff975402ec0219e"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05902579120132522,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 225792,
+          "sha256": "562ef54b15ecb6fa23c73fa1cba34f7b206b2d7f6cb6fb0ef520e800b173bf18"
+        }
+      ],
+      "original_key_count": 19,
+      "original_key_driver_action_sha256": "a5ca6ee78fa7506f49ec8cfbdff024ac9f7371a6ff348bc7d5df8f8de0a82bf3",
+      "original_key_names_and_exact_hashes": [
+        [
+          "Young shoulder",
+          "602d882abc49e9c2c31f6273d8859d90857d0d83e0075c5ef9498e8c3c8d5d41"
+        ],
+        [
+          "Mature integrated shoulder",
+          "5dac862afb1af7237f9b462653f9d1a02522e011d4db7752ddf756f2f31bed18"
+        ],
+        [
+          "Young root remains below living soil",
+          "7ec2eb4f65bcc39c23a00bd7c2078acfb63d38145381055c5b764fa96d1fba13"
+        ],
+        [
+          "D8 living cambium correction 00.08",
+          "c4506aad8004b97909ffd7389e88fc4e12ecce401794f23e7738debd5f052d64"
+        ],
+        [
+          "D8 living cambium correction 00.85",
+          "d317055993ca0c184ac8719c1b1d8323235b7b941dfb131a89cbd169995fc8bc"
+        ],
+        [
+          "D8 living cambium correction 01.35",
+          "9a2b8342e347b66fbedcfab003212dd86e2d83fb1b25746c0b00394bca8d5534"
+        ],
+        [
+          "D8 living cambium correction 01.75",
+          "84aa85555ac6790f56f377fc6695095408debb8abacfc4e8020c402991d73436"
+        ],
+        [
+          "D8 living cambium correction 02.10",
+          "425b2b89eab50958b0a3536a57ad49fc4437cc7ffccb71aca4fd3f1ffed9bfc3"
+        ],
+        [
+          "D8 living cambium correction 02.80",
+          "c7d37909acefaa568352832c623dc4904c29e2aeb794e5ac51d09f07579bf7e1"
+        ],
+        [
+          "D8 living cambium correction 03.15",
+          "fd64b3493f103d8e9a7439f4d67a49fdf937149e4faadb90befb01750d0212c8"
+        ],
+        [
+          "D8 living cambium correction 03.75",
+          "2822f58d942461f673cc30914037abddc28217d57ed0f17e133ce9e89f8a59c5"
+        ],
+        [
+          "D8 living cambium correction 04.50",
+          "6fdc52ccf58393ea36d68e21c09f716157aff97559f270b0583a222300297368"
+        ],
+        [
+          "D8 living cambium correction 05.20",
+          "7f1d11b925cf3ea0ff9637ff6632fc037f1acc2746dc6de827891d75da9c22c1"
+        ],
+        [
+          "D8 living cambium correction 06.20",
+          "b66e4bffaf396c840d336390a2c4edc348b408a58bdaa02d6dc815dfde6066f4"
+        ],
+        [
+          "D8 living cambium correction 07.50",
+          "25a7471cc89ac28f89063630c5cfe0fdf31a4d26b7d0b4e5e9bb39cbf909869f"
+        ],
+        [
+          "D8 living cambium correction 09.50",
+          "6e12c3b319f89df6bb9ab9395ec0e68c0ba041f70e5cae20cd1bc09e122f0aea"
+        ],
+        [
+          "D8 living cambium correction 12.00",
+          "054e675ac6fe7c16285676a22b382d3dee089a1a5fbbd70806719f075befa14b"
+        ],
+        [
+          "D8 living cambium correction 15.00",
+          "6001615ee6d2cd9c0e8d102c6542879a23ecf5b60bdc7bc1ddbfc0892da8c6f0"
+        ],
+        [
+          "D8 living cambium correction 18.00",
+          "48d2242e125e7b755a4daf4f96c45f893d46d8365bea8c762e9c0e7c686ff31c"
+        ]
+      ]
+    },
+    "Wood seamless proximal support 0037": {
+      "actual_new_keys": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 228480,
+          "sha256": "0f205e60327134581566bf3347df5b612ba704238c9cefc4e8d1d1bc1bf79d0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 230832,
+          "sha256": "0f205e60327134581566bf3347df5b612ba704238c9cefc4e8d1d1bc1bf79d0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.00525149084167325,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 233184,
+          "sha256": "8e00b7353ba8c817acbb7e16ff34b3d87d2f0af4beb4fc1f159e9717bf09fc8b"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.012292808212197675,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 235536,
+          "sha256": "c297fb1eb75dc681dde7ad73bde7a447b2424f54ea0a1ede5d50d42cbdf43fb2"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.019477642127898123,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 237888,
+          "sha256": "7a7b249f2aaaf3b05b7d226a4c4b34f807b926ab6971c6fe50a2eea2f5b89497"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03216123617775887,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 240240,
+          "sha256": "ff8cf0cfe8bc8c1c269bebedd56f9dadc204acde80072f95390630306f3e7c8c"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.035549363894176726,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 242592,
+          "sha256": "dc0e48206a0cce11eb6b9fac0d6e6ad8e1ce56d8bd7ec9dd9f10587191854fbf"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03604417979356162,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 244944,
+          "sha256": "171a3d33bc97dfb0b8c1f84d6ea4d90892f9d025e523fe300a475f65fea43abb"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03604492810032587,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 247296,
+          "sha256": "8d6c8f44e5a6a9dc317f7e1455d5ea623ede55c139d4ca560b19a5dc25cd55d0"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03619567369372222,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 249648,
+          "sha256": "e8f2a00397b30200e8ef8fc7c49a70764d90262ca90b76764ad9d30f3da740d0"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.036896884483036574,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 252000,
+          "sha256": "2b908b1d84cb31c55b9da1f1859d89d9b01b2366da9d4e332283d05ef27cc2a4"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03857627709665897,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 254352,
+          "sha256": "8a9aec042b781219f6053ab055dc42a9baf6d5226f2123f62c2d188fdfccf404"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0400066351467064,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 256704,
+          "sha256": "5d3d2ca7560251a6d41c3ec2f28b487e53bbe39bf62c1d980aa8d3795c9a1f88"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.04488668376226167,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 259056,
+          "sha256": "71c418d1a664eec21381d296d23c77f055c6e3fef05d1e4529086c7981012a45"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.052483091098848814,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 261408,
+          "sha256": "7adc279e926b9ad21c73ad6e3867035fcf282c0adb62996c82118755bfe53eb8"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05889615717505117,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 263760,
+          "sha256": "f8b326776168fdbd2d3e189cce051f0d83aa199a0864255c15736f60de0f88fc"
+        }
+      ],
+      "original_key_count": 19,
+      "original_key_driver_action_sha256": "a5ca6ee78fa7506f49ec8cfbdff024ac9f7371a6ff348bc7d5df8f8de0a82bf3",
+      "original_key_names_and_exact_hashes": [
+        [
+          "Young shoulder",
+          "0f205e60327134581566bf3347df5b612ba704238c9cefc4e8d1d1bc1bf79d0f"
+        ],
+        [
+          "Mature integrated shoulder",
+          "8f50ee8e1e97b53efdc5d75499aff4d7adbf3b153b56c8f414ebcaf086d9f915"
+        ],
+        [
+          "Young root remains below living soil",
+          "62e802d1dee0c80acd4b0ee1868e0762c17ff47189b81d87983ae6a62110dab5"
+        ],
+        [
+          "D8 living cambium correction 00.08",
+          "58108721ca153981c3125cf5547d549160eecb5902e9980a571ab0024591e3d5"
+        ],
+        [
+          "D8 living cambium correction 00.85",
+          "0fb04794bc63ee97bc5ce387f1151580a57525f5194bd5941fd42cfb8e51239b"
+        ],
+        [
+          "D8 living cambium correction 01.35",
+          "7326456d2662b91d49af72cde57722fb721bc42d69f221debd633ab70eae5e23"
+        ],
+        [
+          "D8 living cambium correction 01.75",
+          "45a941c4fa1fc2f09d3add096b390495fc6abfc1db89f513e176ff23a7c753c7"
+        ],
+        [
+          "D8 living cambium correction 02.10",
+          "bb451025bb22b2cde200d51177a7c1a11460e8f90e428af6588da73a62ef12ff"
+        ],
+        [
+          "D8 living cambium correction 02.80",
+          "fd1d6fef14a3380f0cf46c002c9bb1fb0ba86db5f4133965fef6c80b692e1268"
+        ],
+        [
+          "D8 living cambium correction 03.15",
+          "97c41121d04ea719eefef0619b148a5929ec74530714e831ed01daee1bc26907"
+        ],
+        [
+          "D8 living cambium correction 03.75",
+          "70b8ca485d3f18c72329349e1848cddf38b4aab606634e9f4a54adf8354b9f5e"
+        ],
+        [
+          "D8 living cambium correction 04.50",
+          "a354b33f592ce986e00d2aeb22e7538e7f4b4083cf4e10088f4a2e4342c2b04f"
+        ],
+        [
+          "D8 living cambium correction 05.20",
+          "2dbef28382af2a80a25eb704a618cd9ff575859f154e7b2dde240b538fa6155e"
+        ],
+        [
+          "D8 living cambium correction 06.20",
+          "d891f0c0b6aade976872d417f0b95530457efc2e87e3b2d437a2d28bbe5603b3"
+        ],
+        [
+          "D8 living cambium correction 07.50",
+          "520bdf7f2c538e306e44bb79a1bf7503c38bfc8caaeb69a5c71e1fd19bf02814"
+        ],
+        [
+          "D8 living cambium correction 09.50",
+          "76f43f0300e25fd0807a4f55e7ca495d85cbbf863cd1fa93255c42383c999a86"
+        ],
+        [
+          "D8 living cambium correction 12.00",
+          "f5f7e7f0868b5618271ddd0a585096316bc7cbe068893f1e2cbbf74b483a9d60"
+        ],
+        [
+          "D8 living cambium correction 15.00",
+          "08ef98d6da9057728c219faeee01d55b3b1b6cab8c9c47a25db32d99ef983000"
+        ],
+        [
+          "D8 living cambium correction 18.00",
+          "894d5f850f1ffedf98d9883eac2d8d58c6e7e2697758cb79a25f743c9d868cb2"
+        ]
+      ]
+    },
+    "Wood seamless proximal support 0038": {
+      "actual_new_keys": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 266112,
+          "sha256": "8b0cf57b095de34a3f68022739d3f185acf91789696e51d3ce4d905959fd00bf"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 268632,
+          "sha256": "8b0cf57b095de34a3f68022739d3f185acf91789696e51d3ce4d905959fd00bf"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.00395489108708947,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 271152,
+          "sha256": "535fc96386619c4c482c99b6746a8d162f28d7771f4539127e3d4a177cd7050c"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.009018447916430345,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 273672,
+          "sha256": "dae838b2eaa76ca8f9e8c8bb1de15641f6a230103ab2059e5444ce3bf9d684b4"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.014286593318914641,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 276192,
+          "sha256": "e3034f4bda78d28a1509c435a7ad877f97e126225f77e648b642fa6aff1639f9"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.023589991817957023,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 278712,
+          "sha256": "42a878840accc55de682a36d50a6abeb8d929ec8c9193262d17853f30714b056"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.026075447579063785,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 281232,
+          "sha256": "2dfdac57fff8d3055a24a7f50cfa0ff798f0c0a9fa0317b4b09d9ed129511ad6"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.026438303121259416,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 283752,
+          "sha256": "b7a695c631da70d362cc3717458a2ba939a3f09b100fad35bd16d0986557e56c"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02643870760989874,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 286272,
+          "sha256": "45585a0c8a07382612fb85434194648d22b3b27dec5b16e2f783718468cae5dc"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02664753379666057,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 288792,
+          "sha256": "855bc9341c86d3112fa32a5068553deb57daef4f77dbd4f7cd8f7820b8cef629"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02761619560610992,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 291312,
+          "sha256": "83dcfd2250c27bc7849d420f83809a50b701857e766f80dd04cfd8f3af40443b"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.029907930874228404,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 293832,
+          "sha256": "15262b342ac3ba876648d99c3f2d6356a7deccd3e7126b848b530423e5fce8cc"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.035270506530700976,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 296352,
+          "sha256": "b282b38f9d084534c3e75d0dc245d4407e96b50ce15ec68104b978383f5e563a"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.043368363116652146,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 298872,
+          "sha256": "4c88b2f8f18e3a515e636075ab11c638d8ca0d98a2cf9e40d48635221164c29c"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05151150411743753,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 301392,
+          "sha256": "e4b425c34ae5a4617a44ca670aa046c7ae4d04d73780f6d1d82681acf0fec8c3"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05818277955310779,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 303912,
+          "sha256": "bd586d97ea8391fa3fba4f710067cbb0f834fd7a66447521b0a60c215d8846d0"
+        }
+      ],
+      "original_key_count": 19,
+      "original_key_driver_action_sha256": "a5ca6ee78fa7506f49ec8cfbdff024ac9f7371a6ff348bc7d5df8f8de0a82bf3",
+      "original_key_names_and_exact_hashes": [
+        [
+          "Young shoulder",
+          "8b0cf57b095de34a3f68022739d3f185acf91789696e51d3ce4d905959fd00bf"
+        ],
+        [
+          "Mature integrated shoulder",
+          "c4d36524ba75498042cebb0dda091cfc448d7ba7d2ccd2e9d066d74fe2af592d"
+        ],
+        [
+          "Young root remains below living soil",
+          "939fcf6311d008d29a37ee1aca180d3c5bd4abaf3d5848b9fa4fa14771ec72b1"
+        ],
+        [
+          "D8 living cambium correction 00.08",
+          "002d1d6661f62040ca939d20659b2253d7aa6f9691384ceca04d49d2a53c2065"
+        ],
+        [
+          "D8 living cambium correction 00.85",
+          "62500a8eb752bebdeb8db97c39c3d2204725a2b5f9e7c60d5d990c10b45df53e"
+        ],
+        [
+          "D8 living cambium correction 01.35",
+          "a4af98479a6171eabb7de7fd81114784e7b5874f5edb9f868fa12b169c2865d7"
+        ],
+        [
+          "D8 living cambium correction 01.75",
+          "8424142a671426f0e018ff6aca38681d586b6079033668ff310cb3a107c920e9"
+        ],
+        [
+          "D8 living cambium correction 02.10",
+          "a56c6f0e894c9158069dc29f5e84a263384dcc273d97ecb21dd10348c220b178"
+        ],
+        [
+          "D8 living cambium correction 02.80",
+          "b3db566bf68d5a3c61c233941c4f332da675e6c8019a9e2a8bb765ced05e4ab0"
+        ],
+        [
+          "D8 living cambium correction 03.15",
+          "6b7f03c901093fba1eac5405674aa51ffae11a4d6a584d827343c6ff256d94d0"
+        ],
+        [
+          "D8 living cambium correction 03.75",
+          "24ef4c69a4a1a611a119849f43cb2286580307630367db9dc0db72f50f09a2b4"
+        ],
+        [
+          "D8 living cambium correction 04.50",
+          "482a852d3585232fb9905aaafaddcb38a1800d865bd784d7ea1fb8a1789c4b87"
+        ],
+        [
+          "D8 living cambium correction 05.20",
+          "d491870569d36bb39031835476c9ddd8f32232e501e5704d04259db9d3d8d249"
+        ],
+        [
+          "D8 living cambium correction 06.20",
+          "4008e908638279d7a4357e537efb5b3d1dc77c573d0e026ca9594aab1ea6df31"
+        ],
+        [
+          "D8 living cambium correction 07.50",
+          "552ec1263bfc60a143cef41e0e443dcfe987a55189685868e5fd1cb591a278d1"
+        ],
+        [
+          "D8 living cambium correction 09.50",
+          "af6ce7c1b79558406f5847d8fa30960b984d494dad357349925c57cf1b7ee92b"
+        ],
+        [
+          "D8 living cambium correction 12.00",
+          "cedec70335f8cd7b07dbc145749eb7581798b40ae2d12d2e767caf3fbacc8396"
+        ],
+        [
+          "D8 living cambium correction 15.00",
+          "53ee6f8a8b40c8a62895191bdf56ce3b36884a8fd29c269c62ceffffca1e7150"
+        ],
+        [
+          "D8 living cambium correction 18.00",
+          "662c6a3022c05793898904a98dca78704d26ef9b4a6d5433609da0273418f1b5"
+        ]
+      ]
+    }
+  },
+  "native_bytes": 28245063,
+  "native_sha256": "6bfd43e2e57769f5be4bb55633551d212bee6adca0fb4843299e9848e86bde60",
+  "scope": "D9 actual additive root-neck and direct needle direction native candidate; no artistic acceptance.",
+  "source_D8_actual_root_ray_sha256": "4992fdc2a85dc4d9885c4613ddce0c6253acfcf69cef51f9cf03742b529fe031",
+  "source_D8_author_sha256": "f0a6347ceb19788a177f59cca25416e78d63b9c61b0116f025fe3778e7421ef6",
+  "source_D8_base_sha256": "90e25df770fbc4c04dc12cdd4cfe4ec02faa858c1f2e656705ffbc891d5e14f3",
+  "source_D8_sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "source_D9_needle_data_sha256": "30f666d4037cdfdd693feaec43a08c1d49ea61fde73031b97acf4efd2d66c390",
+  "source_D9_needle_pure_sha256": "9b92869a9b249594377d40ff341b176625876f98bff3b43e8bf126e0173048da",
+  "source_D9_root_curve_sha256": "49afa5a665010602adfb25b0b0c8001264e478d2351565b0074db6312681a1ef",
+  "source_D9_root_pure_sha256": "f8ddfa94b1cacbb59855c3423eb57202b5b00bbf02dc68981ecfa9f4062af692"
+}

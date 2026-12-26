@@ -1,0 +1,52 @@
+{
+  "actualOldAndNewFailureTargets": [
+    {
+      "actualSourcePhysicalTarget": {
+        "axis": "arm/05/02/04/00/01",
+        "childBase": 136356,
+        "childSide": 6,
+        "parent": "arm/05/02/04/00",
+        "parentBase": 85824,
+        "parentSectionFraction": 0.31727982533689636,
+        "parentSide": 6
+      },
+      "newFiveRouteWindMarginM": -0.00011340399132270343,
+      "oldExactSourceWindMarginM": -0.00011340399132270343,
+      "previousRoute": 0
+    },
+    {
+      "actualSourcePhysicalTarget": {
+        "axis": "arm/05/07/02/01/00",
+        "childBase": 138756,
+        "childSide": 6,
+        "parent": "arm/05/07/02/01",
+        "parentBase": 87924,
+        "parentSectionFraction": 0.27691369559044166,
+        "parentSide": 6
+      },
+      "newFiveRouteWindMarginM": 0.0001726071151256712,
+      "oldExactSourceWindMarginM": -0.00011976107206321155,
+      "previousRoute": 2
+    },
+    {
+      "actualSourcePhysicalTarget": {
+        "axis": "arm/06/07/00/02/00",
+        "childBase": 142656,
+        "childSide": 6,
+        "parent": "arm/06/07/00/02",
+        "parentBase": 91368,
+        "parentSectionFraction": 0.4858278658421771,
+        "parentSide": 6
+      },
+      "newFiveRouteWindMarginM": 0.00028767876619894476,
+      "oldExactSourceWindMarginM": -0.00011318183717893303,
+      "previousRoute": 3
+    }
+  ],
+  "allOriginalSourceTargets": 362,
+  "kind": "Exact f254 earlier native stored source pose wind-motion diagnosis; no native",
+  "nativeStarted": false,
+  "oldPredicateM": 4e-06,
+  "sourceOriginalFrame": 254,
+  "sourceWoodPoseSHA256": "b720e78e85b7640b5206941ae731fdc9435d61a85439a89703f33de6ea3752f7"
+}

@@ -1,0 +1,17 @@
+/workspace/shared/rare-trees-dec25/maple-v11-structural-scout-v1/visual-plan.json: OK
+/workspace/shared/rare-trees-dec25/japanese-maple/native-author-guarded-structural-v11/Japanese-Maple-Structural-V11.blend: OK
+official one-shot native readonly structural slot 2026-12-26T04:12:45Z
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/workspace/shared/rare-trees-dec25/japanese-maple/native-author-guarded-structural-v11/Japanese-Maple-Structural-V11.blend"
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/maple-v11-structural-scout-v1/render_structural_scout.py", line 29, in <module>
+    cam,old,proof=G.view(bpy,F,V,s,q,o,base/spec['v10_actual_reference'],prior)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/maple-v11-structural-scout-v1/maple_v11_optical_gate.py", line 44, in view
+    assert abs(tip-want['actual_root_tip_highest_above_grade_m'])<2e-6 and abs(shoulder-want['actual_root_highest_shoulder_m'])<2e-6 and above==want['actual_root_visible_above_20mm_count'] and len(profile)==len(want['actual_root_ring_crest_profile_m']) and max(abs(a-b)for a,b in zip(profile,want['actual_root_ring_crest_profile_m']))<2e-6
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/maple-v11-structural-scout-v1/render_structural_scout.py', exiting.
+
+Blender quit

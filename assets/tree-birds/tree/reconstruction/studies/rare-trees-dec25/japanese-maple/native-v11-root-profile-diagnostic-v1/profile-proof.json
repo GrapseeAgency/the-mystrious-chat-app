@@ -1,0 +1,444 @@
+{
+  "actual_direct_and_chronological_53505_world_points_equal": true,
+  "actual_ground_transform_identity": true,
+  "actual_source_and_camera_unchanged": true,
+  "direct_optic_frame": {
+    "actual_53505_world_point_float32_sha256": "b09e1ca321bee9f2d10668b95b23891799c2e9f69e282b877ee4ceb59b31cb28",
+    "actual_all_points_ray_origin_difference_max_m": 1.0728836059570312e-05,
+    "actual_failed_optical_far_ray": {
+      "above20mm": 217,
+      "crest_profile_m": [
+        0.06969721615314484,
+        0.06580290198326111,
+        0.0583949089050293,
+        0.05429881811141968,
+        0.04973840340971947,
+        0.04483581334352493,
+        0.039616502821445465,
+        0.03414682671427727,
+        0.028797633945941925,
+        0.023654183372855186,
+        0.01842426136136055,
+        0.013169262558221817,
+        0.007932153530418873,
+        0.002783208154141903,
+        -0.00224459171295166,
+        -0.007097082212567329,
+        -0.01174146868288517,
+        -0.015979355201125145,
+        -0.019174423068761826,
+        -0.02323881909251213,
+        -0.024796728044748306,
+        -0.026826532557606697
+      ],
+      "shoulder_m": 0.06969721615314484,
+      "tip_m": -0.026826532557606697
+    },
+    "actual_far_method_vs_stock": {
+      "above20mm_delta": 0,
+      "max_ring_crest_abs_m": 4.76837158203125e-06,
+      "shoulder_abs_m": 7.152557373046875e-07,
+      "strict_original_2um_gate": false,
+      "tip_abs_m": 2.637505531311035e-06
+    },
+    "actual_original_stock_short_ray": {
+      "above20mm": 217,
+      "crest_profile_m": [
+        0.06969650089740753,
+        0.0658021867275238,
+        0.0583958625793457,
+        0.05429571866989136,
+        0.04974221810698509,
+        0.044831760227680206,
+        0.03961721807718277,
+        0.0341515950858593,
+        0.02879668027162552,
+        0.02365156076848507,
+        0.018426168709993362,
+        0.013170216232538223,
+        0.007936921902000904,
+        0.0027824928984045982,
+        -0.002244114875793457,
+        -0.007096843793988228,
+        -0.011738607659935951,
+        -0.015977924689650536,
+        -0.019171323627233505,
+        -0.023238342255353928,
+        -0.024796489626169205,
+        -0.026829170063138008
+      ],
+      "shoulder_m": 0.06969650089740753,
+      "tip_m": -0.026829170063138008
+    },
+    "actual_points_differing_more_than_2um": 851,
+    "actual_prior_12_ray_sources_and_geometry_exact": true,
+    "actual_short_method_vs_stock": {
+      "above20mm_delta": 0,
+      "max_ring_crest_abs_m": 0.0,
+      "shoulder_abs_m": 0.0,
+      "strict_original_2um_gate": true,
+      "tip_abs_m": 0.0
+    },
+    "actual_worst_10_points": [
+      {
+        "actual_difference_m": -1.0728836059570312e-05,
+        "actual_optical_far_height_m": -0.023800933733582497,
+        "actual_stock_short_height_m": -0.023790204897522926,
+        "index": 52623,
+        "ring": 10,
+        "world_m": [
+          0.17650921642780304,
+          0.1021554246544838,
+          -0.005463683977723122
+        ]
+      },
+      {
+        "actual_difference_m": -1.0251998901367188e-05,
+        "actual_optical_far_height_m": -0.022001102566719055,
+        "actual_stock_short_height_m": -0.021990850567817688,
+        "index": 52589,
+        "ring": 9,
+        "world_m": [
+          -0.12237808853387833,
+          -0.10324928164482117,
+          -0.0014856606721878052
+        ]
+      },
+      {
+        "actual_difference_m": -9.775161743164062e-06,
+        "actual_optical_far_height_m": -0.018118759617209435,
+        "actual_stock_short_height_m": -0.01810898445546627,
+        "index": 52663,
+        "ring": 10,
+        "world_m": [
+          -0.19900786876678467,
+          0.060567472130060196,
+          -0.0035428013652563095
+        ]
+      },
+      {
+        "actual_difference_m": -9.059906005859375e-06,
+        "actual_optical_far_height_m": -0.05595238506793976,
+        "actual_stock_short_height_m": -0.0559433251619339,
+        "index": 53265,
+        "ring": 20,
+        "world_m": [
+          0.16176927089691162,
+          0.05425978824496269,
+          -0.03722222149372101
+        ]
+      },
+      {
+        "actual_difference_m": -8.821487426757812e-06,
+        "actual_optical_far_height_m": 0.017061389982700348,
+        "actual_stock_short_height_m": 0.017070211470127106,
+        "index": 52287,
+        "ring": 5,
+        "world_m": [
+          -0.1090037152171135,
+          0.17943066358566284,
+          0.030477680265903473
+        ]
+      },
+      {
+        "actual_difference_m": -8.821487426757812e-06,
+        "actual_optical_far_height_m": 0.00573115237057209,
+        "actual_stock_short_height_m": 0.005739973857998848,
+        "index": 52537,
+        "ring": 8,
+        "world_m": [
+          -0.22654423117637634,
+          0.12127124518156052,
+          0.016759442165493965
+        ]
+      },
+      {
+        "actual_difference_m": -8.58306884765625e-06,
+        "actual_optical_far_height_m": 0.015174578875303268,
+        "actual_stock_short_height_m": 0.015183161944150925,
+        "index": 52249,
+        "ring": 4,
+        "world_m": [
+          0.1522446870803833,
+          -0.08414506167173386,
+          0.030681323260068893
+        ]
+      },
+      {
+        "actual_difference_m": -8.58306884765625e-06,
+        "actual_optical_far_height_m": -0.0240764319896698,
+        "actual_stock_short_height_m": -0.024067848920822144,
+        "index": 52980,
+        "ring": 15,
+        "world_m": [
+          -0.26086580753326416,
+          -0.004770122468471527,
+          -0.0095348060131073
+        ]
+      },
+      {
+        "actual_difference_m": -8.58306884765625e-06,
+        "actual_optical_far_height_m": -0.03512331284582615,
+        "actual_stock_short_height_m": -0.03511472977697849,
+        "index": 52999,
+        "ring": 16,
+        "world_m": [
+          0.06999184936285019,
+          0.189126655459404,
+          -0.017426932230591774
+        ]
+      },
+      {
+        "actual_difference_m": -8.58306884765625e-06,
+        "actual_optical_far_height_m": -0.042208319529891014,
+        "actual_stock_short_height_m": -0.04219973646104336,
+        "index": 53037,
+        "ring": 16,
+        "world_m": [
+          -0.12866806983947754,
+          -0.1085190698504448,
+          -0.02192557416856289
+        ]
+      }
+    ],
+    "mode": "direct optical frame and view-layer update"
+  },
+  "original_chronological_prefix": {
+    "actual_53505_world_point_float32_sha256": "b09e1ca321bee9f2d10668b95b23891799c2e9f69e282b877ee4ceb59b31cb28",
+    "actual_all_points_ray_origin_difference_max_m": 1.0728836059570312e-05,
+    "actual_failed_optical_far_ray": {
+      "above20mm": 217,
+      "crest_profile_m": [
+        0.06969721615314484,
+        0.06580290198326111,
+        0.0583949089050293,
+        0.05429881811141968,
+        0.04973840340971947,
+        0.04483581334352493,
+        0.039616502821445465,
+        0.03414682671427727,
+        0.028797633945941925,
+        0.023654183372855186,
+        0.01842426136136055,
+        0.013169262558221817,
+        0.007932153530418873,
+        0.002783208154141903,
+        -0.00224459171295166,
+        -0.007097082212567329,
+        -0.01174146868288517,
+        -0.015979355201125145,
+        -0.019174423068761826,
+        -0.02323881909251213,
+        -0.024796728044748306,
+        -0.026826532557606697
+      ],
+      "shoulder_m": 0.06969721615314484,
+      "tip_m": -0.026826532557606697
+    },
+    "actual_far_method_vs_stock": {
+      "above20mm_delta": 0,
+      "max_ring_crest_abs_m": 4.76837158203125e-06,
+      "shoulder_abs_m": 7.152557373046875e-07,
+      "strict_original_2um_gate": false,
+      "tip_abs_m": 2.637505531311035e-06
+    },
+    "actual_original_stock_short_ray": {
+      "above20mm": 217,
+      "crest_profile_m": [
+        0.06969650089740753,
+        0.0658021867275238,
+        0.0583958625793457,
+        0.05429571866989136,
+        0.04974221810698509,
+        0.044831760227680206,
+        0.03961721807718277,
+        0.0341515950858593,
+        0.02879668027162552,
+        0.02365156076848507,
+        0.018426168709993362,
+        0.013170216232538223,
+        0.007936921902000904,
+        0.0027824928984045982,
+        -0.002244114875793457,
+        -0.007096843793988228,
+        -0.011738607659935951,
+        -0.015977924689650536,
+        -0.019171323627233505,
+        -0.023238342255353928,
+        -0.024796489626169205,
+        -0.026829170063138008
+      ],
+      "shoulder_m": 0.06969650089740753,
+      "tip_m": -0.026829170063138008
+    },
+    "actual_points_differing_more_than_2um": 851,
+    "actual_prior_12_ray_sources_and_geometry_exact": true,
+    "actual_short_method_vs_stock": {
+      "above20mm_delta": 0,
+      "max_ring_crest_abs_m": 0.0,
+      "shoulder_abs_m": 0.0,
+      "strict_original_2um_gate": true,
+      "tip_abs_m": 0.0
+    },
+    "actual_worst_10_points": [
+      {
+        "actual_difference_m": -1.0728836059570312e-05,
+        "actual_optical_far_height_m": -0.023800933733582497,
+        "actual_stock_short_height_m": -0.023790204897522926,
+        "index": 52623,
+        "ring": 10,
+        "world_m": [
+          0.17650921642780304,
+          0.1021554246544838,
+          -0.005463683977723122
+        ]
+      },
+      {
+        "actual_difference_m": -1.0251998901367188e-05,
+        "actual_optical_far_height_m": -0.022001102566719055,
+        "actual_stock_short_height_m": -0.021990850567817688,
+        "index": 52589,
+        "ring": 9,
+        "world_m": [
+          -0.12237808853387833,
+          -0.10324928164482117,
+          -0.0014856606721878052
+        ]
+      },
+      {
+        "actual_difference_m": -9.775161743164062e-06,
+        "actual_optical_far_height_m": -0.018118759617209435,
+        "actual_stock_short_height_m": -0.01810898445546627,
+        "index": 52663,
+        "ring": 10,
+        "world_m": [
+          -0.19900786876678467,
+          0.060567472130060196,
+          -0.0035428013652563095
+        ]
+      },
+      {
+        "actual_difference_m": -9.059906005859375e-06,
+        "actual_optical_far_height_m": -0.05595238506793976,
+        "actual_stock_short_height_m": -0.0559433251619339,
+        "index": 53265,
+        "ring": 20,
+        "world_m": [
+          0.16176927089691162,
+          0.05425978824496269,
+          -0.03722222149372101
+        ]
+      },
+      {
+        "actual_difference_m": -8.821487426757812e-06,
+        "actual_optical_far_height_m": 0.017061389982700348,
+        "actual_stock_short_height_m": 0.017070211470127106,
+        "index": 52287,
+        "ring": 5,
+        "world_m": [
+          -0.1090037152171135,
+          0.17943066358566284,
+          0.030477680265903473
+        ]
+      },
+      {
+        "actual_difference_m": -8.821487426757812e-06,
+        "actual_optical_far_height_m": 0.00573115237057209,
+        "actual_stock_short_height_m": 0.005739973857998848,
+        "index": 52537,
+        "ring": 8,
+        "world_m": [
+          -0.22654423117637634,
+          0.12127124518156052,
+          0.016759442165493965
+        ]
+      },
+      {
+        "actual_difference_m": -8.58306884765625e-06,
+        "actual_optical_far_height_m": 0.015174578875303268,
+        "actual_stock_short_height_m": 0.015183161944150925,
+        "index": 52249,
+        "ring": 4,
+        "world_m": [
+          0.1522446870803833,
+          -0.08414506167173386,
+          0.030681323260068893
+        ]
+      },
+      {
+        "actual_difference_m": -8.58306884765625e-06,
+        "actual_optical_far_height_m": -0.0240764319896698,
+        "actual_stock_short_height_m": -0.024067848920822144,
+        "index": 52980,
+        "ring": 15,
+        "world_m": [
+          -0.26086580753326416,
+          -0.004770122468471527,
+          -0.0095348060131073
+        ]
+      },
+      {
+        "actual_difference_m": -8.58306884765625e-06,
+        "actual_optical_far_height_m": -0.03512331284582615,
+        "actual_stock_short_height_m": -0.03511472977697849,
+        "index": 52999,
+        "ring": 16,
+        "world_m": [
+          0.06999184936285019,
+          0.189126655459404,
+          -0.017426932230591774
+        ]
+      },
+      {
+        "actual_difference_m": -8.58306884765625e-06,
+        "actual_optical_far_height_m": -0.042208319529891014,
+        "actual_stock_short_height_m": -0.04219973646104336,
+        "index": 53037,
+        "ring": 16,
+        "world_m": [
+          -0.12866806983947754,
+          -0.1085190698504448,
+          -0.02192557416856289
+        ]
+      }
+    ],
+    "mode": "original stock chronological prefix"
+  },
+  "original_failed_optical_log_sha256": "28dfa9a6222905c823279514cb4be88bf197d002881d3568a77916bcdf0664ea",
+  "original_optical_plan_sha256": "aeaefdaae1778052401e187e23d636ae7c793bbc74df951f901f119736a43774",
+  "previous_strict_comparison_target": {
+    "actual_finite_source_geometry": true,
+    "actual_root_highest_shoulder_m": 0.06969650089740753,
+    "actual_root_ring_crest_profile_m": [
+      0.06969650089740753,
+      0.0658021867275238,
+      0.0583958625793457,
+      0.05429571866989136,
+      0.04974221810698509,
+      0.044831760227680206,
+      0.03961721807718277,
+      0.0341515950858593,
+      0.02879668027162552,
+      0.02365156076848507,
+      0.018426168709993362,
+      0.013170216232538223,
+      0.007936921902000904,
+      0.0027824928984045982,
+      -0.002244114875793457,
+      -0.007096843793988228,
+      -0.011738607659935951,
+      -0.015977924689650536,
+      -0.019171323627233505,
+      -0.023238342255353928,
+      -0.024796489626169205,
+      -0.026829170063138008
+    ],
+    "actual_root_tip_highest_above_grade_m": -0.026829170063138008,
+    "actual_root_visible_above_20mm_count": 217,
+    "actual_root_visible_above_5mm_count": 411,
+    "frame": 366
+  },
+  "prior_actual_stock_sha256": "b8cbaca95a32075f175aeda15a3da69cf49b31cd80e9d9ed91801a64f84c6f20",
+  "scope": "Actual native diagnostic only; no render, save or artistic acceptance.",
+  "source_native_sha256": "e80fac8c82ca68e5a26c05452dd0ce3ab4ff1e6881b419b1c66c23a8264deb54"
+}

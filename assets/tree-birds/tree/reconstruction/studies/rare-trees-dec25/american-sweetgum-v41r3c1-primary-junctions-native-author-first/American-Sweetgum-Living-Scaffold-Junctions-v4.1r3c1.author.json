@@ -1,0 +1,293 @@
+{
+  "actual_adult_primary_junction_geometry": [
+    {
+      "actual_free_prefix_length": 0.6396271395978559,
+      "actual_neck_R": 0.052392304679873734,
+      "actual_old_parent_R": 0.062882578490854,
+      "age": 1.0,
+      "alpha": 0.64,
+      "axis": 27,
+      "blend": 0.0,
+      "inner_skin_inset_factor": 0.78,
+      "live": 1.0,
+      "mode": "nested actual curved parent mantle",
+      "old_site_err": 1.6693779461007807e-06,
+      "parent_err": 0.0,
+      "scale": 1.0,
+      "shift_m": 0.006314556029735692,
+      "source_policy": {
+        "blend": 0.0,
+        "natural_nested": true,
+        "ratio_goal": 3.1
+      }
+    },
+    {
+      "actual_free_prefix_length": 1.151897926567982,
+      "actual_neck_R": 0.03911399558873036,
+      "actual_old_parent_R": 0.05747168986760409,
+      "age": 1.0,
+      "alpha": 0.64,
+      "axis": 29,
+      "blend": 0.0,
+      "inner_skin_inset_factor": 0.7074142639444034,
+      "live": 1.0,
+      "mode": "nested actual curved parent mantle",
+      "old_site_err": 3.293494144074316e-06,
+      "parent_err": 0.0,
+      "scale": 1.0,
+      "shift_m": 0.026784426744182355,
+      "source_policy": {
+        "blend": 0.0,
+        "natural_nested": true,
+        "ratio_goal": 3.1
+      }
+    },
+    {
+      "actual_free_prefix_length": 0.6578872530957325,
+      "actual_neck_R": 0.028252773027466305,
+      "actual_old_parent_R": 0.0574806659261067,
+      "age": 1.0,
+      "alpha": 0.6595200554910696,
+      "axis": 31,
+      "blend": 0.0,
+      "inner_skin_inset_factor": 0.5113110997154945,
+      "live": 1.0,
+      "mode": "nested actual curved parent mantle",
+      "old_site_err": 2.1910341843067727e-06,
+      "parent_err": 0.0,
+      "scale": 1.0,
+      "shift_m": 0.031818005512512,
+      "source_policy": {
+        "blend": 0.0,
+        "natural_nested": true,
+        "ratio_goal": 3.1
+      }
+    },
+    {
+      "actual_free_prefix_length": 0.295654122148101,
+      "actual_neck_R": 0.023036680254429943,
+      "actual_old_parent_R": 0.0658472695503877,
+      "age": 1.0,
+      "alpha": 0.7043444301369084,
+      "axis": 32,
+      "blend": 0.0,
+      "inner_skin_inset_factor": 0.36386878563618497,
+      "live": 1.0,
+      "mode": "nested actual curved parent mantle",
+      "old_site_err": 2.830987607893576e-06,
+      "parent_err": 0.0,
+      "scale": 1.0,
+      "shift_m": 0.019431885628219285,
+      "source_policy": {
+        "blend": 0.0,
+        "min_scale": 0.001,
+        "natural_nested": true,
+        "prebirth": 0.001,
+        "ratio_goal": 3.1
+      }
+    },
+    {
+      "actual_free_prefix_length": 0.3095838600307503,
+      "actual_neck_R": 0.015681658605007674,
+      "actual_old_parent_R": 0.06362675836147755,
+      "age": 1.0,
+      "alpha": 0.7309473107214267,
+      "axis": 33,
+      "blend": 0.0,
+      "inner_skin_inset_factor": 0.36,
+      "live": 1.0,
+      "mode": "nested actual curved parent mantle",
+      "old_site_err": 2.9620807850960773e-06,
+      "parent_err": 0.0,
+      "scale": 0.7640361213963138,
+      "shift_m": 0.020674920482299925,
+      "source_policy": {
+        "blend": 0.0,
+        "natural_nested": true,
+        "ratio_goal": 3.1
+      }
+    },
+    {
+      "actual_free_prefix_length": 0.33285932555647146,
+      "actual_neck_R": 0.011062967445641851,
+      "actual_old_parent_R": 0.05733129166479832,
+      "age": 1.0,
+      "alpha": 0.7158769627577151,
+      "axis": 34,
+      "blend": 0.0,
+      "inner_skin_inset_factor": 0.36,
+      "live": 1.0,
+      "mode": "nested actual curved parent mantle",
+      "old_site_err": 2.5407998229809436e-06,
+      "parent_err": 0.0,
+      "scale": 0.5981933789666761,
+      "shift_m": 0.02571606861661667,
+      "source_policy": {
+        "blend": 0.0,
+        "min_scale": 0.001,
+        "natural_nested": true,
+        "prebirth": 0.001,
+        "ratio_goal": 3.1
+      }
+    },
+    {
+      "actual_free_prefix_length": 0.1577972075868315,
+      "actual_neck_R": 0.004543239074895261,
+      "actual_old_parent_R": 0.07065239088684559,
+      "age": 1.0,
+      "alpha": 0.7146458774862998,
+      "axis": 35,
+      "blend": 0.0,
+      "inner_skin_inset_factor": 0.36,
+      "live": 1.0,
+      "mode": "nested actual curved parent mantle",
+      "old_site_err": 3.3618737056428927e-06,
+      "parent_err": 0.0,
+      "scale": 0.19934273922494455,
+      "shift_m": 0.0004724968637891072,
+      "source_policy": {
+        "blend": 0.0,
+        "inner_corner": [
+          18,
+          4.0,
+          0.1
+        ],
+        "natural_nested": true,
+        "ratio_goal": 3.1
+      }
+    }
+  ],
+  "actual_native_keys": [
+    {
+      "key": "Basis | living nursery stem",
+      "sha256": "7465d9020eacba70c107ee0e901e804d9ec7531a0411272b8ee971db45c21788"
+    },
+    {
+      "key": "Age 01 | 0.038 structural envelope",
+      "sha256": "1e88e60352db65945ce136af1d7812e285d0117bda4d62ca6612276f60b96fc4"
+    },
+    {
+      "key": "Age 02 | 0.083 structural envelope",
+      "sha256": "5574d1f7b889c085518c32f58e6d823a3aeae0acb704fdc2e7a8e2f704c48b29"
+    },
+    {
+      "key": "Age 03 | 0.130 structural envelope",
+      "sha256": "7b3399898818b729364596548081938ded0ac1673b404e8ac90d5eeb7a994bf2"
+    },
+    {
+      "key": "Age 04 | 0.180 structural envelope",
+      "sha256": "a1832551b4269b0138e6d864a4d1eb5e0da08ab62394808734a2ae0dbb3c652f"
+    },
+    {
+      "key": "Age 05 | 0.236 structural envelope",
+      "sha256": "f27085bb73190ad2354fb27274b42cb3f52993c0264b1dc94f2ba91df312d643"
+    },
+    {
+      "key": "Age 06 | 0.290 structural envelope",
+      "sha256": "455ef2a46a6ad51a382ee5b49d49b106d8dd7b5e41f531164a54193bc546a7ce"
+    },
+    {
+      "key": "Age 07 | 0.345 structural envelope",
+      "sha256": "105a005ecc7e6e96de52c5b111bdb8a74ca7fbe697a59c52265ac17917cd9ff9"
+    },
+    {
+      "key": "Age 08 | 0.404 structural envelope",
+      "sha256": "8e842717b807f2fdf05c13e4ac45f34117514200b3f1682029456533c1ed2eae"
+    },
+    {
+      "key": "Age 09 | 0.460 structural envelope",
+      "sha256": "e75d5a6ab236c9f1fd79d97ba6af2063965b6ed7ce3523d50996e8a7e828e2a0"
+    },
+    {
+      "key": "Age 10 | 0.516 structural envelope",
+      "sha256": "3c95d1289f98ba1c72ac246dd0521b3748ea5d74844ac386913e8b0c263375d4"
+    },
+    {
+      "key": "Age 11 | 0.576 structural envelope",
+      "sha256": "9fbbe76a611db0a7edda4273700c0fee9c6a517a30ad4cbd1a5881e932721480"
+    },
+    {
+      "key": "Age 12 | 0.635 structural envelope",
+      "sha256": "3ba4d654258970353f652b068939041d5c37a35bae0a5743629edd4655e8b256"
+    },
+    {
+      "key": "Age 13 | 0.691 structural envelope",
+      "sha256": "3e48897bc4eb0d6f78d9af23d527556b4df05f4b1aa08fe7fffc3ef5e9551a9b"
+    },
+    {
+      "key": "Age 14 | 0.748 structural envelope",
+      "sha256": "5af47794d26cef5de2b4bc1b62f4647c301f7c0fa4c230a2d35c115201a4bf66"
+    },
+    {
+      "key": "Age 15 | 0.807 structural envelope",
+      "sha256": "22762000453278cff08c9601a0231ca276d39953c2289501e21e2a977aec9975"
+    },
+    {
+      "key": "Age 16 | 0.860 structural envelope",
+      "sha256": "15c533e0b3b5691742be089065d0f13103b2f338be54866067e14f7280b93865"
+    },
+    {
+      "key": "Age 17 | 0.906 structural envelope",
+      "sha256": "f66a8c38324efbfd14090ce4605faaf6b6de6e53ebe0f9327e42cad68f1ba6a2"
+    },
+    {
+      "key": "Age 18 | 0.955 structural envelope",
+      "sha256": "1b8ef85f686b40dc4ad10ea4863b1ddbace75636f1f892f330beed73059a6ac2"
+    },
+    {
+      "key": "Age 19 | 1.000 structural envelope",
+      "sha256": "bfb2b24bdf68e2707a68a33eafbba2f76fb774582a7d28d9b0209317df2988d7"
+    }
+  ],
+  "actual_r3_parent_sha256": "18af429ff92c0146223255be5d71261286950eb10746e64aadb37e19721cb703",
+  "actual_r3_stock_readback_sha256": "45788edf529553600f18b73307dc6fa960df19e9f7b7f56a0e412462d203f43d",
+  "bark_fields": {
+    "birth": {
+      "bytes": 1161788,
+      "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+    },
+    "flow": {
+      "bytes": 3485364,
+      "sha256": "640b25defd65283aebd69ef417bfaeef8d31e86c07b6733f53a21ccc36f0e818"
+    },
+    "rest": {
+      "bytes": 3485364,
+      "sha256": "bfb2b24bdf68e2707a68a33eafbba2f76fb774582a7d28d9b0209317df2988d7"
+    }
+  },
+  "bark_source_proof_sha256": "5d6f10906ddb08d4e80e181172c11b7e4a9c7d2bb292c174dd33e90890973675",
+  "earlier_r3_native_note_sha256": "aaa0d0031203d5e8301435efdd88c4563db2a03ddd9ecd064de025a003d2c547",
+  "edition": "native-v4.1r3c1-cambial-junctions",
+  "geometry_source_proof_sha256": "38a5cdb2a26700a21c65a046de4bf0864cd89a68f53b23e2526652c5144a1efe",
+  "new_master": {
+    "bytes": 40655795,
+    "name": "American-Sweetgum-Living-Scaffold-Junctions-v4.1r3c1.blend",
+    "sha256": "08c90a2c713842262abe9b0c3c5737002791752a3f46ff966ece31808d679311"
+  },
+  "protected_scene": {
+    "all_actual_other_scene_sha256": "eee393a99a69cda1b3aba7049da927b177533d7f259339499e3bb1498582976b",
+    "all_existing_grounded_meadow": {
+      "actual_clock_drivers_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+      "actual_node_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+      "face_sizes_sha256": "971b96528e8d480a35e340e02eee41bd95cf045b3f551d2a476ba227d50b9d1e",
+      "faces": 55264,
+      "faces_flat_sha256": "d6a616981708c5286b41e9bc5125745144ac009cda53e82b98fa1ca28d0a4d01",
+      "fade_sha256": "0ea83e1a1c5e414e2c2a84c3871c77ce8c31391bc71141baf2707b280e852b58",
+      "near_sha256": "0b8616b5be9fe4afe218958907d7fbb9817d489ebc8f2367a94da3fa815cf59c",
+      "origin_sha256": "2607b83bf36962182b54c5078e4215d82a9ddaa91471bd9e7cf97d0b9cfbe570",
+      "roles_sha256": "2d8623f5bdde559dca7a35e0b4704d6903103dbcdd118327025dfe952d9c5605",
+      "smooth_sha256": "c335c28e4d4895aa69824e6cabeeb1ac7e699d6e77c26625751f7962f66c04f3",
+      "vertices": 104425,
+      "vertices_sha256": "1d56c4fd4ef1a14fd0d57918778c57376e87a2d619345521fbf820d837b84dd6"
+    },
+    "all_existing_wood_material_graphs": {
+      "0": "81887b401cf317f98d1c75d92a704d8a764c4b4b470da91f68636084be9603bb",
+      "1": "fe3401d56c730d95cfb0911a1056d1b290fab216d1c813b429d770bb6967dc0c",
+      "2": "9a62f70f407afb530694a36b35bd7246baf3d2822eff54e4b7a0fd5a1011f62d"
+    },
+    "existing_soil_material_graph_sha256": "15671824285f3344fce2cf305cd2a478005e9f571532161f0668e95f5c97ecee"
+  },
+  "schema": "anuxeve.rare-tree.original-primary-living-junctions-author.v1",
+  "scope": "Actual additive same original six/seven primary junctions, unchanged original connected topology, true living parent mantle and neck, original age and season, all native organ hosts and protected source fixed. Independent stock and real shaded close-up still required.",
+  "species": "sweetgum"
+}

@@ -1,0 +1,4005 @@
+{
+  "actualAddedAgeFillKeys": [
+    {
+      "actualAttachedRowsChecked": 0,
+      "actualOutsideSamePredicate": 0,
+      "actualStoredPhysicalNewPointRows": 814,
+      "frame": 96,
+      "minimumPhysicalMarginM": null,
+      "storedSHA256": "98d929f89915a5d18e2067336d0cdd8199d49f9a8e276db8154ef5ee26135259"
+    },
+    {
+      "actualAttachedRowsChecked": 0,
+      "actualOutsideSamePredicate": 0,
+      "actualStoredPhysicalNewPointRows": 814,
+      "frame": 111,
+      "minimumPhysicalMarginM": null,
+      "storedSHA256": "6c5c84af4a5bae2ddc47600ff77cc4e7a9ccae96d7fbdc6c69f9552cb4b9998d"
+    },
+    {
+      "actualAttachedRowsChecked": 0,
+      "actualOutsideSamePredicate": 0,
+      "actualStoredPhysicalNewPointRows": 814,
+      "frame": 117,
+      "minimumPhysicalMarginM": null,
+      "storedSHA256": "f850a0731eab4f8fc30dbf3965d7e59a949d30243b47d9fab5435c9ac56b3361"
+    },
+    {
+      "actualAttachedRowsChecked": 0,
+      "actualOutsideSamePredicate": 0,
+      "actualStoredPhysicalNewPointRows": 814,
+      "frame": 129,
+      "minimumPhysicalMarginM": null,
+      "storedSHA256": "b123f22af338c1aa703d24d5bb09bddc711b1f7f6dfd9cbb7fe84b484208d39b"
+    },
+    {
+      "actualAttachedRowsChecked": 0,
+      "actualOutsideSamePredicate": 0,
+      "actualStoredPhysicalNewPointRows": 814,
+      "frame": 138,
+      "minimumPhysicalMarginM": null,
+      "storedSHA256": "47bb515c95dcaf055816889f411dc2932e44b45882ca718d1534c8ca17796120"
+    },
+    {
+      "actualAttachedRowsChecked": 1,
+      "actualOutsideSamePredicate": 0,
+      "actualStoredPhysicalNewPointRows": 814,
+      "frame": 148,
+      "minimumPhysicalMarginM": 0.00041487403071014127,
+      "storedSHA256": "f276cd1e12ded80e662bd73d0ce185b441349f5591ee2a1337aa0c257626206a"
+    },
+    {
+      "actualAttachedRowsChecked": 11,
+      "actualOutsideSamePredicate": 0,
+      "actualStoredPhysicalNewPointRows": 814,
+      "frame": 169,
+      "minimumPhysicalMarginM": 0.00010616725357974947,
+      "storedSHA256": "8115dfe2d124d6898b267499f4323ffff2e1e9516d8f32e8668227aa7c6d2f98"
+    }
+  ],
+  "actualAdditionalF254SourceDefectSHA256": "a9fe0691926d651143e011a15e8b311139b02bbe8e40cc693b642650915d1fbf",
+  "actualAffectedOrganRouteFieldHashes": {
+    "adult spray 0": "af5bbc7a4e89268a597818d1601dfbcbd0e8bdae755fb1b18ce6a2dcf0a24d34",
+    "adult spray 1": "ff446aa2723ea5f89a9258f8506840e8f0106b54d8e405dbc9e655db7ea13945",
+    "adult spray 2": "92576e5825e96d30d2d0b394827febf34edc2b7bc592235559ad1b818fea75c5",
+    "adult spray 3": "ee33d96d84d18bacd3f73b92fe39cc73986eea4adcef42264939684a71a7d087",
+    "dormant bud": "f5311a2a96fbbc5f95df739c4afbdf1456b64207aed56ab6c4c323fcfc2f167a",
+    "falling leaf 0": "6da6ced6aaf23c700e565fbf4570606e9c45ac3c4b4f27e60edc10b0b5d67767",
+    "falling leaf 1": "ef5ad980f0a0e68d223dadb693c5221d98b985615a8e2da75aeb417ec7ec4456",
+    "falling leaf 2": "cc9fbc05ba5c96c9f2f4537b7d1bd9f98ee19edbf7a3f0c5ce901ae386022bbe",
+    "falling leaf 3": "31519dca2c62aa70c1a5f0d57e6152a73215664c0ee30321e2e3bfa2d7fc0165",
+    "next-year bud": "f5311a2a96fbbc5f95df739c4afbdf1456b64207aed56ab6c4c323fcfc2f167a",
+    "young detached leaf": "4bf78fcdb6d6b7b95588bd63fe1b3ce5e21d19a3401ade191aeb8e559f1612d9",
+    "young spray": "564a2011cf6b5a8f31f69f33ee898ff8a0536ef4499511e37be49f6605fe31b5"
+  },
+  "actualAgeFillFrozenReleaseAndGrade": {
+    "actualRows": 814,
+    "allOriginalReleaseGradeFieldsByteExact": true,
+    "correctedFrozenSourceAnchorFloat32SHA256": "cfea1e6cd6b443f4076f2952d709bc8c56228f7ad5ac9c7c4012228f68f4a56b",
+    "correctedLandingGradeFloat32SHA256": "be3532100c8075ebc39ecc61f6d830e35fa75337800c6ceef4279cc904e5fecd",
+    "independentInterpolationMaxErrorM": 0.0,
+    "originalDatesAndDriftUnchanged": true
+  },
+  "actualAllControlPoseFloat32SHA256": {
+    "1": "c16dd3dcafe6b35815161d539932a68cd38ca0d4a479345d6047b446bea77a1d",
+    "106": "49d1555745380bb95ac36da5a5bed3441287e27eb0944aadc2a11d40beaea669",
+    "111": "7ccaad10e6e4281ae787c6f2882ac09b4f30c8b7c7b3d8582748f7194bb2ec76",
+    "117": "203b431852e8584ecb5816a39dc570f8f5763d410238af3cc2382b138cdb2db0",
+    "129": "bbe855f5e37d2e5e1d07f9fbabe12eb89d7deaaaeb5daf8bd009467620a3cab6",
+    "132": "b19457dfe4175a57d9448ee6b79144a944f1b8e64ba806379933d6ce3b87d417",
+    "138": "495917abcda1bede601dacf07f9e9f79b079c6d0b9b996da5f587def938182d2",
+    "148": "13f3fb2cc3ca98c3432ad98ce9a204cd8c027fb34c01961d3569bc5fdf30a22a",
+    "161": "406362390b804fe2a38dd203f9723a1ef38934c5c8130751edeb1ecadb37790c",
+    "169": "0fb576afe7f5695f43ff0c9de8346448f8c082e849759c90473de581f290495c",
+    "18": "04f9437299638812cc06b73e3f0642ef29b1ba4acbb6dbcc2e5934511c6c0683",
+    "193": "59a2c88de0d2dd47866e004cac2a2ed031d7b2f4eb41e8b5454de154579f881c",
+    "226": "8effb5c11e8c4756a61d68c3fb97f2454f213a31e851573e797a75803b3d91e3",
+    "254": "618f881c30d60aa238527db6bb028fe50df1ea43bf8c30f401b6012544d1043e",
+    "28": "8a81c272d76193c824ad5ca2e08d7befef394e18064288e1500d251eb9170721",
+    "282": "7dc84a349c74c7edecec9b92cf282891ea2af08ca9e56ef237e8e1a791ea1bd5",
+    "38": "59747b346083faa0cf2279462e66eda26cd6d218ec2e56a0e5652644f4b578b9",
+    "48": "fa72dd864f901e7d9c2f976a81345e647f13750fd2fd87ad4d427d7a7c0cb74c",
+    "58": "3672f7cfe394a0535d4d386d9d33d1ecf40b406c116a2152e5c5f8b229e37088",
+    "70": "c8fb4557ee63ec4e51e1b8ac439cd2dd984dcbea571afc8866f5f6c2161eee18",
+    "82": "0726de43172dcb2a987a3c2b83dde057203926cabc2492c4adbe9a120c5f2c94",
+    "9": "9493c8d8f1918273804b4fe30cf0ff492e4271686d1db3094538d8ab31756242",
+    "96": "a18a2631ab838c9765ff11cd198c25be1c7a941d332d40a676deded6a4582c9f"
+  },
+  "actualAllMatureMotionCollisionProof": [
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 282,
+      "maxCoherentRouteTranslationM": 0.0007880458142608404,
+      "minimumEmulatedPhysicalCapMarginM": 4.3163945354874284e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 283,
+      "maxCoherentRouteTranslationM": 0.0008085228619165719,
+      "minimumEmulatedPhysicalCapMarginM": 4.707989232215652e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 284,
+      "maxCoherentRouteTranslationM": 0.0008245783392339945,
+      "minimumEmulatedPhysicalCapMarginM": 5.2995837719406224e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 285,
+      "maxCoherentRouteTranslationM": 0.0008361397194676101,
+      "minimumEmulatedPhysicalCapMarginM": 4.654689584567226e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 286,
+      "maxCoherentRouteTranslationM": 0.0008431479218415916,
+      "minimumEmulatedPhysicalCapMarginM": 3.871867833561999e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 287,
+      "maxCoherentRouteTranslationM": 0.0008455656934529543,
+      "minimumEmulatedPhysicalCapMarginM": 3.366028009213659e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 288,
+      "maxCoherentRouteTranslationM": 0.0008433955372311175,
+      "minimumEmulatedPhysicalCapMarginM": 3.1902346459662385e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 289,
+      "maxCoherentRouteTranslationM": 0.0008366395486518741,
+      "minimumEmulatedPhysicalCapMarginM": 3.349993284678665e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 290,
+      "maxCoherentRouteTranslationM": 0.0008253444684669375,
+      "minimumEmulatedPhysicalCapMarginM": 3.9828535433111455e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 291,
+      "maxCoherentRouteTranslationM": 0.0008095602970570326,
+      "minimumEmulatedPhysicalCapMarginM": 4.9063280760471635e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 292,
+      "maxCoherentRouteTranslationM": 0.0007894042646512389,
+      "minimumEmulatedPhysicalCapMarginM": 6.146079362697765e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 293,
+      "maxCoherentRouteTranslationM": 0.0007649169419892132,
+      "minimumEmulatedPhysicalCapMarginM": 7.757783114560937e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 294,
+      "maxCoherentRouteTranslationM": 0.0007362751639448106,
+      "minimumEmulatedPhysicalCapMarginM": 8.188806113750645e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 295,
+      "maxCoherentRouteTranslationM": 0.0007035881280899048,
+      "minimumEmulatedPhysicalCapMarginM": 8.275595456084424e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 296,
+      "maxCoherentRouteTranslationM": 0.0006670834845863283,
+      "minimumEmulatedPhysicalCapMarginM": 7.795291825045265e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 297,
+      "maxCoherentRouteTranslationM": 0.0006268724100664258,
+      "minimumEmulatedPhysicalCapMarginM": 6.468318479316385e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 298,
+      "maxCoherentRouteTranslationM": 0.0005832256283611059,
+      "minimumEmulatedPhysicalCapMarginM": 5.3956569391999726e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 299,
+      "maxCoherentRouteTranslationM": 0.0005968424957245588,
+      "minimumEmulatedPhysicalCapMarginM": 4.568691000566877e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 300,
+      "maxCoherentRouteTranslationM": 0.0006046764901839197,
+      "minimumEmulatedPhysicalCapMarginM": 3.9402514004862734e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 301,
+      "maxCoherentRouteTranslationM": 0.0005978996050544083,
+      "minimumEmulatedPhysicalCapMarginM": 3.630804886235362e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 302,
+      "maxCoherentRouteTranslationM": 0.00057666574139148,
+      "minimumEmulatedPhysicalCapMarginM": 3.5210014894767186e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 303,
+      "maxCoherentRouteTranslationM": 0.0005414477782323956,
+      "minimumEmulatedPhysicalCapMarginM": 3.671381176405246e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 304,
+      "maxCoherentRouteTranslationM": 0.0004930885042995214,
+      "minimumEmulatedPhysicalCapMarginM": 3.264106390330907e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 305,
+      "maxCoherentRouteTranslationM": 0.000432735396316275,
+      "minimumEmulatedPhysicalCapMarginM": 1.853218816465165e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 306,
+      "maxCoherentRouteTranslationM": 0.00036182921030558646,
+      "minimumEmulatedPhysicalCapMarginM": 8.174874578957393e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 307,
+      "maxCoherentRouteTranslationM": 0.0003833495720755309,
+      "minimumEmulatedPhysicalCapMarginM": 1.0708994540629317e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 308,
+      "maxCoherentRouteTranslationM": 0.0004015502636320889,
+      "minimumEmulatedPhysicalCapMarginM": -1.5463436311242298e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 309,
+      "maxCoherentRouteTranslationM": 0.000410933222156018,
+      "minimumEmulatedPhysicalCapMarginM": -8.995677305586109e-07,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 310,
+      "maxCoherentRouteTranslationM": 0.00043043229379691184,
+      "minimumEmulatedPhysicalCapMarginM": 4.378843593339129e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 311,
+      "maxCoherentRouteTranslationM": 0.00048781270743347704,
+      "minimumEmulatedPhysicalCapMarginM": 1.3702552090507587e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 312,
+      "maxCoherentRouteTranslationM": 0.0005335408495739102,
+      "minimumEmulatedPhysicalCapMarginM": 2.561030814075815e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 313,
+      "maxCoherentRouteTranslationM": 0.0005665179924108088,
+      "minimumEmulatedPhysicalCapMarginM": 4.170188298159876e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 314,
+      "maxCoherentRouteTranslationM": 0.0005859554512426257,
+      "minimumEmulatedPhysicalCapMarginM": 6.000722773746747e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 315,
+      "maxCoherentRouteTranslationM": 0.0005913882050663233,
+      "minimumEmulatedPhysicalCapMarginM": 7.707691433864406e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 316,
+      "maxCoherentRouteTranslationM": 0.0005826891283504665,
+      "minimumEmulatedPhysicalCapMarginM": 7.576979338567598e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 317,
+      "maxCoherentRouteTranslationM": 0.000560074346140027,
+      "minimumEmulatedPhysicalCapMarginM": 7.534948669861401e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 318,
+      "maxCoherentRouteTranslationM": 0.0005817549536004663,
+      "minimumEmulatedPhysicalCapMarginM": 7.391379448195517e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 319,
+      "maxCoherentRouteTranslationM": 0.0006175959715619683,
+      "minimumEmulatedPhysicalCapMarginM": 7.433004917717934e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 320,
+      "maxCoherentRouteTranslationM": 0.0006604800000786781,
+      "minimumEmulatedPhysicalCapMarginM": 7.43078326613509e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 321,
+      "maxCoherentRouteTranslationM": 0.0006996821030043066,
+      "minimumEmulatedPhysicalCapMarginM": 7.40586800327024e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 322,
+      "maxCoherentRouteTranslationM": 0.0007349207298830152,
+      "minimumEmulatedPhysicalCapMarginM": 7.344918969022091e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 323,
+      "maxCoherentRouteTranslationM": 0.000766076089348644,
+      "minimumEmulatedPhysicalCapMarginM": 6.512121280590039e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 324,
+      "maxCoherentRouteTranslationM": 0.0007928571430966258,
+      "minimumEmulatedPhysicalCapMarginM": 4.940683705559691e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 325,
+      "maxCoherentRouteTranslationM": 0.0008151576039381325,
+      "minimumEmulatedPhysicalCapMarginM": 3.680160613928502e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 326,
+      "maxCoherentRouteTranslationM": 0.0008328334661200643,
+      "minimumEmulatedPhysicalCapMarginM": 2.701213003792976e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 327,
+      "maxCoherentRouteTranslationM": 0.0008457791991531849,
+      "minimumEmulatedPhysicalCapMarginM": 2.1339715929533295e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 328,
+      "maxCoherentRouteTranslationM": 0.0008539287373423576,
+      "minimumEmulatedPhysicalCapMarginM": 2.0510023987144155e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 329,
+      "maxCoherentRouteTranslationM": 0.0008572210208512843,
+      "minimumEmulatedPhysicalCapMarginM": 2.226697042148486e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 330,
+      "maxCoherentRouteTranslationM": 0.0008556228131055832,
+      "minimumEmulatedPhysicalCapMarginM": 2.726988825200123e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 331,
+      "maxCoherentRouteTranslationM": 0.000849180098157376,
+      "minimumEmulatedPhysicalCapMarginM": 3.6611562001750414e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 332,
+      "maxCoherentRouteTranslationM": 0.000837889441754669,
+      "minimumEmulatedPhysicalCapMarginM": 4.9172344296403897e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 333,
+      "maxCoherentRouteTranslationM": 0.0008218474686145782,
+      "minimumEmulatedPhysicalCapMarginM": 6.528324888440587e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 334,
+      "maxCoherentRouteTranslationM": 0.0008011764730326831,
+      "minimumEmulatedPhysicalCapMarginM": 6.707958352501723e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 335,
+      "maxCoherentRouteTranslationM": 0.0007759376894682646,
+      "minimumEmulatedPhysicalCapMarginM": 6.144672602039586e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 336,
+      "maxCoherentRouteTranslationM": 0.0007463457295671105,
+      "minimumEmulatedPhysicalCapMarginM": 5.7172488692017274e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 337,
+      "maxCoherentRouteTranslationM": 0.0007125461706891656,
+      "minimumEmulatedPhysicalCapMarginM": 5.404743143749163e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 338,
+      "maxCoherentRouteTranslationM": 0.0006747660809196532,
+      "minimumEmulatedPhysicalCapMarginM": 5.128090297165374e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 339,
+      "maxCoherentRouteTranslationM": 0.0006331984768621624,
+      "minimumEmulatedPhysicalCapMarginM": 4.975099979794486e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 340,
+      "maxCoherentRouteTranslationM": 0.0006041419110260904,
+      "minimumEmulatedPhysicalCapMarginM": 4.869327958824853e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 341,
+      "maxCoherentRouteTranslationM": 0.000605745823122561,
+      "minimumEmulatedPhysicalCapMarginM": 3.3759479892974615e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 342,
+      "maxCoherentRouteTranslationM": 0.0005927528254687786,
+      "minimumEmulatedPhysicalCapMarginM": 1.7761562604583555e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 343,
+      "maxCoherentRouteTranslationM": 0.0005655084969475865,
+      "minimumEmulatedPhysicalCapMarginM": 2.5349053100150583e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 344,
+      "maxCoherentRouteTranslationM": 0.0005246825166977942,
+      "minimumEmulatedPhysicalCapMarginM": 4.9336895900790894e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 345,
+      "maxCoherentRouteTranslationM": 0.00047128164442256093,
+      "minimumEmulatedPhysicalCapMarginM": 3.518940252125043e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 346,
+      "maxCoherentRouteTranslationM": 0.00040661479579284787,
+      "minimumEmulatedPhysicalCapMarginM": 2.4860497676311775e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 347,
+      "maxCoherentRouteTranslationM": 0.00033224854269064963,
+      "minimumEmulatedPhysicalCapMarginM": 1.8531466184260048e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 348,
+      "maxCoherentRouteTranslationM": 0.00030261612846516073,
+      "minimumEmulatedPhysicalCapMarginM": 1.4485620133987438e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 349,
+      "maxCoherentRouteTranslationM": 0.0003224858664907515,
+      "minimumEmulatedPhysicalCapMarginM": 1.4861043973549003e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 350,
+      "maxCoherentRouteTranslationM": 0.0003932124236598611,
+      "minimumEmulatedPhysicalCapMarginM": 1.9192444706571872e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 351,
+      "maxCoherentRouteTranslationM": 0.00045437051448971033,
+      "minimumEmulatedPhysicalCapMarginM": 2.6325258562687987e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 352,
+      "maxCoherentRouteTranslationM": 0.0005045005236752331,
+      "minimumEmulatedPhysicalCapMarginM": 3.7415255755603294e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 353,
+      "maxCoherentRouteTranslationM": 0.0005423551192507148,
+      "minimumEmulatedPhysicalCapMarginM": 5.206973352918233e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 354,
+      "maxCoherentRouteTranslationM": 0.0005670447717420757,
+      "minimumEmulatedPhysicalCapMarginM": 6.916909427244418e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 355,
+      "maxCoherentRouteTranslationM": 0.0005779578350484371,
+      "minimumEmulatedPhysicalCapMarginM": 7.707757019887288e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 356,
+      "maxCoherentRouteTranslationM": 0.0005748186376877129,
+      "minimumEmulatedPhysicalCapMarginM": 7.68691838599841e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 357,
+      "maxCoherentRouteTranslationM": 0.0005577076808549464,
+      "minimumEmulatedPhysicalCapMarginM": 7.223740558029387e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 358,
+      "maxCoherentRouteTranslationM": 0.0005382263916544616,
+      "minimumEmulatedPhysicalCapMarginM": 6.088385173519248e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 359,
+      "maxCoherentRouteTranslationM": 0.000570270698517561,
+      "minimumEmulatedPhysicalCapMarginM": 5.17539896302072e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 360,
+      "maxCoherentRouteTranslationM": 0.0005883143749088049,
+      "minimumEmulatedPhysicalCapMarginM": 4.505976476877443e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 361,
+      "maxCoherentRouteTranslationM": 0.0006101176259107888,
+      "minimumEmulatedPhysicalCapMarginM": 4.0607279272603394e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 362,
+      "maxCoherentRouteTranslationM": 0.0006516697467304766,
+      "minimumEmulatedPhysicalCapMarginM": 3.8604528251500375e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 363,
+      "maxCoherentRouteTranslationM": 0.0006896494887769222,
+      "minimumEmulatedPhysicalCapMarginM": 3.917818489184957e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 364,
+      "maxCoherentRouteTranslationM": 0.0007238569669425488,
+      "minimumEmulatedPhysicalCapMarginM": 4.295324430161491e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 365,
+      "maxCoherentRouteTranslationM": 0.0007541266968473792,
+      "minimumEmulatedPhysicalCapMarginM": 4.9142987231986296e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 366,
+      "maxCoherentRouteTranslationM": 0.0007802766049280763,
+      "minimumEmulatedPhysicalCapMarginM": 4.6638184923099575e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 367,
+      "maxCoherentRouteTranslationM": 0.0008021916728466749,
+      "minimumEmulatedPhysicalCapMarginM": 3.874039894781953e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 368,
+      "maxCoherentRouteTranslationM": 0.0008197508868761361,
+      "minimumEmulatedPhysicalCapMarginM": 3.444187106278305e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 369,
+      "maxCoherentRouteTranslationM": 0.0008328609983436763,
+      "minimumEmulatedPhysicalCapMarginM": 3.3826684794488704e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 370,
+      "maxCoherentRouteTranslationM": 0.0008414561743848026,
+      "minimumEmulatedPhysicalCapMarginM": 3.679418126124126e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 371,
+      "maxCoherentRouteTranslationM": 0.000845466332975775,
+      "minimumEmulatedPhysicalCapMarginM": 4.339536024233563e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 372,
+      "maxCoherentRouteTranslationM": 0.000844886468257755,
+      "minimumEmulatedPhysicalCapMarginM": 5.2454009864288046e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 373,
+      "maxCoherentRouteTranslationM": 0.0008397173951379955,
+      "minimumEmulatedPhysicalCapMarginM": 6.629556327766384e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 374,
+      "maxCoherentRouteTranslationM": 0.0008299710461869836,
+      "minimumEmulatedPhysicalCapMarginM": 7.871073077711774e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 375,
+      "maxCoherentRouteTranslationM": 0.0008156872936524451,
+      "minimumEmulatedPhysicalCapMarginM": 7.968311729780834e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 376,
+      "maxCoherentRouteTranslationM": 0.0007969357538968325,
+      "minimumEmulatedPhysicalCapMarginM": 8.121207032906232e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 377,
+      "maxCoherentRouteTranslationM": 0.0007737903506495059,
+      "minimumEmulatedPhysicalCapMarginM": 7.969473578282684e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 378,
+      "maxCoherentRouteTranslationM": 0.000746391830034554,
+      "minimumEmulatedPhysicalCapMarginM": 6.684485472019718e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 379,
+      "maxCoherentRouteTranslationM": 0.0007148837321437895,
+      "minimumEmulatedPhysicalCapMarginM": 5.567326587489793e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 380,
+      "maxCoherentRouteTranslationM": 0.0006793934153392911,
+      "minimumEmulatedPhysicalCapMarginM": 4.7405867453276735e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 381,
+      "maxCoherentRouteTranslationM": 0.0006401033606380224,
+      "minimumEmulatedPhysicalCapMarginM": 4.123735552717251e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 382,
+      "maxCoherentRouteTranslationM": 0.0005993082886561751,
+      "minimumEmulatedPhysicalCapMarginM": 3.7724724894268316e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 383,
+      "maxCoherentRouteTranslationM": 0.0005760031053796411,
+      "minimumEmulatedPhysicalCapMarginM": 3.671744135756934e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 384,
+      "maxCoherentRouteTranslationM": 0.0005387428682297468,
+      "minimumEmulatedPhysicalCapMarginM": 3.809868506105571e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 385,
+      "maxCoherentRouteTranslationM": 0.0004885606467723846,
+      "minimumEmulatedPhysicalCapMarginM": 3.252871340788085e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 386,
+      "maxCoherentRouteTranslationM": 0.00042649463284760714,
+      "minimumEmulatedPhysicalCapMarginM": 1.8352991658645926e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 387,
+      "maxCoherentRouteTranslationM": 0.0003618420450948179,
+      "minimumEmulatedPhysicalCapMarginM": 8.737789493116711e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 388,
+      "maxCoherentRouteTranslationM": 0.0003880811855196953,
+      "minimumEmulatedPhysicalCapMarginM": 2.748999501487564e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 389,
+      "maxCoherentRouteTranslationM": 0.0004059306811541319,
+      "minimumEmulatedPhysicalCapMarginM": 3.913314481222429e-07,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 390,
+      "maxCoherentRouteTranslationM": 0.00041491028969176114,
+      "minimumEmulatedPhysicalCapMarginM": 1.0278651340052335e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 391,
+      "maxCoherentRouteTranslationM": 0.0004379271122161299,
+      "minimumEmulatedPhysicalCapMarginM": 6.649317724103131e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 392,
+      "maxCoherentRouteTranslationM": 0.0004938073689118028,
+      "minimumEmulatedPhysicalCapMarginM": 1.600661133697434e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 393,
+      "maxCoherentRouteTranslationM": 0.0005378579371608794,
+      "minimumEmulatedPhysicalCapMarginM": 2.9178303823920677e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 394,
+      "maxCoherentRouteTranslationM": 0.0005690286634489894,
+      "minimumEmulatedPhysicalCapMarginM": 4.486104517806899e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 395,
+      "maxCoherentRouteTranslationM": 0.0005865839775651693,
+      "minimumEmulatedPhysicalCapMarginM": 6.347791425843144e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 396,
+      "maxCoherentRouteTranslationM": 0.0005900969845242798,
+      "minimumEmulatedPhysicalCapMarginM": 7.603240181709263e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 397,
+      "maxCoherentRouteTranslationM": 0.0005794967291876674,
+      "minimumEmulatedPhysicalCapMarginM": 7.233671354839743e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 398,
+      "maxCoherentRouteTranslationM": 0.0005550381611101329,
+      "minimumEmulatedPhysicalCapMarginM": 6.99947272498258e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 399,
+      "maxCoherentRouteTranslationM": 0.0005856437492184341,
+      "minimumEmulatedPhysicalCapMarginM": 6.832328862647438e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 400,
+      "maxCoherentRouteTranslationM": 0.0006102518527768552,
+      "minimumEmulatedPhysicalCapMarginM": 6.792297437820969e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 401,
+      "maxCoherentRouteTranslationM": 0.0006204151432029903,
+      "minimumEmulatedPhysicalCapMarginM": 6.81178916960679e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 402,
+      "maxCoherentRouteTranslationM": 0.0006158894393593073,
+      "minimumEmulatedPhysicalCapMarginM": 7.077103798699992e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 403,
+      "maxCoherentRouteTranslationM": 0.0006095569115132093,
+      "minimumEmulatedPhysicalCapMarginM": 7.298553759318524e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 404,
+      "maxCoherentRouteTranslationM": 0.0006531504914164543,
+      "minimumEmulatedPhysicalCapMarginM": 6.187130825815193e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 405,
+      "maxCoherentRouteTranslationM": 0.000693021691404283,
+      "minimumEmulatedPhysicalCapMarginM": 4.6486771174339605e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 406,
+      "maxCoherentRouteTranslationM": 0.0007289707427844405,
+      "minimumEmulatedPhysicalCapMarginM": 3.353938284934282e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 407,
+      "maxCoherentRouteTranslationM": 0.0007607635925523937,
+      "minimumEmulatedPhysicalCapMarginM": 2.449864954243719e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 408,
+      "maxCoherentRouteTranslationM": 0.0007882313220761716,
+      "minimumEmulatedPhysicalCapMarginM": 1.895903424504774e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 409,
+      "maxCoherentRouteTranslationM": 0.0008112083887681365,
+      "minimumEmulatedPhysicalCapMarginM": 1.7434648569603957e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 410,
+      "maxCoherentRouteTranslationM": 0.0008295682491734624,
+      "minimumEmulatedPhysicalCapMarginM": 2.015982122774821e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 411,
+      "maxCoherentRouteTranslationM": 0.0008432125905528665,
+      "minimumEmulatedPhysicalCapMarginM": 2.605346840161462e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 412,
+      "maxCoherentRouteTranslationM": 0.0008520522387698293,
+      "minimumEmulatedPhysicalCapMarginM": 3.607707352352515e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 413,
+      "maxCoherentRouteTranslationM": 0.000856060883961618,
+      "minimumEmulatedPhysicalCapMarginM": 4.911644384016486e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 414,
+      "maxCoherentRouteTranslationM": 0.0008551969076506793,
+      "minimumEmulatedPhysicalCapMarginM": 6.567252961491788e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 415,
+      "maxCoherentRouteTranslationM": 0.0008495054207742214,
+      "minimumEmulatedPhysicalCapMarginM": 6.824784474876695e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 416,
+      "maxCoherentRouteTranslationM": 0.0008390253060497344,
+      "minimumEmulatedPhysicalCapMarginM": 6.280283365235155e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 417,
+      "maxCoherentRouteTranslationM": 0.0008237974252551794,
+      "minimumEmulatedPhysicalCapMarginM": 5.815971335589177e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 418,
+      "maxCoherentRouteTranslationM": 0.0008039693930186331,
+      "minimumEmulatedPhysicalCapMarginM": 5.325529617783067e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 419,
+      "maxCoherentRouteTranslationM": 0.0007796282297931612,
+      "minimumEmulatedPhysicalCapMarginM": 5.1284449550931595e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 420,
+      "maxCoherentRouteTranslationM": 0.0007509543211199343,
+      "minimumEmulatedPhysicalCapMarginM": 4.8556861548631815e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 421,
+      "maxCoherentRouteTranslationM": 0.0007180783431977034,
+      "minimumEmulatedPhysicalCapMarginM": 4.776524820322346e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 422,
+      "maxCoherentRouteTranslationM": 0.0006812514620833099,
+      "minimumEmulatedPhysicalCapMarginM": 4.8492792177062286e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 423,
+      "maxCoherentRouteTranslationM": 0.0006406944012269378,
+      "minimumEmulatedPhysicalCapMarginM": 4.419392689616718e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 424,
+      "maxCoherentRouteTranslationM": 0.0005966185126453638,
+      "minimumEmulatedPhysicalCapMarginM": 5.291043933038098e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 425,
+      "maxCoherentRouteTranslationM": 0.0005492754280567169,
+      "minimumEmulatedPhysicalCapMarginM": 4.5387990266105794e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 426,
+      "maxCoherentRouteTranslationM": 0.0004989702138118446,
+      "minimumEmulatedPhysicalCapMarginM": 3.127811169024623e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 427,
+      "maxCoherentRouteTranslationM": 0.0004460048221517354,
+      "minimumEmulatedPhysicalCapMarginM": 2.1915152185344343e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 428,
+      "maxCoherentRouteTranslationM": 0.00039063088479451835,
+      "minimumEmulatedPhysicalCapMarginM": 1.5007782018920185e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 429,
+      "maxCoherentRouteTranslationM": 0.00033319051726721227,
+      "minimumEmulatedPhysicalCapMarginM": 1.222668606659535e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 430,
+      "maxCoherentRouteTranslationM": 0.00033487577456980944,
+      "minimumEmulatedPhysicalCapMarginM": 1.414093517026685e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 431,
+      "maxCoherentRouteTranslationM": 0.00040426087798550725,
+      "minimumEmulatedPhysicalCapMarginM": 1.793164269682096e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 432,
+      "maxCoherentRouteTranslationM": 0.0004638441896531731,
+      "minimumEmulatedPhysicalCapMarginM": 2.6663516327554102e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 433,
+      "maxCoherentRouteTranslationM": 0.0005121792783029377,
+      "minimumEmulatedPhysicalCapMarginM": 3.8749268408646076e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 434,
+      "maxCoherentRouteTranslationM": 0.0005481020780280232,
+      "minimumEmulatedPhysicalCapMarginM": 5.281029754198736e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 435,
+      "maxCoherentRouteTranslationM": 0.0005707285017706454,
+      "minimumEmulatedPhysicalCapMarginM": 7.116555888735259e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 436,
+      "maxCoherentRouteTranslationM": 0.0005795304896309972,
+      "minimumEmulatedPhysicalCapMarginM": 7.925118590581112e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 437,
+      "maxCoherentRouteTranslationM": 0.0005742409266531467,
+      "minimumEmulatedPhysicalCapMarginM": 7.853822458412141e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 438,
+      "maxCoherentRouteTranslationM": 0.0005550183122977614,
+      "minimumEmulatedPhysicalCapMarginM": 6.951312535616278e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 439,
+      "maxCoherentRouteTranslationM": 0.0005449588061310351,
+      "minimumEmulatedPhysicalCapMarginM": 5.84330564023043e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 440,
+      "maxCoherentRouteTranslationM": 0.000574784295167774,
+      "minimumEmulatedPhysicalCapMarginM": 4.914501002936573e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 441,
+      "maxCoherentRouteTranslationM": 0.0005905042635276914,
+      "minimumEmulatedPhysicalCapMarginM": 4.169417533416481e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 442,
+      "maxCoherentRouteTranslationM": 0.000591746938880533,
+      "minimumEmulatedPhysicalCapMarginM": 3.737901820186319e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 443,
+      "maxCoherentRouteTranslationM": 0.0005784680251963437,
+      "minimumEmulatedPhysicalCapMarginM": 3.565520926153746e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 444,
+      "maxCoherentRouteTranslationM": 0.000550989294424653,
+      "minimumEmulatedPhysicalCapMarginM": 3.6516011497992886e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 445,
+      "maxCoherentRouteTranslationM": 0.0005968594341538846,
+      "minimumEmulatedPhysicalCapMarginM": 3.974419070662218e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 446,
+      "maxCoherentRouteTranslationM": 0.0006395160453394055,
+      "minimumEmulatedPhysicalCapMarginM": 4.574233684684367e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 447,
+      "maxCoherentRouteTranslationM": 0.0006786427111364901,
+      "minimumEmulatedPhysicalCapMarginM": 4.70210959775564e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 448,
+      "maxCoherentRouteTranslationM": 0.000714240362867713,
+      "minimumEmulatedPhysicalCapMarginM": 4.0077172264917774e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 449,
+      "maxCoherentRouteTranslationM": 0.0007458465406671166,
+      "minimumEmulatedPhysicalCapMarginM": 3.595906026247227e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 450,
+      "maxCoherentRouteTranslationM": 0.0007735260878689587,
+      "minimumEmulatedPhysicalCapMarginM": 3.513736946770661e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 451,
+      "maxCoherentRouteTranslationM": 0.0007969117723405361,
+      "minimumEmulatedPhysicalCapMarginM": 3.8899377106942266e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 452,
+      "maxCoherentRouteTranslationM": 0.0008160244324244559,
+      "minimumEmulatedPhysicalCapMarginM": 4.645222778718849e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 453,
+      "maxCoherentRouteTranslationM": 0.0008307049283757806,
+      "minimumEmulatedPhysicalCapMarginM": 5.663997915912652e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 454,
+      "maxCoherentRouteTranslationM": 0.0008408911526203156,
+      "minimumEmulatedPhysicalCapMarginM": 6.982453443777701e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 455,
+      "maxCoherentRouteTranslationM": 0.0008464577258564532,
+      "minimumEmulatedPhysicalCapMarginM": 7.72691919161924e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 456,
+      "maxCoherentRouteTranslationM": 0.0008473927155137062,
+      "minimumEmulatedPhysicalCapMarginM": 7.882132300309179e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 457,
+      "maxCoherentRouteTranslationM": 0.0008436791831627488,
+      "minimumEmulatedPhysicalCapMarginM": 7.92635112941135e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 458,
+      "maxCoherentRouteTranslationM": 0.0008353356970474124,
+      "minimumEmulatedPhysicalCapMarginM": 7.983036964758235e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 459,
+      "maxCoherentRouteTranslationM": 0.0008223658660426736,
+      "minimumEmulatedPhysicalCapMarginM": 6.95461440544564e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 460,
+      "maxCoherentRouteTranslationM": 0.0008048975723795593,
+      "minimumEmulatedPhysicalCapMarginM": 5.8904326210619095e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 461,
+      "maxCoherentRouteTranslationM": 0.0007829225505702198,
+      "minimumEmulatedPhysicalCapMarginM": 5.019930596699135e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 462,
+      "maxCoherentRouteTranslationM": 0.0007565630367025733,
+      "minimumEmulatedPhysicalCapMarginM": 4.3848160821880536e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 463,
+      "maxCoherentRouteTranslationM": 0.0007259369012899697,
+      "minimumEmulatedPhysicalCapMarginM": 4.029546014742266e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 464,
+      "maxCoherentRouteTranslationM": 0.0006912657408975065,
+      "minimumEmulatedPhysicalCapMarginM": 3.949263321636014e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 465,
+      "maxCoherentRouteTranslationM": 0.000652743095997721,
+      "minimumEmulatedPhysicalCapMarginM": 4.10000449116462e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 466,
+      "maxCoherentRouteTranslationM": 0.0006104715866968036,
+      "minimumEmulatedPhysicalCapMarginM": 3.268068230891041e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 467,
+      "maxCoherentRouteTranslationM": 0.0005647109937854111,
+      "minimumEmulatedPhysicalCapMarginM": 1.935982074652288e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 468,
+      "maxCoherentRouteTranslationM": 0.0005156183615326881,
+      "minimumEmulatedPhysicalCapMarginM": 9.455461501476991e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 469,
+      "maxCoherentRouteTranslationM": 0.0004637493984773755,
+      "minimumEmulatedPhysicalCapMarginM": 4.153429778621382e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 470,
+      "maxCoherentRouteTranslationM": 0.0004090059082955122,
+      "minimumEmulatedPhysicalCapMarginM": 1.979996243562653e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 471,
+      "maxCoherentRouteTranslationM": 0.0004159174277447164,
+      "minimumEmulatedPhysicalCapMarginM": 4.288242698901711e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 472,
+      "maxCoherentRouteTranslationM": 0.0004450316191650927,
+      "minimumEmulatedPhysicalCapMarginM": 9.590313738638098e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 473,
+      "maxCoherentRouteTranslationM": 0.0004993370966985822,
+      "minimumEmulatedPhysicalCapMarginM": 1.9304578715410415e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 474,
+      "maxCoherentRouteTranslationM": 0.0005416739732027054,
+      "minimumEmulatedPhysicalCapMarginM": 3.2588786377489256e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 475,
+      "maxCoherentRouteTranslationM": 0.0005709518445655704,
+      "minimumEmulatedPhysicalCapMarginM": 4.858213460417482e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 476,
+      "maxCoherentRouteTranslationM": 0.0005865871789865196,
+      "minimumEmulatedPhysicalCapMarginM": 6.785733520996727e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 477,
+      "maxCoherentRouteTranslationM": 0.0005882066325284541,
+      "minimumEmulatedPhysicalCapMarginM": 7.06218125695048e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 478,
+      "maxCoherentRouteTranslationM": 0.0005756816826760769,
+      "minimumEmulatedPhysicalCapMarginM": 6.751807411650226e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 479,
+      "maxCoherentRouteTranslationM": 0.0005517267854884267,
+      "minimumEmulatedPhysicalCapMarginM": 6.413949516449586e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 480,
+      "maxCoherentRouteTranslationM": 0.0005884997663088143,
+      "minimumEmulatedPhysicalCapMarginM": 6.263510313388935e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 481,
+      "maxCoherentRouteTranslationM": 0.0006113084382377565,
+      "minimumEmulatedPhysicalCapMarginM": 6.209623191090553e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 482,
+      "maxCoherentRouteTranslationM": 0.0006196018657647073,
+      "minimumEmulatedPhysicalCapMarginM": 6.270763882026312e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 483,
+      "maxCoherentRouteTranslationM": 0.0006131944828666747,
+      "minimumEmulatedPhysicalCapMarginM": 6.501032450888813e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 484,
+      "maxCoherentRouteTranslationM": 0.0005922717391513288,
+      "minimumEmulatedPhysicalCapMarginM": 6.681043441467267e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 485,
+      "maxCoherentRouteTranslationM": 0.0005573278176598251,
+      "minimumEmulatedPhysicalCapMarginM": 5.939759775884353e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 486,
+      "maxCoherentRouteTranslationM": 0.0005531207425519824,
+      "minimumEmulatedPhysicalCapMarginM": 4.377361946740221e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 487,
+      "maxCoherentRouteTranslationM": 0.0006006363546475768,
+      "minimumEmulatedPhysicalCapMarginM": 3.1600675308096283e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 488,
+      "maxCoherentRouteTranslationM": 0.0006447240593843162,
+      "minimumEmulatedPhysicalCapMarginM": 2.243901889186168e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 489,
+      "maxCoherentRouteTranslationM": 0.0006850467761978507,
+      "minimumEmulatedPhysicalCapMarginM": 1.7296983719974845e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 490,
+      "maxCoherentRouteTranslationM": 0.0007215917576104403,
+      "minimumEmulatedPhysicalCapMarginM": 1.6963146832691385e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 491,
+      "maxCoherentRouteTranslationM": 0.0007538922363892198,
+      "minimumEmulatedPhysicalCapMarginM": 1.9394059029383816e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 492,
+      "maxCoherentRouteTranslationM": 0.0007820125902071595,
+      "minimumEmulatedPhysicalCapMarginM": 2.544833175043995e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 493,
+      "maxCoherentRouteTranslationM": 0.0008055795333348215,
+      "minimumEmulatedPhysicalCapMarginM": 3.5736224717820156e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 494,
+      "maxCoherentRouteTranslationM": 0.000824601505883038,
+      "minimumEmulatedPhysicalCapMarginM": 4.9355016504788934e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 495,
+      "maxCoherentRouteTranslationM": 0.0008389647700823843,
+      "minimumEmulatedPhysicalCapMarginM": 6.62582620044802e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 496,
+      "maxCoherentRouteTranslationM": 0.0008485845173709095,
+      "minimumEmulatedPhysicalCapMarginM": 7.019370394408763e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 497,
+      "maxCoherentRouteTranslationM": 0.0008533995714969933,
+      "minimumEmulatedPhysicalCapMarginM": 6.449616096321044e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 498,
+      "maxCoherentRouteTranslationM": 0.0008533980580978096,
+      "minimumEmulatedPhysicalCapMarginM": 5.914816760359602e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 499,
+      "maxCoherentRouteTranslationM": 0.0008486020960845053,
+      "minimumEmulatedPhysicalCapMarginM": 5.4529574210105096e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 500,
+      "maxCoherentRouteTranslationM": 0.0008391007431782782,
+      "minimumEmulatedPhysicalCapMarginM": 5.1801642502070245e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 501,
+      "maxCoherentRouteTranslationM": 0.000824891438242048,
+      "minimumEmulatedPhysicalCapMarginM": 4.9642790106560334e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 502,
+      "maxCoherentRouteTranslationM": 0.0008061363478191197,
+      "minimumEmulatedPhysicalCapMarginM": 4.811166873301214e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 503,
+      "maxCoherentRouteTranslationM": 0.0007829146925359964,
+      "minimumEmulatedPhysicalCapMarginM": 4.837426195125045e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 504,
+      "maxCoherentRouteTranslationM": 0.0007553785690106452,
+      "minimumEmulatedPhysicalCapMarginM": 4.969616471277544e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 505,
+      "maxCoherentRouteTranslationM": 0.0007236407836899161,
+      "minimumEmulatedPhysicalCapMarginM": 5.281220131175154e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 506,
+      "maxCoherentRouteTranslationM": 0.0006879907450638711,
+      "minimumEmulatedPhysicalCapMarginM": 4.0473761007218644e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 507,
+      "maxCoherentRouteTranslationM": 0.0006486706552095711,
+      "minimumEmulatedPhysicalCapMarginM": 2.7363077968795864e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 508,
+      "maxCoherentRouteTranslationM": 0.0006057744612917304,
+      "minimumEmulatedPhysicalCapMarginM": 1.7882287419248808e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 509,
+      "maxCoherentRouteTranslationM": 0.0005596130504272878,
+      "minimumEmulatedPhysicalCapMarginM": 1.2520831951689914e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 510,
+      "maxCoherentRouteTranslationM": 0.0005103654693812132,
+      "minimumEmulatedPhysicalCapMarginM": 9.615757310624848e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 511,
+      "maxCoherentRouteTranslationM": 0.0004585488641168922,
+      "minimumEmulatedPhysicalCapMarginM": 1.1322720481265365e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 512,
+      "maxCoherentRouteTranslationM": 0.0004152335459366441,
+      "minimumEmulatedPhysicalCapMarginM": 1.709344697721322e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 513,
+      "maxCoherentRouteTranslationM": 0.00047325383638963103,
+      "minimumEmulatedPhysicalCapMarginM": 2.643693802333589e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 514,
+      "maxCoherentRouteTranslationM": 0.0005197938880883157,
+      "minimumEmulatedPhysicalCapMarginM": 3.877364294897544e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 515,
+      "maxCoherentRouteTranslationM": 0.0005538006662391126,
+      "minimumEmulatedPhysicalCapMarginM": 5.44073035889516e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 516,
+      "maxCoherentRouteTranslationM": 0.000574371893890202,
+      "minimumEmulatedPhysicalCapMarginM": 7.235250375789685e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 517,
+      "maxCoherentRouteTranslationM": 0.0005810964503325522,
+      "minimumEmulatedPhysicalCapMarginM": 8.150511874032641e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 518,
+      "maxCoherentRouteTranslationM": 0.0005737062892876565,
+      "minimumEmulatedPhysicalCapMarginM": 8.086470991052678e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 519,
+      "maxCoherentRouteTranslationM": 0.0005523776635527611,
+      "minimumEmulatedPhysicalCapMarginM": 6.817951945043648e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 520,
+      "maxCoherentRouteTranslationM": 0.0005521700368262827,
+      "minimumEmulatedPhysicalCapMarginM": 5.6675154620308644e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 521,
+      "maxCoherentRouteTranslationM": 0.0005797646008431911,
+      "minimumEmulatedPhysicalCapMarginM": 4.728540493955256e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 522,
+      "maxCoherentRouteTranslationM": 0.0005931870546191931,
+      "minimumEmulatedPhysicalCapMarginM": 4.05248655633483e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 523,
+      "maxCoherentRouteTranslationM": 0.0005920823896303773,
+      "minimumEmulatedPhysicalCapMarginM": 3.586533214277231e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 524,
+      "maxCoherentRouteTranslationM": 0.0005764809320680797,
+      "minimumEmulatedPhysicalCapMarginM": 3.390526667541258e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 525,
+      "maxCoherentRouteTranslationM": 0.0005467349546961486,
+      "minimumEmulatedPhysicalCapMarginM": 3.434055445545194e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 526,
+      "maxCoherentRouteTranslationM": 0.0005035737995058298,
+      "minimumEmulatedPhysicalCapMarginM": 3.780660078800255e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 527,
+      "maxCoherentRouteTranslationM": 0.0004872456775046885,
+      "minimumEmulatedPhysicalCapMarginM": 4.380004522048646e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 528,
+      "maxCoherentRouteTranslationM": 0.0005372771993279457,
+      "minimumEmulatedPhysicalCapMarginM": 4.572915887804385e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 529,
+      "maxCoherentRouteTranslationM": 0.0005843294784426689,
+      "minimumEmulatedPhysicalCapMarginM": 3.931118427293637e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 530,
+      "maxCoherentRouteTranslationM": 0.0006282365065999329,
+      "minimumEmulatedPhysicalCapMarginM": 3.626192335134513e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 531,
+      "maxCoherentRouteTranslationM": 0.0006686814595013857,
+      "minimumEmulatedPhysicalCapMarginM": 3.68004804674534e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 532,
+      "maxCoherentRouteTranslationM": 0.0007056609028950334,
+      "minimumEmulatedPhysicalCapMarginM": 4.098510775556109e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 533,
+      "maxCoherentRouteTranslationM": 0.0007387017831206322,
+      "minimumEmulatedPhysicalCapMarginM": 4.882721230323337e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 534,
+      "maxCoherentRouteTranslationM": 0.0007678489200770855,
+      "minimumEmulatedPhysicalCapMarginM": 5.9338303541625164e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 535,
+      "maxCoherentRouteTranslationM": 0.0007927336264401674,
+      "minimumEmulatedPhysicalCapMarginM": 7.323004801085641e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 536,
+      "maxCoherentRouteTranslationM": 0.0008133398951031268,
+      "minimumEmulatedPhysicalCapMarginM": 7.716595025765808e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 537,
+      "maxCoherentRouteTranslationM": 0.0008295131847262383,
+      "minimumEmulatedPhysicalCapMarginM": 7.755902397062409e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 538,
+      "maxCoherentRouteTranslationM": 0.0008411253220401704,
+      "minimumEmulatedPhysicalCapMarginM": 7.764339000648994e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 539,
+      "maxCoherentRouteTranslationM": 0.0008480965043418109,
+      "minimumEmulatedPhysicalCapMarginM": 7.775359191265287e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 540,
+      "maxCoherentRouteTranslationM": 0.000850390235427767,
+      "minimumEmulatedPhysicalCapMarginM": 7.297263380065594e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 541,
+      "maxCoherentRouteTranslationM": 0.0008479888783767819,
+      "minimumEmulatedPhysicalCapMarginM": 6.263917798415706e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 542,
+      "maxCoherentRouteTranslationM": 0.0008408676367253065,
+      "minimumEmulatedPhysicalCapMarginM": 5.3596889034188145e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 543,
+      "maxCoherentRouteTranslationM": 0.0008290105615742505,
+      "minimumEmulatedPhysicalCapMarginM": 4.7807189804973406e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 544,
+      "maxCoherentRouteTranslationM": 0.0008125812164507806,
+      "minimumEmulatedPhysicalCapMarginM": 4.422339197492699e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 545,
+      "maxCoherentRouteTranslationM": 0.0007915120804682374,
+      "minimumEmulatedPhysicalCapMarginM": 4.3409437659718244e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 546,
+      "maxCoherentRouteTranslationM": 0.0007660489063709974,
+      "minimumEmulatedPhysicalCapMarginM": 4.4740904762995056e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 547,
+      "maxCoherentRouteTranslationM": 0.0007361681200563908,
+      "minimumEmulatedPhysicalCapMarginM": 3.292408924397029e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 548,
+      "maxCoherentRouteTranslationM": 0.0007021531346254051,
+      "minimumEmulatedPhysicalCapMarginM": 2.0771438005796294e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 549,
+      "maxCoherentRouteTranslationM": 0.0006641440559178591,
+      "minimumEmulatedPhysicalCapMarginM": 1.1337265705971965e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 550,
+      "maxCoherentRouteTranslationM": 0.000622373481746763,
+      "minimumEmulatedPhysicalCapMarginM": 6.534994078185386e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 551,
+      "maxCoherentRouteTranslationM": 0.0005770100397057831,
+      "minimumEmulatedPhysicalCapMarginM": 4.703277589585235e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 552,
+      "maxCoherentRouteTranslationM": 0.0005282135680317879,
+      "minimumEmulatedPhysicalCapMarginM": 7.125938908208325e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 553,
+      "maxCoherentRouteTranslationM": 0.00047646817984059453,
+      "minimumEmulatedPhysicalCapMarginM": 1.3144920590949495e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 554,
+      "maxCoherentRouteTranslationM": 0.0005044208373874426,
+      "minimumEmulatedPhysicalCapMarginM": 2.3335939502097368e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 555,
+      "maxCoherentRouteTranslationM": 0.0005449510063044727,
+      "minimumEmulatedPhysicalCapMarginM": 3.6715874730814925e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 556,
+      "maxCoherentRouteTranslationM": 0.0005724121001549065,
+      "minimumEmulatedPhysicalCapMarginM": 5.3187480382737764e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 557,
+      "maxCoherentRouteTranslationM": 0.0005860976525582373,
+      "minimumEmulatedPhysicalCapMarginM": 7.005796702926951e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 558,
+      "maxCoherentRouteTranslationM": 0.0005857064970768988,
+      "minimumEmulatedPhysicalCapMarginM": 6.578187130644702e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 559,
+      "maxCoherentRouteTranslationM": 0.0005712204147130251,
+      "minimumEmulatedPhysicalCapMarginM": 6.148235834286495e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 560,
+      "maxCoherentRouteTranslationM": 0.0005553521332331002,
+      "minimumEmulatedPhysicalCapMarginM": 5.8655767261441434e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 561,
+      "maxCoherentRouteTranslationM": 0.0005903631681576371,
+      "minimumEmulatedPhysicalCapMarginM": 5.7592622364737796e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 562,
+      "maxCoherentRouteTranslationM": 0.0006113002309575677,
+      "minimumEmulatedPhysicalCapMarginM": 5.746872912557522e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 563,
+      "maxCoherentRouteTranslationM": 0.0006177242612466216,
+      "minimumEmulatedPhysicalCapMarginM": 5.7437315237960185e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 564,
+      "maxCoherentRouteTranslationM": 0.0006094442796893418,
+      "minimumEmulatedPhysicalCapMarginM": 5.908305371648016e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 565,
+      "maxCoherentRouteTranslationM": 0.0005867028958164155,
+      "minimumEmulatedPhysicalCapMarginM": 6.181467708434728e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 566,
+      "maxCoherentRouteTranslationM": 0.0005500548286363482,
+      "minimumEmulatedPhysicalCapMarginM": 5.705951323029102e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 567,
+      "maxCoherentRouteTranslationM": 0.0005003675469197333,
+      "minimumEmulatedPhysicalCapMarginM": 4.17322404427919e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 568,
+      "maxCoherentRouteTranslationM": 0.00043889283551834524,
+      "minimumEmulatedPhysicalCapMarginM": 3.013970485044661e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 569,
+      "maxCoherentRouteTranslationM": 0.0004913380253128707,
+      "minimumEmulatedPhysicalCapMarginM": 2.1630062649212533e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 570,
+      "maxCoherentRouteTranslationM": 0.0005423251423053443,
+      "minimumEmulatedPhysicalCapMarginM": 1.6767136083180983e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 571,
+      "maxCoherentRouteTranslationM": 0.000590291921980679,
+      "minimumEmulatedPhysicalCapMarginM": 1.6188208458958914e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 572,
+      "maxCoherentRouteTranslationM": 0.0006347615853883326,
+      "minimumEmulatedPhysicalCapMarginM": 1.958590037616743e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 573,
+      "maxCoherentRouteTranslationM": 0.0006755366339348257,
+      "minimumEmulatedPhysicalCapMarginM": 2.591597625027917e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 574,
+      "maxCoherentRouteTranslationM": 0.000712526380084455,
+      "minimumEmulatedPhysicalCapMarginM": 3.626276380069751e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 575,
+      "maxCoherentRouteTranslationM": 0.0007454516016878188,
+      "minimumEmulatedPhysicalCapMarginM": 5.070841819207495e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 576,
+      "maxCoherentRouteTranslationM": 0.0007741856970824301,
+      "minimumEmulatedPhysicalCapMarginM": 6.729917331249931e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 577,
+      "maxCoherentRouteTranslationM": 0.0007984334952197969,
+      "minimumEmulatedPhysicalCapMarginM": 7.340272002599163e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 578,
+      "maxCoherentRouteTranslationM": 0.0008182227611541748,
+      "minimumEmulatedPhysicalCapMarginM": 6.676896710392362e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 579,
+      "maxCoherentRouteTranslationM": 0.0008334188023582101,
+      "minimumEmulatedPhysicalCapMarginM": 6.109319096049329e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 580,
+      "maxCoherentRouteTranslationM": 0.0008439599769189954,
+      "minimumEmulatedPhysicalCapMarginM": 5.7385941661028904e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 581,
+      "maxCoherentRouteTranslationM": 0.0008497558301314712,
+      "minimumEmulatedPhysicalCapMarginM": 5.3501520370633344e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 582,
+      "maxCoherentRouteTranslationM": 0.0008507975726388395,
+      "minimumEmulatedPhysicalCapMarginM": 5.106695327111523e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 583,
+      "maxCoherentRouteTranslationM": 0.00084715336561203,
+      "minimumEmulatedPhysicalCapMarginM": 5.038811643836701e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 584,
+      "maxCoherentRouteTranslationM": 0.0008388080750592053,
+      "minimumEmulatedPhysicalCapMarginM": 5.024744023008116e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 585,
+      "maxCoherentRouteTranslationM": 0.0008258346351794899,
+      "minimumEmulatedPhysicalCapMarginM": 5.113519946082416e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 586,
+      "maxCoherentRouteTranslationM": 0.0008083662251010537,
+      "minimumEmulatedPhysicalCapMarginM": 5.208073001185988e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 587,
+      "maxCoherentRouteTranslationM": 0.0007864227518439293,
+      "minimumEmulatedPhysicalCapMarginM": 3.6374433828380644e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 588,
+      "maxCoherentRouteTranslationM": 0.0007602619589306414,
+      "minimumEmulatedPhysicalCapMarginM": 2.3572481111514042e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 589,
+      "maxCoherentRouteTranslationM": 0.0007298680720850825,
+      "minimumEmulatedPhysicalCapMarginM": 1.4300191460267862e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 590,
+      "maxCoherentRouteTranslationM": 0.0006955724093131721,
+      "minimumEmulatedPhysicalCapMarginM": 9.291177008329877e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 591,
+      "maxCoherentRouteTranslationM": 0.0006575095467269421,
+      "minimumEmulatedPhysicalCapMarginM": 7.958397220000537e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 592,
+      "maxCoherentRouteTranslationM": 0.0006159841432236135,
+      "minimumEmulatedPhysicalCapMarginM": 9.754366349639844e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 593,
+      "maxCoherentRouteTranslationM": 0.0005710624973289669,
+      "minimumEmulatedPhysicalCapMarginM": 1.6023972824856528e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 594,
+      "maxCoherentRouteTranslationM": 0.0005230012466199696,
+      "minimumEmulatedPhysicalCapMarginM": 2.5781518574976982e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 595,
+      "maxCoherentRouteTranslationM": 0.0005273118731565773,
+      "minimumEmulatedPhysicalCapMarginM": 3.86062832117962e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 596,
+      "maxCoherentRouteTranslationM": 0.0005593807436525822,
+      "minimumEmulatedPhysicalCapMarginM": 5.466320377866748e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 597,
+      "maxCoherentRouteTranslationM": 0.0005779824568890035,
+      "minimumEmulatedPhysicalCapMarginM": 7.342918915677533e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 598,
+      "maxCoherentRouteTranslationM": 0.0005825653788633645,
+      "minimumEmulatedPhysicalCapMarginM": 8.445498157496976e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 599,
+      "maxCoherentRouteTranslationM": 0.0005730863194912672,
+      "minimumEmulatedPhysicalCapMarginM": 8.188908368622523e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 600,
+      "maxCoherentRouteTranslationM": 0.0005497527890838683,
+      "minimumEmulatedPhysicalCapMarginM": 6.871633059111436e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 601,
+      "maxCoherentRouteTranslationM": 0.0005596974515356123,
+      "minimumEmulatedPhysicalCapMarginM": 5.729822576731578e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 602,
+      "maxCoherentRouteTranslationM": 0.0005851237801834941,
+      "minimumEmulatedPhysicalCapMarginM": 4.754860109098119e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 603,
+      "maxCoherentRouteTranslationM": 0.0005962471477687359,
+      "minimumEmulatedPhysicalCapMarginM": 4.0617210257028904e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 604,
+      "maxCoherentRouteTranslationM": 0.0005928386235609651,
+      "minimumEmulatedPhysicalCapMarginM": 3.581672212365658e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 605,
+      "maxCoherentRouteTranslationM": 0.0005749433767050505,
+      "minimumEmulatedPhysicalCapMarginM": 3.3853450712320435e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 606,
+      "maxCoherentRouteTranslationM": 0.0005429949378594756,
+      "minimumEmulatedPhysicalCapMarginM": 3.433639577151341e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 607,
+      "maxCoherentRouteTranslationM": 0.0004977285861968994,
+      "minimumEmulatedPhysicalCapMarginM": 3.766622701218136e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 608,
+      "maxCoherentRouteTranslationM": 0.0004402424383442849,
+      "minimumEmulatedPhysicalCapMarginM": 4.3797415595677814e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 609,
+      "maxCoherentRouteTranslationM": 0.0003719019878190011,
+      "minimumEmulatedPhysicalCapMarginM": 4.497874359733228e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 610,
+      "maxCoherentRouteTranslationM": 0.000419955380493775,
+      "minimumEmulatedPhysicalCapMarginM": 3.8925826177036124e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 611,
+      "maxCoherentRouteTranslationM": 0.0004735407419502735,
+      "minimumEmulatedPhysicalCapMarginM": 3.664384387961583e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 612,
+      "maxCoherentRouteTranslationM": 0.000524601899087429,
+      "minimumEmulatedPhysicalCapMarginM": 3.7616327181658394e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 613,
+      "maxCoherentRouteTranslationM": 0.0005729382392019033,
+      "minimumEmulatedPhysicalCapMarginM": 4.225079788318723e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 614,
+      "maxCoherentRouteTranslationM": 0.0006181159988045692,
+      "minimumEmulatedPhysicalCapMarginM": 5.054376035592571e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 615,
+      "maxCoherentRouteTranslationM": 0.0006598774343729019,
+      "minimumEmulatedPhysicalCapMarginM": 6.181729814565837e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 616,
+      "maxCoherentRouteTranslationM": 0.0006981408805586398,
+      "minimumEmulatedPhysicalCapMarginM": 7.677256808052488e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 617,
+      "maxCoherentRouteTranslationM": 0.0007326282793655992,
+      "minimumEmulatedPhysicalCapMarginM": 7.667391722332285e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 618,
+      "maxCoherentRouteTranslationM": 0.0007631535991095006,
+      "minimumEmulatedPhysicalCapMarginM": 7.652984223587502e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 619,
+      "maxCoherentRouteTranslationM": 0.0007893886649981141,
+      "minimumEmulatedPhysicalCapMarginM": 7.676236235958061e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 620,
+      "maxCoherentRouteTranslationM": 0.0008113850490190089,
+      "minimumEmulatedPhysicalCapMarginM": 7.724670826563585e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 621,
+      "maxCoherentRouteTranslationM": 0.000828817836008966,
+      "minimumEmulatedPhysicalCapMarginM": 7.71982303530343e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 622,
+      "maxCoherentRouteTranslationM": 0.0008417132776230574,
+      "minimumEmulatedPhysicalCapMarginM": 6.713602364774782e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 623,
+      "maxCoherentRouteTranslationM": 0.0008498990209773183,
+      "minimumEmulatedPhysicalCapMarginM": 5.342410603892239e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 624,
+      "maxCoherentRouteTranslationM": 0.0008533421787433326,
+      "minimumEmulatedPhysicalCapMarginM": 2.963294935650816e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 625,
+      "maxCoherentRouteTranslationM": 0.0008520000847056508,
+      "minimumEmulatedPhysicalCapMarginM": 2.931351259207463e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 626,
+      "maxCoherentRouteTranslationM": 0.0008458694792352617,
+      "minimumEmulatedPhysicalCapMarginM": 4.826612654203064e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 627,
+      "maxCoherentRouteTranslationM": 0.0008349774871021509,
+      "minimumEmulatedPhysicalCapMarginM": 4.8447085336681784e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 628,
+      "maxCoherentRouteTranslationM": 0.0008193834801204503,
+      "minimumEmulatedPhysicalCapMarginM": 3.345158943699459e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 629,
+      "maxCoherentRouteTranslationM": 0.0007990833255462348,
+      "minimumEmulatedPhysicalCapMarginM": 2.1955440331970683e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 630,
+      "maxCoherentRouteTranslationM": 0.0007743153837509453,
+      "minimumEmulatedPhysicalCapMarginM": 1.2808372125311666e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 631,
+      "maxCoherentRouteTranslationM": 0.0007450576522387564,
+      "minimumEmulatedPhysicalCapMarginM": 8.073763439419081e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 632,
+      "maxCoherentRouteTranslationM": 0.000711592729203403,
+      "minimumEmulatedPhysicalCapMarginM": 7.538719871150682e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 633,
+      "maxCoherentRouteTranslationM": 0.0006740420358255506,
+      "minimumEmulatedPhysicalCapMarginM": 1.0015898208293565e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 634,
+      "maxCoherentRouteTranslationM": 0.0006327339797280729,
+      "minimumEmulatedPhysicalCapMarginM": 1.7159320716050474e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 635,
+      "maxCoherentRouteTranslationM": 0.0005877330549992621,
+      "minimumEmulatedPhysicalCapMarginM": 2.7261269952382922e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 636,
+      "maxCoherentRouteTranslationM": 0.0005479006795212626,
+      "minimumEmulatedPhysicalCapMarginM": 4.1136921547256556e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 637,
+      "maxCoherentRouteTranslationM": 0.0005734115256927907,
+      "minimumEmulatedPhysicalCapMarginM": 5.82410200228156e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 638,
+      "maxCoherentRouteTranslationM": 0.0005851181922480464,
+      "minimumEmulatedPhysicalCapMarginM": 6.676970198585242e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 639,
+      "maxCoherentRouteTranslationM": 0.0005827100249007344,
+      "minimumEmulatedPhysicalCapMarginM": 6.224157743876326e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 640,
+      "maxCoherentRouteTranslationM": 0.0005663229385390878,
+      "minimumEmulatedPhysicalCapMarginM": 5.875677831843275e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 641,
+      "maxCoherentRouteTranslationM": 0.0005581780569627881,
+      "minimumEmulatedPhysicalCapMarginM": 5.513604178310239e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 642,
+      "maxCoherentRouteTranslationM": 0.0005913670174777508,
+      "minimumEmulatedPhysicalCapMarginM": 5.390527384665466e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 643,
+      "maxCoherentRouteTranslationM": 0.0006103928317315876,
+      "minimumEmulatedPhysicalCapMarginM": 5.24814839821606e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 644,
+      "maxCoherentRouteTranslationM": 0.0006148822722025216,
+      "minimumEmulatedPhysicalCapMarginM": 5.276048718173759e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 645,
+      "maxCoherentRouteTranslationM": 0.0006046907510608435,
+      "minimumEmulatedPhysicalCapMarginM": 5.498311062382022e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 646,
+      "maxCoherentRouteTranslationM": 0.0005801291554234922,
+      "minimumEmulatedPhysicalCapMarginM": 5.721266416223568e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 647,
+      "maxCoherentRouteTranslationM": 0.0005417505744844675,
+      "minimumEmulatedPhysicalCapMarginM": 5.536375047616926e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 648,
+      "maxCoherentRouteTranslationM": 0.0004905056557618082,
+      "minimumEmulatedPhysicalCapMarginM": 4.0582057338386784e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 649,
+      "maxCoherentRouteTranslationM": 0.00042767467675730586,
+      "minimumEmulatedPhysicalCapMarginM": 2.907550999858489e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 650,
+      "maxCoherentRouteTranslationM": 0.0003547756641637534,
+      "minimumEmulatedPhysicalCapMarginM": 2.0896419238012888e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 651,
+      "maxCoherentRouteTranslationM": 0.0003684592666104436,
+      "minimumEmulatedPhysicalCapMarginM": 1.637477663442727e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 652,
+      "maxCoherentRouteTranslationM": 0.00042482977733016014,
+      "minimumEmulatedPhysicalCapMarginM": 1.5948179367116223e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 653,
+      "maxCoherentRouteTranslationM": 0.00047884168452583253,
+      "minimumEmulatedPhysicalCapMarginM": 1.9859723716122022e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 654,
+      "maxCoherentRouteTranslationM": 0.0005301011260598898,
+      "minimumEmulatedPhysicalCapMarginM": 2.7249402320391407e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 655,
+      "maxCoherentRouteTranslationM": 0.0005783697706647217,
+      "minimumEmulatedPhysicalCapMarginM": 3.79317024452523e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 656,
+      "maxCoherentRouteTranslationM": 0.0006232306477613747,
+      "minimumEmulatedPhysicalCapMarginM": 5.2494211720956735e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 657,
+      "maxCoherentRouteTranslationM": 0.0006644718232564628,
+      "minimumEmulatedPhysicalCapMarginM": 6.928173719145467e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 658,
+      "maxCoherentRouteTranslationM": 0.0007020108168944716,
+      "minimumEmulatedPhysicalCapMarginM": 7.41210772800254e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 659,
+      "maxCoherentRouteTranslationM": 0.0007356026908382773,
+      "minimumEmulatedPhysicalCapMarginM": 7.085611384033336e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 660,
+      "maxCoherentRouteTranslationM": 0.0007650762563571334,
+      "minimumEmulatedPhysicalCapMarginM": 6.496005811285099e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 661,
+      "maxCoherentRouteTranslationM": 0.0007901588687673211,
+      "minimumEmulatedPhysicalCapMarginM": 6.130293875345982e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 662,
+      "maxCoherentRouteTranslationM": 0.0008109306800179183,
+      "minimumEmulatedPhysicalCapMarginM": 5.635289642497683e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 663,
+      "maxCoherentRouteTranslationM": 0.000827089766971767,
+      "minimumEmulatedPhysicalCapMarginM": 5.4067313150882316e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 664,
+      "maxCoherentRouteTranslationM": 0.0008387501002289355,
+      "minimumEmulatedPhysicalCapMarginM": 5.335492392180988e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 665,
+      "maxCoherentRouteTranslationM": 0.0008457279182039201,
+      "minimumEmulatedPhysicalCapMarginM": 5.216391091661691e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 666,
+      "maxCoherentRouteTranslationM": 0.0008480703108943999,
+      "minimumEmulatedPhysicalCapMarginM": 5.3151794149641426e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 667,
+      "maxCoherentRouteTranslationM": 0.000845742120873183,
+      "minimumEmulatedPhysicalCapMarginM": 4.7699330896374095e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 668,
+      "maxCoherentRouteTranslationM": 0.0008387849666178226,
+      "minimumEmulatedPhysicalCapMarginM": 3.216908171085971e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 669,
+      "maxCoherentRouteTranslationM": 0.0008272517006844282,
+      "minimumEmulatedPhysicalCapMarginM": 1.9961445644288603e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 670,
+      "maxCoherentRouteTranslationM": 0.0008112119976431131,
+      "minimumEmulatedPhysicalCapMarginM": 1.150225752359085e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 671,
+      "maxCoherentRouteTranslationM": 0.0007907630642876029,
+      "minimumEmulatedPhysicalCapMarginM": 6.744008763798492e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 11530,
+      "frame": 672,
+      "maxCoherentRouteTranslationM": 0.0007660661358386278,
+      "minimumEmulatedPhysicalCapMarginM": 5.3144959347479356e-06,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 490
+    }
+  ],
+  "actualAllPreviousWoodStoredCoordinatesExact": {
+    "1": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+    "106": "628166f2f41a58d4864a9c8714557736e85964099a89c50d01f91f22d67d54a4",
+    "111": "25d74d88be0051931c2ef7680c096e2cda14a04110c18b42d84b43ddf9864e55",
+    "117": "cc75cd32d79056bab6076358aa6ee1aeeb420c7064f68aa114bed0f81b4a8e8c",
+    "129": "41c8a0454b3212038ae8d48a9acaf1c32b369f254f64dd37cc4162c82bda8474",
+    "132": "ef81db951fc1286ae83441bbeed9e4f29545ed83f0ba8d9ee37262eb01a661d1",
+    "138": "99ece0c22075d1a2d7be81b25439ef5b9bfd88f3b3c3d8b75685ce4928a64af4",
+    "148": "e2e3118367fa75786a61349ea90e9fab1658d9dcb483dedee30f3e7d4e25e449",
+    "161": "f54cce137a9e5d2b73761fe36e0566f108b2ae565742012f47ff89a0b99703a5",
+    "169": "4a93d1a81bbfd834b894d0770cdc229ccacae96df75b2c642e1b64361774396e",
+    "18": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+    "193": "e2d5d6436552d23d4e1474ac228f7d9e0b616ee2d28316e2e21aed79128942c2",
+    "226": "f26a95511278f9ad14049f3329e8715625db5ca2d6d47b95d572e7addf92ae83",
+    "254": "b720e78e85b7640b5206941ae731fdc9435d61a85439a89703f33de6ea3752f7",
+    "28": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+    "282": "39e3ba96a1112a4d0a957279e3cc80fed15e91b581876d043ebb804fbb2dbcda",
+    "38": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+    "48": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+    "58": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+    "70": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+    "82": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+    "9": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+    "96": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e"
+  },
+  "actualAllSourceAgeKeyMotionCollisionProof": [
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 1,
+      "maxCoherentRouteTranslationM": 3.4978533958174296e-11,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 9,
+      "maxCoherentRouteTranslationM": 6.208817349140361e-10,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 18,
+      "maxCoherentRouteTranslationM": 6.399902829912207e-10,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 28,
+      "maxCoherentRouteTranslationM": 6.209006642166059e-10,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 38,
+      "maxCoherentRouteTranslationM": 1.862651366479895e-09,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 48,
+      "maxCoherentRouteTranslationM": 6.941668906357279e-10,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 58,
+      "maxCoherentRouteTranslationM": 9.441689652334162e-10,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 70,
+      "maxCoherentRouteTranslationM": 1.3888760141966827e-09,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 82,
+      "maxCoherentRouteTranslationM": 1.29765242995461e-09,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 96,
+      "maxCoherentRouteTranslationM": 4.0424419367468545e-09,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 106,
+      "maxCoherentRouteTranslationM": 5.3048156978263705e-09,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 111,
+      "maxCoherentRouteTranslationM": 6.332252056040488e-09,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 117,
+      "maxCoherentRouteTranslationM": 7.869786600167572e-09,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 129,
+      "maxCoherentRouteTranslationM": 7.855135208956199e-09,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 132,
+      "maxCoherentRouteTranslationM": 1.3201040260923946e-08,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 138,
+      "maxCoherentRouteTranslationM": 2.4981840596183247e-08,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 148,
+      "maxCoherentRouteTranslationM": 3.926800662412688e-09,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 161,
+      "maxCoherentRouteTranslationM": 2.5646626156117236e-08,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 169,
+      "maxCoherentRouteTranslationM": 1.6604960961785764e-08,
+      "minimumEmulatedPhysicalCapMarginM": null,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 0
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 193,
+      "maxCoherentRouteTranslationM": 1.2417634920325327e-08,
+      "minimumEmulatedPhysicalCapMarginM": 0.0003435900026264111,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 17
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 0,
+      "frame": 226,
+      "maxCoherentRouteTranslationM": 0.00029909959994256496,
+      "minimumEmulatedPhysicalCapMarginM": 6.816727395985753e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 179
+    },
+    {
+      "actualNewUnintendedSourceWindTriangleContacts": 0,
+      "allPotentialNonadjacentCollisionPairs": 8827,
+      "frame": 254,
+      "maxCoherentRouteTranslationM": 0.0005201714811846614,
+      "minimumEmulatedPhysicalCapMarginM": 9.91972043352059e-05,
+      "potentialOutsideOriginalFourMicroMeterPredicate": 0,
+      "sourceCapRows": 362
+    }
+  ],
+  "actualMatureNonAdjacentCandidatePairCount": 11530,
+  "actualNativeRawSourceSHA256": "596bd700ce428ae65d8ecbabd96e6225d8d088a6bf7010716322f64885eadc45",
+  "actualNewAgeFillExactStoredPoseSHA256": {
+    "1": "61bb08557acd0b3a10cc9ef950e0fed5bc17af72051fd4910fdc4c4a13187620",
+    "106": "9ddac5f0647a87b2edc364d23933dde14c23ef5a7ee3954c44b610ae7163f4b4",
+    "111": "6c5c84af4a5bae2ddc47600ff77cc4e7a9ccae96d7fbdc6c69f9552cb4b9998d",
+    "117": "f850a0731eab4f8fc30dbf3965d7e59a949d30243b47d9fab5435c9ac56b3361",
+    "129": "b123f22af338c1aa703d24d5bb09bddc711b1f7f6dfd9cbb7fe84b484208d39b",
+    "132": "9772664842cd3231256b799e5c81ebf4b2367e17547e02e55672b6db41f609ce",
+    "138": "47bb515c95dcaf055816889f411dc2932e44b45882ca718d1534c8ca17796120",
+    "148": "f276cd1e12ded80e662bd73d0ce185b441349f5591ee2a1337aa0c257626206a",
+    "161": "efbdc1bfe218d3905621655c8c80318bda8671edca87e51be6d28b4aa685fb23",
+    "169": "8115dfe2d124d6898b267499f4323ffff2e1e9516d8f32e8668227aa7c6d2f98",
+    "18": "1155adb4799f0ac496456320eeb6108375ca192ac667e27a02523e775db51a8c",
+    "193": "65e53b04b5df6377564eab3b2be9ba452af5ab9f5bd8fe5583999bcbd7c09fb9",
+    "226": "cd1728313b2105f4a5d271e1ec22f84ca13ef48e11c548ccf9ea73296fd879c3",
+    "254": "abe239e7142d1b09597bbe4b7c4b61e749d67fbd58b92864be6b419969075cea",
+    "28": "dc4d74bd1c40b6ebd846a4aabc311d7a3d96f665871ae06a1c41bd9c62a5aea7",
+    "282": "f12a338505689c5a4ac45b2328e34d988e24f63109ab6e6c36035f993e446c72",
+    "38": "e869cbc84dfa555eeb1b75d54359130e133796b1663b098bd4a7d837dd5a7b3a",
+    "48": "91247dac4994327dfad366b094766a39267a23738251950e026326fabedd9f16",
+    "58": "5600473cdfb693c27cab600335b0349786c0c91d7195dcd9063b09b5a0c8a75a",
+    "70": "c25925043cf4de956743cd1d75649ae82699136aa4e53eda7e91521092dd59d0",
+    "82": "02100f5cc245176cdf3bc4a3b286ebeab4d182a923d863d68d4cab54cb8c67b2",
+    "9": "2ad98c2131aee3d27fc7de6607c3840d83a7baf4d66a2774729c2dacdaeb2fed",
+    "96": "98d929f89915a5d18e2067336d0cdd8199d49f9a8e276db8154ef5ee26135259"
+  },
+  "actualOldAgeFillOriginal16KeysByteExact": true,
+  "actualOrgansRouteCounts": {
+    "adult spray 0": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1
+    },
+    "adult spray 1": {
+      "1": 0,
+      "2": 2,
+      "3": 1,
+      "4": 1,
+      "5": 0,
+      "6": 1
+    },
+    "adult spray 2": {
+      "1": 1,
+      "2": 2,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 0
+    },
+    "adult spray 3": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1
+    },
+    "dormant bud": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 1
+    },
+    "falling leaf 0": {
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 1,
+      "5": 0,
+      "6": 0
+    },
+    "falling leaf 1": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    "falling leaf 2": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    "falling leaf 3": {
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "5": 1,
+      "6": 1
+    },
+    "next-year bud": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 1
+    },
+    "young detached leaf": {
+      "1": 1,
+      "2": 0,
+      "3": 1,
+      "4": 1,
+      "5": 0,
+      "6": 0
+    },
+    "young spray": {
+      "1": 3,
+      "2": 0,
+      "3": 3,
+      "4": 2,
+      "5": 0,
+      "6": 0
+    }
+  },
+  "actualPilotSHA256": "cbe134a9fcc8b3b98cf228a915322630e6b777a9b990e04a091e77039cb19a83",
+  "actualWindRiskAxes": [
+    "arm/03/05/04/00/01",
+    "arm/05/02/04/00/01",
+    "arm/05/07/02/01/00",
+    "arm/06/07/00/02/00",
+    "arm/06/07/04/02/00",
+    "arm/07/07/01/00/01"
+  ],
+  "actualWoodRouteFieldSHA256": "bb0d457ca683398555497ad116cc1d2a6c68f25e84ef5436343a960004557104",
+  "actualWoodRouteVertexCounts": {
+    "1": 30,
+    "2": 30,
+    "3": 30,
+    "4": 30,
+    "5": 30,
+    "6": 30
+  },
+  "allOriginalWoodAndOtherGroupRestSourceUnchanged": true,
+  "allPotentialOutsideOriginalFourMicroMeterPredicate": 0,
+  "kind": "Exact original native saved source readback; coherent physical wind route correction and actual old age-fill missing keys, independent source only",
+  "limitation": "Source float32 wind arithmetic, exact binary stored poses, all original growth source dates and every integer mature seasonal frame. Deterministic nonadjacent fan-triangle collision with original direct embedded parent-cap exception, not full native depsgraph or pixel proof. No threshold or source rest mesh differences.",
+  "nativeStarted": false,
+  "oldC27SourceSHA256": "2dffb22e62e87d527199f010fe24453a59987ec9faf552e2889c72e9c67c1e1a",
+  "totalUnintendedNewSourceWindTriangleContacts": 0
+}

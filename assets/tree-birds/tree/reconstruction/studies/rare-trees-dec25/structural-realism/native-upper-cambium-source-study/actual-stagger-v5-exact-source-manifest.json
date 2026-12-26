@@ -1,0 +1,138 @@
+{
+  "scope": "Additive actual root-aware upper cambial physics source V5. Verified previous V3/V4 narrow interstage failure records and V5 successful 112-date critical sibling screens, whole-source focal actual checks. Full 502 altered source integer proof still pending. No native author, source replacement, app or production signoff.",
+  "base": "structural-realism/native-upper-cambium-source-study",
+  "files": [
+    {
+      "path": "screen_actual_upper_cambium_critical_siblings.py",
+      "bytes": 2665,
+      "sha256": "917ed26ab998efc0fac856754970d74bbffae55f55d71ad96a25dbb403c97be0"
+    },
+    {
+      "path": "upper_cambial_staggered_growth_kernel_v4.py",
+      "bytes": 8229,
+      "sha256": "211a8121cbb51ee6435fbf3bdc1dc6365c96089f5cdcf6b2d674eb9e67c58471"
+    },
+    {
+      "path": "plan_verify_actual_upper_cambium_stagger_v4.py",
+      "bytes": 20697,
+      "sha256": "78192f660196e89bb83ccda6c170426da8ceeb068276283b8adc3b1dbd5492aa"
+    },
+    {
+      "path": "upper_cambial_staggered_growth_kernel_v5.py",
+      "bytes": 7921,
+      "sha256": "0802ff7c0916c5488b27fc84409db7db10904c7501603af8167abbe7b993830e"
+    },
+    {
+      "path": "plan_verify_actual_upper_cambium_stagger_v5.py",
+      "bytes": 20670,
+      "sha256": "58ca2ce99c75fec7b8d6202f029f73c0f61e5b8442cb8d657176f5e249e1c5c6"
+    },
+    {
+      "path": "no_network_upper_cambium_stagger_v5_pure_exec.py",
+      "bytes": 4078,
+      "sha256": "694ef1f70e12d8b601e0aa7bfd0293f4d4b6961468b07aa6272efc0015992462"
+    },
+    {
+      "path": "run_upper_cambium_stagger_v5_pure_guarded.sh",
+      "bytes": 4423,
+      "sha256": "d14923c385555efba2655a3ddfc1eb366f65608fd0c9aa58c3bfb7fd13fe1e9b"
+    },
+    {
+      "path": "critical-screen-exact-v3-v4-v5-attempt1/jac-v3-interstage.json",
+      "bytes": 4983,
+      "sha256": "d25bb1930e8133668ccc4394cfc13623d51af732daa6cc05c1940736632f6986"
+    },
+    {
+      "path": "critical-screen-exact-v3-v4-v5-attempt1/jac-v4-interstage.json",
+      "bytes": 2208,
+      "sha256": "f9443513b7a3089f5dae33054213ef59eec1a933ee29ff33291045ca38756540"
+    },
+    {
+      "path": "critical-screen-exact-v3-v4-v5-attempt1/jac-v5-interstage.json",
+      "bytes": 495,
+      "sha256": "4db9dd0ef73eb7e9b2bba8dbdb439057eb6ef3ec9bd64c61e77ee30a8f36540f"
+    },
+    {
+      "path": "critical-screen-exact-v3-v4-v5-attempt1/silk-v3-interstage.json",
+      "bytes": 618,
+      "sha256": "09a2470293a86a80629709602d9826df74e1453396ac3b23bb97e72b376866db"
+    },
+    {
+      "path": "critical-screen-exact-v3-v4-v5-attempt1/silk-v4-interstage.json",
+      "bytes": 495,
+      "sha256": "d5226d07334569c3840e512ebecc78b96f79c2d88898a3e28f8d1ecd4ae098af"
+    },
+    {
+      "path": "critical-screen-exact-v3-v4-v5-attempt1/silk-v5-interstage.json",
+      "bytes": 495,
+      "sha256": "5275412fd4e9c1d073d37cf5e236584be62c5e9494012a5128b6e8717bef49cf"
+    },
+    {
+      "path": "stagger-v5-source-plan-and-focal-attempt1/jac-readable-source-plan.json",
+      "bytes": 649291,
+      "sha256": "e1b5d46472bb0eb5ae9eeb163f8f9612e149805d98f3167252cac732653d9938"
+    },
+    {
+      "path": "stagger-v5-source-plan-and-focal-attempt1/jac-actual-source-focal.json",
+      "bytes": 1785,
+      "sha256": "82f5669c6ed7e45e69867ecd0f3f2021c2058a55a26d34495cf57bc27c3decef"
+    },
+    {
+      "path": "stagger-v5-source-plan-and-focal-attempt1/silk-readable-source-plan.json",
+      "bytes": 395670,
+      "sha256": "299d5a4913eca9223e22480e868fc11b27653cae2927aa5fb1cff83994cd5144"
+    },
+    {
+      "path": "stagger-v5-source-plan-and-focal-attempt1/silk-actual-source-focal.json",
+      "bytes": 1777,
+      "sha256": "bacfcc70c0a8a9391c7cf1be158cdab6b9df6d87281f2374be486dbf07a012f4"
+    }
+  ],
+  "prior_preserved_manifest_sha256": "16783d63d65afd212fefdc40214f7a413d5b7bd64a663e0ea7629f1597b2c859",
+  "actual_current_plan_jac": "e1b5d46472bb0eb5ae9eeb163f8f9612e149805d98f3167252cac732653d9938",
+  "actual_current_plan_silk": "299d5a4913eca9223e22480e868fc11b27653cae2927aa5fb1cff83994cd5144",
+  "actual_current_root_cap_and_centerlines_retained": true,
+  "actual_current_jac_crowded_sibling_axis_first_emerging_rings_exact": [
+    75,
+    137,
+    393,
+    439
+  ],
+  "actual_current_silk_moderately_tapered_axis_exact": 376,
+  "actual_positive_focal_and_narrow_interstage_checks": true,
+  "required_full_source_chunks": [
+    [
+      339,
+      401
+    ],
+    [
+      402,
+      464
+    ],
+    [
+      465,
+      527
+    ],
+    [
+      528,
+      590
+    ],
+    [
+      591,
+      653
+    ],
+    [
+      654,
+      716
+    ],
+    [
+      717,
+      779
+    ],
+    [
+      780,
+      840
+    ]
+  ],
+  "root_only_future": "One distinct same shared pure-slot guarded chunk per species/date range; no native launch before all relevant exact source proof passes. Original opaque bed and root-foot candidate preserved."
+}

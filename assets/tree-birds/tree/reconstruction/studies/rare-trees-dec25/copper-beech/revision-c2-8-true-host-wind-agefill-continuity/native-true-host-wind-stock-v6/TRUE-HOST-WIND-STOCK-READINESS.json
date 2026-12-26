@@ -1,0 +1,46 @@
+{
+  "actualAdditionalMatureNativeContactOnlyFrames": [
+    330,
+    334,
+    413,
+    568,
+    644
+  ],
+  "actualFullOriginalGeomContactSampleCounts": {
+    "132": 0,
+    "161": 0,
+    "193": 17,
+    "254": 362,
+    "282": 490
+  },
+  "actualPreviousNativeFailedLogSHA256": "fd91805028319fa67468b98dbc946f1782c363796f3dae4c03ef2f18ccfb9172",
+  "actualPureSourcePinCodecPreflightPassed": true,
+  "actualSourceAgeFillWindWitnesses": [
+    {
+      "actualOriginalHost": "arm/00/00",
+      "frame": 148,
+      "row": 0,
+      "sameSourceStrictThresholdM": 4e-06,
+      "sourcePhysicalWindPredicateMarginM": 0.0004303162820208148
+    },
+    {
+      "actualOriginalHost": "arm/00/04",
+      "frame": 169,
+      "row": 5,
+      "sameSourceStrictThresholdM": 4e-06,
+      "sourcePhysicalWindPredicateMarginM": 0.0002775380160248247
+    }
+  ],
+  "actualSourceMotionProofSHA256": "5feb08ee3869390ff7762355a169cf70f1a956aa99169d8703aed3eaddc79b74",
+  "exactBoundWrapperSHA256": "3451e3cb3067ca6d7f4f57255c72f6bec1da80cd3f45339c8fcb0fe2e68e205e",
+  "exactNativeAuthorGuardSHA256": "b2f0030f27b747c60d58c4fd08678a5f24e66255d8b62724d24069f3ae990324",
+  "exactNativeProbeSHA256": "1529f273c56c85d1cd565856386a955dcb7f150008a348331e2f164abd39d79a",
+  "exactPureLocalMaterializerSHA256": "34f615d4bbce2f272c032d23eb65b2a9c2f4dbf240088d3eb84372fce8d8dc14",
+  "executionClosureSHA256": "464752a6eeafa639d5b633d01a63dc86644561b7b2fdd3593c95acc32ed3f47a",
+  "expectedNativeStockSHA256": "7b3bbbe6d67cc7e22d71e41d2dfd2f9a11ff19c1368b55f9c9c06d71c6007425",
+  "kind": "Exact C2.8 independent stock readiness after genuine C2.7 failed stock; source only",
+  "nativeStarted": false,
+  "scope": "After actual new exact author receipt, pure local metadata and lossless stock compression only, then one separately granted sole-lane independent stock readback; existing 165s/2.5GiB/2CPU/128MiB/no-network caps. No rendering/old C2.7 retry. Native actual existing six true measured host routes, all original geometry source/organ and true retained donor/juvenile checks, f254/282 and strongest mature wind dates, two genuine f148/169 age-fill native actor physical seats.",
+  "sourceActualAllReferencePointDecksAndRoutesPinned": true,
+  "sourceManifestSHA256": "ed3d8b24259d346f14d3ff973396c8a31012ceb966afdb7f0aff1d98a221d223"
+}

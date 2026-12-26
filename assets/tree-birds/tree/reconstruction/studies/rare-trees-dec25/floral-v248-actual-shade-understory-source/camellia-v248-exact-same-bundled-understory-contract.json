@@ -1,0 +1,31 @@
+{
+  "species": "camellia-japonica",
+  "scope": "Exact same official bundled Python expected future native float32 ground leaf stage geometry, no actual native or optical result.",
+  "same_official_bundled_python_sha256": "8cdd0a850fb71c7d83e8c8748651f7175ab9af85167ca5c08d0f0acac1ca7d85",
+  "actual_prior_native_ground_bound_physical_source_proof_sha256": "4341e0e5907e8e24c53f5e462f577db009a89ca4cae274d4615cc2346189e42a",
+  "exact_new_existing_root_exclusion_radius_m": 0.41,
+  "source_actual_seeded_new_blade_count": 8200,
+  "source_actual_real_tuft_count": 983,
+  "source_actual_irregular_colony_count": 57,
+  "same_runtime_exact_source_genome_sha256": "213cf1a90e91576378212fda7a3d6080fe3e96a336e76b2c1c6d38b7742a3854",
+  "source_native_full_float32_stage_key_hashes": {
+    "1": "9d23ba6f37501f599b0616c3f7b3bb04a88db4ed22ba9b741ebd3b9703e2a9ca",
+    "85": "26fb1565889f75c1483ed35bcecd0478836d0d5d967b1cf5eb270a812d77a341",
+    "180": "23ab2446cc06b32f06764ec7831efde40df93298d820ef1b5887bce1fb17846f",
+    "365": "fe83393c00fa05e15c9aa8204f1fd98c423b91ac3596d4e910469650fc233057",
+    "648": "828f6e455d005a86aff150610b4a25434586a70102ef9505905e1ccdb3935360",
+    "720": "080a66fcb5b48a3c2ae5e5901826f21756b04ba4e421d9793a8e850762bfcfb6"
+  },
+  "source_same_host_physical_proof_genome_identity": true,
+  "source_same_host_physical_proof_frame_float32_hash_count": 6,
+  "source_native_vertex_count": 90200,
+  "source_native_face_count": 41000,
+  "source_original_stage_frames": [
+    1,
+    85,
+    180,
+    365,
+    648,
+    720
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "species": "camellia-japonica",
+  "source_exact_actual_native_prior_stock_receipt_sha256": "217f2b4e3bc23d4e4bcd388f5b9e9f0f71b3e285fa7cfc6dfce6da074a837988",
+  "source_prior_native_ground_coordinate_proof": true,
+  "source_previous_actual_native_field_blades": 10663,
+  "source_previous_actual_native_total_grass": 10918,
+  "source_old_local_projected_polygon_sum_area_m2": 0.3044135752647936,
+  "source_old_local_projected_face_count": 6738,
+  "source_actual_seeded_new_blade_count": 8200,
+  "source_actual_real_tuft_count": 983,
+  "source_irregular_colony_count": 57,
+  "source_genome_sha256": "213cf1a90e91576378212fda7a3d6080fe3e96a336e76b2c1c6d38b7742a3854",
+  "source_new_control_vertices": 90200,
+  "source_new_real_faces": 41000,
+  "source_exact_root_clearance_radius_m": 0.41,
+  "source_min_actual_projected_blade_radius_m": 0.4115842439600823,
+  "source_max_base_soil_bedding_error_m": 3.672734859294646e-18,
+  "source_max_real_leaf_height_m": 0.11880044117387176,
+  "source_eligible_ground_xy_sample_cells": 89608,
+  "source_ground_xy_sample_cell_m": 0.014,
+  "source_stages": {
+    "1": {
+      "source_expected_full_native_float32_coordinate_sha256": "9d23ba6f37501f599b0616c3f7b3bb04a88db4ed22ba9b741ebd3b9703e2a9ca",
+      "real_source_new_blade_count": 8200,
+      "actual_original_fixed_ground_sheath_vertices": 16400,
+      "source_average_true_leaf_height_m": 0.02850612291063644,
+      "source_max_leaf_height_m": 0.05094589320926472,
+      "actual_projection_source_cover_proxy": {
+        "actual_source_old_occupied_projected_cells": 1452,
+        "actual_source_new_occupied_projected_cells": 2784,
+        "actual_combined_occupied_projected_cells": 4199,
+        "old_projected_fraction": 0.016203910365145967,
+        "new_combined_projected_fraction": 0.04685965538791179,
+        "source_real_projection_polygon_sum_area_m2": 0.5754300939413712,
+        "source_real_projection_local_face_count": 41000
+      }
+    },
+    "85": {
+      "source_expected_full_native_float32_coordinate_sha256": "26fb1565889f75c1483ed35bcecd0478836d0d5d967b1cf5eb270a812d77a341",
+      "real_source_new_blade_count": 8200,
+      "actual_original_fixed_ground_sheath_vertices": 16400,
+      "source_average_true_leaf_height_m": 0.040922077684037286,
+      "source_max_leaf_height_m": 0.07272110408673518,
+      "actual_projection_source_cover_proxy": null
+    },
+    "180": {
+      "source_expected_full_native_float32_coordinate_sha256": "23ab2446cc06b32f06764ec7831efde40df93298d820ef1b5887bce1fb17846f",
+      "real_source_new_blade_count": 8200,
+      "actual_original_fixed_ground_sheath_vertices": 16400,
+      "source_average_true_leaf_height_m": 0.05932667432632388,
+      "source_max_leaf_height_m": 0.10453985314380664,
+      "actual_projection_source_cover_proxy": {
+        "actual_source_old_occupied_projected_cells": 1452,
+        "actual_source_new_occupied_projected_cells": 6214,
+        "actual_combined_occupied_projected_cells": 7568,
+        "old_projected_fraction": 0.016203910365145967,
+        "new_combined_projected_fraction": 0.08445674493348808,
+        "source_real_projection_polygon_sum_area_m2": 1.3499874529218332,
+        "source_real_projection_local_face_count": 41000
+      }
+    },
+    "365": {
+      "source_expected_full_native_float32_coordinate_sha256": "fe83393c00fa05e15c9aa8204f1fd98c423b91ac3596d4e910469650fc233057",
+      "real_source_new_blade_count": 8200,
+      "actual_original_fixed_ground_sheath_vertices": 16400,
+      "source_average_true_leaf_height_m": 0.07097538986237571,
+      "source_max_leaf_height_m": 0.11880044117387176,
+      "actual_projection_source_cover_proxy": {
+        "actual_source_old_occupied_projected_cells": 1452,
+        "actual_source_new_occupied_projected_cells": 7411,
+        "actual_combined_occupied_projected_cells": 8748,
+        "old_projected_fraction": 0.016203910365145967,
+        "new_combined_projected_fraction": 0.09762521203463977,
+        "source_real_projection_polygon_sum_area_m2": 1.6699758879287705,
+        "source_real_projection_local_face_count": 41000
+      }
+    },
+    "648": {
+      "source_expected_full_native_float32_coordinate_sha256": "828f6e455d005a86aff150610b4a25434586a70102ef9505905e1ccdb3935360",
+      "real_source_new_blade_count": 8200,
+      "actual_original_fixed_ground_sheath_vertices": 16400,
+      "source_average_true_leaf_height_m": 0.06390413672502013,
+      "source_max_leaf_height_m": 0.10730887252631746,
+      "actual_projection_source_cover_proxy": {
+        "actual_source_old_occupied_projected_cells": 1452,
+        "actual_source_new_occupied_projected_cells": 6653,
+        "actual_combined_occupied_projected_cells": 8004,
+        "old_projected_fraction": 0.016203910365145967,
+        "new_combined_projected_fraction": 0.08932238193018481,
+        "source_real_projection_polygon_sum_area_m2": 1.4738855316973454,
+        "source_real_projection_local_face_count": 41000
+      }
+    },
+    "720": {
+      "source_expected_full_native_float32_coordinate_sha256": "080a66fcb5b48a3c2ae5e5901826f21756b04ba4e421d9793a8e850762bfcfb6",
+      "real_source_new_blade_count": 8200,
+      "actual_original_fixed_ground_sheath_vertices": 16400,
+      "source_average_true_leaf_height_m": 0.06798572983898052,
+      "source_max_leaf_height_m": 0.11449050094185817,
+      "actual_projection_source_cover_proxy": {
+        "actual_source_old_occupied_projected_cells": 1452,
+        "actual_source_new_occupied_projected_cells": 7099,
+        "actual_combined_occupied_projected_cells": 8439,
+        "old_projected_fraction": 0.016203910365145967,
+        "new_combined_projected_fraction": 0.0941768592089992,
+        "source_real_projection_polygon_sum_area_m2": 1.5867228760756784,
+        "source_real_projection_local_face_count": 41000
+      }
+    }
+  },
+  "source_prior_root_soil_old_grass_objects_unchanged": true,
+  "source_actual_batched_grass_shape_key_frames": [
+    1,
+    85,
+    180,
+    365,
+    648,
+    720
+  ],
+  "elapsed_seconds": 20.413,
+  "scope": "Actual prior stock ground receipt and deterministic pure candidate physical projected blade coverage proxy, not optical acceptance, no bpy/Blender or native claim"
+}
