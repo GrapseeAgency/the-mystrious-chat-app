@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Independent Blender readback of a *newly rebuilt*, not recovered, native source.
+Original source policy supplies expected coordinate hashes. No render or save.
+"""
+import argparse,hashlib,json,sys,time,resource
+from pathlib import Path
+import numpy as np
+import bpy
+
+P=Path(__file__).resolve().parent
+SPECS={'rising-sun-redbud':('revision-c3-9-true-root-collar-continuity','ROOT-PLATE-COLLAR-CONTINUITY-POLICY.json','exactCorrectedRootWoodPoseHashes',99506),
+       'copper-beech':('revision-c2-9-persistent-spray-wood-node-leaves','DISTAL-HOST-SEAT-POLICY.json','exactCorrectedWoodPoseHashes',221272)}
+def H(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def h(x):return hashlib.sha256(np.asarray(x,dtype='<f4').tobytes()).hexdigest()
+def j(p):return json.loads(p.read_text())
+def need(q,text):
+ if not q:raise RuntimeError(text)
+def co(data,n):
+ v=np.empty(n*3,dtype='<f4');data.foreach_get('co',v);return v.reshape(n,3)
+def attr(mesh,name,dim=1):
+ a=mesh.attributes[name]
+ need(a.domain=='POINT','not point attribute '+name)
+ v=np.empty(len(a.data)*dim,dtype='<f4');a.data.foreach_get('value' if dim==1 else 'vector',v)
+ return v.reshape(-1,dim) if dim!=1 else v
+def match_mesh(mesh,expected):
+ dates=sorted(map(int,expected));blocks=mesh.shape_keys.key_blocks if mesh.shape_keys else None
+ if blocks:
+  need(len(blocks)==len(dates),'stored coordinate key count '+mesh.name)
+  need([1]+[int(k.name.split()[0]) for k in list(blocks)[1:]]==dates,'stored date names '+mesh.name)
+  actual={str(date):h(co(k.data,len(mesh.vertices))) for date,k in zip(dates,blocks)}
+ else:
+  base=h(co(mesh.vertices,len(mesh.vertices)));actual={str(date):base for date in dates}
+ need(actual==expected,'stored coordinate hashes mismatch '+mesh.name)
+ if blocks:need(h(co(mesh.vertices,len(mesh.vertices)))==expected[str(dates[0])],'raw first pose mismatch '+mesh.name)
+ return {'vertices':len(mesh.vertices),'dates':dates,'all_exact':True,'coordinates':actual,'shape_keys':len(blocks) if blocks else 0}
+def main():
+ t=time.monotonic();p=argparse.ArgumentParser();p.add_argument('--species',choices=SPECS,required=True);p.add_argument('--master',type=Path,required=True);p.add_argument('--master-sha',required=True);p.add_argument('--author',type=Path,required=True);p.add_argument('--author-sha',required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--stage',choices=('base','root-refined'),default='base');a=p.parse_args(sys.argv[sys.argv.index('--')+1:])
+ need(bpy.app.version[:3]==(4,3,2),'exact official Blender version required')
+ need(Path(bpy.data.filepath)==a.master and H(a.master)==a.master_sha and H(a.author)==a.author_sha,'new author custody mismatch')
+ au=j(a.author);need(au['nativeSceneSHA256']==a.master_sha and au['species']==a.species and au['nativeSceneBytes']==a.master.stat().st_size and au['executedBeautyFrames']==0,'new author receipt mismatch')
+ src=P.parent/a.species/SPECS[a.species][0]/'src';pol=j(src/SPECS[a.species][1]);old=pol[SPECS[a.species][2]];expected=old
+ if a.stage=='root-refined':
+  if a.species=='rising-sun-redbud':expected=j(P.parent/a.species/'revision-c3-10-1-aperture-root-crest/src/ROOT03-EXPOSED-CREST-POLICY.json')['actualAll35NewSourcePoseSHA256']
+  else:expected=j(P.parent/a.species/'revision-c2-11-1-physical-root-aperture-receipt-key-fix/src/PHYSICAL-ROOT-CONTINUITY-EXECUTION-POLICY.json')['actualNewFullSourceGeometrySHA256ByDate']
+ sc=bpy.context.scene;need(sc.frame_start==1 and sc.frame_end==672 and sc.render.fps==24 and sc.frame_current==1 and sc.camera.name=='Main lifecycle portrait','source timeline/camera mismatch')
+ need(not bpy.data.libraries and not any(x.source=='FILE' for x in bpy.data.images),'external files in rebuilt scene')
+ wood=bpy.data.objects['Rooted perennial cambium; shared-vertex host collars'];need(len(wood.data.vertices)==SPECS[a.species][3],'actual wood vertex roster')
+ source=match_mesh(wood.data,expected);need(len(wood.data.polygons)>0 and all(x in wood.data.attributes for x in ('Cambial face start','Cambial face end','Support axis ordinal')),'perennial mesh face fields missing')
+ groups=j(src/'DISTAL-HOST-STATION-EXPECTATIONS.json')['correctedStoredPointDeckHashesByGroup'];points={}
+ for group,want in groups.items():
+  obj=bpy.data.objects['Attachment cloud • '+group];m=obj.data
+  points[group]=match_mesh(m,want)
+  fields={k:attr(m,k) for k in ('Start frame','Exit frame','Open span','Senescence span','Release frame','Specimen scale','Support axis ordinal')}
+  need(all(np.isfinite(v).all() for v in fields.values()),'nonfinite organ fields '+group)
+  need(np.all(fields['Start frame']<fields['Exit frame']) and np.all(fields['Open span']>0.) and np.all(fields['Senescence span']>0.) and np.all(fields['Specimen scale']>0.),'invalid original organ chronology '+group)
+  points[group]['fields_sha256']={k:h(v) for k,v in fields.items()}
+ need(len(points)==len(groups),'organ roster')
+ ground=bpy.data.objects['Continuous garden valley to horizon; dense rooted foreground'];soil=h(co(ground.data.vertices,len(ground.data.vertices)))
+ leaf_support={}
+ if a.species=='copper-beech':
+  for group,expect in j(src/'PERSISTENT-ANNUAL-SPRAY-EXPECTATIONS.json')['groupActualFields'].items():
+   m=bpy.data.objects['Attachment cloud • '+group].data
+   sys.path.insert(0,str(src));from persistent_spray_wood import BIRTH,SPAN
+   birth,span=attr(m,BIRTH),attr(m,SPAN)
+   need(len(birth)==expect['sourceRows'] and h(birth)==expect['twigBirthFloat32SHA256'] and h(span)==expect['twigSpanFloat32SHA256'],'persistent twig source '+group)
+   leaf_support[group]={'rows':len(birth),'birth_sha256':h(birth),'span_sha256':h(span)}
+ # Exact source old/new proof is independent of the author receipt.
+ # No optical or evaluated-contact claim: the original native shape keys,
+ # source seat data, calendar and persistent twig fields were actually read.
+ need(H(a.master)==a.master_sha and H(a.author)==a.author_sha,'source changed during read')
+ receipt={'species':a.species,'stage':a.stage,'actualNativeLoaded':True,'nativeRendered':False,'sourceUnchanged':True,'actualSceneSHA256':a.master_sha,'actualNewAuthorSHA256':a.author_sha,'actualSceneBytes':a.master.stat().st_size,'wood':source,'actualWoodPolygons':len(wood.data.polygons),'actualStationGroups':points,'actualStationCount':sum(x['vertices'] for x in points.values()),'actualRootGroundMeshCoordinateSHA256':soil,'actualGroundMeshVertexCount':len(ground.data.vertices),'actualPersistentAnnualTwigFields':leaf_support,'actualEditableObjects':len(bpy.data.objects),'actualEditableMeshes':len(bpy.data.meshes),'actualMaterials':len(bpy.data.materials),'actualCameraNames':[x.name for x in sc.objects if x.type=='CAMERA'],'actualTimeline':[sc.frame_start,sc.frame_end,sc.render.fps],'wallSeconds':round(time.monotonic()-t,3),'processRssPeakKiB':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'historicalSceneBytesRecovered':False,'actualNativeRootContactAndOpticalAcceptancePending':True}
+ need(not a.report.exists(),'fresh report only');a.report.write_text(json.dumps(receipt,sort_keys=True,indent=2)+'\n')
+ print('RECONSTRUCTED_STOCK',json.dumps({'species':a.species,'stage':a.stage,'wood_keys':len(source['dates']),'organ_groups':len(points),'actualStationCount':receipt['actualStationCount'],'actualRootGroundMeshCoordinateSHA256':soil,'receipt_sha256':H(a.report)}),flush=True)
+if __name__=='__main__':main()

@@ -1,0 +1,184 @@
+{
+  "base_file_count": 30,
+  "base_manifest_sha256": "e6e221005245475c80f412bbbad3fa7606c79415bb70cbf219c4ce5693aa490f",
+  "dates": [
+    1,
+    9,
+    18,
+    28,
+    38,
+    48,
+    58,
+    70,
+    82,
+    96,
+    106,
+    111,
+    117,
+    129,
+    132,
+    138,
+    148,
+    161,
+    169,
+    193,
+    226,
+    254,
+    282
+  ],
+  "exact_sparse_source_sha256": "5e72b48cf2941c0cd64cb18f37b205393d3cbf097c6d8d9450fda6b74ba4b749",
+  "git_commit": "feec6fed69040ee585a6f072eb1e638821e55fb1",
+  "kind": "pure exact source replay from immutable GitHub paths after local reset; not a historical native asset or a scene/visual claim",
+  "later_unpublished_source_restored": false,
+  "native_scene_exact_bytes_recovered": false,
+  "native_started": false,
+  "numpy_version": "2.3.5",
+  "original_organ_owner_and_season_clock_source_unchanged": true,
+  "original_topology_unchanged": true,
+  "outside_exact": 220564,
+  "polygons": 205257,
+  "record": [
+    {
+      "after": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+      "before": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+      "changed": 0,
+      "frame": 1
+    },
+    {
+      "after": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+      "before": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+      "changed": 0,
+      "frame": 9
+    },
+    {
+      "after": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+      "before": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+      "changed": 0,
+      "frame": 18
+    },
+    {
+      "after": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+      "before": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+      "changed": 0,
+      "frame": 28
+    },
+    {
+      "after": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+      "before": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+      "changed": 0,
+      "frame": 38
+    },
+    {
+      "after": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+      "before": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+      "changed": 0,
+      "frame": 48
+    },
+    {
+      "after": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+      "before": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+      "changed": 0,
+      "frame": 58
+    },
+    {
+      "after": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+      "before": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+      "changed": 0,
+      "frame": 70
+    },
+    {
+      "after": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+      "before": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+      "changed": 0,
+      "frame": 82
+    },
+    {
+      "after": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+      "before": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+      "changed": 0,
+      "frame": 96
+    },
+    {
+      "after": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c",
+      "before": "628166f2f41a58d4864a9c8714557736e85964099a89c50d01f91f22d67d54a4",
+      "changed": 236,
+      "frame": 106
+    },
+    {
+      "after": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+      "before": "25d74d88be0051931c2ef7680c096e2cda14a04110c18b42d84b43ddf9864e55",
+      "changed": 236,
+      "frame": 111
+    },
+    {
+      "after": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+      "before": "cc75cd32d79056bab6076358aa6ee1aeeb420c7064f68aa114bed0f81b4a8e8c",
+      "changed": 236,
+      "frame": 117
+    },
+    {
+      "after": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c",
+      "before": "41c8a0454b3212038ae8d48a9acaf1c32b369f254f64dd37cc4162c82bda8474",
+      "changed": 236,
+      "frame": 129
+    },
+    {
+      "after": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325",
+      "before": "ef81db951fc1286ae83441bbeed9e4f29545ed83f0ba8d9ee37262eb01a661d1",
+      "changed": 236,
+      "frame": 132
+    },
+    {
+      "after": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d",
+      "before": "99ece0c22075d1a2d7be81b25439ef5b9bfd88f3b3c3d8b75685ce4928a64af4",
+      "changed": 708,
+      "frame": 138
+    },
+    {
+      "after": "1cd63d249395ee5c6c08058fef0362ed6ae910e0f4ef742b4b427566cc7f82b4",
+      "before": "e2e3118367fa75786a61349ea90e9fab1658d9dcb483dedee30f3e7d4e25e449",
+      "changed": 708,
+      "frame": 148
+    },
+    {
+      "after": "453d8e158eecaa164ad0d7268752f2a9caa3a72eecc45cd391c7df33eff4947c",
+      "before": "f54cce137a9e5d2b73761fe36e0566f108b2ae565742012f47ff89a0b99703a5",
+      "changed": 708,
+      "frame": 161
+    },
+    {
+      "after": "a706f1dfcc569f32dd6878ecdc255ea0d1b12aa0c2af9c66fb98b5591215275c",
+      "before": "4a93d1a81bbfd834b894d0770cdc229ccacae96df75b2c642e1b64361774396e",
+      "changed": 708,
+      "frame": 169
+    },
+    {
+      "after": "a69321f05ddc6ebd99421e133ec7a13cd04e548531bf7a49a352fb5ca742c9f6",
+      "before": "e2d5d6436552d23d4e1474ac228f7d9e0b616ee2d28316e2e21aed79128942c2",
+      "changed": 708,
+      "frame": 193
+    },
+    {
+      "after": "bc0a0395c53b224e09379f5974b7f86e8c787b956f1640445c92c80f3f84de4f",
+      "before": "f26a95511278f9ad14049f3329e8715625db5ca2d6d47b95d572e7addf92ae83",
+      "changed": 708,
+      "frame": 226
+    },
+    {
+      "after": "99d4200d452ec0b1a5566c14ce44d161f48a843e82292d4639e11094c70f4f77",
+      "before": "b720e78e85b7640b5206941ae731fdc9435d61a85439a89703f33de6ea3752f7",
+      "changed": 708,
+      "frame": 254
+    },
+    {
+      "after": "c4845e79d6b52723f16cc73efc8a2d06e22eb69e2e29bb6716ca329ef1b4fb35",
+      "before": "39e3ba96a1112a4d0a957279e3cc80fed15e91b581876d043ebb804fbb2dbcda",
+      "changed": 708,
+      "frame": 282
+    }
+  ],
+  "scope_vertices": 708,
+  "source_policy_sha256": "65e23145a80e0b91d4b8e0e8d22742eeb458547c1505f6c27d4942ff8ed2dbbf",
+  "species": "copper-beech",
+  "vertices": 221272
+}
