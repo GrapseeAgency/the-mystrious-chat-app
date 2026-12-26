@@ -1,0 +1,36 @@
+{
+  "scope": "Actual original stock mathutils executable 18/18 axes each species and complete old owner history passed. Root-only exact full raw coordinate replay now bound to exact actual receipt/log pins; no native scene save. Pure corrected ring and owner transform archive recovery conditional on all hashes and serialized archive exact SHA; no old .blend reconstructed.",
+  "prior_source_manifest_sha256": "76f5bd680e2f983cf89562f30ea84f832cc31146ec88e81ad9d9fa5d144a4d18",
+  "source_members": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_stock_mathutils_coordinate_full_guarded_v1.sh",
+      "sha256": "44de5c236036612baddb44980cb025c9af33bc497d7bf7cc2d5f7ac4bee63454",
+      "bytes": 4175
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-stock-mathutils-recipe-coordinate-probe-jac-v1/coordinate-reconstruction-receipt.json",
+      "sha256": "0428e1bd4969bd59afad9e22ec217e3a58929e6fc00f057977f37956ce0de596",
+      "bytes": 7675
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-stock-mathutils-recipe-coordinate-probe-silk-v1/coordinate-reconstruction-receipt.json",
+      "sha256": "03c67622ab14537adcd95572d856e12e8f007acbe0984b0c73ae37947e97e77b",
+      "bytes": 7646
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/ACTUAL-OWNER-SOURCE-PREFLIGHT-v1.json",
+      "sha256": "433abcfb88b146b9ee98dddbdfbb47c67907b873957e420646d01007db43a94f",
+      "bytes": 554
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/reconstruct_archived_owner_curves_from_exact_ring_archive_v1.py",
+      "sha256": "b097e7627136a7cb9fe1174c113a34df57fd84fa9ac5ee28788e53f0e9e96b39",
+      "bytes": 7051
+    }
+  ],
+  "actual_jac_probe_log_sha256": "8d7ffa7f960fee13fd9a896e1e4d49b248bc020114d0f6fc8d74036b6613ddf1",
+  "actual_silk_probe_log_sha256": "5c246b364cd365b0a08cd99677c7817e11ba439e684cb7adcb5dc24408ed1341",
+  "original_coordinate_probe_actual_axes_exact_each": 18,
+  "full_archive_guard_ready": true,
+  "full_archive_recovery_unrun": true
+}

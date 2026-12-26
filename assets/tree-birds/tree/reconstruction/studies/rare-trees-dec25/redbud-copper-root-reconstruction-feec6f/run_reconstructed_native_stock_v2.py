@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Root-coordinated one native stock slot for a newly rebuilt specimen.
+Uses the previously reviewed, exact original independent offline child and
+original limits unchanged, does not launch anything on import.
+"""
+import argparse,fcntl,hashlib,importlib.util,json,sys
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parent
+PROBE='21b810d5fa8a0f6af8d60ed7f426548961a05b897ca3ad67e9ddc971e7647e84'
+BINARY='23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4'
+TOKEN='ROOT_GRANTED_RECONSTRUCTED_ACTUAL_NATIVE_STOCK_ONLY'
+BASE={'rising-sun-redbud':('revision-c3-9-true-root-collar-continuity','0d50474b6bf85dc1311fd26630598dfe2b2d3ccff802eb19ef0c6e7bf6e0171e'),
+      'copper-beech':('revision-c2-9-persistent-spray-wood-node-leaves','d58bfba1c3b3cef70a6ca5017a72aabf36cee7c4df639f9d96e1d1c7d2239fab')}
+def digest(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def need(q,m):
+ if not q:raise SystemExit('HELD: '+m)
+def exact(p,h):
+ need(p.is_absolute() and p.is_file() and not p.is_symlink() and digest(p)==h,'exact source missing/mismatch: '+str(p))
+def main():
+ need(sys.flags.isolated and not sys.flags.optimize,'invoke python3 -I -B')
+ p=argparse.ArgumentParser();p.add_argument('species',choices=BASE);p.add_argument('--master',type=Path,required=True);p.add_argument('--master-sha',required=True);p.add_argument('--author',type=Path,required=True);p.add_argument('--author-sha',required=True);p.add_argument('--blender',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--stage',choices=('base','root-refined','four-sector'),default='base');p.add_argument('--permit',choices=(TOKEN,),required=True);a=p.parse_args()
+ need(a.out.is_absolute() and a.out.is_dir() and not a.out.is_symlink() and a.out.resolve().is_relative_to(ROOT/a.species),'isolated fresh stock output')
+ need(a.master.resolve().is_relative_to(ROOT/a.species) and a.author.resolve().is_relative_to(ROOT/a.species),'current source outside species')
+ need(a.master.suffix=='.blend' and a.author.suffix=='.json','current source type')
+ guard=ROOT/a.species/BASE[a.species][0]/'src/bounded_native_entry.py';exact(guard,BASE[a.species][1])
+ spec=importlib.util.spec_from_file_location('original_bounded_source',guard);g=importlib.util.module_from_spec(spec);spec.loader.exec_module(g);g.pin_all()
+ probe=HERE/'probe_reconstructed_native_stock_v2.py'
+ exact(probe,PROBE);exact(a.blender,BINARY);exact(a.master,a.master_sha);exact(a.author,a.author_sha)
+ if a.stage=='root-refined':
+  if a.species=='rising-sun-redbud':p0=ROOT/a.species/'revision-c3-10-1-aperture-root-crest/src/ROOT03-EXPOSED-CREST-POLICY.json';h0='c3ee32fe930ec1a58ebaaf418dcc3bfaeff1be41041ac293e4049f39e06604d5'
+  else:p0=ROOT/a.species/'revision-c2-11-1-physical-root-aperture-receipt-key-fix/src/PHYSICAL-ROOT-CONTINUITY-EXECUTION-POLICY.json';h0='65e23145a80e0b91d4b8e0e8d22742eeb458547c1505f6c27d4942ff8ed2dbbf'
+  exact(p0,h0)
+ if a.stage=='four-sector':
+  need(a.species=='copper-beech','four-sector actual specific Copper source');exact(HERE/'COPPER-FOUR-SECTOR-BASAL-SOURCE.json','60f7e62372408daf3de1ebce1cdebecf4c9ce4df60ad5b54aa5041388c1736c2')
+ receipt=a.out/'actual-native-stock.json';log=a.out/'actual-native-stock.log'
+ need(not receipt.exists() and not log.exists(),'fresh output only')
+ g.OUTPUT=a.out
+ with open('/tmp/anuxeve-native.lock','a+') as lane:
+  try:fcntl.flock(lane,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  except BlockingIOError:raise SystemExit('HELD: sole native lane already occupied')
+  g.pin_all();exact(probe,PROBE);exact(a.blender,BINARY);exact(a.master,a.master_sha);exact(a.author,a.author_sha)
+  cmd=['--exec',str(a.blender),'--background','--disable-autoexec','-t','2','--python-exit-code','19',str(a.master),'-P',str(probe),'--','--species',a.species,'--stage',a.stage,'--master',str(a.master),'--master-sha',a.master_sha,'--author',str(a.author),'--author-sha',a.author_sha,'--report',str(receipt)]
+  return g.run(cmd,165,log,'reconstructed-independent-native-stock',receipt)
+if __name__=='__main__':sys.exit(main())

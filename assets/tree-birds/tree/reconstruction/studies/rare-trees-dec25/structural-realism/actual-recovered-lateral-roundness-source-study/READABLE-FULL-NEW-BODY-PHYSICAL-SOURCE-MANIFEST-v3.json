@@ -1,0 +1,138 @@
+{
+  "scope": "Final for numerical recovered NEW-only source laterals body/ground/self pair scope only. All five actual candidate existing root owners, both upstream root cases: V2 true hidden resolution transition, distinct V3 actual root6 distal bend to repair strict cap depth at existing f245. Original root axes, parent and organ positions missing and unresolved; no full old wood/organ contact, native scene, actual render or app acceptance claimed.",
+  "source_commit": "feec6fed69040ee585a6f072eb1e638821e55fb1",
+  "positive_source_members": [
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v2-source/jac-root1-original.json",
+      "bytes": 2599,
+      "sha256": "4c7dfdec4b320aa4b98a8d4f60a3f967e625ca1b8f6301affa7487a33f347a6f"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v2-source/jac-root1-separate_crest_and_cap_source.json",
+      "bytes": 2617,
+      "sha256": "9e1ba08ea860d956611960f46fb10994d3762a64b1b044f2dfa29660d18438ee"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v2-source/jac-root2-original.json",
+      "bytes": 2597,
+      "sha256": "96148dcc779f25f3f84e2eaa926dce76c46f1ad28f04514bc3e07a34395549a1"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v2-source/jac-root2-separate_crest_and_cap_source.json",
+      "bytes": 2616,
+      "sha256": "4a80d2f2cbd017fdbabcfc9ed1591f7b700d0ea2ba62552116f8e09476ac6310"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v2-source/jac-root5-original.json",
+      "bytes": 2598,
+      "sha256": "d5fe851b8c7b30c7eb5a37f15427eee7225927e7e11eaddb11d46fc49dd6ac25"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v2-source/jac-root5-separate_crest_and_cap_source.json",
+      "bytes": 2620,
+      "sha256": "6695341552a18ba5fc6492a901278996ef31e4fa49f83744076271a95cb42cef"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v3-root6-source/jac-root6-original.json",
+      "bytes": 3087,
+      "sha256": "2da30ec12697ae77bde5eba71f70f988b2b9721aba06c4f01c749a0ca3c8e626"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v3-root6-source/jac-root6-separate_crest_and_cap_source.json",
+      "bytes": 3107,
+      "sha256": "19248277e67ff1f941eda20cfab90aee190e417442743e6665d223f8bc10c8fb"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v2-source/silk-root3-original.json",
+      "bytes": 2594,
+      "sha256": "399aee97427e3a039bb7ad0102f6e653a0ec7192b57e15aa9e44665e65fc0586"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v2-source/silk-root3-separate_crest_and_cap_source.json",
+      "bytes": 2614,
+      "sha256": "5cb62e5e7c791130f9b3a7e57979bf3821777d4f0e8ce64621c96fe4aeafccdb"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/calculate_recovered_root6_distal_bend_v3.py",
+      "bytes": 4218,
+      "sha256": "1ac8217f38617b09eb33c3cd8489caf2f8716bff09d7d31f314338b00725c2fb"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/ACTUAL-JAC-ROOT6-DISTAL-BEND-SOURCE-v3.json",
+      "bytes": 3709,
+      "sha256": "ebccaa1dd1c8db6e18932efbb6825c77c7cadb7f7dc7b54ee930a9efcf05a7ef"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/verify_recovered_root6_distal_bend_hidden_switch_v3.py",
+      "bytes": 7798,
+      "sha256": "1bd2e3cc9d5bd369eb3f5b2b7876052c097593f90f5dd8a8f3f4435b750d01f6"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/verify_recovered_all_lateral_combined_new_only_pairs_v3.py",
+      "bytes": 2144,
+      "sha256": "4c85bc0de7d5e51ad3c2ca6c1339357d90fb250aaca43e33a1ef716347cb63c2"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/ACTUAL-COMBINED-NEW-BODY-PAIR-SEPARATION-v3.json",
+      "bytes": 3614,
+      "sha256": "52b75eb1ae7a40f0ba8a018dd415342400a644610adf5d0cb6d5dc25e4d7df71"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/verify_recovered_curved_section_hidden_resolution_switch_v2.py",
+      "bytes": 6519,
+      "sha256": "34c0db84fbb0fbf305396d3b7ce2c9bbfba80f15fd63931968b49c89351189e2"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/verify_recovered_curved_section_physical_coverage_v1.py",
+      "bytes": 10722,
+      "sha256": "77489172a32fa49490b6e82a460fe72b6afd2e30a9906a5cd192dead6e6c6d7f"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/recovered_exact_lateral_curved_sections_v1.py",
+      "bytes": 8289,
+      "sha256": "989cbfc9b17faa6f0e1c3a557030a4c2f361c292fa0061de6ca8ac43c33e4bb2"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/verify_recovered_curved_sections_stock_v1.py",
+      "bytes": 3663,
+      "sha256": "a7ee4cb24d1a3b045aee9f7d7fc3ac7f0e09ba827371cc59b033aeaa81947a0c"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/ACTUAL-STORED-KEY-ROUNDNESS-RECEIPT-v1.json",
+      "bytes": 26442,
+      "sha256": "eaf35c0cdfb73e8e5006352a50daa0674516f3b34f010f8579752bfd49fb9634"
+    }
+  ],
+  "held_original_source_members": [
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/ACTUAL-JAC-ROOT1-CREST-PHYSICAL-v1.json",
+      "bytes": 4248,
+      "sha256": "7e22427e5437a3f48817d437799d509ee72a28ace1efc4c2d977e173cc66fe55"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v2-source/jac-root6-original.json",
+      "bytes": 4239,
+      "sha256": "55bdb7469f4e9236ca32307cdffb116125639c682e77fb47131b8454e7431ce5"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/physical-switch-v2-source/jac-root6-separate_crest_and_cap_source.json",
+      "bytes": 4253,
+      "sha256": "67a088bbb07c2a7df8ebb354f5604f31cef1fb2614df63775261abed5e1119e1"
+    }
+  ],
+  "exact_source_cases": 10,
+  "actual_total_half_dates_checked": 12410,
+  "narrow_triangle_contacts_checked": 36298781,
+  "actual_active_body_SAT_contacts": 0,
+  "min_at_refinement_switch_actual_body_burial_mm": 2.3734082787001918,
+  "worst_entire_distal_cap_grade_m": -0.004159617722696473,
+  "worst_entire_continuous_buried_skin_edge_grade_m": -0.000683117529503994,
+  "real_new_lateral_crest_exposure_m_range": [
+    -0.005027368290834711,
+    0.015717134654423585
+  ],
+  "exact_combined_pair_continuous_intervals": 516,
+  "smallest_pair_separation_m": 0.1705360859632492,
+  "whole_parent_terminals_organs_and_native_art_held": true,
+  "native_author_held": true
+}

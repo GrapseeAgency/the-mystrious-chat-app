@@ -1,0 +1,77 @@
+"""New native-ready material source for fresh exact E5 replay only.
+Requires actual readable pure-source metric strata receipt and exact local
+source fields; retains original 2 circular phase images, all old source
+clocks and native geometry. No native launch or artistic claim here.
+"""
+import hashlib,json,math,sys
+from pathlib import Path
+import numpy as np
+HERE=Path(__file__).resolve().parent;BASE=HERE.parent;sys.path.insert(0,str(BASE/'rainbow-eucalyptus/revision-e5/Source'))
+import bark_field_e5 as E
+
+def H(b):return hashlib.sha256(b).hexdigest()
+def packed_image(bpy,name,data):
+    assert bpy.data.images.get(name)is None and len(data)==3072*768*4
+    p=bpy.data.images.new(name,width=768,height=3072,alpha=True,float_buffer=False);p.colorspace_settings.name='Non-Color';p.alpha_mode='CHANNEL_PACKED';p.pixels.foreach_set(np.frombuffer(data,'u1').astype('f4')/255.);p.pack();assert p.packed_file;return p
+
+def helpers(g):
+    def mathn(op,a,b=None):
+        q=g.nodes.new('ShaderNodeMath');q.operation=op
+        for i,v in enumerate((a,b)):
+            if v is None:continue
+            if isinstance(v,(int,float)):q.inputs[i].default_value=v
+            else:g.links.new(v,q.inputs[i])
+        return q.outputs[0]
+    def mix(a,b,f,blend='MIX'):
+        q=g.nodes.new('ShaderNodeMixRGB');q.blend_type=blend
+        for i,v in enumerate((f,a,b)):
+            if isinstance(v,(int,float,tuple)):q.inputs[i].default_value=v
+            else:g.links.new(v,q.inputs[i])
+        return q.outputs[0]
+    def sm(v,a,b):
+        x=mathn('MINIMUM',1.,mathn('MAXIMUM',0.,mathn('DIVIDE',mathn('SUBTRACT',v,a),b-a)));return mathn('MULTIPLY',mathn('MULTIPLY',x,x),mathn('SUBTRACT',3.,mathn('MULTIPLY',x,2.)))
+    def stretch(v,a):
+        q=g.nodes.new('ShaderNodeVectorMath');q.operation='MULTIPLY';q.inputs[1].default_value=a;g.links.new(v,q.inputs[0]);return q.outputs[0]
+    def noise(v,a,detail=2.):
+        q=g.nodes.new('ShaderNodeTexNoise');q.inputs['Scale'].default_value=a;q.inputs['Detail'].default_value=detail;q.inputs['Roughness'].default_value=.64;g.links.new(v,q.inputs['Vector']);return q.outputs['Fac']
+    def tex(im,uv,inter):
+        q=g.nodes.new('ShaderNodeTexImage');q.image=im;q.interpolation=inter;q.extension='REPEAT';g.links.new(uv,q.inputs['Vector']);s=g.nodes.new('ShaderNodeSeparateColor');s.mode='RGB';g.links.new(q.outputs['Color'],s.inputs[0]);return (*s.outputs[:3],q.outputs['Alpha'])
+    def field(name,kind='Fac'):
+        q=g.nodes.new('ShaderNodeAttribute');q.attribute_name=name;q.attribute_type='GEOMETRY';return q.outputs[kind]
+    return mathn,mix,sm,stretch,noise,tex,field
+
+def add_mats(bpy,material,ramp,driver,VA,VD,fields_dir,cache_dir,expected):
+    fp=Path(fields_dir)/'source-proof.json';p=json.loads(fp.read_bytes());cache=json.loads((Path(cache_dir)/'replay-proof.json').read_bytes());data=(Path(fields_dir)/'cortex-field.raw').read_bytes();assert H(data)==p['actual_local_cortex_fields_sha256']and p['actual_original_primary_phase_bytes_sha256']==cache['primary_atlas_sha256']and p['actual_original_neighbor_phase_bytes_sha256']==cache['neighbor_atlas_sha256']and p['actual_phase_and_palette_unchanged']
+    recipe=p['actual_color_recipe'];im0=bpy.data.images[E.ATLAS_NAME];im1=bpy.data.images[E.ATLAS_2];assert im0.packed_file and im1.packed_file;fieldim=packed_image(bpy,'Replayed actual phase-boundary mineral fibre and rind weather',data)
+    old_living=bpy.data.objects['Wood continuous bole · shared annual rings'].data.materials[0];old_peel=bpy.data.objects['Actual loose bark ribbon E 000'].data.materials[0];assert old_living.name.startswith('E5 Rainbow eucalyptus · torn live tissue') and old_peel.name.startswith('E5 thin dry peeling edge · same exposed skin')
+    m,g,p0=material('Replayed physical rainbow cortex age strata',(.115,.145,.084,1),.73);mn,mix,sm,st,no,tex,attr=helpers(g);vec=attr('bark_rest_position','Vector');uv=g.nodes.new('ShaderNodeUVMap');uv.uv_map=E.UV_NAME;uv=uv.outputs['UV'];day=g.nodes.new('ShaderNodeValue');driver(day.outputs[0],'default_value','d/365+1',VD)
+    c=[]
+    for im in (im0,im1):
+        a,b,_,_=tex(im,uv,'Closest');ph=mn('DIVIDE',mn('ARCTAN2',mn('SUBTRACT',mn('MULTIPLY',b,2.),1.),mn('SUBTRACT',mn('MULTIPLY',a,2.),1.)),math.tau);age=mn('FRACT',mn('ADD',ph,day.outputs[0]));color=ramp(g,age,E.PALETTE,'Exact recovered original local living phase palette',(-500,120));c.append((age,color))
+    _,_,weight,_=tex(im0,uv,'Linear');_,_,weather,_=tex(im1,uv,'Linear');edge,fiber,ridge,powder=tex(fieldim,uv,'Linear');f=mn('ADD',mn('MULTIPLY',recipe['sharpen'],sm(weight,recipe['low'],recipe['high'])),mn('MULTIPLY',1.-recipe['sharpen'],weight));age=mn('ADD',mn('MULTIPLY',c[0][0],mn('SUBTRACT',1.,f)),mn('MULTIPLY',c[1][0],f));color=mix(c[0][1],c[1][1],f)
+    shade=mn('ADD',.83,mn('ADD',mn('MULTIPLY',weather,.20),mn('MULTIPLY',fiber,.14)));color=mix(color,shade,1.,'MULTIPLY');older=sm(age,.24,.82);fresh=mn('SUBTRACT',1.,sm(age,.035,.16));oxide=ramp(g,powder,[(0.,(.067,.049,.035,1)),(.45,(.146,.113,.076,1)),(1.,(.281,.233,.166,1))],'Localized real old mineral weather',(-400,330));oz=mn('MULTIPLY',older,mn('MULTIPLY',mn('ADD',.045,mn('ADD',mn('MULTIPLY',powder,.20),mn('MULTIPLY',weather,.11))),mn('ADD',.42,mn('MULTIPLY',.58,sm(powder,.20,.80)))));oz=mn('ADD',oz,mn('MULTIPLY',mn('POWER',edge,2.),mn('MULTIPLY',mn('ADD',.026,mn('MULTIPLY',.070,powder)),mn('SUBTRACT',1.,mn('MULTIPLY',.8,fresh)))));oz=mn('MINIMUM',.28,oz);color=mix(color,oxide,oz)
+    diff=mn('ABSOLUTE',mn('SUBTRACT',mn('FRACT',mn('ADD',mn('SUBTRACT',c[0][0],c[1][0]),.5)),.5));rim=mn('MULTIPLY',ridge,mn('MULTIPLY',sm(diff,.055,.23),mn('MULTIPLY',sm(age,.25,.84),mn('MULTIPLY',recipe['rim'],mn('ADD',.38,mn('MULTIPLY',.62,powder))))));d=ramp(g,powder,[(0.,(.043,.029,.020,1)),(.5,(.123,.086,.055,1)),(1.,(.228,.187,.133,1))],'Thin broken old cortex boundary, not outline',(20,160));color=mix(color,d,rim)
+    # Real young cortex and true source grade attribute, no false glossy
+    # plastic/paint sheen. Very fine metric longitudinal fibres on new rind.
+    young=g.nodes.new('ShaderNodeMixRGB');young.inputs[1].default_value=(.106,.221,.070,1);driver(young.inputs[0],'default_value','min(1,max(0,(a-2)/6))',VA);g.links.new(color,young.inputs[2]);h=attr('Replayed source actual local grade height');damp=mn('SUBTRACT',1.,sm(mn('ADD',h,mn('MULTIPLY',mn('SUBTRACT',weather,.5),.045)),.003,.125));soil=ramp(g,weather,[(0.,(.032,.022,.014,1)),(.52,(.069,.049,.031,1)),(1.,(.126,.094,.061,1))],'Irregular mineral root damp grade',(230,140));color=mix(young.outputs[0],soil,mn('MULTIPLY',damp,.70));g.links.new(color,p0.inputs['Base Color']);rough=mn('MINIMUM',.91,mn('ADD',.53,mn('ADD',mn('MULTIPLY',oz,.38),mn('ADD',mn('MULTIPLY',fiber,.13),mn('MULTIPLY',damp,.09)))));g.links.new(rough,p0.inputs['Roughness']);p0.inputs['Specular IOR Level'].default_value=.17
+    fine=no(st(vec,(3.9,3.9,.63)),55.,2.4);micro=no(st(vec,(1.9,1.9,2.5)),120.,2.);relief=mn('ADD',mn('MULTIPLY',ridge,.53),mn('ADD',mn('MULTIPLY',fiber,.27),mn('MULTIPLY',rim,.20)));bu=g.nodes.new('ShaderNodeBump');bu.inputs['Distance'].default_value=.0024;bu.inputs['Strength'].default_value=.79;g.links.new(relief,bu.inputs['Height']);q=g.nodes.new('ShaderNodeBump');q.inputs['Distance'].default_value=.00081;q.inputs['Strength'].default_value=.66;g.links.new(bu.outputs['Normal'],q.inputs['Normal']);g.links.new(mn('ADD',mn('MULTIPLY',fine,.70),mn('MULTIPLY',micro,.30)),q.inputs['Height']);g.links.new(q.outputs['Normal'],p0.inputs['Normal'])
+    # Physical same rolled sheet: aged outer paper, pale fibrous underside,
+    # narrow torn edge. Only actual old face-side roles, not a color pattern.
+    def flake(name,basecol,dry,dist):
+        M,G,P=material(name,basecol,.84);a,mm,sm0,st0,no0,tt,fr=helpers(G);v=fr('bark_rest_position','Vector');lip=fr('peel_lip');ph=fr('peel_phase');day=G.nodes.new('ShaderNodeValue');driver(day.outputs[0],'default_value','d/365+1',VD);age=a('FRACT',a('ADD',ph,day.outputs[0]));col=ramp(G,age,E.PALETTE,'Same original local exposed skin clock',(-300,100));fib=no0(st0(v,(4.3,4.3,.70)),21.,3.);tiny=no0(st0(v,(1.8,1.8,2.8)),100.,2.);col=mm(col,basecol,dry);col=mm(col,a('ADD',.82,a('MULTIPLY',fib,.28)),1.,'MULTIPLY');G.links.new(col,P.inputs['Base Color']);P.inputs['Roughness'].default_value=.87;P.inputs['Specular IOR Level'].default_value=.15;bu=G.nodes.new('ShaderNodeBump');bu.inputs['Distance'].default_value=dist;bu.inputs['Strength'].default_value=.72;G.links.new(a('ADD',a('MULTIPLY',fib,.75),a('MULTIPLY',tiny,.25)),bu.inputs['Height']);G.links.new(bu.outputs['Normal'],P.inputs['Normal']);return M
+    out=flake('Replayed dry old outer physical paper rind',(.143,.099,.057,1),.71,.00094);ins=flake('Replayed pale fibrous real paper underside',(.342,.265,.174,1),.82,.00065);edgeM=flake('Replayed oxidized thin torn edge',(.205,.132,.074,1),.77,.00058)
+    # Assign only original living body users and exact old 48 actual ribbons.
+    from positive_root_chart_from_replayed_e5 import actual_grade
+    grade=actual_grade(expected["terrain"])
+    for o in bpy.context.scene.objects:
+        if o.type!='MESH':continue
+        mats=o.data.materials
+        if old_living in list(mats):
+            aa=o.data.attributes.get('bark_rest_position');assert aa and aa.domain=='POINT';height=o.data.attributes.new('Replayed source actual local grade height','FLOAT','POINT');xyz=np.array([tuple(v.vector)for v in aa.data],dtype='f8');vals=xyz[:,2]-grade(xyz[:,:2])[0];height.data.foreach_set('value',vals.astype('f4'))
+            for i,x in enumerate(mats):
+                if x==old_living:mats[i]=m
+    for i,r0 in enumerate(expected['blueprint']['ribbons']):
+        o=bpy.data.objects[f'Actual loose bark ribbon E {i:03d}'];assert list(o.data.materials)==[old_peel]and len(o.data.polygons)==len(r0['faces'])and all(tuple(x.vertices)==tuple(z)for x,z in zip(o.data.polygons,r0['faces']))
+        o.data.materials[0]=out;o.data.materials.append(ins);o.data.materials.append(edgeM);N=2*40*10
+        for j,poly in enumerate(o.data.polygons):poly.material_index=int(j%2==0)if j<N else 2
+    return dict(actual_two_exact_original_phase_images_retained=True,actual_source_cortex_fields_sha256=H(data),actual_new_material_names=[m.name,out.name,ins.name,edgeM.name],actual_exact_48_physical_paper_face_roles_assigned=True,actual_native_or_art_approval=False)

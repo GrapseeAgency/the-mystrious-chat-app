@@ -1,0 +1,45 @@
+{
+  "scope": "New distinct original full editable native V1 scene reconstruction (not original bytes or final art). After actual full old raw source-coordinate hash success, run exact original source author and old artist specimen, compare all historical original witness fields except file-specific name/hash/size, then independent actual new stock checks all raw source wood keys, exact actual radial conversion against recovered old prior key bytes, seven true compound leaf donors, six physical flowering donors, eight physical fruit mesh donors, all organ native location actions at 55 dates plus source timeline and camera. No original old master overwritten. Existing later original V2/V3.1 and V3/V4 source author stage reconstructions must bind new verified actual scene and exact archive/provenance separately.",
+  "published_exact_source_author": [
+    "author_native_tree.py",
+    "7fa6aea85a77d03c1e3a31a2ee1fb62489fa7381c3a58ddd4e65281a4c747837"
+  ],
+  "original_source_specimen_and_receipt_pins": {
+    "jac": [
+      "cerrado-jacaranda-study/cerrado-jacaranda-study-native-v1.author.json",
+      "91ff4794d69441980a0984891df403bc5738c7ab352b96eb657d7e3a887c284d",
+      "cerrado-jacaranda-study/specimen.json",
+      "03dfda00ed5fc1269b7255455e7bd1b78a3453370a2580f85f0e4a139c2620b3"
+    ],
+    "silk": [
+      "persian-silk-tree/persian-silk-tree-native-v1.author.json",
+      "c065ece8dc5215cfae703eca9badd224e887415637f5acd136326ee9ac2a38cd",
+      "persian-silk-tree/specimen.json",
+      "33ab9d24ab8fcbfc092c5dd90f73427e82f6cca03d02cd85b7dd24c75d473b67"
+    ]
+  },
+  "source_members": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_reauthored_v1_author_metadata_source_v1.py",
+      "bytes": 2514,
+      "sha256": "06a0aa5b613608287165783891b4ed9ac1aa87c8739c80fe0e11f32d8749c867"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_reauthored_v1_native_editable_stock_v1.py",
+      "bytes": 9852,
+      "sha256": "f81d343b2c0eb6c885e8f87617f7861d358b7423111e88be8839b0b342dc5e20"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reauthored_original_scene_guarded_v1.sh",
+      "bytes": 3541,
+      "sha256": "e18ad0e3009290db2ce966d1749a559e7ce01b6f3d774fa697d318bc389901be"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reauthored_original_stock_guarded_v1.sh",
+      "bytes": 3008,
+      "sha256": "20ac32aebeef7c1414ce408cc29e92983c7551dd3f7f70f2f141c59691c168a0"
+    }
+  ],
+  "static_pins_and_AST_pass": true,
+  "native_reconstruction_unrun": true
+}

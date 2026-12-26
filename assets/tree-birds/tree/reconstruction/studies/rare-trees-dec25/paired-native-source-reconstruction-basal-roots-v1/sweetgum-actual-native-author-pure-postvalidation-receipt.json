@@ -1,0 +1,108 @@
+{
+  "actual_native_author_declaration_replayed": true,
+  "actual_native_normal_quit_logged": true,
+  "blender_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "effective_guard": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "exact_clean_equivalent_source_roster_passed": true,
+  "exact_old_output_predicates_replayed": {
+    "first_line": 233,
+    "last_line": 242,
+    "statements": 8
+  },
+  "failed_original_wrapper_source_sha256": "91fe84d58bd52eefd2f5ff593d36ab7ae2807567be5e2e3adc9a8aec1ff0b6e1",
+  "incidental_source_cache_proof": [
+    {
+      "bytes": 47496,
+      "code_objects_equal": true,
+      "exact_recompiled_bytecode_bytes": true,
+      "name": "botanical_geometry.cpython-311.pyc",
+      "sha256": "64a54daf36a1a0e8d8af57b1033cb5012a7e491bdef56b2c55279f0b1e57d11a"
+    },
+    {
+      "bytes": 24398,
+      "code_objects_equal": true,
+      "exact_recompiled_bytecode_bytes": true,
+      "name": "botanical_nodes.cpython-311.pyc",
+      "sha256": "445561a17c5e197b0cd7a90a8e60b8f7002aa328e9e824929e28684204955581"
+    },
+    {
+      "bytes": 6416,
+      "code_objects_equal": true,
+      "exact_recompiled_bytecode_bytes": true,
+      "name": "botanical_presets.cpython-311.pyc",
+      "sha256": "e8223311522a365f3355b456fb1c2ef3cc92d3d564c5448548db08539d8d99f8"
+    },
+    {
+      "bytes": 22803,
+      "code_objects_equal": true,
+      "exact_recompiled_bytecode_bytes": true,
+      "name": "grounded_bark.cpython-311.pyc",
+      "sha256": "33906fc06d855342d8c36d93c9eaf6fb39c0bb38e860862642afcb985a1b89d8"
+    },
+    {
+      "bytes": 29847,
+      "code_objects_equal": true,
+      "exact_recompiled_bytecode_bytes": true,
+      "name": "paired_root_r4_curvilinear_grain.cpython-311.pyc",
+      "sha256": "3029b22137db1e6b18ef56d36244cd829a1cf1cae283cb66fa8e6eeeb7d08d62"
+    },
+    {
+      "bytes": 32894,
+      "code_objects_equal": true,
+      "exact_recompiled_bytecode_bytes": true,
+      "name": "r7_native_bark_stratified_atlas_v2.cpython-311.pyc",
+      "sha256": "a23e5caef571214598c841a539fd0c4ed0ad1af1e4c9fbdf54838066b089bf59"
+    },
+    {
+      "bytes": 14023,
+      "code_objects_equal": true,
+      "exact_recompiled_bytecode_bytes": true,
+      "name": "reconstructed_bark_assembly.cpython-311.pyc",
+      "sha256": "3c406bc003770a56fefe7b0283e7a980d0dce7e003f9f74f386dafc578f07ff9"
+    },
+    {
+      "bytes": 31100,
+      "code_objects_equal": true,
+      "exact_recompiled_bytecode_bytes": true,
+      "name": "reconstructed_source_cache.cpython-311.pyc",
+      "sha256": "caefd54948c8f3adaa60b6c9386be62ca34fd54783445e12b12a1cf2fdae3e06"
+    }
+  ],
+  "mode": "pure-postvalidation",
+  "native_process_return_code": null,
+  "no_native_rerun": true,
+  "original_bounded_native_log_sha256": "971778aa16f979115500faea70fa62603f3112d9b6fcdf73ac5bf3957fb0e21f",
+  "original_expected_source_members_unchanged": true,
+  "original_wrapper_stage_roster_passed": false,
+  "outputs": {
+    "American-Sweetgum-Rooted-Reconstruction-v1.author.json": {
+      "bytes": 17553,
+      "sha256": "5824ebd7a9b159461315838c6d832ed2422782c9577a9d1958a0db13f84bf13f"
+    },
+    "American-Sweetgum-Rooted-Reconstruction-v1.blend": {
+      "bytes": 38852020,
+      "sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8"
+    }
+  },
+  "pure_source_compiler_sha256": "8cdd0a850fb71c7d83e8c8748651f7175ab9af85167ca5c08d0f0acac1ca7d85",
+  "result": "success",
+  "sampled_peak_rss_kib": null,
+  "schema": "anuxeve.sweetgum.reconstructed-basal-roots-v1.native-author-pure-postvalidation",
+  "scope": "Actual native output and exact original source/author predicates replayed; original host wrapper failed strict stage roster due only to exact native CPython sidecars. Native source was not rerun, and original runtime numeric wall/RSS/return-code were not independently persisted. Independent native stock and optics still required.",
+  "source_bark_cache_sha256": "608278db77b4e19b77473f2577f994232822e31ecf044a4c2229ae3256fa7240",
+  "source_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "source_stage_sha256": "90be7489da8dcb5c5b2dd5763491ea86b28f24059553744da936e503ddde91bb",
+  "species": "sweetgum",
+  "wall_s": null
+}

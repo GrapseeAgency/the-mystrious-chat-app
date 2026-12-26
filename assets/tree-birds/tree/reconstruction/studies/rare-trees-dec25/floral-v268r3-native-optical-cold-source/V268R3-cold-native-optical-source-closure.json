@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 3975,
+      "path": "floral-v268r3-native-optical-cold-source/cold_rebuild_exact_source.py",
+      "sha256": "0f9027613343b0e4ef2125a518b8e3d7ad83dd670a2e2e571ece3517ecd504b1"
+    },
+    {
+      "bytes": 8025,
+      "path": "floral-v268r3-native-optical-cold-source/actual-cold-r3-source-rebuild-receipt.json",
+      "sha256": "8da3c73f5824bdde857a9b43bcf1a5761c56443d4253cddfaf2daab476987b94"
+    },
+    {
+      "bytes": 15692,
+      "path": "floral-v268r3-native-optical-cold-source/render_v268r3_native_one_optic.py",
+      "sha256": "955492f8647c9e106acfc3095220ddc2aa8e905578e724b2ec6f57761f57669f"
+    },
+    {
+      "bytes": 12765,
+      "path": "floral-v268r3-native-optical-cold-source/guard_v268r3_one_native_optic.py",
+      "sha256": "841d7ced3bc7c4b89573c728bb32761dce2f466b733e2dab930ac43868c3cf5c"
+    },
+    {
+      "bytes": 6022,
+      "path": "floral-v268r3-native-optical-cold-source/OPTICAL-REVIEW.md",
+      "sha256": "ac4ff14611136f82c58569343f7f875517f8d8481033c5a82c261f9fcb97e504"
+    }
+  ],
+  "scope": "Actual pure 4-stage cold ordinary source rebuild plus bounded future real one-frame native optical source ready; no author/reopen/optical execution in this package, no art claim."
+}
