@@ -1,0 +1,331 @@
+{
+  "actualAll23NewSourceWoodKeyHashesExact": true,
+  "actualBindingSHA256": "09870fa7210e4483d5bfcdda89dff97770cbe7e3224559954521700f088ad8d7",
+  "actualCurrentCompleteSceneInventorySHA256": "06bd4fe432fa2a0a42028a3f7a89a065cd610432cdfb3b9898e0fb50635e0554",
+  "actualCurrentInheritedOrganGraphsMaterialsClockExact": true,
+  "actualNativeArtOpticsPending": true,
+  "actualNativePhysicalRootDateWitnesses": [
+    {
+      "actualComparedChangedLocalSourceRows": 236,
+      "actualCurrentNativeContactPairs": 25,
+      "actualFrame": 106.0,
+      "actualLocalNativeTriangleCount": 1554,
+      "actualNativeFullIndexedTriangleCount": 26120,
+      "actualNativeRootGradeRays": {
+        "root/01": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.05743395537137985,
+          "actualNativeBuriedPointCount": 114,
+          "actualNativeExposedPointCount": 146,
+          "actualNativeLocalTrueSoilMaximumM": 0.09804260730743408,
+          "actualNativeLocalTrueSoilMinimumM": -0.05684541538357735,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/03": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.04364931955933571,
+          "actualNativeBuriedPointCount": 154,
+          "actualNativeExposedPointCount": 106,
+          "actualNativeLocalTrueSoilMaximumM": 0.09350833296775818,
+          "actualNativeLocalTrueSoilMinimumM": -0.07684604078531265,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/04": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.05130955949425697,
+          "actualNativeBuriedPointCount": 127,
+          "actualNativeExposedPointCount": 133,
+          "actualNativeLocalTrueSoilMaximumM": 0.10819496959447861,
+          "actualNativeLocalTrueSoilMinimumM": -0.06409669667482376,
+          "actualNativeOriginalTerrainVertexRays": 284
+        }
+      },
+      "actualNativeWindSourceMaxPositionErrorM": 0.0,
+      "actualNewUnintendedNativeContactCountComparedToOldSource": 0,
+      "actualOriginalOldReferenceContactPairs": 25
+    },
+    {
+      "actualComparedChangedLocalSourceRows": 236,
+      "actualCurrentNativeContactPairs": 12,
+      "actualFrame": 126.0,
+      "actualLocalNativeTriangleCount": 1554,
+      "actualNativeFullIndexedTriangleCount": 31336,
+      "actualNativeRootGradeRays": {
+        "root/01": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.08012871444225311,
+          "actualNativeBuriedPointCount": 116,
+          "actualNativeExposedPointCount": 144,
+          "actualNativeLocalTrueSoilMaximumM": 0.11725758761167526,
+          "actualNativeLocalTrueSoilMinimumM": -0.07418858259916306,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/03": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.04664555937051773,
+          "actualNativeBuriedPointCount": 139,
+          "actualNativeExposedPointCount": 121,
+          "actualNativeLocalTrueSoilMaximumM": 0.11258082836866379,
+          "actualNativeLocalTrueSoilMinimumM": -0.09269879758358002,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/04": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.08168964087963104,
+          "actualNativeBuriedPointCount": 125,
+          "actualNativeExposedPointCount": 135,
+          "actualNativeLocalTrueSoilMaximumM": 0.13087885081768036,
+          "actualNativeLocalTrueSoilMinimumM": -0.08399789035320282,
+          "actualNativeOriginalTerrainVertexRays": 284
+        }
+      },
+      "actualNativeWindSourceMaxPositionErrorM": 0.0,
+      "actualNewUnintendedNativeContactCountComparedToOldSource": 0,
+      "actualOriginalOldReferenceContactPairs": 12
+    },
+    {
+      "actualComparedChangedLocalSourceRows": 236,
+      "actualCurrentNativeContactPairs": 9,
+      "actualFrame": 129.5,
+      "actualLocalNativeTriangleCount": 1554,
+      "actualNativeFullIndexedTriangleCount": 32668,
+      "actualNativeRootGradeRays": {
+        "root/01": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.08439198136329651,
+          "actualNativeBuriedPointCount": 116,
+          "actualNativeExposedPointCount": 144,
+          "actualNativeLocalTrueSoilMaximumM": 0.12060408294200897,
+          "actualNativeLocalTrueSoilMinimumM": -0.07718118280172348,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/03": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.04841867834329605,
+          "actualNativeBuriedPointCount": 136,
+          "actualNativeExposedPointCount": 124,
+          "actualNativeLocalTrueSoilMaximumM": 0.11604757606983185,
+          "actualNativeLocalTrueSoilMinimumM": -0.09538280218839645,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/04": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.08893692493438721,
+          "actualNativeBuriedPointCount": 125,
+          "actualNativeExposedPointCount": 135,
+          "actualNativeLocalTrueSoilMaximumM": 0.1348366141319275,
+          "actualNativeLocalTrueSoilMinimumM": -0.08759696036577225,
+          "actualNativeOriginalTerrainVertexRays": 284
+        }
+      },
+      "actualNativeWindSourceMaxPositionErrorM": 2.3283064365386963e-10,
+      "actualNewUnintendedNativeContactCountComparedToOldSource": 0,
+      "actualOriginalOldReferenceContactPairs": 9
+    },
+    {
+      "actualComparedChangedLocalSourceRows": 708,
+      "actualCurrentNativeContactPairs": 0,
+      "actualFrame": 138.0,
+      "actualLocalNativeTriangleCount": 1554,
+      "actualNativeFullIndexedTriangleCount": 39036,
+      "actualNativeRootGradeRays": {
+        "root/01": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.09653034806251526,
+          "actualNativeBuriedPointCount": 116,
+          "actualNativeExposedPointCount": 144,
+          "actualNativeLocalTrueSoilMaximumM": 0.1284930557012558,
+          "actualNativeLocalTrueSoilMinimumM": -0.08431874215602875,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/03": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.06861574947834015,
+          "actualNativeBuriedPointCount": 134,
+          "actualNativeExposedPointCount": 126,
+          "actualNativeLocalTrueSoilMaximumM": 0.12360259890556335,
+          "actualNativeLocalTrueSoilMinimumM": -0.10118413716554642,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/04": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.11239168047904968,
+          "actualNativeBuriedPointCount": 124,
+          "actualNativeExposedPointCount": 136,
+          "actualNativeLocalTrueSoilMaximumM": 0.1434684842824936,
+          "actualNativeLocalTrueSoilMinimumM": -0.09551297128200531,
+          "actualNativeOriginalTerrainVertexRays": 284
+        }
+      },
+      "actualNativeWindSourceMaxPositionErrorM": 0.0,
+      "actualNewUnintendedNativeContactCountComparedToOldSource": 0,
+      "actualOriginalOldReferenceContactPairs": 0
+    },
+    {
+      "actualComparedChangedLocalSourceRows": 708,
+      "actualCurrentNativeContactPairs": 0,
+      "actualFrame": 148.0,
+      "actualLocalNativeTriangleCount": 1554,
+      "actualNativeFullIndexedTriangleCount": 44290,
+      "actualNativeRootGradeRays": {
+        "root/01": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.11333222687244415,
+          "actualNativeBuriedPointCount": 116,
+          "actualNativeExposedPointCount": 144,
+          "actualNativeLocalTrueSoilMaximumM": 0.13739906251430511,
+          "actualNativeLocalTrueSoilMinimumM": -0.09255333244800568,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/03": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.10418962687253952,
+          "actualNativeBuriedPointCount": 131,
+          "actualNativeExposedPointCount": 129,
+          "actualNativeLocalTrueSoilMaximumM": 0.13328172266483307,
+          "actualNativeLocalTrueSoilMinimumM": -0.10625524818897247,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/04": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.14113572239875793,
+          "actualNativeBuriedPointCount": 119,
+          "actualNativeExposedPointCount": 141,
+          "actualNativeLocalTrueSoilMaximumM": 0.15086156129837036,
+          "actualNativeLocalTrueSoilMinimumM": -0.1048642247915268,
+          "actualNativeOriginalTerrainVertexRays": 284
+        }
+      },
+      "actualNativeWindSourceMaxPositionErrorM": 1.4901161193847656e-08,
+      "actualNewUnintendedNativeContactCountComparedToOldSource": 0,
+      "actualOriginalOldReferenceContactPairs": 0
+    },
+    {
+      "actualComparedChangedLocalSourceRows": 708,
+      "actualCurrentNativeContactPairs": 7,
+      "actualFrame": 282.0,
+      "actualLocalNativeTriangleCount": 1554,
+      "actualNativeFullIndexedTriangleCount": 422048,
+      "actualNativeRootGradeRays": {
+        "root/01": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.18223243951797485,
+          "actualNativeBuriedPointCount": 95,
+          "actualNativeExposedPointCount": 165,
+          "actualNativeLocalTrueSoilMaximumM": 0.18337611854076385,
+          "actualNativeLocalTrueSoilMinimumM": -0.1397901028394699,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/03": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.2852784991264343,
+          "actualNativeBuriedPointCount": 100,
+          "actualNativeExposedPointCount": 160,
+          "actualNativeLocalTrueSoilMaximumM": 0.19695545732975006,
+          "actualNativeLocalTrueSoilMinimumM": -0.14248515665531158,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/04": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.22420734167099,
+          "actualNativeBuriedPointCount": 103,
+          "actualNativeExposedPointCount": 157,
+          "actualNativeLocalTrueSoilMaximumM": 0.2221183031797409,
+          "actualNativeLocalTrueSoilMinimumM": -0.15395329892635345,
+          "actualNativeOriginalTerrainVertexRays": 284
+        }
+      },
+      "actualNativeWindSourceMaxPositionErrorM": 2.842170943040401e-14,
+      "actualNewUnintendedNativeContactCountComparedToOldSource": 0,
+      "actualOriginalOldReferenceContactPairs": 9
+    },
+    {
+      "actualComparedChangedLocalSourceRows": 708,
+      "actualCurrentNativeContactPairs": 7,
+      "actualFrame": 470.0,
+      "actualLocalNativeTriangleCount": 1554,
+      "actualNativeFullIndexedTriangleCount": 422048,
+      "actualNativeRootGradeRays": {
+        "root/01": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.18223243951797485,
+          "actualNativeBuriedPointCount": 95,
+          "actualNativeExposedPointCount": 165,
+          "actualNativeLocalTrueSoilMaximumM": 0.1833604872226715,
+          "actualNativeLocalTrueSoilMinimumM": -0.1397901028394699,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/03": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.2852784991264343,
+          "actualNativeBuriedPointCount": 100,
+          "actualNativeExposedPointCount": 160,
+          "actualNativeLocalTrueSoilMaximumM": 0.19695474207401276,
+          "actualNativeLocalTrueSoilMinimumM": -0.14248515665531158,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/04": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.22420734167099,
+          "actualNativeBuriedPointCount": 103,
+          "actualNativeExposedPointCount": 157,
+          "actualNativeLocalTrueSoilMaximumM": 0.22211991250514984,
+          "actualNativeLocalTrueSoilMinimumM": -0.15395329892635345,
+          "actualNativeOriginalTerrainVertexRays": 284
+        }
+      },
+      "actualNativeWindSourceMaxPositionErrorM": 0.0,
+      "actualNewUnintendedNativeContactCountComparedToOldSource": 0,
+      "actualOriginalOldReferenceContactPairs": 9
+    },
+    {
+      "actualComparedChangedLocalSourceRows": 708,
+      "actualCurrentNativeContactPairs": 7,
+      "actualFrame": 651.0,
+      "actualLocalNativeTriangleCount": 1554,
+      "actualNativeFullIndexedTriangleCount": 422048,
+      "actualNativeRootGradeRays": {
+        "root/01": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.18223243951797485,
+          "actualNativeBuriedPointCount": 95,
+          "actualNativeExposedPointCount": 165,
+          "actualNativeLocalTrueSoilMaximumM": 0.18337862193584442,
+          "actualNativeLocalTrueSoilMinimumM": -0.1397901028394699,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/03": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.2852784991264343,
+          "actualNativeBuriedPointCount": 100,
+          "actualNativeExposedPointCount": 160,
+          "actualNativeLocalTrueSoilMaximumM": 0.19696390628814697,
+          "actualNativeLocalTrueSoilMinimumM": -0.14248515665531158,
+          "actualNativeOriginalTerrainVertexRays": 284
+        },
+        "root/04": {
+          "actualNativeBuriedOriginalTerminalMaximumM": -0.22420734167099,
+          "actualNativeBuriedPointCount": 103,
+          "actualNativeExposedPointCount": 157,
+          "actualNativeLocalTrueSoilMaximumM": 0.2221270054578781,
+          "actualNativeLocalTrueSoilMinimumM": -0.15395329892635345,
+          "actualNativeOriginalTerrainVertexRays": 284
+        }
+      },
+      "actualNativeWindSourceMaxPositionErrorM": 0.0,
+      "actualNewUnintendedNativeContactCountComparedToOldSource": 0,
+      "actualOriginalOldReferenceContactPairs": 9
+    }
+  ],
+  "actualNewStoredShapeHashesByDate": {
+    "1": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+    "106": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c",
+    "111": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+    "117": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+    "129": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c",
+    "132": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325",
+    "138": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d",
+    "148": "1cd63d249395ee5c6c08058fef0362ed6ae910e0f4ef742b4b427566cc7f82b4",
+    "161": "453d8e158eecaa164ad0d7268752f2a9caa3a72eecc45cd391c7df33eff4947c",
+    "169": "a706f1dfcc569f32dd6878ecdc255ea0d1b12aa0c2af9c66fb98b5591215275c",
+    "18": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+    "193": "a69321f05ddc6ebd99421e133ec7a13cd04e548531bf7a49a352fb5ca742c9f6",
+    "226": "bc0a0395c53b224e09379f5974b7f86e8c787b956f1640445c92c80f3f84de4f",
+    "254": "99d4200d452ec0b1a5566c14ce44d161f48a843e82292d4639e11094c70f4f77",
+    "28": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+    "282": "c4845e79d6b52723f16cc73efc8a2d06e22eb69e2e29bb6716ca329ef1b4fb35",
+    "38": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+    "48": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+    "58": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+    "70": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+    "82": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+    "9": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+    "96": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e"
+  },
+  "actualOriginalAllLifeContinuousRootSourceProofSHA256": "11bf714ff31e3f1cbc4cbfdd873281e95eb262c933fd2f446f41692d995e72d8",
+  "actualPriorIndependentWholeNativeStockSHA256": "25742cfb6192134716fa708be34856aa12cdf16d93313878f533c18a76a87e4b",
+  "kind": "Exact independent stock of complete current rooted native source; actual eight-date original-index native windy triangle contacts vs exact old native-derived source and real soil rays, not artistic optics",
+  "nativeLoaded": true,
+  "nativeRendered": false,
+  "processRSSPeakKiB": 690824,
+  "sourceSHA256": "b68fe741ec04ed703690243b77464df1d441dcbc0c5d57e862f81cc538b58145",
+  "sourceUnchanged": true,
+  "wallSeconds": 19.524
+}

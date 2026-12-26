@@ -1,0 +1,40 @@
+{
+  "actualCandidateRestContacts": 0,
+  "actualCandidateWindContacts": 0,
+  "actualConservativeSourcePairCount": 15937,
+  "actualCurrentTrueRootTransitionGroundGradeExtremaM": {
+    "root/00": [
+      -0.14813015220349002,
+      0.15804519963902566
+    ],
+    "root/01": [
+      -0.10847923200069753,
+      0.15373139407376724
+    ],
+    "root/02": [
+      -0.11921443838658166,
+      0.16805230272227206
+    ],
+    "root/03": [
+      -0.08851642012429331,
+      0.15346078520982961
+    ],
+    "root/04": [
+      -0.1167886275596261,
+      0.17324579172505442
+    ],
+    "root/05": [
+      -0.12876264370385934,
+      0.15097063174408767
+    ]
+  },
+  "actualHalfFrameNativeDerivedSourceSampleCount": 17,
+  "actualKeyProofSHA256": "c322dedfb6989f5b3b919aab8dead160062d341d42f406c94062037b9e7b230d",
+  "actualNativeDerivedNewUnintendedContactsOrGradeLoss": [],
+  "actualPriorRestContacts": 0,
+  "actualPriorWindContacts": 0,
+  "interval": [
+    161,
+    169
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "actual_author_receipt_sha256": "20013a921933550d4564c628447c149f49f9432551457c9c1546d4b67a1af57d",
+  "actual_complete_static_source_predicates": {
+    "actual_exact_new_turf_array_sha256": "c6eb07dfa52c63c6bfb08c97713e151c9b3a7d7b2eeb21d6cc8f6033342c2dfd",
+    "actual_native_age_driver_bindings": {
+      "0": {
+        "actual_age_driver_expression": "v",
+        "actual_age_driver_path": "[\"Growth age\"]",
+        "actual_age_driver_socket": "nodes[\"Value\"].outputs[0].default_value",
+        "actual_scene_driver_id_is_original_scene": true,
+        "value_node": "Value"
+      },
+      "1": {
+        "actual_age_driver_expression": "v",
+        "actual_age_driver_path": "[\"Growth age\"]",
+        "actual_age_driver_socket": "nodes[\"Value\"].outputs[0].default_value",
+        "actual_scene_driver_id_is_original_scene": true,
+        "value_node": "Value"
+      }
+    },
+    "actual_native_bark_fields": {
+      "birth": {
+        "bytes": 2120240,
+        "sha256": "dfef96f6d3852e81f87c4c506bec0afe591d7a5b83eb65bfeb030278f560f33f"
+      },
+      "flow": {
+        "bytes": 6360720,
+        "sha256": "6c190a6ac99f71a636c942276012e6415f8bfb74519432ecc4937124ba4c9906"
+      },
+      "rest": {
+        "bytes": 6360720,
+        "sha256": "51cd666c0133bff9765aa6f74dea0b42fff4c57b079e63da05a9e59244e85404"
+      }
+    },
+    "actual_native_curvilinear_chart": {
+      "axial": {
+        "bytes": 2120240,
+        "sha256": "a23ff91a0a7bad90b9870c0878cd7644c8a300f8a6a657b1860c40e081998db2"
+      },
+      "radial": {
+        "bytes": 6360720,
+        "sha256": "e7cb5aee8c7883435720a41106b164494318cb4f3558b458f7f166cac6c0a764"
+      }
+    },
+    "actual_native_grass": {
+      "actual_clock_drivers_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+      "actual_node_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+      "face_sizes_sha256": "745dbbf553a0dd205d09f169e28aca942f44e979885948c740c6a44f5f9a400c",
+      "faces": 111718,
+      "faces_flat_sha256": "a15384a50bb2ffffe0d4ea3e3705a372120ff26114e9cb0df8b4aa086a2f5d9d",
+      "fade_sha256": "c6eb07dfa52c63c6bfb08c97713e151c9b3a7d7b2eeb21d6cc8f6033342c2dfd",
+      "near_sha256": "c84e260ff623a1cfa60b7c15e306b7d8a19ee9b2a374e84e1a7cf17ae3afb270",
+      "origin_sha256": "906f229225c3e4892f246daf32a92ec12e6986fd980175944546091c4499b90b",
+      "roles_sha256": "66a1e033bc1b9e79894c371c86c3887732022cc39c3850ca7f75b1d4627c93e3",
+      "smooth_sha256": "5b97d52589a0f8af6731567aa40c019b8786783082f8d2b97abfa1f9d480278d",
+      "vertices": 193040,
+      "vertices_sha256": "91b1a786630842e3d7b33764196fc4c797b70b074a17e41a8fc6188340282604"
+    },
+    "actual_native_key_hashes": [
+      "44963a919e46ac9abd786909240befd9067c5d2b10f8c2476804c5e36acc8ca3",
+      "55fa4a277fea4ce808b585332c2bb7e504204de5264dd709fe3fd8e851313600",
+      "5d1a8c4f6ea6fd1af0b5ac4f5f0204a4d50ea5a8610a8c186bd426cfb10a3a71",
+      "49dec2d24555e9561392d0124b38bfdf9782b63620e52b7ee7446f23b2b2d6cc",
+      "a2737e30bfda9d58ddf0d7b97fe392a50d21a188754a537b1812dbbcbbd8f7d7",
+      "362213719d8d3570b62600efe1851fe99eadd38d4f4441ef4dc2cdae1188822d",
+      "c723fff6d444be7a7ad08df7c1023592eac9fb9fc36ff45189b215c33c6abd34",
+      "a03ad8f698d45b99fc2101115391dda57fed6c16529f30f6bd07c69a136bf1f4",
+      "e85671b1291c9c716336995bdbd553e3275f35a196c634ea29cd212a0041ab21",
+      "54e30164d353460daf7af684f3b8ed35bbabacc6c283779bd05f18f5b5728c26",
+      "a10e2f31cce08401ad28f3524f10d8794caf3ce69d5e87eed3681650ae46ef46",
+      "f4b1419c85d6346eb4618f2c81a9d26bf65025214ba5c9a8f7de371f2ffec74a",
+      "b1f4bc9cf6419f38fe3ce4ef13f01f75f5e93f6dd56646cf1cf7177e70c63135",
+      "54f038553a91233cf4e5e3a1c241a2858762042df81c1de6ddcbd1cd2bbdab7d",
+      "9853ced5fcea2cd533126251d9e430dd9a733d89ec97c93e7b249a70b10206c1",
+      "709ac74f745d227f4fc61955c171eb778f3033db9f40244befdfe05a64022e2e",
+      "3ea4ba2c23e423718e93e3b5609087b8bb931be2488a9c4f35f922799b895062",
+      "2645da4bdbea30c5dfe222a88d31b736ae2f649510ea5c8549283ab335a5fd65",
+      "1403485ceabf2870dd869e999f5b7e9770176501736578714522ceb8aebb1f40",
+      "51cd666c0133bff9765aa6f74dea0b42fff4c57b079e63da05a9e59244e85404"
+    ],
+    "actual_native_material_graphs": {
+      "0": {
+        "actual_native_chart_image_references": 3,
+        "graph": "404eb1a9a392d5d2a8ac53dc15bc6a52636aa196042e53c0f81815adefeaa86b"
+      },
+      "1": {
+        "actual_native_chart_image_references": 3,
+        "graph": "3cf659d75d1c1fd928dc07df9b231fb5733d206784094d126f7fbe66833120bc"
+      },
+      "2": {
+        "graph": "0bd9ae2a7dc58b9cd50958ce8ee17f3477d636ba90c835a4954a9eeccaae7ace"
+      },
+      "3": {
+        "graph": "f1fa8f2eb521b6e1607489b4864f656c48b02c28140423fe6c074efe0b6ceb94"
+      }
+    },
+    "actual_native_source_atlas_proof_sha256": "ec480b70bcb6197c09ec4b621d8e574ebfa557691a50e42729eb58e3f55929b8",
+    "actual_native_turf_source_proof_sha256": "1ac475d1f34d704a3744dbd4c164fc67ec0660c03bfab78d0853aee5ada5f97c",
+    "actual_new_packed_atlas": {
+      "actual_image": "Living scaly furrow relief | ginkgo",
+      "actual_native_packed_pixels_sha256": "f9d31bd26bdcc09d9f26eb9e6633f2004bf046c13036e04360a91d6a65b93d51",
+      "map_bytes": 1505761,
+      "packed_file_sha256": "30e00b45c360f5db723aa2d4870a3398132d44b7becae341d8f61f8ffcaf52df"
+    },
+    "actual_original_source_state": {
+      "native_mesh_topology": [
+        "8eb8b8398020acd15bcb5dc9f69fabe1f9092612f355d2bb96f929921683fb19",
+        "e66a2e784ef98194fc96d49ad78bbb4926cf71f3b2a165e35e90f80a7f2e5e02",
+        "446f09947cc6c8614ee29ed073f0e88d48c508d195d9c961c04fc36434f061ab",
+        "75e570cd4eeecc075cde2e1ea8db0f1a1942f7b672ba71d28523f2aa8c2a5265"
+      ],
+      "old_meadow_fixed": {
+        "driver_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+        "hide_render": false,
+        "material_slots": [
+          "Young meadow blade 0",
+          "Young meadow blade 1",
+          "Young meadow blade 2",
+          "Young meadow blade 3",
+          "Young meadow blade 4"
+        ],
+        "modifier_ids": [
+          [
+            "Rooted fine meadow | curved true blade tufts",
+            "NODES",
+            "Rooted fine meadow | curved true blade tufts"
+          ]
+        ],
+        "native_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+        "parent": null,
+        "transform": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      "old_note_sha256": "96a112e8b20430e14b698c6413e86aed0b5081527c6a38974bd13ee9ae25aa65",
+      "original_basis_coords_sha256": "44963a919e46ac9abd786909240befd9067c5d2b10f8c2476804c5e36acc8ca3",
+      "protected_scene": "01360c6d884bba80d9d261e4fe44d0bd15ac41c07a36347291c73768b2a9f8e8"
+    },
+    "actual_prior_packed_atlas": {
+      "actual_image": "Living longitudinal bark | ginkgo",
+      "actual_native_packed_pixels_sha256": "4a553227894ad3edfd38badab6ef695b2e1973a3793702581f4d656009a656a6",
+      "map_bytes": 1296173,
+      "packed_file_sha256": "cb13f4195a705e8196eaca70b032e482c4d7860ad5f72ec88fc8da60a94bcd75"
+    },
+    "actual_source_atlas_pixel_sha256": "f9d31bd26bdcc09d9f26eb9e6633f2004bf046c13036e04360a91d6a65b93d51",
+    "actual_true_crest_source_proof_sha256": "ba73eb579d358e19367b6de5bd42206f4c0277c9c72b422900527b1ac1788c47"
+  },
+  "actual_exact_original_native_script_sha256": "d9f5f113195b20db4390ccd9a5af35d073fed6624bdb71b7dac639d8154f62c1",
+  "actual_master_sha256": "e12159e49b774217998cb56d07e97854e1c00d7b5f6e2c6f649c5de4b31da783",
+  "actual_original_source_manifest_sha256": "de2bfb6e858e1f885935d424d7048b6c21041df8999072b6d5973e7469c0af0a",
+  "actual_source_unchanged": true,
+  "schema": "anuxeve.rare-tree.r10C-actual-static-native-stock-part.v1",
+  "scope": "Independent actual native static source, original exact physical atlas stock regeneration and exact root/turf source replay, all original static actual predicates. Original eleven evaluated dates and actual root/age samples remain a separate composable native slot.",
+  "species": "ginkgo"
+}

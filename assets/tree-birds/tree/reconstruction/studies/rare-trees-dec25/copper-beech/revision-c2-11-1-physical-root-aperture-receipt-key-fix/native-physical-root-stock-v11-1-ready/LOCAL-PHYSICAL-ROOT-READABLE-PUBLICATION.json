@@ -1,0 +1,25 @@
+{
+  "binaryAndPrivateLogExcluded": true,
+  "files": {
+    "compressed-portable-v1/Copper-Beech-Cambial-Rootplate-C2-11-1-Physical-Root-Aperture-Receipt-Key-Fix.compression-only.json": {
+      "bytes": 744,
+      "sha256": "4a783e826d002e7a189e32aa83eb5bb42707b098c9572cb664123f582d99e1cf"
+    },
+    "deliver/Copper-Beech-Cambial-Rootplate-C2-11-1-Physical-Root-Aperture-Receipt-Key-Fix.author.json": {
+      "bytes": 1188406,
+      "sha256": "e499b27b93993b975e21e7f08dc7c9f8fad7cf3dd0890c41989d2ab6b66cac0e"
+    },
+    "native-physical-root-stock-v11-1-ready/NATIVE-PHYSICAL-ROOT-PINS.json": {
+      "bytes": 2099,
+      "sha256": "09870fa7210e4483d5bfcdda89dff97770cbe7e3224559954521700f088ad8d7"
+    },
+    "sanitized-v1/Copper-Beech-Cambial-Rootplate-C2-11-1-Physical-Root-Aperture-Receipt-Key-Fix.metadata-only.json": {
+      "bytes": 754,
+      "sha256": "a08c33eb6bf770228855abcec4b75696b243eee94d82797f6931dab851abfbd7"
+    }
+  },
+  "localCompactSHA256": "b68fe741ec04ed703690243b77464df1d441dcbc0c5d57e862f81cc538b58145",
+  "privateOriginalNativeSHA256": "fc57eaee2a7b0b51fc8090c2c1b2b41563659523df18f32fab4576999dc19d3e",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-11-1-physical-root-aperture-receipt-key-fix/",
+  "sourceManifestSHA256": "81d0902721ec434be784979069abfdb233cf79f884d577287c8ea017377dc550"
+}

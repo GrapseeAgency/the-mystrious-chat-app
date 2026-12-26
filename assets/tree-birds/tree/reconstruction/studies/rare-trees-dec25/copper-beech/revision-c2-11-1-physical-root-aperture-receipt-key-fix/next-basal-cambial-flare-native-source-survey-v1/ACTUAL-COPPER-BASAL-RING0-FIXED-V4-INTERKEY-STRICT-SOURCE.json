@@ -1,0 +1,21 @@
+{
+  "actualActualOriginalStemRing0BuriedSinkerAndRootShaftsExact": true,
+  "actualChangedOriginalSourceVertices": 1256,
+  "actualCompleteAllImpactedHalfFrameSourceIntervalsPass": false,
+  "actualFullSourceKeyProofSHA256": "c322dedfb6989f5b3b919aab8dead160062d341d42f406c94062037b9e7b230d",
+  "actualOriginalWindControlReferenceKeysAllExact": true,
+  "actualSourceIntervalWitnesses": [
+    {
+      "actualBadFrameCount": 1,
+      "actualHalfFrameNativeDerivedSourceSampleCount": 21,
+      "file": "BASAL-V4-RING0-FIXED-SOURCE-INTERVAL-138-148.json",
+      "interval": [
+        138,
+        148
+      ],
+      "sha256": "124fa973a4885a1d19a8c8645e413080dcf3f5d9515c1f1ca57ab19e255d4922"
+    }
+  ],
+  "kind": "Actual stock-derived V4 integrated basal body/root shape candidate half-frame source proof, no actual native or optic",
+  "nativeStarted": false
+}

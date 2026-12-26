@@ -1,0 +1,113 @@
+{
+  "actualCandidateRestContacts": 354,
+  "actualCandidateWindContacts": 354,
+  "actualConservativeSourcePairCount": 22369,
+  "actualCurrentTrueRootTransitionGroundGradeExtremaM": {
+    "root/00": [
+      -0.13982754978758252,
+      0.15197573072543355
+    ],
+    "root/01": [
+      -0.10261408610416249,
+      0.14795609902910667
+    ],
+    "root/02": [
+      -0.11319008379741143,
+      0.16016667523328917
+    ],
+    "root/03": [
+      -0.08469604426481991,
+      0.14593088191877024
+    ],
+    "root/04": [
+      -0.110937566397309,
+      0.16478904912865627
+    ],
+    "root/05": [
+      -0.12130197938675334,
+      0.14498120823699417
+    ]
+  },
+  "actualHalfFrameNativeDerivedSourceSampleCount": 27,
+  "actualKeyProofSHA256": "c322dedfb6989f5b3b919aab8dead160062d341d42f406c94062037b9e7b230d",
+  "actualNativeDerivedNewUnintendedContactsOrGradeLoss": [
+    {
+      "actualNewUnintendedRestPairs": [
+        [
+          13300,
+          21935
+        ]
+      ],
+      "actualNewUnintendedWindPairs": [
+        [
+          13300,
+          21935
+        ]
+      ],
+      "actualTrueOriginalMixedSoilGradeLostRootAxes": [],
+      "frame": 150.5
+    },
+    {
+      "actualNewUnintendedRestPairs": [
+        [
+          13257,
+          21977
+        ]
+      ],
+      "actualNewUnintendedWindPairs": [
+        [
+          13257,
+          21977
+        ]
+      ],
+      "actualTrueOriginalMixedSoilGradeLostRootAxes": [],
+      "frame": 152.5
+    },
+    {
+      "actualNewUnintendedRestPairs": [
+        [
+          13302,
+          21977
+        ]
+      ],
+      "actualNewUnintendedWindPairs": [
+        [
+          13302,
+          21977
+        ]
+      ],
+      "actualTrueOriginalMixedSoilGradeLostRootAxes": [],
+      "frame": 154.0
+    },
+    {
+      "actualNewUnintendedRestPairs": [
+        [
+          13257,
+          21978
+        ],
+        [
+          13257,
+          21980
+        ]
+      ],
+      "actualNewUnintendedWindPairs": [
+        [
+          13257,
+          21978
+        ],
+        [
+          13257,
+          21980
+        ]
+      ],
+      "actualTrueOriginalMixedSoilGradeLostRootAxes": [],
+      "frame": 157.0
+    }
+  ],
+  "actualPriorRestContacts": 359,
+  "actualPriorWindContacts": 359,
+  "interval": [
+    148,
+    161
+  ]
+}

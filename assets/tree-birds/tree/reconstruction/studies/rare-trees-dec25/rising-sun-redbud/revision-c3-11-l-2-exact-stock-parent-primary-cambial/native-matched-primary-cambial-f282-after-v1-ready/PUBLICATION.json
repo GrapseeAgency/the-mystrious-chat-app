@@ -1,0 +1,22 @@
+{
+  "files": {
+    "native-matched-primary-cambial-f282-after-v1-ready/EXECUTION-PINS.json": {
+      "bytes": 260,
+      "sha256": "dd2d854546f6a2863a8bdac023c057e24e5f7dc024c3bab49951a10fa6b52021"
+    },
+    "native-matched-primary-cambial-f282-after-v1-ready/SCOPE.json": {
+      "bytes": 9458,
+      "sha256": "f7c903c488d1783ac2f88816d085596689f3e7388b93f81dcefa9b1427f0d4bc"
+    },
+    "native-matched-primary-cambial-f282-after-v1-ready/probe_matched_primary_cambial_f282_after.py": {
+      "bytes": 9207,
+      "sha256": "8fd712b3d84a334bcdeadcdc1ac53da859f26e3f312791aefc83d995432aced0"
+    },
+    "native-matched-primary-cambial-f282-after-v1-ready/run_matched_primary_cambial_f282_after.py": {
+      "bytes": 6574,
+      "sha256": "8aedeba7b5ebbc20f667370bbdc66f83075d8955da632b44c2d23a5418239b06"
+    }
+  },
+  "kind": "True same-camera native after readiness only; future actual C311L2 independent stock mandatory, old actual proof preserved. No worker native or acceptance.",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-11-l-2-exact-stock-parent-primary-cambial/"
+}

@@ -1,0 +1,421 @@
+{
+  "actual_all_13_days_after_quantized_native_graph_input": [
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008613967220298946,
+        "chromatic_neighbor_difference_p95": 0.0415341854095459,
+        "chromatic_neighbor_difference_p99": 0.0935095027089119,
+        "large_neighbor_jump_fraction": 0.014774978652521947,
+        "metric_local_fiber_luminance_residual_std": 0.006355060643791108,
+        "saturation_p50": 0.6274230480194092,
+        "saturation_p95": 0.7976306080818176
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.00472488347440958,
+        "chromatic_neighbor_difference_p95": 0.02422058768570423,
+        "chromatic_neighbor_difference_p99": 0.049256302416324615,
+        "large_neighbor_jump_fraction": 0.0009632655121501853,
+        "metric_local_fiber_luminance_residual_std": 0.003529805470259202,
+        "saturation_p50": 0.4322231113910675,
+        "saturation_p95": 0.6811928153038025
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.0057433173060417175,
+        "chromatic_neighbor_difference_p95": 0.03011460229754448,
+        "chromatic_neighbor_difference_p99": 0.06313067674636841,
+        "large_neighbor_jump_fraction": 0.004447215994413901,
+        "metric_local_fiber_luminance_residual_std": 0.004659685933169613,
+        "saturation_p50": 0.49675291776657104,
+        "saturation_p95": 0.7410063147544861
+      },
+      "day": 0.2848434030193172
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008674063719809055,
+        "chromatic_neighbor_difference_p95": 0.04062359407544136,
+        "chromatic_neighbor_difference_p99": 0.09353066980838776,
+        "large_neighbor_jump_fraction": 0.014688747460386231,
+        "metric_local_fiber_luminance_residual_std": 0.006105297693394854,
+        "saturation_p50": 0.6097317934036255,
+        "saturation_p95": 0.7917667031288147
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004632577765733004,
+        "chromatic_neighbor_difference_p95": 0.023312166333198547,
+        "chromatic_neighbor_difference_p99": 0.0473007969558239,
+        "large_neighbor_jump_fraction": 0.0003869887647066247,
+        "metric_local_fiber_luminance_residual_std": 0.0032827456441763747,
+        "saturation_p50": 0.4203881621360779,
+        "saturation_p95": 0.672368586063385
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.005686038173735142,
+        "chromatic_neighbor_difference_p95": 0.02909148670732975,
+        "chromatic_neighbor_difference_p99": 0.06074276193976402,
+        "large_neighbor_jump_fraction": 0.0036784964645211224,
+        "metric_local_fiber_luminance_residual_std": 0.00433641261176027,
+        "saturation_p50": 0.47928011417388916,
+        "saturation_p95": 0.7353395819664001
+      },
+      "day": 0.0
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008241509203799069,
+        "chromatic_neighbor_difference_p95": 0.04100729897618294,
+        "chromatic_neighbor_difference_p99": 0.09138700366020203,
+        "large_neighbor_jump_fraction": 0.014093541914668977,
+        "metric_local_fiber_luminance_residual_std": 0.00619598074225501,
+        "saturation_p50": 0.6257756352424622,
+        "saturation_p95": 0.7907477617263794
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004696802236139774,
+        "chromatic_neighbor_difference_p95": 0.023788239806890488,
+        "chromatic_neighbor_difference_p99": 0.04822380840778351,
+        "large_neighbor_jump_fraction": 0.0005300063516634207,
+        "metric_local_fiber_luminance_residual_std": 0.003341969645937122,
+        "saturation_p50": 0.43059247732162476,
+        "saturation_p95": 0.6951960325241089
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.005751542281359434,
+        "chromatic_neighbor_difference_p95": 0.02970832586288452,
+        "chromatic_neighbor_difference_p99": 0.06101496145129204,
+        "large_neighbor_jump_fraction": 0.0037615728569445556,
+        "metric_local_fiber_luminance_residual_std": 0.004421800517049238,
+        "saturation_p50": 0.48735636472702026,
+        "saturation_p95": 0.7583684921264648
+      },
+      "day": 0.08333333333333333
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008316854364238679,
+        "chromatic_neighbor_difference_p95": 0.04095621779561043,
+        "chromatic_neighbor_difference_p99": 0.09365404397249222,
+        "large_neighbor_jump_fraction": 0.014220785503064362,
+        "metric_local_fiber_luminance_residual_std": 0.006351079709278705,
+        "saturation_p50": 0.6180907487869263,
+        "saturation_p95": 0.7885305285453796
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004597035236656666,
+        "chromatic_neighbor_difference_p95": 0.02318422868847847,
+        "chromatic_neighbor_difference_p99": 0.0468733012676239,
+        "large_neighbor_jump_fraction": 0.0005016131542528804,
+        "metric_local_fiber_luminance_residual_std": 0.0033286246185209403,
+        "saturation_p50": 0.41396790742874146,
+        "saturation_p95": 0.6708714962005615
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.005627474747598171,
+        "chromatic_neighbor_difference_p95": 0.02867225930094719,
+        "chromatic_neighbor_difference_p99": 0.060594592243433,
+        "large_neighbor_jump_fraction": 0.0038204624515738245,
+        "metric_local_fiber_luminance_residual_std": 0.004414106779060979,
+        "saturation_p50": 0.4757770001888275,
+        "saturation_p95": 0.73404860496521
+      },
+      "day": 0.16666666666666666
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008531339699402452,
+        "chromatic_neighbor_difference_p95": 0.04161044955253601,
+        "chromatic_neighbor_difference_p99": 0.09350626915693283,
+        "large_neighbor_jump_fraction": 0.01452364627544346,
+        "metric_local_fiber_luminance_residual_std": 0.006192520639153128,
+        "saturation_p50": 0.6281532645225525,
+        "saturation_p95": 0.7951020002365112
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004705408588051796,
+        "chromatic_neighbor_difference_p95": 0.02415637858211994,
+        "chromatic_neighbor_difference_p99": 0.049042414873838425,
+        "large_neighbor_jump_fraction": 0.0007992159271115074,
+        "metric_local_fiber_luminance_residual_std": 0.0034469285811468556,
+        "saturation_p50": 0.42972955107688904,
+        "saturation_p95": 0.6812970638275146
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.005727146286517382,
+        "chromatic_neighbor_difference_p95": 0.029798250645399094,
+        "chromatic_neighbor_difference_p99": 0.0626956969499588,
+        "large_neighbor_jump_fraction": 0.004367294401702751,
+        "metric_local_fiber_luminance_residual_std": 0.004549409193917161,
+        "saturation_p50": 0.48736339807510376,
+        "saturation_p95": 0.7441444396972656
+      },
+      "day": 0.25
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008261117618530989,
+        "chromatic_neighbor_difference_p95": 0.04150686040520668,
+        "chromatic_neighbor_difference_p99": 0.09343520551919937,
+        "large_neighbor_jump_fraction": 0.014545729873429435,
+        "metric_local_fiber_luminance_residual_std": 0.006409218796043978,
+        "saturation_p50": 0.6366656422615051,
+        "saturation_p95": 0.7968026995658875
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004676532931625843,
+        "chromatic_neighbor_difference_p95": 0.023974204435944557,
+        "chromatic_neighbor_difference_p99": 0.04774489626288414,
+        "large_neighbor_jump_fraction": 0.0006709207388120286,
+        "metric_local_fiber_luminance_residual_std": 0.003432630938916712,
+        "saturation_p50": 0.4302615523338318,
+        "saturation_p95": 0.6915665864944458
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.005690643563866615,
+        "chromatic_neighbor_difference_p95": 0.029333947226405144,
+        "chromatic_neighbor_difference_p99": 0.06092730164527893,
+        "large_neighbor_jump_fraction": 0.003533375677756138,
+        "metric_local_fiber_luminance_residual_std": 0.00453253681208063,
+        "saturation_p50": 0.49205511808395386,
+        "saturation_p95": 0.7462003231048584
+      },
+      "day": 0.3333333333333333
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008234816486947238,
+        "chromatic_neighbor_difference_p95": 0.04120854288339615,
+        "chromatic_neighbor_difference_p99": 0.09267263114452362,
+        "large_neighbor_jump_fraction": 0.014640373864797903,
+        "metric_local_fiber_luminance_residual_std": 0.0065752825753149415,
+        "saturation_p50": 0.6388083696365356,
+        "saturation_p95": 0.7964534163475037
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004729514941573143,
+        "chromatic_neighbor_difference_p95": 0.023880572989583015,
+        "chromatic_neighbor_difference_p99": 0.04869157820940018,
+        "large_neighbor_jump_fraction": 0.0007319135332494857,
+        "metric_local_fiber_luminance_residual_std": 0.003483459315769735,
+        "saturation_p50": 0.43310022354125977,
+        "saturation_p95": 0.6944586634635925
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.005748286843299866,
+        "chromatic_neighbor_difference_p95": 0.029579130932688713,
+        "chromatic_neighbor_difference_p99": 0.06024662405252457,
+        "large_neighbor_jump_fraction": 0.003719508860780792,
+        "metric_local_fiber_luminance_residual_std": 0.004645381684185802,
+        "saturation_p50": 0.491527795791626,
+        "saturation_p95": 0.7489001750946045
+      },
+      "day": 0.4166666666666667
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008765771053731441,
+        "chromatic_neighbor_difference_p95": 0.04170453920960426,
+        "chromatic_neighbor_difference_p99": 0.09448754787445068,
+        "large_neighbor_jump_fraction": 0.014875932243314979,
+        "metric_local_fiber_luminance_residual_std": 0.00646566635717979,
+        "saturation_p50": 0.626952052116394,
+        "saturation_p95": 0.7956083416938782
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004713632166385651,
+        "chromatic_neighbor_difference_p95": 0.023926278576254845,
+        "chromatic_neighbor_difference_p99": 0.04938841238617897,
+        "large_neighbor_jump_fraction": 0.0012703326841456593,
+        "metric_local_fiber_luminance_residual_std": 0.0035730534970090143,
+        "saturation_p50": 0.4222433567047119,
+        "saturation_p95": 0.6877565979957581
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.0057368651032447815,
+        "chromatic_neighbor_difference_p95": 0.02935473620891571,
+        "chromatic_neighbor_difference_p99": 0.06267479807138443,
+        "large_neighbor_jump_fraction": 0.004558685584247875,
+        "metric_local_fiber_luminance_residual_std": 0.004720598884634316,
+        "saturation_p50": 0.4824128746986389,
+        "saturation_p95": 0.7473636865615845
+      },
+      "day": 0.5
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008650769013911486,
+        "chromatic_neighbor_difference_p95": 0.0414523221552372,
+        "chromatic_neighbor_difference_p99": 0.09337229281663895,
+        "large_neighbor_jump_fraction": 0.014262849499228125,
+        "metric_local_fiber_luminance_residual_std": 0.006490647970772759,
+        "saturation_p50": 0.6180490255355835,
+        "saturation_p95": 0.7930564284324646
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004692155867815018,
+        "chromatic_neighbor_difference_p95": 0.02398245967924595,
+        "chromatic_neighbor_difference_p99": 0.048237334936857224,
+        "large_neighbor_jump_fraction": 0.0008696731206858113,
+        "metric_local_fiber_luminance_residual_std": 0.003455917801243155,
+        "saturation_p50": 0.41990339756011963,
+        "saturation_p95": 0.674262285232544
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.005698788911104202,
+        "chromatic_neighbor_difference_p95": 0.029526837170124054,
+        "chromatic_neighbor_difference_p99": 0.06240876391530037,
+        "large_neighbor_jump_fraction": 0.004231638014074613,
+        "metric_local_fiber_luminance_residual_std": 0.004532582111821136,
+        "saturation_p50": 0.47650617361068726,
+        "saturation_p95": 0.7430784702301025
+      },
+      "day": 0.5833333333333334
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008511105552315712,
+        "chromatic_neighbor_difference_p95": 0.041815098375082016,
+        "chromatic_neighbor_difference_p99": 0.09456388652324677,
+        "large_neighbor_jump_fraction": 0.015194567014255488,
+        "metric_local_fiber_luminance_residual_std": 0.006526454605724277,
+        "saturation_p50": 0.610751748085022,
+        "saturation_p95": 0.7935476899147034
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004674007184803486,
+        "chromatic_neighbor_difference_p95": 0.024029245600104332,
+        "chromatic_neighbor_difference_p99": 0.04852839559316635,
+        "large_neighbor_jump_fraction": 0.00040802076278850644,
+        "metric_local_fiber_luminance_residual_std": 0.0034238712224732883,
+        "saturation_p50": 0.4204592704772949,
+        "saturation_p95": 0.6777244806289673
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.0056998999789357185,
+        "chromatic_neighbor_difference_p95": 0.02937307395040989,
+        "chromatic_neighbor_difference_p99": 0.06151697412133217,
+        "large_neighbor_jump_fraction": 0.003557562475550302,
+        "metric_local_fiber_luminance_residual_std": 0.004479685025598932,
+        "saturation_p50": 0.48209822177886963,
+        "saturation_p95": 0.7354649901390076
+      },
+      "day": 0.6666666666666666
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008377449703402817,
+        "chromatic_neighbor_difference_p95": 0.04075802490115166,
+        "chromatic_neighbor_difference_p99": 0.09214656800031662,
+        "large_neighbor_jump_fraction": 0.01422288870287255,
+        "metric_local_fiber_luminance_residual_std": 0.006156225237336176,
+        "saturation_p50": 0.6231861710548401,
+        "saturation_p95": 0.7926470041275024
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004672571085393429,
+        "chromatic_neighbor_difference_p95": 0.024088237434625626,
+        "chromatic_neighbor_difference_p99": 0.049286577850580215,
+        "large_neighbor_jump_fraction": 0.000544728750320738,
+        "metric_local_fiber_luminance_residual_std": 0.0034142519324547507,
+        "saturation_p50": 0.4154207110404968,
+        "saturation_p95": 0.6836187243461609
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.005722729954868555,
+        "chromatic_neighbor_difference_p95": 0.029401041567325592,
+        "chromatic_neighbor_difference_p99": 0.06093206629157066,
+        "large_neighbor_jump_fraction": 0.003624864869412324,
+        "metric_local_fiber_luminance_residual_std": 0.004428520741080782,
+        "saturation_p50": 0.47120827436447144,
+        "saturation_p95": 0.7383514642715454
+      },
+      "day": 0.75
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008450964232906699,
+        "chromatic_neighbor_difference_p95": 0.04089958220720291,
+        "chromatic_neighbor_difference_p99": 0.0918005108833313,
+        "large_neighbor_jump_fraction": 0.013967349926177687,
+        "metric_local_fiber_luminance_residual_std": 0.006136654314594185,
+        "saturation_p50": 0.6102807521820068,
+        "saturation_p95": 0.7922430634498596
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004634753800928593,
+        "chromatic_neighbor_difference_p95": 0.023614145815372467,
+        "chromatic_neighbor_difference_p99": 0.04814367741346359,
+        "large_neighbor_jump_fraction": 0.00046060075799321087,
+        "metric_local_fiber_luminance_residual_std": 0.0033661571100943033,
+        "saturation_p50": 0.4169104993343353,
+        "saturation_p95": 0.6814790368080139
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.005675379186868668,
+        "chromatic_neighbor_difference_p95": 0.02905999682843685,
+        "chromatic_neighbor_difference_p99": 0.0607437826693058,
+        "large_neighbor_jump_fraction": 0.003282043300677651,
+        "metric_local_fiber_luminance_residual_std": 0.004415876686437277,
+        "saturation_p50": 0.47112855315208435,
+        "saturation_p95": 0.7421613931655884
+      },
+      "day": 0.8333333333333334
+    },
+    {
+      "E7": {
+        "chromatic_neighbor_difference_p50": 0.0008286022348329425,
+        "chromatic_neighbor_difference_p95": 0.04051477462053299,
+        "chromatic_neighbor_difference_p99": 0.09232567995786667,
+        "large_neighbor_jump_fraction": 0.013782268343057126,
+        "metric_local_fiber_luminance_residual_std": 0.005889724828872484,
+        "saturation_p50": 0.6114425659179688,
+        "saturation_p95": 0.7950706481933594
+      },
+      "E8": {
+        "chromatic_neighbor_difference_p50": 0.004641915671527386,
+        "chromatic_neighbor_difference_p95": 0.02321803756058216,
+        "chromatic_neighbor_difference_p99": 0.04861445724964142,
+        "large_neighbor_jump_fraction": 0.000924356315698704,
+        "metric_local_fiber_luminance_residual_std": 0.0033561811097988226,
+        "saturation_p50": 0.4149801433086395,
+        "saturation_p95": 0.6792309284210205
+      },
+      "E9": {
+        "chromatic_neighbor_difference_p50": 0.005707781761884689,
+        "chromatic_neighbor_difference_p95": 0.029257655143737793,
+        "chromatic_neighbor_difference_p99": 0.061124537140131,
+        "large_neighbor_jump_fraction": 0.004045504831049959,
+        "metric_local_fiber_luminance_residual_std": 0.004401623651911938,
+        "saturation_p50": 0.4715867340564728,
+        "saturation_p95": 0.7427172660827637
+      },
+      "day": 0.9166666666666666
+    }
+  ],
+  "actual_exact_calibration_percentiles": [
+    -0.06678649246692657,
+    0.0668527629971502
+  ],
+  "actual_full_atlas_dims": [
+    3072,
+    768
+  ],
+  "actual_native_or_artistically_accepted": false,
+  "actual_no_distinct_exposure_clock_or_pigment_map": true,
+  "actual_quantized_fiber_graph_input_hash": "0b77938c1e12f4c6c0162c22a167f41353b5a9709e1da6ca91d8ca1a34c9bd22",
+  "actual_same_original_phase_and_weather_source_sha256": "2ff445ea36add7768cedd734aa46ace136e664a8ffa1cb898f13cbc2d8999c1b",
+  "actual_source_quantized_metrics_ratios": [
+    1.2693407080806836,
+    0.6599336757767253,
+    1.317353835570967,
+    0.003894478906361985
+  ],
+  "local_source_cache": {
+    "bytes": 2359296,
+    "name": "true-oxide-cortex-fiber-u8.raw",
+    "sha256": "0b77938c1e12f4c6c0162c22a167f41353b5a9709e1da6ca91d8ca1a34c9bd22"
+  },
+  "scope": "Native-ready exact complete calibrated real cortex highpass fibre bytes; lower 620 model checks with exact u8, preserved full old E8 weather maps age/phase, no visual or native acceptance.",
+  "source_E8_actual_f261_native_archive_sha256": "18efe8729a80c34f853f1d6ff373f3454b91e270a50061aaa4d73435e35afb09",
+  "source_E8_actual_native_sha256": "99016f3cc54c7b8895e6fc1c5913015174a3d515136b4320c4a91febd3d2b378",
+  "source_exact_E9_model_recipe_proof_sha256": "3c5fbd949c7a90079ffa18b94d5119cff3cacc696c4d268840818c6f23a37962"
+}

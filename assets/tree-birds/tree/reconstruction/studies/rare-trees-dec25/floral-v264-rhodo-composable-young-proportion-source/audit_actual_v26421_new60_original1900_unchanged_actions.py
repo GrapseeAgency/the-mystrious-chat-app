@@ -1,0 +1,28 @@
+"""Future actual root new20 fixed physical young leaf actor source:
+raw original1900 actions remain exact after same old-clock addition;
+new60 actual actions captured as raw semantics independently.
+No native execution or source edit."""
+import argparse,json,os,resource,sys,hashlib
+from pathlib import Path
+D=Path(__file__).resolve().parent;R=D.parent;S=R/'rhododendron-arboreum';SPEC=S.name;sys.path.insert(0,str(D))
+from read_actual_native_action_semantics_scoped import action_semantics,need,sha
+PY='8cdd0a850fb71c7d83e8c8748651f7175ab9af85167ca5c08d0f0acac1ca7d85';BASE=D/'v264-fast-exact-native-action-semantics-proof.json';BASEPIN='c13acb53dd98487947d7581ad8e8534122dc33c26a968e96829f96024ac8c048';LOW=S/'native-v26411-actual-original-target-action-delta.json';LOWPIN='e5e7d0f3ef75be571c05c942a91f35bfeb85dffc73a7fb1afad8d8dd72e90ffc';OTHER=S/'native-v26412-actual-only-other164-target-action-delta.json';OTHERPIN='b8f2f9b2e32eb24405b5cd4008dbb7cd0489930204aa376260940cc7304db4f5';STEM='native-v26421-fullslots-native-new20-all319-oldclock';NAME='Rhododendron-Arboreum-26421-All319-Evergreen-Old-Clock.blend';STOCK='bc0e035c2a329d42f8bad5a4bacc40dae58f6d93f16cbbfeb412d7dcba6ab7c6';CLEAN='4514701837fe1d864aec0f02a9b785bdf2f0420df97e9a6780adc55f50d942ac'
+def dig(x):return hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def main():
+ p=argparse.ArgumentParser()
+ for k in ('input','sha256','author','author-sha256','output'):p.add_argument('--'+k,required=True)
+ a=p.parse_args();src=Path(a.input).absolute();ar=Path(a.author).absolute();out=Path(a.output).absolute();need(sha(Path(sys.executable))==PY and len(os.sched_getaffinity(0))==1 and 'bpy'not in sys.modules and src==S/(STEM+'-author')/NAME and ar==src.with_name('native-source-receipt.json') and out==S/'native-v26421-actual-original1900-plus-new60-action-proof.json' and not out.exists()and not out.is_symlink()and sha(ar)==a.author_sha256 and sha(BASE)==BASEPIN and sha(LOW)==LOWPIN and sha(OTHER)==OTHERPIN,'exact root actual old-clock new20 native local source and prior action custody required')
+ resource.setrlimit(resource.RLIMIT_AS,(768*1024**2,768*1024**2));resource.setrlimit(resource.RLIMIT_CPU,(145,145));resource.setrlimit(resource.RLIMIT_CORE,(0,0));resource.setrlimit(resource.RLIMIT_FSIZE,(16*1024**2,16*1024**2))
+ base=json.loads(BASE.read_text());low=json.loads(LOW.read_text());other=json.loads(OTHER.read_text());auth=json.loads(ar.read_text());q=auth['actual_new_20_native_source_scope'];need(auth['species']==SPEC and auth['sha256']==a.sha256 and auth['actual_prior_original299_local_clean_sha256']==CLEAN and auth['actual_prior_original299_stock_sha256']==STOCK and auth['actual_prior_original299_raw_action_delta_sha256']==OTHERPIN and auth['actual_original_clock_unretimed'] and q['actual_new_fixed_genuine_pair_count']==20 and q['actual_exact_new_fixed_leaf_native_actor_count']==60 and q['actual_previous_source_original_static_ids_exact'],'actual prior root author only genuine new20 original physical source provenance differs')
+ old={r['action']:dict(semantic_sha256=r['actual_old_native_source_semantic_sha256'],curves=r['curves'],keys=r['old_keys'])for r in base['actual_native_original_exact_action_semantic_ledger']}
+ for v in low['actual_changed_exact_target_actions']:
+  k=v['action'];need(old[k]['semantic_sha256']==v['prior_sha256']and old[k]['curves']==v['actual_original_curve_count']and old[k]['keys']==v['actual_old_key_count'],'actual old135 exact native action history differs');old[k].update(semantic_sha256=v['actual_new_sha256'],keys=v['actual_new_key_count'])
+ for v in other['actual_newly_changed_action_receipts']:
+  k=v['action'];need(old[k]['semantic_sha256']==v['actual_prior_sha256']and old[k]['curves']==v['actual_original_curve_count']and old[k]['keys']==v['actual_prior_key_count'],'actual preceding original other164 exact native action history differs');old[k].update(semantic_sha256=v['actual_new_sha256'],keys=v['actual_new_key_count'])
+ cur,meta=action_semantics(src,a.sha256);need(len(old)==1900 and len(cur)==1960 and set(old)<set(cur),'actual root old1900 plus exactly new60 action IDs differs')
+ for k,v in old.items():
+  z=cur[k];need(all(z[w]==v[w]for w in ('semantic_sha256','curves','keys')),'actual original existing native action semantic source altered by new20 addition '+k)
+ new=sorted(set(cur)-set(old));need(len(new)==60 and len(q['actual_new_native_fixed_actor_names'])==60 and sha(ar)==a.author_sha256 and sha(LOW)==LOWPIN and sha(OTHER)==OTHERPIN and sha(BASE)==BASEPIN,'actual exact old1900/new60 action source evidence incomplete')
+ rec=dict(species=SPEC,scope='Actual post-new20 old-clock native saved-source raw actions: all1900 previous action IDs and semantic channels unchanged including earlier physical leaf retention; exactly60 new actual action IDs and their full raw semantics independent. New source native actor membership still independent readback; no dense clock/optic claim.',actual_original_1900_native_actions_exact=True,actual_original_1900_native_semantic_ledger_sha256=dig(sorted(old.items())),actual_previous_low135_action_proof_sha256=LOWPIN,actual_previous_other164_action_proof_sha256=OTHERPIN,actual_new_60_native_action_names=new,actual_new_60_native_action_semantic_ledger={n:cur[n]for n in new},actual_new_60_genuine_actor_names=q['actual_new_native_fixed_actor_names'],actual_native_author_receipt_sha256=a.author_sha256,actual_all_original_native_source_clock_unchanged=True,**meta,local_only=True,remote_readback_verified=False)
+ out.write_text(json.dumps(rec,indent=2,sort_keys=True)+'\n');print('SEALED_ORIGINAL1900_PLUS_NEW60_ACTUAL_ACTIONS '+sha(out)+' '+str(out.stat().st_size))
+if __name__=='__main__':main()

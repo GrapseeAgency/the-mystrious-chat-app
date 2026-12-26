@@ -1,0 +1,95 @@
+{
+  "existing_source_dependencies": [
+    {
+      "bytes": 5777,
+      "path": "floral-v266-actual-petal-pigment-microanatomy-source/petal_tissue_fields.py",
+      "sha256": "37999de180c3341ce9bbd5c43c18ed3e7d1b5c114ef9179a8c315b1f44c4afe8"
+    },
+    {
+      "bytes": 8713,
+      "path": "floral-v266-actual-petal-pigment-microanatomy-source/audit_actual_raw_native_petal_tissue.py",
+      "sha256": "edbb25be15bf94b4e0ba841eed6c6c919a9c1296d4bb930b5324b11d16300776"
+    },
+    {
+      "bytes": 5570,
+      "path": "floral-v266-actual-petal-pigment-microanatomy-source/native_exact_original_petal_field_scope.py",
+      "sha256": "5b5691057726166698de7673c28be1af186f085016d1b1c1577e64049cab6379"
+    }
+  ],
+  "scope": "Species-specific true calyx geometry source from exact previous actual raw native mesh/fold data, preserving original calyx seats and finite shell topology. Read-only pure calibration proven, native application and independent visuals pending.",
+  "source_files": [
+    {
+      "bytes": 3913,
+      "path": "floral-v267-true-scale-floral-calyx-source/audit_actual_raw_calyx_scale_source.py",
+      "sha256": "c2aa075f13ad3e97fa6fe1d9375d61988182b871146fcc3d8540510cd6f0c587"
+    },
+    {
+      "bytes": 5928,
+      "path": "floral-v267-true-scale-floral-calyx-source/native_actual_true_scale_calyx_patch.py",
+      "sha256": "b4e1263e6f06b24fb494869c8610118beaf77242a15c5f7f50e9ad23f716205d"
+    },
+    {
+      "bytes": 5493,
+      "path": "floral-v267-true-scale-floral-calyx-source/true_scale_calyx_geometry.py",
+      "sha256": "d1352c251b32baf88cdcf774dc60587059bce369ffe7e05a5c2d3432018c2a1f"
+    },
+    {
+      "bytes": 450570,
+      "path": "floral-v267-true-scale-floral-calyx-source/v267-actual-native-camellia-japonica-calyx-source-proof.json",
+      "sha256": "c990ace6a2f65b9f973718c234125eea67fd2dac9bf4ccd1891f60f83e9fe989"
+    },
+    {
+      "bytes": 487060,
+      "path": "floral-v267-true-scale-floral-calyx-source/v267-actual-native-rhododendron-arboreum-calyx-source-proof.json",
+      "sha256": "56abdcd25c282f18dfcbbfc5017eed9e43ba785b6c6fcfff4e2fa869bb87f647"
+    }
+  ],
+  "species_actual_size_correction": [
+    {
+      "actual_changed_native_calyx_points": 2240,
+      "actual_corrected_true_species_scale_range_m": [
+        0.003430616464517872,
+        0.004288244420691295
+      ],
+      "actual_native_previous_shape_count": 32,
+      "actual_primary_botany": {
+        "description": "Outer four small low rounded bracteoles/sepals distinct from five inner persistent broad sepals. Preserve finite two-sided original shell and rooted basal seat.",
+        "inner_five_scale_m": [
+          0.01,
+          0.02
+        ],
+        "outer_four_scale_m": [
+          0.002,
+          0.005
+        ],
+        "url": "https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200014034"
+      },
+      "source_original_actual_geometry_size_range_m": [
+        0.013892443833435162,
+        0.013892444433526822
+      ],
+      "species": "camellia-japonica"
+    },
+    {
+      "actual_changed_native_calyx_points": 760,
+      "actual_corrected_true_species_scale_range_m": [
+        0.0012976904095309437,
+        0.001824470464767224
+      ],
+      "actual_native_previous_shape_count": 760,
+      "actual_primary_botany": {
+        "description": "Five minute triangular calyx lobes; correct actual original radial tip, preserve true base and reproductive seat.",
+        "species_scale_m": [
+          0.001,
+          0.002
+        ],
+        "url": "https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200016337"
+      },
+      "source_original_actual_geometry_size_range_m": [
+        0.003221454694928999,
+        0.004018548427227808
+      ],
+      "species": "rhododendron-arboreum"
+    }
+  ]
+}

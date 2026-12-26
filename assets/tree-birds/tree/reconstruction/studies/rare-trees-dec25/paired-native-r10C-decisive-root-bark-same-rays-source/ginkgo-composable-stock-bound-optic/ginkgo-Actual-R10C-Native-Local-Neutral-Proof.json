@@ -1,0 +1,26 @@
+{
+  "actual_full_decoded_sha256": "869a77df292ad6086ce18aad7442dd49c943fe19bc5d0ced420d895177578497",
+  "actual_independent_stock_source_sha256": "a86e7b8a58b867f66eeba2d9a6f9c4b20c4045882fa870e8550e0854b9ca8a4d",
+  "actual_master": {
+    "decoded_bytes": 233492584,
+    "encoded_bytes": 74970201,
+    "encoded_sha": "e12159e49b774217998cb56d07e97854e1c00d7b5f6e2c6f649c5de4b31da783",
+    "frames": 300,
+    "readback_sha": "a86e7b8a58b867f66eeba2d9a6f9c4b20c4045882fa870e8550e0854b9ca8a4d",
+    "vertices": 530060
+  },
+  "exact_factory_ui_relative_neutral": [
+    {
+      "bytes": 1090,
+      "exact_relative_neutral": true,
+      "field": "dir[1090]",
+      "field_offset": 171624,
+      "sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+      "structure": "FileSelectParams"
+    }
+  ],
+  "host_prefix_hits": 0,
+  "schema": "anuxeve.rare-tree.r10C-root-crest-weathered-bark-actual-native-neutral-identity.v1",
+  "scope": "Exact full decoded actual local R10C source, neutral metadata, independent native root crest and weathered bark stock readback. No rewrite, transfer or optics.",
+  "species": "ginkgo"
+}

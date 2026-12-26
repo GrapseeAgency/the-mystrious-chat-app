@@ -1,0 +1,203 @@
+{
+  "actual_native_root_patch": {
+    "actualAllOriginalMaterialsVerified": 22,
+    "actualAllOriginalMeshDataAndSourceAttributesVerified": 156,
+    "actualAllOriginalNativeWoodSourceShapeKeysReadbackExact": true,
+    "actualAllOriginalNodeGraphsIntact": 28,
+    "actualAllOriginalObjectsAndCameraTransformsVerified": 243,
+    "actualAllOutsideOriginalRootSourceVerticesExact": 220564,
+    "actualCurrentExpectedPhysicalRootNativeInventorySHA256": "06bd4fe432fa2a0a42028a3f7a89a065cd610432cdfb3b9898e0fb50635e0554",
+    "actualExactCurrentParentIndependentNativeStockSHA256": "25742cfb6192134716fa708be34856aa12cdf16d93313878f533c18a76a87e4b",
+    "actualFullSourcePhysicalRootContinuousRestWindProofSHA256": "11bf714ff31e3f1cbc4cbfdd873281e95eb262c933fd2f446f41692d995e72d8",
+    "actualNativePhysicalTriangleAndRootGradeActualEvaluationStillPending": true,
+    "actualOldNewSourceShapePoseReadback": [
+      {
+        "actualChangedOriginalLocalVertexCount": 0,
+        "actualNewNativeShapeKeySHA256": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+        "actualOriginalSourceFrame": 1,
+        "actualOriginalSourceShapeKeySHA256": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 0,
+        "actualNewNativeShapeKeySHA256": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+        "actualOriginalSourceFrame": 9,
+        "actualOriginalSourceShapeKeySHA256": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 0,
+        "actualNewNativeShapeKeySHA256": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+        "actualOriginalSourceFrame": 18,
+        "actualOriginalSourceShapeKeySHA256": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 0,
+        "actualNewNativeShapeKeySHA256": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+        "actualOriginalSourceFrame": 28,
+        "actualOriginalSourceShapeKeySHA256": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 0,
+        "actualNewNativeShapeKeySHA256": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+        "actualOriginalSourceFrame": 38,
+        "actualOriginalSourceShapeKeySHA256": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 0,
+        "actualNewNativeShapeKeySHA256": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+        "actualOriginalSourceFrame": 48,
+        "actualOriginalSourceShapeKeySHA256": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 0,
+        "actualNewNativeShapeKeySHA256": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+        "actualOriginalSourceFrame": 58,
+        "actualOriginalSourceShapeKeySHA256": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 0,
+        "actualNewNativeShapeKeySHA256": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+        "actualOriginalSourceFrame": 70,
+        "actualOriginalSourceShapeKeySHA256": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 0,
+        "actualNewNativeShapeKeySHA256": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+        "actualOriginalSourceFrame": 82,
+        "actualOriginalSourceShapeKeySHA256": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 0,
+        "actualNewNativeShapeKeySHA256": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+        "actualOriginalSourceFrame": 96,
+        "actualOriginalSourceShapeKeySHA256": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 236,
+        "actualNewNativeShapeKeySHA256": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c",
+        "actualOriginalSourceFrame": 106,
+        "actualOriginalSourceShapeKeySHA256": "628166f2f41a58d4864a9c8714557736e85964099a89c50d01f91f22d67d54a4",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 236,
+        "actualNewNativeShapeKeySHA256": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+        "actualOriginalSourceFrame": 111,
+        "actualOriginalSourceShapeKeySHA256": "25d74d88be0051931c2ef7680c096e2cda14a04110c18b42d84b43ddf9864e55",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 236,
+        "actualNewNativeShapeKeySHA256": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+        "actualOriginalSourceFrame": 117,
+        "actualOriginalSourceShapeKeySHA256": "cc75cd32d79056bab6076358aa6ee1aeeb420c7064f68aa114bed0f81b4a8e8c",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 236,
+        "actualNewNativeShapeKeySHA256": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c",
+        "actualOriginalSourceFrame": 129,
+        "actualOriginalSourceShapeKeySHA256": "41c8a0454b3212038ae8d48a9acaf1c32b369f254f64dd37cc4162c82bda8474",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 236,
+        "actualNewNativeShapeKeySHA256": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325",
+        "actualOriginalSourceFrame": 132,
+        "actualOriginalSourceShapeKeySHA256": "ef81db951fc1286ae83441bbeed9e4f29545ed83f0ba8d9ee37262eb01a661d1",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 708,
+        "actualNewNativeShapeKeySHA256": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d",
+        "actualOriginalSourceFrame": 138,
+        "actualOriginalSourceShapeKeySHA256": "99ece0c22075d1a2d7be81b25439ef5b9bfd88f3b3c3d8b75685ce4928a64af4",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 708,
+        "actualNewNativeShapeKeySHA256": "1cd63d249395ee5c6c08058fef0362ed6ae910e0f4ef742b4b427566cc7f82b4",
+        "actualOriginalSourceFrame": 148,
+        "actualOriginalSourceShapeKeySHA256": "e2e3118367fa75786a61349ea90e9fab1658d9dcb483dedee30f3e7d4e25e449",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 708,
+        "actualNewNativeShapeKeySHA256": "453d8e158eecaa164ad0d7268752f2a9caa3a72eecc45cd391c7df33eff4947c",
+        "actualOriginalSourceFrame": 161,
+        "actualOriginalSourceShapeKeySHA256": "f54cce137a9e5d2b73761fe36e0566f108b2ae565742012f47ff89a0b99703a5",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 708,
+        "actualNewNativeShapeKeySHA256": "a706f1dfcc569f32dd6878ecdc255ea0d1b12aa0c2af9c66fb98b5591215275c",
+        "actualOriginalSourceFrame": 169,
+        "actualOriginalSourceShapeKeySHA256": "4a93d1a81bbfd834b894d0770cdc229ccacae96df75b2c642e1b64361774396e",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 708,
+        "actualNewNativeShapeKeySHA256": "a69321f05ddc6ebd99421e133ec7a13cd04e548531bf7a49a352fb5ca742c9f6",
+        "actualOriginalSourceFrame": 193,
+        "actualOriginalSourceShapeKeySHA256": "e2d5d6436552d23d4e1474ac228f7d9e0b616ee2d28316e2e21aed79128942c2",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 708,
+        "actualNewNativeShapeKeySHA256": "bc0a0395c53b224e09379f5974b7f86e8c787b956f1640445c92c80f3f84de4f",
+        "actualOriginalSourceFrame": 226,
+        "actualOriginalSourceShapeKeySHA256": "f26a95511278f9ad14049f3329e8715625db5ca2d6d47b95d572e7addf92ae83",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 708,
+        "actualNewNativeShapeKeySHA256": "99d4200d452ec0b1a5566c14ce44d161f48a843e82292d4639e11094c70f4f77",
+        "actualOriginalSourceFrame": 254,
+        "actualOriginalSourceShapeKeySHA256": "b720e78e85b7640b5206941ae731fdc9435d61a85439a89703f33de6ea3752f7",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      },
+      {
+        "actualChangedOriginalLocalVertexCount": 708,
+        "actualNewNativeShapeKeySHA256": "c4845e79d6b52723f16cc73efc8a2d06e22eb69e2e29bb6716ca329ef1b4fb35",
+        "actualOriginalSourceFrame": 282,
+        "actualOriginalSourceShapeKeySHA256": "39e3ba96a1112a4d0a957279e3cc80fed15e91b581876d043ebb804fbb2dbcda",
+        "actualOutsideOriginalLocalRootCoordinatesByteExact": 220564
+      }
+    ],
+    "actualOriginalAllOtherSourceGraphAndObjectFieldsExact": true,
+    "actualOriginalRealSoilSourceSHA256": "3845335b016dd01e0aeef48670ff278ca9a95146629a506d7fc66cee6abadfc2",
+    "actualOriginalRootSourceVertexScope": 708,
+    "actualOriginalSourceDatesAndTopologyPreserved": true,
+    "actualOriginalSourceInventorySHA256": "06bd4fe432fa2a0a42028a3f7a89a065cd610432cdfb3b9898e0fb50635e0554",
+    "actualOriginalWorldCameraClockExact": true,
+    "actualSourceChangedActualVertexPoseRows": 6844,
+    "actualThreeOriginalRootSourceAxes": [
+      "root/01",
+      "root/03",
+      "root/04"
+    ],
+    "actualUnchangedParentNativeSourceInventorySHA256": "50a1df910ffd6be0cac57f03ef9ab1235d1104e1c5da12a3205c9cf73d59941d"
+  },
+  "beauty_frames": 0,
+  "native_scene": {
+    "bytes": 67382257,
+    "remote_readback_verified": false,
+    "sha256": "fc57eaee2a7b0b51fc8090c2c1b2b41563659523df18f32fab4576999dc19d3e"
+  },
+  "original_full_author_receipt": {
+    "bytes": 1188406,
+    "sha256": "e499b27b93993b975e21e7f08dc7c9f8fad7cf3dd0890c41989d2ab6b66cac0e"
+  },
+  "peak_rss_kib": 620968,
+  "runtime_seconds": 10.65,
+  "scope": "Compact factual receipt for actual C2.11.1 Blender author; full original source receipt and native master remain local. Independent native stock separately passed; artwork pending."
+}

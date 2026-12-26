@@ -1,0 +1,57 @@
+{
+  "actualCandidateRestContacts": 402,
+  "actualCandidateWindContacts": 402,
+  "actualConservativeSourcePairCount": 16218,
+  "actualCurrentTrueRootTransitionGroundGradeExtremaM": {
+    "root/00": [
+      -0.1255007746236434,
+      0.14123798157251927
+    ],
+    "root/01": [
+      -0.09255060666428122,
+      0.13740235953144686
+    ],
+    "root/02": [
+      -0.10244578355761555,
+      0.14672134542393045
+    ],
+    "root/03": [
+      -0.07791563493272426,
+      0.1332821868511932
+    ],
+    "root/04": [
+      -0.10105436042893642,
+      0.15086018708047222
+    ],
+    "root/05": [
+      -0.10836771540756819,
+      0.1345085430609371
+    ]
+  },
+  "actualHalfFrameNativeDerivedSourceSampleCount": 21,
+  "actualKeyProofSHA256": "c322dedfb6989f5b3b919aab8dead160062d341d42f406c94062037b9e7b230d",
+  "actualNativeDerivedNewUnintendedContactsOrGradeLoss": [
+    {
+      "actualNewUnintendedRestPairs": [
+        [
+          13259,
+          21976
+        ]
+      ],
+      "actualNewUnintendedWindPairs": [
+        [
+          13259,
+          21976
+        ]
+      ],
+      "actualTrueOriginalMixedSoilGradeLostRootAxes": [],
+      "frame": 145.5
+    }
+  ],
+  "actualPriorRestContacts": 402,
+  "actualPriorWindContacts": 402,
+  "interval": [
+    138,
+    148
+  ]
+}

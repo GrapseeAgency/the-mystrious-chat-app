@@ -1,0 +1,38 @@
+{
+  "author_receipt_sha256": "20013a921933550d4564c628447c149f49f9432551457c9c1546d4b67a1af57d",
+  "composable_native_wrapper_sha256": "1d606ad36ef6d5241f6e7f6095c1fcd3be8316510897e6386279199a232234d0",
+  "edition": "native-v5.2r10C-rooted-weathered-bark-convergence",
+  "guards": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "master_sha256": "e12159e49b774217998cb56d07e97854e1c00d7b5f6e2c6f649c5de4b31da783",
+  "mode": "reopen",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 34.64,
+  "outputs": {
+    "Native-R10C-Static-Readback.json": {
+      "bytes": 8267,
+      "sha256": "9a488fd3a0a1295426dae5ab8e21b18119efb8886b8f3458acf7bbc803ea6398"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 847384,
+  "phase": "static",
+  "prior_native_readback_sha256": "9a8debe33ad0daae3cd3c5d1a4472377ca4b27db150b5730dc5210ab556f8821",
+  "prior_native_sha256": "e5f148749e4965b301138e363dc61b759d91033e8cd4eb98b0facd204c063b36",
+  "result": "success",
+  "runtime_guard_sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40",
+  "schema": "anuxeve.rare-tree.r10C-rooted-weathered-bark-composable-stock-v2",
+  "scope": "Actual independent static native source and all original expensive atlas and turf source replay, exact fields/material/root shape keys. No lifecycle evaluation claimed for this part.",
+  "source_manifest_sha256": "de2bfb6e858e1f885935d424d7048b6c21041df8999072b6d5973e7469c0af0a",
+  "species": "ginkgo"
+}

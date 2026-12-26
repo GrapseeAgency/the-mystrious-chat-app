@@ -1,0 +1,18 @@
+{
+  "actual_distinct_full_44_actual_raw_material_slot_pure_source_sha256": "53ac8c4f8f31f0d75a0b7fe8a98e76d4fb600e12e90a91a9a5b656e15a11e701",
+  "actual_error": "actual true new20 prior pure source donor proof differs",
+  "actual_failed_author_script_sha256": "f3abc9694ba2d9656d58cd4cc614adfcec08d2b6fbcec9be1d23915a5cb35498",
+  "actual_last_stage": "v2642_exact_prior_raw_native_body_new_twenty_true_organ_source_prepared",
+  "actual_native_not_yet_saved_or_optically_verified": true,
+  "actual_original_native_no_author_output_saved": true,
+  "actual_previous_guarded_author_source_sha256": "77665d2e2eb202dcf52aef1590edaf4cbd9e6d29e3a155744387519a541c2b77",
+  "actual_previous_native_clean_source_sha256": "4514701837fe1d864aec0f02a9b785bdf2f0420df97e9a6780adc55f50d942ac",
+  "actual_private_bounded_log_bytes": 4195,
+  "actual_private_bounded_log_sha256": "3c1725697bc70adbc61f4127e6ce80495ef128bab7d76e20c00dcbf697a8fbc9",
+  "actual_specific_cause": "Prior pure AST used expression material() calls only (43), actual original raw native source includes additionally assigned soil at material index36 (44 total). All seven later nonleaf ground slots shift. Actual new20 exact pure source geometry and all used leaf material indices already same, and full actual original raw native material slots exactly independently validated.",
+  "local_only": true,
+  "original_attempt_not_retried": true,
+  "remote_readback_verified": false,
+  "scope": "Actual distinct native new20 author failed before save at strict previous pure material index roster equality. Native original source and failed bounded log intact. No actual new native geometry/physical source acceptance or save. Root observed native process nonzero.",
+  "species": "rhododendron-arboreum"
+}
