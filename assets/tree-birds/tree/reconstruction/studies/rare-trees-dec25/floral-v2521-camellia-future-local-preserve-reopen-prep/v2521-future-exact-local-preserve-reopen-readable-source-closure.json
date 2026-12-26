@@ -1,0 +1,20 @@
+{
+  "scope": "Future exact actual V2521 successful native material author UI-only neutralization and full independent native stock, exact prior V249 cumulative actual stock and source/author/neutral hashes required. Original exact reviewed native guard and complete prior physical verification. No native or binary transfer executed.",
+  "source_files": [
+    {
+      "path": "guard_v2521_camellia_exact_local_reopen.py",
+      "bytes": 7282,
+      "sha256": "09a7c3792b994c12d7902a3d1cb09ff43ea32c43ccf45be5250a730e0a4c86eb"
+    },
+    {
+      "path": "neutralize_actual_v2521_local.py",
+      "bytes": 6622,
+      "sha256": "2253e6c5ca83b3ea616ff3a3b6355722e43a8d2d2e3a244f6ce42164c02f0ad3"
+    },
+    {
+      "path": "v2521_actual_local_custody.py",
+      "bytes": 9806,
+      "sha256": "842d517e930bacd23f4104f7455e7db049bb05caf61e63726f8fe1b3723e24f7"
+    }
+  ]
+}

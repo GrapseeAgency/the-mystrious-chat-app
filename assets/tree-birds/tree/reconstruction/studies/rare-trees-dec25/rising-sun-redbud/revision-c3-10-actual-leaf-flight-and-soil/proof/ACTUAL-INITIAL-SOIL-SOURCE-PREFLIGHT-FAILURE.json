@@ -1,0 +1,9 @@
+{
+  "actualCornerAndFaceOffsetByteEquality": true,
+  "actualInitialIncorrectCopiedGradeVertexMismatchCount": 2548,
+  "actualInitialMaximumSourceMismatchZMetres": 0.30896258,
+  "cause": "The existing Redbud native habitat build uses its far ridge width 35 while its legacy analytically settled ground helper uses 31. First draft used the legacy helper width, not unchanged actual native habitat source. Correct source sampler to exact habitat build width 35; do not adjust actual terrain geometry or any old source.",
+  "kind": "Actual pure source preflight held before new author/native work",
+  "nativeStarted": false,
+  "sourceOriginalTerrainVertexCount": 14743
+}

@@ -1,0 +1,194 @@
+{
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 3948,
+      "sha256": "9bc33fb876758f63644ae1507036985b0ffe3d554ef23975fe2404e3ddd2cd48"
+    },
+    "README-C3-10-ACTUAL-LEAF-FLIGHT-AND-SOIL.md": {
+      "bytes": 5020,
+      "sha256": "5e12d8f7d2d0e4683d82c31edc63ff2bb4b4cf931e1b9b9cc2a6a6fc1364fbaa"
+    },
+    "SOURCE-CHECKPOINT-C3-10.json": {
+      "bytes": 8333,
+      "sha256": "b59c0a45708fa12cf0171cc812593fb2eb14c95ac0ca9365f3d0c6758b3bd80a"
+    },
+    "proof/ACTUAL-INITIAL-SOIL-SOURCE-PREFLIGHT-FAILURE.json": {
+      "bytes": 666,
+      "sha256": "5c8cd7cae40ffa83e933f77bae54c4f487f2a47a66201e0faf0708724bda3bd2"
+    },
+    "proof/export_verified_leaf_contact_profiles.py": {
+      "bytes": 7283,
+      "sha256": "374acac0bb6141515d3d2c8c9d256feb646b13d42728e71e0119da304d7f529c"
+    },
+    "proof/prove_actual_redbud_leaf_mass_contact.py": {
+      "bytes": 7607,
+      "sha256": "8784a73571d493819afd206842b62e6d57e2963ad11ed13d8d97d10f6a95280f"
+    },
+    "proof/read_actual_redbud_native_leaf_soil_geometry.py": {
+      "bytes": 7445,
+      "sha256": "dca438dfdbb61850a94fac59468515097cb6f09079b2aff362efbe442a613c62"
+    },
+    "src/ACTUAL-REDBUD-LEAF-FLIGHT-CONTACT-EXPECTATIONS.json": {
+      "bytes": 583696,
+      "sha256": "4c166646a1bf778df4f02f2f69bb4391949a5f2d9f597ea842302f893b3814b3"
+    },
+    "src/DISTAL-HOST-SEAT-POLICY.json": {
+      "bytes": 13255,
+      "sha256": "ec315d12cb7f0d386d1a55913b7b6c3b4f0ef267b2a52867a5fcd132fce42650"
+    },
+    "src/DISTAL-HOST-STATION-EXPECTATIONS.json": {
+      "bytes": 55578,
+      "sha256": "244f6ba2dc2404d7072b5d953ee2f17c6c0fba27b7db6b60faa8e11372b29f08"
+    },
+    "src/ROOT-PLATE-COLLAR-CONTINUITY-POLICY.json": {
+      "bytes": 7059,
+      "sha256": "315e28d31fd5777da899ea0d70e66d31fa926ae316380924b5bf366ea1d5fb9e"
+    },
+    "src/VERIFIED-REDBUD-LEAF-CONTACT-PROFILES.json": {
+      "bytes": 29962,
+      "sha256": "a3a6777e81814cc7186e795ec7134f5c2b0931b3436bc325f809926a3eb10057"
+    },
+    "src/apical_growth.py": {
+      "bytes": 6442,
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    "src/bark_age_fields.py": {
+      "bytes": 2732,
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    "src/bark_axis_texture.py": {
+      "bytes": 1602,
+      "sha256": "d49c0289bcf18cf558f98eb17f4775601f9d47989f2edca3d977f0f4a99414a9"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 8623,
+      "sha256": "5dd80ae543cc932199742aef33dbd0d592a8c9f2fee4af8617113b0e3687ebf9"
+    },
+    "src/build_species.py": {
+      "bytes": 65504,
+      "sha256": "7b0cbae37177e733be8f2b95f1a02d8801b393d183a38fe752a13f774d00705e"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 31758,
+      "sha256": "78ee28a7f3f4419933693d9e919f396cf5277a9d5473ec297ee340f162684b38"
+    },
+    "src/cultivar_leaf_pigment.py": {
+      "bytes": 1072,
+      "sha256": "f5b251ecc3e5f4b5148630bf058ae1e70fce5af86e98c44d3b457c6542d4409c"
+    },
+    "src/fast_exact_author.py": {
+      "bytes": 3490,
+      "sha256": "c5bdfc93307da20bb4d9f58ae9fafe0670a00fd7ed59b3e4c2a2b6893d0feea3"
+    },
+    "src/fruit_node_continuity.py": {
+      "bytes": 2561,
+      "sha256": "9a7527136735c84751e52e8446cdff1c58e4d990760b7ddf89e06653ab522c5c"
+    },
+    "src/ground-profiles/adult-leaf-0.csv": {
+      "bytes": 626360,
+      "sha256": "1ec0dbe7974e6e5a27a7843373a284d34f0ddf9553af76c63e00ecfaaa450b86"
+    },
+    "src/ground-profiles/adult-leaf-1.csv": {
+      "bytes": 558631,
+      "sha256": "d208ce84be7ad7a45405545903e80d2a0c18096bdb6d2363c79a902eb5ec561c"
+    },
+    "src/ground-profiles/adult-leaf-2.csv": {
+      "bytes": 596516,
+      "sha256": "ae08e7688a020f3001d36164a49a01d64e9a5da80c0430f75dc396b6d9a4190a"
+    },
+    "src/ground-profiles/adult-leaf-3.csv": {
+      "bytes": 189882,
+      "sha256": "530eda32241be6dc321610b7e67cf3b68956cb4da699e0ca78c23f2caaa53df4"
+    },
+    "src/ground-profiles/age-fill-leaf.csv": {
+      "bytes": 340270,
+      "sha256": "14c42dc47be7d717c354a26b48014106c6251d377d8c9d485f0120d6ea20ac80"
+    },
+    "src/ground-profiles/juvenile-leaf.csv": {
+      "bytes": 1008,
+      "sha256": "f0134388dfe8f6563a1c800341607dff3d54aba25dd4e8196cf691c567376d17"
+    },
+    "src/ground-profiles/juvenile-node-leaf.csv": {
+      "bytes": 63284,
+      "sha256": "8d5e32425c3dff164da2737591e85919241ec76bfde5443d2b0c7d31b8864fcf"
+    },
+    "src/ground-profiles/leader-juvenile-leaf.csv": {
+      "bytes": 2755,
+      "sha256": "9a4f07735a2abd17e46a57ea059c717a78b13d940f7e2a37a9586519cd78f832"
+    },
+    "src/ground-profiles/nursery-leaf.csv": {
+      "bytes": 581,
+      "sha256": "5d2e0f392ad27dea91543a64f125435b81db4277ea1b383ff0914dc16ece78dd"
+    },
+    "src/ground-profiles/young-heart.csv": {
+      "bytes": 1210488,
+      "sha256": "579ad6691b6ef5da364fd4f90a63f11ab24449540b439e92cb63a06472006df1"
+    },
+    "src/juvenile_node_coverage.py": {
+      "bytes": 3855,
+      "sha256": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f"
+    },
+    "src/late_leaf_fall.py": {
+      "bytes": 1603,
+      "sha256": "e5fea4ce2ca25697ee7e742f4b69ddb4703d8c26f07843257eb14cb2d02cd61b"
+    },
+    "src/leaf_fold_clock.py": {
+      "bytes": 1075,
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    "src/leaf_mass_contact.py": {
+      "bytes": 13298,
+      "sha256": "ed3a17e77c81ed09ba1a09b39c64e1cf2197d7e03cc78ac8594af36ef39f770a"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/plant_model.py": {
+      "bytes": 20583,
+      "sha256": "a946771981e1dab924cdad04fc0969a81bce80a3234692e66e3047a4bb2056e3"
+    },
+    "src/probe_species.py": {
+      "bytes": 4045,
+      "sha256": "59c66b5356acc2893bbb3cb72c0e8cf870e6d89e1afd6a0fe2fb55d24d6adc41"
+    },
+    "src/root_collar_fairing.py": {
+      "bytes": 7917,
+      "sha256": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4"
+    },
+    "src/root_continuity_author_source.py": {
+      "bytes": 1716,
+      "sha256": "3b760ac5174527a225d7b4e4de5d9e39aaab983e8ff7f60f0086904e548c48c6"
+    },
+    "src/root_loft.py": {
+      "bytes": 4682,
+      "sha256": "85c67f0ed05ef4d16ccb63980bdfbc359161652cf1be50aadb5d20f6baa4ac7d"
+    },
+    "src/root_mapped_loft.py": {
+      "bytes": 3131,
+      "sha256": "a85b6ff4554eb6832d850d47560fdff15e77c77be31147e56d262a22111e92a4"
+    },
+    "src/season_handoff.py": {
+      "bytes": 3668,
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 29157,
+      "sha256": "a09ff08034c62ccfa022ec45d1b985fe483f9eb2aa96afecfd78054c418f2334"
+    },
+    "src/true_host_seats.py": {
+      "bytes": 9915,
+      "sha256": "c2f85d52278eedb79a8b92da676ea0ca9d94e2840be598bc9868cc9164b2902a"
+    }
+  },
+  "kind": "Exact additive direct leaf flight mass and original native terrain physical contact source, original root/camera preserved. Readable exact decimal source ground profile fixtures; no native scene yet.",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-10-actual-leaf-flight-and-soil/",
+  "sourceManifestSHA256": "b59c0a45708fa12cf0171cc812593fb2eb14c95ac0ca9365f3d0c6758b3bd80a",
+  "totalBytes": 4559500,
+  "totalFiles": 46
+}

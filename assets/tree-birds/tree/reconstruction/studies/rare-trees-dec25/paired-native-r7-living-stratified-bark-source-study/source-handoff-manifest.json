@@ -1,0 +1,34 @@
+{
+  "files": {
+    "ginkgo-Stratified-Longitudinal-Bark-Physical-Atlas-v2-Native-Stock-224-Proof.json": {
+      "bytes": 18153,
+      "sha256": "c49e6d7c0323a856e0861d5c2e72c6c86fcf9cd65a3dd31ba66bfd75dbfd872e"
+    },
+    "r7_native_bark_stratified_atlas_v2.py": {
+      "bytes": 14258,
+      "sha256": "2ba468821ccd4c138297e653c7eb8951b6c7800241ae7b0b44f8cd9f166e5227"
+    },
+    "r7_stratified_bark_native_author_reopen.py": {
+      "bytes": 9520,
+      "sha256": "98255620db8b64ca804b0dba76652ee87aec51b407c6cf0f0ecd3e50361fa0a2"
+    },
+    "r7_stratified_bark_native_guard.py": {
+      "bytes": 9529,
+      "sha256": "f3d0e82b70ef9d82e0c60c87296cfb58abc2e03bd527fa3ce8ba1a4b5de82b42"
+    },
+    "root-run-r7-stratified-bark-author-local.sh": {
+      "bytes": 789,
+      "sha256": "f9415530c4fd2dcc5b9fa10e60df0c8644ba338c3a0f3e8e7e951b8c4d9ba0b1"
+    },
+    "source-manifest.json": {
+      "bytes": 16812,
+      "sha256": "dee1dc676978c272df0a272874fd72490048eda56bd2d5e90bbdc8bdc0b57f5c"
+    },
+    "sweetgum-Stratified-Longitudinal-Bark-Physical-Atlas-v2-Native-Stock-224-Proof.json": {
+      "bytes": 21308,
+      "sha256": "856b100da8210a77eed43b35127d9f8033bd2625e78eba2d1b787ac5e2c4120c"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r7-stratified-bark-exact-readable-handoff.v1",
+  "scope": "Exact readable source and physical atlas proof. R7 distinct source-only bark candidate, no native author, optics or production acceptance; no binary transfer."
+}

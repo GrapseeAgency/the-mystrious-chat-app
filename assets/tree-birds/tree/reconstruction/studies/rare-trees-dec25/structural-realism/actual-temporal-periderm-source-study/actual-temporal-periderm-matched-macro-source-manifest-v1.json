@@ -1,0 +1,126 @@
+{
+  "scope": "Additive exact source-only periderm matched macro optics extension. Actual local target-only pure dual-fan source rays pass 4 bole and one existing mature fork per species; no complete scene ray/native author/optics run. Existing earlier periderm source closure and all physical root/upper geometry gates remain separate. Future actual native renderer demands full scene ray hits and same geometry/cameras; one exact native shot/variant with root-reviewed existing native caps only.",
+  "previous_exact_source_manifest_sha256": "5a90ecc8f3ec92f82437b82c956274d15386c65d8c67235089789f0b2b45e42f",
+  "exact_readable_new_members": [
+    {
+      "path": "plan_actual_temporal_periderm_matched_macro_v2.py",
+      "bytes": 8695,
+      "sha256": "7a7defb00787772d0a179cf6be30b6a950274db8cf45396c41dfaed7c2df424a",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-periderm-macro-plan-v2-attempt1/jac.json",
+      "bytes": 20113,
+      "sha256": "5dbd1afef70a02441b26f43e1bffaa260f9244586c783618f29e158de9dd50d9",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-periderm-macro-plan-v2-attempt1/silk.json",
+      "bytes": 19819,
+      "sha256": "91b11aa3ba8d2c076af64ca5935d4f68167c88756941feb8efe0c2c03d8014b9",
+      "mode": "100644"
+    },
+    {
+      "path": "render_one_temporal_periderm_matched_macro.py",
+      "bytes": 9320,
+      "sha256": "8c26164e9220391a6842c0ebca9527d7fbfaf072436ebdd370cbfd1c5401fb03",
+      "mode": "100644"
+    },
+    {
+      "path": "seal_temporal_periderm_matched_macro_strict_pair.py",
+      "bytes": 5916,
+      "sha256": "69d60d5ccdb681a7479797e4872a41d55e26f57774db9fc20e365603a5c98720",
+      "mode": "100644"
+    }
+  ],
+  "actual_local_source_optics_plan": {
+    "jac": {
+      "source_plan_sha256": "5dbd1afef70a02441b26f43e1bffaa260f9244586c783618f29e158de9dd50d9",
+      "actual_source_target_only_rays": [
+        {
+          "shot": "juvenile-bole",
+          "f": 150,
+          "actual_target_local_radius_m": 0.009782722603115244,
+          "ortho_scale_m": 0.022,
+          "both_fan_outward_hit_count": 9
+        },
+        {
+          "shot": "trained-bole",
+          "f": 283,
+          "actual_target_local_radius_m": 0.059183439303912073,
+          "ortho_scale_m": 0.09469350288625933,
+          "both_fan_outward_hit_count": 9
+        },
+        {
+          "shot": "mature-bole",
+          "f": 474,
+          "actual_target_local_radius_m": 0.18018414586720066,
+          "ortho_scale_m": 0.2882946333875211,
+          "both_fan_outward_hit_count": 9
+        },
+        {
+          "shot": "dry-bole",
+          "f": 738,
+          "actual_target_local_radius_m": 0.18018327898626318,
+          "ortho_scale_m": 0.2882932463780211,
+          "both_fan_outward_hit_count": 9
+        },
+        {
+          "shot": "mature-fork",
+          "f": 474,
+          "actual_target_local_radius_m": 0.015467350125477753,
+          "ortho_scale_m": 0.22,
+          "both_fan_outward_hit_count": 4
+        }
+      ]
+    },
+    "silk": {
+      "source_plan_sha256": "91b11aa3ba8d2c076af64ca5935d4f68167c88756941feb8efe0c2c03d8014b9",
+      "actual_source_target_only_rays": [
+        {
+          "shot": "juvenile-bole",
+          "f": 150,
+          "actual_target_local_radius_m": 0.011258027770440679,
+          "ortho_scale_m": 0.022,
+          "both_fan_outward_hit_count": 9
+        },
+        {
+          "shot": "trained-bole",
+          "f": 283,
+          "actual_target_local_radius_m": 0.06824870527774443,
+          "ortho_scale_m": 0.10919792844439109,
+          "both_fan_outward_hit_count": 9
+        },
+        {
+          "shot": "mature-bole",
+          "f": 534,
+          "actual_target_local_radius_m": 0.20743322326280259,
+          "ortho_scale_m": 0.3318931572204842,
+          "both_fan_outward_hit_count": 9
+        },
+        {
+          "shot": "dry-bole",
+          "f": 738,
+          "actual_target_local_radius_m": 0.2074326600683522,
+          "ortho_scale_m": 0.33189225610936357,
+          "both_fan_outward_hit_count": 9
+        },
+        {
+          "shot": "mature-fork",
+          "f": 738,
+          "actual_target_local_radius_m": 0.01758913048391593,
+          "ortho_scale_m": 0.22,
+          "both_fan_outward_hit_count": 3
+        }
+      ]
+    }
+  },
+  "actual_technical_references": [
+    "https://docs.blender.org/manual/en/4.3/render/shader_nodes/input/attribute.html",
+    "https://docs.blender.org/manual/en/4.3/render/shader_nodes/vector/bump.html"
+  ],
+  "actual_v1_plain_source_syntax_gate_failed_preserved": true,
+  "actual_native_author_and_optical_render_required": true,
+  "actual_source_never_moved_or_modified_geometry": true,
+  "actual_safe_publication_only_future_strict_critical_png_after_exact_rgb_proof": true
+}

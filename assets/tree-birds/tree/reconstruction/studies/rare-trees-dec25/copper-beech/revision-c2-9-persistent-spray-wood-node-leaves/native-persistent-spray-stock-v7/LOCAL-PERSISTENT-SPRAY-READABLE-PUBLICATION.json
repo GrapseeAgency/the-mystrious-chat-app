@@ -1,0 +1,25 @@
+{
+  "actualPrivateOriginalNativeSHA256": "ca293aac620ff0ed1146b9b522841a6da6b3f2c07dc4331b26c29af71bc32d46",
+  "binaryAndPrivateLogExcluded": true,
+  "files": {
+    "compressed-portable-v1/Copper-Beech-Cambial-Rootplate-C2-9-Persistent-Spray-Wood-Node-Leaves.compression-only.json": {
+      "bytes": 842,
+      "sha256": "58925951bf677f51d2ed8a6df443af15a6dd8f986ebc798ab2b4c89e2ec89192"
+    },
+    "deliver/Copper-Beech-Cambial-Rootplate-C2-9-Persistent-Spray-Wood-Node-Leaves.author.json": {
+      "bytes": 666500,
+      "sha256": "343f235ac1c8b068b7be8fa839c99ca57cb109f38fef43ba2128ef3d7b30cd50"
+    },
+    "native-persistent-spray-stock-v7/NATIVE-PERSISTENT-SPRAY-PINS.json": {
+      "bytes": 1882,
+      "sha256": "0f0262b852366360cfd2da5f571be6b15000d6d852718a051aecb69164bbcb1c"
+    },
+    "sanitized-v1/Copper-Beech-Cambial-Rootplate-C2-9-Persistent-Spray-Wood-Node-Leaves.metadata-only.json": {
+      "bytes": 970,
+      "sha256": "574110562c26cad5e736541e81439ee70d659c8872051d811f9a85164e45e95b"
+    }
+  },
+  "localCompactSHA256": "b4d89598c391f9aedc9138cab36d9e2898a9aea8c63d6da7c7560897507b6c94",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/",
+  "sourceManifestSHA256": "e6e221005245475c80f412bbbad3fa7606c79415bb70cbf219c4ce5693aa490f"
+}

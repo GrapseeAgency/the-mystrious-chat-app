@@ -1,0 +1,170 @@
+{
+  "scope": "New actual source-specific temporal periderm optical candidate only. Earlier genuine Jac V33 opaque f474 and Persian Silk V3.1 f738 strict native images independently seen: conical flat basal form and homogeneous scaffold; physical root/branch revisions remain separate required priority. Old source and geometry preserved. Actual native SDNA, current original wood keys, complete original integer trajectories and candidate material bounds independently checked in pure code; actual Blender render and authored optics not completed.",
+  "taxon_caution": "Persian silk Albizia julibrissin confirmed; Cerrado Jacaranda common-name interpretation remains provisional J. cuspidifolia. Botanical references morphological, not measured reflectance, shader height or elapsed plant years.",
+  "actual_prior_native_images": [
+    {
+      "species": "jac",
+      "source": "Exact current V33 opaque derivative f474",
+      "sha256": "4139b4c2bd6b254ac8feb07fa7ed0ff26f95b19a6657feeab55d2bfde49a6c78",
+      "relative_to_shared_base": "cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/native-matched-opaque-bed-f0474-attempt1/strict-critical-only-matched-profile/v33-opaque-bed-f0474-strict.png",
+      "new_candidate_not_rendered": true
+    },
+    {
+      "species": "silk",
+      "source": "Older exact native V3.1 dry return f738 prior to V42 structural source",
+      "sha256": "2a0766e072331575a59e921162cb882b4dd7433d680744ea1ee459d901ed048d",
+      "relative_to_shared_base": "persian-silk-tree/v3-1-exact-linked-leaf-scout-reviewed-source/one-exact-linked-native-late-rest-attempt1/publish-strict-critical-only-scout/late-rest.png",
+      "new_candidate_not_rendered": true
+    }
+  ],
+  "botanical_reference_notes": [
+    {
+      "species": "Albizia julibrissin",
+      "source": "NC State Extension",
+      "url": "https://plants.ces.ncsu.edu/plants/albizia-julibrissin/",
+      "design_morphology": "Young stems green, later brown-gray with conspicuous lenticels; mature trunk smooth."
+    },
+    {
+      "species": "Albizia julibrissin",
+      "source": "Missouri Department of Conservation",
+      "url": "https://mdc.mo.gov/discover-nature/field-guide/mimosa-silk-tree",
+      "design_morphology": "Smooth mottled gray bark, noticeable pores; younger twigs green/brown/gray and smooth."
+    },
+    {
+      "species": "Albizia julibrissin",
+      "source": "USDA APHIS visual host identification guide",
+      "url": "https://aphis-prod.azureedge.us/sites/default/files/alb-and-hosts-guide.pdf#page=47",
+      "design_morphology": "Species-specific smooth bark photo and horizontal lenticel direction."
+    },
+    {
+      "species": "Jacaranda cuspidifolia",
+      "source": "World Flora Online monographic treatment via NYBG",
+      "url": "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=11224",
+      "design_morphology": "Small or inconspicuous branchlet lenticels; use actual provisional Jac morphology, not Albizia pores."
+    },
+    {
+      "species": "Jacaranda cuspidifolia",
+      "source": "Universidade Federal de Mato Grosso campus botanical field record",
+      "url": "https://arvoresdaufmt.wixsite.com/campusbosques/jacaranda-cuspidifolia",
+      "design_morphology": "Gray rough scaly trunk; conservative shallow small plate optical interpretation, not measured relief."
+    },
+    {
+      "species": "Jacaranda cuspidifolia",
+      "source": "Kew POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:109795-1",
+      "design_morphology": "Accepted taxon and native seasonally dry habitat; user reference identity remains provisional."
+    }
+  ],
+  "actual_measured_source_and_candidate_summary": {
+    "jac": {
+      "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+      "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+      "native_wood_axes": 802,
+      "actual_old_wood_keys": 31427,
+      "actual_native_bark_and_twig_mat_assignments": {
+        "Jacaranda V2 • green-grey live shoot to pale mature bark": 62,
+        "Native green-gray current twig": 740
+      },
+      "actual_old_identical_root_and_trunk_age_curves": true,
+      "actual_naive_material_bump_defaults": {
+        "actual_color_ramp_entries": [
+          {
+            "position": 0.23999999463558197,
+            "rgba": [
+              0.10499999672174454,
+              0.07199999690055847,
+              0.050999999046325684,
+              1.0
+            ]
+          },
+          {
+            "position": 0.7900000214576721,
+            "rgba": [
+              0.28999999165534973,
+              0.22300000488758087,
+              0.16599999368190765,
+              1.0
+            ]
+          }
+        ],
+        "nominal_bump_distance_m": 0.017999999225139618,
+        "nominal_bump_strength": 0.27000001072883606
+      },
+      "actual_old_colorless_twig_axes": 740,
+      "actual_total_old_visible_axis_dates_with_one_radius_below_old_nominal_bump": 376477,
+      "actual_independent_integer_radius_checks": 3558430,
+      "actual_independent_nominal_max_to_ring_radius_ratio": 0.07900000434700634,
+      "actual_new_root_and_stem_distinct_age_pigment_source": true,
+      "actual_new_age_FCurve_knots": 16333,
+      "actual_new_radius_FCurve_knots": 3571,
+      "actual_new_nominal_stack_budget_m": 0.00065,
+      "actual_no_source_geometry_change": true,
+      "actual_process_v4_generator_exit": 124,
+      "actual_independent_verifier_exit": 0
+    },
+    "silk": {
+      "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+      "source_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+      "native_wood_axes": 576,
+      "actual_old_wood_keys": 22731,
+      "actual_native_bark_and_twig_mat_assignments": {
+        "Native green-gray current twig": 522,
+        "Silk V3 • sappy cambium to mature bark": 54
+      },
+      "actual_old_identical_root_and_trunk_age_curves": true,
+      "actual_naive_material_bump_defaults": {
+        "actual_color_ramp_entries": [
+          {
+            "position": 0.23999999463558197,
+            "rgba": [
+              0.041999999433755875,
+              0.04899999871850014,
+              0.02500000037252903,
+              1.0
+            ]
+          },
+          {
+            "position": 0.7900000214576721,
+            "rgba": [
+              0.14000000059604645,
+              0.10199999809265137,
+              0.05700000002980232,
+              1.0
+            ]
+          }
+        ],
+        "nominal_bump_distance_m": 0.017999999225139618,
+        "nominal_bump_strength": 0.27000001072883606
+      },
+      "actual_old_colorless_twig_axes": 522,
+      "actual_total_old_visible_axis_dates_with_one_radius_below_old_nominal_bump": 274898,
+      "actual_independent_integer_radius_checks": 2624361,
+      "actual_independent_nominal_max_to_ring_radius_ratio": 0.07900000378305945,
+      "actual_new_root_and_stem_distinct_age_pigment_source": true,
+      "actual_new_age_FCurve_knots": 11933,
+      "actual_new_radius_FCurve_knots": 2764,
+      "actual_new_nominal_stack_budget_m": 0.0002,
+      "actual_no_source_geometry_change": true,
+      "actual_process_v4_generator_exit": 0,
+      "actual_independent_verifier_exit": 0
+    }
+  },
+  "actual_negative_or_held_runs": [
+    {
+      "version": "V1",
+      "species": "silk",
+      "status": "exit1 actual missing FCurve scale path for original genuinely unanimated axis; V2 correctly binds actual unit Object scale, no source mutation"
+    },
+    {
+      "version": "V3",
+      "species": "silk",
+      "status": "exit1 actual zero positive response on very thin twig; V4 correctly assigns zero rather than invented bump"
+    },
+    {
+      "version": "V4",
+      "species": "jac",
+      "status": "exit124 after full JSON output; not accepted as successful generator; independent separate quadratic radius verifier passed all exact original V2 fields, all actual owner channels, all 31427 key array hashes, all new stable material fields and all 3558430 positive live integer ring checks; both candidate payload bytes and independent receipt retained"
+    }
+  ],
+  "native_next": "Actual source only; root may grant separate reviewed one-slot author then independent stock reopen then actual fixed-camera before/after root and bark renders. Current exact native author pins old Jac opaque V33 and Silk V42 only, and must not be applied or merged onto modified future root/upper source without new exact actual geometry/radius/clock rebind and independent source verification. Both old root geometry defects and thin/sparse fork defects still require physical work. No Blender/native run by worker."
+}

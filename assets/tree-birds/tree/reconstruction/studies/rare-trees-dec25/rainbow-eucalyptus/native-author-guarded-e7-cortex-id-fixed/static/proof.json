@@ -1,0 +1,223 @@
+{
+  "actual_native_independent_geometry_and_cortex": {
+    "actual_142_unchanged_grade_fields_and_new_trunk_field_exact": true,
+    "actual_48_new_physical_free_lip_shape_sha256s": [
+      "cb14bc290a2c69c6c7af71459606390b61781ca5cfb24943b492e36718ba168a",
+      "ba0bebbbbaa38f2cd21723d4ec45c269faf945eddb21a3f568ba54d7820e25ae",
+      "ebfb45a9f3ff71d1586a1eaaf072dae2eacb5403b364b0e4ad451843b58ad34f",
+      "d11a971640dddb5b85dbb022703b42b753f6d419f7cb0fcd67a79fc8d0943eb1",
+      "b81db4c967be659183b2e7f669272ddc017b2336ce07794f8069c0a091023cf4",
+      "a496903e1c7728807e3cb02bbb27b5eb4a3d604ccb9da347494c19e875332a23",
+      "6ae34a80da476a42dcb61dd118cc9778639ec99cf175a24f335b0c3a68f4acfd",
+      "ba98168b624ea0de871aac2a6400864d9a8aa8f0e2520afe0bb7f4225a2f981c",
+      "ba2d13134a89f73b6caa30f8f7912dd2cc53367bad2dcdbbbc9ddfd82e4ac4ad",
+      "851dfc03b5508c5c3c7694d7990588ba1a81411db7a65bd58579850dcdf03009",
+      "a0faf5d5acf89f395626db2ef793bce02943966acfafdcd8af0642af512e6d97",
+      "15f5fa93b07e032e51d1a0a6888baf0946deda778cb28ff435a51485c3bfa97e",
+      "07ef4830013055308706b51d3fdfd32e486248444fc6de710399e55ed24e3d0b",
+      "1b5be86020e2ccc1ebecd743f6a19dc8f8632836c6c8d7714987f5ecc02d0d4b",
+      "43b53fdf461337108547219a9ddba3886c4de232fc266b78c81d7b5ab205b555",
+      "9cd4209e3c2bc0bb796f3fcb148cececa6940051d26ba779c970da45b4edfded",
+      "a46250a7156f7f8273a190dbbc2865aa4311f79940b3d7da97901001f4810027",
+      "fd2f0a12e0a130e3e02123e4893bb81d9ceae94cf885e24fc14dca4102012117",
+      "5feeb5869d45b26b9dd7c26ea1e416f194e5da2fd09207e66bdfd9726c05ba37",
+      "b1dae60b6d43be0ac203a39860e0cc277c50f529155e7193c78604b61ea98ab4",
+      "e20d4d3ae4c170cac43bd0f108b8f709f675e6a7b75b153aa0063723de484e81",
+      "b2db8be58b6ce461d9a5293e4bef2e37f2ef0e33e7bd45ceb0591d46ca3658bb",
+      "eff276f6f48e24daa247fb1a1f439cd50fbd0b1972abda4b77bbdcbd881c5779",
+      "7a115dc80ad2366204ee2009465e83df6dce8d4210fe01c07c631dc38797390f",
+      "9a3b13944931743a55fb7331054addc8a9a28ef0027627bf62f1b6f917a04b7a",
+      "91298d192f4395d4fc2f04b53334f6e6b5804ebfd5fbf29fbbcfc983a8a9f696",
+      "a847e8ed1b82abec7e69497603b14252760ad27a4085c02953ea16a412b8e3b0",
+      "fb26ccfbc7c0ee7b68599b205ea8e7797e842c9a7ae7ce642e8a39ea67c34b57",
+      "cd39f49123f959fc69973bd68e927b5af0c2f7b9d80fe5cfcb4550d33598d961",
+      "e21c830df219ccdb742f5ff5b29bfcb7e2a77bfe069894336dc904227321c4b5",
+      "16a6f14bd58ebdf2eb5747bb000f09316a2d96108075e540a86ef2b8ba10b093",
+      "0341a97687ba76943ac20094d21d46bb4ed51547cbc703cc34bcc8ec2c9a9265",
+      "3c51151f4e584207cf3b370b250bcbc9cf23a09945df0ac708c9e04d9c72c23f",
+      "2c27b714401a2cd73e5fea87aa89553e82ee8ec51ad13e5cfdda8b90f4425a44",
+      "85eb5f51fe98c317fc05a81e8936116357a21268e9ec239fe4c36c43de92a5d9",
+      "9922732e4a569e9834670792053ab488dc12bdd4129e180b39723eecf4303ec2",
+      "99a9bc7d438dc89a2f2c04c7f1ddbe1ed3ac6c48a4c41d6d131169f8b74584e3",
+      "98d383504c93af112545e8e162cc2e0b085dce992c867e0901129d30c9de6ec8",
+      "af3bbcffacadbeb833ebf16c1f9cc7393b64c02977e22d462156fec6b7198e66",
+      "7134a15497b56c8172c82bad3ca6e2cc1746b4f5d3a1125afb56721e15188a40",
+      "846b853dc4a05588a5c2aae0b7c13924293af57418f9cb56333117a89418b881",
+      "39151cb03ce7a5e148434480981147f856ca9ecae5c2614ae222941f8ccb7893",
+      "4ffe7c236a9edb1cbd7446584b36c313bbd3f46e5eec51ca25f3aaacabd4a177",
+      "ed96e424c09e61def2a5887dd87c2c19d35cf8a4fb76d068a0e45fc79aea26bc",
+      "a6c16f8fff1638313bbb04d7e7e341e15ec7cebb81cea08f9c9ab62567148ebb",
+      "617ab8d484f1af23c2d447bafa82755a54958b8d237288d15f1d104c89b92b1c",
+      "1b0b637e1441f6771cc0346c67117e969399e64a0400c4f8e2d7486d1459b1e9",
+      "e002c2873016fef8e27c9dad20e503b95a8f47f075318845d348267a83052988"
+    ],
+    "actual_48_rind_face_material_indices_exact": true,
+    "actual_5_new_material_graph_sha256": {
+      "E7 deglupta dry exterior exfoliating sheet": "1496890cd82334186a986c67fe292b8afaf4e776352d8578a94fde82d197385e",
+      "E7 deglupta fibrous inside lifted sheet": "d684f43b9809d01ffa264e6abb2be21184431d4425a6ad1ccd268229fbde376f",
+      "E7 deglupta living patch cortex": "d2d3ec870c108d7e1ec2922da8aa7e2a9f558a9c1791f9c8508c9a2abb8dfed9",
+      "E7 deglupta thin oxidized torn rim": "9e1093f9950aab766d7f0568beacbef9664b45f4e7d2ace7140809fdf577ee97",
+      "E7 humid organic loam and leaf duff": "ea80ee4b6b1eed7ded898be436840a1403a9ed9954b5337be8138fcebf68839e"
+    },
+    "actual_5_old_exact_retained_material_graph_sha256": {
+      "E6 Rainbow eucalyptus \u00b7 living torn tissue and powdery weather": "435c7139c43be5e75dcc187a000f649cfd0609464e5e70126ac0ff7091d2bcee",
+      "E6 eucalyptus \u00b7 damp layered leaf mould and mineral crumbs": "d9f88806e726fd06ed781fa5103d40016f53bd0006989ea9c72649dabacb018e",
+      "E6 true thin peeling cork \u00b7 inner": "5d712ca34db4aac9d1239549da8f59f8922cb453a39fa01541e4d7eabc4557c4",
+      "E6 true thin peeling cork \u00b7 outer": "008d446ce7d1d94742d9627531d150ed6340f30d1806b9d6f05bee3d0a760483",
+      "E6 true thin peeling cork \u00b7 rim": "f37a0aca4de7a72df08ceb3b95cbc9282e555369bda84724a65e2453b13bdd95"
+    },
+    "actual_explicit_old_material_slot_normalized_ledger_sha256": "14aba79058c7da4ce8477f3568538b2404b22736399391a2a96874badd9cbcb2",
+    "actual_grade_field_sha256": "be2bab48e5ae065aa38fa5888c276d3478c371a10aa5b71e657cf34ff8cc92bd",
+    "actual_new_exact_physical_free_margin_image_sha256": "5a32bbb837a5b890497e5924494455527f188674836ad95c0ef497cb75e757b9",
+    "actual_new_root_shape_sha256": "1f5976880e2d686fd445dce85845123c3647d9401af10a5306b84c6ae4038116",
+    "actual_original_living_material_user_count": 143,
+    "actual_original_thin_full_and_old_attached_lip_core_and_faces_exact": true,
+    "actual_two_original_rg_phase_images_exact": [
+      "1bdca16ed96f4ad26803cf75f308909eceedb41dba5cc7206169ea1774efd1ab",
+      "7a835f77563e0679490bf6b07b02d706cf60a42fdbc5cdc1d80bc47cae79fc54"
+    ]
+  },
+  "actual_native_original_and_new_driver_inventory": {
+    "actual_all_new_simple_valid": true,
+    "actual_new_five_material_driver_rows": [
+      {
+        "driver_type": "SCRIPTED",
+        "expression": "d/365+1",
+        "index": 0,
+        "mesh_objects": [],
+        "owner": "Shader Nodetree",
+        "owner_type": "ShaderNodeTree",
+        "path": "nodes[\"Value\"].outputs[0].default_value",
+        "variables": [
+          {
+            "name": "d",
+            "targets": [
+              {
+                "bone": "",
+                "id_name": "Clock \u00b7 plant age apart from local weather",
+                "id_type": "OBJECT",
+                "path": "[\"Day\"]",
+                "rotation_mode": "AUTO",
+                "transform_space": "WORLD_SPACE",
+                "transform_type": "LOC_X"
+              }
+            ],
+            "type": "SINGLE_PROP"
+          }
+        ]
+      },
+      {
+        "driver_type": "SCRIPTED",
+        "expression": "min(1,max(0,(a-2)/6))",
+        "index": 0,
+        "mesh_objects": [],
+        "owner": "Shader Nodetree",
+        "owner_type": "ShaderNodeTree",
+        "path": "nodes[\"Mix (Legacy).005\"].inputs[0].default_value",
+        "variables": [
+          {
+            "name": "a",
+            "targets": [
+              {
+                "bone": "",
+                "id_name": "Clock \u00b7 plant age apart from local weather",
+                "id_type": "OBJECT",
+                "path": "[\"Years\"]",
+                "rotation_mode": "AUTO",
+                "transform_space": "WORLD_SPACE",
+                "transform_type": "LOC_X"
+              }
+            ],
+            "type": "SINGLE_PROP"
+          }
+        ]
+      },
+      {
+        "driver_type": "SCRIPTED",
+        "expression": "d/365",
+        "index": 0,
+        "mesh_objects": [],
+        "owner": "Shader Nodetree",
+        "owner_type": "ShaderNodeTree",
+        "path": "nodes[\"Value\"].outputs[0].default_value",
+        "variables": [
+          {
+            "name": "d",
+            "targets": [
+              {
+                "bone": "",
+                "id_name": "Clock \u00b7 plant age apart from local weather",
+                "id_type": "OBJECT",
+                "path": "[\"Day\"]",
+                "rotation_mode": "AUTO",
+                "transform_space": "WORLD_SPACE",
+                "transform_type": "LOC_X"
+              }
+            ],
+            "type": "SINGLE_PROP"
+          }
+        ]
+      },
+      {
+        "driver_type": "SCRIPTED",
+        "expression": "d/365",
+        "index": 0,
+        "mesh_objects": [],
+        "owner": "Shader Nodetree",
+        "owner_type": "ShaderNodeTree",
+        "path": "nodes[\"Value\"].outputs[0].default_value",
+        "variables": [
+          {
+            "name": "d",
+            "targets": [
+              {
+                "bone": "",
+                "id_name": "Clock \u00b7 plant age apart from local weather",
+                "id_type": "OBJECT",
+                "path": "[\"Day\"]",
+                "rotation_mode": "AUTO",
+                "transform_space": "WORLD_SPACE",
+                "transform_type": "LOC_X"
+              }
+            ],
+            "type": "SINGLE_PROP"
+          }
+        ]
+      },
+      {
+        "driver_type": "SCRIPTED",
+        "expression": "d/365",
+        "index": 0,
+        "mesh_objects": [],
+        "owner": "Shader Nodetree",
+        "owner_type": "ShaderNodeTree",
+        "path": "nodes[\"Value\"].outputs[0].default_value",
+        "variables": [
+          {
+            "name": "d",
+            "targets": [
+              {
+                "bone": "",
+                "id_name": "Clock \u00b7 plant age apart from local weather",
+                "id_type": "OBJECT",
+                "path": "[\"Day\"]",
+                "rotation_mode": "AUTO",
+                "transform_space": "WORLD_SPACE",
+                "transform_type": "LOC_X"
+              }
+            ],
+            "type": "SINGLE_PROP"
+          }
+        ]
+      }
+    ],
+    "all_actual_native_driver_count": 17767,
+    "original_17762_exact_sha256": "eace53c41e241ba98ab348a9741f5662f4264ff3816c16dab36b46d0548484bd"
+  },
+  "complete": true,
+  "mode": "static",
+  "native_sha256": "1e233178ce1561956447e27c445671e06092bb552bbd13473a8fd4087b0975b0",
+  "previous_receipt_sha256": "bf2c3d00f54556fcbee5459fd999f35c9833bae83b380268132b9a672ceb7358",
+  "source_E61_sha256": "62af37814ede928acc8842643393a4dd380d3d18b8f184b8883071fd015fc262",
+  "source_author_sha256": "db5968f8a77a8407105c9058a91b400b5097a8fafb634027b6d65dbae2bac342"
+}

@@ -1,0 +1,28 @@
+{
+  "actual_source_baseline": {
+    "actual_all_6416_source_persistent_world_and_basis_exact": true,
+    "actual_exact_unchanged_original_full_mesh_source_group_action_geometry_ledger": "b09dd0f5f5a0107b7af1d818948fd08b41dfaeae94fee2baa68c6f0e31aede8c",
+    "actual_old_6416_unchanged_first_three_row_hashes_sha256": "8f61eed66b33ecf054ee4fa998af3c0a8d3b1899a37748bc600d2f8060e2a866",
+    "actual_persistent_transform_sha256": "ba8b814ac602249280fe5204c11be7af3807132ce9e311cccd44f66151e3f786",
+    "actual_source_sha256": "ecb349e9d4aeebb352dbf192296ce4e93b66a0d7d737b8cf503ec257ad03e7e5",
+    "actual_world_phase": {
+      "actual_active_source_axes": 49,
+      "actual_all_6416_evaluated_world_and_basis_finite": true,
+      "actual_dormant_or_render_hidden_objects": 6254,
+      "actual_live_objects": 162,
+      "actual_live_world_and_basis_sha256": "bb0a00002740c9ac30552b8751747121589884ac6c3c39b26f2e96e5e987ceee",
+      "actual_max_active_parent_axil_error_m": 2.9802322387695312e-08,
+      "actual_world_and_evaluated_basis_sha256": "337ce649fccf08aae42fbe685d84567a694352403a398be3fd5e4fc4424a4155",
+      "age_years": 2.799999952316284,
+      "frame": 43,
+      "local_day": 100.0
+    },
+    "only_previous_accepted_nonpersisted_dormant_derived_matrix_difference_names": []
+  },
+  "complete": true,
+  "mode": "baseline",
+  "native_sha256": "1e233178ce1561956447e27c445671e06092bb552bbd13473a8fd4087b0975b0",
+  "previous_receipt_sha256": "-",
+  "source_E61_sha256": "62af37814ede928acc8842643393a4dd380d3d18b8f184b8883071fd015fc262",
+  "source_author_sha256": "db5968f8a77a8407105c9058a91b400b5097a8fafb634027b6d65dbae2bac342"
+}

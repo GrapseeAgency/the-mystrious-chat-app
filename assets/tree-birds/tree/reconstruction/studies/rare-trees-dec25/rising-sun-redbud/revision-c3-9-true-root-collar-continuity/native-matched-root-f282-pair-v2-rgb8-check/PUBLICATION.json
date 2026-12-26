@@ -1,0 +1,37 @@
+{
+  "files": {
+    "ACTUAL-FAILED-MATCHED-ROOT-READBACK-CAUSE.json": {
+      "bytes": 1199,
+      "sha256": "b0c885fd41fdedcb9aecb6616b0774c670f7282253568c939a3e9dfd28ce87e1"
+    },
+    "ACTUAL-NATIVE-OLD-MATCHED-OUTPUT-FIELDS.json": {
+      "bytes": 1787,
+      "sha256": "49cadf7f1eb6a6a1496e918d93e34d55338e3093bafb1531facf2b44582e2e75"
+    },
+    "PURE-PNG-SEVEN-FIELD-CHECK.json": {
+      "bytes": 202,
+      "sha256": "09138578f60d62cfadbb8a0521da855abcd65ef9496703f0ca04234ffaa0d4d8"
+    },
+    "SCOPE.json": {
+      "bytes": 24703,
+      "sha256": "ab7266e221f1924b0d91052dda9248f357aa79a0a7777b4c8380444e5e4aff04"
+    },
+    "audit_actual_old_scene_output_fields.py": {
+      "bytes": 4465,
+      "sha256": "8175903653cd9e9cccb89fd2c49dc2687441e12f180ef8211ce845075285b1b8"
+    },
+    "probe_matched_root_f282.py": {
+      "bytes": 7962,
+      "sha256": "6fcb9d4802991bf3e395673fa7b0aec1f4544202f027952bc03fffa145895bab"
+    },
+    "run_matched_root_f282.py": {
+      "bytes": 7030,
+      "sha256": "6aa42a6390a185280ccea4a21b461d542541c99be82197284eaa71f1ed344373"
+    }
+  },
+  "kind": "Actual pre-existing matched native source PNG checker defect, corrected exact source only; no native launch",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-9-true-root-collar-continuity/native-matched-root-f282-pair-v2-rgb8-check/",
+  "totalBytes": 47348,
+  "totalFiles": 7
+}

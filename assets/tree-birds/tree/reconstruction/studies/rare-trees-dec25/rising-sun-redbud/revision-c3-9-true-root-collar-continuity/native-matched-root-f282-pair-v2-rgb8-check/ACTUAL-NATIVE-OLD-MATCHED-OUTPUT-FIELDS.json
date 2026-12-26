@@ -1,0 +1,53 @@
+{
+  "after": {
+    "actualRawSHA256": "4e6c928fae3ebedbfd0aca5444241862cd1de6ddb3037966ad0611a649ee7e73",
+    "nativeRawRenderModeBitfield": 524289,
+    "nativeRawSceneModeBitfield": 81,
+    "nativeRenderPixelAspect": [
+      1.0,
+      1.0
+    ],
+    "nativeStoredBorderCoordinates": [
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    "nativeStoredCompositorTreeExists": false,
+    "nativeStoredCompositorUseNodes": false,
+    "nativeStoredImageChannelPlanes": 24,
+    "nativeStoredImageFormatBitDepthNativeEnum": 2,
+    "nativeStoredImageFormatNativeEnum": 17,
+    "nativeStoredRenderHeightPixels": 768,
+    "nativeStoredRenderPercentage": 100,
+    "nativeStoredRenderWidthPixels": 432,
+    "nativeStoredSequenceEditorExists": true
+  },
+  "before": {
+    "actualRawSHA256": "ff971213502eec7de4a73742b9fa182e9635b46705fa732ac40977275ed7703d",
+    "nativeRawRenderModeBitfield": 524289,
+    "nativeRawSceneModeBitfield": 81,
+    "nativeRenderPixelAspect": [
+      1.0,
+      1.0
+    ],
+    "nativeStoredBorderCoordinates": [
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    "nativeStoredCompositorTreeExists": false,
+    "nativeStoredCompositorUseNodes": false,
+    "nativeStoredImageChannelPlanes": 24,
+    "nativeStoredImageFormatBitDepthNativeEnum": 2,
+    "nativeStoredImageFormatNativeEnum": 17,
+    "nativeStoredRenderHeightPixels": 768,
+    "nativeStoredRenderPercentage": 100,
+    "nativeStoredRenderWidthPixels": 432,
+    "nativeStoredSequenceEditorExists": true
+  },
+  "fatalPreviousCheckerDefect": "PNG >IIBBBBB returns seven values, old equality expected six, necessarily impossible independent of actual output",
+  "kind": "Actual prior and current native raw source image format settings; previous failed raw private PNG not retained",
+  "nativeStarted": false
+}

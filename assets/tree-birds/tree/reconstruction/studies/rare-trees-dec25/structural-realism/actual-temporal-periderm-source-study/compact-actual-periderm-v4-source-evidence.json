@@ -1,0 +1,384 @@
+{
+  "scope": "Actual source evidence summary, not full FCurve ledgers or reconstructible substitute; full source files remain local. No native or optical acceptance. Independent source verifier receipts separately preserved.",
+  "species": {
+    "jac": {
+      "candidate_source_fcurve_ledger": {
+        "canonical_bytes": 2707489,
+        "canonical_sha256": "ae9998cdf5346f88408ff13a62e3c52b4eca4346b06e77cf41198e8294f3ae1d",
+        "rows": 802
+      },
+      "full_source_local_only": {
+        "bytes": 2712253,
+        "sha256": "025d585e7857682752028ca0a730b8b802e84786ab8eb002454e8aa31f83b908"
+      },
+      "source_actual_summary": {
+        "actual_all_native_owner_actions_distinct": true,
+        "actual_all_old_wood_owner_and_season_source_unmodified": true,
+        "actual_candidate_max_aggregate_nominal_normal_budget_to_source_ring_ratio": 0.07900000434656546,
+        "actual_candidate_uses_original_visible_source_tissue_only": true,
+        "actual_class_summary": {
+          "major": {
+            "actual_first_visible_basal_radius_mm_quantile": [
+              5.117954898015659e-05,
+              0.0002570402242949189,
+              0.002528507947794712,
+              0.010523315255978669,
+              0.013784936608185019
+            ],
+            "actual_largest_one_frame_candidate_age_jump": 0.03375172578916674,
+            "actual_largest_one_frame_candidate_radius_jump": 0.013912468936480737,
+            "actual_max_body_radius_mm_quantile": [
+              4.832356527088487,
+              9.161657148867844,
+              23.34451774413861,
+              36.02823697650488,
+              58.90375038489069
+            ],
+            "axes": 55,
+            "old_axis_dates_with_local_radius_less_than_nominal_virtual_bump": 30187,
+            "old_no_color_action_count": 0
+          },
+          "root": {
+            "actual_first_visible_basal_radius_mm_quantile": [
+              0.29390378885423146,
+              0.3205084722015682,
+              0.3594975143657559,
+              0.4292048786716416,
+              0.4521457179776023
+            ],
+            "actual_largest_one_frame_candidate_age_jump": 0.009624432129315547,
+            "actual_largest_one_frame_candidate_radius_jump": 0.008115414630058049,
+            "actual_max_body_radius_mm_quantile": [
+              32.23607750657318,
+              35.408367481083225,
+              40.664801877382175,
+              44.04583721691011,
+              47.239584853081
+            ],
+            "axes": 6,
+            "old_axis_dates_with_local_radius_less_than_nominal_virtual_bump": 5040,
+            "old_no_color_action_count": 0
+          },
+          "trunk": {
+            "actual_first_visible_basal_radius_mm_quantile": [
+              2.35569179370298,
+              2.35569179370298,
+              2.35569179370298,
+              2.35569179370298,
+              2.35569179370298
+            ],
+            "actual_largest_one_frame_candidate_age_jump": 0.009624432129315547,
+            "actual_largest_one_frame_candidate_radius_jump": 0.013563617684652751,
+            "actual_max_body_radius_mm_quantile": [
+              186.04370571547597,
+              186.04370571547597,
+              186.04370571547597,
+              186.04370571547597,
+              186.04370571547597
+            ],
+            "axes": 1,
+            "old_axis_dates_with_local_radius_less_than_nominal_virtual_bump": 323,
+            "old_no_color_action_count": 0
+          },
+          "twig": {
+            "actual_first_visible_basal_radius_mm_quantile": [
+              7.3016250297729774e-06,
+              0.00019707012399272387,
+              0.0013330617329035187,
+              0.004014224277479793,
+              0.019372224810070733
+            ],
+            "actual_largest_one_frame_candidate_age_jump": 0.043002647459011056,
+            "actual_largest_one_frame_candidate_radius_jump": 0.010480257920232161,
+            "actual_max_body_radius_mm_quantile": [
+              0.6541389596533936,
+              1.4819452985900932,
+              4.097242550839014,
+              12.019284485039089,
+              19.318152136389003
+            ],
+            "axes": 740,
+            "old_axis_dates_with_local_radius_less_than_nominal_virtual_bump": 340927,
+            "old_no_color_action_count": 740
+          }
+        },
+        "actual_every_candidate_positive_visible_integer_nominal_normal_budget_at_most_8percent_local_ring_radius": true,
+        "actual_mat_assignments": {
+          "Jacaranda V2 \u2022 green-grey live shoot to pale mature bark": 62,
+          "Native green-gray current twig": 740
+        },
+        "actual_new_candidate_age_and_support_scalar_monotonic_across_all840_integer_dates": true,
+        "actual_old_native_material_graph_numeric_census": {
+          "Jacaranda V2 \u2022 green-grey live shoot to pale mature bark": {
+            "actual_color_ramp_entries": [
+              {
+                "position": 0.23999999463558197,
+                "rgba": [
+                  0.10499999672174454,
+                  0.07199999690055847,
+                  0.050999999046325684,
+                  1.0
+                ]
+              },
+              {
+                "position": 0.7900000214576721,
+                "rgba": [
+                  0.28999999165534973,
+                  0.22300000488758087,
+                  0.16599999368190765,
+                  1.0
+                ]
+              }
+            ],
+            "nominal_bump_distance_m": 0.017999999225139618,
+            "nominal_bump_strength": 0.27000001072883606
+          },
+          "Native green-gray current twig": {
+            "actual_color_ramp_entries": [
+              {
+                "position": 0.23999999463558197,
+                "rgba": [
+                  0.041999999433755875,
+                  0.04899999871850014,
+                  0.02500000037252903,
+                  1.0
+                ]
+              },
+              {
+                "position": 0.7900000214576721,
+                "rgba": [
+                  0.14000000059604645,
+                  0.10199999809265137,
+                  0.05700000002980232,
+                  1.0
+                ]
+              }
+            ],
+            "nominal_bump_distance_m": 0.017999999225139618,
+            "nominal_bump_strength": 0.27000001072883606
+          }
+        },
+        "actual_wood_axis_count": 802,
+        "candidate_nominal_stack_total_budget_m": 0.00065,
+        "scope": "Actual source native active material and strict local physical normal-response bound, original owner color/scale/visibility FCurves and previously independent stock-proven all-date woody native key payloads. Correct optical age/material response candidate only. Nominal strength*distance is a scale comparison, not actual rendered bump displacement. The model uses source-relative illustrative tissue maturation, not real elapsed botanical age. No native execution, source mutation or optical acceptance.",
+        "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+        "source_dates": [
+          1,
+          30,
+          90,
+          150,
+          221,
+          283,
+          339,
+          402,
+          451,
+          474,
+          510,
+          534,
+          590,
+          666,
+          738,
+          840
+        ],
+        "source_exact_original_ring_archive_sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+        "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+        "source_stock_receipt_sha256": {
+          "leaf-wood": "e11b78772eca8fa5cf9123976f39f13835081a813890284ad5b38026d1beb03e"
+        },
+        "species": "Jacaranda cuspidifolia Mart.",
+        "species_slug": "jac"
+      }
+    },
+    "silk": {
+      "candidate_source_fcurve_ledger": {
+        "canonical_bytes": 1962488,
+        "canonical_sha256": "50824fdd12cf04b6ced385d50c4bcde5159ca0df395a7a0365195b002c7478d8",
+        "rows": 576
+      },
+      "full_source_local_only": {
+        "bytes": 1967447,
+        "sha256": "7d252fc1b27784178a864e5c25340056551421e6f1d215bc6deaad15a92a5e8d"
+      },
+      "source_actual_summary": {
+        "actual_all_native_owner_actions_distinct": true,
+        "actual_all_old_wood_owner_and_season_source_unmodified": true,
+        "actual_candidate_max_aggregate_nominal_normal_budget_to_source_ring_ratio": 0.07900000378305945,
+        "actual_candidate_uses_original_visible_source_tissue_only": true,
+        "actual_class_summary": {
+          "major": {
+            "actual_first_visible_basal_radius_mm_quantile": [
+              0.0001423552387543125,
+              0.00044298846210252704,
+              0.002904822339736637,
+              0.009477416545868068,
+              0.01788582781037781
+            ],
+            "actual_largest_one_frame_candidate_age_jump": 0.03044204824346708,
+            "actual_largest_one_frame_candidate_radius_jump": 0.0143703925237042,
+            "actual_max_body_radius_mm_quantile": [
+              4.90763589735997,
+              7.436932149008868,
+              25.233898087272625,
+              36.77907887178371,
+              55.47327689135192
+            ],
+            "axes": 47,
+            "old_axis_dates_with_local_radius_less_than_nominal_virtual_bump": 26547,
+            "old_no_color_action_count": 0
+          },
+          "root": {
+            "actual_first_visible_basal_radius_mm_quantile": [
+              0.2707335780605275,
+              0.27410302167573186,
+              0.46601850635752934,
+              0.4946670176254723,
+              0.5008539237720658
+            ],
+            "actual_largest_one_frame_candidate_age_jump": 0.009624432129315547,
+            "actual_largest_one_frame_candidate_radius_jump": 0.008178379182407158,
+            "actual_max_body_radius_mm_quantile": [
+              30.012885405801818,
+              30.41236512488427,
+              45.814422617475685,
+              47.629543407288494,
+              48.08548113838663
+            ],
+            "axes": 6,
+            "old_axis_dates_with_local_radius_less_than_nominal_virtual_bump": 5040,
+            "old_no_color_action_count": 0
+          },
+          "trunk": {
+            "actual_first_visible_basal_radius_mm_quantile": [
+              2.7119182909102584,
+              2.7119182909102584,
+              2.7119182909102584,
+              2.7119182909102584,
+              2.7119182909102584
+            ],
+            "actual_largest_one_frame_candidate_age_jump": 0.009624432129315547,
+            "actual_largest_one_frame_candidate_radius_jump": 0.014423382345910118,
+            "actual_max_body_radius_mm_quantile": [
+              213.97980754585916,
+              213.97980754585916,
+              213.97980754585916,
+              213.97980754585916,
+              213.97980754585916
+            ],
+            "axes": 1,
+            "old_axis_dates_with_local_radius_less_than_nominal_virtual_bump": 305,
+            "old_no_color_action_count": 0
+          },
+          "twig": {
+            "actual_first_visible_basal_radius_mm_quantile": [
+              1.3122665426765766e-05,
+              0.00021939378911373604,
+              0.0015958961657825527,
+              0.0051966233797160494,
+              0.01281474312180736
+            ],
+            "actual_largest_one_frame_candidate_age_jump": 0.04297677988445192,
+            "actual_largest_one_frame_candidate_radius_jump": 0.007287995106794093,
+            "actual_max_body_radius_mm_quantile": [
+              0.7570024605658905,
+              1.649213582054317,
+              4.319325762815235,
+              12.655200205720877,
+              19.48591268870123
+            ],
+            "axes": 522,
+            "old_axis_dates_with_local_radius_less_than_nominal_virtual_bump": 243006,
+            "old_no_color_action_count": 522
+          }
+        },
+        "actual_every_candidate_positive_visible_integer_nominal_normal_budget_at_most_8percent_local_ring_radius": true,
+        "actual_mat_assignments": {
+          "Native green-gray current twig": 522,
+          "Silk V3 \u2022 sappy cambium to mature bark": 54
+        },
+        "actual_new_candidate_age_and_support_scalar_monotonic_across_all840_integer_dates": true,
+        "actual_old_native_material_graph_numeric_census": {
+          "Native green-gray current twig": {
+            "actual_color_ramp_entries": [
+              {
+                "position": 0.23999999463558197,
+                "rgba": [
+                  0.041999999433755875,
+                  0.04899999871850014,
+                  0.02500000037252903,
+                  1.0
+                ]
+              },
+              {
+                "position": 0.7900000214576721,
+                "rgba": [
+                  0.14000000059604645,
+                  0.10199999809265137,
+                  0.05700000002980232,
+                  1.0
+                ]
+              }
+            ],
+            "nominal_bump_distance_m": 0.017999999225139618,
+            "nominal_bump_strength": 0.27000001072883606
+          },
+          "Silk V3 \u2022 sappy cambium to mature bark": {
+            "actual_color_ramp_entries": [
+              {
+                "position": 0.23999999463558197,
+                "rgba": [
+                  0.0820000022649765,
+                  0.05999999865889549,
+                  0.03799999877810478,
+                  1.0
+                ]
+              },
+              {
+                "position": 0.7900000214576721,
+                "rgba": [
+                  0.23999999463558197,
+                  0.17599999904632568,
+                  0.11800000071525574,
+                  1.0
+                ]
+              }
+            ],
+            "nominal_bump_distance_m": 0.017999999225139618,
+            "nominal_bump_strength": 0.27000001072883606
+          }
+        },
+        "actual_wood_axis_count": 576,
+        "candidate_nominal_stack_total_budget_m": 0.0002,
+        "scope": "Actual source native active material and strict local physical normal-response bound, original owner color/scale/visibility FCurves and previously independent stock-proven all-date woody native key payloads. Correct optical age/material response candidate only. Nominal strength*distance is a scale comparison, not actual rendered bump displacement. The model uses source-relative illustrative tissue maturation, not real elapsed botanical age. No native execution, source mutation or optical acceptance.",
+        "source_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+        "source_dates": [
+          1,
+          30,
+          90,
+          150,
+          221,
+          283,
+          339,
+          402,
+          451,
+          474,
+          510,
+          534,
+          590,
+          666,
+          738,
+          840
+        ],
+        "source_exact_original_ring_archive_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+        "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+        "source_stock_receipt_sha256": {
+          "emergence": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627",
+          "keys": "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2",
+          "season": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3",
+          "young": "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715"
+        },
+        "species": "Albizia julibrissin Durazz.",
+        "species_slug": "silk"
+      }
+    }
+  }
+}

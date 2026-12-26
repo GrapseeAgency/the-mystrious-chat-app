@@ -1,0 +1,15 @@
+{
+  "scope": "Actual earlier accepted Rhodo V246 source-only geometry. Physically improved true early/later root collar real grade and severe area evidence, held rather than new native proof due two small per-date fold count increases. Current V24731 native not confirmed. Exact earlier root source preserved; native untouched.",
+  "source_files": [
+    {
+      "path": "actual-prior-rhodo-v246-root-age-collar-source-candidate.json",
+      "bytes": 233316,
+      "sha256": "16874fe1b180f78ec35bf1f704800f304c715fd3c74999a4e52b87fd7ba78d9f"
+    },
+    {
+      "path": "audit_prior_rhodo_true_early_and_mature_root_collar.py",
+      "bytes": 8124,
+      "sha256": "5a48c0f239296ab3058fec9381070e2c864ff958b777b15502208fb5bcea5695"
+    }
+  ]
+}

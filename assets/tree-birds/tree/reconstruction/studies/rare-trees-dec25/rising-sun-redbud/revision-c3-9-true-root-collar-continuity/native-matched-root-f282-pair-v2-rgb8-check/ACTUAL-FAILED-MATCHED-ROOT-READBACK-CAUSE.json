@@ -1,0 +1,25 @@
+{
+  "actualDiscardedNativeIHDRUnknown": true,
+  "actualNativePreviousExit": 19,
+  "actualNativePreviousGuardWallSeconds": 106.98,
+  "actualPreviousFailedNativeGuardLogSHA256": "52b92d19be1c0d78a6b8a07020c07e7baab6986f2fea46e000a251075d722b53",
+  "actualPreviousNativeOutputExists": false,
+  "actualRenderFinishedBeforeReadbackFailure": true,
+  "actualSourceNativeStoredOutputBeforeAfterReceiptSHA256": "49cadf7f1eb6a6a1496e918d93e34d55338e3093bafb1531facf2b44582e2e75",
+  "kind": "Actual prior matched BEFORE native render completed, private PNG not retained after invalid readback predicate; source-only exact format correction",
+  "nativeStartedInCorrection": false,
+  "newExactSevenFieldIHDR": [
+    360,
+    640,
+    8,
+    2,
+    0,
+    0,
+    0
+  ],
+  "oldImpossiblePNGPredicate": "struct.unpack_from('>IIBBBBB',...) returns seven fields; old comparison had six fields",
+  "previousProbeSHA256": "deaccd57c22ea2d429f1e2569f37ebf078e66b602702579cce88e05f32b8b574",
+  "previousScopeSHA256": "8044e8a1ae3398314bbd148c1cc8b185fdeef1753ec74ec435f1100f6c6dee91",
+  "previousWrapperSHA256": "1621c6a544b8502d96994ab880d8851dda02746ebf4c059126cb0cb767dbeadd",
+  "sameCameraAndSourceBothSides": true
+}

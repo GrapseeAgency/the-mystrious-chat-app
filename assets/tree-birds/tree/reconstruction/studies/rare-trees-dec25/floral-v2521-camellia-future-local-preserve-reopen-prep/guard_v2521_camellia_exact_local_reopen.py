@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Future root-only exact actual Cam V2521 local independent full stock,
+actual successful native material author and neutral UI-only custody plus
+previous cumulative V249 full stock. Original 150s/2CPU/6GiB/2800MiB RSS/
+96MiB file/no-network native supervisor; no render, retry, opaque transfer.
+"""
+import argparse,json,sys,shutil
+from pathlib import Path
+D=Path(__file__).resolve().parent;ROOT=D.parent;P=ROOT/'floral-v248-additive-native-derivative-prep';V=ROOT/'floral-v2521-camellia-future-native-stock-prep';sys.path.insert(0,str(P))
+from v2521_actual_local_custody import SPECIES,V2521_STEM,V2521_NAME,AUTHOR_GUARD_SHA,AUTHOR_GUARD,PRIOR_NAMES,prior_values,sha,need,rows,actual_neutral,independent_stream_compare
+from guard_v248_additive_author_only import supervisor
+VERIFY=V/'verify_complete_v2521_camellia_periderm_local.py';VERIFY_SHA='c5d1b6b3add42de22b220b659ed5bbd37cce706400f982f56e3f2f648ec5c349'
+PINS={'v2521_actual_local_custody.py':'842d517e930bacd23f4104f7455e7db049bb05caf61e63726f8fe1b3723e24f7','neutralize_actual_v2521_local.py':'2253e6c5ca83b3ea616ff3a3b6355722e43a8d2d2e3a244f6ce42164c02f0ad3','../floral-v2521-camellia-future-native-stock-prep/replay_v249_full_verifier_on_exact_v2521_path.py':'2e8736f5c0cf44dbec44a286580d720d23055dfcb95aa1e060c7cdef22f80709','../floral-v2521-bark-exact-prior-editor-source/verify_native_species_periderm_v2521.py':'0b83f7d98b9f726e2c21a0b40f8840f94c1fab29d0c412a66109f171c4fdf914','../floral-v248-additive-native-derivative-prep/guard_v248_additive_author_only.py':'de7c9db6267621f762d8c94f747d69542d1b6bfcaee97c12557b2c22c04099dc'}
+PERMIT='ROOT_COORDINATED_FLORAL_V2521_CAMELLIA_PERIDERM_LOCAL_REOPEN_ONLY'
+def pins():
+ need(sha(VERIFY)==VERIFY_SHA and sha(AUTHOR_GUARD)==AUTHOR_GUARD_SHA,'actual exact reviewed previous native stock/new material author source changed')
+ for n,h in PINS.items():
+  p=(D/n).resolve();need(p.is_relative_to(ROOT)and p.is_file()and sha(p)==h,'actual exact new local custody/independent native stock source changed')
+ rows()
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--species',choices=[SPECIES],required=True);p.add_argument('--permit',choices=[PERMIT],required=True);p.add_argument('--mode',choices=['reopen'],required=True)
+ for n in (*PRIOR_NAMES,'input','sha256','original-sha256','author-receipt-sha256','author-guard-sha256','metadata-sha256','output','state'):p.add_argument('--'+n,required=True)
+ a=p.parse_args();previous=prior_values(a);root=ROOT/SPECIES;stem=V2521_STEM+'-clean-reopen';out=Path(a.output).absolute();state=Path(a.state).absolute();src=Path(a.input).absolute();need(out==root/stem and state==root/(stem+'-state')and not out.exists()and not state.exists()and not out.is_symlink()and not state.is_symlink()and out.parent.is_dir(),'exact one actual new source stock scope and fresh disjoint output/state')
+ pins();m=supervisor();need(m.host()>=6*1024**2 and shutil.disk_usage(out.parent).free>=400*1024**2,'unchanged exact original host/output floor')
+ orig,meta=actual_neutral(a.original_sha256,a.author_receipt_sha256,a.author_guard_sha256,previous,src,a.sha256,a.metadata_sha256);before=independent_stream_compare(SPECIES,orig,src,meta);state.mkdir(mode=0o700)
+ cmd=[str(m.NATIVE),'-b','--factory-startup','--disable-autoexec','-t','2','--python-exit-code','17','--python',str(VERIFY),'--','--species',SPECIES,'--input',str(src),'--sha256',a.sha256,'--author-receipt-sha256',a.author_receipt_sha256]
+ for n,v in zip(PRIOR_NAMES,previous):cmd.extend(('--'+n,v))
+ try:rec,proof=m.run(cmd,'reopen',state)
+ finally:pins();m.pins(Path(m.__file__).resolve().parent)
+ orig1,meta1=actual_neutral(a.original_sha256,a.author_receipt_sha256,a.author_guard_sha256,previous,src,a.sha256,a.metadata_sha256);after=independent_stream_compare(SPECIES,orig1,src,meta1);need(before==after and meta==meta1 and orig==orig1,'actual exact original/clean current native material source/metadata custody changed while independent stock')
+ need(rec['sha256']==a.sha256 and rec['editor_native']and rec['v2521_actual_prior_full_native_V249_stock_witnesses_identical']and rec['v2521_actual_prior_entire_native_scene_inventory_identical']and rec['v2521_actual_prior_ground_six_shape_keys_identical']and rec['v2521_actual_prior_native_source_sha256']==previous[3]and rec['v2521_actual_prior_native_stock_sha256']==previous[5]and rec['v2521_actual_prior_native_stock_guard_sha256']==previous[6]and rec['v249_actual_prior_all_original_tree_native_physical_witnesses_identical']and rec['v249_actual_prior_all_rooted_ground_native_physical_witnesses_identical']and rec['v249_actual_prior_whole_native_scene_inventory_identical']and rec['v24731_actual_native_independent_body_and_owner_motion']['actual_independent_native_all_body_float32_keys_verified']['actual_native_all_shape_coord_bytes_equal_exact_source'],'actual full retained prior native all body/ground/foliage/geometry and scene inventory witnesses missing')
+ n=rec['v2521_actual_new_independent_native_species_periderm_source'];s=n['actual_exact_original_native_material_nodes_defaults_and_nonterminal_links'];need(n['actual_new_native_species_periderm_node_count']==22 and n['actual_native_species_periderm_source_contract_sha256']==meta['actual_new_native_periderm_source_contract_sha256']and n['actual_new_species_true_metric_colour_relief_and_age_chain_verified']and s['source_original_native_output_socket_defaults_also_fingerprinted']and s['source_original_native_editor_layout_also_fingerprinted']and s['original_native_material_animation_channel_count']>=2 and s['original_native_animation_key_count']>=8,'actual new native species bark source chain/old editable shader/output age animation custody incomplete')
+ rec['actual_v2521_local_original_vs_neutral_independent_decoded_byte_identity']=after;out.mkdir(mode=0o700);p=out/'native-reopen-receipt.json';p.write_text(json.dumps(rec,indent=2)+'\n')
+ result=dict(species=SPECIES,mode='reopen',guard_proof=proof,native_binary_sha256=m.NATIVE_SHA,unchanged_reviewed_supervisor_sha256='65262eb19bcff8ff65d1217921bf1260f4ce62b8c40bc174e9771c4982009023',actual_previous_complete_V249_native_stock_witnesses_identical=True,actual_original_whole_native_scene_geometry_inventory_identical=True,actual_all_previous_six_native_ground_keys_identical=True,actual_new_independent_native_shader_nodes=22,actual_previous_native_material_full_snapshot_unchanged=True,actual_original_master_sha256=a.original_sha256,actual_neutral_master_sha256=a.sha256,actual_author_receipt_sha256=a.author_receipt_sha256,actual_author_guard_receipt_sha256=a.author_guard_sha256,actual_metadata_receipt_sha256=a.metadata_sha256,actual_prior_full_native_source_sha256=previous[3],actual_prior_full_native_stock_sha256=previous[5],actual_prior_full_native_stock_guard_sha256=previous[6],source_pins=PINS,output_files={p.name:dict(bytes=p.stat().st_size,sha256=sha(p))},local_only=True,remote_readback_verified=False,scope='Native complete local independent material source stock only, previous physical source retained; actual new art/native lifecycle/remote/app acceptance separate.')
+ (out/'guard-receipt.json').write_text(json.dumps(result,indent=2)+'\n');print('SEALED_GUARDED_REOPEN '+json.dumps(result),flush=True)
+if __name__=='__main__':main()
