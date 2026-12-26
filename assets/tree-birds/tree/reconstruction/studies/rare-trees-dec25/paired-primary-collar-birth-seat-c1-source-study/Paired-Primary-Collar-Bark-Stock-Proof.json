@@ -1,0 +1,149 @@
+{
+  "ginkgo": {
+    "actual_future_native_fields": {
+      "birth": {
+        "bytes": 2119856,
+        "sha256": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+      },
+      "flow": {
+        "bytes": 6359568,
+        "sha256": "fa63c656ab8c2a74fc642c1fe61fdab50667526928bda9dfe2af85c3c2b9fe3c"
+      },
+      "rest": {
+        "bytes": 6359568,
+        "sha256": "388cf1b41288390db00403974f82358b40de9fe27dc7365aa3def51f21e1f882"
+      }
+    },
+    "actual_local_bark_update": {
+      "actual_primary_axes": [
+        16,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "actual_related_axis_count": 75,
+      "all_birth_count_exact": 529964,
+      "changed_flow_vertices": 1000,
+      "changed_rest_vertices": 880,
+      "old_flow_addresses_exact": 5624,
+      "unrelated_saved_flow_vertices_exact": 524340
+    },
+    "actual_old_native_field_read": {
+      "actual_block_header_count": 33181,
+      "actual_field_payloads": {
+        "birth": {
+          "bytes": 2119856,
+          "sha256": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+        },
+        "flow": {
+          "bytes": 6359568,
+          "sha256": "a6915ab41fba61d536d2cf7037d63b1802c5ced4b4c06122c4f9c29c43147364"
+        },
+        "rest": {
+          "bytes": 6359568,
+          "sha256": "c69075a46405a0d253f627a54dfb30757aab6050832d7fe1bd57fe3874604c7a"
+        }
+      },
+      "actual_stock_readback_sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06",
+      "current_actual_native_sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201",
+      "duplicate_exact_field_payloads": 1,
+      "native_frames_decoded": 221,
+      "scope": "Exact compressed current source pinned, actual independently reopened field payloads all matched. No full decoded stream claim.",
+      "total_native_frames": 262
+    },
+    "actual_old_native_fields": {
+      "birth": {
+        "bytes": 2119856,
+        "sha256": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5"
+      },
+      "flow": {
+        "bytes": 6359568,
+        "sha256": "a6915ab41fba61d536d2cf7037d63b1802c5ced4b4c06122c4f9c29c43147364"
+      },
+      "rest": {
+        "bytes": 6359568,
+        "sha256": "c69075a46405a0d253f627a54dfb30757aab6050832d7fe1bd57fe3874604c7a"
+      }
+    },
+    "actual_r3_parent_sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201",
+    "actual_stock_readback_sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06",
+    "kind": "bark",
+    "numpy": "2.2.4"
+  },
+  "sweetgum": {
+    "actual_future_native_fields": {
+      "birth": {
+        "bytes": 1161788,
+        "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+      },
+      "flow": {
+        "bytes": 3485364,
+        "sha256": "640b25defd65283aebd69ef417bfaeef8d31e86c07b6733f53a21ccc36f0e818"
+      },
+      "rest": {
+        "bytes": 3485364,
+        "sha256": "bfb2b24bdf68e2707a68a33eafbba2f76fb774582a7d28d9b0209317df2988d7"
+      }
+    },
+    "actual_local_bark_update": {
+      "actual_primary_axes": [
+        27,
+        29,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "actual_related_axis_count": 68,
+      "all_birth_count_exact": 290447,
+      "changed_flow_vertices": 1180,
+      "changed_rest_vertices": 1040,
+      "old_flow_addresses_exact": 6020,
+      "unrelated_saved_flow_vertices_exact": 284427
+    },
+    "actual_old_native_field_read": {
+      "actual_block_header_count": 38207,
+      "actual_field_payloads": {
+        "birth": {
+          "bytes": 1161788,
+          "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+        },
+        "flow": {
+          "bytes": 3485364,
+          "sha256": "cceb0a1321cebe870ae9cccd370c62cfbb2ff5741d2d51ab8f1c8652a1b3b2bb"
+        },
+        "rest": {
+          "bytes": 3485364,
+          "sha256": "dcdec71ae9aa96bdb561e21bcf75d18fc3b398442ded13d5defe25371c2bd0c6"
+        }
+      },
+      "actual_stock_readback_sha256": "45788edf529553600f18b73307dc6fa960df19e9f7b7f56a0e412462d203f43d",
+      "current_actual_native_sha256": "18af429ff92c0146223255be5d71261286950eb10746e64aadb37e19721cb703",
+      "duplicate_exact_field_payloads": 1,
+      "native_frames_decoded": 149,
+      "scope": "Exact compressed current source pinned, actual independently reopened field payloads all matched. No full decoded stream claim.",
+      "total_native_frames": 174
+    },
+    "actual_old_native_fields": {
+      "birth": {
+        "bytes": 1161788,
+        "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+      },
+      "flow": {
+        "bytes": 3485364,
+        "sha256": "cceb0a1321cebe870ae9cccd370c62cfbb2ff5741d2d51ab8f1c8652a1b3b2bb"
+      },
+      "rest": {
+        "bytes": 3485364,
+        "sha256": "dcdec71ae9aa96bdb561e21bcf75d18fc3b398442ded13d5defe25371c2bd0c6"
+      }
+    },
+    "actual_r3_parent_sha256": "18af429ff92c0146223255be5d71261286950eb10746e64aadb37e19721cb703",
+    "actual_stock_readback_sha256": "45788edf529553600f18b73307dc6fa960df19e9f7b7f56a0e412462d203f43d",
+    "kind": "bark",
+    "numpy": "2.2.4"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "actual_parents": {
+    "ginkgo": {
+      "author": {
+        "bytes": 8700,
+        "sha256": "9e391fada3f6bf9718afe76a05a6fdce759831400da0a0aa046d22085171c992"
+      },
+      "author_guard": {
+        "bytes": 1551,
+        "sha256": "4efaf21cfb67313286ec8aeece993466bd902d129128107c8db8782312e6a9dc"
+      },
+      "edition": "native-v5.2r3-garden",
+      "future_edition": "native-v5.2r3c1-cambial-junctions",
+      "future_name": "Autumn-Gold-Ginkgo-Living-Scaffold-Junctions-v5.2r3c1.blend",
+      "future_title": "Autumn Gold Ginkgo | Living Scaffold Junctions V5.2r3c1",
+      "geometry_proof": "Ginkgo-Primary-Collar-All-Age-Stock-Proof.json",
+      "master": {
+        "bytes": 64488917,
+        "sha256": "58a5302b56d16a2502281ccec23a930b5e3fdd624ffc2f3f45ae008c2a663201"
+      },
+      "name": "Autumn-Gold-Ginkgo-Fine-Root-Garden-v5.2r3.blend",
+      "old_source_proof_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+      "peak": 572,
+      "reopen": {
+        "bytes": 24603,
+        "sha256": "3ff5e10d6cbcb3f09de87cfa8a9eb1e3a399dc22b33b728a9104b7c9549a0c06"
+      },
+      "reopen_guard": {
+        "bytes": 1355,
+        "sha256": "7902e2805a68eeebc6583a0c77a5851fbd77cf67920056ba6eb7d42cfc129da5"
+      },
+      "welded_sockets": 19091,
+      "wood_faces": 572794,
+      "wood_vertices": 529964
+    },
+    "sweetgum": {
+      "author": {
+        "bytes": 8549,
+        "sha256": "c305f05ccde92a45edfae15e75c5ef92db8cc61480fa8541902b26a011510b53"
+      },
+      "author_guard": {
+        "bytes": 1552,
+        "sha256": "f95683d68e8e34472aaaa7d4423f38390971b9a250c07b7bf1eeae2e3d003ff1"
+      },
+      "edition": "native-v4.1r3-garden",
+      "future_edition": "native-v4.1r3c1-cambial-junctions",
+      "future_name": "American-Sweetgum-Living-Scaffold-Junctions-v4.1r3c1.blend",
+      "future_title": "American Sweetgum | Living Scaffold Junctions V4.1r3c1",
+      "geometry_proof": "Sweetgum-Primary-Collar-All-Age-Stock-Proof.json",
+      "master": {
+        "bytes": 40650820,
+        "sha256": "18af429ff92c0146223255be5d71261286950eb10746e64aadb37e19721cb703"
+      },
+      "name": "American-Sweetgum-Fine-Root-Garden-v4.1r3.blend",
+      "old_source_proof_sha256": "31a3d104c512862d3a5398eec1b8059736b3e3985903ebdb72a2d791907b92ca",
+      "peak": 566,
+      "reopen": {
+        "bytes": 30317,
+        "sha256": "45788edf529553600f18b73307dc6fa960df19e9f7b7f56a0e412462d203f43d"
+      },
+      "reopen_guard": {
+        "bytes": 1357,
+        "sha256": "09e2632e8fb8e1df5d77cb7be4672444d09d722c7fa0b36d240fba09d63cef7f"
+      },
+      "welded_sockets": 5864,
+      "wood_faces": 308379,
+      "wood_vertices": 290447
+    }
+  },
+  "exact_prior_source_closures": {
+    "asymmetric_roots": {
+      "bytes": 4266,
+      "sha256": "f2fd9a8decbb491c838cbadcd6b500d5cf923c86ffa1100c653583a7994ea1e8"
+    },
+    "ginkgo_original_v51": {
+      "bytes": 3301,
+      "sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d"
+    },
+    "guard_runtime": {
+      "bytes": 21833,
+      "sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40"
+    },
+    "root_garden_r3": {
+      "bytes": 7297,
+      "sha256": "ebb872f8338d42bf8556d08e63968b38d136fe6859ea8059939fe3c017721e8e"
+    },
+    "sweetgum_original_v4": {
+      "bytes": 3051,
+      "sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555"
+    }
+  },
+  "exact_stock_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "files": {
+    "Ginkgo-Primary-Collar-Actual-Stock-Source-Readback.jsonl": {
+      "bytes": 78700,
+      "sha256": "9bc61c223f209bf2c3caa07571e004f87e059315924ef14d9fb66ffa9855f78e"
+    },
+    "Ginkgo-Primary-Collar-All-Age-Stock-Proof.json": {
+      "bytes": 77215,
+      "sha256": "254da0880576e2e642a3cff092c8958ec1add3e202138089085dd616c27fab61"
+    },
+    "Paired-Primary-Collar-Bark-Stock-Proof.json": {
+      "bytes": 5198,
+      "sha256": "5d6f10906ddb08d4e80e181172c11b7e4a9c7d2bb292c174dd33e90890973675"
+    },
+    "Sweetgum-Primary-Collar-Actual-Stock-Source-Readback.jsonl": {
+      "bytes": 86988,
+      "sha256": "87bdeb66a18fb97a3f1a47f1b6756c8dd0dd76b5670fc992b09810f37a1a6a43"
+    },
+    "Sweetgum-Primary-Collar-All-Age-Stock-Proof.json": {
+      "bytes": 85501,
+      "sha256": "38a5cdb2a26700a21c65a046de4bf0864cd89a68f53b23e2526652c5144a1efe"
+    },
+    "paired_primary_collar_curved_mantle.py": {
+      "bytes": 18698,
+      "sha256": "c2376365f2184742adb021c41e1fea5821cca52e4a2701d4360a8860a9912361"
+    },
+    "paired_primary_collar_dependent_bark_fields.py": {
+      "bytes": 4114,
+      "sha256": "f9a828279089c2f175bc943fea97d6b3fc13229f7fd2b8bba3c455f72eb129c2"
+    },
+    "paired_primary_collar_exact_native_field_reader.py": {
+      "bytes": 2221,
+      "sha256": "57a119753cc283d67bfd9bd995449f823252294b9ca0c1549a754f9149fedf1c"
+    },
+    "paired_primary_collar_full_foreign_gate.py": {
+      "bytes": 3828,
+      "sha256": "8b315b882a1a257685f8aa7ff0cefbdaa1344b4fe601c645438a6fee464de269"
+    },
+    "paired_primary_collar_native_author_reopen.py": {
+      "bytes": 13859,
+      "sha256": "25e4a793f9a8e59f861fb436a3ea2a81924b30ee4302c6ad58f06a94a734c35e"
+    },
+    "paired_primary_collar_stock_readback.py": {
+      "bytes": 8266,
+      "sha256": "1c3e8e0c79121dbddd52a03e8d710f961c2063ed47d15997166781865bb064cd"
+    },
+    "paired_primary_collar_stock_zstd.py": {
+      "bytes": 2058,
+      "sha256": "7bc7cbd37e4856fb3b1c57ed06e67a6d080a985eea8fa878c1fc67fb087cfa1b"
+    }
+  },
+  "limitations": "Original native selected changed-face proof at 20 saved keys and 19 midpoints, local source proof at 38 linear quarters; finite samples, not an arbitrary continuous-time or wind intersection theorem. Physical curved parent skin plus gradually seated proximal neck and exact original organ host positions. Actual native root, turf, earlier R3 material graphs and entire scene preserved. Art must be judged with real branch close-up, not numerical crossings only.",
+  "schema": "anuxeve.rare-tree.original-primary-living-junctions-readable-source-closure.v1",
+  "scope": "Separate additive exact R3-parent primary branch collar candidate, independent from R4 root and grain and Ginkgo fan-spur. Actual literal original topology and 20 native age keys, real same selected branch supports and original clocks. No source/master replacement, new native result, shaded proof or art acceptance yet."
+}

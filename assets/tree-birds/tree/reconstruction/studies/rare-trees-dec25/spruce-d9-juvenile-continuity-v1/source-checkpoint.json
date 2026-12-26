@@ -1,0 +1,77 @@
+{
+  "actual_native_launch_by_worker": false,
+  "local_guard_input_paths": [
+    {
+      "bytes": 1917354,
+      "path": "colorado-blue-spruce/d9-direct-needle-expectations/direction-records.json",
+      "purpose": "Local deterministic guard input only; no opaque native transfer.",
+      "sha256": "30f666d4037cdfdd693feaec43a08c1d49ea61fde73031b97acf4efd2d66c390"
+    },
+    {
+      "bytes": 306432,
+      "path": "colorado-blue-spruce/d9-root-curve-expectations/root-curve-additive.f32",
+      "purpose": "Local deterministic guard input only; no opaque native transfer.",
+      "sha256": "49afa5a665010602adfb25b0b0c8001264e478d2351565b0074db6312681a1ef"
+    }
+  ],
+  "paths": [
+    {
+      "bytes": 9328,
+      "git_blob_sha1": "c8c872cdb477e9adf58380215e11da352bebb548",
+      "path": "spruce-d9-juvenile-continuity-v1/spruce_d9_needle_direction.py",
+      "sha256": "29057866e746248ae7f87a8da62683dbef4e7eabfe8ae04cf3c1a9f605c39b56"
+    },
+    {
+      "bytes": 6836,
+      "git_blob_sha1": "5ce6397a476153eced70281bb8553a4809411b70",
+      "path": "spruce-d9-juvenile-continuity-v1/direction-source-expected.json",
+      "sha256": "9b92869a9b249594377d40ff341b176625876f98bff3b43e8bf126e0173048da"
+    },
+    {
+      "bytes": 14480,
+      "git_blob_sha1": "4a6ba8328239312484075a578e1a92c53933b9d8",
+      "path": "spruce-d9-juvenile-continuity-v1/spruce_d9_native_needle_direction.py",
+      "sha256": "9463e84e750c816e71678070da073758fdc401775125be30a18c249656aa7cf9"
+    },
+    {
+      "bytes": 14595,
+      "git_blob_sha1": "76b6b4ac642fcf9c4d8a7a1ebe824a0c93c9a27a",
+      "path": "spruce-d9-juvenile-continuity-v1/spruce_d9_native_needle_direction_strict.py",
+      "sha256": "ec2abfd1ae750c62a0465ab6b6032cabe86530928eca70e365be993d72085905"
+    },
+    {
+      "bytes": 16389,
+      "git_blob_sha1": "d52e62844b8d7528306563b981603ba2b0189aee",
+      "path": "spruce-d9-juvenile-continuity-v1/spruce_d9_root_continuity.py",
+      "sha256": "e16a7723889adff22bc2fa516f2bacd02d677126d7544b4426e7a314c9b58e15"
+    },
+    {
+      "bytes": 25019,
+      "git_blob_sha1": "f8dd0e45cbf5b3341fa9555d3c7dc11f922a4c13",
+      "path": "spruce-d9-juvenile-continuity-v1/spruce_d9_native_continuity.py",
+      "sha256": "403b0dec054ad67e0828de875d038f54897bf49295580c1dbb956cdf3c5e2794"
+    },
+    {
+      "bytes": 8667,
+      "git_blob_sha1": "64bd29b948dbff00f00f7acb7753072b63f3938f",
+      "path": "spruce-d9-juvenile-continuity-v1/guard_d9_native_continuity.sh",
+      "sha256": "ce569c4f365318efa49ddde717ab659f1a874739d30ad9efd0d7a887428acfe3"
+    },
+    {
+      "bytes": 6836,
+      "git_blob_sha1": "5ce6397a476153eced70281bb8553a4809411b70",
+      "path": "colorado-blue-spruce/d9-direct-needle-expectations-source-proof.json",
+      "sha256": "9b92869a9b249594377d40ff341b176625876f98bff3b43e8bf126e0173048da"
+    },
+    {
+      "bytes": 190559,
+      "git_blob_sha1": "c2823d8c37a733113799c2805e3a657866cb1864",
+      "path": "colorado-blue-spruce/d9-root-curve-expectations-source-proof.json",
+      "sha256": "f8ddfa94b1cacbb59855c3423eb57202b5b00bbf02dc68981ecfa9f4062af692"
+    }
+  ],
+  "scope": "D9 exact readable source checkpoint, pure source evidence. Does not certify native author, independent reopen, optics or final artistic acceptance.",
+  "source_D8_actual_root_ray_sha256": "4992fdc2a85dc4d9885c4613ddce0c6253acfcf69cef51f9cf03742b529fe031",
+  "source_D8_native_sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "species": "Colorado blue spruce (Picea pungens)"
+}

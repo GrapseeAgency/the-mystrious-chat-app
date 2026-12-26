@@ -1,0 +1,4717 @@
+{
+  "actual_D8_continuous_root_exposed_above3mm_m": 0.04391542887145804,
+  "actual_D8_continuous_root_exposed_radius_m": 0.05063909144102975,
+  "actual_old_trunk_ring_already_below_real_grade": true,
+  "actual_old_vertex_only_exposed_radius_m": 0.0029206264018416805,
+  "actual_pure_continuous_surface_observations": [
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": 0.0050000006269100665,
+      "actual_root_highest_shoulder_m": 0.030679973972450036,
+      "age_years": 0.85,
+      "new_sampled_exposed_radius_m": 0.007242617334287108,
+      "new_sampled_radius_above3mm_m": 0.007242617334287108,
+      "old_sampled_exposed_radius_m": 0.007242617334287108,
+      "old_sampled_radius_above3mm_m": 0.007242617334287108,
+      "per_root": [
+        {
+          "actual_tip_highest_m": 0.004999999427308763,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.007080093322714376,
+              "0.0": 0.007080093322714376,
+              "0.003": 0.007080093322714376,
+              "0.01": 0.00029261972343465613
+            },
+            "actual_highest_crest_m": 0.03067774544236032,
+            "samples": 22512
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.007080093322714376,
+              "0.0": 0.007080093322714376,
+              "0.003": 0.007080093322714376,
+              "0.01": 0.00029261972343465613
+            },
+            "actual_highest_crest_m": 0.03067774544236032,
+            "samples": 22512
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": 0.004999999411484088,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004817851615839952,
+              "0.0": 0.004817851615839952,
+              "0.003": 0.004817851615839952,
+              "0.01": 0.0003411417170045876
+            },
+            "actual_highest_crest_m": 0.030677652941930977,
+            "samples": 16632
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004817851615839952,
+              "0.0": 0.004817851615839952,
+              "0.003": 0.004817851615839952,
+              "0.01": 0.0003411417170045876
+            },
+            "actual_highest_crest_m": 0.030677652941930977,
+            "samples": 16632
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": 0.005000000453983983,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.007242617334287108,
+              "0.0": 0.007242617334287108,
+              "0.003": 0.007242617334287108,
+              "0.01": 0.00038034423319295335
+            },
+            "actual_highest_crest_m": 0.030678876996645663,
+            "samples": 22512
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.007242617334287108,
+              "0.0": 0.007242617334287108,
+              "0.003": 0.007242617334287108,
+              "0.01": 0.00038034423319295335
+            },
+            "actual_highest_crest_m": 0.030678876996645663,
+            "samples": 22512
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": 0.0050000006269100665,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.005633896312096336,
+              "0.0": 0.005633896312096336,
+              "0.003": 0.005633896312096336,
+              "0.01": 0.00029910099039153935
+            },
+            "actual_highest_crest_m": 0.03067980899328728,
+            "samples": 20160
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.005633896312096336,
+              "0.0": 0.005633896312096336,
+              "0.003": 0.005633896312096336,
+              "0.01": 0.00029910099039153935
+            },
+            "actual_highest_crest_m": 0.03067980899328728,
+            "samples": 20160
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": 0.004999999919150282,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.005593934558603205,
+              "0.0": 0.005593934558603205,
+              "0.003": 0.005593934558603205,
+              "0.01": 0.0002664583870495278
+            },
+            "actual_highest_crest_m": 0.030679973972450036,
+            "samples": 18984
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.005593934558603205,
+              "0.0": 0.005593934558603205,
+              "0.003": 0.005593934558603205,
+              "0.01": 0.0002664583870495278
+            },
+            "actual_highest_crest_m": 0.030679973972450036,
+            "samples": 18984
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": 0.004999999936349864,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004740700680588368,
+              "0.0": 0.004740700680588368,
+              "0.003": 0.004740700680588368,
+              "0.01": 0.00017012421211107283
+            },
+            "actual_highest_crest_m": 0.030678408991841696,
+            "samples": 16632
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004740700680588368,
+              "0.0": 0.004740700680588368,
+              "0.003": 0.004740700680588368,
+              "0.01": 0.00017012421211107283
+            },
+            "actual_highest_crest_m": 0.030678408991841696,
+            "samples": 16632
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": 0.005000000182021111,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.005076784751392923,
+              "0.0": 0.005076784751392923,
+              "0.003": 0.005076784751392923,
+              "0.01": 0.00019844351425195997
+            },
+            "actual_highest_crest_m": 0.030679031706529237,
+            "samples": 17808
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.005076784751392923,
+              "0.0": 0.005076784751392923,
+              "0.003": 0.005076784751392923,
+              "0.01": 0.00019844351425195997
+            },
+            "actual_highest_crest_m": 0.030679031706529237,
+            "samples": 17808
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.08985142854513462,
+      "actual_root_highest_shoulder_m": 0.030742867550396246,
+      "age_years": 1.1,
+      "new_sampled_exposed_radius_m": 0.0005675938858417794,
+      "new_sampled_radius_above3mm_m": 0.0005675938858417794,
+      "old_sampled_exposed_radius_m": 0.0009234802735767714,
+      "old_sampled_radius_above3mm_m": 0.0009234802735767714,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.08992735076924874,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0005310664529517594,
+              "0.0": 0.0004706506243656121,
+              "0.003": 0.0004678028456309679,
+              "0.01": 0.00035372686841684116
+            },
+            "actual_highest_crest_m": 0.030720399068690785,
+            "samples": 48272
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0009403209688216213,
+              "0.0": 0.0008257737167738439,
+              "0.003": 0.0008257737167738439,
+              "0.01": 0.0005991312356482759
+            },
+            "actual_highest_crest_m": 0.030720399068690785,
+            "samples": 48272
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.08985142854513462,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0005556823570554038,
+              "0.0": 0.00049895838839781,
+              "0.003": 0.0004429637091343014,
+              "0.01": 0.00038769098473394656
+            },
+            "actual_highest_crest_m": 0.030719466461756315,
+            "samples": 42392
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0009469596894427489,
+              "0.0": 0.0008400925946150021,
+              "0.003": 0.0007335384925258746,
+              "0.01": 0.0006274568597919757
+            },
+            "actual_highest_crest_m": 0.030719466461756315,
+            "samples": 42392
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.09004722016225755,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.000633353947573089,
+              "0.0": 0.0005675938858417794,
+              "0.003": 0.0005675938858417794,
+              "0.01": 0.0004366719783672093
+            },
+            "actual_highest_crest_m": 0.030731807623287876,
+            "samples": 48272
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0010405515085989863,
+              "0.0": 0.0009234802735767714,
+              "0.003": 0.0009234802735767714,
+              "0.01": 0.0006897704013406195
+            },
+            "actual_highest_crest_m": 0.030731807623287876,
+            "samples": 48272
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.08995983316988009,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0005195161240385859,
+              "0.0": 0.00046663858815165467,
+              "0.003": 0.00041484105971523655,
+              "0.01": 0.00036458414907473405
+            },
+            "actual_highest_crest_m": 0.03074120419701992,
+            "samples": 45920
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0008792429759049057,
+              "0.0": 0.0007782474437240328,
+              "0.003": 0.0006780237074146113,
+              "0.01": 0.000578972713638478
+            },
+            "actual_highest_crest_m": 0.03074120419701992,
+            "samples": 45920
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.09011742618459044,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0004927832385176944,
+              "0.0": 0.00043790787779216265,
+              "0.003": 0.00038453669487226183,
+              "0.01": 0.00033339286281582097
+            },
+            "actual_highest_crest_m": 0.030742867550396246,
+            "samples": 44744
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0008840307471986899,
+              "0.0": 0.0007761110731268799,
+              "0.003": 0.0006691205719978416,
+              "0.01": 0.0005635886692565409
+            },
+            "actual_highest_crest_m": 0.030742867550396246,
+            "samples": 44744
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.08993672419717906,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0004083947020302337,
+              "0.0": 0.00034726555874326734,
+              "0.003": 0.00028660554769786845,
+              "0.01": 0.00022724486555586657
+            },
+            "actual_highest_crest_m": 0.030727089106121326,
+            "samples": 42392
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0007896061770707564,
+              "0.0": 0.0006798241241923692,
+              "0.003": 0.0005702697647136536,
+              "0.01": 0.00046123092789227785
+            },
+            "actual_highest_crest_m": 0.030727089106121326,
+            "samples": 42392
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.090171449310819,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0004262526140433537,
+              "0.0": 0.0003703439585588973,
+              "0.003": 0.0003159295930922466,
+              "0.01": 0.0002641282204548862
+            },
+            "actual_highest_crest_m": 0.030733367439045967,
+            "samples": 43568
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0008084568521558277,
+              "0.0": 0.0007014256829783351,
+              "0.003": 0.000595123400376016,
+              "0.01": 0.0004900245918300156
+            },
+            "actual_highest_crest_m": 0.030733367439045967,
+            "samples": 43568
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.003999999932413564,
+      "actual_root_highest_shoulder_m": 0.03087727129284599,
+      "age_years": 1.35,
+      "new_sampled_exposed_radius_m": 0.0011762891464389294,
+      "new_sampled_radius_above3mm_m": 0.0010459496425674866,
+      "old_sampled_exposed_radius_m": 0.020085200331740233,
+      "old_sampled_radius_above3mm_m": 0.013599324238918008,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.007143707370113252,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.000841140293122387,
+              "0.0": 0.000841140293122387,
+              "0.003": 0.0007463600301581773,
+              "0.01": 0.0005692044586384735
+            },
+            "actual_highest_crest_m": 0.030811549979758768,
+            "samples": 23576
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.02191584359183108,
+              "0.0": 0.020085200331740233,
+              "0.003": 0.012783244735946752,
+              "0.01": 0.006523495308914317
+            },
+            "actual_highest_crest_m": 0.030811549979758768,
+            "samples": 22512
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.004000000056454758,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0007213445240100517,
+              "0.0": 0.0007213445240100517,
+              "0.003": 0.0006489346764201394,
+              "0.01": 0.0005137236250677959
+            },
+            "actual_highest_crest_m": 0.03080882206444569,
+            "samples": 17696
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.022044865377345686,
+              "0.0": 0.018666383010641174,
+              "0.003": 0.013599324238918008,
+              "0.01": 0.0061199854344516115
+            },
+            "actual_highest_crest_m": 0.03080882206444569,
+            "samples": 16632
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.004000000400749947,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0011762891464389294,
+              "0.0": 0.0011762891464389294,
+              "0.003": 0.0010459496425674866,
+              "0.01": 0.0007882844719683734
+            },
+            "actual_highest_crest_m": 0.03084492051225142,
+            "samples": 23576
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.022181129520004478,
+              "0.0": 0.018505278560751723,
+              "0.003": 0.012981435490413765,
+              "0.01": 0.006672769830264558
+            },
+            "actual_highest_crest_m": 0.03084492051225142,
+            "samples": 22512
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.003999999932413564,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0008226107076355644,
+              "0.0": 0.0008226107076355644,
+              "0.003": 0.000738852753355667,
+              "0.01": 0.0005874839919024039
+            },
+            "actual_highest_crest_m": 0.030872405908079867,
+            "samples": 21224
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.021129652285010257,
+              "0.0": 0.019509708688510284,
+              "0.003": 0.01302108891024678,
+              "0.01": 0.0058334470635666245
+            },
+            "actual_highest_crest_m": 0.030872405908079867,
+            "samples": 20160
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.00451213316090366,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0006914046723144239,
+              "0.0": 0.0006914046723144239,
+              "0.003": 0.000622880033050815,
+              "0.01": 0.0005033641955982263
+            },
+            "actual_highest_crest_m": 0.03087727129284599,
+            "samples": 20048
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.022547422013794612,
+              "0.0": 0.01907829916462514,
+              "0.003": 0.012130687749464856,
+              "0.01": 0.006182303463520992
+            },
+            "actual_highest_crest_m": 0.03087727129284599,
+            "samples": 18984
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.0040000004436234506,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0009153075982902258,
+              "0.0": 0.0009153075982902258,
+              "0.003": 0.0007919965195005257,
+              "0.01": 0.0005534991612940431
+            },
+            "actual_highest_crest_m": 0.030831118638560084,
+            "samples": 17696
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.022321255513865976,
+              "0.0": 0.018878290245189874,
+              "0.003": 0.011982237017668807,
+              "0.01": 0.006070947501241665
+            },
+            "actual_highest_crest_m": 0.030831118638560084,
+            "samples": 16632
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.0059322790799077145,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0007244868219304159,
+              "0.0": 0.0007244868219304159,
+              "0.003": 0.0006372927335040686,
+              "0.01": 0.0004798523900364386
+            },
+            "actual_highest_crest_m": 0.030849483043216483,
+            "samples": 18872
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.02212774540744374,
+              "0.0": 0.018710752709988298,
+              "0.003": 0.013587313824245597,
+              "0.01": 0.006029269538553385
+            },
+            "actual_highest_crest_m": 0.030849483043216483,
+            "samples": 17808
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.032710925965472884,
+      "actual_root_highest_shoulder_m": 0.031243086801292567,
+      "age_years": 1.75,
+      "new_sampled_exposed_radius_m": 0.0023316979539193703,
+      "new_sampled_radius_above3mm_m": 0.0020696167025150867,
+      "old_sampled_exposed_radius_m": 0.019786183134164838,
+      "old_sampled_radius_above3mm_m": 0.0176013799635394,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.07095787354061203,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.001663021855881147,
+              "0.0": 0.0014984679014882736,
+              "0.003": 0.0013375866013407322,
+              "0.01": 0.001130238743070721
+            },
+            "actual_highest_crest_m": 0.031059641409584372,
+            "samples": 34166
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.02532740728701824,
+              "0.0": 0.01954170990725982,
+              "0.003": 0.017372467078705014,
+              "0.01": 0.013034634975235571
+            },
+            "actual_highest_crest_m": 0.031059641409584372,
+            "samples": 30856
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.050988282574024046,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0012872096854332426,
+              "0.0": 0.0011601895104439818,
+              "0.003": 0.0011601895104439818,
+              "0.01": 0.0009402670475391437
+            },
+            "actual_highest_crest_m": 0.031052027090021285,
+            "samples": 25126
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.026870257949942154,
+              "0.0": 0.018174941668408405,
+              "0.003": 0.01616745892739103,
+              "0.01": 0.012152504981089957
+            },
+            "actual_highest_crest_m": 0.031052027090021285,
+            "samples": 23016
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.04518376141110384,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0023316979539193703,
+              "0.0": 0.0023316979539193703,
+              "0.003": 0.0020696167025150867,
+              "0.01": 0.0015573940925134569
+            },
+            "actual_highest_crest_m": 0.031152787304866595,
+            "samples": 32760
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.025616169207839014,
+              "0.0": 0.019786183134164838,
+              "0.003": 0.0176013799635394,
+              "0.01": 0.01323243152406325
+            },
+            "actual_highest_crest_m": 0.031152787304866595,
+            "samples": 30856
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.032710925965472884,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0016339687077394725,
+              "0.0": 0.0014820990564899993,
+              "0.003": 0.001463319459193256,
+              "0.01": 0.0011849569390802498
+            },
+            "actual_highest_crest_m": 0.031229506238283262,
+            "samples": 28858
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.02704483398523198,
+              "0.0": 0.019317330721235974,
+              "0.003": 0.017392325751686397,
+              "0.01": 0.011621700404092971
+            },
+            "actual_highest_crest_m": 0.031229506238283262,
+            "samples": 25144
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.0414618234532257,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.001376791971173162,
+              "0.0": 0.001262204856526369,
+              "0.003": 0.001160366982158297,
+              "0.01": 0.0010011437436614219
+            },
+            "actual_highest_crest_m": 0.031243086801292567,
+            "samples": 29200
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.02404447558453853,
+              "0.0": 0.01854441861096203,
+              "0.003": 0.016485536298792323,
+              "0.01": 0.01237067016590149
+            },
+            "actual_highest_crest_m": 0.031243086801292567,
+            "samples": 26152
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.04393340266139505,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0019878682836648124,
+              "0.0": 0.0019878682836648124,
+              "0.003": 0.0017366788949041932,
+              "0.01": 0.0012611246726233565
+            },
+            "actual_highest_crest_m": 0.0311131966612719,
+            "samples": 24920
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.023831316261066323,
+              "0.0": 0.018367716659480712,
+              "0.003": 0.016320053933143723,
+              "0.01": 0.012224801612621095
+            },
+            "actual_highest_crest_m": 0.0311131966612719,
+            "samples": 23016
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.06245359096055648,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0015064159648706759,
+              "0.0": 0.0015064159648706759,
+              "0.003": 0.0013371609231808902,
+              "0.01": 0.001053498586676588
+            },
+            "actual_highest_crest_m": 0.03116406890769905,
+            "samples": 26096
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.02698283281416869,
+              "0.0": 0.018201306744341783,
+              "0.003": 0.016173461498153772,
+              "0.01": 0.012119185158357467
+            },
+            "actual_highest_crest_m": 0.03116406890769905,
+            "samples": 24584
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.07166763273345778,
+      "actual_root_highest_shoulder_m": 0.031695512910104875,
+      "age_years": 2.1,
+      "new_sampled_exposed_radius_m": 0.003685206522320132,
+      "new_sampled_radius_above3mm_m": 0.003286391978781138,
+      "old_sampled_exposed_radius_m": 0.029441253926593566,
+      "old_sampled_radius_above3mm_m": 0.02677818483367975,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.11614254941245968,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.002431823691835097,
+              "0.0": 0.002431823691835097,
+              "0.003": 0.0021729961736294346,
+              "0.01": 0.0017231264740063482
+            },
+            "actual_highest_crest_m": 0.03136647104556195,
+            "samples": 67704
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.03177049023640024,
+              "0.0": 0.029126042836323814,
+              "0.003": 0.02648174975619785,
+              "0.01": 0.018552301224339138
+            },
+            "actual_highest_crest_m": 0.03136647104556195,
+            "samples": 62440
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.10046756412561736,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0020684171717224773,
+              "0.0": 0.0018631882869358514,
+              "0.003": 0.0018631882869358514,
+              "0.01": 0.0015160196261608057
+            },
+            "actual_highest_crest_m": 0.03135281341768048,
+            "samples": 47768
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.029297204098385515,
+              "0.0": 0.02664610599517511,
+              "0.003": 0.02399501684743708,
+              "0.01": 0.018692880659525308
+            },
+            "actual_highest_crest_m": 0.03135281341768048,
+            "samples": 43478
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.0941551753255738,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0037024887932893768,
+              "0.0": 0.003685206522320132,
+              "0.003": 0.003286391978781138,
+              "0.01": 0.0024807407535358352
+            },
+            "actual_highest_crest_m": 0.03153354474156362,
+            "samples": 65520
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.03210451114764838,
+              "0.0": 0.029441253926593566,
+              "0.003": 0.02677818483367975,
+              "0.01": 0.01879243529510547
+            },
+            "actual_highest_crest_m": 0.03153354474156362,
+            "samples": 61208
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.07166763273345778,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0026775776101383673,
+              "0.0": 0.002442893641376627,
+              "0.003": 0.0022174086178086416,
+              "0.01": 0.0018520239100752037
+            },
+            "actual_highest_crest_m": 0.03167115375670482,
+            "samples": 54612
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.028057458160973277,
+              "0.0": 0.025515659052304983,
+              "0.003": 0.02297559348419198,
+              "0.01": 0.017899203351082974
+            },
+            "actual_highest_crest_m": 0.03167115375670482,
+            "samples": 50132
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.07936760660588757,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0021110806091731603,
+              "0.0": 0.0021110806091731603,
+              "0.003": 0.0019328986254527412,
+              "0.01": 0.001681825167773116
+            },
+            "actual_highest_crest_m": 0.031695512910104875,
+            "samples": 54778
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.03015889575984583,
+              "0.0": 0.027649047203093698,
+              "0.003": 0.025139511556352568,
+              "0.01": 0.017620108313761346
+            },
+            "actual_highest_crest_m": 0.031695512910104875,
+            "samples": 50186
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.0878828792813007,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.00326051730941597,
+              "0.0": 0.0028604073431652945,
+              "0.003": 0.0028604073431652945,
+              "0.01": 0.0021063219020168323
+            },
+            "actual_highest_crest_m": 0.03146131588335619,
+            "samples": 46200
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.02992061017535414,
+              "0.0": 0.027424448583288297,
+              "0.003": 0.024928306942517478,
+              "0.01": 0.017440087394715954
+            },
+            "actual_highest_crest_m": 0.03146131588335619,
+            "samples": 43960
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.11911436043129618,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0025095836450097545,
+              "0.0": 0.0025022826978899153,
+              "0.003": 0.002234315505878983,
+              "0.01": 0.0017807105792694363
+            },
+            "actual_highest_crest_m": 0.03155477155266791,
+            "samples": 50680
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.029430520078384762,
+              "0.0": 0.02675239975972418,
+              "0.003": 0.02407429757071269,
+              "0.01": 0.01872122575547408
+            },
+            "actual_highest_crest_m": 0.03155477155266791,
+            "samples": 47488
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.12060170218073052,
+      "actual_root_highest_shoulder_m": 0.03222497480232765,
+      "age_years": 2.45,
+      "new_sampled_exposed_radius_m": 0.004594029398418935,
+      "new_sampled_radius_above3mm_m": 0.004097232296938088,
+      "old_sampled_exposed_radius_m": 0.03837690940238647,
+      "old_sampled_radius_above3mm_m": 0.0354290532831986,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.15518160667663813,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0034124577210734083,
+              "0.0": 0.0031038109142563185,
+              "0.003": 0.0028206145200189163,
+              "0.01": 0.0023041911624404254
+            },
+            "actual_highest_crest_m": 0.03172554537243316,
+            "samples": 112698
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.037995197085826875,
+              "0.0": 0.037995197085826875,
+              "0.003": 0.03429940949109513,
+              "0.01": 0.026321868629447336
+            },
+            "actual_highest_crest_m": 0.03172554537243316,
+            "samples": 102080
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.14703290107375583,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0026077120791238506,
+              "0.0": 0.0026077120791238506,
+              "0.003": 0.002394517498938463,
+              "0.01": 0.00202670258927102
+            },
+            "actual_highest_crest_m": 0.03170481542896345,
+            "samples": 78904
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.03473246763593448,
+              "0.0": 0.03473246763593448,
+              "0.003": 0.031852082405096425,
+              "0.01": 0.023213471575940434
+            },
+            "actual_highest_crest_m": 0.03170481542896345,
+            "samples": 68040
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.14711316125099794,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004594029398418935,
+              "0.0": 0.004594029398418935,
+              "0.003": 0.004097232296938088,
+              "0.01": 0.003201489003294006
+            },
+            "actual_highest_crest_m": 0.03197913475045157,
+            "samples": 109990
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.03837690940238647,
+              "0.0": 0.03837690940238647,
+              "0.003": 0.0354290532831986,
+              "0.01": 0.026625951053333645
+            },
+            "actual_highest_crest_m": 0.03197913475045157,
+            "samples": 102760
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.12869695142704188,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0034563039862053804,
+              "0.0": 0.0031784069200368214,
+              "0.003": 0.0029430519896917195,
+              "0.01": 0.002548932129829499
+            },
+            "actual_highest_crest_m": 0.03218800176757029,
+            "samples": 90328
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.033273321301893685,
+              "0.0": 0.03327265481636377,
+              "0.003": 0.03051069270620477,
+              "0.01": 0.022247369193381706
+            },
+            "actual_highest_crest_m": 0.03218800176757029,
+            "samples": 83048
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.12060170218073052,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.002897089540611219,
+              "0.0": 0.0028095642933865326,
+              "0.003": 0.0026460916118238626,
+              "0.01": 0.0023726256658819344
+            },
+            "actual_highest_crest_m": 0.03222497480232765,
+            "samples": 89936
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.03607705653776246,
+              "0.0": 0.03607348075609327,
+              "0.003": 0.032569599114094225,
+              "0.01": 0.02498252438624348
+            },
+            "actual_highest_crest_m": 0.03222497480232765,
+            "samples": 82156
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.13287590849018094,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004046845524366563,
+              "0.0": 0.004046845524366563,
+              "0.003": 0.003584529086962819,
+              "0.01": 0.0027473054605534845
+            },
+            "actual_highest_crest_m": 0.03186871028270223,
+            "samples": 75600
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.03525655129695609,
+              "0.0": 0.03525655129695609,
+              "0.003": 0.032318520905433086,
+              "0.01": 0.023506761043822884
+            },
+            "actual_highest_crest_m": 0.03186871028270223,
+            "samples": 70840
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.16125784114644984,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0031859236011647163,
+              "0.0": 0.0031847064558125364,
+              "0.003": 0.0029093346623149685,
+              "0.01": 0.0024206728320676496
+            },
+            "actual_highest_crest_m": 0.03201200016936578,
+            "samples": 83225
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.034914083129390164,
+              "0.0": 0.034914083129390164,
+              "0.003": 0.032005699866492106,
+              "0.01": 0.023286661376891803
+            },
+            "actual_highest_crest_m": 0.03201200016936578,
+            "samples": 74020
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.15930648000061198,
+      "actual_root_highest_shoulder_m": 0.03276222387136292,
+      "age_years": 2.8,
+      "new_sampled_exposed_radius_m": 0.005633861210124351,
+      "new_sampled_radius_above3mm_m": 0.005037711045107034,
+      "old_sampled_exposed_radius_m": 0.05064251357542147,
+      "old_sampled_radius_above3mm_m": 0.04391823295275522,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.18318662256765678,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004160970359922891,
+              "0.0": 0.004160970359922891,
+              "0.003": 0.003770287300774975,
+              "0.01": 0.0030713388623379505
+            },
+            "actual_highest_crest_m": 0.03208990086334049,
+            "samples": 154392
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.053505680103411606,
+              "0.0": 0.05017076973454534,
+              "0.003": 0.04349325172708592,
+              "0.01": 0.033484732251801666
+            },
+            "actual_highest_crest_m": 0.03208990086334049,
+            "samples": 144312
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.18782365093016384,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0035387272597328804,
+              "0.0": 0.0032374381725149837,
+              "0.003": 0.0029978334852909898,
+              "0.01": 0.0025785975173603574
+            },
+            "actual_highest_crest_m": 0.032061994589264564,
+            "samples": 108888
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.04616471020096271,
+              "0.0": 0.04616471020096271,
+              "0.003": 0.03959846334332931,
+              "0.01": 0.029754093097342133
+            },
+            "actual_highest_crest_m": 0.032061994589264564,
+            "samples": 96152
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.18984589629993853,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.006242659049812578,
+              "0.0": 0.005633861210124351,
+              "0.003": 0.005037711045107034,
+              "0.01": 0.004375041301535979
+            },
+            "actual_highest_crest_m": 0.032431278373186725,
+            "samples": 150248
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05399552228003329,
+              "0.0": 0.05064251357542147,
+              "0.003": 0.04391823295275522,
+              "0.01": 0.03384275768280194
+            },
+            "actual_highest_crest_m": 0.032431278373186725,
+            "samples": 140504
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.17465676775860084,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004253148550216277,
+              "0.0": 0.004253148550216277,
+              "0.003": 0.003920131834472649,
+              "0.01": 0.003388164365827799
+            },
+            "actual_highest_crest_m": 0.032712451436089,
+            "samples": 127237
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.04423670143912892,
+              "0.0": 0.04423380551694729,
+              "0.003": 0.03794904959019662,
+              "0.01": 0.028528353252148204
+            },
+            "actual_highest_crest_m": 0.032712451436089,
+            "samples": 117185
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.15930648000061198,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0037833121169895383,
+              "0.0": 0.0037833121169895383,
+              "0.003": 0.0035354251459149256,
+              "0.01": 0.003172842875942331
+            },
+            "actual_highest_crest_m": 0.03276222387136292,
+            "samples": 125784
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.04764260663187447,
+              "0.0": 0.047638379904252376,
+              "0.003": 0.04131083841084206,
+              "0.01": 0.031820290256434305
+            },
+            "actual_highest_crest_m": 0.03276222387136292,
+            "samples": 111448
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.17017148283900885,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.005537307299860648,
+              "0.0": 0.004973548180714783,
+              "0.003": 0.004423493309928698,
+              "0.01": 0.0038299925567429074
+            },
+            "actual_highest_crest_m": 0.032282096525157386,
+            "samples": 104612
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.04731149083743291,
+              "0.0": 0.04731149083743291,
+              "0.003": 0.04100778499743356,
+              "0.01": 0.0315551336715433
+            },
+            "actual_highest_crest_m": 0.032282096525157386,
+            "samples": 95200
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.1910580598605977,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004354621993842292,
+              "0.0": 0.003997911443382685,
+              "0.003": 0.0038179564037636718,
+              "0.01": 0.0031304859430001373
+            },
+            "actual_highest_crest_m": 0.03247595357785896,
+            "samples": 115200
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.046846178184561584,
+              "0.0": 0.046845655926553466,
+              "0.003": 0.040606319656821134,
+              "0.01": 0.03125138625876349
+            },
+            "actual_highest_crest_m": 0.03247595357785896,
+            "samples": 104396
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.18729584534214955,
+      "actual_root_highest_shoulder_m": 0.03320795394292176,
+      "age_years": 3.15,
+      "new_sampled_exposed_radius_m": 0.006279226518185819,
+      "new_sampled_radius_above3mm_m": 0.005675558617880961,
+      "old_sampled_exposed_radius_m": 0.056755783044576,
+      "old_sampled_radius_above3mm_m": 0.05011342417798742,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.19873529350777536,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004693714725563684,
+              "0.0": 0.004693714725563684,
+              "0.003": 0.004282479275405103,
+              "0.01": 0.003538248724399252
+            },
+            "actual_highest_crest_m": 0.03239218930572997,
+            "samples": 184389
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.056243257836380865,
+              "0.0": 0.0558763676366682,
+              "0.003": 0.04963960724482222,
+              "0.01": 0.03845315518553721
+            },
+            "actual_highest_crest_m": 0.03239218930572997,
+            "samples": 167176
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.21288177886883647,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.003987131821523299,
+              "0.0": 0.003685025770988156,
+              "0.003": 0.0034326400020579387,
+              "0.01": 0.0029987477597008478
+            },
+            "actual_highest_crest_m": 0.03235832918029155,
+            "samples": 129822
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05183962625351653,
+              "0.0": 0.05183962625351653,
+              "0.003": 0.045388462733333676,
+              "0.01": 0.03571141474279616
+            },
+            "actual_highest_crest_m": 0.03235832918029155,
+            "samples": 114256
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.2139878560986295,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.006942335464719421,
+              "0.0": 0.006279226518185819,
+              "0.003": 0.005675558617880961,
+              "0.01": 0.004896832966955867
+            },
+            "actual_highest_crest_m": 0.03280640047026685,
+            "samples": 182192
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05676147222563156,
+              "0.0": 0.056755783044576,
+              "0.003": 0.05011342417798742,
+              "0.01": 0.036832168873487746
+            },
+            "actual_highest_crest_m": 0.03280640047026685,
+            "samples": 169368
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.19973483886980758,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004871289114806862,
+              "0.0": 0.004871289114806862,
+              "0.003": 0.004560464008147874,
+              "0.01": 0.004009115669078907
+            },
+            "actual_highest_crest_m": 0.033147562403820774,
+            "samples": 149484
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.04968357976355888,
+              "0.0": 0.04931089440110417,
+              "0.003": 0.04350530075347525,
+              "0.01": 0.03422840006493767
+            },
+            "actual_highest_crest_m": 0.033147562403820774,
+            "samples": 138626
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.18729584534214955,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004360317652097371,
+              "0.0": 0.004345236505788636,
+              "0.003": 0.004123823294175806,
+              "0.01": 0.0037981683389387935
+            },
+            "actual_highest_crest_m": 0.03320795394292176,
+            "samples": 150158
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05306908856445507,
+              "0.0": 0.053043556358362075,
+              "0.003": 0.04645873410220982,
+              "0.01": 0.03653697629161968
+            },
+            "actual_highest_crest_m": 0.03320795394292176,
+            "samples": 134550
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.19141327054412616,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.006164812921349646,
+              "0.0": 0.00555048174815447,
+              "0.003": 0.004991419831127039,
+              "0.01": 0.00429786320260393
+            },
+            "actual_highest_crest_m": 0.03262524467752167,
+            "samples": 125896
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.052705892118503704,
+              "0.0": 0.052705892118503704,
+              "0.003": 0.0461254004853875,
+              "0.01": 0.03625584309130047
+            },
+            "actual_highest_crest_m": 0.03262524467752167,
+            "samples": 114876
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.20849236002375449,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004894920712914398,
+              "0.0": 0.00455658710609392,
+              "0.003": 0.004213469781460276,
+              "0.01": 0.003673677482884326
+            },
+            "actual_highest_crest_m": 0.032860873706526655,
+            "samples": 135744
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.052185272055349466,
+              "0.0": 0.052182392355606726,
+              "0.003": 0.045672041241714346,
+              "0.01": 0.035898954149273576
+            },
+            "actual_highest_crest_m": 0.032860873706526655,
+            "samples": 122740
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.19076311321309952,
+      "actual_root_highest_shoulder_m": 0.03364188615672819,
+      "age_years": 3.75,
+      "new_sampled_exposed_radius_m": 0.0065899373798638805,
+      "new_sampled_radius_above3mm_m": 0.0060138148516117275,
+      "old_sampled_exposed_radius_m": 0.05756081920874365,
+      "old_sampled_radius_above3mm_m": 0.050838295177387326,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.19951623108801594,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004991637376631918,
+              "0.0": 0.004991637376631918,
+              "0.003": 0.004590818987844315,
+              "0.01": 0.003878940672319325
+            },
+            "actual_highest_crest_m": 0.03268647660756069,
+            "samples": 187514
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.057042683181092485,
+              "0.0": 0.057040889418885014,
+              "0.003": 0.05035261236107736,
+              "0.01": 0.03698335555863946
+            },
+            "actual_highest_crest_m": 0.03268647660756069,
+            "samples": 172144
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.21526496397897982,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004191366805734852,
+              "0.0": 0.00398046664038997,
+              "0.003": 0.00374189191443103,
+              "0.01": 0.0033429809928646583
+            },
+            "actual_highest_crest_m": 0.032646820197006945,
+            "samples": 131292
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05258227482601843,
+              "0.0": 0.05258184687051009,
+              "0.003": 0.046045324085764776,
+              "0.01": 0.03623834990208206
+            },
+            "actual_highest_crest_m": 0.032646820197006945,
+            "samples": 115360
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.21615913545771523,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.007230827230918527,
+              "0.0": 0.0065899373798638805,
+              "0.003": 0.0060138148516117275,
+              "0.01": 0.005108488476569858
+            },
+            "actual_highest_crest_m": 0.033171593611612565,
+            "samples": 184856
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05757314597974542,
+              "0.0": 0.05756081920874365,
+              "0.003": 0.050838295177387326,
+              "0.01": 0.03738189912223481
+            },
+            "actual_highest_crest_m": 0.033171593611612565,
+            "samples": 175056
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.20206027488046574,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.005282460418563282,
+              "0.0": 0.005260171446666595,
+              "0.003": 0.004982107680473841,
+              "0.01": 0.004544369413247598
+            },
+            "actual_highest_crest_m": 0.033571156606951154,
+            "samples": 155814
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05040869912322241,
+              "0.0": 0.05036282391521861,
+              "0.003": 0.04414619265964806,
+              "0.01": 0.0347419173859227
+            },
+            "actual_highest_crest_m": 0.033571156606951154,
+            "samples": 143080
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.19076311321309952,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004810792493931654,
+              "0.0": 0.004784808764611019,
+              "0.003": 0.004601237769181908,
+              "0.01": 0.004359283898586087
+            },
+            "actual_highest_crest_m": 0.03364188615672819,
+            "samples": 153606
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.054189479135486,
+              "0.0": 0.05379940482749847,
+              "0.003": 0.04783536992264812,
+              "0.01": 0.0370802736476761
+            },
+            "actual_highest_crest_m": 0.03364188615672819,
+            "samples": 138536
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.1934052570784494,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.006400336379250056,
+              "0.0": 0.0058093892774615285,
+              "0.003": 0.005269364582656905,
+              "0.01": 0.004516633858479699
+            },
+            "actual_highest_crest_m": 0.032959640839885763,
+            "samples": 126094
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05346285689971908,
+              "0.0": 0.05346285689971908,
+              "0.003": 0.04679263106717238,
+              "0.01": 0.036795742610531555
+            },
+            "actual_highest_crest_m": 0.032959640839885763,
+            "samples": 116984
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.20997929249260364,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0051345594826813935,
+              "0.0": 0.004900133980644921,
+              "0.003": 0.004594239175707021,
+              "0.01": 0.004113232532019685
+            },
+            "actual_highest_crest_m": 0.03323560550529581,
+            "samples": 139008
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.052934921421041496,
+              "0.0": 0.05292683908846408,
+              "0.003": 0.046332898395993305,
+              "0.01": 0.036434224359212085
+            },
+            "actual_highest_crest_m": 0.03323560550529581,
+            "samples": 125538
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.18811174102141295,
+      "actual_root_highest_shoulder_m": 0.034157272931893815,
+      "age_years": 4.5,
+      "new_sampled_exposed_radius_m": 0.006995931342764675,
+      "new_sampled_radius_above3mm_m": 0.006463311001909828,
+      "old_sampled_exposed_radius_m": 0.05759439196265298,
+      "old_sampled_radius_above3mm_m": 0.05087875315425743,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.19666484808982523,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.005365954865028485,
+              "0.0": 0.005319584647415327,
+              "0.003": 0.0049968505306324075,
+              "0.01": 0.00432426120412554
+            },
+            "actual_highest_crest_m": 0.03303600535019867,
+            "samples": 187514
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0570723194651069,
+              "0.0": 0.05706616119900647,
+              "0.003": 0.050386045577320675,
+              "0.01": 0.037027327167305314
+            },
+            "actual_highest_crest_m": 0.03303600535019867,
+            "samples": 172144
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.21211344353831438,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.004321719020889656,
+              "0.0": 0.004321719020889656,
+              "0.003": 0.004103985901809598,
+              "0.01": 0.003765475347530777
+            },
+            "actual_highest_crest_m": 0.03298946465324579,
+            "samples": 130872
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05261651086297239,
+              "0.0": 0.052610924765619085,
+              "0.003": 0.04608158532308603,
+              "0.01": 0.03628341759867923
+            },
+            "actual_highest_crest_m": 0.03298946465324579,
+            "samples": 115360
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.2129829775957743,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.007337874095929672,
+              "0.0": 0.006995931342764675,
+              "0.003": 0.006463311001909828,
+              "0.01": 0.005588585121152586
+            },
+            "actual_highest_crest_m": 0.03360533812303135,
+            "samples": 184952
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.060937489024046436,
+              "0.0": 0.05759439196265298,
+              "0.003": 0.05087875315425743,
+              "0.01": 0.04071519165820789
+            },
+            "actual_highest_crest_m": 0.03360533812303135,
+            "samples": 174984
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.1991658067800399,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.005819115574776403,
+              "0.0": 0.005684035145778287,
+              "0.003": 0.005476271001799689,
+              "0.01": 0.0051227080320933975
+            },
+            "actual_highest_crest_m": 0.03407426481006394,
+            "samples": 155841
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05045964050099048,
+              "0.0": 0.050397114820787105,
+              "0.003": 0.044199113894655126,
+              "0.01": 0.03480113513292112
+            },
+            "actual_highest_crest_m": 0.03407426481006394,
+            "samples": 143080
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.18811174102141295,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.00535467159569802,
+              "0.0": 0.005254396288632006,
+              "0.003": 0.005151796904024634,
+              "0.01": 0.004997251704011047
+            },
+            "actual_highest_crest_m": 0.034157272931893815,
+            "samples": 153214
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05423168317093565,
+              "0.0": 0.05416747390836831,
+              "0.003": 0.04787976967359076,
+              "0.01": 0.038278948727497486
+            },
+            "actual_highest_crest_m": 0.034157272931893815,
+            "samples": 138608
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.19066168585318552,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.006601873221446398,
+              "0.0": 0.006079943166728048,
+              "0.003": 0.0055714672851870485,
+              "0.01": 0.004732715637877483
+            },
+            "actual_highest_crest_m": 0.03335680743342112,
+            "samples": 126072
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.053494474289751785,
+              "0.0": 0.05349243076959459,
+              "0.003": 0.04682970157489604,
+              "0.01": 0.036837725016978184
+            },
+            "actual_highest_crest_m": 0.03335680743342112,
+            "samples": 116984
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.2069218867395097,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.005338768767135924,
+              "0.0": 0.00530538342916996,
+              "0.003": 0.0050523259968591,
+              "0.01": 0.004635416811885517
+            },
+            "actual_highest_crest_m": 0.033680679234252976,
+            "samples": 138834
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0529666384460794,
+              "0.0": 0.052951763274866934,
+              "0.003": 0.04636726541267681,
+              "0.01": 0.036474245450898314
+            },
+            "actual_highest_crest_m": 0.033680679234252976,
+            "samples": 125606
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.17755728476556343,
+      "actual_root_highest_shoulder_m": 0.0354871328464898,
+      "age_years": 6.2,
+      "new_sampled_exposed_radius_m": 0.009347834896189533,
+      "new_sampled_radius_above3mm_m": 0.008703585864084018,
+      "old_sampled_exposed_radius_m": 0.06098972683652458,
+      "old_sampled_radius_above3mm_m": 0.05432915477563444,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.1853096976778807,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.007577914761874352,
+              "0.0": 0.007577914761874352,
+              "0.003": 0.007038815947407827,
+              "0.01": 0.006051586002567285
+            },
+            "actual_highest_crest_m": 0.03393789940170917,
+            "samples": 187106
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.06049732218326904,
+              "0.0": 0.05716567605123958,
+              "0.003": 0.053794660919631206,
+              "0.01": 0.04046275699765943
+            },
+            "actual_highest_crest_m": 0.03393789940170917,
+            "samples": 171919
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.1995594411650933,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.006791210503202277,
+              "0.0": 0.006348477244686284,
+              "0.003": 0.005970259006134976,
+              "0.01": 0.005341160062449302
+            },
+            "actual_highest_crest_m": 0.03387359508570387,
+            "samples": 130557
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.055977872575227065,
+              "0.0": 0.0527126162750663,
+              "0.003": 0.04941876717361096,
+              "0.01": 0.036403164036438944
+            },
+            "actual_highest_crest_m": 0.03387359508570387,
+            "samples": 115105
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.20033185327922035,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.009906944573408415,
+              "0.0": 0.009347834896189533,
+              "0.003": 0.008703585864084018,
+              "0.01": 0.007546426488201518
+            },
+            "actual_highest_crest_m": 0.03472453533075817,
+            "samples": 185540
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.06107274559125701,
+              "0.0": 0.06098972683652458,
+              "0.003": 0.05432915477563444,
+              "0.01": 0.04092791247775521
+            },
+            "actual_highest_crest_m": 0.03472453533075817,
+            "samples": 174750
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.1876398093440466,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.008201794273195765,
+              "0.0": 0.007995650478941355,
+              "0.003": 0.007667037709131535,
+              "0.01": 0.007152943290176668
+            },
+            "actual_highest_crest_m": 0.03537244217741741,
+            "samples": 153668
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05369294757570935,
+              "0.0": 0.05059360952536249,
+              "0.003": 0.047431325746612935,
+              "0.01": 0.03792720371714399
+            },
+            "actual_highest_crest_m": 0.03537244217741741,
+            "samples": 142300
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.17755728476556343,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.007809265173234587,
+              "0.0": 0.007661334187052308,
+              "0.003": 0.007366298395654225,
+              "0.01": 0.007053292422541057
+            },
+            "actual_highest_crest_m": 0.0354871328464898,
+            "samples": 151690
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05750274354442121,
+              "0.0": 0.05434818423611228,
+              "0.003": 0.051111893377981894,
+              "0.01": 0.04047562106508539
+            },
+            "actual_highest_crest_m": 0.0354871328464898,
+            "samples": 136643
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.17973973761037898,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.008842180769350817,
+              "0.0": 0.008185174411907525,
+              "0.003": 0.007893315108774206,
+              "0.01": 0.006542733588077246
+            },
+            "actual_highest_crest_m": 0.03438162195892696,
+            "samples": 126418
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05692285986851474,
+              "0.0": 0.05359296106066811,
+              "0.003": 0.05024399354600659,
+              "0.01": 0.03695963657467174
+            },
+            "actual_highest_crest_m": 0.03438162195892696,
+            "samples": 116984
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.19474471226991952,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.007765285356227055,
+              "0.0": 0.0074801319571546265,
+              "0.003": 0.007104785510309184,
+              "0.01": 0.006467323580844001
+            },
+            "actual_highest_crest_m": 0.03482910931439043,
+            "samples": 137853
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.05635643139202559,
+              "0.0": 0.05305957557503731,
+              "0.003": 0.04973817857592147,
+              "0.01": 0.036626577019119984
+            },
+            "actual_highest_crest_m": 0.03482910931439043,
+            "samples": 124890
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.1444879186599124,
+      "actual_root_highest_shoulder_m": 0.0389500192642762,
+      "age_years": 9.5,
+      "new_sampled_exposed_radius_m": 0.03553420636647854,
+      "new_sampled_radius_above3mm_m": 0.02229938248758175,
+      "old_sampled_exposed_radius_m": 0.1249337566580035,
+      "old_sampled_radius_above3mm_m": 0.09478604608057677,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.14972717306391328,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.043307768624886556,
+              "0.0": 0.029812640747031736,
+              "0.003": 0.020305072519680358,
+              "0.01": 0.016465524588270188
+            },
+            "actual_highest_crest_m": 0.03628638502151952,
+            "samples": 179151
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.13916061836637436,
+              "0.0": 0.11949494434971336,
+              "0.003": 0.09171376432864574,
+              "0.01": 0.05349305059265677
+            },
+            "actual_highest_crest_m": 0.03628638502151952,
+            "samples": 169690
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.16021664754513312,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.041126723946857034,
+              "0.0": 0.030487728159312673,
+              "0.003": 0.018510930981137888,
+              "0.01": 0.015203950217320867
+            },
+            "actual_highest_crest_m": 0.03617582495262358,
+            "samples": 123697
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.0869707803505777,
+              "0.0": 0.07905739766428034,
+              "0.003": 0.05626953965268486,
+              "0.01": 0.04573252682938775
+            },
+            "actual_highest_crest_m": 0.03617582495262358,
+            "samples": 112608
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.1606857268128135,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.04736575452529063,
+              "0.0": 0.03553420636647854,
+              "0.003": 0.02229938248758175,
+              "0.01": 0.018248263465614003
+            },
+            "actual_highest_crest_m": 0.03763886707708694,
+            "samples": 179626
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.15144641816574103,
+              "0.0": 0.1249337566580035,
+              "0.003": 0.09478604608057677,
+              "0.01": 0.057385880962842355
+            },
+            "actual_highest_crest_m": 0.03763886707708694,
+            "samples": 174108
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.15152262458390936,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.034760072434065974,
+              "0.0": 0.024286758270263206,
+              "0.003": 0.019558035084675997,
+              "0.01": 0.01629934460405602
+            },
+            "actual_highest_crest_m": 0.03875282881163089,
+            "samples": 145838
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.1368230320178504,
+              "0.0": 0.11051676505982816,
+              "0.003": 0.08375222404939879,
+              "0.01": 0.05028220004225543
+            },
+            "actual_highest_crest_m": 0.03875282881163089,
+            "samples": 139080
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.1444879186599124,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.03926907074798081,
+              "0.0": 0.024935654977797775,
+              "0.003": 0.01990085991683725,
+              "0.01": 0.016501697632562286
+            },
+            "actual_highest_crest_m": 0.0389500192642762,
+            "samples": 142489
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.17872232515983413,
+              "0.0": 0.11820020436461565,
+              "0.003": 0.09136123311754636,
+              "0.01": 0.05401084697357766
+            },
+            "actual_highest_crest_m": 0.0389500192642762,
+            "samples": 134926
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.1455184394898244,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.04435989162914334,
+              "0.0": 0.033201062032992654,
+              "0.003": 0.02032402271216714,
+              "0.01": 0.01665755129823845
+            },
+            "actual_highest_crest_m": 0.037050186305200114,
+            "samples": 120080
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.10944069902715281,
+              "0.0": 0.0943610262374379,
+              "0.003": 0.06798070818965615,
+              "0.01": 0.04728337292881634
+            },
+            "actual_highest_crest_m": 0.037050186305200114,
+            "samples": 115899
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.15658473633636047,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.043062142683787524,
+              "0.0": 0.032103554999020775,
+              "0.003": 0.01954678748588762,
+              "0.01": 0.016048371015163796
+            },
+            "actual_highest_crest_m": 0.03781923698713397,
+            "samples": 131499
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.10814738224911605,
+              "0.0": 0.09698362314554172,
+              "0.003": 0.0716658708760355,
+              "0.01": 0.049880918241031275
+            },
+            "actual_highest_crest_m": 0.03781923698713397,
+            "samples": 122687
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": false,
+      "actual_new_distal_tip_highest_m": -0.08041732507667815,
+      "actual_root_highest_shoulder_m": 0.04754655251119621,
+      "age_years": 15.0,
+      "new_sampled_exposed_radius_m": 0.6001840472713545,
+      "new_sampled_radius_above3mm_m": 0.5662184662950788,
+      "old_sampled_exposed_radius_m": 0.6001840472713545,
+      "old_sampled_radius_above3mm_m": 0.5662184662950788,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.08204761582819603,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6028758004107365,
+              "0.0": 0.5806828676815821,
+              "0.003": 0.516634438116956,
+              "0.01": 0.3120187002812341
+            },
+            "actual_highest_crest_m": 0.04211644459150475,
+            "samples": 169417
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6028758004107365,
+              "0.0": 0.5806828676815821,
+              "0.003": 0.516634438116956,
+              "0.01": 0.3361920363437276
+            },
+            "actual_highest_crest_m": 0.04211644459150475,
+            "samples": 169413
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.08539499894392165,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.37674529041381594,
+              "0.0": 0.35691770984335547,
+              "0.003": 0.29652356301341365,
+              "0.01": 0.1372774155518143
+            },
+            "actual_highest_crest_m": 0.04189105577849576,
+            "samples": 111412
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.3808981720355685,
+              "0.0": 0.36122507398243386,
+              "0.003": 0.32580901149029085,
+              "0.01": 0.20779517497238167
+            },
+            "actual_highest_crest_m": 0.04189105577849576,
+            "samples": 110223
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.08528427672768171,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6265301757826075,
+              "0.0": 0.6001840472713545,
+              "0.003": 0.5662184662950788,
+              "0.01": 0.40764787677129466
+            },
+            "actual_highest_crest_m": 0.04487362626425318,
+            "samples": 172128
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6265301757826075,
+              "0.0": 0.6001840472713545,
+              "0.003": 0.5662184662950788,
+              "0.01": 0.40764787677129466
+            },
+            "actual_highest_crest_m": 0.04487362626425318,
+            "samples": 172238
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.08282413830363178,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5131068371498834,
+              "0.0": 0.49814946313448477,
+              "0.003": 0.4644647267957038,
+              "0.01": 0.3821228483491272
+            },
+            "actual_highest_crest_m": 0.04714455858651138,
+            "samples": 138069
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5131068371498834,
+              "0.0": 0.49814946313448477,
+              "0.003": 0.4644647267957038,
+              "0.01": 0.3821228483491272
+            },
+            "actual_highest_crest_m": 0.04714455858651138,
+            "samples": 136591
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.0815768334267446,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5224795621552351,
+              "0.0": 0.5073880695602684,
+              "0.003": 0.4772117018882161,
+              "0.01": 0.3788172654086992
+            },
+            "actual_highest_crest_m": 0.04754655251119621,
+            "samples": 133049
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5224795621552351,
+              "0.0": 0.5073880695602684,
+              "0.003": 0.4772117018882161,
+              "0.01": 0.3906722467537535
+            },
+            "actual_highest_crest_m": 0.04754655251119621,
+            "samples": 132074
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.08041732507667815,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.4247343007460881,
+              "0.0": 0.4059935403125134,
+              "0.003": 0.3682997785522813,
+              "0.01": 0.24650509042898913
+            },
+            "actual_highest_crest_m": 0.043674833709268814,
+            "samples": 112474
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.4247343007460881,
+              "0.0": 0.4059935403125134,
+              "0.003": 0.3682997785522813,
+              "0.01": 0.2706407895376587
+            },
+            "actual_highest_crest_m": 0.043674833709268814,
+            "samples": 112274
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.08400716917949919,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.45413572827211635,
+              "0.0": 0.4428902745989523,
+              "0.003": 0.4168956395297441,
+              "0.01": 0.2539346834956398
+            },
+            "actual_highest_crest_m": 0.04524132983740951,
+            "samples": 120668
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.45413572827211635,
+              "0.0": 0.4428902745989523,
+              "0.003": 0.4168956395297441,
+              "0.01": 0.30411859373787914
+            },
+            "actual_highest_crest_m": 0.04524132983740951,
+            "samples": 119679
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": true,
+      "actual_new_distal_tip_highest_m": -0.055254631257718935,
+      "actual_root_highest_shoulder_m": 0.055482554954211005,
+      "age_years": 19.5,
+      "new_sampled_exposed_radius_m": 0.8076872982663608,
+      "new_sampled_radius_above3mm_m": 0.7850298491146701,
+      "old_sampled_exposed_radius_m": 0.8076872982663608,
+      "old_sampled_radius_above3mm_m": 0.7850298491146701,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.0559137473112184,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.8016940864369184,
+              "0.0": 0.7870040077495086,
+              "0.003": 0.760594436912884,
+              "0.01": 0.6818659810258354
+            },
+            "actual_highest_crest_m": 0.04749854060660755,
+            "samples": 170880
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.8016940864369184,
+              "0.0": 0.7870040077495086,
+              "0.003": 0.760594436912884,
+              "0.01": 0.6818659810258354
+            },
+            "actual_highest_crest_m": 0.04749854060660755,
+            "samples": 170880
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.056526521304826355,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5343256432886055,
+              "0.0": 0.5270990542658491,
+              "0.003": 0.5051832077632115,
+              "0.01": 0.4496860627375409
+            },
+            "actual_highest_crest_m": 0.04716714613353813,
+            "samples": 110338
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5343256432886055,
+              "0.0": 0.5270990542658491,
+              "0.003": 0.5051832077632115,
+              "0.01": 0.4496860627375409
+            },
+            "actual_highest_crest_m": 0.04716714613353813,
+            "samples": 110338
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.05618536863474959,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.8190253701901804,
+              "0.0": 0.8076872982663608,
+              "0.003": 0.7850298491146701,
+              "0.01": 0.713634724060868
+            },
+            "actual_highest_crest_m": 0.051552489082586694,
+            "samples": 172597
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.8190253701901804,
+              "0.0": 0.8076872982663608,
+              "0.003": 0.7850298491146701,
+              "0.01": 0.713634724060868
+            },
+            "actual_highest_crest_m": 0.051552489082586694,
+            "samples": 172597
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.05629230919206012,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6471589258109394,
+              "0.0": 0.6398665535154008,
+              "0.003": 0.6185294070422007,
+              "0.01": 0.5697297807788406
+            },
+            "actual_highest_crest_m": 0.054891494001230126,
+            "samples": 137666
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6471589258109394,
+              "0.0": 0.6398665535154008,
+              "0.003": 0.6185294070422007,
+              "0.01": 0.5697297807788406
+            },
+            "actual_highest_crest_m": 0.054891494001230126,
+            "samples": 137666
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.05725755384639479,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6437043699550505,
+              "0.0": 0.6356534574519979,
+              "0.003": 0.6172909113610354,
+              "0.01": 0.5718863288858927
+            },
+            "actual_highest_crest_m": 0.055482554954211005,
+            "samples": 132556
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6437043699550505,
+              "0.0": 0.6356534574519979,
+              "0.003": 0.6172909113610354,
+              "0.01": 0.5718863288858927
+            },
+            "actual_highest_crest_m": 0.055482554954211005,
+            "samples": 132556
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.055254631257718935,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5526541391307082,
+              "0.0": 0.5451643583064057,
+              "0.003": 0.5264114728132473,
+              "0.01": 0.4698981044923374
+            },
+            "actual_highest_crest_m": 0.049790463846409186,
+            "samples": 112556
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5526541391307082,
+              "0.0": 0.5451643583064057,
+              "0.003": 0.5264114728132473,
+              "0.01": 0.4698981044923374
+            },
+            "actual_highest_crest_m": 0.049790463846409186,
+            "samples": 112556
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.055992154465543884,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5891961329663591,
+              "0.0": 0.5816741508981861,
+              "0.003": 0.5630332742636182,
+              "0.01": 0.5179347833809288
+            },
+            "actual_highest_crest_m": 0.05209313222009937,
+            "samples": 119848
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5891961329663591,
+              "0.0": 0.5816741508981861,
+              "0.003": 0.5630332742636182,
+              "0.01": 0.5179347833809288
+            },
+            "actual_highest_crest_m": 0.05209313222009937,
+            "samples": 119848
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    },
+    {
+      "actual_all_old_mature_shape_exact": true,
+      "actual_new_distal_tip_highest_m": -0.053632226340838425,
+      "actual_root_highest_shoulder_m": 0.08218281325631635,
+      "age_years": 34.2,
+      "new_sampled_exposed_radius_m": 0.8389829566617849,
+      "new_sampled_radius_above3mm_m": 0.8201053862801375,
+      "old_sampled_exposed_radius_m": 0.8389829566617849,
+      "old_sampled_radius_above3mm_m": 0.8201053862801375,
+      "per_root": [
+        {
+          "actual_tip_highest_m": -0.05437314769727567,
+          "axis": 32,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.8329242985142217,
+              "0.0": 0.8248760521357799,
+              "0.003": 0.798921972818693,
+              "0.01": 0.7385860475724308
+            },
+            "actual_highest_crest_m": 0.06560631639198114,
+            "samples": 174606
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.8329242985142217,
+              "0.0": 0.8248760521357799,
+              "0.003": 0.798921972818693,
+              "0.01": 0.7385860475724308
+            },
+            "actual_highest_crest_m": 0.06560631639198114,
+            "samples": 174606
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.05495681423308092,
+          "axis": 33,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5554970520295115,
+              "0.0": 0.5483809258296419,
+              "0.003": 0.534321668899075,
+              "0.01": 0.4913105238213945
+            },
+            "actual_highest_crest_m": 0.06491827162425506,
+            "samples": 115805
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5554970520295115,
+              "0.0": 0.5483809258296419,
+              "0.003": 0.534321668899075,
+              "0.01": 0.4913105238213945
+            },
+            "actual_highest_crest_m": 0.06491827162425506,
+            "samples": 115805
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.054564896490379995,
+          "axis": 34,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.8500660701777951,
+              "0.0": 0.8389829566617849,
+              "0.003": 0.8201053862801375,
+              "0.01": 0.7745728834337732
+            },
+            "actual_highest_crest_m": 0.07402316805556612,
+            "samples": 177733
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.8500660701777951,
+              "0.0": 0.8389829566617849,
+              "0.003": 0.8201053862801375,
+              "0.01": 0.7745728834337732
+            },
+            "actual_highest_crest_m": 0.07402316805556612,
+            "samples": 177733
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.05470261572515049,
+          "axis": 35,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6731319978551856,
+              "0.0": 0.6659894049347074,
+              "0.003": 0.6517359931867389,
+              "0.01": 0.611944256132356
+            },
+            "actual_highest_crest_m": 0.08095564605901527,
+            "samples": 147340
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6731319978551856,
+              "0.0": 0.6659894049347074,
+              "0.003": 0.6517359931867389,
+              "0.01": 0.611944256132356
+            },
+            "actual_highest_crest_m": 0.08095564605901527,
+            "samples": 147340
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.05567201819052357,
+          "axis": 36,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.671871523542963,
+              "0.0": 0.6648012149510897,
+              "0.003": 0.6504889156009986,
+              "0.01": 0.6149452988731477
+            },
+            "actual_highest_crest_m": 0.08218281325631635,
+            "samples": 140547
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.671871523542963,
+              "0.0": 0.6648012149510897,
+              "0.003": 0.6504889156009986,
+              "0.01": 0.6149452988731477
+            },
+            "actual_highest_crest_m": 0.08218281325631635,
+            "samples": 140547
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.053632226340838425,
+          "axis": 37,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5723726774369893,
+              "0.0": 0.5648802735038192,
+              "0.003": 0.5535795282104056,
+              "0.01": 0.515255927176437
+            },
+            "actual_highest_crest_m": 0.07036617634381986,
+            "samples": 116289
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.5723726774369893,
+              "0.0": 0.5648802735038192,
+              "0.003": 0.5535795282104056,
+              "0.01": 0.515255927176437
+            },
+            "actual_highest_crest_m": 0.07036617634381986,
+            "samples": 116289
+          },
+          "source_exact_same_socket_and_distal": true
+        },
+        {
+          "actual_tip_highest_m": -0.054398470611882244,
+          "axis": 38,
+          "new_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6132835283518477,
+              "0.0": 0.6085938253347554,
+              "0.003": 0.5948480187860853,
+              "0.01": 0.5574010076835457
+            },
+            "actual_highest_crest_m": 0.07514565720166737,
+            "samples": 125343
+          },
+          "old_continuous_surface": {
+            "actual_approximate_continuous_surface_radius_above_grade_m": {
+              "-0.0015": 0.6132835283518477,
+              "0.0": 0.6085938253347554,
+              "0.003": 0.5948480187860853,
+              "0.01": 0.5574010076835457
+            },
+            "actual_highest_crest_m": 0.07514565720166737,
+            "samples": 125343
+          },
+          "source_exact_same_socket_and_distal": true
+        }
+      ]
+    }
+  ],
+  "local_cache": {
+    "bytes": 306432,
+    "name": "root-curve-additive.f32",
+    "sha256": "49afa5a665010602adfb25b0b0c8001264e478d2351565b0074db6312681a1ef"
+  },
+  "scope": "D9 actual D8 root-ray-derived corrective source. All original D8 geometry/axes/keys, same actual ground and camera retained. Only near-bole root curve via new additive keys. Native and art verification separate.",
+  "source_D51_exact_terrain_and_wood_sha256": "8ec617390c2a30d5d51a8b940ebdc80447e7b32257190f607ed51f6792082801",
+  "source_D7_preserved_root_sha256": "a2471ee6afadc08a8c82ac6ada71f9aa1569afd34d0300fc3034f00432b967cf",
+  "source_D8_actual_root_ray_sha256": "4992fdc2a85dc4d9885c4613ddce0c6253acfcf69cef51f9cf03742b529fe031",
+  "source_D8_actual_stock_sha256": "90e25df770fbc4c04dc12cdd4cfe4ec02faa858c1f2e656705ffbc891d5e14f3",
+  "source_D8_author_sha256": "f0a6347ceb19788a177f59cca25416e78d63b9c61b0116f025fe3778e7421ef6",
+  "source_D8_exact_master_sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "source_D8_original_root_pose_cache_sha256": "bb10155da87c574f33c732733bfd77470156b927dae7a09d4f82062a8c64f13d",
+  "source_D8_original_shape_proof_sha256": "2853664c1fc92dfab7620c36c3f654a1a1efc9417da7967675e8eeb146333051",
+  "source_D9_exact_direction_pure_sha256": "9b92869a9b249594377d40ff341b176625876f98bff3b43e8bf126e0173048da",
+  "source_new_root_shape_keys": [
+    {
+      "distal_unchanged_from_ring": 6,
+      "native_object": "Wood seamless proximal support 0032",
+      "new_key_records": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 0,
+          "sha256": "84ed76803d8b92f6ec643932deb0daed31a1afa1e7862a6c3a139786c0269b8d"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 3192,
+          "sha256": "84ed76803d8b92f6ec643932deb0daed31a1afa1e7862a6c3a139786c0269b8d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.004222903743384526,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 6384,
+          "sha256": "cc44c6afbcab06c2ceb7815d072079ebb3edc6771a29e35a89a5a6436d962d84"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.009661193162693552,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 9576,
+          "sha256": "f538d3d04ad7917455c8e2943efa16b52ebf7aedb42c1f53b5d093d642cbc6fd"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.015300339975331206,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 12768,
+          "sha256": "588f76d7f1fe056303a390f80dd32fe368978335bdbebf40b183a07ab12bbfef"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.025256959354798093,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 15960,
+          "sha256": "fc7a31efa70f141b3b5145b8c36afc1beac1d892a5d824df31bb4c247b21482b"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.027916889715062516,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 19152,
+          "sha256": "46888eeb9589ce4a45443735fd880cb6e4e1acf8742b77d46d6d83ef3b59f1ab"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.028305679715876865,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 22344,
+          "sha256": "4e6262a5b6367c27eafb0949212a349588bca640b0d5cef53ac292b0d68f50df"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02830668948173383,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 25536,
+          "sha256": "12e8aa8bd47b89d1a4842082fea92e83103c182b2181cc9a7d64ba9604563e8a"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.028527613422262843,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 28728,
+          "sha256": "2b6402458b7bbeaf6795f607f27105f5aaa1afbe203b0df03d1d59ef6f75f733"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.029551032377571472,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 31920,
+          "sha256": "090a6954b75abb5aae35c42c01748d7b280e88a71c93e41d95dc0765fd59d196"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03196857726672162,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 35112,
+          "sha256": "21b45f16dfc7f9d50f47b4002f012942b6e83478fe55c3608c47dbe253112844"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03759664970027704,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 38304,
+          "sha256": "37210ba56809ed2eff40dacb7796405799cef16be63157842d67ebc0cfc0e79d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.04471047302789543,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 41496,
+          "sha256": "6388e74d103a52207be9e6c394e1c81b3c659dcaffbdbab47677816286d0f44d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05403272677337294,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 44688,
+          "sha256": "6430644749d9d93c1b1beb48e2c6aeb93b3bb31a8181091b152d4bde4f270b6a"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.06218645993299266,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 47880,
+          "sha256": "568ff027a40179d1a21c5db62ab22631c253426d6b653a3e98a1e47cb49cfbe5"
+        }
+      ],
+      "original_basis_sha256": "84ed76803d8b92f6ec643932deb0daed31a1afa1e7862a6c3a139786c0269b8d",
+      "original_first_ring_exact": true,
+      "rings": 19,
+      "root_axis": 32,
+      "sides": 14,
+      "source_original_D7_burial_sha256": "6122c2d8b1f58c10963c1550367815cd5220e9c718c4f4ec0bcc5dd8e9318668",
+      "source_original_D8_key_sha256": [
+        "9ed07962dee0358b5e606212abc9db22f120b3248bde685cd2222cba7aaf8711",
+        "2b64e4b6188eaa28f2339457d318f6cb922ace53897e141d755a71ff06e08b59",
+        "37fdaf5ac21e4b67ef9093d61208b9bfa81c29bf7c94f5f94d1903bda05063e9",
+        "5d75118aaa2dd200e16bb3e8d31dc40bb1d8b8392d16308551f6cb1f1892883d",
+        "ce264cda26c0586208f54cbfe44428f223bbdcb04e9a5e848bf98bc012e02885",
+        "eb27c030dcfd9e2a103dd29256a7be80857731c6c5b9da3ec2f572af95fb3e88",
+        "271a915ed07b7f201fc002dba5b3ee67d13ea9d84a365897890f658f1e2c7fad",
+        "1db695a8f8cc7eb8208d5a4642ea9c5f7b8230e3db8291a85bbae84c9eab0ad2",
+        "11ff4b12ec9ae98bf708f34da12aba1e7f9c614943e802a96deb0d6688e32a03",
+        "60af00383aed20b7935da947cd2a32bc4514e3b3c6bcd9fd4f501692324465d3",
+        "6ac95fc5da540641d2d3ebda0906a717de2a401a7fbcafe333a81bf246cef63d",
+        "7b6e85f995dc1946e5b8785213b4d7a597df213a0359694d42b5216a198aba78",
+        "62736cee8c6caac14fea0692e9775c7f95f276f4ee3018c7a2685fa1db5a8dc1",
+        "976b1c332f9b3628318854196c3aa656bad27d86573546ae9e66319a30df28a9",
+        "1ba61bb6a6636b5b2f28ad9126eb837086075436a75e0cdcb5f22cb26bb94d5e",
+        "7c203e85dddff49612b9662617cddfd6332e3e714cd33d05310e10f8a9100077"
+      ],
+      "source_original_faces_sha256": "c5a4215635b8b3a82c06f5d85c7b92756f56e258bb72faa3ac93253697813bec"
+    },
+    {
+      "distal_unchanged_from_ring": 7,
+      "native_object": "Wood seamless proximal support 0033",
+      "new_key_records": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 51072,
+          "sha256": "36fb236a0e742d6318c0b3fb38a2f86d370a0890057c09abd36d2add08ddef0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 53424,
+          "sha256": "36fb236a0e742d6318c0b3fb38a2f86d370a0890057c09abd36d2add08ddef0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0030116876142815886,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 55776,
+          "sha256": "caf0c64eedc97328e3549629002ca195901ca74fc0991f5367ce001e1eeb8826"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.006867468462563253,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 58128,
+          "sha256": "b05c43ea632d0c7b4c2e4a857a2bef8d76dc7ed72d707d87a00ba1b9098183c1"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.010870300020351137,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 60480,
+          "sha256": "bc25fb93bff997be2830b72a9f226baf3ce9755708b08508c847a689750e9c43"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.017940286361105805,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 62832,
+          "sha256": "02f950f930fc9d4763f3656f8181982a8dc0c1884c3106d50f93d7711e69c1ad"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.019829670349669173,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 65184,
+          "sha256": "8b93a8a314b48a66475a1d75cc873c225a93722fdf17bb2325577c8286f5ea3a"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020107009895155296,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 67536,
+          "sha256": "9861ae50339930eb31befb6f01b20727addd03c09261d46f869ec43309a61200"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020109476803349333,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 69888,
+          "sha256": "6bf1f1901675773c56c7b26823707880906981f2ceb9cd825019636f7f5bcca1"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0203533570418634,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 72240,
+          "sha256": "42d4f213615750d3be604e06200d918963eb0fa28e066beb8d66fd25c59f5b17"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02147704353023208,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 74592,
+          "sha256": "4ed5ba0ad906dd1c13b8a30f1dc55c154e169048973cbfa6cb87d998194c1b9f"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.024125613865415986,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 76944,
+          "sha256": "1b53bdfa788870cb02701ba264bce307c0818d19d7644ff20759fb0dd04a7da9"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03030902225718933,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 79296,
+          "sha256": "9c399d11c992e87b29f754fa24ea979ac790d57635f2d82d245d2897a1e3c224"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.039897950514599545,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 81648,
+          "sha256": "38277cba7f303cbda11842011d37939fc9055fcd5f76466f9bae5825a6dab253"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05079637040672045,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 84000,
+          "sha256": "547c0cd15b89faa62e1accc0c2c2cbcde5ba5e928b2f7845227fbe4e467b6b18"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05770063003606869,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 86352,
+          "sha256": "27ecad04ed5e6e9016d66ed0324fca5d8ade133234120c8a544b9ccdb2d5c7a4"
+        }
+      ],
+      "original_basis_sha256": "36fb236a0e742d6318c0b3fb38a2f86d370a0890057c09abd36d2add08ddef0f",
+      "original_first_ring_exact": true,
+      "rings": 14,
+      "root_axis": 33,
+      "sides": 14,
+      "source_original_D7_burial_sha256": "0fe3c86dc147d78f4d5f377fcf60b0494c892d6d1e8afc464d80fa5b51050d0c",
+      "source_original_D8_key_sha256": [
+        "eaf5623014cd81b5eae29c632cb9090aba63c8b3b51c28c617e11edfc1c32107",
+        "cab475b589bef160d787161656064f4bf6bf68db49b8d1a522feb74de7a12c1d",
+        "da2e72d8b824ec7f66a898f8f6b1f1ac9d6d639b579210000fd29acac3d8970a",
+        "b4e516f612daea8954bb0b7f750b3ad83f07923570504888a0536c86ed45d1d3",
+        "e03e5c3a2122dfaad543085f028cb1569c4dc19c200986753b9221b706e65006",
+        "cdf3a25ea2b64dcb0b1c2abf322a93385422b62130bd13d24ad027720c9952d9",
+        "1e49bc5648db4c711e32c6063b7a043d3341e65204bbd95b8ae1bfa9dd9a9e56",
+        "115054a5edfe9ac406492259f843bc167f5eada4a1770b5d779ab16c966c0f0e",
+        "86df100eaa81c122eeabdb75e421d1482126a75ad8b5ba3ec6ad25c5914f829c",
+        "f1fcae2ddc6adeab613b436e3cc575bf010f0b14ff5f1ac9d5d44aa9e02c8566",
+        "0fbb3b1db28a83f4af6a24cb510f906f5dd823b4eaf4d02c3ba73243e3927073",
+        "2d9b93b6b4ad010e9d0319f6067aa266b546cb07e1519f28ec00416e8e79c23e",
+        "3f31e8d939f16408b0aee8a5c6d364e1abb48554648e23d7b5e2593a7c297b67",
+        "5154aff5eda8ae8d03e7bf0b11462235212004ea2bcb3039b293af4848a1705d",
+        "7c77f4101eb8a3ba5d58d2aee982d4168b04ac454f5298542f20fcbf2d6aa691",
+        "a47fe368f998a0ff4a00dd8e102e0cd46bf2a8e08338a22a94ad420518cd739c"
+      ],
+      "source_original_faces_sha256": "3bd4568b95cbd9a32489cb1e7bd72e097d892854ca2bcf09108032927f1d09bd"
+    },
+    {
+      "distal_unchanged_from_ring": 5,
+      "native_object": "Wood seamless proximal support 0034",
+      "new_key_records": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 88704,
+          "sha256": "da55dc5b1efa177de36020633029defc7c08f13c5004c683c5160870619a076c"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 91896,
+          "sha256": "da55dc5b1efa177de36020633029defc7c08f13c5004c683c5160870619a076c"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.005652284416633717,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 95088,
+          "sha256": "a60b8d30a5f46645f6353abd6bfa6697490fc55fdfd6800dc7c443136ee42798"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0131190108370724,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 98280,
+          "sha256": "3532b50e0a04c7ef7878f6e5ffbf854860f566dade5cf5ca3185b7e5fcb279de"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020785250504129372,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 101472,
+          "sha256": "d1bb4d653b2844d12c0c276ab8db64bf1a2033e7a206f3a066f908dc2ca7fe4f"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03431913674249185,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 104664,
+          "sha256": "bbd1d10c965aab7fd2683a39c8ad6f29ec2a5f98141f6f1784dc91986e9458b0"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03768603836417904,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 107856,
+          "sha256": "8674c0ad17a6319254cb0749d1c8d6a5b2604572b5101c8823cdc7e79ef908ad"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.038222494403911414,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 111048,
+          "sha256": "7e8fda18e2f1fc897c4e8fdcf9fdb3652b756247ec4ae12184a83a249d8fa1a6"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03846127342647942,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 114240,
+          "sha256": "873c9ac40ad25543bfa56173fdd0c72e83252d401bf5246b1894c7696725f983"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03862455221728797,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 117432,
+          "sha256": "413da265b42cd6ba14f6f0590744921c31192d344305b165fd45b4532637959d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03938633322644782,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 120624,
+          "sha256": "3470a6316585256faf31d2a0300a3662d1bb6e2c34f4819e31cb259c53307451"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.039842158656458,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 123816,
+          "sha256": "173878250d5292d916cc6ea09e879ac5bafb6240c8a5c2e9ea63376784c36865"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.041417258956630953,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 127008,
+          "sha256": "148f509a283b4584a6f3a8ab5f6bcf1becac6a2abe43cfcaa0355af327b65aa4"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.046751157808381245,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 130200,
+          "sha256": "0f79d7be4fde4eaecf3ff0580f72c83e69c192b0f54bbbf6b49250bbc6654027"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.055198740689430266,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 133392,
+          "sha256": "33da06a8472b462acfe0d2a9f65cf2c1339702bfae04198837f52dd30183adea"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0626747684631471,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 3192,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 136584,
+          "sha256": "04da60f300d1e3de26b59172600e89df294f986a2efd005373c8336fb56ca54e"
+        }
+      ],
+      "original_basis_sha256": "da55dc5b1efa177de36020633029defc7c08f13c5004c683c5160870619a076c",
+      "original_first_ring_exact": true,
+      "rings": 19,
+      "root_axis": 34,
+      "sides": 14,
+      "source_original_D7_burial_sha256": "019ade1d25195bbb388598fd3fc94082aae3f6fb8a00d4505c66ef5ac9ed4e4f",
+      "source_original_D8_key_sha256": [
+        "f343c6c669d3b68d8d912a12ba16eb9c243eb7bcae00279266338c1dc5d40a89",
+        "3c6b60118247fa7bccbc05e61aad7eeb12e010e2bba75078a8c984a6228b53c9",
+        "625d23c37a3ae63a59b36f53f0175860904b1a86a224ff55779a1d81ee8b47e0",
+        "6258deed6407c52363fabdee1828633a61c91287e223a602716f5cc2d7c07aa4",
+        "4ee6bf9d10dc5abd5aca28901666444198d83c947e6d8875154a4b3eade85299",
+        "edf5a1e63193d6e1fd8afaf9aabeb803422fca8ee1c0cc1df825cb21b30c694b",
+        "feac8c6362a8d250d91840eb6a4c07b114843d54725227dd43bfff14b079127c",
+        "00f22a67d17d63b6bd338b199e2f33d46711d69751f327777fc28167e1a1521a",
+        "6a9d90cdbd7a142b4470c0d8c0b57abb10b90e737f77b54a9cb3bc1e44edff77",
+        "f525c3d0d226dd0b501504cd64ed69d236ad4d6f568190674fe765903b4e2f66",
+        "8f42a2e16d0ba616f897f48a29d37a12aa6a9fd3f74fd17f030a33f78da04f0c",
+        "3d20ec598b2448ceb8400ce27756f31b575d7cc851fb2f846677208b4d5dc43b",
+        "293d5a632dc347a9a04730ef22773388089820cea32b6527c1a23ed2da6a7bae",
+        "76fefdd8968afe05f1e77acd0b4b2300335497ff1649cca63c8c9c5fc916d902",
+        "c2d01ff861be44a33be96adccf085f16dc40fe88a16c41c37663fca478b7a19e",
+        "7c80012dd6b94018f70629a5c66ce38104e57d33ab6e981967d286ab52760d4c"
+      ],
+      "source_original_faces_sha256": "c5a4215635b8b3a82c06f5d85c7b92756f56e258bb72faa3ac93253697813bec"
+    },
+    {
+      "distal_unchanged_from_ring": 6,
+      "native_object": "Wood seamless proximal support 0035",
+      "new_key_records": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 139776,
+          "sha256": "181e30b2d5b300c14b05ddcc5e2d628fe8361da4e1852568c1421adc42f47c0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 142632,
+          "sha256": "181e30b2d5b300c14b05ddcc5e2d628fe8361da4e1852568c1421adc42f47c0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.003893468598263811,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 145488,
+          "sha256": "986ac2e3a6a3aaec07fb5a87ea51fe3f65cea6e8aba815d078b1e259ec503dd3"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.008574516590586749,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 148344,
+          "sha256": "807f8b33e192851792c18bfde94e771a47df87510ad3c44daa43473541a1abe1"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.01357852604526615,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 151200,
+          "sha256": "2959c39b117821ba03f2e60c6ca7139c93de0d9309dc32508c78a6b1255f770e"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.022413321715084422,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 154056,
+          "sha256": "39b35873a9086c57e8983f07c7d9745ce06c63c75fd57c9f01656a9aaec2457e"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02477300843214228,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 156912,
+          "sha256": "f47e090146bedde81c2b0705342479e226fb2b354063e698ff366d02d4c4d6f1"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.025116413662625164,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 159768,
+          "sha256": "7a49b24d223876f8ad21b8ff64f0748625052cfcd3c18789d5b48388f4ba9357"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02511525601124773,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 162624,
+          "sha256": "363a8d565a5b425409f7110dc9201e78f6c9a5c1fd1f38831b03862082ab4a09"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.025315536140869996,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 165480,
+          "sha256": "1d1de854176688a593939bbc06d9c54323d316fd6f5b1176eba24073bf376436"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02625050320636655,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 168336,
+          "sha256": "a99756ff1510f7e37eddc18e8d1d59b9ac8131301f18ef6e93c548fc0e5d2a5e"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02846911372667445,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 171192,
+          "sha256": "bbd66208cc572a972c6a93fcbdb32892b93809305c04bee8940a80941283daf2"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0336644435069274,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 174048,
+          "sha256": "d602b993a9a8f62ebaae7990471bdafaa06325c98bd8e15c1d86eed53ae9409d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.04139437978008497,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 176904,
+          "sha256": "fb95d21d4d9d40d236a866c3f0817a0e5904ed08c68e7f5532645d8eae79cbd9"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.049737443131774084,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 179760,
+          "sha256": "f7bc51ebccdeb554dd4e897a3560286d8853d91042dd08139d680c767c51f911"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05523375065289877,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 2856,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 182616,
+          "sha256": "1e3781f92b4a1b232f5684f0772c124313a4e85676abf81d605e1e2a70ba9c33"
+        }
+      ],
+      "original_basis_sha256": "181e30b2d5b300c14b05ddcc5e2d628fe8361da4e1852568c1421adc42f47c0f",
+      "original_first_ring_exact": true,
+      "rings": 17,
+      "root_axis": 35,
+      "sides": 14,
+      "source_original_D7_burial_sha256": "98233fc9d356eeaf7b0175dde023899587d2efb09399a109cfb4d3ac3aa9bc18",
+      "source_original_D8_key_sha256": [
+        "6423a3772d50b5574b72d4731e5258ec033db0f5d6c41779ed34f24db9cdf2d6",
+        "d27c8d7c62837accd0b925ec262196c11d9142c19b4e63379df114e8f4a6ab8d",
+        "d061d543f974df086e98973db263b4fe4db5508dbd88b01d27a3663cb6523661",
+        "30a351da11afe0e705b7bbc1f3f3a6203496a06adadc67f11cc2b1f001cedb52",
+        "211c7eb33c53f04616e7adf8dfcdf812927602b383a7c4b1c79fc57fe0384722",
+        "0a50f111f2a36399f9ffee5c0d5ddf6a66df8319dcb0f51682ffcaf75d94e2e4",
+        "758268a677b15634325f352042a125337e7c6989ec667a58ec8da8fe6063c8d1",
+        "395f2e03a976f67d8b6aec83a9f1d130087aa53245d20c8f68952a2a75b5cb6a",
+        "f231899703fcdb7028d7f84d00f66ccff6e3a76f1b42fed8621f857a2fd07002",
+        "8104e3469dfddb36535c0aadac425f1d5a12ef9550cda0666f160f4e0aeaf106",
+        "324a15f20a655a9fc306ab165fc97f142a2c7d1622bb7cc0f45371990adb57f4",
+        "0019b5323f41fb945b556e6c86af35a4a8ed117e5d889a572208ff38cd772893",
+        "a956772caadc050905d2fa7a22f80453c2ffe3559d2d040b00cb276b4b63bff7",
+        "ef041f6d2b50b8e2f21ae944378f62cfd72198a283093408307e5369b4323447",
+        "8e1ec7e0a528954041a18e9384839f26f855b07c06a8aeaddab8f349458ad805",
+        "b64d61589fb14fd668cbf87b9c911e240b618d9e95e625a7fd6b3c6966f0fd0b"
+      ],
+      "source_original_faces_sha256": "36f9c70b54586304f4f47642a63483df5e2d2862a7fd3ac270a051f13b3a80b5"
+    },
+    {
+      "distal_unchanged_from_ring": 7,
+      "native_object": "Wood seamless proximal support 0036",
+      "new_key_records": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 185472,
+          "sha256": "602d882abc49e9c2c31f6273d8859d90857d0d83e0075c5ef9498e8c3c8d5d41"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 188160,
+          "sha256": "602d882abc49e9c2c31f6273d8859d90857d0d83e0075c5ef9498e8c3c8d5d41"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0032807528896763184,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 190848,
+          "sha256": "b56664cad245d61472b44c3ed697d4e29295b2aa7c2fa7e12b46f64c6f198e02"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.007034645088195339,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 193536,
+          "sha256": "adda27aae4f1206f8c6b38643b687811d27c679cac78a23236431fc95e61ddc8"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.011140540576034332,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 196224,
+          "sha256": "c2c262d6bb1dcdbce1deedc5439b468a67890085f8bb3a454a4faaa5a1b784fd"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.01839248527370849,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 198912,
+          "sha256": "a24d07f2285f1d2d7e4313080123e8261b405bf44cafdbe685019ed1f646778b"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020329933770066737,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 201600,
+          "sha256": "9c304edca168b1e50ee73ac711160b625d12f7f3306fdc605a7f4008d22b797d"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02061299682096441,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 204288,
+          "sha256": "59a6a215eb503d38e2771e60817486c278425c60e1a64737c8de81beb2a25470"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020613639455118786,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 206976,
+          "sha256": "8f266a762259b8d67ac1e148c443a13df013ab219a30e46def14b2a69ef92e49"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.020865057536790695,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 209664,
+          "sha256": "8b1dccceec378b322a67d324e966e86567d5565f0e99cee99779f609143ac612"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.022030115750339665,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 212352,
+          "sha256": "f0200c3c318b6bf60de966a31556a19c201cb8a24312c2c14123e0f15aa9f689"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.024780646396714207,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 215040,
+          "sha256": "39f53dfb0776f3685208e1605937b085dc98a5ad91e35ae3e4b3f26c7bc44d43"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.031193086267938114,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 217728,
+          "sha256": "c001b761d65c7dd3325dd78bcbefdccd7f00d4b96a0f57ea10cc33d7f1f5f1d1"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.04103313502817115,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 220416,
+          "sha256": "dc8e310ae316d5ea37b566a6f1f226a7398e1615b3619d7087331b454cc5b327"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0521388939215616,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 223104,
+          "sha256": "d93b2d90b0da273ab15e6320eac201ea1bb11aa88e8e51f54ff975402ec0219e"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05902579120132522,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 7,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 2688,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 225792,
+          "sha256": "562ef54b15ecb6fa23c73fa1cba34f7b206b2d7f6cb6fb0ef520e800b173bf18"
+        }
+      ],
+      "original_basis_sha256": "602d882abc49e9c2c31f6273d8859d90857d0d83e0075c5ef9498e8c3c8d5d41",
+      "original_first_ring_exact": true,
+      "rings": 16,
+      "root_axis": 36,
+      "sides": 14,
+      "source_original_D7_burial_sha256": "7ec2eb4f65bcc39c23a00bd7c2078acfb63d38145381055c5b764fa96d1fba13",
+      "source_original_D8_key_sha256": [
+        "c4506aad8004b97909ffd7389e88fc4e12ecce401794f23e7738debd5f052d64",
+        "d317055993ca0c184ac8719c1b1d8323235b7b941dfb131a89cbd169995fc8bc",
+        "9a2b8342e347b66fbedcfab003212dd86e2d83fb1b25746c0b00394bca8d5534",
+        "84aa85555ac6790f56f377fc6695095408debb8abacfc4e8020c402991d73436",
+        "425b2b89eab50958b0a3536a57ad49fc4437cc7ffccb71aca4fd3f1ffed9bfc3",
+        "c7d37909acefaa568352832c623dc4904c29e2aeb794e5ac51d09f07579bf7e1",
+        "fd64b3493f103d8e9a7439f4d67a49fdf937149e4faadb90befb01750d0212c8",
+        "2822f58d942461f673cc30914037abddc28217d57ed0f17e133ce9e89f8a59c5",
+        "6fdc52ccf58393ea36d68e21c09f716157aff97559f270b0583a222300297368",
+        "7f1d11b925cf3ea0ff9637ff6632fc037f1acc2746dc6de827891d75da9c22c1",
+        "b66e4bffaf396c840d336390a2c4edc348b408a58bdaa02d6dc815dfde6066f4",
+        "25a7471cc89ac28f89063630c5cfe0fdf31a4d26b7d0b4e5e9bb39cbf909869f",
+        "6e12c3b319f89df6bb9ab9395ec0e68c0ba041f70e5cae20cd1bc09e122f0aea",
+        "054e675ac6fe7c16285676a22b382d3dee089a1a5fbbd70806719f075befa14b",
+        "6001615ee6d2cd9c0e8d102c6542879a23ecf5b60bdc7bc1ddbfc0892da8c6f0",
+        "48d2242e125e7b755a4daf4f96c45f893d46d8365bea8c762e9c0e7c686ff31c"
+      ],
+      "source_original_faces_sha256": "fb44e45991fb18aa9c6103b519f1e6723529c19da64aabc95ccfcb8d4777e7f3"
+    },
+    {
+      "distal_unchanged_from_ring": 5,
+      "native_object": "Wood seamless proximal support 0037",
+      "new_key_records": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 228480,
+          "sha256": "0f205e60327134581566bf3347df5b612ba704238c9cefc4e8d1d1bc1bf79d0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 230832,
+          "sha256": "0f205e60327134581566bf3347df5b612ba704238c9cefc4e8d1d1bc1bf79d0f"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.00525149084167325,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 233184,
+          "sha256": "8e00b7353ba8c817acbb7e16ff34b3d87d2f0af4beb4fc1f159e9717bf09fc8b"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.012292808212197675,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 235536,
+          "sha256": "c297fb1eb75dc681dde7ad73bde7a447b2424f54ea0a1ede5d50d42cbdf43fb2"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.019477642127898123,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 237888,
+          "sha256": "7a7b249f2aaaf3b05b7d226a4c4b34f807b926ab6971c6fe50a2eea2f5b89497"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03216123617775887,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 240240,
+          "sha256": "ff8cf0cfe8bc8c1c269bebedd56f9dadc204acde80072f95390630306f3e7c8c"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.035549363894176726,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 242592,
+          "sha256": "dc0e48206a0cce11eb6b9fac0d6e6ad8e1ce56d8bd7ec9dd9f10587191854fbf"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03604417979356162,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 244944,
+          "sha256": "171a3d33bc97dfb0b8c1f84d6ea4d90892f9d025e523fe300a475f65fea43abb"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03604492810032587,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 247296,
+          "sha256": "8d6c8f44e5a6a9dc317f7e1455d5ea623ede55c139d4ca560b19a5dc25cd55d0"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03619567369372222,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 249648,
+          "sha256": "e8f2a00397b30200e8ef8fc7c49a70764d90262ca90b76764ad9d30f3da740d0"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.036896884483036574,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 252000,
+          "sha256": "2b908b1d84cb31c55b9da1f1859d89d9b01b2366da9d4e332283d05ef27cc2a4"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.03857627709665897,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 254352,
+          "sha256": "8a9aec042b781219f6053ab055dc42a9baf6d5226f2123f62c2d188fdfccf404"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.0400066351467064,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 256704,
+          "sha256": "5d3d2ca7560251a6d41c3ec2f28b487e53bbe39bf62c1d980aa8d3795c9a1f88"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.04488668376226167,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 259056,
+          "sha256": "71c418d1a664eec21381d296d23c77f055c6e3fef05d1e4529086c7981012a45"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.052483091098848814,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 261408,
+          "sha256": "7adc279e926b9ad21c73ad6e3867035fcf282c0adb62996c82118755bfe53eb8"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05889615717505117,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 5,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 2352,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 263760,
+          "sha256": "f8b326776168fdbd2d3e189cce051f0d83aa199a0864255c15736f60de0f88fc"
+        }
+      ],
+      "original_basis_sha256": "0f205e60327134581566bf3347df5b612ba704238c9cefc4e8d1d1bc1bf79d0f",
+      "original_first_ring_exact": true,
+      "rings": 14,
+      "root_axis": 37,
+      "sides": 14,
+      "source_original_D7_burial_sha256": "62e802d1dee0c80acd4b0ee1868e0762c17ff47189b81d87983ae6a62110dab5",
+      "source_original_D8_key_sha256": [
+        "58108721ca153981c3125cf5547d549160eecb5902e9980a571ab0024591e3d5",
+        "0fb04794bc63ee97bc5ce387f1151580a57525f5194bd5941fd42cfb8e51239b",
+        "7326456d2662b91d49af72cde57722fb721bc42d69f221debd633ab70eae5e23",
+        "45a941c4fa1fc2f09d3add096b390495fc6abfc1db89f513e176ff23a7c753c7",
+        "bb451025bb22b2cde200d51177a7c1a11460e8f90e428af6588da73a62ef12ff",
+        "fd1d6fef14a3380f0cf46c002c9bb1fb0ba86db5f4133965fef6c80b692e1268",
+        "97c41121d04ea719eefef0619b148a5929ec74530714e831ed01daee1bc26907",
+        "70b8ca485d3f18c72329349e1848cddf38b4aab606634e9f4a54adf8354b9f5e",
+        "a354b33f592ce986e00d2aeb22e7538e7f4b4083cf4e10088f4a2e4342c2b04f",
+        "2dbef28382af2a80a25eb704a618cd9ff575859f154e7b2dde240b538fa6155e",
+        "d891f0c0b6aade976872d417f0b95530457efc2e87e3b2d437a2d28bbe5603b3",
+        "520bdf7f2c538e306e44bb79a1bf7503c38bfc8caaeb69a5c71e1fd19bf02814",
+        "76f43f0300e25fd0807a4f55e7ca495d85cbbf863cd1fa93255c42383c999a86",
+        "f5f7e7f0868b5618271ddd0a585096316bc7cbe068893f1e2cbbf74b483a9d60",
+        "08ef98d6da9057728c219faeee01d55b3b1b6cab8c9c47a25db32d99ef983000",
+        "894d5f850f1ffedf98d9883eac2d8d58c6e7e2697758cb79a25f743c9d868cb2"
+      ],
+      "source_original_faces_sha256": "3bd4568b95cbd9a32489cb1e7bd72e097d892854ca2bcf09108032927f1d09bd"
+    },
+    {
+      "distal_unchanged_from_ring": 6,
+      "native_object": "Wood seamless proximal support 0038",
+      "new_key_records": [
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.08,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(0.85000-a)/0.77000))",
+          "index": 0,
+          "key_name": "D9 rooted neck continuity 00.08",
+          "offset_bytes": 266112,
+          "sha256": "8b0cf57b095de34a3f68022739d3f185acf91789696e51d3ce4d905959fd00bf"
+        },
+        {
+          "actual_root_source_curve": {
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.0
+          },
+          "age": 0.85,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-0.08000)/0.77000))*min(1,max(0,(1.35000-a)/0.50000))",
+          "index": 1,
+          "key_name": "D9 rooted neck continuity 00.85",
+          "offset_bytes": 268632,
+          "sha256": "8b0cf57b095de34a3f68022739d3f185acf91789696e51d3ce4d905959fd00bf"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.00395489108708947,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.9767092411720512
+          },
+          "age": 1.35,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-0.85000)/0.50000))*min(1,max(0,(1.75000-a)/0.40000))",
+          "index": 2,
+          "key_name": "D9 rooted neck continuity 01.35",
+          "offset_bytes": 271152,
+          "sha256": "535fc96386619c4c482c99b6746a8d162f28d7771f4539127e3d4a177cd7050c"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.009018447916430345,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 1.75,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-1.35000)/0.40000))*min(1,max(0,(2.10000-a)/0.35000))",
+          "index": 3,
+          "key_name": "D9 rooted neck continuity 01.75",
+          "offset_bytes": 273672,
+          "sha256": "dae838b2eaa76ca8f9e8c8bb1de15641f6a230103ab2059e5444ce3bf9d684b4"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.014286593318914641,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.1,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-1.75000)/0.35000))*min(1,max(0,(2.80000-a)/0.70000))",
+          "index": 4,
+          "key_name": "D9 rooted neck continuity 02.10",
+          "offset_bytes": 276192,
+          "sha256": "e3034f4bda78d28a1509c435a7ad877f97e126225f77e648b642fa6aff1639f9"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.023589991817957023,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 2.8,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-2.10000)/0.70000))*min(1,max(0,(3.15000-a)/0.35000))",
+          "index": 5,
+          "key_name": "D9 rooted neck continuity 02.80",
+          "offset_bytes": 278712,
+          "sha256": "42a878840accc55de682a36d50a6abeb8d929ec8c9193262d17853f30714b056"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.026075447579063785,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.15,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-2.80000)/0.35000))*min(1,max(0,(3.75000-a)/0.60000))",
+          "index": 6,
+          "key_name": "D9 rooted neck continuity 03.15",
+          "offset_bytes": 281232,
+          "sha256": "2dfdac57fff8d3055a24a7f50cfa0ff798f0c0a9fa0317b4b09d9ed129511ad6"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.026438303121259416,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 3.75,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-3.15000)/0.60000))*min(1,max(0,(4.50000-a)/0.75000))",
+          "index": 7,
+          "key_name": "D9 rooted neck continuity 03.75",
+          "offset_bytes": 283752,
+          "sha256": "b7a695c631da70d362cc3717458a2ba939a3f09b100fad35bd16d0986557e56c"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02643870760989874,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 1.0
+          },
+          "age": 4.5,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-3.75000)/0.75000))*min(1,max(0,(5.20000-a)/0.70000))",
+          "index": 8,
+          "key_name": "D9 rooted neck continuity 04.50",
+          "offset_bytes": 286272,
+          "sha256": "45585a0c8a07382612fb85434194648d22b3b27dec5b16e2f783718468cae5dc"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02664753379666057,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.993669925925926
+          },
+          "age": 5.2,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-4.50000)/0.70000))*min(1,max(0,(6.20000-a)/1.00000))",
+          "index": 9,
+          "key_name": "D9 rooted neck continuity 05.20",
+          "offset_bytes": 288792,
+          "sha256": "855bc9341c86d3112fa32a5068553deb57daef4f77dbd4f7cd8f7820b8cef629"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.02761619560610992,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.964378074074074
+          },
+          "age": 6.2,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-5.20000)/1.00000))*min(1,max(0,(7.50000-a)/1.30000))",
+          "index": 10,
+          "key_name": "D9 rooted neck continuity 06.20",
+          "offset_bytes": 291312,
+          "sha256": "83dcfd2250c27bc7849d420f83809a50b701857e766f80dd04cfd8f3af40443b"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.029907930874228404,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.896
+          },
+          "age": 7.5,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-6.20000)/1.30000))*min(1,max(0,(9.50000-a)/2.00000))",
+          "index": 11,
+          "key_name": "D9 rooted neck continuity 07.50",
+          "offset_bytes": 293832,
+          "sha256": "15262b342ac3ba876648d99c3f2d6356a7deccd3e7126b848b530423e5fce8cc"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.035270506530700976,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.7407407407407407
+          },
+          "age": 9.5,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-7.50000)/2.00000))*min(1,max(0,(12.00000-a)/2.50000))",
+          "index": 12,
+          "key_name": "D9 rooted neck continuity 09.50",
+          "offset_bytes": 296352,
+          "sha256": "b282b38f9d084534c3e75d0dc245d4407e96b50ce15ec68104b978383f5e563a"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.043368363116652146,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.5
+          },
+          "age": 12.0,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-9.50000)/2.50000))*min(1,max(0,(15.00000-a)/3.00000))",
+          "index": 13,
+          "key_name": "D9 rooted neck continuity 12.00",
+          "offset_bytes": 298872,
+          "sha256": "4c88b2f8f18e3a515e636075ab11c638d8ca0d98a2cf9e40d48635221164c29c"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05151150411743753,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.21600000000000008
+          },
+          "age": 15.0,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-12.00000)/3.00000))*min(1,max(0,(18.00000-a)/3.00000))",
+          "index": 14,
+          "key_name": "D9 rooted neck continuity 15.00",
+          "offset_bytes": 301392,
+          "sha256": "e4b425c34ae5a4617a44ca670aa046c7ae4d04d73780f6d1d82681acf0fec8c3"
+        },
+        {
+          "actual_root_source_curve": {
+            "actual_minimum_proximal_centerline_span_m": 0.05818277955310779,
+            "anchor_ring": 0,
+            "distal_unchanged_from_ring": 6,
+            "release": 0.028000000000000025
+          },
+          "age": 18.0,
+          "bytes": 2520,
+          "driver_expression": "min(1,max(0,(a-15.00000)/3.00000))*min(1,max(0,(19.50000-a)/1.50000))",
+          "index": 15,
+          "key_name": "D9 rooted neck continuity 18.00",
+          "offset_bytes": 303912,
+          "sha256": "bd586d97ea8391fa3fba4f710067cbb0f834fd7a66447521b0a60c215d8846d0"
+        }
+      ],
+      "original_basis_sha256": "8b0cf57b095de34a3f68022739d3f185acf91789696e51d3ce4d905959fd00bf",
+      "original_first_ring_exact": true,
+      "rings": 15,
+      "root_axis": 38,
+      "sides": 14,
+      "source_original_D7_burial_sha256": "939fcf6311d008d29a37ee1aca180d3c5bd4abaf3d5848b9fa4fa14771ec72b1",
+      "source_original_D8_key_sha256": [
+        "002d1d6661f62040ca939d20659b2253d7aa6f9691384ceca04d49d2a53c2065",
+        "62500a8eb752bebdeb8db97c39c3d2204725a2b5f9e7c60d5d990c10b45df53e",
+        "a4af98479a6171eabb7de7fd81114784e7b5874f5edb9f868fa12b169c2865d7",
+        "8424142a671426f0e018ff6aca38681d586b6079033668ff310cb3a107c920e9",
+        "a56c6f0e894c9158069dc29f5e84a263384dcc273d97ecb21dd10348c220b178",
+        "b3db566bf68d5a3c61c233941c4f332da675e6c8019a9e2a8bb765ced05e4ab0",
+        "6b7f03c901093fba1eac5405674aa51ffae11a4d6a584d827343c6ff256d94d0",
+        "24ef4c69a4a1a611a119849f43cb2286580307630367db9dc0db72f50f09a2b4",
+        "482a852d3585232fb9905aaafaddcb38a1800d865bd784d7ea1fb8a1789c4b87",
+        "d491870569d36bb39031835476c9ddd8f32232e501e5704d04259db9d3d8d249",
+        "4008e908638279d7a4357e537efb5b3d1dc77c573d0e026ca9594aab1ea6df31",
+        "552ec1263bfc60a143cef41e0e443dcfe987a55189685868e5fd1cb591a278d1",
+        "af6ce7c1b79558406f5847d8fa30960b984d494dad357349925c57cf1b7ee92b",
+        "cedec70335f8cd7b07dbc145749eb7581798b40ae2d12d2e767caf3fbacc8396",
+        "53ee6f8a8b40c8a62895191bdf56ce3b36884a8fd29c269c62ceffffca1e7150",
+        "662c6a3022c05793898904a98dca78704d26ef9b4a6d5433609da0273418f1b5"
+      ],
+      "source_original_faces_sha256": "0a972bc33bc41966810b0aaaefb85554a8b8b84c799b0134dd5df0fdc110309c"
+    }
+  ],
+  "source_original_3110_axes_and_seven_root_parents_exact": true,
+  "source_original_all_wood_geometry_and_adult_root_shape_exact": true,
+  "source_original_first_socket_and_distal_root_exact": true,
+  "source_original_terrain_and_camera_untouched": true
+}

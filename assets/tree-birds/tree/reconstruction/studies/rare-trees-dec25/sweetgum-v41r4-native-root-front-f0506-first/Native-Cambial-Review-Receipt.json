@@ -1,0 +1,116 @@
+{
+  "actual_native_guard": {
+    "guards": {
+      "address_space_bytes": 6442450944,
+      "cpus": [
+        0,
+        1
+      ],
+      "mode": "proof",
+      "network_seccomp_deny_rules": 21,
+      "no_new_privileges": true,
+      "per_file_bytes": 4000000,
+      "socket_eperm_proofs": 3
+    },
+    "native_author_guard_sha256": "099e16dac33ac9699d3191532eb9e8fe4c1afff6d78bb5a9bc12a77d08f2dc9a",
+    "native_author_receipt_sha256": "ba4b1bcea013080ac5696a4ebf3c85777a56b8467a05fe5abf4ab14845c4c47c",
+    "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "native_master_sha256": "013fe0820ab4f9345fb704efdef22e08112a0ded44fa879e18a6c00f77a04a79",
+    "native_readback_sha256": "220a348f99df861e19a797348a33614a9218ec67e4de0a2ba4b10a284e2ec5c4",
+    "native_reopen_guard_sha256": "7ab60a8e94d9eea47246f7caf257c7fcc287b740b6048b24b122b929efaf55f9",
+    "peak_sampled_descendant_rss_kib": 1257120,
+    "private_witness_sha256": "c7fe435039012d741e5551d0d079053b6c763a636a4661b736ec1b2914677165",
+    "review_renderer_sha256": "86f3c8f8149d40f0dc01f040016e49c15b40bfc886943b2a9ff76edfd0d2b144",
+    "schema": "anuxeve.rare-tree.r4-root-grain-matched-optical-slot.v1",
+    "source_manifest_sha256": "a895b94165e82a22a53639844a392d14ae746642068184ced065cf7b4616e1b1",
+    "wall_seconds": 73.425
+  },
+  "bark_source_proof_sha256": "beb1bf37aad41aa7622e09bbdacda3eda0f153fc43302f911131e6d8a4871afe",
+  "camera": {
+    "lens_mm": 40.0,
+    "location": [
+      3.144078493118286,
+      -1.1564041376113892,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1698741912841797,
+      -2.2422696588364488e-08,
+      1.2183494567871094
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "crop": null,
+  "denoiser": "OPENIMAGEDENOISE",
+  "edition": "native-v4.1r4-root-grain-turf",
+  "fine_grass_source_proof_sha256": "e55d13040c4c4b1e13083dcd2f97522f1ca0b30ae5f45da1f88fc46c8633e6bc",
+  "frame": 506,
+  "growth_age": 1.0,
+  "height": 512,
+  "meadow_contact_proof_sha256": "4decc7d0be7b02c173b7bc017392a2a184c733842f2543acc34c6bd29e634e37",
+  "native_author_receipt_sha256": "ba4b1bcea013080ac5696a4ebf3c85777a56b8467a05fe5abf4ab14845c4c47c",
+  "native_readback_sha256": "220a348f99df861e19a797348a33614a9218ec67e4de0a2ba4b10a284e2ec5c4",
+  "original_idat_chunks_crc_sha256": "13a760b0684f88f10efb323c56f4f61bf6eead872cc1044133ae1a1214c05a38",
+  "plan_sha256": "77fac29fc899614d66c0ace2cd4b4396197dc9640886787787680a81571f4755",
+  "previous_native_png_sha256": "780843140779340cfcc451c35437615d09273db4fd149500a72747ad87aa4493",
+  "previous_native_witness_sha256": "3cc47f531ac09271e0bd2990da82569769f4dac46b1eeb65149c81e4a473b78b",
+  "previous_optical_scope": "Actual previous independently guarded r3 native root optics passed technically; art rejected.",
+  "projection": {
+    "inside_fraction": 1.0,
+    "samples": 339,
+    "uv_max": [
+      0.7204365092363268,
+      0.7955376329399632
+    ],
+    "uv_min": [
+      0.21674602925673236,
+      0.2511338379430368
+    ]
+  },
+  "raw_png": {
+    "bytes": 496894,
+    "file": "Cambial-sweetgum-adult-root-front-f0506.png",
+    "sha256": "5eec71b18d2e5d2b8165f936d5de4a757d28ed7d20152247c4493773f0e34e94"
+  },
+  "removed_chunks": [
+    "eXIf",
+    "oFFs",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "root_axes": {
+    "1": 25,
+    "2": 33,
+    "3": 33,
+    "4": 23,
+    "5": 40,
+    "6": 27,
+    "7": 36
+  },
+  "root_source_proof_sha256": "87a4f662245af189df844ab83c936ee53f859490da2b81ed6f7f1852c5f3721c",
+  "same_filtered_scanline_sha256": "dfe41f856a0b7897e5eb77a6d8af2077bc14f24d0fbb02eada65e6ea0f2b84d0",
+  "samples": 16,
+  "sanitized_png": {
+    "bytes": 496223,
+    "file": "Cambial-sweetgum-adult-root-front-f0506.png",
+    "sha256": "86ccf238f24886b7279e80f5ebb61d349b2a7fcad70abbceb3bd7a57adfc3dba"
+  },
+  "schema": "anuxeve.rare-tree.r4-matched-root-lens-native-optics.v1",
+  "scope": "One actual native same inherited lens r4 root/soil/physical bark and dense fine grass. No master change, no art acceptance, film or transfer claim.",
+  "season_clock": 2.5300071239471436,
+  "shot": "adult-root-front",
+  "source_sha256": "013fe0820ab4f9345fb704efdef22e08112a0ded44fa879e18a6c00f77a04a79",
+  "source_unchanged": true,
+  "species": "sweetgum",
+  "view": "root",
+  "width": 768
+}

@@ -1,0 +1,516 @@
+{
+  "species": "camellia-japonica",
+  "scope": "Pure actual-source finite donor projection before future native; corrected genuine first unfolding angles only, not enlargement or new physical native proof.",
+  "source_physical_leaf_candidate_proof_sha256": "4ed449307b69d39d477f3cdaa450e76430fb5d72d993e42b797422e7b16b5c33",
+  "exact_original_physical_source_failure_count": 5,
+  "actual_predicted_corrected_first_opening_nodes": 5,
+  "physical_insertion_gate_preserved": true,
+  "all_original_leaf_size_clock_unchanged": true,
+  "source_first_unfolding_corrections": [
+    {
+      "node_id": 5,
+      "source_frame": 116,
+      "original_initial_pitch_rad": -0.88,
+      "new_initial_pitch_rad": -0.665,
+      "original_pose_rows": [
+        [
+          1,
+          -0.88
+        ],
+        [
+          116,
+          -0.88
+        ],
+        [
+          119,
+          -0.62
+        ],
+        [
+          122,
+          -0.24
+        ],
+        [
+          131,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "new_pose_rows": [
+        [
+          1,
+          -0.665
+        ],
+        [
+          116,
+          -0.665
+        ],
+        [
+          119,
+          -0.62
+        ],
+        [
+          122,
+          -0.24
+        ],
+        [
+          131,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "actual_source_original_dimensions_unchanged": true,
+      "original_leaf_growth_clock_unchanged": true,
+      "original_actual_native_physical_insertion_requirement_unchanged": true,
+      "source_same_body_finite_donor_witnesses": [
+        {
+          "frame": 116,
+          "old_exterior_bound_m": 0.001491954016759361,
+          "new_exterior_bound_m": 0.002670085048098729
+        },
+        {
+          "frame": 118,
+          "old_exterior_bound_m": 0.007933390678771026,
+          "new_exterior_bound_m": 0.008946487849505648
+        },
+        {
+          "frame": 122,
+          "old_exterior_bound_m": 0.03436284401236724,
+          "new_exterior_bound_m": 0.03436284401236724
+        },
+        {
+          "frame": 131,
+          "old_exterior_bound_m": 0.05626463265971031,
+          "new_exterior_bound_m": 0.05626463265971031
+        },
+        {
+          "frame": 140,
+          "old_exterior_bound_m": 0.05495012603761893,
+          "new_exterior_bound_m": 0.05495012603761893
+        },
+        {
+          "frame": 180,
+          "old_exterior_bound_m": 0.05588314408255091,
+          "new_exterior_bound_m": 0.05588314408255091
+        },
+        {
+          "frame": 205,
+          "old_exterior_bound_m": 0.05550336762396955,
+          "new_exterior_bound_m": 0.05550336762396955
+        },
+        {
+          "frame": 306,
+          "old_exterior_bound_m": 0.05776233925188694,
+          "new_exterior_bound_m": 0.05776233925188694
+        },
+        {
+          "frame": 307,
+          "old_exterior_bound_m": null,
+          "new_exterior_bound_m": null
+        }
+      ]
+    },
+    {
+      "node_id": 13,
+      "source_frame": 138,
+      "original_initial_pitch_rad": -0.88,
+      "new_initial_pitch_rad": -0.725,
+      "original_pose_rows": [
+        [
+          1,
+          -0.88
+        ],
+        [
+          138,
+          -0.88
+        ],
+        [
+          141,
+          -0.62
+        ],
+        [
+          144,
+          -0.24
+        ],
+        [
+          153,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "new_pose_rows": [
+        [
+          1,
+          -0.725
+        ],
+        [
+          138,
+          -0.725
+        ],
+        [
+          141,
+          -0.62
+        ],
+        [
+          144,
+          -0.24
+        ],
+        [
+          153,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "actual_source_original_dimensions_unchanged": true,
+      "original_leaf_growth_clock_unchanged": true,
+      "original_actual_native_physical_insertion_requirement_unchanged": true,
+      "source_same_body_finite_donor_witnesses": [
+        {
+          "frame": 138,
+          "old_exterior_bound_m": 0.0014298888566394692,
+          "new_exterior_bound_m": 0.0026634851051203236
+        },
+        {
+          "frame": 140,
+          "old_exterior_bound_m": 0.008819263916610288,
+          "new_exterior_bound_m": 0.009887817411386172
+        },
+        {
+          "frame": 144,
+          "old_exterior_bound_m": 0.043183170184091825,
+          "new_exterior_bound_m": 0.043183170184091825
+        },
+        {
+          "frame": 153,
+          "old_exterior_bound_m": 0.07268983066379685,
+          "new_exterior_bound_m": 0.07268983066379685
+        },
+        {
+          "frame": 180,
+          "old_exterior_bound_m": 0.07342595592024787,
+          "new_exterior_bound_m": 0.07342595592024787
+        },
+        {
+          "frame": 205,
+          "old_exterior_bound_m": 0.0737295777286763,
+          "new_exterior_bound_m": 0.0737295777286763
+        },
+        {
+          "frame": 302,
+          "old_exterior_bound_m": 0.07570587382544172,
+          "new_exterior_bound_m": 0.07570587382544172
+        },
+        {
+          "frame": 303,
+          "old_exterior_bound_m": null,
+          "new_exterior_bound_m": null
+        }
+      ]
+    },
+    {
+      "node_id": 16,
+      "source_frame": 155,
+      "original_initial_pitch_rad": -0.88,
+      "new_initial_pitch_rad": -0.8,
+      "original_pose_rows": [
+        [
+          1,
+          -0.88
+        ],
+        [
+          155,
+          -0.88
+        ],
+        [
+          158,
+          -0.62
+        ],
+        [
+          161,
+          -0.24
+        ],
+        [
+          170,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "new_pose_rows": [
+        [
+          1,
+          -0.8
+        ],
+        [
+          155,
+          -0.8
+        ],
+        [
+          158,
+          -0.62
+        ],
+        [
+          161,
+          -0.24
+        ],
+        [
+          170,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "actual_source_original_dimensions_unchanged": true,
+      "original_leaf_growth_clock_unchanged": true,
+      "original_actual_native_physical_insertion_requirement_unchanged": true,
+      "source_same_body_finite_donor_witnesses": [
+        {
+          "frame": 155,
+          "old_exterior_bound_m": 0.0020124332488303427,
+          "new_exterior_bound_m": 0.0026519179416397533
+        },
+        {
+          "frame": 157,
+          "old_exterior_bound_m": 0.009768500368833859,
+          "new_exterior_bound_m": 0.010314845582935465
+        },
+        {
+          "frame": 161,
+          "old_exterior_bound_m": 0.0447674591500135,
+          "new_exterior_bound_m": 0.0447674591500135
+        },
+        {
+          "frame": 170,
+          "old_exterior_bound_m": 0.07412912089174073,
+          "new_exterior_bound_m": 0.07412912089174073
+        },
+        {
+          "frame": 180,
+          "old_exterior_bound_m": 0.0754301209463448,
+          "new_exterior_bound_m": 0.0754301209463448
+        },
+        {
+          "frame": 205,
+          "old_exterior_bound_m": 0.0752456664356634,
+          "new_exterior_bound_m": 0.0752456664356634
+        },
+        {
+          "frame": 304,
+          "old_exterior_bound_m": 0.07730818966902911,
+          "new_exterior_bound_m": 0.07730818966902911
+        },
+        {
+          "frame": 305,
+          "old_exterior_bound_m": null,
+          "new_exterior_bound_m": null
+        }
+      ]
+    },
+    {
+      "node_id": 32,
+      "source_frame": 192,
+      "original_initial_pitch_rad": -0.88,
+      "new_initial_pitch_rad": -0.655,
+      "original_pose_rows": [
+        [
+          1,
+          -0.88
+        ],
+        [
+          192,
+          -0.88
+        ],
+        [
+          195,
+          -0.62
+        ],
+        [
+          198,
+          -0.24
+        ],
+        [
+          207,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "new_pose_rows": [
+        [
+          1,
+          -0.655
+        ],
+        [
+          192,
+          -0.655
+        ],
+        [
+          195,
+          -0.62
+        ],
+        [
+          198,
+          -0.24
+        ],
+        [
+          207,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "actual_source_original_dimensions_unchanged": true,
+      "original_leaf_growth_clock_unchanged": true,
+      "original_actual_native_physical_insertion_requirement_unchanged": true,
+      "source_same_body_finite_donor_witnesses": [
+        {
+          "frame": 192,
+          "old_exterior_bound_m": 0.0011344760102997469,
+          "new_exterior_bound_m": 0.002652161005621416
+        },
+        {
+          "frame": 194,
+          "old_exterior_bound_m": 0.007465004061383746,
+          "new_exterior_bound_m": 0.008790161566960724
+        },
+        {
+          "frame": 198,
+          "old_exterior_bound_m": 0.036779427417650945,
+          "new_exterior_bound_m": 0.036779427417650945
+        },
+        {
+          "frame": 205,
+          "old_exterior_bound_m": 0.05731472580486473,
+          "new_exterior_bound_m": 0.05731472580486473
+        },
+        {
+          "frame": 207,
+          "old_exterior_bound_m": 0.06218353839725051,
+          "new_exterior_bound_m": 0.06218353839725051
+        },
+        {
+          "frame": 296,
+          "old_exterior_bound_m": 0.06496885610619905,
+          "new_exterior_bound_m": 0.06496885610619905
+        },
+        {
+          "frame": 297,
+          "old_exterior_bound_m": null,
+          "new_exterior_bound_m": null
+        }
+      ]
+    },
+    {
+      "node_id": 36,
+      "source_frame": 215,
+      "original_initial_pitch_rad": -0.88,
+      "new_initial_pitch_rad": -0.79,
+      "original_pose_rows": [
+        [
+          1,
+          -0.88
+        ],
+        [
+          215,
+          -0.88
+        ],
+        [
+          218,
+          -0.62
+        ],
+        [
+          221,
+          -0.24
+        ],
+        [
+          230,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "new_pose_rows": [
+        [
+          1,
+          -0.79
+        ],
+        [
+          215,
+          -0.79
+        ],
+        [
+          218,
+          -0.62
+        ],
+        [
+          221,
+          -0.24
+        ],
+        [
+          230,
+          0.0
+        ],
+        [
+          720,
+          0.0
+        ]
+      ],
+      "actual_source_original_dimensions_unchanged": true,
+      "original_leaf_growth_clock_unchanged": true,
+      "original_actual_native_physical_insertion_requirement_unchanged": true,
+      "source_same_body_finite_donor_witnesses": [
+        {
+          "frame": 215,
+          "old_exterior_bound_m": 0.0020820290933815807,
+          "new_exterior_bound_m": 0.002652861790033142
+        },
+        {
+          "frame": 217,
+          "old_exterior_bound_m": 0.009097200096344548,
+          "new_exterior_bound_m": 0.009580778027724375
+        },
+        {
+          "frame": 221,
+          "old_exterior_bound_m": 0.03843025160980173,
+          "new_exterior_bound_m": 0.03843025160980173
+        },
+        {
+          "frame": 230,
+          "old_exterior_bound_m": 0.06205631899255829,
+          "new_exterior_bound_m": 0.06205631899255829
+        },
+        {
+          "frame": 295,
+          "old_exterior_bound_m": 0.06435384837194141,
+          "new_exterior_bound_m": 0.06435384837194141
+        },
+        {
+          "frame": 296,
+          "old_exterior_bound_m": null,
+          "new_exterior_bound_m": null
+        }
+      ]
+    }
+  ]
+}

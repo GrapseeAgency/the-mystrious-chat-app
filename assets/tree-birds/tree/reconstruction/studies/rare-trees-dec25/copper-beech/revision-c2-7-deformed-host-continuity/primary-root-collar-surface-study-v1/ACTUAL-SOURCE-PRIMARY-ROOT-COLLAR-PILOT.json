@@ -1,0 +1,2535 @@
+{
+  "actualAllOriginalWeldedPrimaryRootCollarCount": 6,
+  "candidateMeaningfulCollisionClearMatureCount": 6,
+  "constraints": "Actual adjacent parent tangents, original shaft-ring tangent, only two existing cambial transition rings move. All source ring/roots/stem/trunk/aerial/organ station tissue exact. Existing local self-intersection source pairs counted; no new pair accepted (including nonadjacent direct parent and same-axis). No actual native or optical, no full all-date proof yet.",
+  "exactCurrentF282WoodSourceSHA256": "39e3ba96a1112a4d0a957279e3cc80fed15e91b581876d043ebb804fbb2dbcda",
+  "frames": [
+    282
+  ],
+  "kind": "Actual exact current source primary-root collar mature topology/dihedral and limited local candidate pilot only; no source/native modification",
+  "roots": [
+    {
+      "actualOriginalRootAxis": "root/00",
+      "actualScoredCollisionCandidates": [
+        {
+          "maximumLocalTransitionVertexShiftM": 0.11845800271299899,
+          "newNonadjacentLocalSourceTriangleIntersections": 8,
+          "newlyAddedSourceTriangleIntersections": 8,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 113.5431541296985,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 156.20835932149794,
+              "mean": 31.776089594071806,
+              "median": 10.09811408375333,
+              "n": 178,
+              "over120": 8,
+              "over90": 25
+            },
+            "minimumRealLocalFaceAreaM2": 9.846856368826549e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.538213764546002,
+              "mean": 0.8888902244450884,
+              "median": 0.6291596792627665,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 47.7426264081848,
+              "mean": 9.578334805193416,
+              "median": 6.56856216547347,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.11860830680918556,
+          "newNonadjacentLocalSourceTriangleIntersections": 8,
+          "newlyAddedSourceTriangleIntersections": 8,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 113.39757555636086,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 160.2477727664289,
+              "mean": 33.701153708094346,
+              "median": 15.295019260557511,
+              "n": 178,
+              "over120": 8,
+              "over90": 17
+            },
+            "minimumRealLocalFaceAreaM2": 9.84725878179179e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 65.31785639723184,
+              "mean": 47.80209147338123,
+              "median": 51.23963601640636,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 50.4879566285621,
+              "mean": 8.927101022669941,
+              "median": 5.201353770229179,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.12215217358556824,
+          "newNonadjacentLocalSourceTriangleIntersections": 9,
+          "newlyAddedSourceTriangleIntersections": 9,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 113.30363215072468,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 162.1023440274415,
+              "mean": 33.45222068800235,
+              "median": 10.36094341804885,
+              "n": 178,
+              "over120": 8,
+              "over90": 32
+            },
+            "minimumRealLocalFaceAreaM2": 0.0001224460767176317,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.2564550244930506,
+              "mean": 0.8217673868020806,
+              "median": 0.6291606324314651,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 47.7426264081848,
+              "mean": 9.482630565381134,
+              "median": 6.56856216547347,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07947198223566397,
+          "newNonadjacentLocalSourceTriangleIntersections": 2,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.32,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 70.98800823574085,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 154.26131056276787,
+              "mean": 33.523459357133355,
+              "median": 27.693513014308337,
+              "n": 178,
+              "over120": 2,
+              "over90": 11
+            },
+            "minimumRealLocalFaceAreaM2": 0.00014938027130223684,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 65.31785639723184,
+              "mean": 47.80209147338123,
+              "median": 51.23963601640636,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 112.06809067280324,
+              "mean": 42.13518710684599,
+              "median": 39.975297634170815,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07939891229885507,
+          "newNonadjacentLocalSourceTriangleIntersections": 1,
+          "newlyAddedSourceTriangleIntersections": 1,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 70.50738018607804,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 151.71913554480582,
+              "mean": 33.43247036859011,
+              "median": 20.789878111970204,
+              "n": 178,
+              "over120": 2,
+              "over90": 15
+            },
+            "minimumRealLocalFaceAreaM2": 0.00015270536774897108,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 26.23684348599906,
+              "mean": 18.537176820921758,
+              "median": 19.80073763619422,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 111.06696879281377,
+              "mean": 42.78418123621587,
+              "median": 40.847909563703894,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07709539929505409,
+          "newNonadjacentLocalSourceTriangleIntersections": 2,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 64.1814368789023,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 154.3045154306848,
+              "mean": 33.13612071825575,
+              "median": 28.627667211820437,
+              "n": 178,
+              "over120": 2,
+              "over90": 6
+            },
+            "minimumRealLocalFaceAreaM2": 0.00014583538484231484,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 65.31785639723184,
+              "mean": 47.80209147338123,
+              "median": 51.23963601640636,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 115.28613937844192,
+              "mean": 48.53651888561426,
+              "median": 43.90109326261582,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07699770088219297,
+          "newNonadjacentLocalSourceTriangleIntersections": 1,
+          "newlyAddedSourceTriangleIntersections": 1,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 64.07275108437945,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 151.7563468648199,
+              "mean": 32.21808108583024,
+              "median": 26.201027301811738,
+              "n": 178,
+              "over120": 2,
+              "over90": 6
+            },
+            "minimumRealLocalFaceAreaM2": 0.0001483765619451745,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 34.23981757111715,
+              "mean": 24.638723958115587,
+              "median": 26.201027301811738,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 114.19189616570188,
+              "mean": 48.992949088533216,
+              "median": 44.52634991452731,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.05510678651040597,
+          "newNonadjacentLocalSourceTriangleIntersections": 0,
+          "newlyAddedSourceTriangleIntersections": 0,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "cubic",
+            0.65,
+            0.34,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 34.7930699352373,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 140.43343882168944,
+              "mean": 32.87656532959427,
+              "median": 27.122053843026443,
+              "n": 178,
+              "over120": 3,
+              "over90": 8
+            },
+            "minimumRealLocalFaceAreaM2": 0.000366270769436015,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 77.24987787413448,
+              "mean": 54.10351474053457,
+              "median": 51.338585328558395,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 140.43343882168944,
+              "mean": 71.95470199052443,
+              "median": 58.318588200705435,
+              "n": 22,
+              "over120": 3,
+              "over90": 6
+            },
+            "zeroLocalFaces": 0
+          }
+        }
+      ],
+      "candidateCountWithInitialCoherentMetrics": 20,
+      "collisionClearMaturePilotCandidate": {
+        "maximumLocalTransitionVertexShiftM": 0.05510678651040597,
+        "newNonadjacentLocalSourceTriangleIntersections": 0,
+        "newlyAddedSourceTriangleIntersections": 0,
+        "oldNonadjacentLocalSourceTriangleIntersections": 0,
+        "options": [
+          "cubic",
+          0.65,
+          0.34,
+          1.0
+        ],
+        "removedSourceTriangleIntersections": 0,
+        "score": 34.7930699352373,
+        "surface": {
+          "allLocalSharedEdgeDihedralDegrees": {
+            "max": 140.43343882168944,
+            "mean": 32.87656532959427,
+            "median": 27.122053843026443,
+            "n": 178,
+            "over120": 3,
+            "over90": 8
+          },
+          "minimumRealLocalFaceAreaM2": 0.000366270769436015,
+          "shaftBoundaryDihedralDegrees": {
+            "max": 77.24987787413448,
+            "mean": 54.10351474053457,
+            "median": 51.338585328558395,
+            "n": 24,
+            "over120": 0,
+            "over90": 0
+          },
+          "sharedHostBoundaryDihedralDegrees": {
+            "max": 140.43343882168944,
+            "mean": 71.95470199052443,
+            "median": 58.318588200705435,
+            "n": 22,
+            "over120": 3,
+            "over90": 6
+          },
+          "zeroLocalFaces": 0
+        }
+      },
+      "oldExactSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 164.63254410913194,
+          "mean": 31.655822883155473,
+          "median": 18.322571776207337,
+          "n": 178,
+          "over120": 6,
+          "over90": 11
+        },
+        "minimumRealLocalFaceAreaM2": 0.0004382965675208232,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 65.31785639723184,
+          "mean": 47.80209147338123,
+          "median": 51.23963601640636,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 164.63254410913194,
+          "mean": 101.11205462193311,
+          "median": 89.57608653747641,
+          "n": 22,
+          "over120": 6,
+          "over90": 11
+        },
+        "zeroLocalFaces": 0
+      },
+      "originalSharedHostBoundaryEdges": 22
+    },
+    {
+      "actualOriginalRootAxis": "root/01",
+      "actualScoredCollisionCandidates": [
+        {
+          "maximumLocalTransitionVertexShiftM": 0.1083258282053878,
+          "newNonadjacentLocalSourceTriangleIntersections": 4,
+          "newlyAddedSourceTriangleIntersections": 4,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 108.77977779769112,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 164.58349165373073,
+              "mean": 32.59190663062102,
+              "median": 16.5529790938532,
+              "n": 178,
+              "over120": 8,
+              "over90": 15
+            },
+            "minimumRealLocalFaceAreaM2": 0.00010155988173039218,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 65.68898430721991,
+              "mean": 42.947889756672424,
+              "median": 44.67375977843693,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 50.93708483655061,
+              "mean": 8.512185454444536,
+              "median": 4.707990088338306,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.11278477968061133,
+          "newNonadjacentLocalSourceTriangleIntersections": 5,
+          "newlyAddedSourceTriangleIntersections": 5,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.32,
+            0.0,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 108.76348443174442,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 165.7464305010846,
+              "mean": 33.46364602129298,
+              "median": 16.87240666044483,
+              "n": 178,
+              "over120": 8,
+              "over90": 17
+            },
+            "minimumRealLocalFaceAreaM2": 0.0001256308100136113,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 65.68898430721991,
+              "mean": 42.947889756672424,
+              "median": 44.67375977843693,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 50.93708483655061,
+              "mean": 8.354130942256846,
+              "median": 4.436648851106545,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.10820978339092975,
+          "newNonadjacentLocalSourceTriangleIntersections": 4,
+          "newlyAddedSourceTriangleIntersections": 4,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 108.65596707023431,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 161.207584796839,
+              "mean": 31.0206878759615,
+              "median": 10.437820195319482,
+              "n": 178,
+              "over120": 8,
+              "over90": 23
+            },
+            "minimumRealLocalFaceAreaM2": 0.00010142019025846785,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 4.175187050525482,
+              "mean": 1.0789607507585681,
+              "median": 0.7766879218667274,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 48.60172328256239,
+              "mean": 9.300544165931468,
+              "median": 6.281391384895819,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.11267333842461884,
+          "newNonadjacentLocalSourceTriangleIntersections": 5,
+          "newlyAddedSourceTriangleIntersections": 5,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 108.61663726999228,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 168.0678893389052,
+              "mean": 32.805168781759235,
+              "median": 9.751435039344827,
+              "n": 178,
+              "over120": 13,
+              "over90": 29
+            },
+            "minimumRealLocalFaceAreaM2": 0.0001260753580942211,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 3.265949076439884,
+              "mean": 1.0012003461525902,
+              "median": 0.7767124197185242,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 48.60172328256239,
+              "mean": 8.982977785013958,
+              "median": 5.899291880980192,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07331010724165042,
+          "newNonadjacentLocalSourceTriangleIntersections": 2,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.32,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 73.3313993101256,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 153.51532722753907,
+              "mean": 32.61180262960205,
+              "median": 26.229899287714296,
+              "n": 178,
+              "over120": 2,
+              "over90": 11
+            },
+            "minimumRealLocalFaceAreaM2": 0.00015822616750040363,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 65.68898430721991,
+              "mean": 42.947889756672424,
+              "median": 44.67375977843693,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 108.36473395904154,
+              "mean": 35.342437373840205,
+              "median": 33.522206537411314,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07323766845646311,
+          "newNonadjacentLocalSourceTriangleIntersections": 2,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 72.4345948077415,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 151.65394332208916,
+              "mean": 32.63823401456796,
+              "median": 20.36759388720424,
+              "n": 178,
+              "over120": 3,
+              "over90": 17
+            },
+            "minimumRealLocalFaceAreaM2": 0.00016029066073346317,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 24.542218755705726,
+              "mean": 16.54377368450337,
+              "median": 16.687274607196414,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 107.37872746793548,
+              "mean": 36.381856572897036,
+              "median": 35.93149571282565,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07041177853052157,
+          "newNonadjacentLocalSourceTriangleIntersections": 2,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 62.523718021673034,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 154.28126783523476,
+              "mean": 32.18574573915677,
+              "median": 26.365150641990358,
+              "n": 178,
+              "over120": 2,
+              "over90": 6
+            },
+            "minimumRealLocalFaceAreaM2": 0.00015822616750040363,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 65.68898430721991,
+              "mean": 42.947889756672424,
+              "median": 44.67375977843693,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 113.25497323431784,
+              "mean": 45.50179414909039,
+              "median": 39.96927174387325,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07033636537229894,
+          "newNonadjacentLocalSourceTriangleIntersections": 3,
+          "newlyAddedSourceTriangleIntersections": 3,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 62.35427223210901,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 152.34782795625193,
+              "mean": 31.409966156507497,
+              "median": 23.019242341655417,
+              "n": 178,
+              "over120": 2,
+              "over90": 6
+            },
+            "minimumRealLocalFaceAreaM2": 0.00016029066073346317,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 32.63418265267751,
+              "mean": 21.971052353631126,
+              "median": 22.680105228599025,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 112.08934663126412,
+              "mean": 46.001239845642324,
+              "median": 40.59140404966956,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.03598713463964054,
+          "newNonadjacentLocalSourceTriangleIntersections": 0,
+          "newlyAddedSourceTriangleIntersections": 0,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "cubic",
+            0.38,
+            0.22,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 20.919863308719332,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 158.82767066986938,
+              "mean": 30.665473045449314,
+              "median": 20.325497614395623,
+              "n": 178,
+              "over120": 5,
+              "over90": 9
+            },
+            "minimumRealLocalFaceAreaM2": 0.00032040415274850464,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 80.27643636908223,
+              "mean": 51.28904060812166,
+              "median": 53.68746477953631,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 158.82767066986938,
+              "mean": 76.82379878545285,
+              "median": 59.3197737190019,
+              "n": 22,
+              "over120": 5,
+              "over90": 6
+            },
+            "zeroLocalFaces": 0
+          }
+        }
+      ],
+      "candidateCountWithInitialCoherentMetrics": 18,
+      "collisionClearMaturePilotCandidate": {
+        "maximumLocalTransitionVertexShiftM": 0.03598713463964054,
+        "newNonadjacentLocalSourceTriangleIntersections": 0,
+        "newlyAddedSourceTriangleIntersections": 0,
+        "oldNonadjacentLocalSourceTriangleIntersections": 0,
+        "options": [
+          "cubic",
+          0.38,
+          0.22,
+          0.65
+        ],
+        "removedSourceTriangleIntersections": 0,
+        "score": 20.919863308719332,
+        "surface": {
+          "allLocalSharedEdgeDihedralDegrees": {
+            "max": 158.82767066986938,
+            "mean": 30.665473045449314,
+            "median": 20.325497614395623,
+            "n": 178,
+            "over120": 5,
+            "over90": 9
+          },
+          "minimumRealLocalFaceAreaM2": 0.00032040415274850464,
+          "shaftBoundaryDihedralDegrees": {
+            "max": 80.27643636908223,
+            "mean": 51.28904060812166,
+            "median": 53.68746477953631,
+            "n": 24,
+            "over120": 0,
+            "over90": 0
+          },
+          "sharedHostBoundaryDihedralDegrees": {
+            "max": 158.82767066986938,
+            "mean": 76.82379878545285,
+            "median": 59.3197737190019,
+            "n": 22,
+            "over120": 5,
+            "over90": 6
+          },
+          "zeroLocalFaces": 0
+        }
+      },
+      "oldExactSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 169.89615059533367,
+          "mean": 30.99329555304486,
+          "median": 19.522039051703587,
+          "n": 178,
+          "over120": 6,
+          "over90": 9
+        },
+        "minimumRealLocalFaceAreaM2": 0.00040785337471428137,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 65.68898430721991,
+          "mean": 42.947889756672424,
+          "median": 44.67375977843693,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 169.89615059533367,
+          "mean": 95.26782560383343,
+          "median": 77.73141956887679,
+          "n": 22,
+          "over120": 6,
+          "over90": 8
+        },
+        "zeroLocalFaces": 0
+      },
+      "originalSharedHostBoundaryEdges": 22
+    },
+    {
+      "actualOriginalRootAxis": "root/02",
+      "actualScoredCollisionCandidates": [
+        {
+          "maximumLocalTransitionVertexShiftM": 0.10661889639591418,
+          "newNonadjacentLocalSourceTriangleIntersections": 7,
+          "newlyAddedSourceTriangleIntersections": 7,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 112.77059873674938,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 153.2389105229314,
+              "mean": 33.39134825228798,
+              "median": 16.634256114921268,
+              "n": 178,
+              "over120": 9,
+              "over90": 20
+            },
+            "minimumRealLocalFaceAreaM2": 9.018087912557471e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 73.25562058654162,
+              "mean": 43.88844014758356,
+              "median": 39.12137469332185,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 60.129109230413235,
+              "mean": 8.931875114562404,
+              "median": 4.994974026732846,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.10644010211435932,
+          "newNonadjacentLocalSourceTriangleIntersections": 8,
+          "newlyAddedSourceTriangleIntersections": 8,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 112.70529535927389,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 147.80701931979485,
+              "mean": 31.718447436787475,
+              "median": 10.059971742490482,
+              "n": 178,
+              "over120": 8,
+              "over90": 25
+            },
+            "minimumRealLocalFaceAreaM2": 9.044086757374202e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 4.534422026056412,
+              "mean": 0.974824310077981,
+              "median": 0.5687617671929445,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 57.608508765357946,
+              "mean": 9.709848724896277,
+              "median": 6.811074697314657,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.11108035272414052,
+          "newNonadjacentLocalSourceTriangleIntersections": 9,
+          "newlyAddedSourceTriangleIntersections": 9,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 112.42390808501295,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 153.67694561730463,
+              "mean": 33.467274069405214,
+              "median": 9.618472514952172,
+              "n": 178,
+              "over120": 13,
+              "over90": 36
+            },
+            "minimumRealLocalFaceAreaM2": 0.00012272208337802033,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 3.1135495802318385,
+              "mean": 0.882675125137136,
+              "median": 0.568769097354465,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 57.608508765357946,
+              "mean": 9.641470672633657,
+              "median": 6.35332493345383,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07231360027026014,
+          "newNonadjacentLocalSourceTriangleIntersections": 2,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.32,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 73.48872299972325,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 167.31986262815573,
+              "mean": 33.43058077009599,
+              "median": 26.672080434629528,
+              "n": 178,
+              "over120": 2,
+              "over90": 11
+            },
+            "minimumRealLocalFaceAreaM2": 0.0001469176034122189,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 73.25562058654162,
+              "mean": 43.88844014758356,
+              "median": 39.12137469332185,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 101.9557288185947,
+              "mean": 41.93191140979971,
+              "median": 40.4999826487484,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07220222664924093,
+          "newNonadjacentLocalSourceTriangleIntersections": 2,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 72.87283814619782,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 166.36008429373356,
+              "mean": 33.40633227816884,
+              "median": 20.80502229576262,
+              "n": 178,
+              "over120": 2,
+              "over90": 15
+            },
+            "minimumRealLocalFaceAreaM2": 0.00014629314497444248,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 27.38707646316865,
+              "mean": 17.20096933690875,
+              "median": 16.851505703148813,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 101.38231850205405,
+              "mean": 42.63865750919166,
+              "median": 41.383149071893286,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.0693022866573334,
+          "newNonadjacentLocalSourceTriangleIntersections": 2,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 66.44361782539663,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 167.90648327363925,
+              "mean": 32.98714106791163,
+              "median": 26.419261715472167,
+              "n": 178,
+              "over120": 2,
+              "over90": 6
+            },
+            "minimumRealLocalFaceAreaM2": 0.0001346197338641784,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 73.25562058654162,
+              "mean": 43.88844014758356,
+              "median": 39.12137469332185,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 106.71636945913728,
+              "mean": 48.35160842848181,
+              "median": 46.25166856191488,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.06918606611257341,
+          "newNonadjacentLocalSourceTriangleIntersections": 2,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 66.20714119184854,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 166.90721924089178,
+              "mean": 32.13250084754019,
+              "median": 22.42615890368102,
+              "n": 178,
+              "over120": 2,
+              "over90": 6
+            },
+            "minimumRealLocalFaceAreaM2": 0.00013705811811576388,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 37.50098198465221,
+              "mean": 22.841574085790985,
+              "median": 22.11576553978965,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 105.96921835084706,
+              "mean": 48.87108577234773,
+              "median": 46.839014965026834,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.03893809130095502,
+          "newNonadjacentLocalSourceTriangleIntersections": 0,
+          "newlyAddedSourceTriangleIntersections": 0,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.32,
+            0.0,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 23.304365561670814,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 146.068249649027,
+              "mean": 32.00569672274037,
+              "median": 23.71892435525573,
+              "n": 178,
+              "over120": 5,
+              "over90": 8
+            },
+            "minimumRealLocalFaceAreaM2": 0.0002036380724608527,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 73.25562058654162,
+              "mean": 43.88844014758356,
+              "median": 39.12137469332185,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 146.068249649027,
+              "mean": 82.03436753275842,
+              "median": 71.22627135455205,
+              "n": 22,
+              "over120": 5,
+              "over90": 6
+            },
+            "zeroLocalFaces": 0
+          }
+        }
+      ],
+      "candidateCountWithInitialCoherentMetrics": 17,
+      "collisionClearMaturePilotCandidate": {
+        "maximumLocalTransitionVertexShiftM": 0.03893809130095502,
+        "newNonadjacentLocalSourceTriangleIntersections": 0,
+        "newlyAddedSourceTriangleIntersections": 0,
+        "oldNonadjacentLocalSourceTriangleIntersections": 0,
+        "options": [
+          "first-ring",
+          0.32,
+          0.0,
+          0.35
+        ],
+        "removedSourceTriangleIntersections": 0,
+        "score": 23.304365561670814,
+        "surface": {
+          "allLocalSharedEdgeDihedralDegrees": {
+            "max": 146.068249649027,
+            "mean": 32.00569672274037,
+            "median": 23.71892435525573,
+            "n": 178,
+            "over120": 5,
+            "over90": 8
+          },
+          "minimumRealLocalFaceAreaM2": 0.0002036380724608527,
+          "shaftBoundaryDihedralDegrees": {
+            "max": 73.25562058654162,
+            "mean": 43.88844014758356,
+            "median": 39.12137469332185,
+            "n": 24,
+            "over120": 0,
+            "over90": 0
+          },
+          "sharedHostBoundaryDihedralDegrees": {
+            "max": 146.068249649027,
+            "mean": 82.03436753275842,
+            "median": 71.22627135455205,
+            "n": 22,
+            "over120": 5,
+            "over90": 6
+          },
+          "zeroLocalFaces": 0
+        }
+      },
+      "oldExactSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 158.32564658661167,
+          "mean": 31.17871160189907,
+          "median": 16.71043167131525,
+          "n": 178,
+          "over120": 6,
+          "over90": 13
+        },
+        "minimumRealLocalFaceAreaM2": 0.0003914136409657462,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 73.25562058654162,
+          "mean": 43.88844014758356,
+          "median": 39.12137469332185,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 158.32564658661167,
+          "mean": 102.9155205779598,
+          "median": 91.5937913821166,
+          "n": 22,
+          "over120": 6,
+          "over90": 13
+        },
+        "zeroLocalFaces": 0
+      },
+      "originalSharedHostBoundaryEdges": 22
+    },
+    {
+      "actualOriginalRootAxis": "root/03",
+      "actualScoredCollisionCandidates": [
+        {
+          "maximumLocalTransitionVertexShiftM": 0.09877039154493898,
+          "newNonadjacentLocalSourceTriangleIntersections": 7,
+          "newlyAddedSourceTriangleIntersections": 7,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 101.24030592061064,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 152.98365513596553,
+              "mean": 30.79466626008488,
+              "median": 13.483430930387486,
+              "n": 178,
+              "over120": 8,
+              "over90": 17
+            },
+            "minimumRealLocalFaceAreaM2": 9.055364220083865e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 66.89217406749081,
+              "mean": 30.574037190835156,
+              "median": 22.526034377648422,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 38.8302477945972,
+              "mean": 8.06539696321623,
+              "median": 4.951520767228322,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.09865046648949609,
+          "newNonadjacentLocalSourceTriangleIntersections": 7,
+          "newlyAddedSourceTriangleIntersections": 7,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 101.09672402623991,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 146.04646904368738,
+              "mean": 29.27099419264447,
+              "median": 9.75968724223226,
+              "n": 178,
+              "over120": 8,
+              "over90": 22
+            },
+            "minimumRealLocalFaceAreaM2": 9.091883181553617e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 4.177262947186241,
+              "mean": 0.9387154897976734,
+              "median": 0.6711002039428398,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 37.01837333684484,
+              "mean": 8.785494439737874,
+              "median": 6.4611854298669105,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.10510644651728407,
+          "newNonadjacentLocalSourceTriangleIntersections": 8,
+          "newlyAddedSourceTriangleIntersections": 8,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 100.86105410897062,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 154.14722068010732,
+              "mean": 31.36222289200982,
+              "median": 9.388952472056433,
+              "n": 178,
+              "over120": 12,
+              "over90": 26
+            },
+            "minimumRealLocalFaceAreaM2": 0.00012072913622420557,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.965691120588875,
+              "mean": 0.8538596451399543,
+              "median": 0.6711080821699719,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 37.01837333684484,
+              "mean": 8.602918617134112,
+              "median": 6.725314528495594,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.06839236139986667,
+          "newNonadjacentLocalSourceTriangleIntersections": 1,
+          "newlyAddedSourceTriangleIntersections": 1,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.32,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 70.75305782584984,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 153.76503557337213,
+              "mean": 31.018071711982895,
+              "median": 20.861767015947006,
+              "n": 178,
+              "over120": 2,
+              "over90": 8
+            },
+            "minimumRealLocalFaceAreaM2": 0.00016641052918298636,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 66.89217406749081,
+              "mean": 30.574037190835156,
+              "median": 22.526034377648422,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 87.17285919422378,
+              "mean": 31.256572257653445,
+              "median": 31.330892801868554,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.06831919234879344,
+          "newNonadjacentLocalSourceTriangleIntersections": 1,
+          "newlyAddedSourceTriangleIntersections": 1,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 69.61971476973295,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 152.49764201945655,
+              "mean": 30.777902841763268,
+              "median": 18.123026159275106,
+              "n": 178,
+              "over120": 2,
+              "over90": 12
+            },
+            "minimumRealLocalFaceAreaM2": 0.00017046982456189183,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 25.690052924678472,
+              "mean": 11.955953420083942,
+              "median": 8.979179982603334,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 87.20801030644475,
+              "mean": 32.432676420981096,
+              "median": 34.3038367918148,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.06420075494619273,
+          "newNonadjacentLocalSourceTriangleIntersections": 1,
+          "newlyAddedSourceTriangleIntersections": 1,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 59.41008734866094,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 155.8915100547109,
+              "mean": 30.368428329412485,
+              "median": 21.074132928885987,
+              "n": 178,
+              "over120": 2,
+              "over90": 5
+            },
+            "minimumRealLocalFaceAreaM2": 0.00015492696538032302,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 66.89217406749081,
+              "mean": 30.574037190835156,
+              "median": 22.526034377648422,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 95.67670010633239,
+              "mean": 41.45389527454012,
+              "median": 43.78457278129578,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.06412280327979701,
+          "newNonadjacentLocalSourceTriangleIntersections": 1,
+          "newlyAddedSourceTriangleIntersections": 1,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 59.120154154924805,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 154.4731222338684,
+              "mean": 29.452636032696432,
+              "median": 18.123026159275106,
+              "n": 178,
+              "over120": 2,
+              "over90": 4
+            },
+            "minimumRealLocalFaceAreaM2": 0.00015675749709073602,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 34.61846807986445,
+              "mean": 15.832387249677609,
+              "median": 11.787933109432586,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 95.24952322699383,
+              "mean": 41.991063459520255,
+              "median": 44.49412328701903,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.03678725282677123,
+          "newNonadjacentLocalSourceTriangleIntersections": 0,
+          "newlyAddedSourceTriangleIntersections": 0,
+          "oldNonadjacentLocalSourceTriangleIntersections": 0,
+          "options": [
+            "two-ring",
+            0.4,
+            0.36,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 22.565524396780255,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 150.4988348367075,
+              "mean": 30.90063560481532,
+              "median": 18.863924045126126,
+              "n": 178,
+              "over120": 6,
+              "over90": 10
+            },
+            "minimumRealLocalFaceAreaM2": 0.0002069338641184074,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 42.397439954833644,
+              "mean": 19.13519481870149,
+              "median": 14.24314601256128,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 144.96758311261476,
+              "mean": 67.79838432039789,
+              "median": 61.25867992926687,
+              "n": 22,
+              "over120": 4,
+              "over90": 6
+            },
+            "zeroLocalFaces": 0
+          }
+        }
+      ],
+      "candidateCountWithInitialCoherentMetrics": 16,
+      "collisionClearMaturePilotCandidate": {
+        "maximumLocalTransitionVertexShiftM": 0.03678725282677123,
+        "newNonadjacentLocalSourceTriangleIntersections": 0,
+        "newlyAddedSourceTriangleIntersections": 0,
+        "oldNonadjacentLocalSourceTriangleIntersections": 0,
+        "options": [
+          "two-ring",
+          0.4,
+          0.36,
+          0.35
+        ],
+        "removedSourceTriangleIntersections": 0,
+        "score": 22.565524396780255,
+        "surface": {
+          "allLocalSharedEdgeDihedralDegrees": {
+            "max": 150.4988348367075,
+            "mean": 30.90063560481532,
+            "median": 18.863924045126126,
+            "n": 178,
+            "over120": 6,
+            "over90": 10
+          },
+          "minimumRealLocalFaceAreaM2": 0.0002069338641184074,
+          "shaftBoundaryDihedralDegrees": {
+            "max": 42.397439954833644,
+            "mean": 19.13519481870149,
+            "median": 14.24314601256128,
+            "n": 24,
+            "over120": 0,
+            "over90": 0
+          },
+          "sharedHostBoundaryDihedralDegrees": {
+            "max": 144.96758311261476,
+            "mean": 67.79838432039789,
+            "median": 61.25867992926687,
+            "n": 22,
+            "over120": 4,
+            "over90": 6
+          },
+          "zeroLocalFaces": 0
+        }
+      },
+      "oldExactSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 159.1843717875431,
+          "mean": 29.568625186071095,
+          "median": 17.15272883719821,
+          "n": 178,
+          "over120": 6,
+          "over90": 13
+        },
+        "minimumRealLocalFaceAreaM2": 0.00036850320982765195,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 66.89217406749081,
+          "mean": 30.574037190835156,
+          "median": 22.526034377648422,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 159.1843717875431,
+          "mean": 86.99779249968773,
+          "median": 84.08446483145556,
+          "n": 22,
+          "over120": 6,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "originalSharedHostBoundaryEdges": 22
+    },
+    {
+      "actualOriginalRootAxis": "root/04",
+      "actualScoredCollisionCandidates": [
+        {
+          "maximumLocalTransitionVertexShiftM": 0.11603168013902745,
+          "newNonadjacentLocalSourceTriangleIntersections": 17,
+          "newlyAddedSourceTriangleIntersections": 17,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 2,
+          "score": 111.56658423645266,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 161.79384239170406,
+              "mean": 34.448997742023856,
+              "median": 18.416443380366896,
+              "n": 178,
+              "over120": 9,
+              "over90": 19
+            },
+            "minimumRealLocalFaceAreaM2": 0.00012888247371363654,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 67.20120949502588,
+              "mean": 45.992985190051506,
+              "median": 41.36536436993334,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 53.05422372983161,
+              "mean": 9.58344366937581,
+              "median": 4.8512161817128145,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.11598007958995639,
+          "newNonadjacentLocalSourceTriangleIntersections": 16,
+          "newlyAddedSourceTriangleIntersections": 16,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 2,
+          "score": 111.35913635359474,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 156.53796068508015,
+              "mean": 32.61803619078929,
+              "median": 11.371947629161998,
+              "n": 178,
+              "over120": 8,
+              "over90": 29
+            },
+            "minimumRealLocalFaceAreaM2": 0.00012827376549333694,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 4.853556562002213,
+              "mean": 0.971983969311971,
+              "median": 0.5416450396194212,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 50.8041306680234,
+              "mean": 10.494597821751869,
+              "median": 6.4336645057080375,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.12136583088335619,
+          "newNonadjacentLocalSourceTriangleIntersections": 14,
+          "newlyAddedSourceTriangleIntersections": 14,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 2,
+          "score": 111.27320073676333,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 162.87448276387198,
+              "mean": 34.37336663292366,
+              "median": 10.128656190388956,
+              "n": 178,
+              "over120": 9,
+              "over90": 32
+            },
+            "minimumRealLocalFaceAreaM2": 0.00014410034377126057,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 4.853524729713208,
+              "mean": 0.9079908951890975,
+              "median": 0.5416509543002501,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 50.8041306680234,
+              "mean": 10.229467350156398,
+              "median": 5.771939728267018,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07891984997973758,
+          "newNonadjacentLocalSourceTriangleIntersections": 3,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "first-ring",
+            0.32,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 1,
+          "score": 65.97007901071062,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 170.66996241941402,
+              "mean": 34.744545980138454,
+              "median": 27.509897095965577,
+              "n": 178,
+              "over120": 4,
+              "over90": 12
+            },
+            "minimumRealLocalFaceAreaM2": 0.0001778558136516268,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 67.20120949502588,
+              "mean": 45.992985190051506,
+              "median": 41.36536436993334,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 141.89533054200334,
+              "mean": 41.044673225669165,
+              "median": 38.77050509981632,
+              "n": 22,
+              "over120": 1,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07888779057754734,
+          "newNonadjacentLocalSourceTriangleIntersections": 3,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 1,
+          "score": 65.7871265885552,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 170.69088873679272,
+              "mean": 34.59140461950144,
+              "median": 19.85302481746593,
+              "n": 178,
+              "over120": 4,
+              "over90": 19
+            },
+            "minimumRealLocalFaceAreaM2": 0.000181516120358237,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 25.504029832516572,
+              "mean": 17.575935649283128,
+              "median": 16.547611650703637,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 138.55366507532122,
+              "mean": 41.759503739954305,
+              "median": 40.2817185940516,
+              "n": 22,
+              "over120": 1,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07538706017069698,
+          "newNonadjacentLocalSourceTriangleIntersections": 3,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 1,
+          "score": 56.88050539058199,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 172.22049973229787,
+              "mean": 33.291159608738816,
+              "median": 22.84082479745772,
+              "n": 178,
+              "over120": 4,
+              "over90": 7
+            },
+            "minimumRealLocalFaceAreaM2": 0.000181516120358237,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 34.22593716768682,
+              "mean": 23.39357300376176,
+              "median": 21.855782519158268,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 143.64068206320894,
+              "mean": 50.16312139189689,
+              "median": 45.48572893246478,
+              "n": 22,
+              "over120": 1,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07542059548354546,
+          "newNonadjacentLocalSourceTriangleIntersections": 3,
+          "newlyAddedSourceTriangleIntersections": 2,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 1,
+          "score": 56.548465834955245,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 172.06073658115338,
+              "mean": 34.22148791410308,
+              "median": 28.946013699691356,
+              "n": 178,
+              "over120": 4,
+              "over90": 6
+            },
+            "minimumRealLocalFaceAreaM2": 0.0001778558136516268,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 67.20120949502588,
+              "mean": 45.992985190051506,
+              "median": 41.36536436993334,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 146.8501514272925,
+              "mean": 49.82767488183824,
+              "median": 44.7216891086874,
+              "n": 22,
+              "over120": 1,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.056032611531108605,
+          "newNonadjacentLocalSourceTriangleIntersections": 1,
+          "newlyAddedSourceTriangleIntersections": 0,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "cubic",
+            0.65,
+            0.34,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 1,
+          "score": 35.47754847664801,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 171.47412625606734,
+              "mean": 34.68313365473174,
+              "median": 27.3142180130814,
+              "n": 178,
+              "over120": 5,
+              "over90": 10
+            },
+            "minimumRealLocalFaceAreaM2": 0.00022963892247133033,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 81.08083060796257,
+              "mean": 52.66622669171989,
+              "median": 45.205102513280465,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 157.23678533638798,
+              "mean": 67.74826800565542,
+              "median": 57.1846886079489,
+              "n": 22,
+              "over120": 3,
+              "over90": 5
+            },
+            "zeroLocalFaces": 0
+          }
+        }
+      ],
+      "candidateCountWithInitialCoherentMetrics": 18,
+      "collisionClearMaturePilotCandidate": {
+        "maximumLocalTransitionVertexShiftM": 0.056032611531108605,
+        "newNonadjacentLocalSourceTriangleIntersections": 1,
+        "newlyAddedSourceTriangleIntersections": 0,
+        "oldNonadjacentLocalSourceTriangleIntersections": 2,
+        "options": [
+          "cubic",
+          0.65,
+          0.34,
+          1.0
+        ],
+        "removedSourceTriangleIntersections": 1,
+        "score": 35.47754847664801,
+        "surface": {
+          "allLocalSharedEdgeDihedralDegrees": {
+            "max": 171.47412625606734,
+            "mean": 34.68313365473174,
+            "median": 27.3142180130814,
+            "n": 178,
+            "over120": 5,
+            "over90": 10
+          },
+          "minimumRealLocalFaceAreaM2": 0.00022963892247133033,
+          "shaftBoundaryDihedralDegrees": {
+            "max": 81.08083060796257,
+            "mean": 52.66622669171989,
+            "median": 45.205102513280465,
+            "n": 24,
+            "over120": 0,
+            "over90": 0
+          },
+          "sharedHostBoundaryDihedralDegrees": {
+            "max": 157.23678533638798,
+            "mean": 67.74826800565542,
+            "median": 57.1846886079489,
+            "n": 22,
+            "over120": 3,
+            "over90": 5
+          },
+          "zeroLocalFaces": 0
+        }
+      },
+      "oldExactSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 170.40663721252986,
+          "mean": 32.3678105970022,
+          "median": 19.0499817194723,
+          "n": 178,
+          "over120": 6,
+          "over90": 13
+        },
+        "minimumRealLocalFaceAreaM2": 0.0004897082837381297,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 67.20120949502588,
+          "mean": 45.992985190051506,
+          "median": 41.36536436993334,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 170.40663721252986,
+          "mean": 99.46340331242806,
+          "median": 86.11931891724365,
+          "n": 22,
+          "over120": 6,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "originalSharedHostBoundaryEdges": 22
+    },
+    {
+      "actualOriginalRootAxis": "root/05",
+      "actualScoredCollisionCandidates": [
+        {
+          "maximumLocalTransitionVertexShiftM": 0.11485873070772586,
+          "newNonadjacentLocalSourceTriangleIntersections": 10,
+          "newlyAddedSourceTriangleIntersections": 10,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 2,
+          "score": 110.67586820797763,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 166.5631886935169,
+              "mean": 34.33748354756868,
+              "median": 10.096752135550423,
+              "n": 178,
+              "over120": 12,
+              "over90": 32
+            },
+            "minimumRealLocalFaceAreaM2": 0.0001398443325559997,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 4.692174144306437,
+              "mean": 1.0514570273897732,
+              "median": 0.7679773967922054,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 57.996054229068115,
+              "mean": 10.492451665663062,
+              "median": 5.746878039368676,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.11347720752888558,
+          "newNonadjacentLocalSourceTriangleIntersections": 11,
+          "newlyAddedSourceTriangleIntersections": 11,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 2,
+          "score": 110.43842320739424,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 163.3601847028918,
+              "mean": 34.308051897122546,
+              "median": 19.57390835875524,
+              "n": 178,
+              "over120": 10,
+              "over90": 19
+            },
+            "minimumRealLocalFaceAreaM2": 0.00010447144155006123,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 64.83867162969037,
+              "mean": 44.92741300137857,
+              "median": 43.7940453637361,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 60.41192872189011,
+              "mean": 10.373401822412388,
+              "median": 5.004864066441495,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.11341225426381875,
+          "newNonadjacentLocalSourceTriangleIntersections": 10,
+          "newlyAddedSourceTriangleIntersections": 10,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 2,
+          "score": 110.21619918735952,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 159.31250492908174,
+              "mean": 32.78958566607048,
+              "median": 11.177362239930394,
+              "n": 178,
+              "over120": 10,
+              "over90": 28
+            },
+            "minimumRealLocalFaceAreaM2": 0.0001047950796435704,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 4.69209206333194,
+              "mean": 1.1170767634481387,
+              "median": 0.76795321670782,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 57.996054229068115,
+              "mean": 11.26170026258082,
+              "median": 6.5284760923417124,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07469985267307316,
+          "newNonadjacentLocalSourceTriangleIntersections": 3,
+          "newlyAddedSourceTriangleIntersections": 1,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "first-ring",
+            0.32,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 70.76944254087621,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 163.68078929641825,
+              "mean": 34.49945794517654,
+              "median": 28.088661992863727,
+              "n": 178,
+              "over120": 7,
+              "over90": 13
+            },
+            "minimumRealLocalFaceAreaM2": 0.00016396967502414672,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 64.83867162969037,
+              "mean": 44.92741300137857,
+              "median": 43.7940453637361,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 138.9288852512316,
+              "mean": 37.47655779991839,
+              "median": 31.618213240833626,
+              "n": 22,
+              "over120": 1,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.0746581683497131,
+          "newNonadjacentLocalSourceTriangleIntersections": 3,
+          "newlyAddedSourceTriangleIntersections": 1,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "two-ring",
+            0.28,
+            0.26,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 70.2323406278522,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 165.73231441460396,
+              "mean": 34.52835757404782,
+              "median": 20.028850505379147,
+              "n": 178,
+              "over120": 6,
+              "over90": 17
+            },
+            "minimumRealLocalFaceAreaM2": 0.00016449830905493584,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 22.810829030719443,
+              "mean": 17.118133414837825,
+              "median": 16.710054320881625,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 136.05039489187882,
+              "mean": 38.439653341071065,
+              "median": 33.563119473531145,
+              "n": 22,
+              "over120": 1,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.0737179646246711,
+          "newNonadjacentLocalSourceTriangleIntersections": 3,
+          "newlyAddedSourceTriangleIntersections": 1,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "two-ring",
+            0.18,
+            0.16,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 60.90603183558201,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 166.6976854619508,
+              "mean": 33.30452490962731,
+              "median": 23.07814060723588,
+              "n": 178,
+              "over120": 4,
+              "over90": 9
+            },
+            "minimumRealLocalFaceAreaM2": 0.00016449830905493584,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 31.08996103181173,
+              "mean": 22.81106980468856,
+              "median": 22.086219779491458,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 137.41246320229783,
+              "mean": 47.806418419662506,
+              "median": 41.050587218486015,
+              "n": 22,
+              "over120": 1,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.07376018030838903,
+          "newNonadjacentLocalSourceTriangleIntersections": 3,
+          "newlyAddedSourceTriangleIntersections": 1,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "first-ring",
+            0.18,
+            0.0,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 60.76212256308465,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 164.26187742520756,
+              "mean": 34.10166805278979,
+              "median": 28.088661992863727,
+              "n": 178,
+              "over120": 4,
+              "over90": 8
+            },
+            "minimumRealLocalFaceAreaM2": 0.00016396967502414672,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 64.83867162969037,
+              "mean": 44.92741300137857,
+              "median": 43.7940453637361,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 140.2842383956771,
+              "mean": 47.36013278452048,
+              "median": 40.45792015547411,
+              "n": 22,
+              "over120": 1,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          }
+        },
+        {
+          "maximumLocalTransitionVertexShiftM": 0.040200550384688075,
+          "newNonadjacentLocalSourceTriangleIntersections": 2,
+          "newlyAddedSourceTriangleIntersections": 0,
+          "oldNonadjacentLocalSourceTriangleIntersections": 2,
+          "options": [
+            "two-ring",
+            0.4,
+            0.36,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 0,
+          "score": 21.949216889459905,
+          "surface": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 169.61802065058953,
+              "mean": 34.44350915400001,
+              "median": 24.444404610269306,
+              "n": 178,
+              "over120": 8,
+              "over90": 12
+            },
+            "minimumRealLocalFaceAreaM2": 0.0001606171964855933,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 38.69090925713398,
+              "mean": 27.72994498889675,
+              "median": 26.39817593052046,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 166.51527250602896,
+              "mean": 79.1700151213504,
+              "median": 59.5792505587483,
+              "n": 22,
+              "over120": 5,
+              "over90": 6
+            },
+            "zeroLocalFaces": 0
+          }
+        }
+      ],
+      "candidateCountWithInitialCoherentMetrics": 18,
+      "collisionClearMaturePilotCandidate": {
+        "maximumLocalTransitionVertexShiftM": 0.040200550384688075,
+        "newNonadjacentLocalSourceTriangleIntersections": 2,
+        "newlyAddedSourceTriangleIntersections": 0,
+        "oldNonadjacentLocalSourceTriangleIntersections": 2,
+        "options": [
+          "two-ring",
+          0.4,
+          0.36,
+          0.35
+        ],
+        "removedSourceTriangleIntersections": 0,
+        "score": 21.949216889459905,
+        "surface": {
+          "allLocalSharedEdgeDihedralDegrees": {
+            "max": 169.61802065058953,
+            "mean": 34.44350915400001,
+            "median": 24.444404610269306,
+            "n": 178,
+            "over120": 8,
+            "over90": 12
+          },
+          "minimumRealLocalFaceAreaM2": 0.0001606171964855933,
+          "shaftBoundaryDihedralDegrees": {
+            "max": 38.69090925713398,
+            "mean": 27.72994498889675,
+            "median": 26.39817593052046,
+            "n": 24,
+            "over120": 0,
+            "over90": 0
+          },
+          "sharedHostBoundaryDihedralDegrees": {
+            "max": 166.51527250602896,
+            "mean": 79.1700151213504,
+            "median": 59.5792505587483,
+            "n": 22,
+            "over120": 5,
+            "over90": 6
+          },
+          "zeroLocalFaces": 0
+        }
+      },
+      "oldExactSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 170.4804616558147,
+          "mean": 32.0161349555861,
+          "median": 19.745171302280003,
+          "n": 178,
+          "over120": 6,
+          "over90": 10
+        },
+        "minimumRealLocalFaceAreaM2": 0.000391479057173222,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 64.83867162969037,
+          "mean": 44.92741300137857,
+          "median": 43.7940453637361,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 170.4804616558147,
+          "mean": 100.25992847802523,
+          "median": 80.80274266374346,
+          "n": 22,
+          "over120": 6,
+          "over90": 9
+        },
+        "zeroLocalFaces": 0
+      },
+      "originalSharedHostBoundaryEdges": 22
+    }
+  ],
+  "sourceManifestSHA256": "2dffb22e62e87d527199f010fe24453a59987ec9faf552e2889c72e9c67c1e1a",
+  "sourceRootCollarTransitionCandidateSHA256": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4",
+  "species": "copper-beech"
+}

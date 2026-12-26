@@ -1,0 +1,21 @@
+{
+  "files": {
+    "primary-root-collar-surface-study-v1/ACTUAL-SOURCE-PRIMARY-ROOT-COLLAR-PILOT.json": {
+      "bytes": 84315,
+      "sha256": "2eb2b3651e905b72a9ee7f107b921d2e1818a20fba39216c1997e2b90d44c197"
+    },
+    "primary-root-collar-surface-study-v1/audit_root_collar_pilot.py": {
+      "bytes": 5224,
+      "sha256": "ba047751e1e297ff1638bbe7720a0178751b67ac6a9a49236e1b513c0caf8f36"
+    },
+    "primary-root-collar-surface-study-v1/root_collar_fairing.py": {
+      "bytes": 7917,
+      "sha256": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4"
+    }
+  },
+  "nativeStarted": false,
+  "notAuthorCandidate": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-7-deformed-host-continuity/",
+  "sourceManifestSHA256": "2dffb22e62e87d527199f010fe24453a59987ec9faf552e2889c72e9c67c1e1a",
+  "sourceOnly": true
+}

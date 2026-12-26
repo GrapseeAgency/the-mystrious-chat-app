@@ -1,0 +1,23 @@
+{
+  "scope": "Exact future V24731 root-only local original custody, metadata neutral and independent whole physical body/owner readback. Actual observed author hashes required, no opaque transfer, no native/optical/app claim.",
+  "exact_source_author_guard_sha256": "65262eb19bcff8ff65d1217921bf1260f4ce62b8c40bc174e9771c4982009023",
+  "exact_integrated_source_closure_sha256": "21e58fa5adc6d4bef886aa54956767f4278ca392ebc9c2391e9af3c0ccba888f",
+  "files": {
+    "guard_v24731_exact_local_reopen.py": {
+      "bytes": 55092,
+      "sha256": "fe02d4ae73bdf7fd5f0d8a082554e8a873598f3b369780112c570b12a1b52ad5"
+    },
+    "neutralize_actual_v24731_local.py": {
+      "bytes": 8006,
+      "sha256": "b35e918a3a2b46ab08af6ce9b75eceead2b98654022179760d2a704c3e4f31aa"
+    },
+    "v24731_actual_custody.py": {
+      "bytes": 18348,
+      "sha256": "a2c9524de7e60203781f6f2943dc08f0bc701c63d15714f662fedfcc74af9c34"
+    },
+    "verify_actual_v24731_complete_readback.py": {
+      "bytes": 10523,
+      "sha256": "262589fdf135104aa31fd132c388d103326dd59df424f658067653421a23bb01"
+    }
+  }
+}
