@@ -1,0 +1,308 @@
+{
+  "actual_raw_source_mount_site_rows": [
+    {
+      "actual_active_source_date_samples": 26,
+      "axis": 0,
+      "birth": 43,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 6.531047826387847,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.006934112151866738,
+      "maximum_old_fixed_active_gap_m": 0.11014644894609825,
+      "site": 2159,
+      "station": 0.045000000000000005
+    },
+    {
+      "actual_active_source_date_samples": 21,
+      "axis": 0,
+      "birth": 69,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.5477083736243509,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.0008188585442971419,
+      "maximum_old_fixed_active_gap_m": 0.03404642560037684,
+      "site": 2160,
+      "station": 0.07500000000000001
+    },
+    {
+      "actual_active_source_date_samples": 22,
+      "axis": 0,
+      "birth": 84,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.008534795482673819,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.00020748498707145985,
+      "maximum_old_fixed_active_gap_m": 0.00024722626363569365,
+      "site": 2161,
+      "station": 0.10500000000000001
+    },
+    {
+      "actual_active_source_date_samples": 14,
+      "axis": 0,
+      "birth": 102,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.009839758795383773,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.00014394327516594347,
+      "maximum_old_fixed_active_gap_m": 0.0,
+      "site": 2162,
+      "station": 0.14500000000000002
+    },
+    {
+      "actual_active_source_date_samples": 14,
+      "axis": 0,
+      "birth": 114,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.1050240831288662,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.00039892705524519566,
+      "maximum_old_fixed_active_gap_m": 1.1274368112207335e-16,
+      "site": 2163,
+      "station": 0.19000000000000003
+    },
+    {
+      "actual_active_source_date_samples": 14,
+      "axis": 0,
+      "birth": 130,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.02901752552990747,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.0003264620717140276,
+      "maximum_old_fixed_active_gap_m": 2.220446049250313e-16,
+      "site": 2164,
+      "station": 0.24000000000000002
+    },
+    {
+      "actual_active_source_date_samples": 29,
+      "axis": 0,
+      "birth": 137,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.057390514016022534,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.00021652313818310405,
+      "maximum_old_fixed_active_gap_m": 0.0,
+      "site": 2165,
+      "station": 0.275
+    },
+    {
+      "actual_active_source_date_samples": 26,
+      "axis": 0,
+      "birth": 152,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.00039021178285420145,
+      "maximum_mounted_source_axis_ring_center_gap_m": 2.8308173763317094e-05,
+      "maximum_old_fixed_active_gap_m": 4.449557262054371e-16,
+      "site": 2166,
+      "station": 0.315
+    },
+    {
+      "actual_active_source_date_samples": 25,
+      "axis": 0,
+      "birth": 158,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.0016989449248713407,
+      "maximum_mounted_source_axis_ring_center_gap_m": 3.3225834290934346e-05,
+      "maximum_old_fixed_active_gap_m": 4.449557262054371e-16,
+      "site": 2167,
+      "station": 0.355
+    },
+    {
+      "actual_active_source_date_samples": 24,
+      "axis": 0,
+      "birth": 164,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.00383662049577782,
+      "maximum_mounted_source_axis_ring_center_gap_m": 8.538933922492353e-05,
+      "maximum_old_fixed_active_gap_m": 4.449557262054371e-16,
+      "site": 2168,
+      "station": 0.395
+    },
+    {
+      "actual_active_source_date_samples": 23,
+      "axis": 0,
+      "birth": 169,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.0029535510899192994,
+      "maximum_mounted_source_axis_ring_center_gap_m": 6.021691564705076e-05,
+      "maximum_old_fixed_active_gap_m": 8.886119947416683e-16,
+      "site": 2169,
+      "station": 0.435
+    },
+    {
+      "actual_active_source_date_samples": 22,
+      "axis": 0,
+      "birth": 176,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.02044252201924,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.00011343041224030646,
+      "maximum_old_fixed_active_gap_m": 4.460499975533616e-16,
+      "site": 2170,
+      "station": 0.475
+    },
+    {
+      "actual_active_source_date_samples": 0,
+      "axis": 2608,
+      "birth": 63,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.0,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.0,
+      "maximum_old_fixed_active_gap_m": 0.0,
+      "site": 3739,
+      "station": 0.24
+    },
+    {
+      "actual_active_source_date_samples": 48,
+      "axis": 2608,
+      "birth": 68,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.3103438998816473,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.00016874451913428506,
+      "maximum_old_fixed_active_gap_m": 0.056120560820797666,
+      "site": 3740,
+      "station": 0.5
+    },
+    {
+      "actual_active_source_date_samples": 47,
+      "axis": 2608,
+      "birth": 73,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.006556022917457818,
+      "maximum_mounted_source_axis_ring_center_gap_m": 4.178033248067432e-06,
+      "maximum_old_fixed_active_gap_m": 0.026812858238863157,
+      "site": 3741,
+      "station": 0.79
+    },
+    {
+      "actual_active_source_date_samples": 49,
+      "axis": 2608,
+      "birth": 81,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.000375649839898915,
+      "maximum_mounted_source_axis_ring_center_gap_m": 6.159302317327916e-07,
+      "maximum_old_fixed_active_gap_m": 0.010690301773183912,
+      "site": 3742,
+      "station": 1.0
+    },
+    {
+      "actual_active_source_date_samples": 0,
+      "axis": 2609,
+      "birth": 94,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.0,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.0,
+      "maximum_old_fixed_active_gap_m": 0.0,
+      "site": 3743,
+      "station": 0.24
+    },
+    {
+      "actual_active_source_date_samples": 43,
+      "axis": 2609,
+      "birth": 99,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.05572985013264337,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.00013520620893974159,
+      "maximum_old_fixed_active_gap_m": 1.1188630228279524e-16,
+      "site": 3744,
+      "station": 0.5
+    },
+    {
+      "actual_active_source_date_samples": 42,
+      "axis": 2609,
+      "birth": 105,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.0067984371130732114,
+      "maximum_mounted_source_axis_ring_center_gap_m": 1.0453642389880859e-05,
+      "maximum_old_fixed_active_gap_m": 1.1188630228279524e-16,
+      "site": 3745,
+      "station": 0.79
+    },
+    {
+      "actual_active_source_date_samples": 42,
+      "axis": 2609,
+      "birth": 113,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 8.187438138144182e-05,
+      "maximum_mounted_source_axis_ring_center_gap_m": 1.3438276781668942e-07,
+      "maximum_old_fixed_active_gap_m": 1.1102230246251565e-16,
+      "site": 3746,
+      "station": 1.0
+    },
+    {
+      "actual_active_source_date_samples": 0,
+      "axis": 2610,
+      "birth": 113,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.0,
+      "maximum_mounted_source_axis_ring_center_gap_m": 0.0,
+      "maximum_old_fixed_active_gap_m": 0.0,
+      "site": 3747,
+      "station": 0.24
+    },
+    {
+      "actual_active_source_date_samples": 40,
+      "axis": 2610,
+      "birth": 118,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.005353804764398565,
+      "maximum_mounted_source_axis_ring_center_gap_m": 3.63666210188172e-05,
+      "maximum_old_fixed_active_gap_m": 2.2247786310271853e-16,
+      "site": 3748,
+      "station": 0.5
+    },
+    {
+      "actual_active_source_date_samples": 38,
+      "axis": 2610,
+      "birth": 124,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.02191977228452901,
+      "maximum_mounted_source_axis_ring_center_gap_m": 4.203489341862963e-05,
+      "maximum_old_fixed_active_gap_m": 2.2247786310271853e-16,
+      "site": 3749,
+      "station": 0.79
+    },
+    {
+      "actual_active_source_date_samples": 39,
+      "axis": 2610,
+      "birth": 133,
+      "mature_source_mount_offset_m": 0.0,
+      "maximum_center_gap_over_source_ring_min_radius": 0.00012754913287391626,
+      "maximum_mounted_source_axis_ring_center_gap_m": 2.096744268482479e-07,
+      "maximum_old_fixed_active_gap_m": 0.0,
+      "site": 3750,
+      "station": 1.0
+    }
+  ],
+  "all_mature_source_mounts_zero": true,
+  "native_validated": false,
+  "prepared_engine_source_sha256": {
+    "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "author.py": "8572ddc8c75ffe49b6b2db7c8f46cdcd00612ab0dce07fec2009479b0c3e7606",
+    "bark_refinement.py": "cb48009ac6217d22ba408cc5742c68a672ed74875bdaf0fcb66d3beab111e0d8",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "8607e5a349eab86a2c9ac0a03aed399d9d1a812a0c05ca09699d214685bf5cf9",
+    "organs.py": "aff9a9ac01a4b6075681bd7932c8fea69a29eec0b44baef2125db3d444cd6ca2",
+    "plant_graph.py": "d50112aab77bef882ac145c287025d568cd2256163279999e46ed687650a29a7",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+  },
+  "previous_support_audit_sha256": "fd997144f5356b21aa908e84c3550460576bc01e67861a8c797dbe4c673ca565",
+  "render_validated": false,
+  "scope": "Source shape-date mount vs actual raw sampled source ring centers, all mounted local author seats and old donor clocks retained. No native author/reopen or optics.",
+  "source_mount_count": 24,
+  "source_mount_recovery_new_count": 12,
+  "source_ring_center_hold": [
+    {
+      "axis": 0,
+      "frame": 49,
+      "minimum_interpolated_raw_radius_m": 0.0010617151085389946,
+      "physical_mounted_to_actual_source_ring_center_m": 0.006934112151866738,
+      "site": 2159
+    },
+    {
+      "axis": 0,
+      "frame": 57,
+      "minimum_interpolated_raw_radius_m": 0.002038018663768214,
+      "physical_mounted_to_actual_source_ring_center_m": 0.00344435592473706,
+      "site": 2159
+    }
+  ],
+  "source_shape_date_count": 61,
+  "species": "camellia-japonica"
+}

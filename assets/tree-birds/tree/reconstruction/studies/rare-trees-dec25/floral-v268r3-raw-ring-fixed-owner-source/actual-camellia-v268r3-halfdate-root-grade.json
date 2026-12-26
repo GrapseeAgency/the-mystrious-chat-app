@@ -1,0 +1,64 @@
+{
+  "actual_by_root_maximum_gap_m": [
+    {
+      "axis": 1,
+      "azimuth": 0,
+      "frame": 1.0,
+      "max_gap_m": -0.028784246663387913
+    },
+    {
+      "axis": 2,
+      "azimuth": 0,
+      "frame": 1.0,
+      "max_gap_m": -0.02884711616103739
+    },
+    {
+      "axis": 3,
+      "azimuth": 1,
+      "frame": 89.0,
+      "max_gap_m": -0.018924700165184605
+    },
+    {
+      "axis": 4,
+      "azimuth": 1,
+      "frame": 96.0,
+      "max_gap_m": -0.008689458758755644
+    },
+    {
+      "axis": 5,
+      "azimuth": 0,
+      "frame": 1.0,
+      "max_gap_m": -0.02905363144849316
+    },
+    {
+      "axis": 6,
+      "azimuth": 15,
+      "frame": 97.0,
+      "max_gap_m": -0.014447601482499507
+    }
+  ],
+  "actual_raw_tip_grade_point_samples": 138144,
+  "actual_sampled_half_frames": 1439,
+  "actual_source_root_tip_grade_holds": [],
+  "all_source_tip_points_below_grade": true,
+  "native_validated": false,
+  "render_validated": false,
+  "scope": "Actual source tip raw ring linear interpolation, sampled every half frame at both conservative terrain triangulations. Native evaluated subd/visual review still required.",
+  "shape_date_count": 61,
+  "source_engine_sha256": {
+    "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "author.py": "eae2b98ea0a795556105bb8a6bd0bdba9388ea138f88ac782884049c74b501e3",
+    "bark_refinement.py": "cb48009ac6217d22ba408cc5742c68a672ed74875bdaf0fcb66d3beab111e0d8",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "8607e5a349eab86a2c9ac0a03aed399d9d1a812a0c05ca09699d214685bf5cf9",
+    "organs.py": "aff9a9ac01a4b6075681bd7932c8fea69a29eec0b44baef2125db3d444cd6ca2",
+    "plant_graph.py": "8633c0298f22dd8f014c0d7c57789339317892114f7e766f6eaf7184bbaa22ff",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+  },
+  "species": "camellia-japonica"
+}

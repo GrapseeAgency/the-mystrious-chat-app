@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 3240,
+      "path": "floral-v268r3-raw-ring-fixed-owner-source/audit_interpolated_root_grade.py",
+      "sha256": "316a6a23756ce9896b663eb4aa92e45d41517d9c32c9559d7619c196ce1cc609"
+    },
+    {
+      "bytes": 2541,
+      "path": "floral-v268r3-raw-ring-fixed-owner-source/actual-rhododendron-v268r3-halfdate-root-grade.json",
+      "sha256": "986ecedee9f58a28d586212a3d28beab58b185f9543413653763637537da7493"
+    },
+    {
+      "bytes": 2425,
+      "path": "floral-v268r3-raw-ring-fixed-owner-source/actual-camellia-v268r3-halfdate-root-grade.json",
+      "sha256": "4d3fb3ad65eadc99530d30410103307b23681d6734c59f0f3455eb7dbe77e5e9"
+    }
+  ],
+  "scope": "Independent actual source raw terminal root grade through all half frame shape key interpolation samples, no native or visual claim."
+}

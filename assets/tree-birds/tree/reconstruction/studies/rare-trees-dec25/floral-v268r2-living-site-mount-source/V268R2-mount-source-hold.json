@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "bytes": 4870,
+      "path": "floral-v268r2-living-site-mount-source/prepare_living_mount_engine.py",
+      "sha256": "96fcbe00a27ef1934ef74f78cb8564ce751f6304a780a2ab01b009ccfecf32e9"
+    },
+    {
+      "bytes": 4332,
+      "path": "floral-v268r2-living-site-mount-source/prepared-source-hashes.json",
+      "sha256": "4290ba10e5be86e4ce0967776624f4b961ff7efbddc9b8083db3aecd96b2b96a"
+    },
+    {
+      "bytes": 5332,
+      "path": "floral-v268r2-living-site-mount-source/audit_living_mount_source.py",
+      "sha256": "252bbedcb1479d2c8673c4421e5a5b3f5f1bfd1133e8d0af754a9d1cb885fb5d"
+    },
+    {
+      "bytes": 12178,
+      "path": "floral-v268r2-living-site-mount-source/actual-rhododendron-v268r2-living-mount-audit.json",
+      "sha256": "21bb67f21614cca2e9ab7401a04bcad79b83adb3e75a4e8a5df64e273db66eb3"
+    },
+    {
+      "bytes": 11794,
+      "path": "floral-v268r2-living-site-mount-source/actual-camellia-v268r2-living-mount-audit.json",
+      "sha256": "49f133fefd21f98367a9803d3c0985930f24493a53360860c425694ec1a6266c"
+    }
+  ],
+  "scope": "V268R2 raw source measurements prove 24 actual site mount tracks per species and exposed 6 old trunk-only source ring seating holds. Held until V268R3; no native run."
+}

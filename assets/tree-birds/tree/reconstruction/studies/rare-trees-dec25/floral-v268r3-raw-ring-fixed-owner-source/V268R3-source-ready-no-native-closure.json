@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 4933,
+      "path": "floral-v268r3-raw-ring-fixed-owner-source/prepare_raw_ring_mount_engine.py",
+      "sha256": "947c4d10d7727337aeb2a575a6d4149f7fe244e6dba318a8f9fc68cbe41e5c87"
+    },
+    {
+      "bytes": 4344,
+      "path": "floral-v268r3-raw-ring-fixed-owner-source/prepared-source-hashes.json",
+      "sha256": "7102604485660b3de0efc1f74c487c702a149dd68bd7af7cdc3468e14fdab520"
+    },
+    {
+      "bytes": 5428,
+      "path": "floral-v268r3-raw-ring-fixed-owner-source/audit_raw_ring_mount_source.py",
+      "sha256": "89fcc7a46c2512479dcc7300f9663c64d54948a7bb3e793782bf993317202f40"
+    },
+    {
+      "bytes": 11331,
+      "path": "floral-v268r3-raw-ring-fixed-owner-source/actual-rhododendron-v268r3-ring-mount-audit.json",
+      "sha256": "0485f4b5ca6e6149a4b83ac364ee2a5380c2e24b29cc5fbca1c646e0ff4eaead"
+    },
+    {
+      "bytes": 11371,
+      "path": "floral-v268r3-raw-ring-fixed-owner-source/actual-camellia-v268r3-ring-mount-audit.json",
+      "sha256": "7606032d66d7eebe94cc946e1085b52169fddade99799256a66cce8c961c328c"
+    },
+    {
+      "bytes": 7295,
+      "path": "floral-v268r3-raw-ring-fixed-owner-source/guard_final_recovery_native.py",
+      "sha256": "fc03d4dbc4707d56dc31ad46770a09d44521e016a7de87968bc68d84f14396cd"
+    },
+    {
+      "bytes": 7886,
+      "path": "floral-v268r3-raw-ring-fixed-owner-source/verify_recovered_native.py",
+      "sha256": "366f5c896aa0a9cfd5b52bd3838e61916f54e0489fbf33ffcdf335865964400b"
+    }
+  ],
+  "scope": "Root-coordinated fresh author source V268R3, actual pure source geometry, parent support, root grades and 24 owner mount tracks each all selected source dates pass. No native author/reopen/render has been run."
+}
