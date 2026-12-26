@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "bytes": 2612,
+      "path": "floral-v268r3a-exact-bark-owner-fix-source/prepare_bark_owner_repair.py",
+      "sha256": "241af575a1d649267d487d6257fc05920e5b3e14709da55adbdc60ec1df201ba"
+    },
+    {
+      "bytes": 4372,
+      "path": "floral-v268r3a-exact-bark-owner-fix-source/prepared-source-hashes.json",
+      "sha256": "bb028c868f6f17fb2270277c25543248bfb1b5e8ce7d2760deafb838d7f8f1b2"
+    },
+    {
+      "bytes": 4297,
+      "path": "floral-v268r3a-exact-bark-owner-fix-source/actual-r3a-native-bark-owner-diagnosis-source-proof.json",
+      "sha256": "effa880be036e1fd597db15aa271be5c3882a71916e2039c09c235a5538a6a2f"
+    },
+    {
+      "bytes": 1693,
+      "path": "floral-v268r3a-exact-bark-owner-fix-source/actual-cold-r3a-fifth-stage-source-receipt.json",
+      "sha256": "b96a275d1152a15ac8e2b655b1c3c30d5aa3d27c8d355d43611938f6186509d7"
+    },
+    {
+      "bytes": 7885,
+      "path": "floral-v268r3a-exact-bark-owner-fix-source/guard_repaired_native_author_reopen.py",
+      "sha256": "ada2df66e7be14f36fd895d2f46003cb397a39d030c3ad5fcd7889a535070555"
+    },
+    {
+      "bytes": 7886,
+      "path": "floral-v268r3a-exact-bark-owner-fix-source/verify_recovered_native.py",
+      "sha256": "366f5c896aa0a9cfd5b52bd3838e61916f54e0489fbf33ffcdf335865964400b"
+    },
+    {
+      "bytes": 13415,
+      "path": "floral-v268r3a-exact-bark-owner-fix-source/guard_repaired_native_one_optic.py",
+      "sha256": "5b7107bb0008a21d523243a9fafecc2099969d0a9665cea8c591392cc28c75f6"
+    }
+  ],
+  "scope": "Actual R3 native author failure diagnosed and one node-tree animation ID source correction; new cold source, author/reopen and actual prior identical optical worker source bound, no native run or art claim."
+}

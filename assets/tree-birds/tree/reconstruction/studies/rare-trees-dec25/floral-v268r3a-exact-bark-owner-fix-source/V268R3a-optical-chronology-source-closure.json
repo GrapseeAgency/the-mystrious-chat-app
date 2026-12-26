@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "bytes": 4021,
+      "path": "floral-v268r3a-exact-bark-owner-fix-source/audit_seasonal_optic_plan.py",
+      "sha256": "936fd58edec4c803d685abcaf03c96141e6009e857c7e4b68bb296c984d4f1aa"
+    },
+    {
+      "bytes": 5971,
+      "path": "floral-v268r3a-exact-bark-owner-fix-source/actual-rhododendron-r3a-seasonal-optic-plan.json",
+      "sha256": "cadccfacae1e3afed9df68b9082f57af327903cca78171afdd43b34a80a0de26"
+    },
+    {
+      "bytes": 5961,
+      "path": "floral-v268r3a-exact-bark-owner-fix-source/actual-camellia-r3a-seasonal-optic-plan.json",
+      "sha256": "c5f0941bdfd4ade8d6275e30a1c29332e50dbaea20d7a02dcb626c5f7b17eca5"
+    }
+  ],
+  "scope": "Exact source action interpolation to choose botanical age/season ocular dates; no native or optical claim, actual author/reopen/image pending."
+}

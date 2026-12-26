@@ -1,0 +1,205 @@
+{
+  "actual_adult_evergreen_source_max_substantial_count": 2163,
+  "actual_adult_evergreen_source_min_substantial_count": 2163,
+  "actual_more_fully_open_source_peak_frame": 403,
+  "actual_nominal_peak_frame": 390,
+  "actual_selected_source_optic_stage_rows": [
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 0.0055899999999999405,
+        "evergreen": 0.021689999999999286,
+        "flower": 0.0055899999999999405,
+        "fruit": 0.0055899999999999405,
+        "pioneer": 0.015819999999999525,
+        "renewal": 0.009149999999999795
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 0,
+        "flower": 0,
+        "fruit": 0,
+        "fully_open_flower": 0,
+        "pioneer": 0,
+        "renewal": 0
+      },
+      "frame": 1
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 2.264871212605267,
+        "evergreen": 1.5623759259259256,
+        "flower": 0.0055899999999999405,
+        "fruit": 0.0055899999999999405,
+        "pioneer": 1.78491,
+        "renewal": 0.009149999999999795
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 1,
+        "flower": 0,
+        "fruit": 0,
+        "fully_open_flower": 0,
+        "pioneer": 3,
+        "renewal": 0
+      },
+      "frame": 85
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 3.850486650054113,
+        "evergreen": 4.4755755555555545,
+        "flower": 0.0055899999999999405,
+        "fruit": 0.0055899999999999405,
+        "pioneer": 4.696212222222221,
+        "renewal": 0.009149999999999795
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 4,
+        "flower": 0,
+        "fruit": 0,
+        "fully_open_flower": 0,
+        "pioneer": 5,
+        "renewal": 0
+      },
+      "frame": 115
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 7.791624767832627,
+        "evergreen": 9.687090778356623,
+        "flower": 0.0055899999999999405,
+        "fruit": 0.0055899999999999405,
+        "pioneer": 54.48695148148608,
+        "renewal": 0.009149999999999795
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 8,
+        "flower": 0,
+        "fruit": 0,
+        "fully_open_flower": 0,
+        "pioneer": 58,
+        "renewal": 0
+      },
+      "frame": 180
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 275.58863027382665,
+        "evergreen": 2163.000060000001,
+        "flower": 368.00974167184484,
+        "fruit": 0.0055899999999999405,
+        "pioneer": 9.085448345473464,
+        "renewal": 0.009149999999999795
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 387,
+        "evergreen": 2163,
+        "flower": 399,
+        "fruit": 0,
+        "fully_open_flower": 56,
+        "pioneer": 9,
+        "renewal": 0
+      },
+      "frame": 365
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 36.73971249471997,
+        "evergreen": 2163.000060000001,
+        "flower": 530.590214267809,
+        "fruit": 0.0055899999999999405,
+        "pioneer": 9.01573,
+        "renewal": 0.009149999999999795
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 44,
+        "evergreen": 2163,
+        "flower": 559,
+        "fruit": 0,
+        "fully_open_flower": 389,
+        "pioneer": 9,
+        "renewal": 0
+      },
+      "frame": 390
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 30.907536101680417,
+        "evergreen": 2163.000060000001,
+        "flower": 0.0055899999999999405,
+        "fruit": 157.30111222222342,
+        "pioneer": 2.662267998056365,
+        "renewal": 915.0
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 2163,
+        "flower": 0,
+        "fruit": 170,
+        "fully_open_flower": 0,
+        "pioneer": 3,
+        "renewal": 915
+      },
+      "frame": 533
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 422.8089994940249,
+        "evergreen": 2163.000060000001,
+        "flower": 108.37383753183315,
+        "fruit": 0.0055899999999999405,
+        "pioneer": 0.015819999999999525,
+        "renewal": 915.0
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 559,
+        "evergreen": 2163,
+        "flower": 99,
+        "fruit": 0,
+        "fully_open_flower": 0,
+        "pioneer": 0,
+        "renewal": 915
+      },
+      "frame": 648
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 0.0055899999999999405,
+        "evergreen": 2163.000060000001,
+        "flower": 542.2300000000077,
+        "fruit": 0.0055899999999999405,
+        "pioneer": 0.015819999999999525,
+        "renewal": 915.0
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 2163,
+        "flower": 559,
+        "fruit": 0,
+        "fully_open_flower": 559,
+        "pioneer": 0,
+        "renewal": 915
+      },
+      "frame": 720
+    }
+  ],
+  "fully_open_at_nominal_peak": 389,
+  "fully_open_at_source_max": 559,
+  "limitation": "Existing recovered fresh generator uses authored corolla unfolding geometry and smooth source organ scales; actual individual calyx, petal fall/seed release and whole-life optics require fresh native and artist review. Missing later native-only corrections not claimed.",
+  "maximum_one_frame_source_cohort_change_counts": {
+    "bud": 34,
+    "evergreen": 32,
+    "flower": 22,
+    "fruit": 170,
+    "fully_open_flower": 50,
+    "pioneer": 30,
+    "renewal": 56
+  },
+  "native_validated": false,
+  "render_validated": false,
+  "scope": "Actual ordinary source per-site action schedule interpolation for optics date planning; no actual native or visual outcome claimed.",
+  "source_manifest_sha256": "bb028c868f6f17fb2270277c25543248bfb1b5e8ce7d2760deafb838d7f8f1b2",
+  "species": "camellia-japonica"
+}

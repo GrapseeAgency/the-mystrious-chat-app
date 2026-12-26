@@ -1,0 +1,63 @@
+{
+  "native_binary_stock_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "outputs": [
+    {
+      "actual_local_independent_stock": {
+        "bytes": 79618,
+        "sha256": "4caf17892d5b9dcfe3979fa36dd1633b2cd25a87a80d4b8fbdc889cd75bb4480"
+      },
+      "actual_local_native": {
+        "bytes": 47682773,
+        "sha256": "62bebcdc3988ef9215a61cee71a8e957aa78c2773b5a387dfceebe9589238525"
+      },
+      "art_accepted": false,
+      "native_binary_remote_verified": false,
+      "species": "redbud",
+      "stage": "fresh C3.9 baseline"
+    },
+    {
+      "actual_local_independent_stock": {
+        "bytes": 59696,
+        "sha256": "b78c1834fde43b21c90f47c6a11555815843d640aca2b5f9f309790918e88aec"
+      },
+      "actual_local_native": {
+        "bytes": 66104590,
+        "sha256": "301333d72c2007ab9a43456747079544595c6339de641c0d7974c9611f031b41"
+      },
+      "art_accepted": false,
+      "native_binary_remote_verified": false,
+      "species": "copper-beech",
+      "stage": "fresh C2.9 baseline"
+    },
+    {
+      "actual_local_independent_stock": {
+        "bytes": 79626,
+        "sha256": "339520e3a21862636b2a3900d6dae5364e05f1ed8b6cdf419caba34bc4a6aff0"
+      },
+      "actual_local_native": {
+        "bytes": 47670405,
+        "sha256": "7c219d2734a7ee12db892e7da5e504f1c64f3a27c88ec85a4b101119eb6849c7"
+      },
+      "art_accepted": false,
+      "native_binary_remote_verified": false,
+      "species": "redbud",
+      "stage": "fresh exact older crest source derivative"
+    },
+    {
+      "actual_local_independent_stock": {
+        "bytes": 59705,
+        "sha256": "c5d62b24b04469610c0cbc89de018e609176e81680f9077ed6b3f8469b8266a4"
+      },
+      "actual_local_native": {
+        "bytes": 66080042,
+        "sha256": "f8f25cc315d52d6d2b84aa8716e4fafecf96e30ea4b581e738483e4079e357d8"
+      },
+      "art_accepted": false,
+      "native_binary_remote_verified": false,
+      "species": "copper-beech",
+      "stage": "fresh exact older aperture source derivative"
+    }
+  ],
+  "scope": "Fresh native outputs recreated after workspace reset; not original native file recovery or visual/production approval.",
+  "verified_reset_baseline_commit": "feec6fed69040ee585a6f072eb1e638821e55fb1"
+}

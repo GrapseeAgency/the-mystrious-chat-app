@@ -1,0 +1,205 @@
+{
+  "actual_adult_evergreen_source_max_substantial_count": 2974,
+  "actual_adult_evergreen_source_min_substantial_count": 2974,
+  "actual_more_fully_open_source_peak_frame": 416,
+  "actual_nominal_peak_frame": 407,
+  "actual_selected_source_optic_stage_rows": [
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 0.005239999999999955,
+        "evergreen": 0.029799999999998956,
+        "flower": 0.005239999999999955,
+        "fruit": 0.005239999999999955,
+        "pioneer": 0.016499999999999498,
+        "renewal": 0.012449999999999661
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 0,
+        "flower": 0,
+        "fruit": 0,
+        "fully_open_flower": 0,
+        "pioneer": 0,
+        "renewal": 0
+      },
+      "frame": 1
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 0.4454413172126033,
+        "evergreen": 1.4879640740741185,
+        "flower": 0.005239999999999955,
+        "fruit": 0.005239999999999955,
+        "pioneer": 1.136778148148148,
+        "renewal": 0.012449999999999661
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 1,
+        "flower": 0,
+        "fruit": 0,
+        "fully_open_flower": 0,
+        "pioneer": 1,
+        "renewal": 0
+      },
+      "frame": 85
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 0.7579395790634806,
+        "evergreen": 4.372529629629673,
+        "flower": 0.005239999999999955,
+        "fruit": 0.005239999999999955,
+        "pioneer": 4.504032962962961,
+        "renewal": 0.012449999999999661
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 4,
+        "flower": 0,
+        "fruit": 0,
+        "fully_open_flower": 0,
+        "pioneer": 5,
+        "renewal": 0
+      },
+      "frame": 115
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 1.5499740569193583,
+        "evergreen": 8.152819693286803,
+        "flower": 0.005239999999999955,
+        "fruit": 0.005239999999999955,
+        "pioneer": 20.687070370369767,
+        "renewal": 0.012449999999999661
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 8,
+        "flower": 0,
+        "fruit": 0,
+        "fully_open_flower": 0,
+        "pioneer": 20,
+        "renewal": 0
+      },
+      "frame": 180
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 348.32573145366956,
+        "evergreen": 2974.000060000001,
+        "flower": 114.68090360000079,
+        "fruit": 0.005239999999999955,
+        "pioneer": 9.086128345473464,
+        "renewal": 0.012449999999999661
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 480,
+        "evergreen": 2974,
+        "flower": 105,
+        "fruit": 0,
+        "fully_open_flower": 0,
+        "pioneer": 9,
+        "renewal": 0
+      },
+      "frame": 365
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 19.562162244897834,
+        "evergreen": 2974.000060000001,
+        "flower": 503.24281964346494,
+        "fruit": 0.005239999999999955,
+        "pioneer": 9.01641,
+        "renewal": 0.012449999999999661
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 2974,
+        "flower": 524,
+        "fruit": 0,
+        "fully_open_flower": 401,
+        "pioneer": 9,
+        "renewal": 0
+      },
+      "frame": 407
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 26.54364851413041,
+        "evergreen": 2974.000060000001,
+        "flower": 0.005239999999999955,
+        "fruit": 161.92710111111222,
+        "pioneer": 2.662947998056365,
+        "renewal": 1245.0
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 2974,
+        "flower": 0,
+        "fruit": 175,
+        "fully_open_flower": 0,
+        "pioneer": 3,
+        "renewal": 1245
+      },
+      "frame": 533
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 404.8601775293823,
+        "evergreen": 2974.000060000001,
+        "flower": 0.005239999999999955,
+        "fruit": 0.005239999999999955,
+        "pioneer": 0.016499999999999498,
+        "renewal": 1245.0
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 524,
+        "evergreen": 2974,
+        "flower": 0,
+        "fruit": 0,
+        "fully_open_flower": 0,
+        "pioneer": 0,
+        "renewal": 1245
+      },
+      "frame": 648
+    },
+    {
+      "actual_authored_source_scale_sums": {
+        "bud": 0.005239999999999955,
+        "evergreen": 2974.000060000001,
+        "flower": 508.28000000000685,
+        "fruit": 0.005239999999999955,
+        "pioneer": 0.016499999999999498,
+        "renewal": 1245.0
+      },
+      "actual_authored_source_visible_cohorts": {
+        "bud": 0,
+        "evergreen": 2974,
+        "flower": 524,
+        "fruit": 0,
+        "fully_open_flower": 524,
+        "pioneer": 0,
+        "renewal": 1245
+      },
+      "frame": 720
+    }
+  ],
+  "fully_open_at_nominal_peak": 401,
+  "fully_open_at_source_max": 524,
+  "limitation": "Existing recovered fresh generator uses authored corolla unfolding geometry and smooth source organ scales; actual individual calyx, petal fall/seed release and whole-life optics require fresh native and artist review. Missing later native-only corrections not claimed.",
+  "maximum_one_frame_source_cohort_change_counts": {
+    "bud": 30,
+    "evergreen": 44,
+    "flower": 24,
+    "fruit": 175,
+    "fully_open_flower": 59,
+    "pioneer": 35,
+    "renewal": 67
+  },
+  "native_validated": false,
+  "render_validated": false,
+  "scope": "Actual ordinary source per-site action schedule interpolation for optics date planning; no actual native or visual outcome claimed.",
+  "source_manifest_sha256": "bb028c868f6f17fb2270277c25543248bfb1b5e8ce7d2760deafb838d7f8f1b2",
+  "species": "rhododendron-arboreum"
+}

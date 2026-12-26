@@ -1,0 +1,645 @@
+{
+  "actualEvaluatedWoodRootAxisCount": 31,
+  "actualNativeFrame": 282,
+  "actualPrimaryAxes": [
+    "root/00",
+    "root/01",
+    "root/02",
+    "root/03",
+    "root/04",
+    "root/05"
+  ],
+  "actualRootContactMeasurementsAreNotArtAcceptance": true,
+  "actualSceneSHA256": "f8f25cc315d52d6d2b84aa8716e4fafecf96e30ea4b581e738483e4079e357d8",
+  "actualStockSHA256": "c5d62b24b04469610c0cbc89de018e609176e81680f9077ed6b3f8469b8266a4",
+  "actualTerminalPlacementIssues": [],
+  "actualTerrainRayCount": 39151,
+  "nativeRendered": false,
+  "processRssPeakKiB": 686088,
+  "rootAxes": [
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 4033,
+      "actualEvaluatedVertices": 860,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.2614162564277649,
+        0.18677842617034912
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.26154571771621704,
+        0.1876177042722702
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.2353043109178543,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        1049,
+        2984
+      ],
+      "axis": "root/00",
+      "class": "primary"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 4068,
+      "actualEvaluatedVertices": 860,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.21433018893003464,
+        0.18255479633808136
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2147459238767624,
+        0.18337802588939667
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.1822400689125061,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        1204,
+        2864
+      ],
+      "axis": "root/01",
+      "class": "primary"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 4058,
+      "actualEvaluatedVertices": 860,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.26091207563877106,
+        0.21242936700582504
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2611434757709503,
+        0.21358680725097656
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.23552444577217102,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        1167,
+        2891
+      ],
+      "axis": "root/02",
+      "class": "primary"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 4123,
+      "actualEvaluatedVertices": 860,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.3015166372060776,
+        0.18930096924304962
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.3016818165779114,
+        0.19695545732975006
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.28526514768600464,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        1313,
+        2810
+      ],
+      "axis": "root/03",
+      "class": "primary"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 4058,
+      "actualEvaluatedVertices": 860,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.2570294886827469,
+        0.21887463331222534
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2571835219860077,
+        0.2221183031797409
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.22421687841415405,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        1204,
+        2854
+      ],
+      "axis": "root/04",
+      "class": "primary"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 4033,
+      "actualEvaluatedVertices": 860,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.210580013692379,
+        0.18096838891506195
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2106896936893463,
+        0.18134483695030212
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.1820789873600006,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        1151,
+        2882
+      ],
+      "axis": "root/05",
+      "class": "primary"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1040,
+      "actualEvaluatedVertices": 224,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.21044614911079407,
+        0.08975749090313911
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.21048223972320557,
+        0.0921124592423439
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.20813632011413574,
+      "actualTerminalNearestEvaluatedMaxErrorM": 1.1920928955078125e-07,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        271,
+        769
+      ],
+      "axis": "c1-buried-root/00/00",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 553,
+      "actualEvaluatedVertices": 114,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.21591588854789734,
+        -0.03236321546137333
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.21593014895915985,
+        -0.03217647969722748
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.21507258713245392,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        553
+      ],
+      "axis": "c2-buried-feeder/00",
+      "class": "feeder"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1119,
+      "actualEvaluatedVertices": 228,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.2829306274652481,
+        -0.034581003710627556
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2829456627368927,
+        -0.0343598946928978
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.2806416153907776,
+      "actualTerminalNearestEvaluatedMaxErrorM": 1.1920928955078125e-07,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        1119
+      ],
+      "axis": "c1-buried-root/00/01",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1155,
+      "actualEvaluatedVertices": 236,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.2667871415615082,
+        -0.11276891455054283
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2667880356311798,
+        -0.11218149214982986
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.2644173502922058,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        1155
+      ],
+      "axis": "c1-buried-root/00/02",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1040,
+      "actualEvaluatedVertices": 224,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.24486449360847473,
+        0.041539208963513374
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.24487684667110443,
+        0.0457926020026207
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.24261361360549927,
+      "actualTerminalNearestEvaluatedMaxErrorM": 1.4901161193847656e-08,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        118,
+        922
+      ],
+      "axis": "c1-buried-root/01/00",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 553,
+      "actualEvaluatedVertices": 114,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.24562683701515198,
+        -0.05603264272212982
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.24565014243125916,
+        -0.0558258518576622
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.2447836697101593,
+      "actualTerminalNearestEvaluatedMaxErrorM": 2.9802322387695312e-08,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        553
+      ],
+      "axis": "c2-buried-feeder/01",
+      "class": "feeder"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1083,
+      "actualEvaluatedVertices": 220,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.26101936399936676,
+        -0.000923186307772994
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2610287368297577,
+        0.0022438005544245243
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.2587333023548126,
+      "actualTerminalNearestEvaluatedMaxErrorM": 7.450580596923828e-09,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        1083
+      ],
+      "axis": "c1-buried-root/01/01",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1155,
+      "actualEvaluatedVertices": 236,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.42991919815540314,
+        -0.13352300226688385
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.4299525022506714,
+        -0.12901876866817474
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.42782846093177795,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        1155
+      ],
+      "axis": "c1-buried-root/01/02",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1015,
+      "actualEvaluatedVertices": 224,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.22136526554822922,
+        0.11359256878495216
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2213757336139679,
+        0.11429255455732346
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.21916350722312927,
+      "actualTerminalNearestEvaluatedMaxErrorM": 5.960464477539063e-08,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        435,
+        580
+      ],
+      "axis": "c1-buried-root/02/00",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 571,
+      "actualEvaluatedVertices": 118,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.23987221717834473,
+        -0.03690961189568043
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.23988425731658936,
+        -0.03656051680445671
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.2390364408493042,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        571
+      ],
+      "axis": "c2-buried-feeder/02",
+      "class": "feeder"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1065,
+      "actualEvaluatedVertices": 224,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.24442575871944427,
+        -0.01628933008760214
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2444418966770172,
+        -0.016077827662229538
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.2421227991580963,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        1065
+      ],
+      "axis": "c1-buried-root/02/01",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1155,
+      "actualEvaluatedVertices": 236,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.35909779369831085,
+        -0.11915723234415054
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.3591103255748749,
+        -0.11754648387432098
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.35676807165145874,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        1155
+      ],
+      "axis": "c1-buried-root/02/02",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1040,
+      "actualEvaluatedVertices": 216,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.2857222408056259,
+        -0.0032603335566818714
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.28574174642562866,
+        -0.0017582112923264503
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.28344789147377014,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        1040
+      ],
+      "axis": "c1-buried-root/03/00",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 553,
+      "actualEvaluatedVertices": 114,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.2988845258951187,
+        -0.0951983667910099
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2988966703414917,
+        -0.09432736784219742
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.29804810881614685,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        553
+      ],
+      "axis": "c2-buried-feeder/03",
+      "class": "feeder"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1065,
+      "actualEvaluatedVertices": 224,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.22847043722867966,
+        0.026833695359528065
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.22851449251174927,
+        0.027553437277674675
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.2262871265411377,
+      "actualTerminalNearestEvaluatedMaxErrorM": 1.1920928955078125e-07,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        99,
+        966
+      ],
+      "axis": "c1-buried-root/03/01",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1137,
+      "actualEvaluatedVertices": 232,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.2802145481109619,
+        -0.17076373100280762
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.28022345900535583,
+        -0.1654999554157257
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.2778658866882324,
+      "actualTerminalNearestEvaluatedMaxErrorM": 1.4901161193847656e-08,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        1137
+      ],
+      "axis": "c1-buried-root/03/02",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1040,
+      "actualEvaluatedVertices": 224,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.3823827803134918,
+        0.06429866142570972
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.3824021518230438,
+        0.06614380329847336
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.3802541494369507,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        148,
+        892
+      ],
+      "axis": "c1-buried-root/04/00",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 553,
+      "actualEvaluatedVertices": 114,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.399004802107811,
+        -0.11440406739711761
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.3990327715873718,
+        -0.11387203633785248
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.39818575978279114,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        553
+      ],
+      "axis": "c2-buried-feeder/04",
+      "class": "feeder"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1065,
+      "actualEvaluatedVertices": 224,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.23008844256401062,
+        -0.02496960759162903
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2301037311553955,
+        -0.021390069276094437
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.22780239582061768,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        1065
+      ],
+      "axis": "c1-buried-root/04/01",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1155,
+      "actualEvaluatedVertices": 236,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.4640837609767914,
+        -0.1507456675171852
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.4640946388244629,
+        -0.14770224690437317
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.46187761425971985,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        1155
+      ],
+      "axis": "c1-buried-root/04/02",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1040,
+      "actualEvaluatedVertices": 224,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.3538207411766052,
+        0.05317361652851105
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.3538239300251007,
+        0.05530267953872681
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.3516181409358978,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        139,
+        901
+      ],
+      "axis": "c1-buried-root/05/00",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 553,
+      "actualEvaluatedVertices": 114,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.34937839210033417,
+        -0.10195285826921463
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.34939074516296387,
+        -0.10094896703958511
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.3485449254512787,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        553
+      ],
+      "axis": "c2-buried-feeder/05",
+      "class": "feeder"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1119,
+      "actualEvaluatedVertices": 228,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.2413070872426033,
+        0.03648330923169851
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.2413252741098404,
+        0.03967013955116272
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.23910054564476013,
+      "actualTerminalNearestEvaluatedMaxErrorM": 5.960464477539063e-08,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        140,
+        979
+      ],
+      "axis": "c1-buried-root/05/01",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 1155,
+      "actualEvaluatedVertices": 236,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.33241812884807587,
+        -0.12301740050315857
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.3324279487133026,
+        -0.11843715608119965
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.3301553428173065,
+      "actualTerminalNearestEvaluatedMaxErrorM": 0.0,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        0,
+        1155
+      ],
+      "axis": "c1-buried-root/05/02",
+      "class": "lateral"
+    },
+    {
+      "actualActualFaceInteriorAndMidEdgeGradeSamples": 422,
+      "actualEvaluatedVertices": 90,
+      "actualMinMaxFaceSampleGradeM": [
+        -0.6602134704589844,
+        0.01686061453074217
+      ],
+      "actualMinMaxVertexGradeM": [
+        -0.6602177619934082,
+        0.0172604750841856
+      ],
+      "actualTerminalEvaluatedHighestGradeM": -0.6593860983848572,
+      "actualTerminalNearestEvaluatedMaxErrorM": 5.820766091346741e-11,
+      "actualTerrainAboveBelowFaceSampleCounts": [
+        10,
+        412
+      ],
+      "axis": "c1-buried-sinker",
+      "class": "sinker"
+    }
+  ],
+  "sourceUnchanged": true,
+  "species": "copper-beech",
+  "visualAcceptance": false,
+  "wallSeconds": 24.282
+}
