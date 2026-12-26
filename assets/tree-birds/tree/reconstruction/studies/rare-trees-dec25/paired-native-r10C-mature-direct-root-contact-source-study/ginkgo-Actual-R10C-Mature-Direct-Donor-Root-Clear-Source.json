@@ -1,0 +1,47 @@
+{
+  "actual_R10C_proved_root_source_sha256": "ba73eb579d358e19367b6de5bd42206f4c0277c9c72b422900527b1ac1788c47",
+  "actual_each_native_actor_delta": [
+    {
+      "actual_min_conservative_root_clearance_m": 0.0006996959109567486,
+      "actual_native_released_rows": 21999,
+      "actual_new_strict_affected_rows": 84,
+      "bytes": 51625,
+      "file": "ginkgo-Actual-R10C-Mature-Actor0-Direct-Donor-Root-Contact-Delta.json",
+      "sha256": "7cbae11ccbb1e1ba9d33a249c9135d9bc6eff8d70894772b10842592241ed35d"
+    },
+    {
+      "actual_min_conservative_root_clearance_m": 0.001059721653017133,
+      "actual_native_released_rows": 21997,
+      "actual_new_strict_affected_rows": 93,
+      "bytes": 57147,
+      "file": "ginkgo-Actual-R10C-Mature-Actor1-Direct-Donor-Root-Contact-Delta.json",
+      "sha256": "edfb1fdb246c106d8f88e93367d592131f1d6fed85bdca2923edae0afb52953b"
+    },
+    {
+      "actual_min_conservative_root_clearance_m": 0.0011560770237091641,
+      "actual_native_released_rows": 22326,
+      "actual_new_strict_affected_rows": 94,
+      "bytes": 57649,
+      "file": "ginkgo-Actual-R10C-Mature-Actor2-Direct-Donor-Root-Contact-Delta.json",
+      "sha256": "9d9da6cb8406c34031f9c828e56fe311a0a21bee8038b35a3c481ca0cbd200db"
+    },
+    {
+      "actual_min_conservative_root_clearance_m": 0.002197686066071622,
+      "actual_native_released_rows": 11990,
+      "actual_new_strict_affected_rows": 55,
+      "bytes": 34208,
+      "file": "ginkgo-Actual-R10C-Mature-Actor3-Direct-Donor-Root-Contact-Delta.json",
+      "sha256": "12fb062ac64af74cf72037cb9a533681426714ee81ad4b6141664a8295cea8c0"
+    }
+  ],
+  "actual_native_current_stock_numpy": "2.2.4",
+  "actual_original_R10C_prior_ground_delta_source_sha256": "c3027d8430e25c6ae76bfa40985e355a8a71a6bc0adc80b36ab482e79a718676",
+  "actual_original_R9B_current_source_sha256": "e5f148749e4965b301138e363dc61b759d91033e8cd4eb98b0facd204c063b36",
+  "actual_original_R9B_current_stock_sha256": "9a8debe33ad0daae3cd3c5d1a4472377ca4b27db150b5730dc5210ab556f8821",
+  "actual_original_native_donor_source_sha256": "023c859ee210bab6eddae95c04ba7487eaecea3c7aba5f5eae3d6eecfad25b48",
+  "actual_same_original_native_mature_stable_release_rows": 78312,
+  "actual_strict_further_ground_delta_rows": 326,
+  "schema": "anuxeve.rare-tree.actual-current-R9B-proved-R10C-whole-mature-original-donor-direct-root-clear-v2.v1",
+  "scope": "Every original physical mature leaf row keeps exact R10C previous F32 seat when actual old/new adult root face full wind AABB and entire real donor lowest point are separated by explicit 0.1mm margin, full true soil donor triangle bound independently passed. Correct only measured remaining nearby seats. No new native run or in-flight collision/optical claim.",
+  "species": "ginkgo"
+}

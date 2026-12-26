@@ -1,0 +1,2644 @@
+{
+  "actualHeldOriginalAllAgeProofSHA256": "b2610bbc4b6063b29e55c865ce8b3cda08de76663f2a474ce575161250802f75",
+  "actualSourceKeyWitnesses": [
+    {
+      "actualCandidateWholeWoodSHA256": "299726f8db4324d3778ad64f3da9ce0869540d0b54eafc46a672e660dedaf1e8",
+      "actualNewUnintendedRestPairOwners": [],
+      "actualNewUnintendedWindPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11471,
+            "vertexIDs": [
+              63,
+              31,
+              30
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ]
+            ],
+            "triangle": 426917,
+            "vertexIDs": [
+              212655,
+              212651,
+              212650
+            ]
+          }
+        ]
+      ],
+      "actualRestPairCountOldNewNewUnintended": [
+        5532,
+        31,
+        30,
+        0
+      ],
+      "actualSameBodySourceCandidateParameters": [
+        0.025,
+        0.5,
+        0.15
+      ],
+      "actualWindPairCountOldNewNewUnintended": [
+        5536,
+        30,
+        30,
+        1
+      ],
+      "frame": 169
+    },
+    {
+      "actualCandidateWholeWoodSHA256": "765e2af722a42fdc1a037a7e06c7c284c7bb1a17ffb887192637e9b4874b8cf4",
+      "actualNewUnintendedRestPairOwners": [],
+      "actualNewUnintendedWindPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11471,
+            "vertexIDs": [
+              63,
+              31,
+              30
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ]
+            ],
+            "triangle": 426917,
+            "vertexIDs": [
+              212655,
+              212651,
+              212650
+            ]
+          }
+        ]
+      ],
+      "actualRestPairCountOldNewNewUnintended": [
+        5283,
+        31,
+        30,
+        0
+      ],
+      "actualSameBodySourceCandidateParameters": [
+        0.012,
+        0.5,
+        0.15
+      ],
+      "actualWindPairCountOldNewNewUnintended": [
+        5293,
+        30,
+        30,
+        1
+      ],
+      "frame": 169
+    },
+    {
+      "actualCandidateWholeWoodSHA256": "d338b84e870bbb5337e944cf946cad3df0583c9589edd8de36cf3f4e3c4acae2",
+      "actualNewUnintendedRestPairOwners": [],
+      "actualNewUnintendedWindPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11471,
+            "vertexIDs": [
+              63,
+              31,
+              30
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ]
+            ],
+            "triangle": 426917,
+            "vertexIDs": [
+              212655,
+              212651,
+              212650
+            ]
+          }
+        ]
+      ],
+      "actualRestPairCountOldNewNewUnintended": [
+        5619,
+        31,
+        30,
+        0
+      ],
+      "actualSameBodySourceCandidateParameters": [
+        0.025,
+        0.8,
+        0.4
+      ],
+      "actualWindPairCountOldNewNewUnintended": [
+        5623,
+        30,
+        30,
+        1
+      ],
+      "frame": 169
+    },
+    {
+      "actualCandidateWholeWoodSHA256": "f48016919a006fae31b3eb77fa166aec0b69fdc54166146fc8f87e29639d7692",
+      "actualNewUnintendedRestPairOwners": [],
+      "actualNewUnintendedWindPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11471,
+            "vertexIDs": [
+              63,
+              31,
+              30
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ]
+            ],
+            "triangle": 426917,
+            "vertexIDs": [
+              212655,
+              212651,
+              212650
+            ]
+          }
+        ]
+      ],
+      "actualRestPairCountOldNewNewUnintended": [
+        5365,
+        31,
+        30,
+        0
+      ],
+      "actualSameBodySourceCandidateParameters": [
+        0.012,
+        0.8,
+        0.4
+      ],
+      "actualWindPairCountOldNewNewUnintended": [
+        5375,
+        30,
+        30,
+        1
+      ],
+      "frame": 169
+    },
+    {
+      "actualCandidateWholeWoodSHA256": "bfd6c2a8466b07c2e9036f672a3f8954765f83ced9ea8264cb64fb80619abbb7",
+      "actualNewUnintendedRestPairOwners": [],
+      "actualNewUnintendedWindPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11471,
+            "vertexIDs": [
+              63,
+              31,
+              30
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ]
+            ],
+            "triangle": 426917,
+            "vertexIDs": [
+              212655,
+              212651,
+              212650
+            ]
+          }
+        ]
+      ],
+      "actualRestPairCountOldNewNewUnintended": [
+        5578,
+        31,
+        30,
+        0
+      ],
+      "actualSameBodySourceCandidateParameters": [
+        0.025,
+        0.65,
+        0.25
+      ],
+      "actualWindPairCountOldNewNewUnintended": [
+        5582,
+        30,
+        30,
+        1
+      ],
+      "frame": 169
+    },
+    {
+      "actualCandidateWholeWoodSHA256": "f0f83d6d37f3fe45d79b47b7492e809a6a98d38aeee95786222941d5c934b7c5",
+      "actualNewUnintendedRestPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11468,
+            "vertexIDs": [
+              63,
+              34,
+              33
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                1
+              ]
+            ],
+            "triangle": 426754,
+            "vertexIDs": [
+              212646,
+              212647,
+              212657
+            ]
+          }
+        ]
+      ],
+      "actualNewUnintendedWindPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11468,
+            "vertexIDs": [
+              63,
+              34,
+              33
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                1
+              ]
+            ],
+            "triangle": 426754,
+            "vertexIDs": [
+              212646,
+              212647,
+              212657
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11471,
+            "vertexIDs": [
+              63,
+              31,
+              30
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ]
+            ],
+            "triangle": 426917,
+            "vertexIDs": [
+              212655,
+              212651,
+              212650
+            ]
+          }
+        ]
+      ],
+      "actualRestPairCountOldNewNewUnintended": [
+        19202,
+        31,
+        28,
+        1
+      ],
+      "actualSameBodySourceCandidateParameters": [
+        0.025,
+        0.5,
+        0.15
+      ],
+      "actualWindPairCountOldNewNewUnintended": [
+        19290,
+        30,
+        28,
+        2
+      ],
+      "frame": 254
+    },
+    {
+      "actualCandidateWholeWoodSHA256": "a525b93752c508433793b654995be90f413ed59bc3ed8285431e5cbff31168b5",
+      "actualNewUnintendedRestPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11468,
+            "vertexIDs": [
+              63,
+              34,
+              33
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                1
+              ]
+            ],
+            "triangle": 426754,
+            "vertexIDs": [
+              212646,
+              212647,
+              212657
+            ]
+          }
+        ]
+      ],
+      "actualNewUnintendedWindPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11468,
+            "vertexIDs": [
+              63,
+              34,
+              33
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                1
+              ]
+            ],
+            "triangle": 426754,
+            "vertexIDs": [
+              212646,
+              212647,
+              212657
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11471,
+            "vertexIDs": [
+              63,
+              31,
+              30
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ]
+            ],
+            "triangle": 426917,
+            "vertexIDs": [
+              212655,
+              212651,
+              212650
+            ]
+          }
+        ]
+      ],
+      "actualRestPairCountOldNewNewUnintended": [
+        15482,
+        31,
+        28,
+        1
+      ],
+      "actualSameBodySourceCandidateParameters": [
+        0.012,
+        0.5,
+        0.15
+      ],
+      "actualWindPairCountOldNewNewUnintended": [
+        15535,
+        30,
+        28,
+        2
+      ],
+      "frame": 254
+    },
+    {
+      "actualCandidateWholeWoodSHA256": "6413004cb20ea7b4981ced0a99fe58358a494d500c13d9b697ed53c82b68f11d",
+      "actualNewUnintendedRestPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11468,
+            "vertexIDs": [
+              63,
+              34,
+              33
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                1
+              ]
+            ],
+            "triangle": 426754,
+            "vertexIDs": [
+              212646,
+              212647,
+              212657
+            ]
+          }
+        ]
+      ],
+      "actualNewUnintendedWindPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11468,
+            "vertexIDs": [
+              63,
+              34,
+              33
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                1
+              ]
+            ],
+            "triangle": 426754,
+            "vertexIDs": [
+              212646,
+              212647,
+              212657
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11471,
+            "vertexIDs": [
+              63,
+              31,
+              30
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ]
+            ],
+            "triangle": 426917,
+            "vertexIDs": [
+              212655,
+              212651,
+              212650
+            ]
+          }
+        ]
+      ],
+      "actualRestPairCountOldNewNewUnintended": [
+        19681,
+        31,
+        26,
+        1
+      ],
+      "actualSameBodySourceCandidateParameters": [
+        0.025,
+        0.8,
+        0.4
+      ],
+      "actualWindPairCountOldNewNewUnintended": [
+        19773,
+        30,
+        26,
+        2
+      ],
+      "frame": 254
+    },
+    {
+      "actualCandidateWholeWoodSHA256": "82594b708c5a9c7b8e2730d54625009c23d1ac6917775b2405d90146df8ee8d4",
+      "actualNewUnintendedRestPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11468,
+            "vertexIDs": [
+              63,
+              34,
+              33
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                1
+              ]
+            ],
+            "triangle": 426754,
+            "vertexIDs": [
+              212646,
+              212647,
+              212657
+            ]
+          }
+        ]
+      ],
+      "actualNewUnintendedWindPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11468,
+            "vertexIDs": [
+              63,
+              34,
+              33
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                1
+              ]
+            ],
+            "triangle": 426754,
+            "vertexIDs": [
+              212646,
+              212647,
+              212657
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11471,
+            "vertexIDs": [
+              63,
+              31,
+              30
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ]
+            ],
+            "triangle": 426917,
+            "vertexIDs": [
+              212655,
+              212651,
+              212650
+            ]
+          }
+        ]
+      ],
+      "actualRestPairCountOldNewNewUnintended": [
+        15867,
+        31,
+        28,
+        1
+      ],
+      "actualSameBodySourceCandidateParameters": [
+        0.012,
+        0.8,
+        0.4
+      ],
+      "actualWindPairCountOldNewNewUnintended": [
+        15919,
+        30,
+        28,
+        2
+      ],
+      "frame": 254
+    },
+    {
+      "actualCandidateWholeWoodSHA256": "e33e6c0c6f2e8c4cae716992070055a9c76ad55d28b94df6b9289681130abf4f",
+      "actualNewUnintendedRestPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 250,
+            "vertexIDs": [
+              293,
+              294,
+              358
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21950,
+            "vertexIDs": [
+              212974,
+              212975,
+              212997
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 250,
+            "vertexIDs": [
+              293,
+              294,
+              358
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21951,
+            "vertexIDs": [
+              212974,
+              212997,
+              212996
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 252,
+            "vertexIDs": [
+              294,
+              295,
+              359
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21946,
+            "vertexIDs": [
+              212972,
+              212973,
+              212995
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 252,
+            "vertexIDs": [
+              294,
+              295,
+              359
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21948,
+            "vertexIDs": [
+              212973,
+              212974,
+              212996
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 253,
+            "vertexIDs": [
+              294,
+              359,
+              358
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21948,
+            "vertexIDs": [
+              212973,
+              212974,
+              212996
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 253,
+            "vertexIDs": [
+              294,
+              359,
+              358
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21951,
+            "vertexIDs": [
+              212974,
+              212997,
+              212996
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 254,
+            "vertexIDs": [
+              295,
+              296,
+              360
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21944,
+            "vertexIDs": [
+              212971,
+              212972,
+              212994
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 254,
+            "vertexIDs": [
+              295,
+              296,
+              360
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21946,
+            "vertexIDs": [
+              212972,
+              212973,
+              212995
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 254,
+            "vertexIDs": [
+              295,
+              296,
+              360
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21947,
+            "vertexIDs": [
+              212972,
+              212995,
+              212994
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 255,
+            "vertexIDs": [
+              295,
+              360,
+              359
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21946,
+            "vertexIDs": [
+              212972,
+              212973,
+              212995
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 256,
+            "vertexIDs": [
+              296,
+              297,
+              361
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21942,
+            "vertexIDs": [
+              212970,
+              212971,
+              212993
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 256,
+            "vertexIDs": [
+              296,
+              297,
+              361
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21944,
+            "vertexIDs": [
+              212971,
+              212972,
+              212994
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 256,
+            "vertexIDs": [
+              296,
+              297,
+              361
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21945,
+            "vertexIDs": [
+              212971,
+              212994,
+              212993
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 257,
+            "vertexIDs": [
+              296,
+              361,
+              360
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21944,
+            "vertexIDs": [
+              212971,
+              212972,
+              212994
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 258,
+            "vertexIDs": [
+              297,
+              298,
+              362
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21942,
+            "vertexIDs": [
+              212970,
+              212971,
+              212993
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 259,
+            "vertexIDs": [
+              297,
+              362,
+              361
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21942,
+            "vertexIDs": [
+              212970,
+              212971,
+              212993
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11468,
+            "vertexIDs": [
+              63,
+              34,
+              33
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                1
+              ]
+            ],
+            "triangle": 426754,
+            "vertexIDs": [
+              212646,
+              212647,
+              212657
+            ]
+          }
+        ]
+      ],
+      "actualNewUnintendedWindPairOwners": [
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 250,
+            "vertexIDs": [
+              293,
+              294,
+              358
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21950,
+            "vertexIDs": [
+              212974,
+              212975,
+              212997
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 250,
+            "vertexIDs": [
+              293,
+              294,
+              358
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21951,
+            "vertexIDs": [
+              212974,
+              212997,
+              212996
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 252,
+            "vertexIDs": [
+              294,
+              295,
+              359
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21946,
+            "vertexIDs": [
+              212972,
+              212973,
+              212995
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 252,
+            "vertexIDs": [
+              294,
+              295,
+              359
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21948,
+            "vertexIDs": [
+              212973,
+              212974,
+              212996
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 253,
+            "vertexIDs": [
+              294,
+              359,
+              358
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21948,
+            "vertexIDs": [
+              212973,
+              212974,
+              212996
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 253,
+            "vertexIDs": [
+              294,
+              359,
+              358
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21951,
+            "vertexIDs": [
+              212974,
+              212997,
+              212996
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 254,
+            "vertexIDs": [
+              295,
+              296,
+              360
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21944,
+            "vertexIDs": [
+              212971,
+              212972,
+              212994
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 254,
+            "vertexIDs": [
+              295,
+              296,
+              360
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21946,
+            "vertexIDs": [
+              212972,
+              212973,
+              212995
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 254,
+            "vertexIDs": [
+              295,
+              296,
+              360
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21947,
+            "vertexIDs": [
+              212972,
+              212995,
+              212994
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 255,
+            "vertexIDs": [
+              295,
+              360,
+              359
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21946,
+            "vertexIDs": [
+              212972,
+              212973,
+              212995
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 256,
+            "vertexIDs": [
+              296,
+              297,
+              361
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21942,
+            "vertexIDs": [
+              212970,
+              212971,
+              212993
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 256,
+            "vertexIDs": [
+              296,
+              297,
+              361
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21944,
+            "vertexIDs": [
+              212971,
+              212972,
+              212994
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 256,
+            "vertexIDs": [
+              296,
+              297,
+              361
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21945,
+            "vertexIDs": [
+              212971,
+              212994,
+              212993
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 257,
+            "vertexIDs": [
+              296,
+              361,
+              360
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21944,
+            "vertexIDs": [
+              212971,
+              212972,
+              212994
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 258,
+            "vertexIDs": [
+              297,
+              298,
+              362
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21942,
+            "vertexIDs": [
+              212970,
+              212971,
+              212993
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                4
+              ],
+              [
+                "stem",
+                5
+              ],
+              [
+                "stem",
+                5
+              ]
+            ],
+            "triangle": 259,
+            "vertexIDs": [
+              297,
+              362,
+              361
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 first",
+                -1
+              ],
+              [
+                "root/05 second",
+                -1
+              ]
+            ],
+            "triangle": 21942,
+            "vertexIDs": [
+              212970,
+              212971,
+              212993
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11468,
+            "vertexIDs": [
+              63,
+              34,
+              33
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                1
+              ]
+            ],
+            "triangle": 426754,
+            "vertexIDs": [
+              212646,
+              212647,
+              212657
+            ]
+          }
+        ],
+        [
+          {
+            "sourceRows": [
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ],
+              [
+                "stem",
+                0
+              ]
+            ],
+            "triangle": 11471,
+            "vertexIDs": [
+              63,
+              31,
+              30
+            ]
+          },
+          {
+            "sourceRows": [
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ],
+              [
+                "c1-buried-sinker",
+                0
+              ]
+            ],
+            "triangle": 426917,
+            "vertexIDs": [
+              212655,
+              212651,
+              212650
+            ]
+          }
+        ]
+      ],
+      "actualRestPairCountOldNewNewUnintended": [
+        19390,
+        31,
+        42,
+        17
+      ],
+      "actualSameBodySourceCandidateParameters": [
+        0.025,
+        0.65,
+        0.25
+      ],
+      "actualWindPairCountOldNewNewUnintended": [
+        19476,
+        30,
+        42,
+        18
+      ],
+      "frame": 254
+    }
+  ],
+  "kind": "Exact source pair owner and existing physically plausible family correction on two failed original age keys only; not whole lifecycle acceptance",
+  "nativeStarted": false
+}

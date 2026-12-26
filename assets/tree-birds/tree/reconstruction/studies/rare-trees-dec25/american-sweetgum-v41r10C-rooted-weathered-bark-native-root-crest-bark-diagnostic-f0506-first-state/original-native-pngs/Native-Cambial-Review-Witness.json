@@ -1,0 +1,91 @@
+{
+  "actual_current_packed_atlas_sha256": "ced8118ee2d146364fc33e30cf2f1c2f7b082d36f235b606bbad702de0e6063e",
+  "actual_current_root_crest_gate_sha256": "9af05405dc53a71722024d3dc9583d0fb921b85b7fea588b6ddcc9ac48de8c5c",
+  "actual_f506_material_age_drivers": {
+    "0": {
+      "actual_native_driver_age": 1.0,
+      "actual_scene_age": 1.0
+    },
+    "1": {
+      "actual_native_driver_age": 1.0,
+      "actual_scene_age": 1.0
+    }
+  },
+  "actual_native_author_sha256": "d15dddd59c9962b765bfe06824d7b0375e6c6e0cf449bb6b5ffd786aae72531c",
+  "actual_native_source_projection": {
+    "inside_fraction": 1.0,
+    "samples": 34,
+    "uv_max": [
+      0.6316982014185347,
+      0.6491217269827226
+    ],
+    "uv_min": [
+      0.36960047920604866,
+      0.2754392524785104
+    ]
+  },
+  "actual_native_stock_sha256": "5e9647b7db65a88662625bdeae2876273a6262f85dac2adc8e21a5e1b7113664",
+  "actual_previous_R8L_geometry_png_sha256": "5c75aeb7dd488ac5c2421808a5b430247f345b0d847e67a10dd05c995dcdfb04",
+  "actual_previous_R8L_geometry_receipt_sha256": "4edd568f48c8eea41c16b88a66b2805a00c8e254e316d94f4d60e81306aaebf8",
+  "actual_previous_R9B_bark_png_sha256": "0106dd5fb4ec07c25692eddb73228b8be98d7916714948ce62a2a65098672215",
+  "actual_previous_R9B_bark_receipt_sha256": "433acc2af1c1166a3820f88fb3c368884e8cd1a6aeed6305f9599cd77c33595a",
+  "camera": {
+    "lens_mm": 40.0,
+    "location": [
+      3.144078493118286,
+      -1.1564041376113892,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1698741912841797,
+      -2.2422696588364488e-08,
+      1.2183494567871094
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "crop": {
+    "actual_native_target_margins_pixels": [
+      9.853168030245342,
+      12.024897268997336,
+      13.855781310565362,
+      9.64967578484601
+    ],
+    "integer_bottom_origin_exclusive": [
+      274,
+      129,
+      499,
+      342
+    ],
+    "original_full_ray_lattice": [
+      768,
+      512
+    ],
+    "original_physical_root_axis": 1,
+    "physical_target_original_trunk_band_m": [
+      0.3,
+      0.49
+    ],
+    "real_physical_lateral_parent_axis": 5
+  },
+  "denoiser": "OPENIMAGEDENOISE",
+  "edition": "native-v4.1r10C-rooted-weathered-bark-convergence",
+  "frame": 506,
+  "growth_age": 1.0,
+  "height": 213,
+  "previous_reference_samples": 8,
+  "raw_png": {
+    "bytes": 63794,
+    "file": "Cambial-sweetgum-R10C-root-crest-bark-diagnostic-f0506.png",
+    "sha256": "932182314fb7e69d89ff9a3a08d824c71af61fedeeddb04af26b898dc7551044"
+  },
+  "samples": 16,
+  "schema": "anuxeve.rare-tree.r10C-native-root-crest-weathered-bark-original-rays.v1",
+  "scope": "Same original f506 physical lens and full-raster integer rays; targeted actual changed original root cap and real lateral root with lower weathered bark trunk. New16spp vs old broad8spp and previous different bark16spp crop; different OIDN border context. No whole root/crown or full film art claim.",
+  "season_clock": 2.5300071239471436,
+  "shot": "R10C-root-crest-bark-diagnostic",
+  "source_config_sha256": "f41a672792b3a4da8f25313985937022571f444e63ce1d9d3c3078b54ccdc85f",
+  "source_sha256": "56137b8af1a4587d4fd2ce17edf62886e1aa7536b9fa86bd5782dd37185b3520",
+  "source_unchanged": true,
+  "species": "sweetgum",
+  "width": 225
+}

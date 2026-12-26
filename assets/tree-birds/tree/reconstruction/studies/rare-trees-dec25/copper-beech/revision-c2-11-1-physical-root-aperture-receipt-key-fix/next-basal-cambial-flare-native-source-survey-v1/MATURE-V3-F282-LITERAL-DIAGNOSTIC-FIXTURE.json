@@ -1,0 +1,27 @@
+{
+  "actualAllOtherOriginalSourceRowsExact": 219856,
+  "actualCSVFileName": "ACTUAL-MATURE-V3-F282-BASAL-LITERAL-SOURCE-AND-WIND-FIXTURE.csv",
+  "actualCSVSHA256": "9e595b77b1b731785b7bd2bce0bced63dc85f146f05eb68b30bbb2fdd764f9f9",
+  "actualExactHeldAllAgeProofSHA256": "b2610bbc4b6063b29e55c865ce8b3cda08de76663f2a474ce575161250802f75",
+  "actualNewCandidateScopeSHA256": "5348519ec535aab1ad38513d38a294201f5c2af7474fa1bfa9b471653307bcc5",
+  "actualNewDeformedScopeSHA256": "6abd25eae7332ef1feacbf429e7418f12c8a58d944949094749c2f1b775dae33",
+  "actualOldDeformedScopeSHA256": "677e9b6cee3eb79d1f0a60097b441b217e86a700d66d1a776b67709d5a268437",
+  "actualOldOriginalScopeSHA256": "752298e700daf8e86fa511a4ff8e57ac47f3b90d1135ebcfbe3064a1bd373647",
+  "actualOriginalF282ShapeKeyCount": 221272,
+  "actualOriginalF282WholeKeySHA256": "c4845e79d6b52723f16cc73efc8a2d06e22eb69e2e29bb6716ca329ef1b4fb35",
+  "actualPriorStockSHA256": "805c01e25c8a17da93d575481586f6f4d3cc2dc6953e486217d7dd52579f1338",
+  "actualScopeRows": 1416,
+  "actualSourceApertureAtF282": {
+    "actualBodyRootFlareWeight": 1.0,
+    "actualPhysicalBasalRadiusRelativeToMature": 1.0,
+    "actualRadialRibM": 0.025,
+    "actualUpperApertureSourceHeightM": 0.21
+  },
+  "actualTemporaryMatureCandidateF282WholeKeySHA256": "580d17daf8ca6d79e9a09b314b522f1d6aa274ba21025d97cc21ea00b0c9976a",
+  "actualWholeLifeHeldOtherSourceFrames": [
+    169,
+    254
+  ],
+  "kind": "Exact one mature f282 native geometry diagnostic, explicitly not accepted across whole lifecycle",
+  "nativeStarted": false
+}

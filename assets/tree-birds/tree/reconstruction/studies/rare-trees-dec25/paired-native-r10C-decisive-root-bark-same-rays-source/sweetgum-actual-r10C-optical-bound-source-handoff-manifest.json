@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "bytes": 6771,
+      "path": "plan_actual_r10C_same_ray_crest_bark.py",
+      "sha256": "b8d1e8ea0f0aa2a4689e92d32d90b26f95e72e6da7416f0e79fb9d76cc35d235"
+    },
+    {
+      "bytes": 3887,
+      "path": "ginkgo-R10C-Decisive-Root-Crest-Bark-Original-Ray-Plan.json",
+      "sha256": "4348a8345c2c697eeb6b8e9c2e6cdba8a405ce14d0b2484cbf7d7574852d6c0a"
+    },
+    {
+      "bytes": 3597,
+      "path": "sweetgum-R10C-Decisive-Root-Crest-Bark-Original-Ray-Plan.json",
+      "sha256": "e451d46e1ac1e14b6dc7798a7188ac57f8118950a867faea53913a6aa984ab4e"
+    },
+    {
+      "bytes": 11234,
+      "path": "r10C_native_root_crest_bark_guard.py",
+      "sha256": "0124d378c98ed9984fb129f0568a89902abf45b7d680b338dcdb74be98531e8b"
+    },
+    {
+      "bytes": 9856,
+      "path": "r10C_native_root_crest_bark_renderer.py",
+      "sha256": "f3ca8816f257ca2437379d94ac5f78cc3b8754ac7b648485e5e1fe29257f5cd8"
+    },
+    {
+      "bytes": 4679,
+      "path": "bind_actual_r10C_decisive_optic.py",
+      "sha256": "64569aac4d693c70b28e5bbef9266d6f4a2a17236e70a0154a4525667cec0fe0"
+    },
+    {
+      "bytes": 3065,
+      "path": "r10C_actual_native_neutral_identity.py",
+      "sha256": "82ff5facb0ce18f3f4f76f9235255616c4bc9f59ac87fbdef02ed88cef69295a"
+    },
+    {
+      "bytes": 1140,
+      "path": "sweetgum-Actual-R10C-Native-Local-Neutral-Proof.json",
+      "sha256": "978e38b1d0a75609ec4e5819a7590621229e79e5a4d0d27448882ff083f4d3ba"
+    },
+    {
+      "bytes": 4877,
+      "path": "sweetgum-actual-R10C-root-crest-bark-config.json",
+      "sha256": "f41a672792b3a4da8f25313985937022571f444e63ce1d9d3c3078b54ccdc85f"
+    },
+    {
+      "bytes": 686,
+      "path": "root-run-sweetgum-r10C-root-crest-weathered-bark-local.sh",
+      "sha256": "a4850fdfc743379f17e2c24771c63968c138a24ac937a821d9737f1970394eb5"
+    }
+  ],
+  "schema": "anuxeve.rare-tree.exact-readable-source-handoff.v1",
+  "scope": "Exact S R10C real native stock and neutral local source, old R8L and R9B native old pixel pin, new meaningful actual physically changed root-crest and layered-bark original ray targeted source plan for both. S bound actual native guard; G source plan only until independent stock. No worker-native execution, opaque asset or pixel claim."
+}

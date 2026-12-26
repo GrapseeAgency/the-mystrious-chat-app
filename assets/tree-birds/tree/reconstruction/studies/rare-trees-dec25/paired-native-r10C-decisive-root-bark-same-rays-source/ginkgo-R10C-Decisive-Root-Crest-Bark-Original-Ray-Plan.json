@@ -1,0 +1,198 @@
+{
+  "actual_R10C_source_gate_sha256": "ba73eb579d358e19367b6de5bd42206f4c0277c9c72b422900527b1ac1788c47",
+  "actual_R8L_old_source_key_sha256": "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1",
+  "actual_direct_lateral_root_target": {
+    "axis": 3,
+    "exposed_changed_target_ids": [
+      529970,
+      529971,
+      529976,
+      529977
+    ],
+    "kind": "new_direct_side",
+    "mean_physical_depth_m": 3.9365907516722336,
+    "projected_old_and_new_max_px": [
+      465.0705849118219,
+      269.59869608419064
+    ],
+    "projected_old_and_new_min_px": [
+      450.7758253374694,
+      265.14609466772686
+    ],
+    "visible_candidate_target_ids": [
+      529970,
+      529971,
+      529976,
+      529977
+    ]
+  },
+  "actual_old_bark_band_plan_sha256": "c07f3f4b98c7f0ae65e920bdcd6024c33bd38a6b7b96e7e98643f971fe71a9ce",
+  "actual_original_lower_trunk_target": {
+    "height_m": [
+      0.34,
+      0.52
+    ],
+    "old_and_new_max_px": [
+      469.19771215521257,
+      337.5169080118278
+    ],
+    "old_and_new_min_px": [
+      290.1690636229759,
+      258.03520542624904
+    ],
+    "target_ids": [
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      201,
+      202,
+      203
+    ]
+  },
+  "actual_original_root_target": {
+    "axis": 7,
+    "exposed_changed_target_ids": [
+      4661,
+      4662,
+      4663,
+      4664,
+      4665,
+      4666,
+      4667,
+      4676,
+      4677,
+      4678,
+      4679,
+      4691,
+      4692
+    ],
+    "kind": "original",
+    "mean_physical_depth_m": 2.8235032824512425,
+    "projected_old_and_new_max_px": [
+      376.4160375559505,
+      134.76480887489538
+    ],
+    "projected_old_and_new_min_px": [
+      319.9632478145456,
+      97.49400457244789
+    ],
+    "visible_candidate_target_ids": [
+      4661,
+      4662,
+      4663,
+      4664,
+      4665,
+      4666,
+      4667,
+      4676,
+      4677,
+      4678,
+      4679,
+      4691,
+      4692
+    ]
+  },
+  "actual_previous_broad_native_receipt_sha256": "c21e77aa79f19d677517336e43750229693e5447e4d3df51319c96bf7a566a66",
+  "actual_proved_R10C_new_source_key_sha256": "51cd666c0133bff9765aa6f74dea0b42fff4c57b079e63da05a9e59244e85404",
+  "native_target_margin_px": 9,
+  "native_target_vertex_ids": [
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    201,
+    202,
+    203,
+    4661,
+    4662,
+    4663,
+    4664,
+    4665,
+    4666,
+    4667,
+    4676,
+    4677,
+    4678,
+    4679,
+    4691,
+    4692,
+    529970,
+    529971,
+    529976,
+    529977
+  ],
+  "new_roi_integer_bottom_origin_exclusive": [
+    281,
+    88,
+    479,
+    347
+  ],
+  "new_roi_pixels": [
+    198,
+    259
+  ],
+  "old_broad_root_geometry_crop": [
+    171,
+    79,
+    551,
+    442
+  ],
+  "old_full_integer_ray_lattice": [
+    768,
+    512
+  ],
+  "old_native_camera": {
+    "lens_mm": 42.0,
+    "location": [
+      2.293846607208252,
+      -2.0101661682128906,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1350672245025635,
+      4.201550396487619e-08,
+      0.851213812828064
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "sample_ray_proxy_fraction_of_earlier_8spp_broad_native": 0.7435406698564593,
+  "samples": 16,
+  "scope": "Same physical f506 original lens and existing original pixel-ray lattice; new target crop includes an actual front original changing cap, independent changing lateral root body and lower trunk bark. Potential exposed source vertices, no inferred raster occlusion. Sixteen samples, bounded work proxy; OIDN border context differs and old broad source8spp. No new native capture or art signoff."
+}

@@ -1,0 +1,28 @@
+{
+  "bytes": 19295,
+  "fileCount": 5,
+  "files": {
+    "actual-stock-original-inventory-diagnostic-v1/ACTUAL-RAW-INDEPENDENT-OLD-SOURCE-ARRAY-READBACK.json": {
+      "bytes": 1538,
+      "sha256": "16d97a048ed955becbba3b6e936ce52d22f114b5c4fa8d6838f9ff480458ddfc"
+    },
+    "actual-stock-original-inventory-diagnostic-v1/DIAGNOSTIC-INPUT-PINS.json": {
+      "bytes": 1309,
+      "sha256": "1d813c7eb5b94f13d56aa1e6ade77ca9357cf82eab0b38e4745015420569528e"
+    },
+    "actual-stock-original-inventory-diagnostic-v1/probe_old_current_exact_native_inventory.py": {
+      "bytes": 7719,
+      "sha256": "a0b26e1942d208253dd1edcb3e13348bd15b10a7b15f8810964aad0aca9f77be"
+    },
+    "actual-stock-original-inventory-diagnostic-v1/read_actual_raw_old_source_blocks.py": {
+      "bytes": 3947,
+      "sha256": "564a5f8a113f7222cabc2347fa3665ed0af55d3cd214847c90cdad3b307105d0"
+    },
+    "actual-stock-original-inventory-diagnostic-v1/run_old_current_exact_native_inventory.py": {
+      "bytes": 4782,
+      "sha256": "74a48d6de33f91c968aeaaa42ca4cf0907d54234efbe44a9fd892fc0af14014e"
+    }
+  },
+  "kind": "Separate actual old/current native exact inventory isolation, raw independent array match. Failed stock retained; no native launch/acceptance.",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-10-l-exact-c39-local-leaf-transfer/"
+}

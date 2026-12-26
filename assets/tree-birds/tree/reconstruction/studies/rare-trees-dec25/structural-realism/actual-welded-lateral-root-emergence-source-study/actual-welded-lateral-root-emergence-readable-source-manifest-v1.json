@@ -1,0 +1,407 @@
+{
+  "scope": "Concrete actual old root tissue geometry source for physically welded lateral roots. Actual focal all cases, sampled early fully buried and mature exposed full-skin source proofs, exact conservative acceleration replay. Full all-age source/actual native/organ and multiple-lateral gate pending; old source and all prior masters preserved.",
+  "positive_members": [
+    {
+      "path": "extract_exact_existing_root_near_ground_payload_v1.py",
+      "bytes": 4391,
+      "sha256": "b4dc6531d14d1c829cf6f1ba6a44be202e03032cd8e3842f8c22be3f3a359e0a"
+    },
+    {
+      "path": "welded_existing_root_lateral_geometry_kernel_v3.py",
+      "bytes": 5229,
+      "sha256": "ea09088df895d1665d72552962733abc8f7e86294ff374ef280af2bea130662e"
+    },
+    {
+      "path": "welded_existing_root_lateral_geometry_kernel_v5.py",
+      "bytes": 5495,
+      "sha256": "99856707b97fe5b1b48a7e57062129434a5c7bf0639ebfd7bc458916b4364f39"
+    },
+    {
+      "path": "derive_actual_welded_lateral_root_source_plan_v4.py",
+      "bytes": 13585,
+      "sha256": "27619461511ee53cdf2a17ca670250a5a16f426ab1eab1007abf0da09f49e384"
+    },
+    {
+      "path": "derive_actual_welded_lateral_root_source_plan_v6_silk_transport.py",
+      "bytes": 13761,
+      "sha256": "77f1f1d544798df042fe96de0dcf2e3ea49944fee447eefa4a08fb72fad85f91"
+    },
+    {
+      "path": "seal_exact_owned_root_lateral_focal_editable_arrays_v1.py",
+      "bytes": 4257,
+      "sha256": "647713243573238884a80be37d792ef1a8fcf35b73064da2de150ff237b33425"
+    },
+    {
+      "path": "materialize_verify_actual_welded_lateral_root_native_keys_v2.py",
+      "bytes": 11550,
+      "sha256": "600433c6195acbde6fc5897b233711db1cff214942b8340b03db636b81b8576b"
+    },
+    {
+      "path": "materialize_verify_actual_welded_lateral_root_native_keys_v3_accelerated.py",
+      "bytes": 12513,
+      "sha256": "f916ca853f0d2174ae065c57a00727a91efd83cb2eaecd78899766f491279e1a"
+    },
+    {
+      "path": "materialize_verify_actual_welded_lateral_root_native_keys_v4_accelerated_pair.py",
+      "bytes": 12694,
+      "sha256": "ea0849784ba181eabebf3cc41fc243e0b6393f780c95e7913894883a69b67366"
+    },
+    {
+      "path": "seal_actual_root_lateral_full_half_date_chunks_v2.py",
+      "bytes": 3802,
+      "sha256": "b428012f76821213d86165841b5869450b1b398e06cb481a93ccec322bb96822"
+    },
+    {
+      "path": "native_exact_welded_root_lateral_readback_pilot_v2.py",
+      "bytes": 12880,
+      "sha256": "114aa764e55d7f8c889deefa2efe2e1f0935b29539ddd71ec2663a43c237c26d"
+    },
+    {
+      "path": "README-true-lateral-root-emergence-source.md",
+      "bytes": 7682,
+      "sha256": "b77b3ea94e3ea6729395f9363e91ccbcf175760cf0370a1d3da5ec4601410c0c"
+    },
+    {
+      "path": "exact-original-ground-payload-attempt1/jac.json",
+      "bytes": 584104,
+      "sha256": "b7f990f6f12a238de26e41ed4e2d59b9a95fa7883f81292a1084762fa604c352"
+    },
+    {
+      "path": "exact-original-ground-payload-attempt1/silk.json",
+      "bytes": 584095,
+      "sha256": "20448fd302cd2aa0de44dceb1103298c34cbc2f42b66f2b8ee54135adeb516aa"
+    },
+    {
+      "path": "source-focal-root-lateral-plan-v4-attempt1/jac.json",
+      "bytes": 28610,
+      "sha256": "373aabaecd18f224655aac47230ee50e682fe7b1e13da25ef578562c92628481"
+    },
+    {
+      "path": "source-focal-root-lateral-plan-v6-silk-attempt1/silk.json",
+      "bytes": 8977,
+      "sha256": "25409fd35735c6a098283996cb8e5d0707072642c601b7bfb3d13c591ce21e28"
+    },
+    {
+      "path": "jac-root1-separate_crest_and_cap_source-first-half-date-chunk-attempt1/proof.json",
+      "bytes": 6364,
+      "sha256": "a6bb2b50dbacd59e8256ae29c3cf8bd3398666dde9d76dac8e0f23fb1bdf2d6a"
+    },
+    {
+      "path": "jac-root1-crest-first-half-date-exact-accelerated-replay-attempt1/proof.json",
+      "bytes": 6364,
+      "sha256": "a6bb2b50dbacd59e8256ae29c3cf8bd3398666dde9d76dac8e0f23fb1bdf2d6a"
+    },
+    {
+      "path": "silk-root3-crest-first-half-date-accelerated-source-attempt1/proof.json",
+      "bytes": 6363,
+      "sha256": "add72810a5d1549cb32435bb7c27df4714d7306a84f4694969cecd264d26354c"
+    },
+    {
+      "path": "jac-root-1-mature-crest-half-date-source-attempt1/proof.json",
+      "bytes": 6361,
+      "sha256": "dfdea9dfc9ffc40b32acef3aa77e46cbf47cfea42af804563cd7f3a742007c4b"
+    },
+    {
+      "path": "silk-root-3-mature-crest-half-date-source-attempt1/proof.json",
+      "bytes": 6363,
+      "sha256": "cafc944742a4323612e2c2e48f1c4a1b54a6697520809876d3e79b5bab37f661"
+    },
+    {
+      "path": "jac-focal-root-lateral-editable-native-key-source-attempt1/actual-root-lateral-focal-editable-geometry-source-receipt.json",
+      "bytes": 3153,
+      "sha256": "f94f2d193974f25627e6f274ff27f1c0dc51a5cfbff6f850f6223861b0a65acd"
+    },
+    {
+      "path": "jac-focal-root-lateral-editable-native-key-source-attempt1/root-01-original-focal-native-source-keys.json",
+      "bytes": 199167,
+      "sha256": "c58680f5228ade9e017226260fe51ba16697a2bc75d85de7841968f81247d3f6"
+    },
+    {
+      "path": "jac-focal-root-lateral-editable-native-key-source-attempt1/root-01-separate_crest_and_cap_source-focal-native-source-keys.json",
+      "bytes": 199575,
+      "sha256": "dcff01b8a1c3f716c5799bcf56c41de760956f52467df519e9ac25d4f00c64ed"
+    },
+    {
+      "path": "jac-focal-root-lateral-editable-native-key-source-attempt1/root-02-original-focal-native-source-keys.json",
+      "bytes": 198769,
+      "sha256": "0f86312a3cc1a678ac69cf06ee8d4d66ec3121c5bef5e8880865f30ec1c6e018"
+    },
+    {
+      "path": "jac-focal-root-lateral-editable-native-key-source-attempt1/root-02-separate_crest_and_cap_source-focal-native-source-keys.json",
+      "bytes": 198943,
+      "sha256": "979d2b8865f112a0a78c0201bbbc0f9efcc016aab61dc2d4550eae495100a5cc"
+    },
+    {
+      "path": "jac-focal-root-lateral-editable-native-key-source-attempt1/root-05-original-focal-native-source-keys.json",
+      "bytes": 204733,
+      "sha256": "ce8a1f3591e1e8aec8030956e011a1b9bd34d030fdcf787a5a61a84d06df0b55"
+    },
+    {
+      "path": "jac-focal-root-lateral-editable-native-key-source-attempt1/root-05-separate_crest_and_cap_source-focal-native-source-keys.json",
+      "bytes": 204782,
+      "sha256": "36b7c9e5090ee346f4206d2f354bba99138ddd4115aaa5d0e6696694563f9e33"
+    },
+    {
+      "path": "jac-focal-root-lateral-editable-native-key-source-attempt1/root-06-original-focal-native-source-keys.json",
+      "bytes": 200661,
+      "sha256": "21a503a3158276bda9732e3ea30a70b2bc6e187fae771ac1d41e1f8de51981f8"
+    },
+    {
+      "path": "jac-focal-root-lateral-editable-native-key-source-attempt1/root-06-separate_crest_and_cap_source-focal-native-source-keys.json",
+      "bytes": 200861,
+      "sha256": "0326004fef21e49d431222d923529813b40f874d8d035768eb3a7c52467c13c9"
+    },
+    {
+      "path": "silk-focal-root-lateral-editable-native-key-source-attempt1/actual-root-lateral-focal-editable-geometry-source-receipt.json",
+      "bytes": 1174,
+      "sha256": "7be82a8c0c96c7361a22aa61b403ce4424fb93de16a7f2da8dc97c76456abd8e"
+    },
+    {
+      "path": "silk-focal-root-lateral-editable-native-key-source-attempt1/root-03-original-focal-native-source-keys.json",
+      "bytes": 200148,
+      "sha256": "f08c39cdc73175dcdc55160706384c4ee2c9381d7cecbd6c443928f77a077328"
+    },
+    {
+      "path": "silk-focal-root-lateral-editable-native-key-source-attempt1/root-03-separate_crest_and_cap_source-focal-native-source-keys.json",
+      "bytes": 200467,
+      "sha256": "b5c0af82b5bc3a2187e663714336b481aea93287413a243fe18036d7b46e7bcf"
+    }
+  ],
+  "held_prior_source_and_actual_negative_evidence": [
+    {
+      "path": "welded_existing_root_lateral_geometry_kernel_v1.py",
+      "bytes": 4591,
+      "sha256": "9156c7b5409bbaa27582c5dab82d7dfc916aaf872f66b1654c64a5009c772475"
+    },
+    {
+      "path": "welded_existing_root_lateral_geometry_kernel_v2.py",
+      "bytes": 5229,
+      "sha256": "bccff5f0142990e7d58d6e1d350287c1f1e01f7388f3dd4070e2aa4aa067f3a3"
+    },
+    {
+      "path": "welded_existing_root_lateral_geometry_kernel_v4.py",
+      "bytes": 5847,
+      "sha256": "23c11cdac4b6f0fa2d47614ae57cef05eed149bf6fe8affb72a0f42b8f46c373"
+    },
+    {
+      "path": "derive_actual_welded_lateral_root_source_plan_v1.py",
+      "bytes": 12066,
+      "sha256": "27458527f5118f17a8525ff4528f4dcaad14856dab634ff30253db3115271edb"
+    },
+    {
+      "path": "derive_actual_welded_lateral_root_source_plan_v2.py",
+      "bytes": 13595,
+      "sha256": "9f7963958f0c828e658d30555968c7651e2b9f522b38a8cc9e35c86b6cf069be"
+    },
+    {
+      "path": "derive_actual_welded_lateral_root_source_plan_v3.py",
+      "bytes": 13658,
+      "sha256": "9ff2a57879d2fa89e04894163228d02138dc3151c18afb01b0a00afe6c041e9b"
+    },
+    {
+      "path": "derive_actual_welded_lateral_root_source_plan_v5_silk_distal.py",
+      "bytes": 13761,
+      "sha256": "44d4365b77bd63d82adb48e78859012efa6604cbae3132205319a314b6dfc0cd"
+    },
+    {
+      "path": "materialize_verify_actual_welded_lateral_root_native_keys_v1.py",
+      "bytes": 11550,
+      "sha256": "110fc7f87a772fc6e9c6f77651db9ae0629373eaa69e1072e9c9717b75f1f6ca"
+    },
+    {
+      "path": "seal_actual_root_lateral_full_half_date_chunks_v1.py",
+      "bytes": 3809,
+      "sha256": "d8cba9928a461bd958e90b29fbcb3f4eb68a14152aafb8656c16bc941185bd32"
+    },
+    {
+      "path": "native_exact_welded_root_lateral_readback_pilot_v1.py",
+      "bytes": 12921,
+      "sha256": "a6269d993bcf9d4bf54039235cb9290d629741e489af8bded3c4efec253718ae"
+    },
+    {
+      "path": "source-focal-root-lateral-plan-attempt1/jac.json",
+      "bytes": 2250,
+      "sha256": "1e0ff72706a49396d3ae351b25558bfde2d8941184f2ae5d18969a949b0281c2"
+    },
+    {
+      "path": "source-focal-root-lateral-plan-attempt1/silk.json",
+      "bytes": 2251,
+      "sha256": "ca920a198a4678416f262376775b8cba698cc62a47cf9647f25884c952b2265d"
+    },
+    {
+      "path": "source-focal-root-lateral-plan-v2-attempt1/silk.json",
+      "bytes": 2545,
+      "sha256": "b61bd8b8fe3aa7b6ab2969e3363cf33660d3be27017b3c4cfa61554875576398"
+    },
+    {
+      "path": "source-focal-root-lateral-plan-v5-silk-attempt1/silk.json",
+      "bytes": 2390,
+      "sha256": "579fb306c4da6cd414e2dd7fc7f12394612dc348555a57743764b73c832b2e50"
+    }
+  ],
+  "actual_held_or_failed_source_attempts": [
+    {
+      "attempt": "source-focal-root-lateral-plan-attempt1/*",
+      "actual_status": "pure exited0, zero accepted focal candidates in both species; exact prior actual negative receipts present",
+      "source": "derive_actual_welded_lateral_root_source_plan_v1.py"
+    },
+    {
+      "attempt": "source-focal-root-lateral-plan-v2-attempt1/jac.json",
+      "actual_status": "source exit124 at existing 100s, no positive receipt",
+      "source": "derive_actual_welded_lateral_root_source_plan_v2.py"
+    },
+    {
+      "attempt": "source-focal-root-lateral-plan-v2-attempt1/silk.json",
+      "actual_status": "actual source exited0, zero accepted; exact negative receipt present",
+      "source": "derive_actual_welded_lateral_root_source_plan_v2.py"
+    },
+    {
+      "attempt": "source-focal-root-lateral-plan-v3-attempt1/*",
+      "actual_status": "NameError root_near from source comment; no actual result; separate V4 corrected, no same retry",
+      "source": "derive_actual_welded_lateral_root_source_plan_v3.py"
+    },
+    {
+      "attempt": "source-focal-root-lateral-plan-v5-silk-attempt1/silk.json",
+      "actual_status": "actual no valid candidate; old collar corner projection incorrectly required for rounded distal tip; separate V6 transported true collar passes actual focal",
+      "source": "derive_actual_welded_lateral_root_source_plan_v5_silk_distal.py"
+    },
+    {
+      "attempt": "jac-root1-original-full-source-proof-attempt1/proof.json",
+      "actual_status": "source exit124 at 125s, no actual positive receipt or full source claim",
+      "source": "materialize_verify_actual_welded_lateral_root_native_keys_v2.py"
+    },
+    {
+      "attempt": "jac-root1-original-first-half-date-chunk-attempt1/proof.json",
+      "actual_status": "source exit124 at45s; no positive result",
+      "source": "materialize_verify_actual_welded_lateral_root_native_keys_v2.py"
+    },
+    {
+      "attempt": "jac-root1-crest-full-half-date-accelerated-source-attempt1/proof.json",
+      "actual_status": "source exit124 at125s, no complete full proof; byte-identical accelerated first chunk and mature source slice separately passed",
+      "source": "materialize_verify_actual_welded_lateral_root_native_keys_v3_accelerated.py"
+    }
+  ],
+  "existing_readable_source_dependencies": [
+    {
+      "path_from_study_root": "neutral_factory_ui.py",
+      "bytes": 7561,
+      "sha256": "61a3504c9c7993f60575acdd2b97cc4e53561f817b9f33888d6d112e3e1c478d"
+    },
+    {
+      "path_from_study_root": "structural-realism/jacaranda-v33-opaque-continued-bed-study/audit_actual_bed_and_camera_rays.py",
+      "bytes": 20468,
+      "sha256": "72b7c76049735709b3a8254a69934b513cc594f91cab6cbd807c9e3e7572ff8c"
+    },
+    {
+      "path_from_study_root": "structural-realism/jacaranda-v33-opaque-continued-bed-study/opaque_continued_bed_kernel.py",
+      "bytes": 13485,
+      "sha256": "1356b46e9c5c16e626597416cba23632ad068fe4fe7eb33a91ea9a92af449798"
+    },
+    {
+      "path_from_study_root": "structural-realism/jacaranda-v33-opaque-continued-bed-study/jacaranda-v33-actual-opaque-bed-candidate-proof.json",
+      "bytes": 44259,
+      "sha256": "b8388435440b8b2c5b025e81e127f0351c15d475e3619fd66ced60408387eac4"
+    },
+    {
+      "path_from_study_root": "structural-realism/jacaranda-v33-opaque-continued-bed-study/persian-v42-actual-bed-and-camera-limit-proof.json",
+      "bytes": 37999,
+      "sha256": "a335d2461e0a060a8f72e5bd348f851541b4e73762997a301e60624a353ad1ad"
+    },
+    {
+      "path_from_study_root": "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py",
+      "bytes": 3906,
+      "sha256": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+    },
+    {
+      "path_from_study_root": "structural-realism/native-upper-cambium-source-study/jacaranda-v33-actual-all-wood-topology.json",
+      "bytes": 1534,
+      "sha256": "7114b3ff5f75fc2ac8e777d45c41264d2b7d64fbc5a2a96cc7e29ce9167e53c7"
+    },
+    {
+      "path_from_study_root": "structural-realism/native-upper-cambium-source-study/persian-v42-actual-all-wood-topology.json",
+      "bytes": 1533,
+      "sha256": "9eb04381698ae9d77e3b241c13f561ec4a3150abf37616cb672593e6ee857b4b"
+    },
+    {
+      "path_from_study_root": "structural-realism/native-root-safe-trunk-cap-study/root-crest-readable-plan-and-focal-attempt1/jac-readable-root-crest-plan.json",
+      "bytes": 325393,
+      "sha256": "e02234e087a05964a55f2719177df4ed0cb17fac7f226b376dcdcd6a349ebe12"
+    },
+    {
+      "path_from_study_root": "structural-realism/native-root-safe-trunk-cap-study/root-crest-readable-plan-and-focal-attempt1/silk-readable-root-crest-plan.json",
+      "bytes": 142196,
+      "sha256": "24eeae0c229847292e5eef43884bf573738c32e304f685b6efb76641df5cd1fc"
+    },
+    {
+      "path_from_study_root": "structural-realism/native-root-safe-trunk-cap-study/jacaranda-v33-root-safe-trunk-cap-readable-patch.json",
+      "bytes": 34318,
+      "sha256": "4c8434924f4d1454cb07a6a4397977409e20769fde0c13193e9a03460b26904c"
+    },
+    {
+      "path_from_study_root": "structural-realism/native-root-safe-trunk-cap-study/persian-v42-root-safe-trunk-cap-readable-patch.json",
+      "bytes": 34106,
+      "sha256": "36c5e079065a2695d994eead7e4304e27678f7a8324716fe535c548a91bfb666"
+    },
+    {
+      "path_from_study_root": "structural-realism/persian-v42-supported-emergence/actual-four-phase-native-audit.json",
+      "bytes": 9151,
+      "sha256": "a799dfe6d175b167106d7f2945f525d5205bf1c91abd9cf2b84cb6d47d5766d4"
+    },
+    {
+      "path_from_study_root": "cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/independent-stock-opaque-bed-attempt1/native-opaque-bed-reopen.json",
+      "bytes": 7254,
+      "sha256": "1e7e8e4ddd3062a7d451666eb21a68de6df217c9bc1b225835a78ee4bb0a8c60"
+    },
+    {
+      "path_from_study_root": "cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/cerrado-jacaranda-native-v33-opaque-continued-bed-study.author.json",
+      "bytes": 1829118,
+      "sha256": "132d021ae664bb39743e3af04f2f40513d792909c2b1ffc23df7a330a9f857cf"
+    },
+    {
+      "path_from_study_root": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence.author.json",
+      "bytes": 950650,
+      "sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8"
+    }
+  ],
+  "exact_preexisting_local_only_native_inputs": [
+    {
+      "path_from_study_root": "structural-realism/persian-jacaranda-reviewed-v4-v3/jacaranda-v3-offline-precompute-attempt1/corrected-native-ring-arrays.npz",
+      "bytes": 25881062,
+      "sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849"
+    },
+    {
+      "path_from_study_root": "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/corrected-native-ring-arrays.npz",
+      "bytes": 19016638,
+      "sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a"
+    },
+    {
+      "path_from_study_root": "structural-realism/jacaranda-v31-supported-emergence/jacaranda-v31-offline-emergence-attempt1/jacaranda-v31-actual-emergence-transform-curves.npz",
+      "bytes": 2325602,
+      "sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b"
+    },
+    {
+      "path_from_study_root": "structural-realism/persian-v41-supported-emergence/persian-v41-offline-emergence-attempt1/persian-v41-actual-emergence-transform-curves.npz",
+      "bytes": 1482394,
+      "sha256": "8cfdbb5879cce2fa9d2d55a3e165937af240affd9842c1b57f25b83494267486"
+    },
+    {
+      "path_from_study_root": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/cerrado-jacaranda-native-v33-supported-gradual-decline-efficient.blend",
+      "bytes": 79377437,
+      "sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369"
+    },
+    {
+      "path_from_study_root": "cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/cerrado-jacaranda-native-v33-opaque-continued-bed-study.blend",
+      "bytes": 79370978,
+      "sha256": "8a8dc71a0e8999d63f51508cf417ec36f250c323698573eb4fc7f27aac34751f"
+    },
+    {
+      "path_from_study_root": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence.blend",
+      "bytes": 41718076,
+      "sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57"
+    }
+  ],
+  "positive_member_count": 33,
+  "held_readable_member_count": 14,
+  "positive_and_held_readable_total_bytes": 3464336,
+  "actual_no_native_launch_or_save": true
+}

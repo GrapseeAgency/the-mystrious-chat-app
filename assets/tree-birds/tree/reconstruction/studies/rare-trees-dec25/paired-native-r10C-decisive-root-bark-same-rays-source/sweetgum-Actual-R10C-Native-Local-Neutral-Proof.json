@@ -1,0 +1,26 @@
+{
+  "actual_full_decoded_sha256": "8eb650af3eb7014db88bde996d003416bd36f2a633f167fbec1e17cae3a5d42f",
+  "actual_independent_stock_source_sha256": "5e9647b7db65a88662625bdeae2876273a6262f85dac2adc8e21a5e1b7113664",
+  "actual_master": {
+    "decoded_bytes": 145993254,
+    "encoded_bytes": 50692842,
+    "encoded_sha": "56137b8af1a4587d4fd2ce17edf62886e1aa7536b9fa86bd5782dd37185b3520",
+    "frames": 208,
+    "readback_sha": "5e9647b7db65a88662625bdeae2876273a6262f85dac2adc8e21a5e1b7113664",
+    "vertices": 290543
+  },
+  "exact_factory_ui_relative_neutral": [
+    {
+      "bytes": 1090,
+      "exact_relative_neutral": true,
+      "field": "dir[1090]",
+      "field_offset": 171624,
+      "sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+      "structure": "FileSelectParams"
+    }
+  ],
+  "host_prefix_hits": 0,
+  "schema": "anuxeve.rare-tree.r10C-root-crest-weathered-bark-actual-native-neutral-identity.v1",
+  "scope": "Exact full decoded actual local R10C source, neutral metadata, independent native root crest and weathered bark stock readback. No rewrite, transfer or optics.",
+  "species": "sweetgum"
+}

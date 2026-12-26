@@ -1,0 +1,35 @@
+{
+  "actual_E8_future_normalized_native_coordinate_reference_exact": true,
+  "actual_native_existing_trunk_counts": [
+    22913,
+    45440,
+    22721,
+    90880
+  ],
+  "actual_native_old_exact_three_F32_shape_sha256s": [
+    "985288e7f9d1eaa822d228bdd98d1dc6e094f3aca19048702eca04ce61849998",
+    "04848a2434498e31bde1e0831f3ed8b41b04cce1e7cf451c46e8ab021166bdf9",
+    "1f5976880e2d686fd445dce85845123c3647d9401af10a5306b84c6ae4038116"
+  ],
+  "actual_native_old_relative_shape_names": [
+    "Young continuous skin",
+    "Mature radial cambium",
+    "Root plate follows real root extension"
+  ],
+  "actual_native_old_shape_relative_indices": [
+    0,
+    0,
+    1
+  ],
+  "actual_native_old_stored_coordinate_and_metric_field_hashes": {
+    "E6 actual rest height above local soil": "be2bab48e5ae065aa38fa5888c276d3478c371a10aa5b71e657cf34ff8cc92bd",
+    "bark_rest_position": "1f5976880e2d686fd445dce85845123c3647d9401af10a5306b84c6ae4038116",
+    "position": "985288e7f9d1eaa822d228bdd98d1dc6e094f3aca19048702eca04ce61849998"
+  },
+  "actual_native_root_author_pending": true,
+  "actual_old_Basis_actual_mesh_position_exact": true,
+  "actual_old_rootFull_rest_position_exact": true,
+  "scope": "Pure independently decoded actual E7 native trunk root old shape source authority, exact F32 stored data. No Blender run or source change.",
+  "source_E7_native_sha256": "1e233178ce1561956447e27c445671e06092bb552bbd13473a8fd4087b0975b0",
+  "source_E8_root_pure_sha256": "eddbf77455fbc51c28c4b3daddb29a5afb8c9da6c469f0db9e31a306bffd37fb"
+}

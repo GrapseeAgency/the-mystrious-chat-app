@@ -1,0 +1,57 @@
+{
+  "files": [
+    {
+      "bytes": 4023,
+      "path": "native-mature-integrated-basal-f282-literal-comparison-v1-ready/ROOT-GEOMETRY-ONLY-DIAGNOSTIC-POLICY.json",
+      "sha256": "25d45d8b62a811e3da7ba679fa260fb4c3ac97cfbc335d56264f54b21c0d5cc1"
+    },
+    {
+      "bytes": 360,
+      "path": "native-mature-integrated-basal-f282-literal-comparison-v1-ready/ROOT-GEOMETRY-ONLY-DIAGNOSTIC-EXECUTION-PINS.json",
+      "sha256": "01c7e226179a44aa2ce9f934bcde57ec388c5a3ce8e12a0bc79b2fafcb8f28d4"
+    },
+    {
+      "bytes": 17588,
+      "path": "native-mature-integrated-basal-f282-literal-comparison-v1-ready/probe_mature_integrated_basal_rootplate.py",
+      "sha256": "49227459361f4d69ecf7395a6dfbaaef6043e23afba2985adee975f3ee0bc6cc"
+    },
+    {
+      "bytes": 5507,
+      "path": "native-mature-integrated-basal-f282-literal-comparison-v1-ready/run_mature_integrated_basal_rootplate.py",
+      "sha256": "58d8d0b1f402432bc02ae51a3b26061d0a04684e5c6e70c83aa6960a6aa2a512"
+    },
+    {
+      "bytes": 869,
+      "path": "native-mature-integrated-basal-f282-literal-comparison-v1-ready/README.md",
+      "sha256": "6a159171af367d93e162ce09e24e4d39f1e4418c73cec99e3cdc7144c82a2ab7"
+    },
+    {
+      "bytes": 1553,
+      "path": "next-basal-cambial-flare-native-source-survey-v1/MATURE-V3-F282-LITERAL-DIAGNOSTIC-FIXTURE.json",
+      "sha256": "aa0879efedfd34d2877ff5980fe36df6748c3ea696cfbc7a9b214abf016a2364"
+    },
+    {
+      "bytes": 218601,
+      "path": "next-basal-cambial-flare-native-source-survey-v1/ACTUAL-MATURE-V3-F282-BASAL-LITERAL-SOURCE-AND-WIND-FIXTURE.csv",
+      "sha256": "9e595b77b1b731785b7bd2bce0bced63dc85f146f05eb68b30bbb2fdd764f9f9"
+    },
+    {
+      "bytes": 2254,
+      "path": "next-basal-cambial-flare-native-source-survey-v1/prepare_mature_v3_literal_rootplate_fixture.py",
+      "sha256": "2ad6b8c7e012fc00b4e37ef6fa5242c1e0f95e47f3e07a5759ff4018e7058ad1"
+    },
+    {
+      "bytes": 35501,
+      "path": "next-basal-cambial-flare-native-source-survey-v1/ACTUAL-COPPER-BASAL-HOST-TRANSPORT-ALL-AGE-KEYS-V1.json",
+      "sha256": "b2610bbc4b6063b29e55c865ce8b3cda08de76663f2a474ce575161250802f75"
+    },
+    {
+      "bytes": 9735,
+      "path": "next-basal-cambial-flare-native-source-survey-v1/prove_actual_basal_host_transport_age_keys_v1.py",
+      "sha256": "c27da571f8cdcf0aff56b24acac139b9cb61d97374b5faedafc7b687ecfd6489"
+    }
+  ],
+  "kind": "Readable source and held source evidence only. Actual native proof not run; original same camera before image exact prior source.",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-11-1-physical-root-aperture-receipt-key-fix/"
+}

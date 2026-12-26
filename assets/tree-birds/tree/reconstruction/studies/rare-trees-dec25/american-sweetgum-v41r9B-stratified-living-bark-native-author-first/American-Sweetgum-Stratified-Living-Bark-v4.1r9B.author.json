@@ -1,0 +1,133 @@
+{
+  "actual_live_native_bark_driver_bindings": {
+    "0": {
+      "actual_age_driver_expression": "v",
+      "actual_age_driver_path": "[\"Growth age\"]",
+      "actual_age_driver_socket": "nodes[\"Value\"].outputs[0].default_value",
+      "actual_scene_driver_id_is_original_scene": true,
+      "value_node": "Value"
+    },
+    "1": {
+      "actual_age_driver_expression": "v",
+      "actual_age_driver_path": "[\"Growth age\"]",
+      "actual_age_driver_socket": "nodes[\"Value\"].outputs[0].default_value",
+      "actual_scene_driver_id_is_original_scene": true,
+      "value_node": "Value"
+    }
+  },
+  "actual_native_bark_age_sample_f506": {
+    "actual_native_material_driver_roles": {
+      "0": {
+        "absolute_age_error": 0.0,
+        "evaluated_original_growth_age": 1.0
+      },
+      "1": {
+        "absolute_age_error": 0.0,
+        "evaluated_original_growth_age": 1.0
+      }
+    },
+    "actual_original_scene_age": 1.0,
+    "frame": 506
+  },
+  "actual_native_material_graphs": {
+    "0": {
+      "actual_native_chart_image_references": 3,
+      "graph": "c889a7d6213792e6a4d0c220597ffef61f46c7202e0d07adc39a6d35af2b707a"
+    },
+    "1": {
+      "actual_native_chart_image_references": 3,
+      "graph": "1f4f21c43508bcb2b7652b67a33288148510c2f3f1482ba1bcea1ca7df5e755c"
+    },
+    "2": {
+      "graph": "9a62f70f407afb530694a36b35bd7246baf3d2822eff54e4b7a0fd5a1011f62d"
+    }
+  },
+  "actual_packed_physical_atlas": {
+    "actual_image": "Living longitudinal bark | sweetgum",
+    "actual_native_packed_pixels_sha256": "bfeb47eb23c665bbb4ed547e762d1fa649fe1b5b4fb96c984ff157cd7832617f",
+    "map_bytes": 1309735,
+    "packed_file_sha256": "295ac788f6f8fd4c21fc3295f9089df0c465659d89f390d8a50ac61922708681"
+  },
+  "edition": "native-v4.1r9B-r8L-stratified-living-bark",
+  "new_master": {
+    "bytes": 49154039,
+    "name": "American-Sweetgum-Stratified-Living-Bark-v4.1r9B.blend",
+    "sha256": "ee545dce64515b096e1752fa342c0db47d13c2d47f61c34c01ac447358610c49"
+  },
+  "original_exact_scene_state": {
+    "actual_original_native_keys": [
+      "0d804ad248cb288e105f6412045b3ca44210549d3717bbf2ba70e168322be715",
+      "a1981a5c3d5681a8a73eb77c336f376ec94c9746e89fdc9d4086e851f1177b2e",
+      "da2cb001ddd5773d36bd8a935143d03c16949a3f0ccbb9e15bface0acd6a7ca6",
+      "4b49adeb40b7d983a586c1e9bc2c722ccaca07a340a0a42cc98c36a72db22746",
+      "8655daa1c07d0b62e2128538739930e43912d771a76f36661cf5eb10595a4dc9",
+      "1e5a709240fa25118898deed342811788f1307b90df171717ab25092513347f1",
+      "f1f1cc61ba9be95343b3d3276a616e4fce85863da705e060a82e90e007c823c1",
+      "d4a1c7a08062d16a32d1075cf0084d39ee084e3566138f845d8b0bb49c260f8c",
+      "e98b5a73e5583032d27116be05511c853555cff7142f93008c69f653ab029bc6",
+      "a9301221d66c3b4aeb3c572bcf01739291fb5491f25515697d74329f0ec0aadf",
+      "36b8c6a497b2952e21f9ff4d448756483299d9ea9d01ff6d89e0ffd9d5262592",
+      "0a34805d1fbf001fef6b3a00d335d52d7f7ba76f0f8277ae5534c3bb58ecd960",
+      "a1a348bb6f62d938312a8698c21b82cfd2266c8a47d0821eb6dd04b3090a6479",
+      "838c88d83a916d56e83401352c26e90f5de57084a7578f20990ab1ec169d9391",
+      "7287113676a1d556f8070d8cf363e9f9ac98fec00336dca2195b8303b06ed34f",
+      "b470cd34e42f2210ded75533e3560a2773c87dc35458bb4a7e42723586575c39",
+      "f2bb629dc9e7761ee47b3764a0a0b75a747636dbf34d67870e597b099881dc6c",
+      "4f572f486e4b1d2c1a7c47ac9412e81b374575c6c1ae81d6c8a7733f99033fbe",
+      "0a06dec42e011a476234ca34befad282fc3dc3b248072623da19109b8bdbb17c",
+      "2dab56df50d69e2cff2876a6b698b7008e77ef8ea12ebab34422debbb46cfc23"
+    ],
+    "bark_fields": {
+      "birth": {
+        "bytes": 1162172,
+        "sha256": "f53a2b79579d1ac5971f2df0347b7257a7b1ddf2503310dc160360a3cfa9f353"
+      },
+      "flow": {
+        "bytes": 3486516,
+        "sha256": "002316103f413f595725333500ae02db7c7775201824356abdb51adf819641e0"
+      },
+      "rest": {
+        "bytes": 3486516,
+        "sha256": "2dab56df50d69e2cff2876a6b698b7008e77ef8ea12ebab34422debbb46cfc23"
+      }
+    },
+    "chart": {
+      "axial": {
+        "bytes": 1162172,
+        "sha256": "81e39b929e54a162dd109c5448f6945eee1f3cca46c2dce6ba307b82ded79bcd"
+      },
+      "radial": {
+        "bytes": 3486516,
+        "sha256": "60658667d498c47f9a1e7bc7769963bbb365d2d2f12aefce0cbb0684d7d6c2ed"
+      }
+    },
+    "old_grass": {
+      "actual_clock_drivers_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+      "actual_node_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+      "face_sizes_sha256": "f1a9fab3a00d4957a68337b6cd2674520d46ed8a1d53214c7319dfd67362f1d5",
+      "faces": 111166,
+      "faces_flat_sha256": "4372a9a621ae1f2513e07a3c39895c331ea6dbf353f530edd20888b1e0139bf0",
+      "fade_sha256": "417402abf0456ad4ab15e906aa27be467177237ec83b593db23748b8b42da3c7",
+      "near_sha256": "f71b4b5250ab3a258e1232a77ec2a63f7b23f1c5d1c7f8ee2723228ac7f02dd3",
+      "origin_sha256": "c662d32d1ddaa76850d16fba242371e40f2167f9a652386eb9a27d1f36498497",
+      "roles_sha256": "9413206ae8e946a4fbfa6fb18cec27020955ce520745d62c8be50d42d3eb42cf",
+      "smooth_sha256": "644f6a692e6510eeb8220285c816b8a920e1760faa3aa0647bb41418383fbe4e",
+      "vertices": 192271,
+      "vertices_sha256": "2e7f3d4822df571a405ded227c52d374a00051360a16fb3ed82aaf986819a8c8"
+    },
+    "old_note_sha256": "2b583d4f06faaef8e713970f0e416d186184198064a4475ff23eef459c9ae0ac",
+    "protected_scene": "2ca5b7beee94d5fefd070b2202a08a757eafc1995232b5bc13cd3c008348d732",
+    "wood_topology": [
+      "2120599f1729e7de01f60d1f79d746af6be20cc70075e7af82fdd3c9635a9194",
+      "f6189c4c4e8ec0edca864ab35afb2d0dda0f3be71d8fd1b7e617663104a394ea",
+      "1bed50c02297737bfd4c43d9c69afdeab786312a945fb9d76eac6b13737dc886",
+      "4ff04bc5ebdb095ea653970377cc6475f60bde4de20eec25c5c1068f6350dee8"
+    ]
+  },
+  "physical_atlas_source_sha256": "856b100da8210a77eed43b35127d9f8033bd2625e78eba2d1b787ac5e2c4120c",
+  "prior_native_readback_sha256": "0387e13656f9e1dcf2e03f63700df214edf96e92f0858803fa85f8940ce5a4c4",
+  "prior_native_sha256": "46d0b9c66021b3422f35726df83eb720ea9fc4a9ca2b8db4dacf960933746821",
+  "schema": "anuxeve.rare-tree.r8L-stratified-living-bark-native-author.v1",
+  "scope": "Actual additive R8L same anatomy and real source lineage; newly authored physically layered longitudinal bark texture, not a photo scan. Native stock and matched visual acceptance separate.",
+  "species": "sweetgum"
+}

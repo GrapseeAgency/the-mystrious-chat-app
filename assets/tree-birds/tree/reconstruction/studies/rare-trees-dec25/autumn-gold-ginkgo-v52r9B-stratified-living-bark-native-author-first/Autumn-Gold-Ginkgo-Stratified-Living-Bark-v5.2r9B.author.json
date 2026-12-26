@@ -1,0 +1,136 @@
+{
+  "actual_live_native_bark_driver_bindings": {
+    "0": {
+      "actual_age_driver_expression": "v",
+      "actual_age_driver_path": "[\"Growth age\"]",
+      "actual_age_driver_socket": "nodes[\"Value\"].outputs[0].default_value",
+      "actual_scene_driver_id_is_original_scene": true,
+      "value_node": "Value"
+    },
+    "1": {
+      "actual_age_driver_expression": "v",
+      "actual_age_driver_path": "[\"Growth age\"]",
+      "actual_age_driver_socket": "nodes[\"Value\"].outputs[0].default_value",
+      "actual_scene_driver_id_is_original_scene": true,
+      "value_node": "Value"
+    }
+  },
+  "actual_native_bark_age_sample_f506": {
+    "actual_native_material_driver_roles": {
+      "0": {
+        "absolute_age_error": 0.0,
+        "evaluated_original_growth_age": 1.0
+      },
+      "1": {
+        "absolute_age_error": 0.0,
+        "evaluated_original_growth_age": 1.0
+      }
+    },
+    "actual_original_scene_age": 1.0,
+    "frame": 506
+  },
+  "actual_native_material_graphs": {
+    "0": {
+      "actual_native_chart_image_references": 3,
+      "graph": "3a5e54872a207e4992e31d0fa53a00a4969c526c30094df069be8350498ba675"
+    },
+    "1": {
+      "actual_native_chart_image_references": 3,
+      "graph": "68e91a0fbb03444da22d74865a1001cae1387181bbebc628ce8436e84268f3d1"
+    },
+    "2": {
+      "graph": "0bd9ae2a7dc58b9cd50958ce8ee17f3477d636ba90c835a4954a9eeccaae7ace"
+    },
+    "3": {
+      "graph": "f1fa8f2eb521b6e1607489b4864f656c48b02c28140423fe6c074efe0b6ceb94"
+    }
+  },
+  "actual_packed_physical_atlas": {
+    "actual_image": "Living longitudinal bark | ginkgo",
+    "actual_native_packed_pixels_sha256": "4a553227894ad3edfd38badab6ef695b2e1973a3793702581f4d656009a656a6",
+    "map_bytes": 1296173,
+    "packed_file_sha256": "cb13f4195a705e8196eaca70b032e482c4d7860ad5f72ec88fc8da60a94bcd75"
+  },
+  "edition": "native-v5.2r9B-r8L-stratified-living-bark",
+  "new_master": {
+    "bytes": 73454463,
+    "name": "Autumn-Gold-Ginkgo-Stratified-Living-Bark-v5.2r9B.blend",
+    "sha256": "e5f148749e4965b301138e363dc61b759d91033e8cd4eb98b0facd204c063b36"
+  },
+  "original_exact_scene_state": {
+    "actual_original_native_keys": [
+      "44963a919e46ac9abd786909240befd9067c5d2b10f8c2476804c5e36acc8ca3",
+      "55fa4a277fea4ce808b585332c2bb7e504204de5264dd709fe3fd8e851313600",
+      "5d1a8c4f6ea6fd1af0b5ac4f5f0204a4d50ea5a8610a8c186bd426cfb10a3a71",
+      "49dec2d24555e9561392d0124b38bfdf9782b63620e52b7ee7446f23b2b2d6cc",
+      "a2737e30bfda9d58ddf0d7b97fe392a50d21a188754a537b1812dbbcbbd8f7d7",
+      "362213719d8d3570b62600efe1851fe99eadd38d4f4441ef4dc2cdae1188822d",
+      "c723fff6d444be7a7ad08df7c1023592eac9fb9fc36ff45189b215c33c6abd34",
+      "a03ad8f698d45b99fc2101115391dda57fed6c16529f30f6bd07c69a136bf1f4",
+      "e85671b1291c9c716336995bdbd553e3275f35a196c634ea29cd212a0041ab21",
+      "805e8dd01c21cc790d81a16236239e303401b2b5c48fb8b3039aca1ac3b8df0a",
+      "47fbba45c0aab3dc336746a2a95adf7055c9585a4bc9f3a644cf0cbd3d204e24",
+      "869d978f945ebaae76c45faea1f8a3478f70d84598be61e81c8fa35be9417c91",
+      "8f26b742d9b53980880cb9d63a14cbd2b59b6132632f7897e862c635976a8679",
+      "46c7275b0db8a83e734d82b6dc9b09fefb5dd491f121d42eff957356eef91665",
+      "151f4c09bac807a892c15ae9c38faf6870a3cc87d66547de8727c7dc0166fb7c",
+      "4aeb4b7b6811d5cf00a6195cbe12e896f431a478cb6ee4b34cf7192b667d4cb6",
+      "8a363d0a0afb68b2a4e843b0947feedbc0f59dadbf479f65f24b0b2f7d582d48",
+      "8ff1d1be91183be2c65174b9202eb48d3ebd84609ea15a03c124aacaf2b75ffc",
+      "3af321894675aedc27e1139440dec2caf35ac123826452f85d8c82adee622331",
+      "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1"
+    ],
+    "bark_fields": {
+      "birth": {
+        "bytes": 2120240,
+        "sha256": "dfef96f6d3852e81f87c4c506bec0afe591d7a5b83eb65bfeb030278f560f33f"
+      },
+      "flow": {
+        "bytes": 6360720,
+        "sha256": "49960ec27d2b2ca57def1b2360f4f97574a5b2e987b20f771f8aaa166d55b496"
+      },
+      "rest": {
+        "bytes": 6360720,
+        "sha256": "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1"
+      }
+    },
+    "chart": {
+      "axial": {
+        "bytes": 2120240,
+        "sha256": "5d3f8f3ade2c4ec086ac9b6dc0c240f6226b85622ad1d680a008fc3b7b2bef25"
+      },
+      "radial": {
+        "bytes": 6360720,
+        "sha256": "108121ffa87be76480464ca94292e9a84619f545fd195174ab7112f4674f66f1"
+      }
+    },
+    "old_grass": {
+      "actual_clock_drivers_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+      "actual_node_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+      "face_sizes_sha256": "745dbbf553a0dd205d09f169e28aca942f44e979885948c740c6a44f5f9a400c",
+      "faces": 111718,
+      "faces_flat_sha256": "a15384a50bb2ffffe0d4ea3e3705a372120ff26114e9cb0df8b4aa086a2f5d9d",
+      "fade_sha256": "c6eb07dfa52c63c6bfb08c97713e151c9b3a7d7b2eeb21d6cc8f6033342c2dfd",
+      "near_sha256": "c84e260ff623a1cfa60b7c15e306b7d8a19ee9b2a374e84e1a7cf17ae3afb270",
+      "origin_sha256": "906f229225c3e4892f246daf32a92ec12e6986fd980175944546091c4499b90b",
+      "roles_sha256": "66a1e033bc1b9e79894c371c86c3887732022cc39c3850ca7f75b1d4627c93e3",
+      "smooth_sha256": "5b97d52589a0f8af6731567aa40c019b8786783082f8d2b97abfa1f9d480278d",
+      "vertices": 193040,
+      "vertices_sha256": "91b1a786630842e3d7b33764196fc4c797b70b074a17e41a8fc6188340282604"
+    },
+    "old_note_sha256": "a5ed0c04a2080a98f21e1fbb452f52d6e3e619c86d8239aefefc98d3c066d7ea",
+    "protected_scene": "01360c6d884bba80d9d261e4fe44d0bd15ac41c07a36347291c73768b2a9f8e8",
+    "wood_topology": [
+      "8eb8b8398020acd15bcb5dc9f69fabe1f9092612f355d2bb96f929921683fb19",
+      "e66a2e784ef98194fc96d49ad78bbb4926cf71f3b2a165e35e90f80a7f2e5e02",
+      "446f09947cc6c8614ee29ed073f0e88d48c508d195d9c961c04fc36434f061ab",
+      "75e570cd4eeecc075cde2e1ea8db0f1a1942f7b672ba71d28523f2aa8c2a5265"
+    ]
+  },
+  "physical_atlas_source_sha256": "c49e6d7c0323a856e0861d5c2e72c6c86fcf9cd65a3dd31ba66bfd75dbfd872e",
+  "prior_native_readback_sha256": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6",
+  "prior_native_sha256": "c82332c9ab8ee96a05aa7be236293733b4f26b55a84c10e6e4bc0bd26ab80307",
+  "schema": "anuxeve.rare-tree.r8L-stratified-living-bark-native-author.v1",
+  "scope": "Actual additive R8L same anatomy and real source lineage; newly authored physically layered longitudinal bark texture, not a photo scan. Native stock and matched visual acceptance separate.",
+  "species": "ginkgo"
+}

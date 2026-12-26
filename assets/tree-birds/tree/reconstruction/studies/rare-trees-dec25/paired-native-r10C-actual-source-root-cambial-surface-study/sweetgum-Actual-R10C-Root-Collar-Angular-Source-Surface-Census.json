@@ -1,0 +1,6436 @@
+{
+  "actual_R10C_same_optical_target_source_plan_sha256": "e451d46e1ac1e14b6dc7798a7188ac57f8118950a867faea53913a6aa984ab4e",
+  "actual_R10C_same_root_tri_source_proof_sha256": "9af05405dc53a71722024d3dc9583d0fb921b85b7fea588b6ddcc9ac48de8c5c",
+  "actual_potential_original_camera_exposed_source_angular_seams": {
+    "actual_gt50_degrees": 5,
+    "actual_gt70_degrees": 2,
+    "actual_potential_visible_source_edges": 217,
+    "median_degrees": 13.724393051414845,
+    "p90_degrees": 30.810366956774818
+  },
+  "actual_root_crop_sorted_high_angle_edge_witnesses": [
+    {
+      "actual_midpoint_above_grade_m": 0.018260660191398038,
+      "angle_between_native_polygon_normals_degrees": 82.73502723854612,
+      "edge": [
+        4322,
+        290447
+      ],
+      "edge_length_m": 0.03642973978253676,
+      "face_ids": [
+        308375,
+        308380
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.5787811577320099,
+        -0.16510146856307983,
+        0.016134703531861305
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          5,
+          0
+        ],
+        [
+          "true_lateral",
+          5,
+          0
+        ]
+      ],
+      "potential_camera_facing": 0.27068431046352437,
+      "projected_exact_original_ray_midpoint_px": [
+        311.1914580612306,
+        260.1989735800055
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.011083099809162202,
+      "angle_between_native_polygon_normals_degrees": 75.1577892635497,
+      "edge": [
+        290447,
+        290453
+      ],
+      "edge_length_m": 0.036773119125919095,
+      "face_ids": [
+        308381,
+        308386
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.6105218529701233,
+        -0.1489226147532463,
+        0.008792914682999253
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "true_lateral",
+          5,
+          0
+        ],
+        [
+          "true_lateral",
+          5,
+          1
+        ]
+      ],
+      "potential_camera_facing": 0.3659655626496043,
+      "projected_exact_original_ray_midpoint_px": [
+        312.66919018340695,
+        261.59456326933065
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.040439509530874725,
+      "angle_between_native_polygon_normals_degrees": 64.90689710926915,
+      "edge": [
+        255621,
+        255622
+      ],
+      "edge_length_m": 0.09489229823973401,
+      "face_ids": [
+        3721,
+        3735
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.3261595517396927,
+        0.34122736752033234,
+        0.03910554898902774
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.8954111657387714,
+      "projected_exact_original_ray_midpoint_px": [
+        488.68905067607,
+        202.4327594655312
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.13642361553354285,
+      "angle_between_native_polygon_normals_degrees": 62.19822810630091,
+      "edge": [
+        255620,
+        255621
+      ],
+      "edge_length_m": 0.10307409493827101,
+      "face_ids": [
+        3719,
+        3734
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.306779608130455,
+        0.32811954617500305,
+        0.13521599024534225
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.862578907946934,
+      "projected_exact_original_ray_midpoint_px": [
+        484.8063608887781,
+        224.90412224911486
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.006602604224959865,
+      "angle_between_native_polygon_normals_degrees": 59.13891693151135,
+      "edge": [
+        290453,
+        290459
+      ],
+      "edge_length_m": 0.04252975256774694,
+      "face_ids": [
+        308387,
+        308392
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.6436600685119629,
+        -0.12839429080486298,
+        0.004139932862017304
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "true_lateral",
+          5,
+          1
+        ],
+        [
+          "true_lateral",
+          5,
+          2
+        ]
+      ],
+      "potential_camera_facing": 0.42041189928771183,
+      "projected_exact_original_ray_midpoint_px": [
+        314.86573468310917,
+        263.68715805232114
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.16688095445724993,
+      "angle_between_native_polygon_normals_degrees": 48.190705036664326,
+      "edge": [
+        255756,
+        255770
+      ],
+      "edge_length_m": 0.17308459580454463,
+      "face_ids": [
+        4814,
+        4815
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.39315153658390045,
+        -0.3985748887062073,
+        0.16571564227342606
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9717428118393061,
+      "projected_exact_original_ray_midpoint_px": [
+        320.03009883597053,
+        194.44807786222532
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.17130453680518973,
+      "angle_between_native_polygon_normals_degrees": 46.12886601174542,
+      "edge": [
+        255648,
+        255662
+      ],
+      "edge_length_m": 0.19655132328797398,
+      "face_ids": [
+        3942,
+        3943
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.03007416846230626,
+        0.49436186254024506,
+        0.17027168348431587
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.3514474982240877,
+      "projected_exact_original_ray_midpoint_px": [
+        484.8323968609177,
+        267.4057868713127
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.43530715565494715,
+      "angle_between_native_polygon_normals_degrees": 43.567325574913696,
+      "edge": [
+        179,
+        220
+      ],
+      "edge_length_m": 0.1484339437087852,
+      "face_ids": [
+        182,
+        3499
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.381079837679863,
+        -0.024148371536284685,
+        0.4345312714576721
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9870167053056151,
+      "projected_exact_original_ray_midpoint_px": [
+        412.91171930951896,
+        275.49627125695883
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.1316775276467842,
+      "angle_between_native_polygon_normals_degrees": 42.80034442829198,
+      "edge": [
+        255700,
+        255714
+      ],
+      "edge_length_m": 0.09982483707311691,
+      "face_ids": [
+        4368,
+        4369
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.39934809505939484,
+        -0.27983519434928894,
+        0.13022249564528465
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.2853392263755333,
+      "projected_exact_original_ray_midpoint_px": [
+        296.90550604572036,
+        265.67535813554355
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.060226490173260205,
+      "angle_between_native_polygon_normals_degrees": 42.2230395857759,
+      "edge": [
+        3590,
+        3604
+      ],
+      "edge_length_m": 0.09565141982645524,
+      "face_ids": [
+        3313,
+        3314
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.6610134541988373,
+        0.12283935397863388,
+        0.05765671655535698
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          1,
+          0
+        ],
+        [
+          "original",
+          1,
+          1
+        ]
+      ],
+      "potential_camera_facing": 0.500222773140702,
+      "projected_exact_original_ray_midpoint_px": [
+        476.73846826057024,
+        159.6804459191604
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.024363863464962113,
+      "angle_between_native_polygon_normals_degrees": 41.774316512162315,
+      "edge": [
+        255581,
+        255594
+      ],
+      "edge_length_m": 0.11639315806402745,
+      "face_ids": [
+        3503,
+        3517
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5182679295539856,
+        -0.030672007240355015,
+        0.022941753268241882
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.7239375403381073,
+      "projected_exact_original_ray_midpoint_px": [
+        423.41129070093064,
+        162.319643958185
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.10174100305758713,
+      "angle_between_native_polygon_normals_degrees": 40.41496278291194,
+      "edge": [
+        255699,
+        255700
+      ],
+      "edge_length_m": 0.11909670531978199,
+      "face_ids": [
+        4349,
+        4368
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.36925868690013885,
+        -0.28071844577789307,
+        0.10042460449039936
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.16175716080986713,
+      "projected_exact_original_ray_midpoint_px": [
+        298.63869518081066,
+        257.3361067728981
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.0889796698579698,
+      "angle_between_native_polygon_normals_degrees": 40.25008904980504,
+      "edge": [
+        255604,
+        255605
+      ],
+      "edge_length_m": 0.03915702602403582,
+      "face_ids": [
+        3513,
+        3527
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5738851428031921,
+        0.062100136652588844,
+        0.08711161091923714
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.8550939265421051,
+      "projected_exact_original_ray_midpoint_px": [
+        452.2239065837284,
+        174.6186749950872
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.12581220113545144,
+      "angle_between_native_polygon_normals_degrees": 39.53033406545537,
+      "edge": [
+        255593,
+        255607
+      ],
+      "edge_length_m": 0.19967200029483553,
+      "face_ids": [
+        3515,
+        3516
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5238238126039505,
+        -0.016446831170469522,
+        0.12434604577720165
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9030486809660275,
+      "projected_exact_original_ray_midpoint_px": [
+        427.99332515059245,
+        185.78218445530769
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.09996368652952889,
+      "angle_between_native_polygon_normals_degrees": 38.79742923176753,
+      "edge": [
+        255588,
+        255602
+      ],
+      "edge_length_m": 0.1004846560607515,
+      "face_ids": [
+        3510,
+        3511
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5051684528589249,
+        0.1637943908572197,
+        0.09828446060419083
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.12182646194648625,
+      "projected_exact_original_ray_midpoint_px": [
+        469.0483098919849,
+        189.41604346088639
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.07669544122797303,
+      "angle_between_native_polygon_normals_degrees": 37.78579987008656,
+      "edge": [
+        255605,
+        255606
+      ],
+      "edge_length_m": 0.035133581262337225,
+      "face_ids": [
+        3514,
+        3528
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5791228711605072,
+        0.027495353017002344,
+        0.07485223934054375
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9285445617705679,
+      "projected_exact_original_ray_midpoint_px": [
+        444.26719855241004,
+        169.57653859020678
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.061679029886893756,
+      "angle_between_native_polygon_normals_degrees": 36.14684596916031,
+      "edge": [
+        3591,
+        3605
+      ],
+      "edge_length_m": 0.09696145686764854,
+      "face_ids": [
+        3314,
+        3315
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.6665637791156769,
+        0.09449569135904312,
+        0.05913610942661762
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          1,
+          0
+        ],
+        [
+          "original",
+          1,
+          1
+        ]
+      ],
+      "potential_camera_facing": 0.9036963000381804,
+      "projected_exact_original_ray_midpoint_px": [
+        470.47685262699133,
+        158.03855365867324
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.08847855800592072,
+      "angle_between_native_polygon_normals_degrees": 35.74128688470673,
+      "edge": [
+        4318,
+        4332
+      ],
+      "edge_length_m": 0.11196438722450698,
+      "face_ids": [
+        4173,
+        4174
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.5606770515441895,
+        -0.29094651341438293,
+        0.08607606217265129
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          5,
+          0
+        ],
+        [
+          "original",
+          5,
+          1
+        ]
+      ],
+      "potential_camera_facing": 0.31631842546587613,
+      "projected_exact_original_ray_midpoint_px": [
+        286.35974279151253,
+        268.8312863189293
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.07477543854762314,
+      "angle_between_native_polygon_normals_degrees": 33.406536315547676,
+      "edge": [
+        255587,
+        255588
+      ],
+      "edge_length_m": 0.08702851975635369,
+      "face_ids": [
+        3491,
+        3510
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.4684060961008072,
+        0.1741766408085823,
+        0.0732728112488985
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.06608752420582996,
+      "projected_exact_original_ray_midpoint_px": [
+        467.1044871616133,
+        188.3519799307839
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.08996967779056175,
+      "angle_between_native_polygon_normals_degrees": 32.79946415932563,
+      "edge": [
+        3590,
+        255603
+      ],
+      "edge_length_m": 0.06164528358088212,
+      "face_ids": [
+        3525,
+        3526
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5907585918903351,
+        0.11920635029673576,
+        0.08787992969155312
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          1,
+          0
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.5250656911755018,
+      "projected_exact_original_ray_midpoint_px": [
+        467.98020015100144,
+        175.25827538734822
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.41412602027779316,
+      "angle_between_native_polygon_normals_degrees": 32.08378116072283,
+      "edge": [
+        172,
+        214
+      ],
+      "edge_length_m": 0.24582475336268536,
+      "face_ids": [
+        134,
+        135
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.2041478157043457,
+        -0.35187456011772156,
+        0.41352030634880066
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.7989613964498273,
+      "projected_exact_original_ray_midpoint_px": [
+        316.1821310565381,
+        275.6126673700868
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.09497397212386555,
+      "angle_between_native_polygon_normals_degrees": 31.28835379355959,
+      "edge": [
+        255603,
+        255604
+      ],
+      "edge_length_m": 0.043588338881070894,
+      "face_ids": [
+        3512,
+        3526
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5653969049453735,
+        0.10164184868335724,
+        0.09308140724897385
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.6781003164018352,
+      "projected_exact_original_ray_midpoint_px": [
+        460.8921274198629,
+        178.75036136630428
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.10367604586862954,
+      "angle_between_native_polygon_normals_degrees": 30.49170906558496,
+      "edge": [
+        3955,
+        255660
+      ],
+      "edge_length_m": 0.06496657482506112,
+      "face_ids": [
+        3954,
+        3955
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.11763729527592659,
+        0.5743333101272583,
+        0.10233410820364952
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          3,
+          0
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.11403791518355229,
+      "projected_exact_original_ray_midpoint_px": [
+        491.35940502531514,
+        262.5915973371374
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.1386028713283942,
+      "angle_between_native_polygon_normals_degrees": 30.261448777264768,
+      "edge": [
+        255592,
+        255606
+      ],
+      "edge_length_m": 0.17158440684869883,
+      "face_ids": [
+        3514,
+        3515
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5292267799377441,
+        0.006931465468369424,
+        0.13708023726940155
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9784215527674051,
+      "projected_exact_original_ray_midpoint_px": [
+        434.3564735893304,
+        189.1634695757245
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.13737439302899698,
+      "angle_between_native_polygon_normals_degrees": 29.32124392671067,
+      "edge": [
+        255588,
+        255589
+      ],
+      "edge_length_m": 0.05947529530186485,
+      "face_ids": [
+        3492,
+        3511
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.46282529830932617,
+        0.14762356877326965,
+        0.13596484437584877
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.5081525235548449,
+      "projected_exact_original_ray_midpoint_px": [
+        460.8714858253294,
+        202.25191244329073
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.2728517066769523,
+      "angle_between_native_polygon_normals_degrees": 29.200958963450322,
+      "edge": [
+        175,
+        255756
+      ],
+      "edge_length_m": 0.15592174906946044,
+      "face_ids": [
+        4793,
+        4794
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.35386447608470917,
+        -0.2814170718193054,
+        0.27205071598291397
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9893516025919609,
+      "projected_exact_original_ray_midpoint_px": [
+        346.30519798168336,
+        229.11961476650953
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.09223435449766931,
+      "angle_between_native_polygon_normals_degrees": 28.940225628139988,
+      "edge": [
+        4317,
+        255714
+      ],
+      "edge_length_m": 0.06329898246482461,
+      "face_ids": [
+        4382,
+        4383
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.46861761808395386,
+        -0.29346610605716705,
+        0.09037313237786293
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          5,
+          0
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.34906045411165165,
+      "projected_exact_original_ray_midpoint_px": [
+        290.58463193455543,
+        262.6641247469159
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.12087348940336085,
+      "angle_between_native_polygon_normals_degrees": 28.315311934404825,
+      "edge": [
+        150,
+        178
+      ],
+      "edge_length_m": 0.2293427374487118,
+      "face_ids": [
+        117,
+        3503
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.45704974234104156,
+        -0.06765821948647499,
+        0.11978723434731364
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.973198042137162,
+      "projected_exact_original_ray_midpoint_px": [
+        408.72008646580116,
+        190.4634485883965
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.11240270609544438,
+      "angle_between_native_polygon_normals_degrees": 27.930251623626386,
+      "edge": [
+        4318,
+        255715
+      ],
+      "edge_length_m": 0.060682730414025374,
+      "face_ids": [
+        4383,
+        4384
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.48338930308818817,
+        -0.26223447918891907,
+        0.1105639860033989
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          5,
+          0
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.2032189999892505,
+      "projected_exact_original_ray_midpoint_px": [
+        296.087402708546,
+        268.64303644877356
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.03639614950391364,
+      "angle_between_native_polygon_normals_degrees": 27.866493460806453,
+      "edge": [
+        255754,
+        255755
+      ],
+      "edge_length_m": 0.10908798283200098,
+      "face_ids": [
+        4791,
+        4813
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.4284271150827408,
+        -0.37674422562122345,
+        0.035159280989319086
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9237584255492648,
+      "projected_exact_original_ray_midpoint_px": [
+        329.36940338467855,
+        160.5411287611509
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.14447620939560094,
+      "angle_between_native_polygon_normals_degrees": 27.35337339213599,
+      "edge": [
+        255593,
+        255594
+      ],
+      "edge_length_m": 0.1326986516314797,
+      "face_ids": [
+        3502,
+        3516
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.48653407394886017,
+        -0.026964444667100906,
+        0.14321798458695412
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.8432219267102312,
+      "projected_exact_original_ray_midpoint_px": [
+        421.6631926314464,
+        194.22121290218274
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.25843099099265054,
+      "angle_between_native_polygon_normals_degrees": 27.10014125421447,
+      "edge": [
+        184,
+        255620
+      ],
+      "edge_length_m": 0.1553399633873154,
+      "face_ids": [
+        3718,
+        3719
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.2896672785282135,
+        0.29377447068691254,
+        0.2574041411280632
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.3335110786631545,
+      "projected_exact_original_ray_midpoint_px": [
+        476.62659381465016,
+        252.7779153652321
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.07542205787844987,
+      "angle_between_native_polygon_normals_degrees": 26.445822459440883,
+      "edge": [
+        3591,
+        3592
+      ],
+      "edge_length_m": 0.03452750267748504,
+      "face_ids": [
+        3315,
+        3527
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.6305050253868103,
+        0.06405842676758766,
+        0.0731884017586708
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          1,
+          0
+        ],
+        [
+          "original",
+          1,
+          0
+        ]
+      ],
+      "potential_camera_facing": 0.8891918601568943,
+      "projected_exact_original_ray_midpoint_px": [
+        458.9211759833713,
+        164.5371125486705
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.18315694798631915,
+      "angle_between_native_polygon_normals_degrees": 26.37111806360781,
+      "edge": [
+        153,
+        184
+      ],
+      "edge_length_m": 0.3050506253861605,
+      "face_ids": [
+        119,
+        3720
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.31172019243240356,
+        0.29194626212120056,
+        0.1820503994822502
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.5016335875607902,
+      "projected_exact_original_ray_midpoint_px": [
+        477.78552846935804,
+        233.9471101578587
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.08452546423606162,
+      "angle_between_native_polygon_normals_degrees": 25.857115827664384,
+      "edge": [
+        3954,
+        3955
+      ],
+      "edge_length_m": 0.0299500165688743,
+      "face_ids": [
+        3754,
+        3954
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.13619989156723022,
+        0.5983067750930786,
+        0.08307325467467308
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          3,
+          0
+        ],
+        [
+          "original",
+          3,
+          0
+        ]
+      ],
+      "potential_camera_facing": 0.08893118627536692,
+      "projected_exact_original_ray_midpoint_px": [
+        493.9887799303008,
+        260.8788766259719
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.35320629553177135,
+      "angle_between_native_polygon_normals_degrees": 24.675190918070303,
+      "edge": [
+        220,
+        255592
+      ],
+      "edge_length_m": 0.32217850665937126,
+      "face_ids": [
+        3499,
+        3500
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.41682155430316925,
+        -0.024168988806195557,
+        0.3522786647081375
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9691921853757113,
+      "projected_exact_original_ray_midpoint_px": [
+        416.15768084208906,
+        251.98773810675874
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.1670973393894283,
+      "angle_between_native_polygon_normals_degrees": 24.658544537553677,
+      "edge": [
+        255648,
+        255649
+      ],
+      "edge_length_m": 0.17208170375278933,
+      "face_ids": [
+        3929,
+        3943
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.012068180367350578,
+        0.4613824039697647,
+        0.1661817654967308
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.4224591014637651,
+      "projected_exact_original_ray_midpoint_px": [
+        480.04245149024814,
+        264.1117010435422
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.0321006222208592,
+      "angle_between_native_polygon_normals_degrees": 24.31746378937643,
+      "edge": [
+        255649,
+        255650
+      ],
+      "edge_length_m": 0.10852568839729886,
+      "face_ids": [
+        3930,
+        3944
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.010870722588151693,
+        0.49901220202445984,
+        0.031030932441353798
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.4535649566053292,
+      "projected_exact_original_ray_midpoint_px": [
+        486.3602449915024,
+        237.47305790738574
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.2022789510034243,
+      "angle_between_native_polygon_normals_degrees": 24.293962253314163,
+      "edge": [
+        255619,
+        255620
+      ],
+      "edge_length_m": 0.04917197068605309,
+      "face_ids": [
+        3717,
+        3733
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.2768763601779938,
+        0.32447586953639984,
+        0.20119894295930862
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.37729576206423915,
+      "projected_exact_original_ray_midpoint_px": [
+        481.498977251503,
+        242.1927460683493
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.08985652942194096,
+      "angle_between_native_polygon_normals_degrees": 24.260674092824484,
+      "edge": [
+        3591,
+        255604
+      ],
+      "edge_length_m": 0.05815855678348285,
+      "face_ids": [
+        3526,
+        3527
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.598765641450882,
+        0.07930314168334007,
+        0.08780035376548767
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          1,
+          0
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.6915085075031112,
+      "projected_exact_original_ray_midpoint_px": [
+        459.2182308922606,
+        172.52609819470382
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.1666137867241579,
+      "angle_between_native_polygon_normals_degrees": 24.230149531679817,
+      "edge": [
+        255589,
+        255590
+      ],
+      "edge_length_m": 0.04643371895603256,
+      "face_ids": [
+        3494,
+        3512
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.47239355742931366,
+        0.10586310550570488,
+        0.1652422994375229
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.7323735682621962,
+      "projected_exact_original_ray_midpoint_px": [
+        452.3049653492384,
+        206.3349321721405
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.0553119927124815,
+      "angle_between_native_polygon_normals_degrees": 24.219896398894114,
+      "edge": [
+        3592,
+        3593
+      ],
+      "edge_length_m": 0.03207213053332993,
+      "face_ids": [
+        3316,
+        3528
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.6362695097923279,
+        0.03828625567257404,
+        0.05308656394481659
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          1,
+          0
+        ],
+        [
+          "original",
+          1,
+          0
+        ]
+      ],
+      "potential_camera_facing": 0.9494645227500874,
+      "projected_exact_original_ray_midpoint_px": [
+        453.0519351323685,
+        157.87537186968422
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.05703107567047664,
+      "angle_between_native_polygon_normals_degrees": 24.017912133359033,
+      "edge": [
+        255606,
+        255607
+      ],
+      "edge_length_m": 0.03383969824091627,
+      "face_ids": [
+        3515,
+        3529
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5801805853843689,
+        0.0007607480511069298,
+        0.05521884374320507
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9529243505716043,
+      "projected_exact_original_ray_midpoint_px": [
+        437.7009095313436,
+        163.639513384495
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.11358982333567018,
+      "angle_between_native_polygon_normals_degrees": 24.0090343867655,
+      "edge": [
+        255660,
+        255661
+      ],
+      "edge_length_m": 0.03923202580161546,
+      "face_ids": [
+        3941,
+        3955
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.09582555294036865,
+        0.5489476919174194,
+        0.1123579815030098
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.1029754049557562,
+      "projected_exact_original_ray_midpoint_px": [
+        488.6912894227909,
+        262.1489684194022
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.10374812467467065,
+      "angle_between_native_polygon_normals_degrees": 23.974852147027544,
+      "edge": [
+        4681,
+        255770
+      ],
+      "edge_length_m": 0.0925972034402944,
+      "face_ids": [
+        4828,
+        4829
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.427517905831337,
+        -0.5084614306688309,
+        0.10215877741575241
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          7,
+          0
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9484761533230054,
+      "projected_exact_original_ray_midpoint_px": [
+        294.53197398621586,
+        170.47212569568063
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.047366293517055506,
+      "angle_between_native_polygon_normals_degrees": 23.860114131192727,
+      "edge": [
+        4680,
+        4694
+      ],
+      "edge_length_m": 0.0702526100885295,
+      "face_ids": [
+        4611,
+        4612
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.47028620541095734,
+        -0.5664396584033966,
+        0.04543617554008961
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          7,
+          0
+        ],
+        [
+          "original",
+          7,
+          1
+        ]
+      ],
+      "potential_camera_facing": 0.9794098122579629,
+      "projected_exact_original_ray_midpoint_px": [
+        282.729234104928,
+        148.81456454867657
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.26870755119508705,
+      "angle_between_native_polygon_normals_degrees": 23.831410174876776,
+      "edge": [
+        181,
+        182
+      ],
+      "edge_length_m": 0.09897972368448198,
+      "face_ids": [
+        143,
+        3493
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.39226578176021576,
+        0.15769816562533379,
+        0.2676209807395935
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.6882892523437405,
+      "projected_exact_original_ray_midpoint_px": [
+        456.71452325031385,
+        240.60788863893117
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.05746085106012124,
+      "angle_between_native_polygon_normals_degrees": 23.67605988250501,
+      "edge": [
+        3593,
+        255606
+      ],
+      "edge_length_m": 0.06569867159785539,
+      "face_ids": [
+        3528,
+        3529
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.6097678542137146,
+        0.018926186952739954,
+        0.055439144372940063
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          1,
+          0
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.8885660474238921,
+      "projected_exact_original_ray_midpoint_px": [
+        445.3922820099394,
+        160.82222111083712
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.3653303034012201,
+      "angle_between_native_polygon_normals_degrees": 23.0751602122241,
+      "edge": [
+        178,
+        220
+      ],
+      "edge_length_m": 0.2781225280075046,
+      "face_ids": [
+        140,
+        3501
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.3910263925790787,
+        -0.05683384649455547,
+        0.3645309582352638
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9776791145316419,
+      "projected_exact_original_ray_midpoint_px": [
+        405.63616061376814,
+        256.3887827215592
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.3170986502577062,
+      "angle_between_native_polygon_normals_degrees": 22.8610888131773,
+      "edge": [
+        173,
+        174
+      ],
+      "edge_length_m": 0.06280881539396883,
+      "face_ids": [
+        136,
+        4796
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.28397655487060547,
+        -0.3052303344011307,
+        0.3164484053850174
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.8516922838601019,
+      "projected_exact_original_ray_midpoint_px": [
+        334.5632105840925,
+        246.04055833159026
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.306580183219072,
+      "angle_between_native_polygon_normals_degrees": 22.631210381394503,
+      "edge": [
+        172,
+        173
+      ],
+      "edge_length_m": 0.07279510690617903,
+      "face_ids": [
+        135,
+        4798
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.2418045997619629,
+        -0.35603585839271545,
+        0.30590368807315826
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9201008209198344,
+      "projected_exact_original_ray_midpoint_px": [
+        318.71247825426383,
+        245.83588779298597
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.20211463225900922,
+      "angle_between_native_polygon_normals_degrees": 22.62955396156245,
+      "edge": [
+        255758,
+        255759
+      ],
+      "edge_length_m": 0.05999844538149707,
+      "face_ids": [
+        4799,
+        4817
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.27100081741809845,
+        -0.43928617238998413,
+        0.20115048438310623
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.751289471730014,
+      "projected_exact_original_ray_midpoint_px": [
+        300.705526582022,
+        214.85725516109756
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.015560644862981077,
+      "angle_between_native_polygon_normals_degrees": 22.609040711250728,
+      "edge": [
+        4693,
+        4694
+      ],
+      "edge_length_m": 0.04046513679457078,
+      "face_ids": [
+        4611,
+        4625
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.4840558171272278,
+        -0.5881971716880798,
+        0.013503829599358141
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          7,
+          1
+        ],
+        [
+          "original",
+          7,
+          1
+        ]
+      ],
+      "potential_camera_facing": 0.958317567093948,
+      "projected_exact_original_ray_midpoint_px": [
+        278.2396777580233,
+        138.35429502298206
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.2077543814869846,
+      "angle_between_native_polygon_normals_degrees": 22.437850259236296,
+      "edge": [
+        168,
+        210
+      ],
+      "edge_length_m": 0.31859271397903227,
+      "face_ids": [
+        131,
+        4570
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.0331161692738533,
+        -0.4343056380748749,
+        0.20689230412244797
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.4373920053000648,
+      "projected_exact_original_ray_midpoint_px": [
+        282.7234011437207,
+        246.8012497381348
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.18190282275263828,
+      "angle_between_native_polygon_normals_degrees": 22.4350396968315,
+      "edge": [
+        255616,
+        255617
+      ],
+      "edge_length_m": 0.03738744231400659,
+      "face_ids": [
+        3712,
+        3730
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.20061884820461273,
+        0.3865247219800949,
+        0.18085642904043198
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.07182726327696659,
+      "projected_exact_original_ray_midpoint_px": [
+        486.5300513852274,
+        246.73767514978388
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.06980801701762664,
+      "angle_between_native_polygon_normals_degrees": 22.33418202591223,
+      "edge": [
+        3589,
+        255602
+      ],
+      "edge_length_m": 0.07212639165890376,
+      "face_ids": [
+        3524,
+        3525
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5848245918750763,
+        0.152048759162426,
+        0.06767718866467476
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          1,
+          0
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.29981713894445466,
+      "projected_exact_original_ray_midpoint_px": [
+        474.96081457070784,
+        172.65751120868117
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.3248047145737955,
+      "angle_between_native_polygon_normals_degrees": 22.091196709558055,
+      "edge": [
+        174,
+        175
+      ],
+      "edge_length_m": 0.06381701113621263,
+      "face_ids": [
+        137,
+        4794
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.3239865005016327,
+        -0.2577347755432129,
+        0.3241310119628906
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9394157014566593,
+      "projected_exact_original_ray_midpoint_px": [
+        349.6431753409802,
+        245.66569480684805
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.4129486222102692,
+      "angle_between_native_polygon_normals_degrees": 21.779259474360742,
+      "edge": [
+        210,
+        211
+      ],
+      "edge_length_m": 0.12273348621561807,
+      "face_ids": [
+        131,
+        172
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.0008061416447162628,
+        -0.37563882768154144,
+        0.41232918202877045
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.401305218222592,
+      "projected_exact_original_ray_midpoint_px": [
+        296.45673588067336,
+        292.1665622693022
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.017200718856723876,
+      "angle_between_native_polygon_normals_degrees": 21.727632077445243,
+      "edge": [
+        3606,
+        3607
+      ],
+      "edge_length_m": 0.02242226858227552,
+      "face_ids": [
+        3316,
+        3330
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.6997717022895813,
+        0.08597805351018906,
+        0.014438978163525462
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          1,
+          1
+        ],
+        [
+          "original",
+          1,
+          1
+        ]
+      ],
+      "potential_camera_facing": 0.9548618892669611,
+      "projected_exact_original_ray_midpoint_px": [
+        471.7566652006607,
+        142.8333731111244
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.3537711716603499,
+      "angle_between_native_polygon_normals_degrees": 21.38085809430474,
+      "edge": [
+        220,
+        255593
+      ],
+      "edge_length_m": 0.3141416491700821,
+      "face_ids": [
+        3500,
+        3501
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.4119010269641876,
+        -0.03713687043637037,
+        0.352873831987381
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9814670726112805,
+      "projected_exact_original_ray_midpoint_px": [
+        412.4882806846132,
+        252.1459806243031
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.3766019579281938,
+      "angle_between_native_polygon_normals_degrees": 21.237876760721093,
+      "edge": [
+        185,
+        186
+      ],
+      "edge_length_m": 0.07070118259813131,
+      "face_ids": [
+        147,
+        3715
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.19889943301677704,
+        0.29524049162864685,
+        0.37586960196495056
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.31369853271005216,
+      "projected_exact_original_ray_midpoint_px": [
+        468.4686494430856,
+        287.5118277119553
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.2552431937080437,
+      "angle_between_native_polygon_normals_degrees": 20.970855136961738,
+      "edge": [
+        171,
+        255760
+      ],
+      "edge_length_m": 0.1369076989953063,
+      "face_ids": [
+        4801,
+        4802
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.17519129812717438,
+        -0.4364486485719681,
+        0.2544209435582161
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.43143523226394814,
+      "projected_exact_original_ray_midpoint_px": [
+        294.44181507304506,
+        237.28634175587922
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.18018971044203058,
+      "angle_between_native_polygon_normals_degrees": 20.82288390707501,
+      "edge": [
+        255590,
+        255591
+      ],
+      "edge_length_m": 0.0432393738183692,
+      "face_ids": [
+        3496,
+        3513
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.47991810739040375,
+        0.06395788118243217,
+        0.1788533329963684
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.8465980299143413,
+      "projected_exact_original_ray_midpoint_px": [
+        443.19887693118847,
+        207.03242953852725
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.3040011376177587,
+      "angle_between_native_polygon_normals_degrees": 20.79397228686128,
+      "edge": [
+        171,
+        172
+      ],
+      "edge_length_m": 0.06868357070240261,
+      "face_ids": [
+        134,
+        4800
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.18995846062898636,
+        -0.393110066652298,
+        0.30329984426498413
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.642109173608037,
+      "projected_exact_original_ray_midpoint_px": [
+        305.7980590304512,
+        248.89530685469168
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.15083044973280016,
+      "angle_between_native_polygon_normals_degrees": 20.790415833002875,
+      "edge": [
+        255755,
+        255756
+      ],
+      "edge_length_m": 0.13972164411874033,
+      "face_ids": [
+        4793,
+        4814
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.38961081206798553,
+        -0.3480082303285599,
+        0.1497909277677536
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9628648010455828,
+      "projected_exact_original_ray_midpoint_px": [
+        332.9400904020032,
+        193.32934807702995
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.4236366144303225,
+      "angle_between_native_polygon_normals_degrees": 20.74529827553862,
+      "edge": [
+        171,
+        213
+      ],
+      "edge_length_m": 0.23655169334889306,
+      "face_ids": [
+        133,
+        134
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.1453036144375801,
+        -0.36866070330142975,
+        0.4230481684207916
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.4461037189648466,
+      "projected_exact_original_ray_midpoint_px": [
+        307.74623290304436,
+        282.6408251212894
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.19991365688365018,
+      "angle_between_native_polygon_normals_degrees": 20.49761553486172,
+      "edge": [
+        255617,
+        255618
+      ],
+      "edge_length_m": 0.038636458861998735,
+      "face_ids": [
+        3714,
+        3731
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.22559524327516556,
+        0.3644818812608719,
+        0.19887064397335052
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.26597856599096464,
+      "projected_exact_original_ray_midpoint_px": [
+        484.6596143445207,
+        247.71641617981845
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.07858200369327187,
+      "angle_between_native_polygon_normals_degrees": 20.322312941913296,
+      "edge": [
+        3955,
+        3956
+      ],
+      "edge_length_m": 0.028995424509435187,
+      "face_ids": [
+        3755,
+        3955
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.1093887984752655,
+        0.6041148900985718,
+        0.07710029929876328
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          3,
+          0
+        ],
+        [
+          "original",
+          3,
+          0
+        ]
+      ],
+      "potential_camera_facing": 0.4491124780323098,
+      "projected_exact_original_ray_midpoint_px": [
+        497.6698651413194,
+        257.77840490045446
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.030199009064837697,
+      "angle_between_native_polygon_normals_degrees": 20.30274089136733,
+      "edge": [
+        3593,
+        3594
+      ],
+      "edge_length_m": 0.03356546353732424,
+      "face_ids": [
+        3317,
+        3529
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.6414478421211243,
+        0.018382839858531952,
+        0.02797161554917693
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          1,
+          0
+        ],
+        [
+          "original",
+          1,
+          0
+        ]
+      ],
+      "potential_camera_facing": 0.9467357043866079,
+      "projected_exact_original_ray_midpoint_px": [
+        448.51001637330177,
+        150.3600514684438
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.12658991450330775,
+      "angle_between_native_polygon_normals_degrees": 20.281223654886045,
+      "edge": [
+        255589,
+        255603
+      ],
+      "edge_length_m": 0.11280390197861921,
+      "face_ids": [
+        3511,
+        3512
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5141052752733231,
+        0.12492946162819862,
+        0.12495075166225433
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.5740796203764679,
+      "projected_exact_original_ray_midpoint_px": [
+        461.10513066052215,
+        192.98035482004678
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.04437255312317331,
+      "angle_between_native_polygon_normals_degrees": 20.228435444325324,
+      "edge": [
+        4316,
+        4330
+      ],
+      "edge_length_m": 0.10396282272947854,
+      "face_ids": [
+        4171,
+        4172
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.5353437960147858,
+        -0.3342950791120529,
+        0.041967518627643585
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          5,
+          0
+        ],
+        [
+          "original",
+          5,
+          1
+        ]
+      ],
+      "potential_camera_facing": 0.5249956554202982,
+      "projected_exact_original_ray_midpoint_px": [
+        279.1821996544161,
+        257.15033998126535
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.3522170640374528,
+      "angle_between_native_polygon_normals_degrees": 20.135897920577847,
+      "edge": [
+        179,
+        180
+      ],
+      "edge_length_m": 0.07194708502262077,
+      "face_ids": [
+        141,
+        3497
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.40611761808395386,
+        0.03338034590706229,
+        0.3512813448905945
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.8258512367789811,
+      "projected_exact_original_ray_midpoint_px": [
+        429.146146643953,
+        254.70908179433394
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.08485677384290817,
+      "angle_between_native_polygon_normals_degrees": 19.93716896042869,
+      "edge": [
+        3590,
+        3591
+      ],
+      "edge_length_m": 0.03783526963338014,
+      "face_ids": [
+        3314,
+        3526
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.6241273283958435,
+        0.0968676432967186,
+        0.08259887620806694
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          1,
+          0
+        ],
+        [
+          "original",
+          1,
+          0
+        ]
+      ],
+      "potential_camera_facing": 0.6795362600147965,
+      "projected_exact_original_ray_midpoint_px": [
+        466.3063036233991,
+        169.03401221574777
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.31946705882419385,
+      "angle_between_native_polygon_normals_degrees": 19.13516762337013,
+      "edge": [
+        180,
+        181
+      ],
+      "edge_length_m": 0.06775945061995571,
+      "face_ids": [
+        142,
+        3495
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.4005775600671768,
+        0.09442221373319626,
+        0.3184673637151718
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.7542056809355259,
+      "projected_exact_original_ray_midpoint_px": [
+        443.0591602488623,
+        249.51719508923384
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.06203016064355816,
+      "angle_between_native_polygon_normals_degrees": 19.04341123990772,
+      "edge": [
+        4680,
+        255769
+      ],
+      "edge_length_m": 0.07385966771770192,
+      "face_ids": [
+        4827,
+        4828
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.4562971442937851,
+        -0.49919064342975616,
+        0.060370659455657005
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          7,
+          0
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.9508896221191534,
+      "projected_exact_original_ray_midpoint_px": [
+        299.4361744488669,
+        157.35593814730586
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.036309910619076284,
+      "angle_between_native_polygon_normals_degrees": 18.86238808608352,
+      "edge": [
+        255594,
+        255608
+      ],
+      "edge_length_m": 0.12481646290817228,
+      "face_ids": [
+        3516,
+        3517
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.5482485294342041,
+        -0.026546403765678406,
+        0.034717048052698374
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.5814956933299189,
+      "projected_exact_original_ray_midpoint_px": [
+        427.56967035586183,
+        161.44298837352017
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.33465485243450355,
+      "angle_between_native_polygon_normals_degrees": 18.7849512247367,
+      "edge": [
+        209,
+        210
+      ],
+      "edge_length_m": 0.08521824478953538,
+      "face_ids": [
+        171,
+        4572
+      ],
+      "old_current_source_position_midpoint_m": [
+        -0.061555225402116776,
+        -0.39977991580963135,
+        0.33387891948223114
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.3614928911623,
+      "projected_exact_original_ray_midpoint_px": [
+        287.72123783062943,
+        278.37420867847226
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.12122215090989893,
+      "angle_between_native_polygon_normals_degrees": 18.784291447147886,
+      "edge": [
+        4682,
+        255771
+      ],
+      "edge_length_m": 0.08007292573183492,
+      "face_ids": [
+        4829,
+        4830
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.3952023386955261,
+        -0.5302854180335999,
+        0.1196601539850235
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "original",
+          7,
+          0
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.8036733249905037,
+      "projected_exact_original_ray_midpoint_px": [
+        286.39089235024073,
+        177.60885898358688
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.21001322577601755,
+      "angle_between_native_polygon_normals_degrees": 18.129633287769853,
+      "edge": [
+        255757,
+        255758
+      ],
+      "edge_length_m": 0.05947690870145715,
+      "face_ids": [
+        4797,
+        4816
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.31196779012680054,
+        -0.3966396749019623,
+        0.20908363163471222
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.8285061071294143,
+      "projected_exact_original_ray_midpoint_px": [
+        314.32991442220674,
+        214.02359740159875
+      ],
+      "same_actual_crop_source_region": true
+    },
+    {
+      "actual_midpoint_above_grade_m": 0.21376972536560238,
+      "angle_between_native_polygon_normals_degrees": 18.11406400962112,
+      "edge": [
+        255618,
+        255619
+      ],
+      "edge_length_m": 0.033755028014199634,
+      "face_ids": [
+        3716,
+        3732
+      ],
+      "old_current_source_position_midpoint_m": [
+        0.24802539497613907,
+        0.33996133506298065,
+        0.21273912489414215
+      ],
+      "old_plant_host_address_on_edge": false,
+      "original_actual_root_ring_owners": [
+        [
+          "trunk",
+          -1,
+          -1
+        ],
+        [
+          "trunk",
+          -1,
+          -1
+        ]
+      ],
+      "potential_camera_facing": 0.4152235260247741,
+      "projected_exact_original_ray_midpoint_px": [
+        481.89590906819797,
+        247.93817330043697
+      ],
+      "same_actual_crop_source_region": true
+    }
+  ],
+  "actual_root_topology_faces": 1849,
+  "actual_source_original_root_and_new_lateral_ring_sections": [
+    {
+      "axis": 1,
+      "kind": "original",
+      "stations": [
+        {
+          "centre_m": [
+            0.6288844091551644,
+            0.10111450211011938,
+            0.0015882341457264765
+          ],
+          "cross_section": {
+            "body_height": 0.15470929443836212,
+            "body_width": 0.2395355218593307,
+            "bottom": -0.0696432756529756,
+            "crest": 0.08496105422242198,
+            "crossings": 2,
+            "width": 0.20067762216540974
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3587,
+            3588,
+            3589,
+            3590,
+            3591,
+            3592,
+            3593,
+            3594,
+            3595,
+            3596,
+            3597,
+            3598,
+            3599,
+            3600
+          ],
+          "station": 0
+        },
+        {
+          "centre_m": [
+            0.6727745958736965,
+            0.1170991172756268,
+            -0.03340500702948442
+          ],
+          "cross_section": {
+            "body_height": 0.1329330839216709,
+            "body_width": 0.23195711206459257,
+            "bottom": -0.09474724316774435,
+            "crest": 0.038623149784118634,
+            "crossings": 2,
+            "width": 0.09723083148597852
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3601,
+            3602,
+            3603,
+            3604,
+            3605,
+            3606,
+            3607,
+            3608,
+            3609,
+            3610,
+            3611,
+            3612,
+            3613,
+            3614
+          ],
+          "station": 1
+        },
+        {
+          "centre_m": [
+            0.7145538244928632,
+            0.11342364376676935,
+            -0.08550835054899965
+          ],
+          "cross_section": {
+            "body_height": 0.11660819873213768,
+            "body_width": 0.19723412753797442,
+            "bottom": -0.13928659055456594,
+            "crest": -0.02186394071550288,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3615,
+            3616,
+            3617,
+            3618,
+            3619,
+            3620,
+            3621,
+            3622,
+            3623,
+            3624,
+            3625,
+            3626,
+            3627,
+            3628
+          ],
+          "station": 2
+        },
+        {
+          "centre_m": [
+            0.7518708322729383,
+            0.12244336333658014,
+            -0.1515823198216302
+          ],
+          "cross_section": {
+            "body_height": 0.09717670828104019,
+            "body_width": 0.1739222558498008,
+            "bottom": -0.1955859210771087,
+            "crest": -0.09745117021345583,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3629,
+            3630,
+            3631,
+            3632,
+            3633,
+            3634,
+            3635,
+            3636,
+            3637,
+            3638,
+            3639,
+            3640,
+            3641,
+            3642
+          ],
+          "station": 3
+        },
+        {
+          "centre_m": [
+            0.8029611919607434,
+            0.13472469124410832,
+            -0.21479872401271546
+          ],
+          "cross_section": {
+            "body_height": 0.10824860632419586,
+            "body_width": 0.15152928196584792,
+            "bottom": -0.26362046212136125,
+            "crest": -0.1547351290967458,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3643,
+            3644,
+            3645,
+            3646,
+            3647,
+            3648,
+            3649,
+            3650,
+            3651,
+            3652,
+            3653,
+            3654,
+            3655,
+            3656
+          ],
+          "station": 4
+        },
+        {
+          "centre_m": [
+            0.861492280449186,
+            0.1490435323544911,
+            -0.2299662551709584
+          ],
+          "cross_section": {
+            "body_height": 0.11288775503635406,
+            "body_width": 0.13016184871754655,
+            "bottom": -0.2802460785057382,
+            "crest": -0.16736968865036378,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3657,
+            3658,
+            3659,
+            3660,
+            3661,
+            3662,
+            3663,
+            3664,
+            3665,
+            3666,
+            3667,
+            3668,
+            3669,
+            3670
+          ],
+          "station": 5
+        },
+        {
+          "centre_m": [
+            0.9201029453958783,
+            0.16446762798087938,
+            -0.21321511694363185
+          ],
+          "cross_section": {
+            "body_height": 0.09206679463386536,
+            "body_width": 0.10799482534110388,
+            "bottom": -0.25299045023454125,
+            "crest": -0.16117288284340697,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3671,
+            3672,
+            3673,
+            3674,
+            3675,
+            3676,
+            3677,
+            3678,
+            3679,
+            3680,
+            3681,
+            3682,
+            3683,
+            3684
+          ],
+          "station": 6
+        },
+        {
+          "centre_m": [
+            0.9763253969805581,
+            0.1819880892123495,
+            -0.2040060439280101
+          ],
+          "cross_section": {
+            "body_height": 0.08766120672225952,
+            "body_width": 0.09502759005391123,
+            "bottom": -0.2391041392751816,
+            "crest": -0.15111290092405374,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3685,
+            3686,
+            3687,
+            3688,
+            3689,
+            3690,
+            3691,
+            3692,
+            3693,
+            3694,
+            3695,
+            3696,
+            3697,
+            3698
+          ],
+          "station": 7
+        },
+        {
+          "centre_m": [
+            1.0285893423216683,
+            0.20425848769290106,
+            -0.19058893195220403
+          ],
+          "cross_section": {
+            "body_height": 0.06048095226287842,
+            "body_width": 0.07425140988608456,
+            "bottom": -0.2140442103910379,
+            "crest": -0.15307441469690594,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3699,
+            3700,
+            3701,
+            3702,
+            3703,
+            3704,
+            3705,
+            3706,
+            3707,
+            3708,
+            3709,
+            3710,
+            3711,
+            3712
+          ],
+          "station": 8
+        },
+        {
+          "centre_m": [
+            1.075780757835933,
+            0.23247632490737097,
+            -0.17798394922699248
+          ],
+          "cross_section": {
+            "body_height": 0.03659927845001221,
+            "body_width": 0.051821468964412046,
+            "bottom": -0.18961014689272643,
+            "crest": -0.15264676817458023,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3713,
+            3714,
+            3715,
+            3716,
+            3717,
+            3718,
+            3719,
+            3720,
+            3721,
+            3722,
+            3723,
+            3724,
+            3725,
+            3726
+          ],
+          "station": 9
+        },
+        {
+          "centre_m": [
+            1.1174154451915197,
+            0.2663499393633434,
+            -0.18484320172241755
+          ],
+          "cross_section": {
+            "body_height": 0.0204785019159317,
+            "body_width": 0.030630651039070048,
+            "bottom": -0.18717672215828599,
+            "crest": -0.16657291795591553,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3727,
+            3728,
+            3729,
+            3730,
+            3731,
+            3732,
+            3733,
+            3734,
+            3735,
+            3736,
+            3737,
+            3738,
+            3739,
+            3740
+          ],
+          "station": 10
+        },
+        {
+          "centre_m": [
+            1.1540141105651855,
+            0.30372960014002665,
+            -0.19661175246749604
+          ],
+          "cross_section": {
+            "body_height": 0.011919692158699036,
+            "body_width": 0.0125335943622223,
+            "bottom": -0.19464093353192338,
+            "crest": -0.18270694195834905,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3741,
+            3742,
+            3743,
+            3744,
+            3745,
+            3746,
+            3747,
+            3748,
+            3749,
+            3750,
+            3751,
+            3752,
+            3753,
+            3754
+          ],
+          "station": 11
+        },
+        {
+          "centre_m": [
+            1.187249047415597,
+            0.3409247675112316,
+            -0.19810840700353896
+          ],
+          "cross_section": {
+            "body_height": 0.00640927255153656,
+            "body_width": 0.006569422247579493,
+            "bottom": -0.19299339317168274,
+            "crest": -0.1865856153702293,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3755,
+            3756,
+            3757,
+            3758,
+            3759,
+            3760,
+            3761,
+            3762,
+            3763,
+            3764,
+            3765,
+            3766,
+            3767,
+            3768
+          ],
+          "station": 12
+        }
+      ]
+    },
+    {
+      "axis": 2,
+      "kind": "original",
+      "stations": [
+        {
+          "centre_m": [
+            0.31629675307444166,
+            0.469767832330295,
+            0.014457072131335735
+          ],
+          "cross_section": {
+            "body_height": 0.14684082567691803,
+            "body_width": 0.18793861432270004,
+            "bottom": -0.05391329533914483,
+            "crest": 0.09284901797473724,
+            "crossings": 2,
+            "width": 0.17633440375754736
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3769,
+            3770,
+            3771,
+            3772,
+            3773,
+            3774,
+            3775,
+            3776,
+            3777,
+            3778,
+            3779,
+            3780,
+            3781,
+            3782
+          ],
+          "station": 0
+        },
+        {
+          "centre_m": [
+            0.35746158233710695,
+            0.5485605469771794,
+            0.001393155544064939
+          ],
+          "cross_section": {
+            "body_height": 0.11319831758737564,
+            "body_width": 0.15182578978446104,
+            "bottom": -0.05072465430603434,
+            "crest": 0.06262987171287265,
+            "crossings": 2,
+            "width": 0.1315054364705327
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3783,
+            3784,
+            3785,
+            3786,
+            3787,
+            3788,
+            3789,
+            3790,
+            3791,
+            3792,
+            3793,
+            3794,
+            3795,
+            3796
+          ],
+          "station": 1
+        },
+        {
+          "centre_m": [
+            0.39360559625285013,
+            0.6215001472405025,
+            -0.01986474124714732
+          ],
+          "cross_section": {
+            "body_height": 0.11918468773365021,
+            "body_width": 0.15122189654680043,
+            "bottom": -0.07384207448429697,
+            "crest": 0.04560407867658217,
+            "crossings": 2,
+            "width": 0.09577979093548768
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3797,
+            3798,
+            3799,
+            3800,
+            3801,
+            3802,
+            3803,
+            3804,
+            3805,
+            3806,
+            3807,
+            3808,
+            3809,
+            3810
+          ],
+          "station": 2
+        },
+        {
+          "centre_m": [
+            0.4314931205340794,
+            0.6905995309352875,
+            -0.0650888088026217
+          ],
+          "cross_section": {
+            "body_height": 0.1134881698526442,
+            "body_width": 0.15032923355079314,
+            "bottom": -0.11579179473477363,
+            "crest": -0.0019458895253469033,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3811,
+            3812,
+            3813,
+            3814,
+            3815,
+            3816,
+            3817,
+            3818,
+            3819,
+            3820,
+            3821,
+            3822,
+            3823,
+            3824
+          ],
+          "station": 3
+        },
+        {
+          "centre_m": [
+            0.47757587475436075,
+            0.7622643751757485,
+            -0.11322060387049403
+          ],
+          "cross_section": {
+            "body_height": 0.09623011201620102,
+            "body_width": 0.13022065530989535,
+            "bottom": -0.15506763056982673,
+            "crest": -0.05837099128940357,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3825,
+            3826,
+            3827,
+            3828,
+            3829,
+            3830,
+            3831,
+            3832,
+            3833,
+            3834,
+            3835,
+            3836,
+            3837,
+            3838
+          ],
+          "station": 4
+        },
+        {
+          "centre_m": [
+            0.531633802822658,
+            0.8417834639549255,
+            -0.17170848378113338
+          ],
+          "cross_section": {
+            "body_height": 0.08622848987579346,
+            "body_width": 0.11144649089444572,
+            "bottom": -0.2078815503416153,
+            "crest": -0.12125762397841969,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3839,
+            3840,
+            3841,
+            3842,
+            3843,
+            3844,
+            3845,
+            3846,
+            3847,
+            3848,
+            3849,
+            3850,
+            3851,
+            3852
+          ],
+          "station": 5
+        },
+        {
+          "centre_m": [
+            0.584432418857302,
+            0.9251962857586997,
+            -0.21017320666994369
+          ],
+          "cross_section": {
+            "body_height": 0.07976332306861877,
+            "body_width": 0.09258170832859755,
+            "bottom": -0.2421626780004086,
+            "crest": -0.1622354558469421,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3853,
+            3854,
+            3855,
+            3856,
+            3857,
+            3858,
+            3859,
+            3860,
+            3861,
+            3862,
+            3863,
+            3864,
+            3865,
+            3866
+          ],
+          "station": 6
+        },
+        {
+          "centre_m": [
+            0.6290616137640817,
+            1.012436866760254,
+            -0.20553938725164958
+          ],
+          "cross_section": {
+            "body_height": 0.048215270042419434,
+            "body_width": 0.08168664755051452,
+            "bottom": -0.22082499101236533,
+            "crest": -0.1723466278040324,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3867,
+            3868,
+            3869,
+            3870,
+            3871,
+            3872,
+            3873,
+            3874,
+            3875,
+            3876,
+            3877,
+            3878,
+            3879,
+            3880
+          ],
+          "station": 7
+        },
+        {
+          "centre_m": [
+            0.6653963497706822,
+            1.1030872889927454,
+            -0.18862753467900412
+          ],
+          "cross_section": {
+            "body_height": 0.032395005226135254,
+            "body_width": 0.06439717513937317,
+            "bottom": -0.19608736587194694,
+            "crest": -0.1633658478852249,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3881,
+            3882,
+            3883,
+            3884,
+            3885,
+            3886,
+            3887,
+            3888,
+            3889,
+            3890,
+            3891,
+            3892,
+            3893,
+            3894
+          ],
+          "station": 8
+        },
+        {
+          "centre_m": [
+            0.6904228840555463,
+            1.1983972702707564,
+            -0.17677064452852523
+          ],
+          "cross_section": {
+            "body_height": 0.01907294988632202,
+            "body_width": 0.04453506132640739,
+            "bottom": -0.17730872758592067,
+            "crest": -0.15800872952485706,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3895,
+            3896,
+            3897,
+            3898,
+            3899,
+            3900,
+            3901,
+            3902,
+            3903,
+            3904,
+            3905,
+            3906,
+            3907,
+            3908
+          ],
+          "station": 9
+        },
+        {
+          "centre_m": [
+            0.7032458824770791,
+            1.2983925598008292,
+            -0.18963487552745
+          ],
+          "cross_section": {
+            "body_height": 0.01802346110343933,
+            "body_width": 0.026002990314340516,
+            "bottom": -0.18775665051620585,
+            "crest": -0.16967823318754954,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3909,
+            3910,
+            3911,
+            3912,
+            3913,
+            3914,
+            3915,
+            3916,
+            3917,
+            3918,
+            3919,
+            3920,
+            3921,
+            3922
+          ],
+          "station": 10
+        },
+        {
+          "centre_m": [
+            0.7061060113566262,
+            1.401564598083496,
+            -0.20017395807164057
+          ],
+          "cross_section": {
+            "body_height": 0.010293081402778625,
+            "body_width": 0.010654446096822343,
+            "bottom": -0.19381567274732814,
+            "crest": -0.18352170745323065,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3923,
+            3924,
+            3925,
+            3926,
+            3927,
+            3928,
+            3929,
+            3930,
+            3931,
+            3932,
+            3933,
+            3934,
+            3935,
+            3936
+          ],
+          "station": 11
+        },
+        {
+          "centre_m": [
+            0.7044113746711186,
+            1.5052826319422041,
+            -0.2020969699536051
+          ],
+          "cross_section": {
+            "body_height": 0.005516260862350464,
+            "body_width": 0.005595123781728995,
+            "bottom": -0.19257283733103553,
+            "crest": -0.1870630999927742,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3937,
+            3938,
+            3939,
+            3940,
+            3941,
+            3942,
+            3943,
+            3944,
+            3945,
+            3946,
+            3947,
+            3948,
+            3949,
+            3950
+          ],
+          "station": 12
+        }
+      ]
+    },
+    {
+      "axis": 3,
+      "kind": "original",
+      "stations": [
+        {
+          "centre_m": [
+            -0.1374144982546568,
+            0.6023802629538945,
+            0.02181604813085869
+          ],
+          "cross_section": {
+            "body_height": 0.12556730583310127,
+            "body_width": 0.15987620469770325,
+            "bottom": -0.03961653309004881,
+            "crest": 0.08588870948240226,
+            "crossings": 2,
+            "width": 0.15913756073942253
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3951,
+            3952,
+            3953,
+            3954,
+            3955,
+            3956,
+            3957,
+            3958,
+            3959,
+            3960,
+            3961,
+            3962,
+            3963,
+            3964
+          ],
+          "station": 0
+        },
+        {
+          "centre_m": [
+            -0.1608490933265005,
+            0.6812236096177783,
+            0.013550257243748223
+          ],
+          "cross_section": {
+            "body_height": 0.11288487911224365,
+            "body_width": 0.15886870466299985,
+            "bottom": -0.03893542890469294,
+            "crest": 0.07401144868674372,
+            "crossings": 2,
+            "width": 0.15337162843750385
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3965,
+            3966,
+            3967,
+            3968,
+            3969,
+            3970,
+            3971,
+            3972,
+            3973,
+            3974,
+            3975,
+            3976,
+            3977,
+            3978
+          ],
+          "station": 1
+        },
+        {
+          "centre_m": [
+            -0.18786695173808507,
+            0.7554853643689837,
+            -0.011685106703745467
+          ],
+          "cross_section": {
+            "body_height": 0.1162424087524414,
+            "body_width": 0.13622821717969308,
+            "bottom": -0.06562808838703905,
+            "crest": 0.050705232999632505,
+            "crossings": 2,
+            "width": 0.10647263068491976
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3979,
+            3980,
+            3981,
+            3982,
+            3983,
+            3984,
+            3985,
+            3986,
+            3987,
+            3988,
+            3989,
+            3990,
+            3991,
+            3992
+          ],
+          "station": 2
+        },
+        {
+          "centre_m": [
+            -0.21053911745548248,
+            0.832198543207986,
+            -0.04011101629501874
+          ],
+          "cross_section": {
+            "body_height": 0.10688041523098946,
+            "body_width": 0.1331132558231725,
+            "bottom": -0.08900731091294384,
+            "crest": 0.017950443996943958,
+            "crossings": 2,
+            "width": 0.04768033067926554
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            3993,
+            3994,
+            3995,
+            3996,
+            3997,
+            3998,
+            3999,
+            4000,
+            4001,
+            4002,
+            4003,
+            4004,
+            4005,
+            4006
+          ],
+          "station": 3
+        },
+        {
+          "centre_m": [
+            -0.2254976417337145,
+            0.9175997206142971,
+            -0.07010691732700382
+          ],
+          "cross_section": {
+            "body_height": 0.08783023431897163,
+            "body_width": 0.1160897688958997,
+            "bottom": -0.10924624127993225,
+            "crest": -0.02117120729346607,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4007,
+            4008,
+            4009,
+            4010,
+            4011,
+            4012,
+            4013,
+            4014,
+            4015,
+            4016,
+            4017,
+            4018,
+            4019,
+            4020
+          ],
+          "station": 4
+        },
+        {
+          "centre_m": [
+            -0.23702540035758699,
+            1.011631122657231,
+            -0.1414991995053632
+          ],
+          "cross_section": {
+            "body_height": 0.07634961605072021,
+            "body_width": 0.09960316554011338,
+            "bottom": -0.17454535487567285,
+            "crest": -0.09792368493771857,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4021,
+            4022,
+            4023,
+            4024,
+            4025,
+            4026,
+            4027,
+            4028,
+            4029,
+            4030,
+            4031,
+            4032,
+            4033,
+            4034
+          ],
+          "station": 5
+        },
+        {
+          "centre_m": [
+            -0.24769677753959382,
+            1.1063528316361564,
+            -0.16055353305169515
+          ],
+          "cross_section": {
+            "body_height": 0.069326251745224,
+            "body_width": 0.08288141697493807,
+            "bottom": -0.18963142353036222,
+            "crest": -0.12015374494629597,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4035,
+            4036,
+            4037,
+            4038,
+            4039,
+            4040,
+            4041,
+            4042,
+            4043,
+            4044,
+            4045,
+            4046,
+            4047,
+            4048
+          ],
+          "station": 6
+        },
+        {
+          "centre_m": [
+            -0.2617762110063008,
+            1.2002695798873901,
+            -0.19436729380062648
+          ],
+          "cross_section": {
+            "body_height": 0.05624981224536896,
+            "body_width": 0.07327423629025205,
+            "bottom": -0.21494517972969737,
+            "crest": -0.15851188232022792,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4049,
+            4050,
+            4051,
+            4052,
+            4053,
+            4054,
+            4055,
+            4056,
+            4057,
+            4058,
+            4059,
+            4060,
+            4061,
+            4062
+          ],
+          "station": 7
+        },
+        {
+          "centre_m": [
+            -0.2756648659706116,
+            1.2940027713775635,
+            -0.19024431811911718
+          ],
+          "cross_section": {
+            "body_height": 0.035841330885887146,
+            "body_width": 0.05824954298193864,
+            "bottom": -0.20150242569643742,
+            "crest": -0.16548673746387751,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4063,
+            4064,
+            4065,
+            4066,
+            4067,
+            4068,
+            4069,
+            4070,
+            4071,
+            4072,
+            4073,
+            4074,
+            4075,
+            4076
+          ],
+          "station": 8
+        },
+        {
+          "centre_m": [
+            -0.29309821128845215,
+            1.3867660675730025,
+            -0.182719672364848
+          ],
+          "cross_section": {
+            "body_height": 0.020400509238243103,
+            "body_width": 0.040603055276189334,
+            "bottom": -0.18602077359773747,
+            "crest": -0.16550246284280018,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4077,
+            4078,
+            4079,
+            4080,
+            4081,
+            4082,
+            4083,
+            4084,
+            4085,
+            4086,
+            4087,
+            4088,
+            4089,
+            4090
+          ],
+          "station": 9
+        },
+        {
+          "centre_m": [
+            -0.31749498418399263,
+            1.477724552154541,
+            -0.1848335936665535
+          ],
+          "cross_section": {
+            "body_height": 0.01818785071372986,
+            "body_width": 0.023827084354038835,
+            "bottom": -0.18664611824856037,
+            "crest": -0.1684253827517611,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4091,
+            4092,
+            4093,
+            4094,
+            4095,
+            4096,
+            4097,
+            4098,
+            4099,
+            4100,
+            4101,
+            4102,
+            4103,
+            4104
+          ],
+          "station": 10
+        },
+        {
+          "centre_m": [
+            -0.3502400836774281,
+            1.5661810891968864,
+            -0.197136684187821
+          ],
+          "cross_section": {
+            "body_height": 0.009165644645690918,
+            "body_width": 0.009726346006682436,
+            "bottom": -0.19340362174109857,
+            "crest": -0.18423300478215138,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4105,
+            4106,
+            4107,
+            4108,
+            4109,
+            4110,
+            4111,
+            4112,
+            4113,
+            4114,
+            4115,
+            4116,
+            4117,
+            4118
+          ],
+          "station": 11
+        },
+        {
+          "centre_m": [
+            -0.3895678860800607,
+            1.651967031615121,
+            -0.19883269284452712
+          ],
+          "cross_section": {
+            "body_height": 0.004884541034698486,
+            "body_width": 0.005086798754293199,
+            "bottom": -0.19235512864009113,
+            "crest": -0.18747476962252957,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4119,
+            4120,
+            4121,
+            4122,
+            4123,
+            4124,
+            4125,
+            4126,
+            4127,
+            4128,
+            4129,
+            4130,
+            4131,
+            4132
+          ],
+          "station": 12
+        }
+      ]
+    },
+    {
+      "axis": 4,
+      "kind": "original",
+      "stations": [
+        {
+          "centre_m": [
+            -0.578476641859327,
+            0.2852436974644661,
+            -0.001798277986901147
+          ],
+          "cross_section": {
+            "body_height": 0.11993971839547157,
+            "body_width": 0.18081062511785326,
+            "bottom": -0.06328022800623709,
+            "crest": 0.05656693744471757,
+            "crossings": 2,
+            "width": 0.15754737796631327
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4133,
+            4134,
+            4135,
+            4136,
+            4137,
+            4138,
+            4139,
+            4140,
+            4141,
+            4142,
+            4143,
+            4144,
+            4145,
+            4146
+          ],
+          "station": 0
+        },
+        {
+          "centre_m": [
+            -0.6200367169720786,
+            0.313078190599169,
+            -0.03266228300552549
+          ],
+          "cross_section": {
+            "body_height": 0.107750803232193,
+            "body_width": 0.1791659231458516,
+            "bottom": -0.08474225235660253,
+            "crest": 0.02324236845016538,
+            "crossings": 2,
+            "width": 0.06995884081282722
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4147,
+            4148,
+            4149,
+            4150,
+            4151,
+            4152,
+            4153,
+            4154,
+            4155,
+            4156,
+            4157,
+            4158,
+            4159,
+            4160
+          ],
+          "station": 1
+        },
+        {
+          "centre_m": [
+            -0.6621053729738507,
+            0.3319061292069299,
+            -0.09091816336980887
+          ],
+          "cross_section": {
+            "body_height": 0.09331455081701279,
+            "body_width": 0.1617388201879133,
+            "bottom": -0.13604861794295348,
+            "crest": -0.042215516103908314,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4161,
+            4162,
+            4163,
+            4164,
+            4165,
+            4166,
+            4167,
+            4168,
+            4169,
+            4170,
+            4171,
+            4172,
+            4173,
+            4174
+          ],
+          "station": 2
+        },
+        {
+          "centre_m": [
+            -0.7020130114895957,
+            0.3554617592266628,
+            -0.15773927686469896
+          ],
+          "cross_section": {
+            "body_height": 0.08496063947677612,
+            "body_width": 0.1430711523021507,
+            "bottom": -0.19807214861636227,
+            "crest": -0.11259670309141938,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4175,
+            4176,
+            4177,
+            4178,
+            4179,
+            4180,
+            4181,
+            4182,
+            4183,
+            4184,
+            4185,
+            4186,
+            4187,
+            4188
+          ],
+          "station": 3
+        },
+        {
+          "centre_m": [
+            -0.7515897325107029,
+            0.3853626378944942,
+            -0.20880808787686483
+          ],
+          "cross_section": {
+            "body_height": 0.0937746912240982,
+            "body_width": 0.12564993929298607,
+            "bottom": -0.2529515158332092,
+            "crest": -0.15887729796956906,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4189,
+            4190,
+            4191,
+            4192,
+            4193,
+            4194,
+            4195,
+            4196,
+            4197,
+            4198,
+            4199,
+            4200,
+            4201,
+            4202
+          ],
+          "station": 4
+        },
+        {
+          "centre_m": [
+            -0.8034108366285052,
+            0.418896347284317,
+            -0.22162812522479466
+          ],
+          "cross_section": {
+            "body_height": 0.09193414449691772,
+            "body_width": 0.10793774307714428,
+            "bottom": -0.2642375294994567,
+            "crest": -0.17231189732386,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4203,
+            4204,
+            4205,
+            4206,
+            4207,
+            4208,
+            4209,
+            4210,
+            4211,
+            4212,
+            4213,
+            4214,
+            4215,
+            4216
+          ],
+          "station": 5
+        },
+        {
+          "centre_m": [
+            -0.8533982719693866,
+            0.4551356200660978,
+            -0.2095650721873556
+          ],
+          "cross_section": {
+            "body_height": 0.07549092173576355,
+            "body_width": 0.08954961497018168,
+            "bottom": -0.24359515014301247,
+            "crest": -0.16816845205353773,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4217,
+            4218,
+            4219,
+            4220,
+            4221,
+            4222,
+            4223,
+            4224,
+            4225,
+            4226,
+            4227,
+            4228,
+            4229,
+            4230
+          ],
+          "station": 6
+        },
+        {
+          "centre_m": [
+            -0.8998066740376609,
+            0.49428174112524303,
+            -0.19003482162952423
+          ],
+          "cross_section": {
+            "body_height": 0.054676204919815063,
+            "body_width": 0.07873621038824723,
+            "bottom": -0.21303916752081664,
+            "crest": -0.15823403618344298,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4231,
+            4232,
+            4233,
+            4234,
+            4235,
+            4236,
+            4237,
+            4238,
+            4239,
+            4240,
+            4241,
+            4242,
+            4243,
+            4244
+          ],
+          "station": 7
+        },
+        {
+          "centre_m": [
+            -0.9413450317723411,
+            0.5369279938084739,
+            -0.1732018462249211
+          ],
+          "cross_section": {
+            "body_height": 0.031228184700012207,
+            "body_width": 0.0631233059866397,
+            "bottom": -0.1855057300189916,
+            "crest": -0.15412171854448267,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4245,
+            4246,
+            4247,
+            4248,
+            4249,
+            4250,
+            4251,
+            4252,
+            4253,
+            4254,
+            4255,
+            4256,
+            4257,
+            4258
+          ],
+          "station": 8
+        },
+        {
+          "centre_m": [
+            -0.9782779174191611,
+            0.5817584991455078,
+            -0.17571793283735002
+          ],
+          "cross_section": {
+            "body_height": 0.019338101148605347,
+            "body_width": 0.04444127337153489,
+            "bottom": -0.18040280635091302,
+            "crest": -0.16095799235845212,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4259,
+            4260,
+            4261,
+            4262,
+            4263,
+            4264,
+            4265,
+            4266,
+            4267,
+            4268,
+            4269,
+            4270,
+            4271,
+            4272
+          ],
+          "station": 9
+        },
+        {
+          "centre_m": [
+            -1.0120585986546107,
+            0.6264033913612366,
+            -0.18525576165744237
+          ],
+          "cross_section": {
+            "body_height": 0.021350786089897156,
+            "body_width": 0.026168836812195548,
+            "bottom": -0.19102690428550292,
+            "crest": -0.1696389446184189,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4273,
+            4274,
+            4275,
+            4276,
+            4277,
+            4278,
+            4279,
+            4280,
+            4281,
+            4282,
+            4283,
+            4284,
+            4285,
+            4286
+          ],
+          "station": 10
+        },
+        {
+          "centre_m": [
+            -1.0448707512446813,
+            0.6680788397789001,
+            -0.19458213235650743
+          ],
+          "cross_section": {
+            "body_height": 0.009992241859436035,
+            "body_width": 0.010711164840884668,
+            "bottom": -0.19391292522690362,
+            "crest": -0.1839281085373119,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4287,
+            4288,
+            4289,
+            4290,
+            4291,
+            4292,
+            4293,
+            4294,
+            4295,
+            4296,
+            4297,
+            4298,
+            4299,
+            4300
+          ],
+          "station": 11
+        },
+        {
+          "centre_m": [
+            -1.078753215926034,
+            0.7044820274625506,
+            -0.1959462176476206
+          ],
+          "cross_section": {
+            "body_height": 0.005333080887794495,
+            "body_width": 0.005612575573039754,
+            "bottom": -0.19261948562342196,
+            "crest": -0.1872952289805342,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4301,
+            4302,
+            4303,
+            4304,
+            4305,
+            4306,
+            4307,
+            4308,
+            4309,
+            4310,
+            4311,
+            4312,
+            4313,
+            4314
+          ],
+          "station": 12
+        }
+      ]
+    },
+    {
+      "axis": 5,
+      "kind": "original",
+      "stations": [
+        {
+          "centre_m": [
+            -0.5235350131988525,
+            -0.25310550204345156,
+            0.01825203134545258
+          ],
+          "cross_section": {
+            "body_height": 0.16026801615953445,
+            "body_width": 0.19916195609207105,
+            "bottom": -0.05679298799561335,
+            "crest": 0.10341798928396297,
+            "crossings": 2,
+            "width": 0.18983468986352214
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4315,
+            4316,
+            4317,
+            4318,
+            4319,
+            4320,
+            4321,
+            4322,
+            4323,
+            4324,
+            4325,
+            4326,
+            4327,
+            4328
+          ],
+          "station": 0
+        },
+        {
+          "centre_m": [
+            -0.6096071856362479,
+            -0.29416498222521376,
+            0.006922444694542459
+          ],
+          "cross_section": {
+            "body_height": 0.1236853078007698,
+            "body_width": 0.16277468623712402,
+            "bottom": -0.050198035365520886,
+            "crest": 0.07359615610072104,
+            "crossings": 2,
+            "width": 0.15103679685267368
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4329,
+            4330,
+            4331,
+            4332,
+            4333,
+            4334,
+            4335,
+            4336,
+            4337,
+            4338,
+            4339,
+            4340,
+            4341,
+            4342
+          ],
+          "station": 1
+        },
+        {
+          "centre_m": [
+            -0.6915794653551919,
+            -0.3272285078253065,
+            -0.01267816691792437
+          ],
+          "cross_section": {
+            "body_height": 0.12090640515089035,
+            "body_width": 0.1492805508361709,
+            "bottom": -0.06727341533980756,
+            "crest": 0.0538785655848711,
+            "crossings": 2,
+            "width": 0.11314871513506108
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4343,
+            4344,
+            4345,
+            4346,
+            4347,
+            4348,
+            4349,
+            4350,
+            4351,
+            4352,
+            4353,
+            4354,
+            4355,
+            4356
+          ],
+          "station": 2
+        },
+        {
+          "centre_m": [
+            -0.7740347768579211,
+            -0.3627203788076128,
+            -0.04839207977056503
+          ],
+          "cross_section": {
+            "body_height": 0.1248078215867281,
+            "body_width": 0.15498044311558468,
+            "bottom": -0.10424341694127064,
+            "crest": 0.020790328789262087,
+            "crossings": 2,
+            "width": 0.05236356901952345
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4357,
+            4358,
+            4359,
+            4360,
+            4361,
+            4362,
+            4363,
+            4364,
+            4365,
+            4366,
+            4367,
+            4368,
+            4369,
+            4370
+          ],
+          "station": 3
+        },
+        {
+          "centre_m": [
+            -0.8648579333509717,
+            -0.4093398324080876,
+            -0.0711599640282137
+          ],
+          "cross_section": {
+            "body_height": 0.11335173808038235,
+            "body_width": 0.13475814196343602,
+            "bottom": -0.12068396063046556,
+            "crest": -0.007146493860683752,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4371,
+            4372,
+            4373,
+            4374,
+            4375,
+            4376,
+            4377,
+            4378,
+            4379,
+            4380,
+            4381,
+            4382,
+            4383,
+            4384
+          ],
+          "station": 4
+        },
+        {
+          "centre_m": [
+            -0.9673511471067157,
+            -0.4592995047569275,
+            -0.09316724991159779
+          ],
+          "cross_section": {
+            "body_height": 0.09675227105617523,
+            "body_width": 0.1156979527309839,
+            "bottom": -0.13372593462332766,
+            "crest": -0.03666730927362036,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4385,
+            4386,
+            4387,
+            4388,
+            4389,
+            4390,
+            4391,
+            4392,
+            4393,
+            4394,
+            4395,
+            4396,
+            4397,
+            4398
+          ],
+          "station": 5
+        },
+        {
+          "centre_m": [
+            -1.0698888301849365,
+            -0.5076274275779724,
+            -0.13845550907509668
+          ],
+          "cross_section": {
+            "body_height": 0.07774186879396439,
+            "body_width": 0.09617617314856661,
+            "bottom": -0.1686120240038753,
+            "crest": -0.09046608708593087,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4399,
+            4400,
+            4401,
+            4402,
+            4403,
+            4404,
+            4405,
+            4406,
+            4407,
+            4408,
+            4409,
+            4410,
+            4411,
+            4412
+          ],
+          "station": 6
+        },
+        {
+          "centre_m": [
+            -1.170394914490836,
+            -0.5523419422762734,
+            -0.19793137056486948
+          ],
+          "cross_section": {
+            "body_height": 0.05291004478931427,
+            "body_width": 0.08498440042178723,
+            "bottom": -0.21186911558344823,
+            "crest": -0.15852989215854918,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4413,
+            4414,
+            4415,
+            4416,
+            4417,
+            4418,
+            4419,
+            4420,
+            4421,
+            4422,
+            4423,
+            4424,
+            4425,
+            4426
+          ],
+          "station": 7
+        },
+        {
+          "centre_m": [
+            -1.263666135924203,
+            -0.6022691641535077,
+            -0.20133413587297713
+          ],
+          "cross_section": {
+            "body_height": 0.04018962383270264,
+            "body_width": 0.06736773864959245,
+            "bottom": -0.2099992393378243,
+            "crest": -0.16944133248246027,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4427,
+            4428,
+            4429,
+            4430,
+            4431,
+            4432,
+            4433,
+            4434,
+            4435,
+            4436,
+            4437,
+            4438,
+            4439,
+            4440
+          ],
+          "station": 8
+        },
+        {
+          "centre_m": [
+            -1.347883939743042,
+            -0.6589772658688682,
+            -0.19058634340763092
+          ],
+          "cross_section": {
+            "body_height": 0.024955183267593384,
+            "body_width": 0.04692529657755633,
+            "bottom": -0.19159926142913575,
+            "crest": -0.16638912046616985,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4441,
+            4442,
+            4443,
+            4444,
+            4445,
+            4446,
+            4447,
+            4448,
+            4449,
+            4450,
+            4451,
+            4452,
+            4453,
+            4454
+          ],
+          "station": 9
+        },
+        {
+          "centre_m": [
+            -1.4230291928563799,
+            -0.7212791400296348,
+            -0.19155566713639668
+          ],
+          "cross_section": {
+            "body_height": 0.0192050039768219,
+            "body_width": 0.027480666898361643,
+            "bottom": -0.18802238827592066,
+            "crest": -0.16872260888016974,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4455,
+            4456,
+            4457,
+            4458,
+            4459,
+            4460,
+            4461,
+            4462,
+            4463,
+            4464,
+            4465,
+            4466,
+            4467,
+            4468
+          ],
+          "station": 10
+        },
+        {
+          "centre_m": [
+            -1.4912822076252528,
+            -0.7848468976361411,
+            -0.20283464980976923
+          ],
+          "cross_section": {
+            "body_height": 0.010879144072532654,
+            "body_width": 0.011219042852555086,
+            "bottom": -0.19418546410835016,
+            "crest": -0.183298034747025,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4469,
+            4470,
+            4471,
+            4472,
+            4473,
+            4474,
+            4475,
+            4476,
+            4477,
+            4478,
+            4479,
+            4480,
+            4481,
+            4482
+          ],
+          "station": 11
+        },
+        {
+          "centre_m": [
+            -1.5567111798695155,
+            -0.8429943323135376,
+            -0.20491601420300348
+          ],
+          "cross_section": {
+            "body_height": 0.005803525447845459,
+            "body_width": 0.005868004590261945,
+            "bottom": -0.19278275757119775,
+            "crest": -0.18697763622735067,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4483,
+            4484,
+            4485,
+            4486,
+            4487,
+            4488,
+            4489,
+            4490,
+            4491,
+            4492,
+            4493,
+            4494,
+            4495,
+            4496
+          ],
+          "station": 12
+        }
+      ]
+    },
+    {
+      "axis": 6,
+      "kind": "original",
+      "stations": [
+        {
+          "centre_m": [
+            -0.22320964293820517,
+            -0.5750586220196315,
+            0.04180381859519652
+          ],
+          "cross_section": {
+            "body_height": 0.1250445581972599,
+            "body_width": 0.20237609486526614,
+            "bottom": -0.019187116679391658,
+            "crest": 0.10588748612405492,
+            "crossings": 2,
+            "width": 0.1788139526836391
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4497,
+            4498,
+            4499,
+            4500,
+            4501,
+            4502,
+            4503,
+            4504,
+            4505,
+            4506,
+            4507,
+            4508,
+            4509,
+            4510
+          ],
+          "station": 0
+        },
+        {
+          "centre_m": [
+            -0.2574066253645079,
+            -0.6729046276637486,
+            0.013585347482668502
+          ],
+          "cross_section": {
+            "body_height": 0.12621334195137024,
+            "body_width": 0.1762769034530754,
+            "bottom": -0.042992288486796974,
+            "crest": 0.0833344822064904,
+            "crossings": 2,
+            "width": 0.17500126183973908
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4511,
+            4512,
+            4513,
+            4514,
+            4515,
+            4516,
+            4517,
+            4518,
+            4519,
+            4520,
+            4521,
+            4522,
+            4523,
+            4524
+          ],
+          "station": 1
+        },
+        {
+          "centre_m": [
+            -0.2935775113957269,
+            -0.7633378548281533,
+            -0.014614061652017491
+          ],
+          "cross_section": {
+            "body_height": 0.13007673248648643,
+            "body_width": 0.15469477965522843,
+            "bottom": -0.0734197183486187,
+            "crest": 0.056807464133330286,
+            "crossings": 2,
+            "width": 0.11930062537525955
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4525,
+            4526,
+            4527,
+            4528,
+            4529,
+            4530,
+            4531,
+            4532,
+            4533,
+            4534,
+            4535,
+            4536,
+            4537,
+            4538
+          ],
+          "station": 2
+        },
+        {
+          "centre_m": [
+            -0.3278034393276487,
+            -0.8602798538548606,
+            -0.07867373885320765
+          ],
+          "cross_section": {
+            "body_height": 0.10871127434074879,
+            "body_width": 0.1479614622549461,
+            "bottom": -0.12682325146771892,
+            "crest": -0.017672025508039077,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4539,
+            4540,
+            4541,
+            4542,
+            4543,
+            4544,
+            4545,
+            4546,
+            4547,
+            4548,
+            4549,
+            4550,
+            4551,
+            4552
+          ],
+          "station": 3
+        },
+        {
+          "centre_m": [
+            -0.36491053870746065,
+            -0.9743223701204572,
+            -0.1810175563607897
+          ],
+          "cross_section": {
+            "body_height": 0.10198640823364258,
+            "body_width": 0.13015642097994745,
+            "bottom": -0.22507110056054308,
+            "crest": -0.12271182147399858,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4553,
+            4554,
+            4555,
+            4556,
+            4557,
+            4558,
+            4559,
+            4560,
+            4561,
+            4562,
+            4563,
+            4564,
+            4565,
+            4566
+          ],
+          "station": 4
+        },
+        {
+          "centre_m": [
+            -0.4009974045412881,
+            -1.0925894805363245,
+            -0.18056736886501312
+          ],
+          "cross_section": {
+            "body_height": 0.09693107008934021,
+            "body_width": 0.11175236579687473,
+            "bottom": -0.2209196932612714,
+            "crest": -0.12401127037614776,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4567,
+            4568,
+            4569,
+            4570,
+            4571,
+            4572,
+            4573,
+            4574,
+            4575,
+            4576,
+            4577,
+            4578,
+            4579,
+            4580
+          ],
+          "station": 5
+        },
+        {
+          "centre_m": [
+            -0.4394015073776245,
+            -1.2098514948572432,
+            -0.17678833539996827
+          ],
+          "cross_section": {
+            "body_height": 0.08203345537185669,
+            "body_width": 0.0928895363107218,
+            "bottom": -0.20884118196198184,
+            "crest": -0.1267645103783312,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4581,
+            4582,
+            4583,
+            4584,
+            4585,
+            4586,
+            4587,
+            4588,
+            4589,
+            4590,
+            4591,
+            4592,
+            4593,
+            4594
+          ],
+          "station": 6
+        },
+        {
+          "centre_m": [
+            -0.47968462322439465,
+            -1.3257782544408525,
+            -0.1937891755785261
+          ],
+          "cross_section": {
+            "body_height": 0.05513116717338562,
+            "body_width": 0.08208995766367295,
+            "bottom": -0.21071363399334475,
+            "crest": -0.1553187122922551,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4595,
+            4596,
+            4597,
+            4598,
+            4599,
+            4600,
+            4601,
+            4602,
+            4603,
+            4604,
+            4605,
+            4606,
+            4607,
+            4608
+          ],
+          "station": 7
+        },
+        {
+          "centre_m": [
+            -0.5115852994578225,
+            -1.4439483966146196,
+            -0.18498793882983072
+          ],
+          "cross_section": {
+            "body_height": 0.03204357624053955,
+            "body_width": 0.06505309442228471,
+            "bottom": -0.1901245181891195,
+            "crest": -0.15781090547561563,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4609,
+            4610,
+            4611,
+            4612,
+            4613,
+            4614,
+            4615,
+            4616,
+            4617,
+            4618,
+            4619,
+            4620,
+            4621,
+            4622
+          ],
+          "station": 8
+        },
+        {
+          "centre_m": [
+            -0.5321469945566994,
+            -1.5651684829166956,
+            -0.17620391824415751
+          ],
+          "cross_section": {
+            "body_height": 0.01682591438293457,
+            "body_width": 0.04533447527780845,
+            "bottom": -0.17359306038863462,
+            "crest": -0.15658640465210386,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4623,
+            4624,
+            4625,
+            4626,
+            4627,
+            4628,
+            4629,
+            4630,
+            4631,
+            4632,
+            4633,
+            4634,
+            4635,
+            4636
+          ],
+          "station": 9
+        },
+        {
+          "centre_m": [
+            -0.5416232432637896,
+            -1.6891140937805176,
+            -0.19191841994013106
+          ],
+          "cross_section": {
+            "body_height": 0.0182512104511261,
+            "body_width": 0.0265663007697872,
+            "bottom": -0.18791851169926038,
+            "crest": -0.1695996974801346,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4637,
+            4638,
+            4639,
+            4640,
+            4641,
+            4642,
+            4643,
+            4644,
+            4645,
+            4646,
+            4647,
+            4648,
+            4649,
+            4650
+          ],
+          "station": 10
+        },
+        {
+          "centre_m": [
+            -0.5442781916686467,
+            -1.81428348166602,
+            -0.2028252471770559
+          ],
+          "cross_section": {
+            "body_height": 0.010496407747268677,
+            "body_width": 0.010844839977110762,
+            "bottom": -0.19399127125292165,
+            "crest": -0.18348418937539815,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4651,
+            4652,
+            4653,
+            4654,
+            4655,
+            4656,
+            4657,
+            4658,
+            4659,
+            4660,
+            4661,
+            4662,
+            4663,
+            4664
+          ],
+          "station": 11
+        },
+        {
+          "centre_m": [
+            -0.5477136926991599,
+            -1.9385070715631758,
+            -0.20499782477106368
+          ],
+          "cross_section": {
+            "body_height": 0.005588620901107788,
+            "body_width": 0.005672034082860045,
+            "bottom": -0.19267189822275319,
+            "crest": -0.18708290833658514,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4665,
+            4666,
+            4667,
+            4668,
+            4669,
+            4670,
+            4671,
+            4672,
+            4673,
+            4674,
+            4675,
+            4676,
+            4677,
+            4678
+          ],
+          "station": 12
+        }
+      ]
+    },
+    {
+      "axis": 7,
+      "kind": "original",
+      "stations": [
+        {
+          "centre_m": [
+            0.3942385869366782,
+            -0.5843899505478996,
+            0.01381732669792005
+          ],
+          "cross_section": {
+            "body_height": 0.20033391565084457,
+            "body_width": 0.23469410141572644,
+            "bottom": -0.0853600788083673,
+            "crest": 0.11488301398103126,
+            "crossings": 2,
+            "width": 0.20578864380850034
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4679,
+            4680,
+            4681,
+            4682,
+            4683,
+            4684,
+            4685,
+            4686,
+            4687,
+            4688,
+            4689,
+            4690,
+            4691,
+            4692
+          ],
+          "station": 0
+        },
+        {
+          "centre_m": [
+            0.42032909606184277,
+            -0.6254497425896781,
+            -0.005399514605025095
+          ],
+          "cross_section": {
+            "body_height": 0.15762009471654892,
+            "body_width": 0.21290465188246663,
+            "bottom": -0.082659116572932,
+            "crest": 0.07513558170166924,
+            "crossings": 2,
+            "width": 0.1577813921500118
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4693,
+            4694,
+            4695,
+            4696,
+            4697,
+            4698,
+            4699,
+            4700,
+            4701,
+            4702,
+            4703,
+            4704,
+            4705,
+            4706
+          ],
+          "station": 1
+        },
+        {
+          "centre_m": [
+            0.44684130592005594,
+            -0.6611601752894265,
+            -0.0399898132974548
+          ],
+          "cross_section": {
+            "body_height": 0.15652461722493172,
+            "body_width": 0.21436837587290875,
+            "bottom": -0.11564582022715711,
+            "crest": 0.041298118509743416,
+            "crossings": 2,
+            "width": 0.10019758704208251
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4707,
+            4708,
+            4709,
+            4710,
+            4711,
+            4712,
+            4713,
+            4714,
+            4715,
+            4716,
+            4717,
+            4718,
+            4719,
+            4720
+          ],
+          "station": 2
+        },
+        {
+          "centre_m": [
+            0.47427582315036226,
+            -0.7013945877552032,
+            -0.06800986440586192
+          ],
+          "cross_section": {
+            "body_height": 0.15425843838602304,
+            "body_width": 0.20008634059013447,
+            "bottom": -0.14195126130785027,
+            "crest": 0.012588187920328502,
+            "crossings": 2,
+            "width": 0.050088475346737646
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4721,
+            4722,
+            4723,
+            4724,
+            4725,
+            4726,
+            4727,
+            4728,
+            4729,
+            4730,
+            4731,
+            4732,
+            4733,
+            4734
+          ],
+          "station": 3
+        },
+        {
+          "centre_m": [
+            0.501857368009431,
+            -0.7476128510066441,
+            -0.08794950840196439
+          ],
+          "cross_section": {
+            "body_height": 0.13960684649646282,
+            "body_width": 0.17437900912530307,
+            "bottom": -0.15468828919266486,
+            "crest": -0.014847701386122755,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4735,
+            4736,
+            4737,
+            4738,
+            4739,
+            4740,
+            4741,
+            4742,
+            4743,
+            4744,
+            4745,
+            4746,
+            4747,
+            4748
+          ],
+          "station": 4
+        },
+        {
+          "centre_m": [
+            0.5416686662605831,
+            -0.790054019008364,
+            -0.10907256257321153
+          ],
+          "cross_section": {
+            "body_height": 0.11330850422382355,
+            "body_width": 0.14881870113032586,
+            "bottom": -0.16239293592000578,
+            "crest": -0.04875409626819086,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4749,
+            4750,
+            4751,
+            4752,
+            4753,
+            4754,
+            4755,
+            4756,
+            4757,
+            4758,
+            4759,
+            4760,
+            4761,
+            4762
+          ],
+          "station": 5
+        },
+        {
+          "centre_m": [
+            0.5766468005520957,
+            -0.8422017778669085,
+            -0.15155811235308647
+          ],
+          "cross_section": {
+            "body_height": 0.09067433327436447,
+            "body_width": 0.12359782894137353,
+            "bottom": -0.19269548046415072,
+            "crest": -0.10168879796805856,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4763,
+            4764,
+            4765,
+            4766,
+            4767,
+            4768,
+            4769,
+            4770,
+            4771,
+            4772,
+            4773,
+            4774,
+            4775,
+            4776
+          ],
+          "station": 6
+        },
+        {
+          "centre_m": [
+            0.6090909285204751,
+            -0.8952229619026184,
+            -0.19124209667955125
+          ],
+          "cross_section": {
+            "body_height": 0.08247639238834381,
+            "body_width": 0.10910540601796292,
+            "bottom": -0.22728197971366235,
+            "crest": -0.1445221492611644,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4777,
+            4778,
+            4779,
+            4780,
+            4781,
+            4782,
+            4783,
+            4784,
+            4785,
+            4786,
+            4787,
+            4788,
+            4789,
+            4790
+          ],
+          "station": 7
+        },
+        {
+          "centre_m": [
+            0.6384050377777645,
+            -0.9492286997182029,
+            -0.187826612165996
+          ],
+          "cross_section": {
+            "body_height": 0.05309939384460449,
+            "body_width": 0.08701089718723196,
+            "bottom": -0.20990465804909605,
+            "crest": -0.15657490437920696,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4791,
+            4792,
+            4793,
+            4794,
+            4795,
+            4796,
+            4797,
+            4798,
+            4799,
+            4800,
+            4801,
+            4802,
+            4803,
+            4804
+          ],
+          "station": 8
+        },
+        {
+          "centre_m": [
+            0.6659843325614929,
+            -1.003029235771724,
+            -0.18219610729387828
+          ],
+          "cross_section": {
+            "body_height": 0.02848038077354431,
+            "body_width": 0.06101006074280586,
+            "bottom": -0.1912953856987412,
+            "crest": -0.1626537680837221,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4805,
+            4806,
+            4807,
+            4808,
+            4809,
+            4810,
+            4811,
+            4812,
+            4813,
+            4814,
+            4815,
+            4816,
+            4817,
+            4818
+          ],
+          "station": 9
+        },
+        {
+          "centre_m": [
+            0.694201226745333,
+            -1.0548901472772871,
+            -0.18888514169624873
+          ],
+          "cross_section": {
+            "body_height": 0.024763301014900208,
+            "body_width": 0.0358067374840858,
+            "bottom": -0.195891372858176,
+            "crest": -0.17108862357149185,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4819,
+            4820,
+            4821,
+            4822,
+            4823,
+            4824,
+            4825,
+            4826,
+            4827,
+            4828,
+            4829,
+            4830,
+            4831,
+            4832
+          ],
+          "station": 10
+        },
+        {
+          "centre_m": [
+            0.7254641098635537,
+            -1.1029950380325317,
+            -0.1946387684770993
+          ],
+          "cross_section": {
+            "body_height": 0.013270527124404907,
+            "body_width": 0.01461685862589562,
+            "bottom": -0.19571093469946552,
+            "crest": -0.18243080512823678,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4833,
+            4834,
+            4835,
+            4836,
+            4837,
+            4838,
+            4839,
+            4840,
+            4841,
+            4842,
+            4843,
+            4844,
+            4845,
+            4846
+          ],
+          "station": 11
+        },
+        {
+          "centre_m": [
+            0.7611137585980552,
+            -1.1460301876068115,
+            -0.19582869112491608
+          ],
+          "cross_section": {
+            "body_height": 0.0072271376848220825,
+            "body_width": 0.00764906464209893,
+            "bottom": -0.19354446884253051,
+            "crest": -0.18631959418397104,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 14,
+          "source_root_ids": [
+            4847,
+            4848,
+            4849,
+            4850,
+            4851,
+            4852,
+            4853,
+            4854,
+            4855,
+            4856,
+            4857,
+            4858,
+            4859,
+            4860
+          ],
+          "station": 12
+        }
+      ]
+    },
+    {
+      "axis": 5,
+      "kind": "true_lateral",
+      "stations": [
+        {
+          "centre_m": [
+            -0.6213765740394592,
+            -0.1763640840848287,
+            -0.01635420764796436
+          ],
+          "cross_section": {
+            "body_height": 0.05079868994653225,
+            "body_width": 0.07293551096615011,
+            "bottom": -0.03764496905264505,
+            "crest": 0.013142552641867101,
+            "crossings": 2,
+            "width": 0.07096565118685878
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290447,
+            290448,
+            290449,
+            290450,
+            290451,
+            290452
+          ],
+          "station": 0
+        },
+        {
+          "centre_m": [
+            -0.641460249821345,
+            -0.15307764957348505,
+            -0.014044605971624454
+          ],
+          "cross_section": {
+            "body_height": 0.03943006927147508,
+            "body_width": 0.06050175219023824,
+            "bottom": -0.030422435705806786,
+            "crest": 0.00906072174702552,
+            "crossings": 2,
+            "width": 0.04537108827444444
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290453,
+            290454,
+            290455,
+            290456,
+            290457,
+            290458
+          ],
+          "station": 1
+        },
+        {
+          "centre_m": [
+            -0.6688763896624247,
+            -0.12248171369234721,
+            -0.015109246810122082
+          ],
+          "cross_section": {
+            "body_height": 0.03228501381818205,
+            "body_width": 0.05263411092405988,
+            "bottom": -0.028178307151384516,
+            "crest": 0.0041824098735332976,
+            "crossings": 2,
+            "width": 0.02831289459377092
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290459,
+            290460,
+            290461,
+            290462,
+            290463,
+            290464
+          ],
+          "station": 2
+        },
+        {
+          "centre_m": [
+            -0.700152575969696,
+            -0.0905270092189312,
+            -0.03076227909574906
+          ],
+          "cross_section": {
+            "body_height": 0.025715038180351257,
+            "body_width": 0.041576816979855456,
+            "bottom": -0.04045450817837309,
+            "crest": -0.01473563825547411,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290465,
+            290466,
+            290467,
+            290468,
+            290469,
+            290470
+          ],
+          "station": 3
+        },
+        {
+          "centre_m": [
+            -0.7357619106769562,
+            -0.05757221641639868,
+            -0.03117068950086832
+          ],
+          "cross_section": {
+            "body_height": 0.019078901037573814,
+            "body_width": 0.030569901765441925,
+            "bottom": -0.037457565944962815,
+            "crest": -0.018372978893999168,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290471,
+            290472,
+            290473,
+            290474,
+            290475,
+            290476
+          ],
+          "station": 4
+        },
+        {
+          "centre_m": [
+            -0.7733978529771169,
+            -0.026156236107150715,
+            -0.02990069768081109
+          ],
+          "cross_section": {
+            "body_height": 0.012442762032151222,
+            "body_width": 0.019690260744566722,
+            "bottom": -0.03273461793894954,
+            "crest": -0.020289368154971264,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290477,
+            290478,
+            290479,
+            290480,
+            290481,
+            290482
+          ],
+          "station": 5
+        },
+        {
+          "centre_m": [
+            -0.8159985939661661,
+            0.005772355555867155,
+            -0.02966757273922364
+          ],
+          "cross_section": {
+            "body_height": 0.007050897926092148,
+            "body_width": 0.01099749628911197,
+            "bottom": -0.02958836562513021,
+            "crest": -0.02254503530682156,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290483,
+            290484,
+            290485,
+            290486,
+            290487,
+            290488
+          ],
+          "station": 6
+        },
+        {
+          "centre_m": [
+            -0.8578725159168243,
+            0.03396636061370373,
+            -0.03219696103284756
+          ],
+          "cross_section": {
+            "body_height": 0.0029033124446868896,
+            "body_width": 0.004489455872392328,
+            "bottom": -0.02982241537732898,
+            "crest": -0.026920463798655585,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290489,
+            290490,
+            290491,
+            290492,
+            290493,
+            290494
+          ],
+          "station": 7
+        }
+      ]
+    },
+    {
+      "axis": 3,
+      "kind": "true_lateral",
+      "stations": [
+        {
+          "centre_m": [
+            -0.050371422742803894,
+            0.6657797594865164,
+            -0.007868898566812277
+          ],
+          "cross_section": {
+            "body_height": 0.04491557367146015,
+            "body_width": 0.06517064290051851,
+            "bottom": -0.02695728234160213,
+            "crest": 0.01767688205133032,
+            "crossings": 2,
+            "width": 0.06386609949024513
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290495,
+            290496,
+            290497,
+            290498,
+            290499,
+            290500
+          ],
+          "station": 0
+        },
+        {
+          "centre_m": [
+            -0.022606420175482828,
+            0.678871621688207,
+            -0.009734783321619034
+          ],
+          "cross_section": {
+            "body_height": 0.037252685986459255,
+            "body_width": 0.053867992566688214,
+            "bottom": -0.025394980755007894,
+            "crest": 0.011669453789402356,
+            "crossings": 2,
+            "width": 0.0394581611273638
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290501,
+            290502,
+            290503,
+            290504,
+            290505,
+            290506
+          ],
+          "station": 1
+        },
+        {
+          "centre_m": [
+            0.015227409390111765,
+            0.6946597099304199,
+            -0.012836462100191662
+          ],
+          "cross_section": {
+            "body_height": 0.031689020805060863,
+            "body_width": 0.05012210064233888,
+            "bottom": -0.025820477412046024,
+            "crest": 0.005699200801203239,
+            "crossings": 2,
+            "width": 0.03085635837353794
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290507,
+            290508,
+            290509,
+            290510,
+            290511,
+            290512
+          ],
+          "station": 2
+        },
+        {
+          "centre_m": [
+            0.05514352892835935,
+            0.7146253883838654,
+            -0.01588120055384934
+          ],
+          "cross_section": {
+            "body_height": 0.02522178180515766,
+            "body_width": 0.0409382816210444,
+            "bottom": -0.025594273783311697,
+            "crest": -0.0005332576208609014,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290513,
+            290514,
+            290515,
+            290516,
+            290517,
+            290518
+          ],
+          "station": 3
+        },
+        {
+          "centre_m": [
+            0.09726882105072339,
+            0.7385615110397339,
+            -0.019296310065935057
+          ],
+          "cross_section": {
+            "body_height": 0.01871293317526579,
+            "body_width": 0.030090027309154353,
+            "bottom": -0.025666470813095144,
+            "crest": -0.007069128862797999,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290519,
+            290520,
+            290521,
+            290522,
+            290523,
+            290524
+          ],
+          "station": 4
+        },
+        {
+          "centre_m": [
+            0.13856779783964157,
+            0.7648811936378479,
+            -0.02258851348112027
+          ],
+          "cross_section": {
+            "body_height": 0.012204086408019066,
+            "body_width": 0.019382088311531768,
+            "bottom": -0.025574104605692635,
+            "crest": -0.013456962393945351,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290525,
+            290526,
+            290527,
+            290528,
+            290529,
+            290530
+          ],
+          "station": 5
+        },
+        {
+          "centre_m": [
+            0.18189271539449692,
+            0.7957447071870168,
+            -0.027191203087568283
+          ],
+          "cross_section": {
+            "body_height": 0.006915649399161339,
+            "body_width": 0.010826876337713395,
+            "bottom": -0.027325179063416357,
+            "crest": -0.020455843522690222,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290531,
+            290532,
+            290533,
+            290534,
+            290535,
+            290536
+          ],
+          "station": 6
+        },
+        {
+          "centre_m": [
+            0.22146985679864883,
+            0.8270290493965149,
+            -0.03191597883900007
+          ],
+          "cross_section": {
+            "body_height": 0.002847619354724884,
+            "body_width": 0.004420228154921856,
+            "bottom": -0.02974293823999735,
+            "crest": -0.02692067714068284,
+            "crossings": 0,
+            "width": 0.0
+          },
+          "source_ring_vertex_count": 6,
+          "source_root_ids": [
+            290537,
+            290538,
+            290539,
+            290540,
+            290541,
+            290542
+          ],
+          "station": 7
+        }
+      ]
+    }
+  ],
+  "actual_verified_R10C_adult_source_sha256": "d3b0f2de5dbb1a230d2e5ba860db27df1069e1d3cd16f3e8b9e60a8d71e46838",
+  "scope": "Source geometric angular fold census of same actual R10C rooted same individual with projected possible f506 camera-facing native polygon normals (not pixel visibility). Existing root geometry/grade/old actual crop unchanged. A later physically smoother local source geometry must preserve root physical depth, original root collars and host/clock.",
+  "species": "sweetgum"
+}

@@ -1,0 +1,810 @@
+{
+  "actual_native_other_tissue_vertices": 28409,
+  "actual_native_root_mask_zero_vertices": 2016,
+  "actual_old_main_axis_tissue_vertices": 3840,
+  "actual_original_body_key_count": 56,
+  "actual_original_complete_native_body_control_vertices": 34265,
+  "actual_original_native_exact_bark_global_age_curve": [
+    {
+      "co": [
+        1.0,
+        0.05999999865889549
+      ],
+      "interpolation": "BEZIER",
+      "left": [
+        -27.0,
+        0.05999999865889549
+      ],
+      "right": [
+        29.0,
+        0.05999999865889549
+      ]
+    },
+    {
+      "co": [
+        85.0,
+        0.18000000715255737
+      ],
+      "interpolation": "BEZIER",
+      "left": [
+        57.0,
+        0.10294704139232635
+      ],
+      "right": [
+        116.66666412353516,
+        0.26714324951171875
+      ]
+    },
+    {
+      "co": [
+        180.0,
+        0.5199999809265137
+      ],
+      "interpolation": "BEZIER",
+      "left": [
+        148.3333282470703,
+        0.3979097604751587
+      ],
+      "right": [
+        206.0,
+        0.6202424764633179
+      ]
+    },
+    {
+      "co": [
+        258.0,
+        0.7900000214576721
+      ],
+      "interpolation": "BEZIER",
+      "left": [
+        232.0,
+        0.7146360278129578
+      ],
+      "right": [
+        293.6666564941406,
+        0.8933839797973633
+      ]
+    },
+    {
+      "co": [
+        365.0,
+        0.9700000286102295
+      ],
+      "interpolation": "BEZIER",
+      "left": [
+        329.3333435058594,
+        0.9609577655792236
+      ],
+      "right": [
+        483.3333435058594,
+        1.0
+      ]
+    },
+    {
+      "co": [
+        720.0,
+        1.0
+      ],
+      "interpolation": "BEZIER",
+      "left": [
+        601.6666870117188,
+        1.0
+      ],
+      "right": [
+        838.3333129882812,
+        1.0
+      ]
+    }
+  ],
+  "actual_original_native_raw_point_attribute_sha256": {
+    "V243 actual cambial source reach frame": "d8242d8a6585677905a40fcf176b33127ef3d642415e6ac9dc176e6d5cb9a0cf",
+    "V243 actual nonroot living stem mask": "d1ed3503819dc7c849e0ad7fb8761881e1ad8d3da6097292511b1f66a3a47f46",
+    "source_axis_id": "66f9d45d93b7fbdddcdeb851260d0b9633156dd2240efa191f05a4d69849b81f"
+  },
+  "actual_original_native_source_sha256": "8915716d147a68f3860437f54f823e1d7f5904ecb45470811eb5743293695f4d",
+  "scope": "Exact actual old native editable body source per-vertex chronological reach and true root mask data plus actual original six-key bark global maturity. Source-only age-local shade/physical relief candidate, not actual native shader applied or art approved. No roots/old adult color/relief gate change across all observed source ages; genuine old lower cambial tissue receives more locally age-coherent shallow relief than source fresh stem. All geometry untouched.",
+  "source_candidate_actual_source_age_group_witnesses": [
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 223,
+      "actual_old_biological_frame": 1,
+      "actual_original_native_global_bark_maturity_g": 0.05999999865889549,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.05999999865889549,
+        "source_candidate_real_local_relief_range": [
+          0.05999999865889549,
+          0.05999999865889549
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": null,
+      "actual_source_older_main_stem_candidate": null,
+      "actual_source_recent_main_stem_candidate": {
+        "actual_control_vertices": 223,
+        "actual_source_maximum_birth": 1.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 0.021599999517202373,
+        "source_candidate_real_local_relief_range": [
+          0.021599999517202373,
+          0.021599999517202373
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 742,
+      "actual_old_biological_frame": 36,
+      "actual_original_native_global_bark_maturity_g": 0.081728701492668,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.081728701492668,
+        "source_candidate_real_local_relief_range": [
+          0.081728701492668,
+          0.081728701492668
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": null,
+      "actual_source_older_main_stem_candidate": null,
+      "actual_source_recent_main_stem_candidate": {
+        "actual_control_vertices": 96,
+        "actual_source_maximum_birth": 27.0,
+        "actual_source_minimum_birth": 25.0,
+        "source_candidate_real_local_relief_median": 0.03192078335074182,
+        "source_candidate_real_local_relief_range": [
+          0.03144916620464475,
+          0.03239240049683889
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 886,
+      "actual_old_biological_frame": 58,
+      "actual_original_native_global_bark_maturity_g": 0.11656363221304894,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.11656363221304894,
+        "source_candidate_real_local_relief_range": [
+          0.11656363221304894,
+          0.11656363221304894
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": null,
+      "actual_source_older_main_stem_candidate": null,
+      "actual_source_recent_main_stem_candidate": {
+        "actual_control_vertices": 96,
+        "actual_source_maximum_birth": 53.0,
+        "actual_source_minimum_birth": 49.0,
+        "source_candidate_real_local_relief_median": 0.04387136304173704,
+        "source_candidate_real_local_relief_range": [
+          0.04288909478952618,
+          0.0448536312939479
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 1078,
+      "actual_old_biological_frame": 85,
+      "actual_original_native_global_bark_maturity_g": 0.18000000715255737,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.18000000715255737,
+        "source_candidate_real_local_relief_range": [
+          0.18000000715255737,
+          0.18000000715255737
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": null,
+      "actual_source_older_main_stem_candidate": {
+        "actual_control_vertices": 368,
+        "actual_source_maximum_birth": 8.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 0.74,
+        "source_candidate_real_local_relief_range": [
+          0.74,
+          0.74
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "actual_source_recent_main_stem_candidate": {
+        "actual_control_vertices": 48,
+        "actual_source_maximum_birth": 79.0,
+        "actual_source_minimum_birth": 79.0,
+        "source_candidate_real_local_relief_median": 0.06684064998069159,
+        "source_candidate_real_local_relief_range": [
+          0.06684064998069159,
+          0.06684064998069159
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 1510,
+      "actual_old_biological_frame": 115,
+      "actual_original_native_global_bark_maturity_g": 0.27396050907574787,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.27396050907574787,
+        "source_candidate_real_local_relief_range": [
+          0.27396050907574787,
+          0.27396050907574787
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": null,
+      "actual_source_older_main_stem_candidate": {
+        "actual_control_vertices": 742,
+        "actual_source_maximum_birth": 27.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 0.74,
+        "source_candidate_real_local_relief_range": [
+          0.74,
+          0.74
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "actual_source_recent_main_stem_candidate": {
+        "actual_control_vertices": 384,
+        "actual_source_maximum_birth": 114.0,
+        "actual_source_minimum_birth": 103.0,
+        "source_candidate_real_local_relief_median": 0.10227286506982156,
+        "source_candidate_real_local_relief_range": [
+          0.09871605163736852,
+          0.11035907370991271
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 1965,
+      "actual_old_biological_frame": 140,
+      "actual_original_native_global_bark_maturity_g": 0.36507020587100847,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.36507020587100847,
+        "source_candidate_real_local_relief_range": [
+          0.36507020587100847,
+          0.36507020587100847
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": {
+        "actual_control_vertices": 1604,
+        "actual_source_maximum_birth": 140.0,
+        "actual_source_minimum_birth": 119.0,
+        "source_candidate_real_local_relief_median": 0.13556404932985253,
+        "source_candidate_real_local_relief_range": [
+          0.13142527411356306,
+          0.17508360434650566
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "actual_source_older_main_stem_candidate": {
+        "actual_control_vertices": 982,
+        "actual_source_maximum_birth": 59.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 0.74,
+        "source_candidate_real_local_relief_range": [
+          0.74,
+          0.74
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "actual_source_recent_main_stem_candidate": {
+        "actual_control_vertices": 174,
+        "actual_source_maximum_birth": 139.0,
+        "actual_source_minimum_birth": 128.0,
+        "source_candidate_real_local_relief_median": 0.14012809221561415,
+        "source_candidate_real_local_relief_range": [
+          0.13154556259078545,
+          0.1470606471528789
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 2754,
+      "actual_old_biological_frame": 180,
+      "actual_original_native_global_bark_maturity_g": 0.5199999809265137,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.5199999809265137,
+        "source_candidate_real_local_relief_range": [
+          0.5199999809265137,
+          0.5199999809265137
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": {
+        "actual_control_vertices": 9804,
+        "actual_source_maximum_birth": 180.0,
+        "actual_source_minimum_birth": 119.0,
+        "source_candidate_real_local_relief_median": 0.26580270201597805,
+        "source_candidate_real_local_relief_range": [
+          0.1871999931335449,
+          0.6217141822349443
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "actual_source_older_main_stem_candidate": {
+        "actual_control_vertices": 1222,
+        "actual_source_maximum_birth": 104.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 0.74,
+        "source_candidate_real_local_relief_range": [
+          0.74,
+          0.74
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "actual_source_recent_main_stem_candidate": {
+        "actual_control_vertices": 336,
+        "actual_source_maximum_birth": 179.0,
+        "actual_source_minimum_birth": 170.0,
+        "source_candidate_real_local_relief_median": 0.19133179062013117,
+        "source_candidate_real_local_relief_range": [
+          0.18737133005684187,
+          0.20296905510069974
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 3177,
+      "actual_old_biological_frame": 205,
+      "actual_original_native_global_bark_maturity_g": 0.6141504545097162,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.6141504545097162,
+        "source_candidate_real_local_relief_range": [
+          0.6141504545097162,
+          0.6141504545097162
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": {
+        "actual_control_vertices": 15760,
+        "actual_source_maximum_birth": 205.0,
+        "actual_source_minimum_birth": 119.0,
+        "source_candidate_real_local_relief_median": 0.39439759046466355,
+        "source_candidate_real_local_relief_range": [
+          0.22109416362349782,
+          0.74
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "actual_source_older_main_stem_candidate": {
+        "actual_control_vertices": 1878,
+        "actual_source_maximum_birth": 129.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 0.74,
+        "source_candidate_real_local_relief_range": [
+          0.74,
+          0.74
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "actual_source_recent_main_stem_candidate": {
+        "actual_control_vertices": 135,
+        "actual_source_maximum_birth": 200.0,
+        "actual_source_minimum_birth": 196.0,
+        "source_candidate_real_local_relief_median": 0.22805674407876464,
+        "source_candidate_real_local_relief_range": [
+          0.22597405861850867,
+          0.23632480836939407
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 3840,
+      "actual_old_biological_frame": 263,
+      "actual_original_native_global_bark_maturity_g": 0.8042561998238262,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.8042561998238262,
+        "source_candidate_real_local_relief_range": [
+          0.8042561998238262,
+          0.8042561998238262
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": {
+        "actual_control_vertices": 26353,
+        "actual_source_maximum_birth": 263.0,
+        "actual_source_minimum_birth": 119.0,
+        "source_candidate_real_local_relief_median": 0.7843110212861337,
+        "source_candidate_real_local_relief_range": [
+          0.2895322319365774,
+          0.8042561998238262
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "actual_source_older_main_stem_candidate": {
+        "actual_control_vertices": 2946,
+        "actual_source_maximum_birth": 185.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 0.8042561998238262,
+        "source_candidate_real_local_relief_range": [
+          0.8042561998238262,
+          0.8042561998238262
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "actual_source_recent_main_stem_candidate": {
+        "actual_control_vertices": 48,
+        "actual_source_maximum_birth": 263.0,
+        "actual_source_minimum_birth": 263.0,
+        "source_candidate_real_local_relief_median": 0.2895322319365774,
+        "source_candidate_real_local_relief_range": [
+          0.2895322319365774,
+          0.2895322319365774
+        ],
+        "source_candidate_tone_gate_range": [
+          0.54,
+          0.54
+        ]
+      },
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 3840,
+      "actual_old_biological_frame": 365,
+      "actual_original_native_global_bark_maturity_g": 0.9700000286102295,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.9700000286102295,
+        "source_candidate_real_local_relief_range": [
+          0.9700000286102295,
+          0.9700000286102295
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": {
+        "actual_control_vertices": 28409,
+        "actual_source_maximum_birth": 292.0,
+        "actual_source_minimum_birth": 119.0,
+        "source_candidate_real_local_relief_median": 0.9700000286102295,
+        "source_candidate_real_local_relief_range": [
+          0.9700000286102295,
+          0.9700000286102295
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_older_main_stem_candidate": {
+        "actual_control_vertices": 3840,
+        "actual_source_maximum_birth": 263.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 0.9700000286102295,
+        "source_candidate_real_local_relief_range": [
+          0.9700000286102295,
+          0.9700000286102295
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_recent_main_stem_candidate": null,
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 3840,
+      "actual_old_biological_frame": 407,
+      "actual_original_native_global_bark_maturity_g": 0.9794378364660131,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.9794378364660131,
+        "source_candidate_real_local_relief_range": [
+          0.9794378364660131,
+          0.9794378364660131
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": {
+        "actual_control_vertices": 28409,
+        "actual_source_maximum_birth": 292.0,
+        "actual_source_minimum_birth": 119.0,
+        "source_candidate_real_local_relief_median": 0.9794378364660131,
+        "source_candidate_real_local_relief_range": [
+          0.9794378364660131,
+          0.9794378364660131
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_older_main_stem_candidate": {
+        "actual_control_vertices": 3840,
+        "actual_source_maximum_birth": 263.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 0.9794378364660131,
+        "source_candidate_real_local_relief_range": [
+          0.9794378364660131,
+          0.9794378364660131
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_recent_main_stem_candidate": null,
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 3840,
+      "actual_old_biological_frame": 533,
+      "actual_original_native_global_bark_maturity_g": 0.9956150900489799,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.9956150900489799,
+        "source_candidate_real_local_relief_range": [
+          0.9956150900489799,
+          0.9956150900489799
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": {
+        "actual_control_vertices": 28409,
+        "actual_source_maximum_birth": 292.0,
+        "actual_source_minimum_birth": 119.0,
+        "source_candidate_real_local_relief_median": 0.9956150900489799,
+        "source_candidate_real_local_relief_range": [
+          0.9956150900489799,
+          0.9956150900489799
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_older_main_stem_candidate": {
+        "actual_control_vertices": 3840,
+        "actual_source_maximum_birth": 263.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 0.9956150900489799,
+        "source_candidate_real_local_relief_range": [
+          0.9956150900489799,
+          0.9956150900489799
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_recent_main_stem_candidate": null,
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 3840,
+      "actual_old_biological_frame": 648,
+      "actual_original_native_global_bark_maturity_g": 0.9997497158017823,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 0.9997497158017823,
+        "source_candidate_real_local_relief_range": [
+          0.9997497158017823,
+          0.9997497158017823
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": {
+        "actual_control_vertices": 28409,
+        "actual_source_maximum_birth": 292.0,
+        "actual_source_minimum_birth": 119.0,
+        "source_candidate_real_local_relief_median": 0.9997497158017823,
+        "source_candidate_real_local_relief_range": [
+          0.9997497158017823,
+          0.9997497158017823
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_older_main_stem_candidate": {
+        "actual_control_vertices": 3840,
+        "actual_source_maximum_birth": 263.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 0.9997497158017823,
+        "source_candidate_real_local_relief_range": [
+          0.9997497158017823,
+          0.9997497158017823
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_recent_main_stem_candidate": null,
+      "local_age_living_tissue_not_future_or_inactive": true
+    },
+    {
+      "actual_living_main_stem_reached_control_vertex_count": 3840,
+      "actual_old_biological_frame": 720,
+      "actual_original_native_global_bark_maturity_g": 1.0,
+      "actual_original_source_root_group": {
+        "actual_control_vertices": 2016,
+        "actual_source_maximum_birth": 137.0,
+        "actual_source_minimum_birth": 31.0,
+        "source_candidate_real_local_relief_median": 1.0,
+        "source_candidate_real_local_relief_range": [
+          1.0,
+          1.0
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_living_branch_candidate": {
+        "actual_control_vertices": 28409,
+        "actual_source_maximum_birth": 292.0,
+        "actual_source_minimum_birth": 119.0,
+        "source_candidate_real_local_relief_median": 1.0,
+        "source_candidate_real_local_relief_range": [
+          1.0,
+          1.0
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_older_main_stem_candidate": {
+        "actual_control_vertices": 3840,
+        "actual_source_maximum_birth": 263.0,
+        "actual_source_minimum_birth": 1.0,
+        "source_candidate_real_local_relief_median": 1.0,
+        "source_candidate_real_local_relief_range": [
+          1.0,
+          1.0
+        ],
+        "source_candidate_tone_gate_range": [
+          0.0,
+          0.0
+        ]
+      },
+      "actual_source_recent_main_stem_candidate": null,
+      "local_age_living_tissue_not_future_or_inactive": true
+    }
+  ],
+  "source_candidate_all_actual_original_root_mask_gate_exact": true,
+  "source_candidate_native_current_shader_still_unapplied": true,
+  "source_candidate_original_mature_f365_plus_exact_at_actual_source_dates": true
+}

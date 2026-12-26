@@ -1,0 +1,15 @@
+{
+  "actualCurrentNeutralBindingSHA256": "d50e8d535831f62af127a4edfcbc191780b2b38b928a8fe64d4351476e3d7f61",
+  "actualRawSourceComparisonSHA256": "16d97a048ed955becbba3b6e936ce52d22f114b5c4fa8d6838f9ff480458ddfc",
+  "currentAuthorSHA256": "ef16c262c7e4aaa323990f7bd8450affee13a325bf5863dbb0c9166d0c5d9657",
+  "currentCompactSHA256": "909214a7490110cc28beeaafd5524f972c40b8d9b1b9c6b3746cac4e92c5cfde",
+  "diagnosticProbeSHA256": "a0b26e1942d208253dd1edcb3e13348bd15b10a7b15f8810964aad0aca9f77be",
+  "diagnosticWrapperSHA256": "74a48d6de33f91c968aeaaa42ca4cf0907d54234efbe44a9fd892fc0af14014e",
+  "exactCurrentSourceManifestSHA256": "098090b37343a1865ea6fd2b89fb5052febfe1cc802bc7d442a459d3313e16ba",
+  "failedNativeStockPrivateGuardSHA256": "67fa9e018de0153161fd22b4bd36cfbc10d0d8aef4b226ee09cc947e283eb3ee",
+  "kind": "Actual native original inventory mismatch isolation only; source/guard unchanged",
+  "originalAuthorGuardSHA256": "4dd6c18a547b31b9318b27bbca4bd6b5f7dc216c7f4037699b613f400928c323",
+  "originalExecutionClosureSHA256": "99a726ed9e71b384001ce13de47fc7f2252659a0b4402f8cdb9dbfc2b56b0206",
+  "originalWholeInventoryExpectedSHA256": "265b769afd21f8fc1c78d84d1d15febec81e994a47f47f8a327736b4da1d4920",
+  "parentCompactSHA256": "3c2b69396e6f53a52b5124a8f4a31d64fa39fd305e607cab1654a790208de432"
+}

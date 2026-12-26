@@ -1,0 +1,116 @@
+{
+  "input_files": {
+    "author": {
+      "path": "american-sweetgum-v41r10C-rooted-weathered-bark-native-author-first/American-Sweetgum-Rooted-Weathered-Bark-v4.1r10C.author.json",
+      "pin": {
+        "bytes": 12092,
+        "sha256": "d15dddd59c9962b765bfe06824d7b0375e6c6e0cf449bb6b5ffd786aae72531c"
+      }
+    },
+    "author_guard": {
+      "path": "american-sweetgum-v41r10C-rooted-weathered-bark-native-author-first-state/R10C-Rooted-Weathered-Bark-Native-Guard-Receipt.json",
+      "pin": {
+        "bytes": 1561,
+        "sha256": "3ce456bef09c19856074c8caf705187a3372ac14116125d62eed78f96a9c6930"
+      }
+    },
+    "master": {
+      "path": "american-sweetgum-v41r10C-rooted-weathered-bark-native-author-first/American-Sweetgum-Rooted-Weathered-Bark-v4.1r10C.blend",
+      "pin": {
+        "bytes": 50692842,
+        "sha256": "56137b8af1a4587d4fd2ce17edf62886e1aa7536b9fa86bd5782dd37185b3520"
+      }
+    },
+    "old_helper": {
+      "path": "paired-native-r7-broad-root-foot-matched-optical-source/sweetgum/r7_broad_foot_optical_renderer.py",
+      "pin": {
+        "bytes": 12685,
+        "sha256": "0db488e4d80a1094db72354b3d1c6663394b082db7a4e1eab4c413728c337398"
+      }
+    },
+    "original_r8L_stock": {
+      "path": "american-sweetgum-v41r8L-direct-lateral-root-native-reopen-first/Native-Lifecycle-Readback.json",
+      "pin": {
+        "bytes": 40715,
+        "sha256": "0387e13656f9e1dcf2e03f63700df214edf96e92f0858803fa85f8940ce5a4c4"
+      }
+    },
+    "plan": {
+      "path": "paired-r6-side-root-mantle-matched-optical-source/cambial_close_review_plan_v2.json",
+      "pin": {
+        "bytes": 18809,
+        "sha256": "77fac29fc899614d66c0ace2cd4b4396197dc9640886787787680a81571f4755"
+      }
+    },
+    "previous_png": {
+      "path": "american-sweetgum-v41r8L-direct-lateral-root-native-root-geometry-diagnostic-f0506-first/Cambial-sweetgum-R8L-root-geometry-diagnostic-f0506.png",
+      "pin": {
+        "bytes": 165035,
+        "sha256": "5c75aeb7dd488ac5c2421808a5b430247f345b0d847e67a10dd05c995dcdfb04"
+      }
+    },
+    "previous_receipt": {
+      "path": "american-sweetgum-v41r8L-direct-lateral-root-native-root-geometry-diagnostic-f0506-first/Native-Cambial-Review-Receipt.json",
+      "pin": {
+        "bytes": 4835,
+        "sha256": "4edd568f48c8eea41c16b88a66b2805a00c8e254e316d94f4d60e81306aaebf8"
+      }
+    },
+    "prior_bark_png": {
+      "path": "american-sweetgum-v41r9B-stratified-living-bark-native-bark-band-diagnostic-f0506-first/Cambial-sweetgum-R9B-bark-band-diagnostic-f0506.png",
+      "pin": {
+        "bytes": 26713,
+        "sha256": "0106dd5fb4ec07c25692eddb73228b8be98d7916714948ce62a2a65098672215"
+      }
+    },
+    "prior_bark_receipt": {
+      "path": "american-sweetgum-v41r9B-stratified-living-bark-native-bark-band-diagnostic-f0506-first/Native-Cambial-Review-Receipt.json",
+      "pin": {
+        "bytes": 4582,
+        "sha256": "433acc2af1c1166a3820f88fb3c368884e8cd1a6aeed6305f9599cd77c33595a"
+      }
+    },
+    "prior_r9B_stock": {
+      "path": "american-sweetgum-v41r9B-stratified-living-bark-native-reopen-canonical-json-first/Native-Lifecycle-Readback.json",
+      "pin": {
+        "bytes": 34784,
+        "sha256": "3066ea8f63b9feb91220cb7f71cb18092f50d22433e738ee87251ab4cf5b6de2"
+      }
+    },
+    "projection": {
+      "path": "paired-native-r10C-decisive-root-bark-same-rays-source/sweetgum-R10C-Decisive-Root-Crest-Bark-Original-Ray-Plan.json",
+      "pin": {
+        "bytes": 3597,
+        "sha256": "e451d46e1ac1e14b6dc7798a7188ac57f8118950a867faea53913a6aa984ab4e"
+      }
+    },
+    "source_manifest": {
+      "path": "paired-native-r9B-rooted-weathered-bark-convergence-source/source-manifest.json",
+      "pin": {
+        "bytes": 45459,
+        "sha256": "de2bfb6e858e1f885935d424d7048b6c21041df8999072b6d5973e7469c0af0a"
+      }
+    },
+    "stock": {
+      "path": "american-sweetgum-v41r10C-rooted-weathered-bark-native-reopen-first/Native-Lifecycle-Readback.json",
+      "pin": {
+        "bytes": 166258,
+        "sha256": "5e9647b7db65a88662625bdeae2876273a6262f85dac2adc8e21a5e1b7113664"
+      }
+    },
+    "stock_guard": {
+      "path": "american-sweetgum-v41r10C-rooted-weathered-bark-native-reopen-first-state/R10C-Rooted-Weathered-Bark-Native-Guard-Receipt.json",
+      "pin": {
+        "bytes": 1352,
+        "sha256": "4f568351f1d932c9d5fe1d3e7ab4b7a7838902d789a216727730155f965208db"
+      }
+    }
+  },
+  "renderer": {
+    "bytes": 9856,
+    "sha256": "f3ca8816f257ca2437379d94ac5f78cc3b8754ac7b648485e5e1fe29257f5cd8"
+  },
+  "schema": "anuxeve.rare-tree.r10C-native-root-crest-bark-bound-inputs.v1",
+  "scope": "Independent actual R10C source, old actual root8spp and bark16spp comparison, exact same original f506 lens and native integer-ray ROI. Root and bark targeted new native candidate only. No whole tree/full quality acceptance.",
+  "species": "sweetgum"
+}

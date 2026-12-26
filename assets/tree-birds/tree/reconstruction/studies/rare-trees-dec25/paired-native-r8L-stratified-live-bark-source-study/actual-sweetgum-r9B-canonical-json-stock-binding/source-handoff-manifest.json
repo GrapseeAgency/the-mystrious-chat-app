@@ -1,0 +1,30 @@
+{
+  "files": {
+    "Actual-Sweetgum-R9B-Independent-Stock-Container-Diagnosis.json": {
+      "bytes": 1287,
+      "sha256": "f43745b9d2f52e76a093093dabbad028f2b659b033e0f169602d3d98b2cdbaa3"
+    },
+    "native_r8L_bark_age_driver.py": {
+      "bytes": 3611,
+      "sha256": "a06f6382e5e6cd60e89638635dac47f793c5442a1774e86c54b6873c715aab58"
+    },
+    "r8L_stratified_living_bark_canonical_stock_guard.py": {
+      "bytes": 12665,
+      "sha256": "ddf109caca18ae5fefcfc734c3503e58327df8b0f279550583fbb657d154ee99"
+    },
+    "r8L_stratified_living_bark_native_author_reopen.py": {
+      "bytes": 11842,
+      "sha256": "7a8983ae8dd9932cabf9c4ebd3a94b52ef4abdc459ef73fafe865e14e6182027"
+    },
+    "root-run-sweetgum-r9B-independent-canonical-stock-local.sh": {
+      "bytes": 1059,
+      "sha256": "965da84db85439fefb9bc6b347a0231d27489d3080e34b2d264365cf2c5d0175"
+    },
+    "source-manifest.json": {
+      "bytes": 35226,
+      "sha256": "5d53bfad1e158c39e00fbbe4a62435fd38f4184f8b53131ad1d51e46d93645af"
+    }
+  },
+  "schema": "anuxeve.rare-tree.sweetgum-R9B-canonical-json-stock-source-handoff.v2",
+  "scope": "Fresh exact independent verification source only; original actual native author and first failed proof remain intact. Full canonical JSON value equality with previous immutable R8L stock and exact age samples unchanged. No native launch by worker."
+}

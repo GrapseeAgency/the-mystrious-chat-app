@@ -1,0 +1,173 @@
+{
+  "actual_R10C_source_gate_sha256": "9af05405dc53a71722024d3dc9583d0fb921b85b7fea588b6ddcc9ac48de8c5c",
+  "actual_R8L_old_source_key_sha256": "2dab56df50d69e2cff2876a6b698b7008e77ef8ea12ebab34422debbb46cfc23",
+  "actual_direct_lateral_root_target": {
+    "axis": 5,
+    "exposed_changed_target_ids": [
+      290453,
+      290458,
+      290459
+    ],
+    "kind": "new_direct_side",
+    "mean_physical_depth_m": 4.230644577663705,
+    "projected_old_and_new_max_px": [
+      318.2943308585286,
+      264.75401348143436
+    ],
+    "projected_old_and_new_min_px": [
+      305.8921139862975,
+      262.32309282283103
+    ],
+    "visible_candidate_target_ids": [
+      290453,
+      290458,
+      290459
+    ]
+  },
+  "actual_old_bark_band_plan_sha256": "d461427a2a63a90cfcebfcb0bace5053d5f63be512379f76311c5b7b492b1595",
+  "actual_original_lower_trunk_target": {
+    "height_m": [
+      0.3,
+      0.49
+    ],
+    "old_and_new_max_px": [
+      473.16179101043866,
+      332.3744968740304
+    ],
+    "old_and_new_min_px": [
+      283.82353838707286,
+      243.78300842272688
+    ],
+    "target_ids": [
+      171,
+      173,
+      174,
+      175,
+      176,
+      177,
+      179,
+      180,
+      181,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      201,
+      202,
+      203,
+      204,
+      205,
+      208,
+      209,
+      210,
+      211
+    ]
+  },
+  "actual_original_root_target": {
+    "axis": 1,
+    "exposed_changed_target_ids": [
+      3603,
+      3604,
+      3605,
+      3606,
+      3607
+    ],
+    "kind": "original",
+    "mean_physical_depth_m": 3.138606081746368,
+    "projected_old_and_new_max_px": [
+      489.930670816423,
+      149.6048965020364
+    ],
+    "projected_old_and_new_min_px": [
+      462.4299600828127,
+      138.98850283817586
+    ],
+    "visible_candidate_target_ids": [
+      3603,
+      3604,
+      3605,
+      3606,
+      3607
+    ]
+  },
+  "actual_previous_broad_native_receipt_sha256": "4edd568f48c8eea41c16b88a66b2805a00c8e254e316d94f4d60e81306aaebf8",
+  "actual_proved_R10C_new_source_key_sha256": "d3b0f2de5dbb1a230d2e5ba860db27df1069e1d3cd16f3e8b9e60a8d71e46838",
+  "native_target_margin_px": 9,
+  "native_target_vertex_ids": [
+    171,
+    173,
+    174,
+    175,
+    176,
+    177,
+    179,
+    180,
+    181,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    201,
+    202,
+    203,
+    204,
+    205,
+    208,
+    209,
+    210,
+    211,
+    3603,
+    3604,
+    3605,
+    3606,
+    3607,
+    290453,
+    290458,
+    290459
+  ],
+  "new_roi_integer_bottom_origin_exclusive": [
+    274,
+    129,
+    499,
+    342
+  ],
+  "new_roi_pixels": [
+    225,
+    213
+  ],
+  "old_broad_root_geometry_crop": [
+    174,
+    109,
+    579,
+    426
+  ],
+  "old_full_integer_ray_lattice": [
+    768,
+    512
+  ],
+  "old_native_camera": {
+    "lens_mm": 40.0,
+    "location": [
+      3.144078493118286,
+      -1.1564041376113892,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1698741912841797,
+      -2.2422696588364488e-08,
+      1.2183494567871094
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "sample_ray_proxy_fraction_of_earlier_8spp_broad_native": 0.7465825446898002,
+  "samples": 16,
+  "scope": "Same physical f506 original lens and existing original pixel-ray lattice; new target crop includes an actual front original changing cap, independent changing lateral root body and lower trunk bark. Potential exposed source vertices, no inferred raster occlusion. Sixteen samples, bounded work proxy; OIDN border context differs and old broad source8spp. No new native capture or art signoff."
+}

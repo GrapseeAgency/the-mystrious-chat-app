@@ -1,0 +1,83 @@
+{
+  "actualActualSourceTriangleConnectivityRetained": true,
+  "actualAllLifeHeldSourceFrames": [
+    169,
+    254
+  ],
+  "actualC211ExactMatureNativeDerivedWitnessF282CSV_SHA256": "3316f78633e815aa620a7293cb4b95ca824fb7077bd9402aca7677662da68bb7",
+  "actualC211ExactMatureNativeDerivedWitnessSHA256": "1592f078ba36aa7cd417c6cd13aefc83bd19a23a83071626d164dd5f7ef74aa0",
+  "actualC211OriginalFixedCameraLocalProjectionSourceSHA256": "e390c22035a3689d0cc06cee368c941d378b0cb73132fdc69ce266842e6e589e",
+  "actualCropNativePixelDimensions": [
+    272,
+    240
+  ],
+  "actualCropOriginalPixelBoundsBottomOrigin": [
+    32,
+    304,
+    200,
+    440
+  ],
+  "actualCropPixels": 65280,
+  "actualCurrentAll708NativeRootScopeMustAppear": true,
+  "actualCurrentC2111NativeCompactSHA256": "b68fe741ec04ed703690243b77464df1d441dcbc0c5d57e862f81cc538b58145",
+  "actualCurrentIndependentNativeStockSHA256": "805c01e25c8a17da93d575481586f6f4d3cc2dc6953e486217d7dd52579f1338",
+  "actualCurrentNativeSourceManifestSHA256": "81d0902721ec434be784979069abfdb233cf79f884d577287c8ea017377dc550",
+  "actualCurrentRootPhysicalPolicySHA256": "65e23145a80e0b91d4b8e0e8d22742eeb458547c1505f6c27d4942ff8ed2dbbf",
+  "actualCurrentRootStockBindingSHA256": "09870fa7210e4483d5bfcdda89dff97770cbe7e3224559954521700f088ad8d7",
+  "actualExactCropContainsOriginalFullRootPlateSourceWitness": true,
+  "actualExactMatureOnlyHeldWholeAgeProofSHA256": "b2610bbc4b6063b29e55c865ce8b3cda08de76663f2a474ce575161250802f75",
+  "actualExactOriginalRootCameraSourceExpectationSHA256": "5096d5fce6cb99441269d18db431e93bb185570ac4b1b9c5e6fc1ec2da0c7041",
+  "actualFrame": 282,
+  "actualFullOriginalRasterDimensions": [
+    360,
+    640
+  ],
+  "actualFullRasterPixels": 230400,
+  "actualGeometryOnlyCPU8SamplesNoDenoising": true,
+  "actualLiteralNativeGroundExtractionMaxRadialM": 6.0,
+  "actualLiteralNativeWoodVertexExtractionMaxHeightM": 4.0,
+  "actualLiteralNativeWoodVertexExtractionMaxRadialM": 4.0,
+  "actualMatureCandidateDiagnosticCSVSHA256": "9e595b77b1b731785b7bd2bce0bced63dc85f146f05eb68b30bbb2fdd764f9f9",
+  "actualMatureCandidateDiagnosticFixtureSHA256": "aa0879efedfd34d2877ff5980fe36df6748c3ea696cfbc7a9b214abf016a2364",
+  "actualNativeLowerCostSceneInMemoryOnly": true,
+  "actualNoFullLifecycleOrPhotorealClaim": true,
+  "actualNormalizedBorder": [
+    0.08888888888888889,
+    0.8444444444444444,
+    0.3125,
+    0.6875
+  ],
+  "actualOOMRetryProhibited": true,
+  "actualOpticalSourceCropNotEquivalentFullRender": true,
+  "actualOriginalBeforeLiteralPNGSHA256": "99555a883740deea3a5de7825f58d47194db0cf782fcf5979f9abfa0ca60183b",
+  "actualOriginalBeforeLiteralReceiptSHA256": "33d7d9ef1fabaf104c3a3d904d473daf8a8c892fca1f6952e8a7e0b2f7bb56eb",
+  "actualOriginalCameraDepthOfFieldNotUsedForClayDiagnostic": true,
+  "actualOriginalCameraName": "C2 root plate close",
+  "actualOriginalCameraProjectionPreserved": true,
+  "actualOriginalEvaluatedSourceVertexCoordinatesCopiedExactly": true,
+  "actualOriginalNativeRootCameraAimM": [
+    0.0,
+    0.0,
+    0.30784
+  ],
+  "actualOriginalNativeRootCameraEyeM": [
+    5.79594263818149,
+    -8.251850535716018,
+    6.987909481293921
+  ],
+  "actualOriginalNativeRootCameraLensMM": 39.0,
+  "actualOriginalOpticalArtNotClaimed": true,
+  "actualPixelWorkFraction": 0.2833333333333333,
+  "actualPreviousCurrentCropOOMReceiptSHA256": "a635e386801977af8218545e4a6a44db5b85ffd1f36204936194e9bbead56a76",
+  "actualSameSourceOnlyTemporaryMaturePoseNoSave": true,
+  "actualSeparateNeutralClayMaterialsAndSimpleLighting": true,
+  "actualSourceObjectsOutsideSelectedLiteralRootAndGroundExcerptNotRendered": true,
+  "actualSourceRootPlateVisibleNDCMinMax": [
+    0.11369965653913428,
+    0.8038343903050873,
+    0.361602348844946,
+    0.653743766818812
+  ],
+  "kind": "Distinct exact source mature f282 integrated basal root body clay AFTER proof only; same original crop camera lights and diagnostic quality, temporary source last shape key only and never saved; all-life candidate held at f169/254",
+  "nativeStarted": false
+}

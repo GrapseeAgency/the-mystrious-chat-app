@@ -1,0 +1,44 @@
+{
+  "actualFailedIndependentGuardLogSHA256": "67fa9e018de0153161fd22b4bd36cfbc10d0d8aef4b226ee09cc947e283eb3ee",
+  "actualNumericSDNA0OriginalDataBlockCount": 1272,
+  "actualNumericSDNA0OriginalDataBlockMissingCount": 65,
+  "actualPriorAuthorInventorySHA256": "265b769afd21f8fc1c78d84d1d15febec81e994a47f47f8a327736b4da1d4920",
+  "actualReadbackBySourceFieldCategory": {
+    "oldLeaf": {
+      "actualRawMatchedInBoth": 40,
+      "onlyCurrent": [],
+      "onlyOriginal": []
+    },
+    "oldReleaseGrade": {
+      "actualRawMatchedInBoth": 20,
+      "onlyCurrent": [],
+      "onlyOriginal": []
+    },
+    "organPointPose": {
+      "actualRawMatchedInBoth": 630,
+      "onlyCurrent": [],
+      "onlyOriginal": []
+    },
+    "organSourceScalar": {
+      "actualRawMatchedInBoth": 162,
+      "onlyCurrent": [],
+      "onlyOriginal": []
+    },
+    "soil": {
+      "actualRawMatchedInBoth": 3,
+      "onlyCurrent": [],
+      "onlyOriginal": []
+    },
+    "woodShape": {
+      "actualRawMatchedInBoth": 35,
+      "onlyCurrent": [],
+      "onlyOriginal": []
+    }
+  },
+  "actualSomeUnmatchedRawDataMayBeSerdePaddingOrPackedLayout": true,
+  "currentNeutralRawSHA256": "71d250cf52d3e02a1ab0a6cb41851dc1ab66f2c7a3eca56e59434e10f64eb353",
+  "kind": "Pure actual old/current neutral raw independent source array data block readback (not RNA, not native stock acceptance)",
+  "nativeStarted": false,
+  "originalNeutralRawSHA256": "4e6c928fae3ebedbfd0aca5444241862cd1de6ddb3037966ad0611a649ee7e73",
+  "unmatchedSourceHashesNotRawBlockEncodedCount": 10
+}

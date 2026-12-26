@@ -1,0 +1,47 @@
+{
+  "actual_R10C_proved_root_source_sha256": "9af05405dc53a71722024d3dc9583d0fb921b85b7fea588b6ddcc9ac48de8c5c",
+  "actual_each_native_actor_delta": [
+    {
+      "actual_min_conservative_root_clearance_m": 0.0001613624441186975,
+      "actual_native_released_rows": 12890,
+      "actual_new_strict_affected_rows": 134,
+      "bytes": 81696,
+      "file": "sweetgum-Actual-R10C-Mature-Actor0-Direct-Donor-Root-Contact-Delta.json",
+      "sha256": "bf50f6de37162a944129ed9196ac9d0c18c9c67927de87e2bc0b631ded39dbe1"
+    },
+    {
+      "actual_min_conservative_root_clearance_m": 0.00019833596112469286,
+      "actual_native_released_rows": 12845,
+      "actual_new_strict_affected_rows": 155,
+      "bytes": 94550,
+      "file": "sweetgum-Actual-R10C-Mature-Actor1-Direct-Donor-Root-Contact-Delta.json",
+      "sha256": "bb2a7408043fdeb96980ff1f02d17fa7f1ab750641bae6cf27fdffa95cdf3687"
+    },
+    {
+      "actual_min_conservative_root_clearance_m": 0.00022574889442709793,
+      "actual_native_released_rows": 12849,
+      "actual_new_strict_affected_rows": 161,
+      "bytes": 98114,
+      "file": "sweetgum-Actual-R10C-Mature-Actor2-Direct-Donor-Root-Contact-Delta.json",
+      "sha256": "91f3e12c0150969f963b5afa07b7b22b489f8c934a71f2bb98a02ee92307af1c"
+    },
+    {
+      "actual_min_conservative_root_clearance_m": 0.0001673628835759909,
+      "actual_native_released_rows": 10401,
+      "actual_new_strict_affected_rows": 110,
+      "bytes": 67354,
+      "file": "sweetgum-Actual-R10C-Mature-Actor3-Direct-Donor-Root-Contact-Delta.json",
+      "sha256": "9d9dfd0a67951d4f8509a2fb006dc9ffea5328b5d1dca1503a20977949b68783"
+    }
+  ],
+  "actual_native_current_stock_numpy": "2.2.4",
+  "actual_original_R10C_prior_ground_delta_source_sha256": "141af21898594a4e4350d50a272eea7e9e94f5d1c96846ff34f65d2a52b4aac3",
+  "actual_original_R9B_current_source_sha256": "ee545dce64515b096e1752fa342c0db47d13c2d47f61c34c01ac447358610c49",
+  "actual_original_R9B_current_stock_sha256": "3066ea8f63b9feb91220cb7f71cb18092f50d22433e738ee87251ab4cf5b6de2",
+  "actual_original_native_donor_source_sha256": "f767e76290aee731cc80a3abba531a76764d0da023b5d0e1cd3b57ecd87e5892",
+  "actual_same_original_native_mature_stable_release_rows": 48985,
+  "actual_strict_further_ground_delta_rows": 560,
+  "schema": "anuxeve.rare-tree.actual-current-R9B-proved-R10C-whole-mature-original-donor-direct-root-clear-v2.v1",
+  "scope": "Every original physical mature leaf row keeps exact R10C previous F32 seat when actual old/new adult root face full wind AABB and entire real donor lowest point are separated by explicit 0.1mm margin, full true soil donor triangle bound independently passed. Correct only measured remaining nearby seats. No new native run or in-flight collision/optical claim.",
+  "species": "sweetgum"
+}
