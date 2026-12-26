@@ -1,0 +1,172 @@
+{
+  "actual_crop_output_pixels": [
+    380,
+    364
+  ],
+  "actual_crop_ray_density_ratio_to_original_full": 0.3517659505208333,
+  "actual_current_R6_master_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+  "actual_current_R6_native_stock_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+  "actual_existing_native_camera": {
+    "lens_mm": 42.0,
+    "location": [
+      2.293846607208252,
+      -2.0101661682128906,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1350672245025635,
+      4.201550396487619e-08,
+      0.851213812828064
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "actual_existing_native_optical_camera_edition": "R6 actual crop",
+  "actual_existing_native_optical_camera_receipt_sha256": "9b55ecca9ef1946cf0c86a0aaf2f4db8a118a21bdbf76bc2e7a3858272836f04",
+  "actual_new_broad_foot_source_sha256": "fd536a472ff76413b05cf673db30d536672b50ed7c9ea8a1736736b87c9c6d5c",
+  "actual_new_source_adult_key_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+  "before_R6_saved_source": {
+    "actual_root_and_lower_trunk_points": 358,
+    "actual_source_pixel_max": [
+      532.8115110342864,
+      423.03423570588586
+    ],
+    "actual_source_pixel_min": [
+      189.7690824686988,
+      98.06845277304433
+    ],
+    "actual_visible_native_source_root_counts": {
+      "1": 37,
+      "2": 27,
+      "3": 41,
+      "4": 24,
+      "5": 40,
+      "6": 25,
+      "7": 34
+    },
+    "lower_trunk_source_ring_widths": [
+      {
+        "actual_original_ring_mean_height_m": 0.04151211120188236,
+        "actual_source_points": 6,
+        "original_lower_trunk_projected_horizontal_extent_pixels": 153.5725833234883,
+        "original_ring": 3
+      },
+      {
+        "actual_original_ring_mean_height_m": 0.12057601732667536,
+        "actual_source_points": 20,
+        "original_lower_trunk_projected_horizontal_extent_pixels": 181.67580396216425,
+        "original_ring": 4
+      },
+      {
+        "actual_original_ring_mean_height_m": 0.33946733815329416,
+        "actual_source_points": 42,
+        "original_lower_trunk_projected_horizontal_extent_pixels": 176.29384808937704,
+        "original_ring": 5
+      },
+      {
+        "actual_original_ring_mean_height_m": 0.597364502293723,
+        "actual_source_points": 42,
+        "original_lower_trunk_projected_horizontal_extent_pixels": 170.42776949409716,
+        "original_ring": 6
+      },
+      {
+        "actual_original_ring_mean_height_m": 0.7748436838388443,
+        "actual_source_points": 20,
+        "original_lower_trunk_projected_horizontal_extent_pixels": 108.47681182554862,
+        "original_ring": 7
+      }
+    ],
+    "same_lens_crop_margins_pixels": [
+      17.769082468698798,
+      20.068452773044328,
+      19.188488965713645,
+      18.965764294114138
+    ]
+  },
+  "distinct_same_lens_crop_bottom_origin_exclusive": [
+    172,
+    78,
+    552,
+    442
+  ],
+  "exact_full_native_reference_pixels": [
+    768,
+    512
+  ],
+  "new_R7_saved_source": {
+    "actual_root_and_lower_trunk_points": 358,
+    "actual_source_pixel_max": [
+      532.8115110342864,
+      423.03423570588586
+    ],
+    "actual_source_pixel_min": [
+      189.7690824686988,
+      97.7172819616815
+    ],
+    "actual_visible_native_source_root_counts": {
+      "1": 37,
+      "2": 27,
+      "3": 41,
+      "4": 24,
+      "5": 40,
+      "6": 25,
+      "7": 34
+    },
+    "lower_trunk_source_ring_widths": [
+      {
+        "actual_original_ring_mean_height_m": 0.041390291415154934,
+        "actual_source_points": 6,
+        "original_lower_trunk_projected_horizontal_extent_pixels": 168.36073676897684,
+        "original_ring": 3
+      },
+      {
+        "actual_original_ring_mean_height_m": 0.12045364985242486,
+        "actual_source_points": 20,
+        "original_lower_trunk_projected_horizontal_extent_pixels": 201.18913597073782,
+        "original_ring": 4
+      },
+      {
+        "actual_original_ring_mean_height_m": 0.3394281466801961,
+        "actual_source_points": 42,
+        "original_lower_trunk_projected_horizontal_extent_pixels": 182.81198632894302,
+        "original_ring": 5
+      },
+      {
+        "actual_original_ring_mean_height_m": 0.597364502293723,
+        "actual_source_points": 42,
+        "original_lower_trunk_projected_horizontal_extent_pixels": 170.42776949409716,
+        "original_ring": 6
+      },
+      {
+        "actual_original_ring_mean_height_m": 0.7748436838388443,
+        "actual_source_points": 20,
+        "original_lower_trunk_projected_horizontal_extent_pixels": 108.47681182554862,
+        "original_ring": 7
+      }
+    ],
+    "same_lens_crop_margins_pixels": [
+      17.769082468698798,
+      19.717281961681493,
+      19.188488965713645,
+      18.965764294114138
+    ]
+  },
+  "new_crop_rays": 138320,
+  "prior_exact_actual_failed_crop": "Actual-R7-Prior-Matched-Crop-Wall-Failure-Safe.json",
+  "prior_exact_failure_receipt": {
+    "bytes": 915,
+    "sha256": "6c1cc0a9281446cb3bd4e227814d91a4f22def6a9318a7c1bc12d171d450bafb"
+  },
+  "prior_exact_original_projection": {
+    "bytes": 5152,
+    "sha256": "45623c49c3b6127a8ab97487022022f2a74a5335ea45e95c1526aa55fb19be6c"
+  },
+  "prior_failed_crop_rays": 217152,
+  "same_previous_actual_R6_png_crop_top_origin_exclusive": [
+    76,
+    6,
+    456,
+    370
+  ],
+  "scope": "Distinct tighter source-proven R7 root-foot optical crop, same 768x512 original full ray lattice and exact existing f506 42mm camera, all seven roots and every measured lower trunk point retained. Original R7 larger crop timeout preserved; no same-scope retry, cap, quality, source or lens change. Previous actual R6 image region exactly comparable by crop, with disclosed OIDN different edge context.",
+  "species": "ginkgo"
+}

@@ -1,0 +1,369 @@
+{
+  "actual_changed_fade_vertices": 0,
+  "actual_current_R7_master_sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e",
+  "actual_current_R7_readback_sha256": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a",
+  "actual_exact_root_reference_sha256": "bc7e03efd91f2af42087369644ab4480a68537bec74e912fdbfe57dc23e83c1d",
+  "actual_new_contact_end_sha256": "e680fa8b51a7d5329f372c0a1588b62d722bbf397e3b037e905e1ad3814d8889",
+  "actual_new_earlier_affected_blades": 0,
+  "actual_new_earlier_original_blade_contact_rows": [],
+  "actual_new_earlier_physical_contact_rows": 0,
+  "actual_new_native_meadow_source_witness": {
+    "exact_old_far_vertices": 47070,
+    "exact_old_far_vertices_sha256": "badba7187e055685585758a6c43bb7ef9c29e81e4410fd7652be3967e11a3341",
+    "face_sizes_sha256": "745dbbf553a0dd205d09f169e28aca942f44e979885948c740c6a44f5f9a400c",
+    "faces": 111718,
+    "faces_flat_sha256": "a15384a50bb2ffffe0d4ea3e3705a372120ff26114e9cb0df8b4aa086a2f5d9d",
+    "fade_sha256": "f0c8d87f68dd5bf3d187f2799e1ac211c30a75e03542e41dff077d6325c1d5b4",
+    "near_sha256": "c84e260ff623a1cfa60b7c15e306b7d8a19ee9b2a374e84e1a7cf17ae3afb270",
+    "origin_sha256": "906f229225c3e4892f246daf32a92ec12e6986fd980175944546091c4499b90b",
+    "roles_sha256": "66a1e033bc1b9e79894c371c86c3887732022cc39c3850ca7f75b1d4627c93e3",
+    "smooth_sha256": "5b97d52589a0f8af6731567aa40c019b8786783082f8d2b97abfa1f9d480278d",
+    "vertices": 193040,
+    "vertices_sha256": "91b1a786630842e3d7b33764196fc4c797b70b074a17e41a8fc6188340282604"
+  },
+  "actual_new_true_floor_contact_source": {
+    "actual_contact_end_sha256": "18147570a4815dd4249b3cd3692c61b29b7e52cd2c6c85cf10d3a1bdaa9719d1",
+    "actual_old_wind_envelope_xy_sha256": "fd8a336cdb36ee88755191723186b052ce1560eea851ad71d7510186f86a911c",
+    "actual_possible_contact_rows": 294,
+    "actual_true_floor_source_samples": [
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.0
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.019
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.038
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.0605
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.083
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.10650000000000001
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.13
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.155
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.18
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.208
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 1,
+        "age": 0.236
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 2,
+        "age": 0.263
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 2,
+        "age": 0.29
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 4,
+        "age": 0.3175
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 6,
+        "age": 0.345
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 8,
+        "age": 0.3745
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 8,
+        "age": 0.404
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 10,
+        "age": 0.43200000000000005
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 13,
+        "age": 0.46
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 25,
+        "age": 0.488
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 37,
+        "age": 0.516
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 50,
+        "age": 0.546
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 66,
+        "age": 0.576
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 78,
+        "age": 0.6054999999999999
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 98,
+        "age": 0.635
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 122,
+        "age": 0.663
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 145,
+        "age": 0.691
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 158,
+        "age": 0.7195
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 175,
+        "age": 0.748
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 197,
+        "age": 0.7775000000000001
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 211,
+        "age": 0.807
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 231,
+        "age": 0.8335
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 245,
+        "age": 0.86
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 255,
+        "age": 0.883
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 254,
+        "age": 0.906
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 260,
+        "age": 0.9305
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 266,
+        "age": 0.955
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 269,
+        "age": 0.9775
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 270,
+        "age": 1.0
+      }
+    ]
+  },
+  "actual_new_young_root_geometry_proof_sha256": "f6c5c000bc03d3ce7f1446716743f771f4f4d37266bc779f4ea874296fbfad5d",
+  "actual_old_R7_native_meadow_source_witness": {
+    "exact_old_far_vertices": 47070,
+    "exact_old_far_vertices_sha256": "badba7187e055685585758a6c43bb7ef9c29e81e4410fd7652be3967e11a3341",
+    "face_sizes_sha256": "745dbbf553a0dd205d09f169e28aca942f44e979885948c740c6a44f5f9a400c",
+    "faces": 111718,
+    "faces_flat_sha256": "a15384a50bb2ffffe0d4ea3e3705a372120ff26114e9cb0df8b4aa086a2f5d9d",
+    "fade_sha256": "f0c8d87f68dd5bf3d187f2799e1ac211c30a75e03542e41dff077d6325c1d5b4",
+    "near_sha256": "c84e260ff623a1cfa60b7c15e306b7d8a19ee9b2a374e84e1a7cf17ae3afb270",
+    "origin_sha256": "906f229225c3e4892f246daf32a92ec12e6986fd980175944546091c4499b90b",
+    "roles_sha256": "66a1e033bc1b9e79894c371c86c3887732022cc39c3850ca7f75b1d4627c93e3",
+    "smooth_sha256": "5b97d52589a0f8af6731567aa40c019b8786783082f8d2b97abfa1f9d480278d",
+    "vertices": 193040,
+    "vertices_sha256": "91b1a786630842e3d7b33764196fc4c797b70b074a17e41a8fc6188340282604"
+  },
+  "actual_old_R7_turf_proof_sha256": "5c37361d06b5653583c41f84b62c682fdf4276d66b30dc680f0d464a325fd8cf",
+  "actual_old_true_floor_contact_source": {
+    "actual_contact_end_sha256": "18147570a4815dd4249b3cd3692c61b29b7e52cd2c6c85cf10d3a1bdaa9719d1",
+    "actual_old_wind_envelope_xy_sha256": "fd8a336cdb36ee88755191723186b052ce1560eea851ad71d7510186f86a911c",
+    "actual_possible_contact_rows": 294,
+    "actual_true_floor_source_samples": [
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.0
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.019
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.038
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.0605
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.083
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.10650000000000001
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.13
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.155
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.18
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 0,
+        "age": 0.208
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 1,
+        "age": 0.236
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 2,
+        "age": 0.263
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 2,
+        "age": 0.29
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 4,
+        "age": 0.3175
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 6,
+        "age": 0.345
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 8,
+        "age": 0.3745
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 8,
+        "age": 0.404
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 10,
+        "age": 0.43200000000000005
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 13,
+        "age": 0.46
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 25,
+        "age": 0.488
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 37,
+        "age": 0.516
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 50,
+        "age": 0.546
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 66,
+        "age": 0.576
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 78,
+        "age": 0.6054999999999999
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 98,
+        "age": 0.635
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 122,
+        "age": 0.663
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 145,
+        "age": 0.691
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 158,
+        "age": 0.7195
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 175,
+        "age": 0.748
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 197,
+        "age": 0.7775000000000001
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 211,
+        "age": 0.807
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 231,
+        "age": 0.8335
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 245,
+        "age": 0.86
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 255,
+        "age": 0.883
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 254,
+        "age": 0.906
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 260,
+        "age": 0.9305
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 266,
+        "age": 0.955
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 269,
+        "age": 0.9775
+      },
+      {
+        "actual_possible_root_turf_footprint_contact_count": 270,
+        "age": 1.0
+      }
+    ]
+  },
+  "schema": "anuxeve.rare-tree.r8-young-root-actual-R7-existing-turf-contact-source.v1",
+  "scope": "Actual native exact R7 original grass/soil and real newly corrected young root exact geometry. Original old physical fade retained, only genuine new earlier true same-grid root contact can change older grass row, all 39 source dates.",
+  "species": "ginkgo"
+}

@@ -1,0 +1,34 @@
+{
+  "actual_previous_bigger_R7_failure_preserved": {
+    "bytes": 915,
+    "sha256": "6c1cc0a9281446cb3bd4e227814d91a4f22def6a9318a7c1bc12d171d450bafb"
+  },
+  "actual_prior_native_crop_ray_count": 217152,
+  "actual_unchanged_R7_master_sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e",
+  "new_ray_ratio": 0.6369731800766284,
+  "new_source_crop_ray_count": 138320,
+  "schema": "anuxeve.rare-tree.r7-ginkgo-distinct-tighter-optical-source-handoff.v1",
+  "source_files": {
+    "Actual-R7-Prior-Matched-Crop-Wall-Failure-Safe.json": {
+      "bytes": 915,
+      "sha256": "6c1cc0a9281446cb3bd4e227814d91a4f22def6a9318a7c1bc12d171d450bafb"
+    },
+    "Ginkgo-R7-Tighter-Original-Ray-Root-Foot-Crop-Source.json": {
+      "bytes": 5762,
+      "sha256": "2ef84d2eadaea09ad5dd4ebce16416a0045d73350da4939ef698496f923bfcd4"
+    },
+    "r7_broad_foot_optical_guard.py": {
+      "bytes": 15387,
+      "sha256": "cf92af0e8629d963a9d60ad0302cc09e569c96dba248d5a43642d3d4ce0d8d83"
+    },
+    "r7_broad_foot_optical_renderer.py": {
+      "bytes": 12963,
+      "sha256": "9e5de27236efa72c742161db3725a5e0195ad1095af9a477ca952303f1899779"
+    },
+    "root-run-r7-tighter-optics-local.sh": {
+      "bytes": 620,
+      "sha256": "cfca57381239b9ac5a8075dce99bf8e397b6f45c058226a0289535d245aa4b0b"
+    }
+  },
+  "source_scope": "Distinct tighter source-proven R7 root-foot optical crop, same 768x512 original full ray lattice and exact existing f506 42mm camera, all seven roots and every measured lower trunk point retained. Original R7 larger crop timeout preserved; no same-scope retry, cap, quality, source or lens change. Previous actual R6 image region exactly comparable by crop, with disclosed OIDN different edge context."
+}

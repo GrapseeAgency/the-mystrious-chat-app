@@ -1,0 +1,32 @@
+{
+  "species": "rhododendron-arboreum",
+  "mode": "scout",
+  "scope": "Actual exact composed current native source local f180 honest current full fit, old context not matched scale, no production art claim.",
+  "source_sha256": "8915716d147a68f3860437f54f823e1d7f5904ecb45470811eb5743293695f4d",
+  "reopen_receipt_sha256": "fd8f869db020a71587b3509417a2a2be0e89414e87fb650ff1e648bcb5cac716",
+  "reopen_guard_receipt_sha256": "357b8d5523d2417773dd07b08251b20facde8cd5a08bee7b288e0f9f572c9c15",
+  "frame_receipt_sha256": "5a649d525d51cf86da4adebdd2786e79b518138ecf943e016d657d65f705c173",
+  "frames": [
+    180
+  ],
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 230.91,
+    "peak_rss_kib": 2579096,
+    "min_host_kib": 6786524,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "bytes": 364974,
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "local_only": true,
+  "remote_readback_verified": false
+}

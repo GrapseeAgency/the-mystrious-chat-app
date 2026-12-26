@@ -1,0 +1,180 @@
+{
+  "actual_20_original_stock_replay_rows": [
+    {
+      "actual_stock_candidate_sha256": "e6df0b60ed4f0fa617dab6e1b64f4d48dd75d435713234b1e0689cea1b9ad5dd",
+      "age": 0.0,
+      "changed": 1176,
+      "index": 0
+    },
+    {
+      "actual_stock_candidate_sha256": "1f1c3f18f967b6fab4c0825fe1a3e647833fe3b9221fae06b1c52b2643f3f318",
+      "age": 0.038,
+      "changed": 1176,
+      "index": 1
+    },
+    {
+      "actual_stock_candidate_sha256": "e44cd67afe36b5173732282d0ff333d69e30710d11f735795b923d1d2e20586d",
+      "age": 0.083,
+      "changed": 1190,
+      "index": 2
+    },
+    {
+      "actual_stock_candidate_sha256": "bcc7b8adfdfb037125f7b96b80c0aef3ad5db2d0d5494077e8ef9f8b8d88d7bf",
+      "age": 0.13,
+      "changed": 476,
+      "index": 3
+    },
+    {
+      "actual_stock_candidate_sha256": "fe71f7153e5822c40dc607c79a7bbec519b93b24d5aaffaf4eccf768b58e63cf",
+      "age": 0.18,
+      "changed": 182,
+      "index": 4
+    },
+    {
+      "actual_stock_candidate_sha256": "f04ea89082f3f1a1322e24ba2b02a5f1709c45e442fb48e7a5818320ad4cef53",
+      "age": 0.236,
+      "changed": 84,
+      "index": 5
+    },
+    {
+      "actual_stock_candidate_sha256": "fb5d5349d828efa09dc90df2dfc9af775561a055551bda8d636b10cfa8823e13",
+      "age": 0.29,
+      "changed": 84,
+      "index": 6
+    },
+    {
+      "actual_stock_candidate_sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "age": 0.345,
+      "changed": 0,
+      "index": 7
+    },
+    {
+      "actual_stock_candidate_sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "age": 0.404,
+      "changed": 0,
+      "index": 8
+    },
+    {
+      "actual_stock_candidate_sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "age": 0.46,
+      "changed": 0,
+      "index": 9
+    },
+    {
+      "actual_stock_candidate_sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "age": 0.516,
+      "changed": 0,
+      "index": 10
+    },
+    {
+      "actual_stock_candidate_sha256": "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "age": 0.576,
+      "changed": 0,
+      "index": 11
+    },
+    {
+      "actual_stock_candidate_sha256": "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "age": 0.635,
+      "changed": 0,
+      "index": 12
+    },
+    {
+      "actual_stock_candidate_sha256": "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "age": 0.691,
+      "changed": 0,
+      "index": 13
+    },
+    {
+      "actual_stock_candidate_sha256": "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "age": 0.748,
+      "changed": 0,
+      "index": 14
+    },
+    {
+      "actual_stock_candidate_sha256": "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "age": 0.807,
+      "changed": 0,
+      "index": 15
+    },
+    {
+      "actual_stock_candidate_sha256": "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "age": 0.86,
+      "changed": 0,
+      "index": 16
+    },
+    {
+      "actual_stock_candidate_sha256": "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "age": 0.906,
+      "changed": 0,
+      "index": 17
+    },
+    {
+      "actual_stock_candidate_sha256": "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "age": 0.955,
+      "changed": 0,
+      "index": 18
+    },
+    {
+      "actual_stock_candidate_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+      "age": 1.0,
+      "changed": 0,
+      "index": 19
+    }
+  ],
+  "actual_current_R7_independent_native": {
+    "actual_R7_native_master_sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e",
+    "actual_R7_native_readback_sha256": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a",
+    "actual_exact_R7_key_sha256": [
+      "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778"
+    ],
+    "actual_native_frames_decoded": 205,
+    "actual_old_R6_named_key_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+    "actual_requested_original_key_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "source_scope": "Exact actual separate current R7 stock source data-addressed payloads, verified original unchanged names from actual earlier R6 stock."
+  },
+  "actual_exact_original_reference_sha256": "bc7e03efd91f2af42087369644ab4480a68537bec74e912fdbfe57dc23e83c1d",
+  "actual_native_source_full_age_strict_proof_sha256": "f6c5c000bc03d3ce7f1446716743f771f4f4d37266bc779f4ea874296fbfad5d",
+  "numpy": "2.2.4",
+  "scope": "Exact stock NumPy f32 key replay of proven 39-date source candidate. Native author source can reuse exact seven original reference vectors, actual R7 old keys and unchanged older host addresses.",
+  "species": "ginkgo"
+}

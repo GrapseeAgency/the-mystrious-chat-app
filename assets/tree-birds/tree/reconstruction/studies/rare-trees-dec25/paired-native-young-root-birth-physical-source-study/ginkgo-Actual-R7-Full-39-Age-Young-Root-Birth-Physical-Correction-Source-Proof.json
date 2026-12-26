@@ -1,0 +1,1395 @@
+{
+  "actual_current_R7_independent_native": {
+    "actual_R7_native_master_sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e",
+    "actual_R7_native_readback_sha256": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a",
+    "actual_exact_R7_key_sha256": [
+      "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778"
+    ],
+    "actual_native_frames_decoded": 205,
+    "actual_old_R6_named_key_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+    "actual_requested_original_key_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "source_scope": "Exact actual separate current R7 stock source data-addressed payloads, verified original unchanged names from actual earlier R6 stock."
+  },
+  "actual_full_39_source_rows": [
+    {
+      "actual_changed_original_root_vertices": 1176,
+      "actual_new_native_candidate_key_sha256": "e6df0b60ed4f0fa617dab6e1b64f4d48dd75d435713234b1e0689cea1b9ad5dd",
+      "actual_old_R7_key_sha256": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 475622,
+        "changed_triangles": 2436,
+        "foreign_candidate_triangles": 2817,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.0,
+      "index": 0,
+      "kind": "saved",
+      "physical_source_young_root_body": [
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.0053660351450162125,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0053660351450162125,
+          "axis": 1
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.005366096171854906,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.005366096171854906,
+          "axis": 2
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.005365972973834232,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.005365972973834232,
+          "axis": 3
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.007899683746842356,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.007899683746842356,
+          "axis": 4
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.005366107498133488,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.005366107498133488,
+          "axis": 5
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.005366022529671,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.005366022529671,
+          "axis": 6
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.005365936539448057,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.005365936539448057,
+          "axis": 7
+        }
+      ],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 479634,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 1176,
+      "actual_new_native_candidate_key_sha256": "2e7a5d0c9bd0efa4511c00b3af179e5e6a0871ba813dede0060c6fb720d4060b",
+      "actual_old_R7_key_sha256": "22a5aaa748a2ffd5a1b21e54bf4b56be40aef9e7ab11484ce3ac73f3a910f196",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 475622,
+        "changed_triangles": 2436,
+        "foreign_candidate_triangles": 2817,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.019,
+      "index": 1,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 479634,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 1176,
+      "actual_new_native_candidate_key_sha256": "1f1c3f18f967b6fab4c0825fe1a3e647833fe3b9221fae06b1c52b2643f3f318",
+      "actual_old_R7_key_sha256": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 475622,
+        "changed_triangles": 2436,
+        "foreign_candidate_triangles": 2817,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.038,
+      "index": 1,
+      "kind": "saved",
+      "physical_source_young_root_body": [
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.005747065144703356,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.005747065144703356,
+          "axis": 1
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.00574712670226063,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.00574712670226063,
+          "axis": 2
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.005747002432855197,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.005747002432855197,
+          "axis": 3
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.00836584789050221,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.00836584789050221,
+          "axis": 4
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.005747138127020435,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.005747138127020435,
+          "axis": 5
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.005747052419650345,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.005747052419650345,
+          "axis": 6
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.005746965681623806,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.005746965681623806,
+          "axis": 7
+        }
+      ],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 479636,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 1344,
+      "actual_new_native_candidate_key_sha256": "aa25ef88afd32361e5757e1a5acdf48a1fca30c3e0d41e598568bb0edb70c127",
+      "actual_old_R7_key_sha256": "124758819d5d159517b4b19ae22bfde10173e16941aecee6c6bd6c669446bf6a",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 74800,
+        "changed_triangles": 2774,
+        "foreign_candidate_triangles": 3276,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.0605,
+      "index": 2,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 76301,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 1190,
+      "actual_new_native_candidate_key_sha256": "e44cd67afe36b5173732282d0ff333d69e30710d11f735795b923d1d2e20586d",
+      "actual_old_R7_key_sha256": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 73997,
+        "changed_triangles": 2482,
+        "foreign_candidate_triangles": 3165,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.083,
+      "index": 2,
+      "kind": "saved",
+      "physical_source_young_root_body": [
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.00749129889715862,
+          "actual_old_dormant_vertical_drop_m": 0.00749129889715862,
+          "actual_old_native_root_advance_m": 0.009352737497862114,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0019127399495818004,
+          "actual_radius_lateral_scale_min": [
+            0.9099575298702952,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.00015991400778228885,
+          "axis": 1
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0017377162867443664,
+          "actual_old_dormant_vertical_drop_m": 0.007524956865901393,
+          "actual_old_native_root_advance_m": 0.0015797420788585149,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0005066744176864145,
+          "actual_radius_lateral_scale_min": [
+            0.5794678165861371,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.005912392018384578,
+          "axis": 2
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.007605789886188826,
+          "actual_old_dormant_vertical_drop_m": 0.007605789886188826,
+          "actual_old_native_root_advance_m": 0.007117747265438092,
+          "actual_old_native_root_baseline_girth_radius_m": 0.000988377960909052,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0010234385487241661,
+          "axis": 3
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0,
+          "actual_old_dormant_vertical_drop_m": 0.010438760670012925,
+          "actual_old_native_root_advance_m": 0.0,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0,
+          "actual_radius_lateral_scale_min": [
+            0.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.010438760670012925,
+          "axis": 4
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.004955812031766635,
+          "actual_old_dormant_vertical_drop_m": 0.007552229587288041,
+          "actual_old_native_root_advance_m": 0.004505283665242395,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0008421500430726933,
+          "actual_radius_lateral_scale_min": [
+            0.994255463308557,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0031053620626896334,
+          "axis": 5
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0005621183826238366,
+          "actual_old_dormant_vertical_drop_m": 0.00735615347314576,
+          "actual_old_native_root_advance_m": 0.0005110167114762154,
+          "actual_old_native_root_baseline_girth_radius_m": 0.00014072845069199844,
+          "actual_radius_lateral_scale_min": [
+            0.6748861751309513,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.006841690680471523,
+          "axis": 6
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.00010916092023611351,
+          "actual_old_dormant_vertical_drop_m": 0.007322443687826308,
+          "actual_old_native_root_advance_m": 9.923720021464885e-05,
+          "actual_old_native_root_baseline_girth_radius_m": 5.4829425676954365e-05,
+          "actual_radius_lateral_scale_min": [
+            0.3363858687192095,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.007222341453758919,
+          "axis": 7
+        }
+      ],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 76211,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 1190,
+      "actual_new_native_candidate_key_sha256": "dd5e90e2b763112f96dfc47da821aead1e15fc5d9f3cb209158426b451a5a7a6",
+      "actual_old_R7_key_sha256": "4b41493bf4ed6e2dbcad9b0a5b4a31718be7fbc8d7d943c5e9d8a1e4d4846abd",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 3919,
+        "changed_triangles": 2482,
+        "foreign_candidate_triangles": 3149,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.10650000000000001,
+      "index": 3,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 5346,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 476,
+      "actual_new_native_candidate_key_sha256": "bcc7b8adfdfb037125f7b96b80c0aef3ad5db2d0d5494077e8ef9f8b8d88d7bf",
+      "actual_old_R7_key_sha256": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 1101,
+        "changed_triangles": 1066,
+        "foreign_candidate_triangles": 1552,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.13,
+      "index": 3,
+      "kind": "saved",
+      "physical_source_young_root_body": [
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.006879934790569158,
+          "actual_old_dormant_vertical_drop_m": 0.006879934790569158,
+          "actual_old_native_root_advance_m": 0.046819647945057136,
+          "actual_old_native_root_baseline_girth_radius_m": 0.007310884315763912,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            0.7936994070516498
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0016897971268360523,
+          "axis": 1
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.006375570185679993,
+          "actual_old_dormant_vertical_drop_m": 0.006375570185679993,
+          "actual_old_native_root_advance_m": 0.022163476702614104,
+          "actual_old_native_root_baseline_girth_radius_m": 0.00577815044008063,
+          "actual_radius_lateral_scale_min": [
+            0.7666705800387666,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.001483956846079093,
+          "axis": 2
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.006626448465145326,
+          "actual_old_dormant_vertical_drop_m": 0.006626448465145326,
+          "actual_old_native_root_advance_m": 0.05266711362856174,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0060988440924742635,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 4.336808689942018e-19,
+          "axis": 3
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.013437107604529177,
+          "actual_old_dormant_vertical_drop_m": 0.013437107604529177,
+          "actual_old_native_root_advance_m": 0.017610015446806338,
+          "actual_old_native_root_baseline_girth_radius_m": 0.002690122037904666,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 8.673617379884035e-19,
+          "axis": 4
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.006641291576670483,
+          "actual_old_dormant_vertical_drop_m": 0.006641291576670483,
+          "actual_old_native_root_advance_m": 0.043160031487337304,
+          "actual_old_native_root_baseline_girth_radius_m": 0.006295724956146245,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 4.336808689942018e-19,
+          "axis": 5
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.007147775904741138,
+          "actual_old_dormant_vertical_drop_m": 0.007147775904741138,
+          "actual_old_native_root_advance_m": 0.021524668318278928,
+          "actual_old_native_root_baseline_girth_radius_m": 0.004152004446078559,
+          "actual_radius_lateral_scale_min": [
+            0.8679345617497447,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0006004544904486668,
+          "axis": 6
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.005357323110469483,
+          "actual_old_dormant_vertical_drop_m": 0.005357323110469483,
+          "actual_old_native_root_advance_m": 0.01607497953488425,
+          "actual_old_native_root_baseline_girth_radius_m": 0.005238882443198246,
+          "actual_radius_lateral_scale_min": [
+            0.4398368425876421,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0022882660483994934,
+          "axis": 7
+        }
+      ],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 4703,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 476,
+      "actual_new_native_candidate_key_sha256": "93b3b8d01d2f9d9d72da9be4bd252f538e5989aaa911efc661d120b85467ba3e",
+      "actual_old_R7_key_sha256": "d48375b3db3baae8962b871dcf157c36ffd7b58b341d842aa9fda97ceea05c6b",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 1024,
+        "changed_triangles": 1066,
+        "foreign_candidate_triangles": 1628,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.155,
+      "index": 4,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 4798,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 182,
+      "actual_new_native_candidate_key_sha256": "fe71f7153e5822c40dc607c79a7bbec519b93b24d5aaffaf4eccf768b58e63cf",
+      "actual_old_R7_key_sha256": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 291,
+        "changed_triangles": 424,
+        "foreign_candidate_triangles": 547,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.18,
+      "index": 4,
+      "kind": "saved",
+      "physical_source_young_root_body": [
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.013319366470178857,
+          "actual_old_dormant_vertical_drop_m": 0.013319366470178857,
+          "actual_old_native_root_advance_m": 0.1054058110194097,
+          "actual_old_native_root_baseline_girth_radius_m": 0.010877364100010303,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            0.7968074832167434
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0024289328083963273,
+          "axis": 1
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.013112568150972947,
+          "actual_old_dormant_vertical_drop_m": 0.013112568150972947,
+          "actual_old_native_root_advance_m": 0.05904103912394311,
+          "actual_old_native_root_baseline_girth_radius_m": 0.010885653168027885,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 4.336808689942018e-19,
+          "axis": 2
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.0121468155162542,
+          "actual_old_dormant_vertical_drop_m": 0.0121468155162542,
+          "actual_old_native_root_advance_m": 0.12868633296414564,
+          "actual_old_native_root_baseline_girth_radius_m": 0.010769366759480412,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 9.69739903612216e-19,
+          "axis": 3
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.01043732234601131,
+          "actual_old_dormant_vertical_drop_m": 0.01043732234601131,
+          "actual_old_native_root_advance_m": 0.05757558302536272,
+          "actual_old_native_root_baseline_girth_radius_m": 0.007609131204751484,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 8.673617379884035e-19,
+          "axis": 4
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.012364985936853503,
+          "actual_old_dormant_vertical_drop_m": 0.012364985936853503,
+          "actual_old_native_root_advance_m": 0.10973052769235085,
+          "actual_old_native_root_baseline_girth_radius_m": 0.010731404729943253,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 8.673617379884035e-19,
+          "axis": 5
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.01043495575972234,
+          "actual_old_dormant_vertical_drop_m": 0.01043495575972234,
+          "actual_old_native_root_advance_m": 0.06306951154496225,
+          "actual_old_native_root_baseline_girth_radius_m": 0.010024971415663237,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 8.673617379884035e-19,
+          "axis": 6
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.010199198881829423,
+          "actual_old_dormant_vertical_drop_m": 0.010199198881829423,
+          "actual_old_native_root_advance_m": 0.04957764530315718,
+          "actual_old_native_root_baseline_girth_radius_m": 0.01079579294059953,
+          "actual_radius_lateral_scale_min": [
+            0.9059893490316411,
+            0.7995766390321671
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0030505135510748315,
+          "axis": 7
+        }
+      ],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 5054,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 182,
+      "actual_new_native_candidate_key_sha256": "94ec949eb9d0cf3a1f9a2df5e040156d1e1b668a7b00ac9b2f63b51a17e8307c",
+      "actual_old_R7_key_sha256": "ae57ad72a4addb32563c7e80b9f49fad5ac74d3649d5f3ffc02986362d173a7d",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 330,
+        "changed_triangles": 424,
+        "foreign_candidate_triangles": 566,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.208,
+      "index": 5,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 5208,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 84,
+      "actual_new_native_candidate_key_sha256": "f04ea89082f3f1a1322e24ba2b02a5f1709c45e442fb48e7a5818320ad4cef53",
+      "actual_old_R7_key_sha256": "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 233,
+        "changed_triangles": 228,
+        "foreign_candidate_triangles": 390,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.236,
+      "index": 5,
+      "kind": "saved",
+      "physical_source_young_root_body": [
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.022102502798328975,
+          "actual_old_dormant_vertical_drop_m": 0.022102502798328975,
+          "actual_old_native_root_advance_m": 0.1863574640168641,
+          "actual_old_native_root_baseline_girth_radius_m": 0.0159770765038525,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            0.8431581538361141
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.002930513769419574,
+          "axis": 1
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.021981068604093577,
+          "actual_old_dormant_vertical_drop_m": 0.021981068604093577,
+          "actual_old_native_root_advance_m": 0.11180640283359025,
+          "actual_old_native_root_baseline_girth_radius_m": 0.016163991674510558,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 1.734723475976807e-18,
+          "axis": 2
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.019993802249830748,
+          "actual_old_dormant_vertical_drop_m": 0.019993802249830748,
+          "actual_old_native_root_advance_m": 0.23633228704562892,
+          "actual_old_native_root_baseline_girth_radius_m": 0.01591339537795958,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 1.788112030672749e-18,
+          "axis": 3
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.017231316156020124,
+          "actual_old_dormant_vertical_drop_m": 0.017231316156020124,
+          "actual_old_native_root_advance_m": 0.11823701515079266,
+          "actual_old_native_root_baseline_girth_radius_m": 0.013629877097244402,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 1.734723475976807e-18,
+          "axis": 4
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.019901246992438764,
+          "actual_old_dormant_vertical_drop_m": 0.019901246992438764,
+          "actual_old_native_root_advance_m": 0.20448956361332873,
+          "actual_old_native_root_baseline_girth_radius_m": 0.01618435690474446,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 1.734723475976807e-18,
+          "axis": 5
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.017511224523851912,
+          "actual_old_dormant_vertical_drop_m": 0.017511224523851912,
+          "actual_old_native_root_advance_m": 0.12454288029373568,
+          "actual_old_native_root_baseline_girth_radius_m": 0.01573944676310842,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 1.788112030672749e-18,
+          "axis": 6
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.017477647018884976,
+          "actual_old_dormant_vertical_drop_m": 0.017477647018884976,
+          "actual_old_native_root_advance_m": 0.09976659592608147,
+          "actual_old_native_root_baseline_girth_radius_m": 0.016201499016873275,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            0.8424378964001378
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0029480848874737283,
+          "axis": 7
+        }
+      ],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 5345,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 84,
+      "actual_new_native_candidate_key_sha256": "45cee5a7e3f57c660f80f49d3b7a9ab80bbd5efde6b50d160578bc20f0c48e5c",
+      "actual_old_R7_key_sha256": "7d103585ea3005535e99fee00019290a3864e49ae8d40349e3667ffb4ba5415c",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 257,
+        "changed_triangles": 228,
+        "foreign_candidate_triangles": 383,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.263,
+      "index": 6,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 5506,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 84,
+      "actual_new_native_candidate_key_sha256": "fb5d5349d828efa09dc90df2dfc9af775561a055551bda8d636b10cfa8823e13",
+      "actual_old_R7_key_sha256": "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 275,
+        "changed_triangles": 228,
+        "foreign_candidate_triangles": 385,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.29,
+      "index": 6,
+      "kind": "saved",
+      "physical_source_young_root_body": [
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.03603953534703968,
+          "actual_old_dormant_vertical_drop_m": 0.03603953534703968,
+          "actual_old_native_root_advance_m": 0.2745085521141769,
+          "actual_old_native_root_baseline_girth_radius_m": 0.02222566587342424,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            0.9574644324788395
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0011207624823880557,
+          "axis": 1
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.035562571774270114,
+          "actual_old_dormant_vertical_drop_m": 0.035562571774270114,
+          "actual_old_native_root_advance_m": 0.16982876894783835,
+          "actual_old_native_root_baseline_girth_radius_m": 0.022452289469232688,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 1.734723475976807e-18,
+          "axis": 2
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.031503147345834544,
+          "actual_old_dormant_vertical_drop_m": 0.031503147345834544,
+          "actual_old_native_root_advance_m": 0.35530382135588773,
+          "actual_old_native_root_baseline_girth_radius_m": 0.022152422230435384,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 1.734723475976807e-18,
+          "axis": 3
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.026761518739346814,
+          "actual_old_dormant_vertical_drop_m": 0.026761518739346814,
+          "actual_old_native_root_advance_m": 0.18742347176087404,
+          "actual_old_native_root_baseline_girth_radius_m": 0.017867791212690227,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 8.673617379884035e-19,
+          "axis": 4
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.032044754114135036,
+          "actual_old_dormant_vertical_drop_m": 0.032044754114135036,
+          "actual_old_native_root_advance_m": 0.30904142880855884,
+          "actual_old_native_root_baseline_girth_radius_m": 0.021844050929545594,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0,
+          "axis": 5
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.02807714057936599,
+          "actual_old_dormant_vertical_drop_m": 0.02807714057936599,
+          "actual_old_native_root_advance_m": 0.19385261769710943,
+          "actual_old_native_root_baseline_girth_radius_m": 0.02135479498975869,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            1.0
+          ],
+          "actual_root_body_source_max_adjustment_m": 1.734723475976807e-18,
+          "axis": 6
+        },
+        {
+          "actual_new_physical_centreline_vertical_drop_m": 0.028907824498154305,
+          "actual_old_dormant_vertical_drop_m": 0.028907824498154305,
+          "actual_old_native_root_advance_m": 0.15668803361425604,
+          "actual_old_native_root_baseline_girth_radius_m": 0.022506194714494974,
+          "actual_radius_lateral_scale_min": [
+            1.0,
+            0.9578026986423971
+          ],
+          "actual_root_body_source_max_adjustment_m": 0.0011098014674069546,
+          "axis": 7
+        }
+      ],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6467,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 84,
+      "actual_new_native_candidate_key_sha256": "23f00cf44ee3529f0385f0cf56e42245d8f9cb5ec1606c472b404ae4b5e3f29b",
+      "actual_old_R7_key_sha256": "526411b9635ef3176e30db48ed5f028bc33c6abf0cf1b9eb9299a542761c5d7b",
+      "actual_whole_changed_source_strict": {
+        "candidate_pairs": 254,
+        "changed_triangles": 228,
+        "foreign_candidate_triangles": 375,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "age": 0.3175,
+      "index": 7,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6543,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "actual_old_R7_key_sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.345,
+      "index": 7,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6676,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "8a161e9700413c3f36b21680c836b182cb4e55556e903980c6c6e01b2969d170",
+      "actual_old_R7_key_sha256": "8a161e9700413c3f36b21680c836b182cb4e55556e903980c6c6e01b2969d170",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.3745,
+      "index": 8,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6746,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "actual_old_R7_key_sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.404,
+      "index": 8,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6861,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "4475158e80c0b05002cbf9b82653cf1fbaa04c14c1fe81f4341513753519e92e",
+      "actual_old_R7_key_sha256": "4475158e80c0b05002cbf9b82653cf1fbaa04c14c1fe81f4341513753519e92e",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.43200000000000005,
+      "index": 9,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7118,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "actual_old_R7_key_sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.46,
+      "index": 9,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7283,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "22f917050f9b39d2fcf0660652e253b9cc89a1808c6c2bfaac42bb1e8cf7cb25",
+      "actual_old_R7_key_sha256": "22f917050f9b39d2fcf0660652e253b9cc89a1808c6c2bfaac42bb1e8cf7cb25",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.488,
+      "index": 10,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7482,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "actual_old_R7_key_sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.516,
+      "index": 10,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7722,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "e8b14136cdc9695a6e25f035c5ebeda01ab91da84893e136052e6cbe849620fa",
+      "actual_old_R7_key_sha256": "e8b14136cdc9695a6e25f035c5ebeda01ab91da84893e136052e6cbe849620fa",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.546,
+      "index": 11,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7719,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "actual_old_R7_key_sha256": "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.576,
+      "index": 11,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7795,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "26e1272d8829c6811b849fbf9cc1a155d61062061e63adcfb152246fa25d7990",
+      "actual_old_R7_key_sha256": "26e1272d8829c6811b849fbf9cc1a155d61062061e63adcfb152246fa25d7990",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.6054999999999999,
+      "index": 12,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7852,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "actual_old_R7_key_sha256": "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.635,
+      "index": 12,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7879,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "3034a92d8800a6b7ce05473ed74d42567623f1262a35efc70c83f508d8aeb43d",
+      "actual_old_R7_key_sha256": "3034a92d8800a6b7ce05473ed74d42567623f1262a35efc70c83f508d8aeb43d",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.663,
+      "index": 13,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7974,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "actual_old_R7_key_sha256": "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.691,
+      "index": 13,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 8088,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "1f86612782e9a163a27887e34fd29a0315c4ef7acd89f3038bb57b0633c902d7",
+      "actual_old_R7_key_sha256": "1f86612782e9a163a27887e34fd29a0315c4ef7acd89f3038bb57b0633c902d7",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.7195,
+      "index": 14,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 8004,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "actual_old_R7_key_sha256": "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.748,
+      "index": 14,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7953,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "ecdad14b1aee8f09f5469498745c1efbad685ffa0870db6114d3afae4d8fe442",
+      "actual_old_R7_key_sha256": "ecdad14b1aee8f09f5469498745c1efbad685ffa0870db6114d3afae4d8fe442",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.7775000000000001,
+      "index": 15,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7795,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "actual_old_R7_key_sha256": "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.807,
+      "index": 15,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7622,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "cd5c46c2d8ea1d90b61ccea459eac81ff03d29cd61a03767d714d59e58b1a25e",
+      "actual_old_R7_key_sha256": "cd5c46c2d8ea1d90b61ccea459eac81ff03d29cd61a03767d714d59e58b1a25e",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.8335,
+      "index": 16,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7257,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "actual_old_R7_key_sha256": "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.86,
+      "index": 16,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6980,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "6dc983c9e0ccba97d6ba5770824939e01c00b044bd2fcce51bb4ac96cb3f709e",
+      "actual_old_R7_key_sha256": "6dc983c9e0ccba97d6ba5770824939e01c00b044bd2fcce51bb4ac96cb3f709e",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.883,
+      "index": 17,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6826,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "actual_old_R7_key_sha256": "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.906,
+      "index": 17,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6740,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "7e17d03e99423f79763370dafd4b763493ef792cf5cb00e1f9ce4304416ca806",
+      "actual_old_R7_key_sha256": "7e17d03e99423f79763370dafd4b763493ef792cf5cb00e1f9ce4304416ca806",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.9305,
+      "index": 18,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6781,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "actual_old_R7_key_sha256": "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.955,
+      "index": 18,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6803,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "5c58a64f223175f398b7518b024e0344227f92bc5952438a04326c8ab41b30c0",
+      "actual_old_R7_key_sha256": "5c58a64f223175f398b7518b024e0344227f92bc5952438a04326c8ab41b30c0",
+      "actual_whole_changed_source_strict": null,
+      "age": 0.9775,
+      "index": 19,
+      "kind": "midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6818,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_original_root_vertices": 0,
+      "actual_new_native_candidate_key_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+      "actual_old_R7_key_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+      "actual_whole_changed_source_strict": null,
+      "age": 1.0,
+      "index": 19,
+      "kind": "saved",
+      "physical_source_young_root_body": [],
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6838,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    }
+  ],
+  "actual_old_R6_adult_reference": {
+    "actual_exact_key_sha256s": [
+      "f7db201cb2bcb1322f789bd2a0d6be728e37a979f7e53888a6574878c67f113b"
+    ],
+    "block_header_counts": 34601,
+    "native_frames_decoded": 72,
+    "requested_keys": [
+      19
+    ],
+    "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+    "source_compressed_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+    "total_native_frames": 293
+  },
+  "exact_proven_prior_early_geometry_sha256": "f02b7308230a30ac04b105deb79d070c96b2171a43b1fefa7384bb4ba3e33bfc",
+  "failures": [],
+  "scope": "Actual current R7 broader root foot original stored all 20 f32 key and 19 native midpoint source. Early geometry exact prior proven correction; all later original R7 native geometry and all original donors/host addresses retained. No native or optical signoff.",
+  "species": "ginkgo"
+}

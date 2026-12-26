@@ -1,0 +1,43 @@
+{
+  "actual_native_date": {
+    "actual_6416_world_basis_parent_condition_exact": true,
+    "actual_all_20_scar_mesh_geometry_and_render_chronology_exact_with_only_declared_bark_material_name_substitution": true,
+    "actual_all_6416_world_row_digest_sha256": "89c63c5677b3bab4ab8cf1d6367e8bc94f8d83dab77719e5e1202042eebfff26",
+    "actual_identical_peel_visibility_day_age_and_buried_root_endpoints": true,
+    "actual_new_native_physical": {
+      "actual_mature_root_crest_m": 0.1749499887228012,
+      "actual_root_tip_highest_above_grade_m": -0.06643937528133392,
+      "actual_visible_peel_ids": [
+        11,
+        19,
+        22,
+        26,
+        27,
+        34,
+        36,
+        41,
+        43,
+        45,
+        46
+      ],
+      "age_years": 27.5,
+      "exact_dormant_legacy_state": {
+        "actual_legacy_count": 26,
+        "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+        "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+        "frame": 593
+      },
+      "frame": 593,
+      "local_day": 307.0
+    },
+    "actual_old_root_crest_m": 0.2023961991071701,
+    "actual_prior_E61_exact_date_sha256": "cb09d28d2a212dc036b67fb5f453203558d4fb0d84badbdd5e6855b8e924363b",
+    "frame": 593
+  },
+  "complete": true,
+  "mode": "date-593",
+  "native_sha256": "1e233178ce1561956447e27c445671e06092bb552bbd13473a8fd4087b0975b0",
+  "previous_receipt_sha256": "927f4c76f5bde821c81f04678c78781dfaa3f43364762eb50561e390df97ec85",
+  "source_E61_sha256": "62af37814ede928acc8842643393a4dd380d3d18b8f184b8883071fd015fc262",
+  "source_author_sha256": "db5968f8a77a8407105c9058a91b400b5097a8fafb634027b6d65dbae2bac342"
+}

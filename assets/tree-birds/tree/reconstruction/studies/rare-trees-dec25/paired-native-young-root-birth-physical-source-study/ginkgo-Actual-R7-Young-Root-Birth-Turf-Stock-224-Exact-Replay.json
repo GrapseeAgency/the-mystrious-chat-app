@@ -1,0 +1,35 @@
+{
+  "actual_changed_fade_vertices": 0,
+  "actual_new_native_meadow_source_witness": {
+    "exact_old_far_vertices": 47070,
+    "exact_old_far_vertices_sha256": "badba7187e055685585758a6c43bb7ef9c29e81e4410fd7652be3967e11a3341",
+    "face_sizes_sha256": "745dbbf553a0dd205d09f169e28aca942f44e979885948c740c6a44f5f9a400c",
+    "faces": 111718,
+    "faces_flat_sha256": "a15384a50bb2ffffe0d4ea3e3705a372120ff26114e9cb0df8b4aa086a2f5d9d",
+    "fade_sha256": "f0c8d87f68dd5bf3d187f2799e1ac211c30a75e03542e41dff077d6325c1d5b4",
+    "near_sha256": "c84e260ff623a1cfa60b7c15e306b7d8a19ee9b2a374e84e1a7cf17ae3afb270",
+    "origin_sha256": "906f229225c3e4892f246daf32a92ec12e6986fd980175944546091c4499b90b",
+    "roles_sha256": "66a1e033bc1b9e79894c371c86c3887732022cc39c3850ca7f75b1d4627c93e3",
+    "smooth_sha256": "5b97d52589a0f8af6731567aa40c019b8786783082f8d2b97abfa1f9d480278d",
+    "vertices": 193040,
+    "vertices_sha256": "91b1a786630842e3d7b33764196fc4c797b70b074a17e41a8fc6188340282604"
+  },
+  "actual_new_young_root_turf_proof_sha256": "0ea9363fb0d1ea66f35c33711f2b8aadc3ba213f3abfa5d89d98361c51a8ed75",
+  "actual_old_native_meadow_source_witness": {
+    "exact_old_far_vertices": 47070,
+    "exact_old_far_vertices_sha256": "badba7187e055685585758a6c43bb7ef9c29e81e4410fd7652be3967e11a3341",
+    "face_sizes_sha256": "745dbbf553a0dd205d09f169e28aca942f44e979885948c740c6a44f5f9a400c",
+    "faces": 111718,
+    "faces_flat_sha256": "a15384a50bb2ffffe0d4ea3e3705a372120ff26114e9cb0df8b4aa086a2f5d9d",
+    "fade_sha256": "f0c8d87f68dd5bf3d187f2799e1ac211c30a75e03542e41dff077d6325c1d5b4",
+    "near_sha256": "c84e260ff623a1cfa60b7c15e306b7d8a19ee9b2a374e84e1a7cf17ae3afb270",
+    "origin_sha256": "906f229225c3e4892f246daf32a92ec12e6986fd980175944546091c4499b90b",
+    "roles_sha256": "66a1e033bc1b9e79894c371c86c3887732022cc39c3850ca7f75b1d4627c93e3",
+    "smooth_sha256": "5b97d52589a0f8af6731567aa40c019b8786783082f8d2b97abfa1f9d480278d",
+    "vertices": 193040,
+    "vertices_sha256": "91b1a786630842e3d7b33764196fc4c797b70b074a17e41a8fc6188340282604"
+  },
+  "actual_same_source_contact_end_sha256": "e680fa8b51a7d5329f372c0a1588b62d722bbf397e3b037e905e1ad3814d8889",
+  "numpy": "2.2.4",
+  "species": "ginkgo"
+}

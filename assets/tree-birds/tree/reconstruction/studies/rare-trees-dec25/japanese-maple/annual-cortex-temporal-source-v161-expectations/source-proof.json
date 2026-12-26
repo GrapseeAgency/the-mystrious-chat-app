@@ -1,0 +1,34 @@
+{
+  "actual_actual_collar_zero_tissue_prevents_the_hypothesized_point_clock_leak": true,
+  "actual_complete_365day_cortical_fade_witnesses": 3784320,
+  "actual_face_corner_new_growth_owner_witnesses": 9792,
+  "actual_full_growth_exact_tissue_mix_witnesses": 2850066,
+  "actual_native_or_optical_acceptance": false,
+  "actual_new_replacement_faces": 2624,
+  "actual_original_material_unchanged_source_rule": true,
+  "actual_prebirth_exact_zero_mix_witnesses": 281070,
+  "actual_prior_hypothesized_point_clock_premature_activation_faces": 0,
+  "actual_shader_float32_model_max_absolute_factor_diff_from_pure_float64": 2.7939677238464355e-08,
+  "actual_uniform_face_clock_exact_prebirth_mix_zero": true,
+  "local_source_caches": [
+    {
+      "bytes": 210124,
+      "name": "annual-face-birth.f32",
+      "sha256": "9eca713c6c4054d96f0823cddc34fe58b0610e5bd0e2a872d2b79dfc09c7acf6"
+    },
+    {
+      "bytes": 210124,
+      "name": "annual-face-full.f32",
+      "sha256": "9daac133e4989b00203851cc8c844e8936495eb0cb41405e97b009fdbdc5a1ea"
+    },
+    {
+      "bytes": 52531,
+      "name": "annual-replacement-face-mask.u8",
+      "sha256": "e8613ffbe9cdf68374a1abe25843234578c10160a79cc8cb16e9fec025b588f0"
+    }
+  ],
+  "scope": "Pure exact V16 annual cortical metric shader ownership and fade contract; no native execution or claim of optics.",
+  "source_exact_grafts_sha256": "595ec7c31d3bd6b99daf31a65dc1f6db208b75916cf99f1b42ba575d9d004b30",
+  "source_exact_topology_sha256": "8f6b80f92e13e9206bbe166e9ad9ef0103e2c2ded8926ba61b0cc919b5f8389f",
+  "source_readable_material_sha256": "691d96665438e01aac6579eac497607c762e02875e2f97eb24a302102be9ca15"
+}

@@ -1,0 +1,19 @@
+{
+  "actual_native_clean_image_exists": false,
+  "actual_native_master_sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e",
+  "actual_native_raw_image_exists": false,
+  "actual_prior_optical_source_guard": {
+    "bytes": 14741,
+    "sha256": "e026a5208a9de371fc985209128db6708ef81d00b67ef9ef6da4d4a14b55da8a"
+  },
+  "actual_private_log_identity_only": {
+    "bytes": 17401,
+    "sha256": "07d2860f407aa6b730eb49c4d985aae202a58e4ae8c791965df89da64c9fd6f2"
+  },
+  "last_actual_logged_sample": 9,
+  "native_guard_wall_cap_seconds": 150,
+  "native_samples_requested": 16,
+  "schema": "anuxeve.rare-tree.r7-broad-foot-actual-earlier-optical-wall-failure-safe.v1",
+  "scope": "Earlier actual 522x416 same-crop R7 native optical reached sample 9/16 then stopped at existing wall cap. No output or optical acceptance; preserve failure, no same-scope retry or cap widening.",
+  "species": "ginkgo"
+}

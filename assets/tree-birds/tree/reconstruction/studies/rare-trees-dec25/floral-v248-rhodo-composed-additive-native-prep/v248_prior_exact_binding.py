@@ -1,0 +1,17 @@
+"""Actual Rhodo composed independent stock→V248 existing add-only
+understory source. Exact old single complete stock scope predicates
+covered through approved five distinct actual independent subscopes;
+explicit missing original core numeric supervisor metrics preserved.
+No bpy/native execution or remote transfer in binding.
+"""
+import hashlib,json,re,sys
+from pathlib import Path
+D=Path(__file__).resolve().parent;ROOT=D.parent;OLD=ROOT/'floral-v24731-rhododendron-composed-young-optic';OLDGUARD=OLD/'guard_actual_composed_rhodo_f180.py';OLDPIN='470cbf97ee915a2e39ae3693905a1814254db4957cf21b9f8ed98d6b4ab952d7'
+NEW='native-v248-living-shade-understory';NEW_NAME={'rhododendron-arboreum':'Rhododendron-Arboreum-Crimson-Corymb-v2.4.8-Living-Shade-Understory.blend'};SPEC='rhododendron-arboreum';P=ROOT/SPEC/'native-v24731-living-cambium-owner-clean/Rhododendron-Arboreum-Crimson-Corymb-v2.4.7.3.1-Living-Cambium-Owner-Continuity.blend';R=ROOT/SPEC/'native-v24731-living-cambium-owner-clean-dual-dialect-composed-reopen/native-reopen-receipt.json';G=R.with_name('guard-receipt.json');PH='8915716d147a68f3860437f54f823e1d7f5904ecb45470811eb5743293695f4d';RH='fd8f869db020a71587b3509417a2a2be0e89414e87fb650ff1e648bcb5cac716';GH='357b8d5523d2417773dd07b08251b20facde8cd5a08bee7b288e0f9f572c9c15';CONTRACT=ROOT/'floral-v24731-coupled-collar-age-source/v24731-exact-bundled-body-owner-contract.json';CH='92c5fb835d791cf5135f9aa591276b4feae7f293b59fe5bc1eabe65c4e76b85a'
+def need(x,m):
+ if not x:raise RuntimeError(m)
+def sha(p):
+ with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def actual_prior(slug,master_sha,stock_sha,guard_sha):
+ need(slug==SPEC and master_sha==PH and stock_sha==RH and guard_sha==GH,'actual exact one Rhodo composed native prior source only');need(sha(OLDGUARD)==OLDPIN and sha(CONTRACT)==CH,'exact earlier composed f180 proof binding or body source contract pin changed');sys.path.insert(0,str(OLD));from guard_actual_composed_rhodo_f180 import pins
+ custody=pins();rr=json.loads(R.read_text());gg=json.loads(G.read_text());need(rr['actual_local_original_vs_neutral_independent_decoded_byte_identity']==custody and rr['sha256']==master_sha and gg['actual_native_reopen_receipt_sha256']==RH and gg['actual_full_original_physical_assertion_coverage']is True and gg['full_single_native_process_claim']is False and gg['actual_core_original_supervisor_exact_numeric_metrics_missing']is True and gg['actual_core_original_guard_predicates_observed_pass']is True,'actual full exact original physical scope composition differs');need(rr['v24731_actual_native_source_mature_root_identity']and rr['v244_actual_limit_surface_support_verification']and rr['v246_independent_actual_native_full_control_mesh_topology']and rr['exact_original_full_stock_verifier_sha256']=='65dad98c61943d0b906f60e5c37a08f3bf13e95439e0de97fd1aaea3a09fdfc9','exact previous complete original physical body assertions missing');body=rr['v24731_actual_native_independent_body_and_owner_motion']['actual_independent_native_all_body_float32_keys_verified'];expected=json.loads(CONTRACT.read_text())['species'][slug];need(body['actual_native_all_shape_coord_bytes_equal_exact_source']and body['actual_native_full_body_shape_frame_count']==56 and body['actual_native_full_float32_body_key_hashes']==expected['source_full_actual_expected_float32_body_key_sha256']and rr['v24731_actual_native_independent_body_and_owner_motion']['actual_native_unique_owner_track_count']==64,'actual original all 56 body keys and64 actual owners differs');return P,R,G,rr,gg

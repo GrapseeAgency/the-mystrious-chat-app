@@ -1,0 +1,6 @@
+{
+  "actualInitialSourceSHA256": "426ef8d5755c5f13722a2f9be2e320f9b5a8890ec67725c387a5e3ca07ec2675",
+  "actualNativeStarted": false,
+  "actualOriginalSDNAParserSHA256": "7d634757c18dbcd2464e4af60fedb5a7be9f5a5300d5baa5078e69cd66f11c3d",
+  "kind": "Initial new pure verification setup held before actual field output; copied earlier C2.10.1 historical parser helper refers to original C2.10 relative parser name. Use exact existing C2.10 original source parser path and manifest hash, no alias, no modification of any prior source."
+}

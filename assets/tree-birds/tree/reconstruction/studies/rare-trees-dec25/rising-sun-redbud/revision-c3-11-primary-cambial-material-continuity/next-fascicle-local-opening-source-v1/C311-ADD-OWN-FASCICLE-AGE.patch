@@ -1,0 +1,42 @@
+--- a/src/species_anatomy.py
++++ b/src/species_anatomy.py
+@@ -302,6 +302,8 @@
+    p.patch(gr)
+  o,key=p.object(f'Cercis fascicle {j+1} | individual 5-part pea flowers',col,[petal,calyx],shape='Petal fold to true open pea corolla')
+  assign_key(key,[(1,1.),(315+2*j,1.),(330+2*j,.71),(340+2*j,.18),(347,0.),(672,0.)])
++ from fascicle_own_age_bank import create_fascicle_bank_source
++ create_fascicle_bank_source(p,o,col,[petal,calyx],j)
+  return o
+ def pack(v):return [float(x) for x in v]
+ def bud(col,bee,mat):
+--- a/src/build_species.py
++++ b/src/build_species.py
+@@ -255,15 +255,19 @@
+    else:self.slot(loc.inputs['Offset'],wind)
+    euler=self.n('FunctionNodeEulerToRotation')
+    self.slot(euler.inputs[0],self.xyz(rx,ry,rz))
+-   obj=self.n('GeometryNodeObjectInfo','Editable original organ prototype');obj.transform_space='ORIGINAL'
+-   obj.inputs['Object'].default_value=proto;obj.inputs['As Instance'].default_value=False
+-   inst=self.n('GeometryNodeInstanceOnPoints','Spatial geometry, no image or billboard')
+-   self.slot(inst.inputs['Points'],loc.outputs['Geometry'])
+-   self.slot(inst.inputs['Selection'],visible)
+-   self.slot(inst.inputs['Instance'],obj.outputs['Geometry'])
+-   self.slot(inst.inputs['Rotation'],euler.outputs[0])
+-   self.slot(inst.inputs['Scale'],size_vec)
+-   self.slot(self.o.inputs['Geometry'],inst.outputs['Instances'])
++   if not bee and proto.get('own-age corolla bank source'):
++    from fascicle_own_age_bank import own_age_fascicle_instances
++    self.slot(self.o.inputs['Geometry'],own_age_fascicle_instances(self,proto,loc.outputs['Geometry'],visible,onset,euler.outputs[0],size_vec))
++   else:
++    obj=self.n('GeometryNodeObjectInfo','Editable original organ prototype');obj.transform_space='ORIGINAL'
++    obj.inputs['Object'].default_value=proto;obj.inputs['As Instance'].default_value=False
++    inst=self.n('GeometryNodeInstanceOnPoints','Spatial geometry, no image or billboard')
++    self.slot(inst.inputs['Points'],loc.outputs['Geometry'])
++    self.slot(inst.inputs['Selection'],visible)
++    self.slot(inst.inputs['Instance'],obj.outputs['Geometry'])
++    self.slot(inst.inputs['Rotation'],euler.outputs[0])
++    self.slot(inst.inputs['Scale'],size_vec)
++    self.slot(self.o.inputs['Geometry'],inst.outputs['Instances'])
+   mod=ob.modifiers.new(self.t.name,'NODES');mod.node_group=self.t
+ 
+ # Age-invariant graph. Trunk and skeleton remain physically connected from

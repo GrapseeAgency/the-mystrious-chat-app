@@ -1,0 +1,264 @@
+{
+  "actual_actual_cambial_ring_count": 11790,
+  "actual_body_original_51512_donor_bbox_m": [
+    [
+      -2.139707088470459,
+      -2.2924447059631348,
+      -0.021241746842861176
+    ],
+    [
+      2.1315176486968994,
+      2.213137149810791,
+      3.3461625576019287
+    ]
+  ],
+  "actual_cambial_distinct_contraction_axis_count": 12,
+  "actual_cambial_radius_contraction_over_0p25mm_count": 12,
+  "actual_continuation_large_angle_or_radius_jump_count": 0,
+  "actual_continuation_large_angle_or_radius_jump_rows": [],
+  "actual_max_source_radius_contraction_m": 0.0009383202136067472,
+  "actual_native_artist_acceptance": false,
+  "actual_native_prior_matched_upper_fork_stored_face_axis_map": {
+    "529": 5,
+    "530": 5,
+    "536": 5,
+    "537": 5,
+    "538": 5,
+    "542": 5,
+    "543": 5,
+    "544": 5,
+    "551": 5,
+    "6804": 98,
+    "6805": 98,
+    "6808": 98,
+    "6809": 98
+  },
+  "actual_original_axis_count": 1040,
+  "actual_original_main_leader_path": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "actual_root_trunk_base_radius_per_real_source_key_m": [
+    0.0,
+    0.0024241329832063088,
+    0.003809838059726984,
+    0.006172785149188425,
+    0.00959019192502839,
+    0.01439221932586031,
+    0.02231132002798287,
+    0.03322760828639683,
+    0.04750059796093746,
+    0.06515969940785962,
+    0.08432982121138206,
+    0.10912391605697913,
+    0.1372726151013216,
+    0.16129462794569804,
+    0.1676824477612031
+  ],
+  "actual_source_actual_continuation_count": 65,
+  "actual_source_axis_cambial_radius_contraction_counts": {
+    "24": 1,
+    "35": 1,
+    "170": 1,
+    "783": 1,
+    "989": 1,
+    "998": 1,
+    "1000": 1,
+    "1022": 1,
+    "1024": 1,
+    "1034": 1,
+    "1035": 1,
+    "1036": 1
+  },
+  "actual_source_contraction_rows": [
+    {
+      "actual_cambial_radius_contraction_m": 0.0007849700799577577,
+      "actual_ring_mature_source_radius_m": 0.0026749096407186618,
+      "actual_ring_radius_after_m": 0.00015673363465544763,
+      "actual_ring_radius_before_m": 0.0009417037146132053,
+      "axis": 35,
+      "new_key_frame": 40,
+      "old_key_frame": 20
+    },
+    {
+      "actual_cambial_radius_contraction_m": 0.0009383202136067472,
+      "actual_ring_mature_source_radius_m": 0.0012834285330897389,
+      "actual_ring_radius_after_m": 0.0003549501900015372,
+      "actual_ring_radius_before_m": 0.0012932704036082844,
+      "axis": 24,
+      "new_key_frame": 140,
+      "old_key_frame": 112
+    },
+    {
+      "actual_cambial_radius_contraction_m": 0.000754279096005183,
+      "actual_ring_mature_source_radius_m": 0.007543911442024931,
+      "actual_ring_radius_after_m": 0.0028157173233995915,
+      "actual_ring_radius_before_m": 0.0035699964194047746,
+      "axis": 170,
+      "new_key_frame": 168,
+      "old_key_frame": 140
+    },
+    {
+      "actual_cambial_radius_contraction_m": 0.0003416215288345975,
+      "actual_ring_mature_source_radius_m": 0.00032750282163895454,
+      "actual_ring_radius_after_m": 0.00011387861232395164,
+      "actual_ring_radius_before_m": 0.0004555001411585491,
+      "axis": 989,
+      "new_key_frame": 168,
+      "old_key_frame": 140
+    },
+    {
+      "actual_cambial_radius_contraction_m": 0.0003436068166290218,
+      "actual_ring_mature_source_radius_m": 0.00032750472313047217,
+      "actual_ring_radius_after_m": 0.00017684103641841473,
+      "actual_ring_radius_before_m": 0.0005204478530474366,
+      "axis": 998,
+      "new_key_frame": 224,
+      "old_key_frame": 196
+    },
+    {
+      "actual_cambial_radius_contraction_m": 0.0002789489142543017,
+      "actual_ring_mature_source_radius_m": 0.00032749028994149545,
+      "actual_ring_radius_after_m": 0.00020972456527287384,
+      "actual_ring_radius_before_m": 0.0004886734795271756,
+      "axis": 1000,
+      "new_key_frame": 250,
+      "old_key_frame": 224
+    },
+    {
+      "actual_cambial_radius_contraction_m": 0.0003790900867859033,
+      "actual_ring_mature_source_radius_m": 0.0004639331262115061,
+      "actual_ring_radius_after_m": 0.00035216493742441633,
+      "actual_ring_radius_before_m": 0.0007312550242103196,
+      "axis": 783,
+      "new_key_frame": 280,
+      "old_key_frame": 250
+    },
+    {
+      "actual_cambial_radius_contraction_m": 0.0005173619590173105,
+      "actual_ring_mature_source_radius_m": 0.00032752974063092173,
+      "actual_ring_radius_after_m": 0.0002485946502912237,
+      "actual_ring_radius_before_m": 0.0007659566093085341,
+      "axis": 1022,
+      "new_key_frame": 280,
+      "old_key_frame": 250
+    },
+    {
+      "actual_cambial_radius_contraction_m": 0.0007384591736764,
+      "actual_ring_mature_source_radius_m": 0.000327530445424327,
+      "actual_ring_radius_after_m": 0.0002486153512194671,
+      "actual_ring_radius_before_m": 0.0009870745248958671,
+      "axis": 1034,
+      "new_key_frame": 280,
+      "old_key_frame": 250
+    },
+    {
+      "actual_cambial_radius_contraction_m": 0.00035672897429216263,
+      "actual_ring_mature_source_radius_m": 0.00032748864498589566,
+      "actual_ring_radius_after_m": 0.0002886524667091544,
+      "actual_ring_radius_before_m": 0.0006453814410013171,
+      "axis": 1024,
+      "new_key_frame": 312,
+      "old_key_frame": 280
+    },
+    {
+      "actual_cambial_radius_contraction_m": 0.0003765999169176407,
+      "actual_ring_mature_source_radius_m": 0.00032751324343014326,
+      "actual_ring_radius_after_m": 0.00028865837239892627,
+      "actual_ring_radius_before_m": 0.000665258289316567,
+      "axis": 1035,
+      "new_key_frame": 312,
+      "old_key_frame": 280
+    },
+    {
+      "actual_cambial_radius_contraction_m": 0.0003613561787217123,
+      "actual_ring_mature_source_radius_m": 0.0003274887234193569,
+      "actual_ring_radius_after_m": 0.000288668728537923,
+      "actual_ring_radius_before_m": 0.0006500249072596353,
+      "axis": 1036,
+      "new_key_frame": 312,
+      "old_key_frame": 280
+    }
+  ],
+  "actual_source_fork_axis_join_rows": [
+    {
+      "actual_attach_height_m": 0.41357016935944557,
+      "actual_center_tangent_from_parent_deg": 8.520354996753596,
+      "actual_child_local_arclength_m": 0.09761964493409628,
+      "actual_child_parent_radius_ratio": 1.0151172933950756,
+      "actual_child_radius_m": 0.07545971011073915,
+      "actual_continuation_class": true,
+      "actual_old_explicit_leader_flag": true,
+      "actual_parent_radius_at_socket_m": 0.07433595171880382,
+      "actual_parent_source_socket_u": 1,
+      "actual_source_child_terminal_height_m": 0.5102320834994316,
+      "child": 5,
+      "parent": 4
+    },
+    {
+      "actual_attach_height_m": 0.5802097880840301,
+      "actual_center_tangent_from_parent_deg": 40.42381120588488,
+      "actual_child_local_arclength_m": 0.04991107327538852,
+      "actual_child_parent_radius_ratio": 0.9419307888919624,
+      "actual_child_radius_m": 0.0034622197130080544,
+      "actual_continuation_class": false,
+      "actual_old_explicit_leader_flag": false,
+      "actual_parent_radius_at_socket_m": 0.0036756625368205946,
+      "actual_parent_source_socket_u": 0.768,
+      "actual_source_child_terminal_height_m": 0.5848298668861389,
+      "child": 98,
+      "parent": 97
+    }
+  ],
+  "actual_source_major_branch_count": 55,
+  "actual_source_major_side_limbs_near_main_leader": [
+    {
+      "actual_attach_height_m": 0.4847399425134063,
+      "actual_center_tangent_from_parent_deg": 41.21897141856664,
+      "actual_child_local_arclength_m": 0.07339534191508779,
+      "actual_child_parent_radius_ratio": 1.1845329606193438,
+      "actual_child_radius_m": 0.07017808853771926,
+      "actual_continuation_class": false,
+      "actual_old_explicit_leader_flag": true,
+      "actual_parent_radius_at_socket_m": 0.05924536578621334,
+      "actual_parent_source_socket_u": 0.735,
+      "actual_source_child_terminal_height_m": 0.5326344035565853,
+      "child": 6,
+      "parent": 5
+    },
+    {
+      "actual_attach_height_m": 0.17741006134450435,
+      "actual_center_tangent_from_parent_deg": 45.90247039393981,
+      "actual_child_local_arclength_m": 0.09450568367286848,
+      "actual_child_parent_radius_ratio": 0.29256770921458636,
+      "actual_child_radius_m": 0.03663550673633014,
+      "actual_continuation_class": false,
+      "actual_old_explicit_leader_flag": false,
+      "actual_parent_radius_at_socket_m": 0.12522060905039764,
+      "actual_parent_source_socket_u": 0.7839999999999999,
+      "actual_source_child_terminal_height_m": 0.2504012833038966,
+      "child": 35,
+      "parent": 1
+    },
+    {
+      "actual_attach_height_m": 0.321519925005734,
+      "actual_center_tangent_from_parent_deg": 39.72554955682802,
+      "actual_child_local_arclength_m": 0.07476367805073886,
+      "actual_child_parent_radius_ratio": 0.14429644128336566,
+      "actual_child_radius_m": 0.012713975257113319,
+      "actual_continuation_class": false,
+      "actual_old_explicit_leader_flag": false,
+      "actual_parent_radius_at_socket_m": 0.08811010960516996,
+      "actual_parent_source_socket_u": 0.737,
+      "actual_source_child_terminal_height_m": 0.37878499180078506,
+      "child": 89,
+      "parent": 3
+    }
+  ],
+  "scope": "Exact stored merged Maple root/growth source structural morphology audit only; no native or image acceptance. Measured real radius growth evidence and potential mature branch socket issues.",
+  "source_exact_V15_combined_source_sha256": "a856456324e693de777035444f0a1a3c8ddc03b0ed9fad24839f022e95fd4bdb"
+}

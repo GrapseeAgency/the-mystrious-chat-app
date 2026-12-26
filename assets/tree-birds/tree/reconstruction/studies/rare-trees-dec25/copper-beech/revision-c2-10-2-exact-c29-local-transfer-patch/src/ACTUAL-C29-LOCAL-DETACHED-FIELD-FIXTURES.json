@@ -1,0 +1,1498 @@
+{
+  "actualAllFieldFixtures": {
+    "falling leaf 0": {
+      "actualColumns": [
+        {
+          "columnCount": 1,
+          "firstColumn": 0,
+          "name": "Actual abscised blade ordinal",
+          "nativeFloat32BytesSHA256": "a4ae48777d081ac467ab14bc6a2f6e5a93cff551cbac532a32af87cad33983ef",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 1,
+          "name": "Actual after-landing decay start",
+          "nativeFloat32BytesSHA256": "1bcf9db6dfbc8abf5a58cc1d9f477240f99d6cf3257a8564dcbf809cc61e7a78",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 2,
+          "name": "Actual detached routed petiole origin",
+          "nativeFloat32BytesSHA256": "f184d37b579830f3f383fc486b0b7be22033ca48176ecbc881508fa92d7397e4",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 5,
+          "name": "Actual detached source Euler",
+          "nativeFloat32BytesSHA256": "43d1780cd906edebf90db2335f04c064b05a99b82acdaa40ac62460245867de8",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 8,
+          "name": "Actual grounded leaf exit",
+          "nativeFloat32BytesSHA256": "882f9545081b9be6497cab1b5c0de1f251920e4db22a9a01675a3c3a251143fe",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual leaf size at physical release",
+          "nativeFloat32BytesSHA256": "2a6466c15617fa5565a29dce11ecfeff7bc1cbf27e8c7b20d39aed8c58ff2776",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual measured local contact clearance",
+          "nativeFloat32BytesSHA256": "3ee1eff2a604315dc3d4f50c5203d77b90902af9fc1f1956564cef992eb80699",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 11,
+          "name": "Actual paired drift and terrain center",
+          "nativeFloat32BytesSHA256": "1b79625f7a3614eadf4d102070b1b5e635c01953490275843e8f5ee033ba6a26",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual paired spray exit",
+          "nativeFloat32BytesSHA256": "7310afd03259c64364614e53ba2c1c70e67264e0a57b099fa049b96b4b33acf7",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual paired spray row",
+          "nativeFloat32BytesSHA256": "f31121f1be5d274136babc028a1e313fd5f30993f4546e9fdeb26a6147aff7c3",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual paired spray senescence span",
+          "nativeFloat32BytesSHA256": "a543bb99705c1cd6592975faf8a84e20772aa61176924c677d99595513a1bc0f",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual real blade loss frame",
+          "nativeFloat32BytesSHA256": "b9882dfe49d2b313b14be4c7e5346fe7c111827d3c8a1ba9c226f9cdb565d702",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual real blade loss threshold",
+          "nativeFloat32BytesSHA256": "a83556500b2afc848482b507ce5e8421ad5cca300f25fdd06420d23b75cab217",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual real leaf contact offset 0",
+          "nativeFloat32BytesSHA256": "64a8f33040768360fbc12d468ee847660ba57d9e98a5ab34a3ea538bbf5ed6fe",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual real leaf contact offset 1",
+          "nativeFloat32BytesSHA256": "e1cd484c4bcdfa67f541efa52e75fb10f7c4f00793e825f7955b7dc65984dfc5",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual real leaf contact offset 2",
+          "nativeFloat32BytesSHA256": "50223931833865a51c98ab2db0778dd87c869c3a0c13433ad8647dfe485f19f3",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual real leaf contact offset 3",
+          "nativeFloat32BytesSHA256": "cdef17fa827fd936095cee6aaa1a4f29943a838aa5fe504bf57092d938da6119",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual real leaf contact offset 4",
+          "nativeFloat32BytesSHA256": "d4ff21d5f78d1b7b34f08f3a5c9e7517a46e96407f946296ea3383c0df49938e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual real leaf contact offset 5",
+          "nativeFloat32BytesSHA256": "16571779992f0247d8f6164b2e8c38672337b655054373809e24795ddfbc19d5",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual real leaf contact offset 6",
+          "nativeFloat32BytesSHA256": "04dbddd3df5e821209b892d1019db850dde8636ece8427e805b088fb153ac581",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual real leaf contact offset 7",
+          "nativeFloat32BytesSHA256": "ee70da83e2e56c5cf9db64588b108e3d38cbd707b91601e2befcd959b4f49d4b",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual real leaf contact offset 8",
+          "nativeFloat32BytesSHA256": "4a1de3d63a1773a80c19f752b736693eb9981d7b2c8ce317a9694a7e9f755dc4",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactActualNativeDonorPivotsSHA256": "ee097094834e3986cd6dddf92359253cb7a0ca205634c1ebb9656b195f2f0a0f",
+      "actualExactActualNativeLocalDonorShapeHashes": [
+        {
+          "alternate": "303d72db97563322943cd74f66cfcec564a3db89387ddac8fe1b345e18451a9c",
+          "basis": "a227e3fa7519cf92d13089f15025eb2b405c42ff91322acd435d79033e598610"
+        },
+        {
+          "alternate": "dbe0618176d2d4394d3b04d0a000d654ba428744838b646d9205a57438bf68bb",
+          "basis": "a2a8847e0bcba7772bc39ab30fc950872d03953a3a2e1d1c9b395f0a3a08f3fb"
+        },
+        {
+          "alternate": "c76ffaa2587078b0bef1815427969fde520057ba2a54d9103528258a7d62c686",
+          "basis": "0f77f076847ed35269a491d4d21a44ba5f99cbe5987b7ca86536f27d50212f00"
+        },
+        {
+          "alternate": "53b347fdf9e046ef02b7da2e0f47f6da66238d7b5a71fbf3c4553e3e8761b15a",
+          "basis": "4c9acf02afe48ce526f86ce91d1b490f3cfb630be205ea88dfb539f80da619dc"
+        },
+        {
+          "alternate": "7168c5f93820d58a3aff8249b8e975907d8b531841c03e07e68b4fe9850b7727",
+          "basis": "dd90a6b18449a659480624d27a4c6b6a18af13f14dd33a46de70ca462e05fc56"
+        },
+        {
+          "alternate": "f87e15b29373bb45e50f7c0412cf0e60050756b9b6ee6d9693bf3618b5c5ccfa",
+          "basis": "326ad2fda041c8224490bbce174bbf882ff0c6e84fbf8b6e40b7226bbe60f787"
+        },
+        {
+          "alternate": "030fc40857cd642cd5078566ce34fed58a250fb947a98f7daaff917748cfb66b",
+          "basis": "f4cec67f46d60f884d2c47d4ad779c0f3fc3bb21617ffc061da369889674b175"
+        },
+        {
+          "alternate": "d2680075bf7ac7740e9a7c25d2535f00061622c3721cfd6058dc29eec217d2ee",
+          "basis": "afbee6d24ed314154f1a76889af7667310b52ce78b9a3acf0e1e2d46a5649cab"
+        },
+        {
+          "alternate": "b109c9a0623fa36acb725713fb5f88acb9fc6fbc785b1ae87fe30147ac6b948b",
+          "basis": "07d7144834c23eaebd4d75af8ea04eb76fc8cc7069c18cfd4d98d4df4bc2ac86"
+        },
+        {
+          "alternate": "3ae9b0fb40a918d976d97b7ee3093875ec66c463583e2666364043068157b714",
+          "basis": "65132809c4fe992916eb2c3657f29b5de1491bb4c7cb4d5eae6274fb74a92ca9"
+        }
+      ],
+      "actualExactCurrentAllNativeTransferFieldHashes": {
+        "Actual abscised blade ordinal": "a4ae48777d081ac467ab14bc6a2f6e5a93cff551cbac532a32af87cad33983ef",
+        "Actual after-landing decay start": "1bcf9db6dfbc8abf5a58cc1d9f477240f99d6cf3257a8564dcbf809cc61e7a78",
+        "Actual detached routed petiole origin": "f184d37b579830f3f383fc486b0b7be22033ca48176ecbc881508fa92d7397e4",
+        "Actual detached source Euler": "43d1780cd906edebf90db2335f04c064b05a99b82acdaa40ac62460245867de8",
+        "Actual grounded leaf exit": "882f9545081b9be6497cab1b5c0de1f251920e4db22a9a01675a3c3a251143fe",
+        "Actual leaf size at physical release": "2a6466c15617fa5565a29dce11ecfeff7bc1cbf27e8c7b20d39aed8c58ff2776",
+        "Actual measured local contact clearance": "3ee1eff2a604315dc3d4f50c5203d77b90902af9fc1f1956564cef992eb80699",
+        "Actual paired drift and terrain center": "1b79625f7a3614eadf4d102070b1b5e635c01953490275843e8f5ee033ba6a26",
+        "Actual paired spray exit": "7310afd03259c64364614e53ba2c1c70e67264e0a57b099fa049b96b4b33acf7",
+        "Actual paired spray row": "f31121f1be5d274136babc028a1e313fd5f30993f4546e9fdeb26a6147aff7c3",
+        "Actual paired spray senescence span": "a543bb99705c1cd6592975faf8a84e20772aa61176924c677d99595513a1bc0f",
+        "Actual real blade loss frame": "b9882dfe49d2b313b14be4c7e5346fe7c111827d3c8a1ba9c226f9cdb565d702",
+        "Actual real blade loss threshold": "a83556500b2afc848482b507ce5e8421ad5cca300f25fdd06420d23b75cab217",
+        "Actual real leaf contact offset 0": "64a8f33040768360fbc12d468ee847660ba57d9e98a5ab34a3ea538bbf5ed6fe",
+        "Actual real leaf contact offset 1": "e1cd484c4bcdfa67f541efa52e75fb10f7c4f00793e825f7955b7dc65984dfc5",
+        "Actual real leaf contact offset 2": "50223931833865a51c98ab2db0778dd87c869c3a0c13433ad8647dfe485f19f3",
+        "Actual real leaf contact offset 3": "cdef17fa827fd936095cee6aaa1a4f29943a838aa5fe504bf57092d938da6119",
+        "Actual real leaf contact offset 4": "d4ff21d5f78d1b7b34f08f3a5c9e7517a46e96407f946296ea3383c0df49938e",
+        "Actual real leaf contact offset 5": "16571779992f0247d8f6164b2e8c38672337b655054373809e24795ddfbc19d5",
+        "Actual real leaf contact offset 6": "04dbddd3df5e821209b892d1019db850dde8636ece8427e805b088fb153ac581",
+        "Actual real leaf contact offset 7": "ee70da83e2e56c5cf9db64588b108e3d38cbd707b91601e2befcd959b4f49d4b",
+        "Actual real leaf contact offset 8": "4a1de3d63a1773a80c19f752b736693eb9981d7b2c8ce317a9694a7e9f755dc4"
+      },
+      "actualExactOriginalPairedAnnualPoseHashesByDate": {
+        "1": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "106": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "132": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "161": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "18": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "193": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "226": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "254": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "28": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "282": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "38": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "48": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "58": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "70": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "82": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5",
+        "9": "3ec636de5c7163f289c06b1e644b6eee28db36e8f7d79f8b6b82e1e44dc7b2a5"
+      },
+      "actualExactOriginalPairedAnnualScalarFieldHashes": {
+        "Exit frame": "b42a9b935cf48202d9e9ba6ace2109b5c78082bfbb9ecf82ed65e12c9b636563",
+        "Flight length": "6e5188ccf8e253283e0d26853131681031936110b9e6287a5d0203bd097a002d",
+        "Open span": "ea74b90c4a216ea44c8c27b3139a1482eec5dc092823b048f30d867aa7b796c5",
+        "Release frame": "1d91dcd39995cac95f6a7afaad9ba5ce4006a35337af4d41ce81f63111649e46",
+        "Senescence span": "5e287d29f782b5a8877d660ca4f1eebb6e23dbe96615429dfc3e2ce4f362d6f2",
+        "Specimen scale": "3df3d00af0eab1da39472cc4ebe796b66fed29ae78c7ef2f9f4da3881b7bd0e5",
+        "Start frame": "dfc617162ff4a1452f47aa62d3a0933df04a5bb5d46057769fc28e50472e83d9",
+        "Support axis ordinal": "b677cdbf4fc935805c9b1c42f52f33cbe984a2a23c661dcf7b17d8d01c2b0e85",
+        "Wind and phyllotaxis phase": "5a773b482e32158a8bd7ff1a864b4fb763f6c31d72c57971cb70318b536ac31f"
+      },
+      "actualExactOriginalPairedAnnualStationAttitudeSHA256": "6b54d79afa7948e91f22295ecb4d3defe9279a1d77c2609178157eb48d692354",
+      "actualFixtureSourceBytes": 749263,
+      "actualFixtureSourcePath": "src/field-fixtures/falling-leaf-0.csv",
+      "actualFixtureSourceSHA256": "3ef56c3b4e5371cad9bd64cc28300a23b40049f8d49654d1c5f892ef500e7cf2",
+      "actualFullFloat32TableSHA256": "a015e30938009f458bade034f90d5f33301f06587ddb01c51e5c2ea49eccb3c5",
+      "actualOriginalDetachedRepresentativeCount": 2255,
+      "actualOriginalNativeDetachedHistoricalFrozenSourceAnchorSHA256": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+      "actualOriginalNativeDetachedHistoricalGradeSHA256": "45ea1bdb0455ead0e92955e3293f0d96769961e30c605ae6ffcc562c213c26e2",
+      "actualOriginalNativeDetachedPoseHashesByDate": {
+        "1": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "106": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "132": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "161": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "18": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "193": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "226": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "254": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "28": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "282": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "38": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "48": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "58": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "70": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "82": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78",
+        "9": "255ef9831d8fe7454bf862fbbb6b745a4940e609e46be5974be723c75663ca78"
+      },
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "1528720de2ba34700136119c17350c51d60120f05b9d53cefab7ee04c715498e",
+        "Flight length": "da68be87e3a64c00118c581fe83c8147bd22b93110e8c4520cd11ee343f1d176",
+        "Open span": "bdf5cfefd3f3b0c15e435fe291383093d98a11ca007f8caab08b5322ea305e9c",
+        "Release frame": "7f35051a2113a767311bf418c2a5bd417635ab3aea07eb082fe4ca551dc99a76",
+        "Senescence span": "7920adf86278f3cf8ea4706cb7ba75cb14ec90ef6345b695fc5dfcf6600705a4",
+        "Specimen scale": "2a6466c15617fa5565a29dce11ecfeff7bc1cbf27e8c7b20d39aed8c58ff2776",
+        "Start frame": "a75d0cfe29f0666eaccf6285c52b8786d4a3f1c946f0b930a4229fcefcd73a06",
+        "Support axis ordinal": "cf278fb9d2781b9f6f230acb8a5e9cc9ccc4e27ba4abe60d08276c1febac82f7",
+        "Wind and phyllotaxis phase": "e8867ff3d42947059a984803d72180e4b841307a9f745854023f09633d94a60f"
+      },
+      "actualOriginalParentAnnualGroup": "adult spray 0"
+    },
+    "falling leaf 1": {
+      "actualColumns": [
+        {
+          "columnCount": 1,
+          "firstColumn": 0,
+          "name": "Actual abscised blade ordinal",
+          "nativeFloat32BytesSHA256": "9d180b23b0e7c010a71ef9f8ea5a14bdb394fc790ee08c7afcfb3a4fe3376304",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 1,
+          "name": "Actual after-landing decay start",
+          "nativeFloat32BytesSHA256": "ea56ec6dd65371120b062c4bedeadde37235093b619be3d24fc40cb55e6e8104",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 2,
+          "name": "Actual detached routed petiole origin",
+          "nativeFloat32BytesSHA256": "55d9501559428a61ef7936980036fc35ecd50081c7b2eca770abc9d75f6ec66e",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 5,
+          "name": "Actual detached source Euler",
+          "nativeFloat32BytesSHA256": "fff7f8214cbac937cf367a1a6f5bbe79123126282941431249910b0266a5e937",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 8,
+          "name": "Actual grounded leaf exit",
+          "nativeFloat32BytesSHA256": "e9156e92fd57bc67dfe167ae3a9b3a1cb294c53423e9a14a7c6fd0d015013886",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual leaf size at physical release",
+          "nativeFloat32BytesSHA256": "ca60c2c1c097fe82dd6a2197ea3fd0923ba2cecebcf5a0286ec94bfdd7287dd4",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual measured local contact clearance",
+          "nativeFloat32BytesSHA256": "688ed1c068486bf53f602ce4d463798e368b21adf9d0df2de06359cc4c796c0c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 11,
+          "name": "Actual paired drift and terrain center",
+          "nativeFloat32BytesSHA256": "dee99db197bf822ba9965c8b89a463e43127a921ce423da95af6ba97e3a428b7",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual paired spray exit",
+          "nativeFloat32BytesSHA256": "425206230657cd99655b9ab4696168453551892b9938912c3653a7ea55e0cc96",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual paired spray row",
+          "nativeFloat32BytesSHA256": "05d7323057339be8d1d751c64b5fe8dcf7ead83ea656853fb630dc27e21475b7",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual paired spray senescence span",
+          "nativeFloat32BytesSHA256": "f54e57c23eac7d43704e40d2f9c7fd0fde6536aeb275e4bf1c67e5a2566ce682",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual real blade loss frame",
+          "nativeFloat32BytesSHA256": "c7aad3e71cf4e99c759e4e1a093eb56e6a3fa0ded0a25beed9e0bcd3d85ab2f8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual real blade loss threshold",
+          "nativeFloat32BytesSHA256": "e81250d9b9140a80508b144862b6f254535fdd8ccec28c5d6852c60f7e253961",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual real leaf contact offset 0",
+          "nativeFloat32BytesSHA256": "ced735cdce38a897703bcacc6c366ce324eff442f74ff07fcf2d8c1f41c88baf",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual real leaf contact offset 1",
+          "nativeFloat32BytesSHA256": "b6169e641f8a4fef580d5a341ee06efc5683f63d6dbfcb76e95ab89be3b8c5cc",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual real leaf contact offset 2",
+          "nativeFloat32BytesSHA256": "2c8e3d7edb49a23d37f38c456e7197124c141000d646a629f7e7a7ff7d8f8196",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual real leaf contact offset 3",
+          "nativeFloat32BytesSHA256": "5ae641184a5a22bb9ed54a3ca8f05646b727b17fb7f7f6ed26fdec042fe08a3d",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual real leaf contact offset 4",
+          "nativeFloat32BytesSHA256": "431d08e0f6d58c31d15c9316dc122b96602a0fb0c7f0f1b5f3f16f54fe0e78e6",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual real leaf contact offset 5",
+          "nativeFloat32BytesSHA256": "3072b636873cebca26ca8cf797c10c3e346157a7eb87e2fc1713166e2926c194",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual real leaf contact offset 6",
+          "nativeFloat32BytesSHA256": "bbbdf5338e9a552b17c62daff0916ea5603abe3e8027810e0b65433ca37af43f",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual real leaf contact offset 7",
+          "nativeFloat32BytesSHA256": "3ced18be3997d756b4f1bcaf8546998bd582368187409a6661495f94de8adca0",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual real leaf contact offset 8",
+          "nativeFloat32BytesSHA256": "9c3dda0e9979e28c5546424b7151539d8b28546dc70680f463c2fbad05fc01d6",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactActualNativeDonorPivotsSHA256": "ccd2531c676cd9fdcb3907937b44a4809ec38e28c06fdfb1fe8044d9ce354ccc",
+      "actualExactActualNativeLocalDonorShapeHashes": [
+        {
+          "alternate": "f46a2c6dabbd21bb1641a2b061c064e7d656bebf7b28cee05005c61f3232d71c",
+          "basis": "f96aab67eee8e806dadec2d50b428c0133241cff3759f7e6169dc3da0dc66161"
+        },
+        {
+          "alternate": "cb9e99574196ec6c146b8b175ccd0b9863e43949248e4e0846fecfc0980fa5e7",
+          "basis": "9faf02e4030f64345858864640b6e9226a51d479041c68935a96aef09f346169"
+        },
+        {
+          "alternate": "2996cea669b74429ccfe0c99a8467c1702c8e27a1bb061c1ed1089e91b9f7f9f",
+          "basis": "e3b21796bc91cf9f3976a16d8cdab8f08d1a1d9d6967f6594b4ac457b20c822c"
+        },
+        {
+          "alternate": "596011310933ea4b5aadeb85732249a7f11e24f458bb9bc0b53e78bc02c035c1",
+          "basis": "6260c5c074aa7402044bc260a73825b9be00222beecb0267fae5ca59707a2522"
+        },
+        {
+          "alternate": "d908bbf028acc1d8c4cdea480174dcc811139bed367a18078bff36b103f15d39",
+          "basis": "25226aa290137b77b2bc19402e3d116aa9846cb61b948897bcd9de9f7427890e"
+        },
+        {
+          "alternate": "c866ab5cbccaa69c8e4f62c991e822094dd0a2c9406a41e44f0744cf0da2268c",
+          "basis": "4d505d5c87ed2ae1e633d044963302eacde2a4c31e14c96a855aca3166bfecbf"
+        },
+        {
+          "alternate": "1f25b1715a0b6b21366aad7d5d993d7ba1579e6b29bbfe7def0a17345137f555",
+          "basis": "f5d77dc5e713bf5d933d00ad935bc2c17e6b7c3162a92a812de61a0630a6122a"
+        },
+        {
+          "alternate": "af989e91236ab3d5cd1be9040828595f3496b035c43a15433ff1e02e5a52cade",
+          "basis": "8cb930ce124317f4f4263574768158bfc0d83f4f465d223d61bcb9f99bb7b75a"
+        },
+        {
+          "alternate": "f48fc5e9c301549dc11c4d736752c648b90d93485fe865fe1a4d64f68d9e894e",
+          "basis": "fddc12433d3d438acf857e63c4165ec22050d04751a3af7b0f7e3594d3c2fe94"
+        },
+        {
+          "alternate": "d4527f0272a23d797a4435123a0c15e6036a49aa93a890adb83e57e3a6b98dd7",
+          "basis": "c703bd7ec4dd30c4b84e634cae06481899f45cfd86c3b001e15076d253f5874a"
+        }
+      ],
+      "actualExactCurrentAllNativeTransferFieldHashes": {
+        "Actual abscised blade ordinal": "9d180b23b0e7c010a71ef9f8ea5a14bdb394fc790ee08c7afcfb3a4fe3376304",
+        "Actual after-landing decay start": "ea56ec6dd65371120b062c4bedeadde37235093b619be3d24fc40cb55e6e8104",
+        "Actual detached routed petiole origin": "55d9501559428a61ef7936980036fc35ecd50081c7b2eca770abc9d75f6ec66e",
+        "Actual detached source Euler": "fff7f8214cbac937cf367a1a6f5bbe79123126282941431249910b0266a5e937",
+        "Actual grounded leaf exit": "e9156e92fd57bc67dfe167ae3a9b3a1cb294c53423e9a14a7c6fd0d015013886",
+        "Actual leaf size at physical release": "ca60c2c1c097fe82dd6a2197ea3fd0923ba2cecebcf5a0286ec94bfdd7287dd4",
+        "Actual measured local contact clearance": "688ed1c068486bf53f602ce4d463798e368b21adf9d0df2de06359cc4c796c0c",
+        "Actual paired drift and terrain center": "dee99db197bf822ba9965c8b89a463e43127a921ce423da95af6ba97e3a428b7",
+        "Actual paired spray exit": "425206230657cd99655b9ab4696168453551892b9938912c3653a7ea55e0cc96",
+        "Actual paired spray row": "05d7323057339be8d1d751c64b5fe8dcf7ead83ea656853fb630dc27e21475b7",
+        "Actual paired spray senescence span": "f54e57c23eac7d43704e40d2f9c7fd0fde6536aeb275e4bf1c67e5a2566ce682",
+        "Actual real blade loss frame": "c7aad3e71cf4e99c759e4e1a093eb56e6a3fa0ded0a25beed9e0bcd3d85ab2f8",
+        "Actual real blade loss threshold": "e81250d9b9140a80508b144862b6f254535fdd8ccec28c5d6852c60f7e253961",
+        "Actual real leaf contact offset 0": "ced735cdce38a897703bcacc6c366ce324eff442f74ff07fcf2d8c1f41c88baf",
+        "Actual real leaf contact offset 1": "b6169e641f8a4fef580d5a341ee06efc5683f63d6dbfcb76e95ab89be3b8c5cc",
+        "Actual real leaf contact offset 2": "2c8e3d7edb49a23d37f38c456e7197124c141000d646a629f7e7a7ff7d8f8196",
+        "Actual real leaf contact offset 3": "5ae641184a5a22bb9ed54a3ca8f05646b727b17fb7f7f6ed26fdec042fe08a3d",
+        "Actual real leaf contact offset 4": "431d08e0f6d58c31d15c9316dc122b96602a0fb0c7f0f1b5f3f16f54fe0e78e6",
+        "Actual real leaf contact offset 5": "3072b636873cebca26ca8cf797c10c3e346157a7eb87e2fc1713166e2926c194",
+        "Actual real leaf contact offset 6": "bbbdf5338e9a552b17c62daff0916ea5603abe3e8027810e0b65433ca37af43f",
+        "Actual real leaf contact offset 7": "3ced18be3997d756b4f1bcaf8546998bd582368187409a6661495f94de8adca0",
+        "Actual real leaf contact offset 8": "9c3dda0e9979e28c5546424b7151539d8b28546dc70680f463c2fbad05fc01d6"
+      },
+      "actualExactOriginalPairedAnnualPoseHashesByDate": {
+        "1": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "106": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "132": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "161": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "18": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "193": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "226": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "254": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "28": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "282": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "38": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "48": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "58": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "70": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "82": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822",
+        "9": "58da98b83c6b0a66db2e2a41a042e5d34699042200bc5c8f2fce4ae1ee887822"
+      },
+      "actualExactOriginalPairedAnnualScalarFieldHashes": {
+        "Exit frame": "40536bc88483d9f35f6189b87d4046c9d03b3b83df74673d956740959939e0f1",
+        "Flight length": "85b9154baa958a3795f4e93f0c1f608387034e28dc2023a1496b9d3543e44eaf",
+        "Open span": "d616e7e82e5ec59aa9cd0e5b18b9e68918a6be6773192908023f0df03f041b8f",
+        "Release frame": "5977a6137d0a2cf23d8d9b49aed14050365daf6642db5ee1e698d2cd912c75f6",
+        "Senescence span": "c766967176a4a42b76bef5b0922445b430f9ec59ec01ba978271bc6c676adc1b",
+        "Specimen scale": "3a518b78ca8bd2d0c03a730c8729474eb8c5320ab181bb54a043b32062131f79",
+        "Start frame": "505eeb1c20e9ea325446328b1593d2e3489591035e79caaac22d730f39efac99",
+        "Support axis ordinal": "02e35e0a15b63c2fa9e697f87223b744c73bf21fba721e36a3597e290133c34c",
+        "Wind and phyllotaxis phase": "8477db99a329c414341d17f76ce8a8257aacff430e9e87cbd55a8ba127126222"
+      },
+      "actualExactOriginalPairedAnnualStationAttitudeSHA256": "55dc8c5205afcf420a896118c851e257b008ca7bf54a1e042d2c6453ef78cceb",
+      "actualFixtureSourceBytes": 721700,
+      "actualFixtureSourcePath": "src/field-fixtures/falling-leaf-1.csv",
+      "actualFixtureSourceSHA256": "beab149bfe2b11bb70b1616fcc061f5243be0b763f4c3f4ff2ddd70ea1cb943a",
+      "actualFullFloat32TableSHA256": "8415fa9be72b13891774b039f744f9299048cdf443e195bb328c74eeaa9b911d",
+      "actualOriginalDetachedRepresentativeCount": 2214,
+      "actualOriginalNativeDetachedHistoricalFrozenSourceAnchorSHA256": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+      "actualOriginalNativeDetachedHistoricalGradeSHA256": "d3c8b216728eba1acbbefe3f477bc3c20324e9bd6c7d71769f2f38bc8bb4da3e",
+      "actualOriginalNativeDetachedPoseHashesByDate": {
+        "1": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "106": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "132": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "161": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "18": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "193": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "226": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "254": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "28": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "282": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "38": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "48": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "58": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "70": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "82": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4",
+        "9": "60d3e4fa1fb6456970fe46d7b1255db319f2ff96146de4f23b847a6048ee61c4"
+      },
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "e402cf916b03b11e80511eb0d98cd4972eadbdfd3ac22c3195149f7eae22e1e5",
+        "Flight length": "0faf84acf21542f911da84247108192deeda6a5139e20d85c0621d596d3b180b",
+        "Open span": "ce8babd63a1d4b41ad94dfa86e9a004cf918b2a6eadfa0e9ecbf85b5f0434b4f",
+        "Release frame": "367a1be6ada65a0c4d969dd133d952f652b0cdb055d83f5dfdc8bb16c8a43dbe",
+        "Senescence span": "02cc1295f48ad6f60b3f0c088af89ff5727748b5d7a3a36d32d9e7d12471fdd0",
+        "Specimen scale": "ca60c2c1c097fe82dd6a2197ea3fd0923ba2cecebcf5a0286ec94bfdd7287dd4",
+        "Start frame": "1537f015f57903e92f824743c6778eb7c1f3cb45a621ace9d5365e13b17019e1",
+        "Support axis ordinal": "de6c74cacee597b36f7ccf2c3bc7405340cf1876fa6540707e10e3a28b8c78bb",
+        "Wind and phyllotaxis phase": "b35a9e1bbc8219d1f97b42b51aa2f209e8398c1d876520711f3f834738fa93ab"
+      },
+      "actualOriginalParentAnnualGroup": "adult spray 1"
+    },
+    "falling leaf 2": {
+      "actualColumns": [
+        {
+          "columnCount": 1,
+          "firstColumn": 0,
+          "name": "Actual abscised blade ordinal",
+          "nativeFloat32BytesSHA256": "3458e93b65a5cbf3481796159433104759835db1f55872e62a549ddcd86433e0",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 1,
+          "name": "Actual after-landing decay start",
+          "nativeFloat32BytesSHA256": "59bff70348fa0cfae144588a60bd674755c92ce160fb8ff0d3bdb37d5cf2018f",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 2,
+          "name": "Actual detached routed petiole origin",
+          "nativeFloat32BytesSHA256": "5dd4a6d680f0a699f4c987a42e0c930598afb65058086e34429a6505c0ab5918",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 5,
+          "name": "Actual detached source Euler",
+          "nativeFloat32BytesSHA256": "0ae2fa3d3a1ae1bc5031d66e714dc327ce91ccf9fc6b90bca6ce13aae121a7d9",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 8,
+          "name": "Actual grounded leaf exit",
+          "nativeFloat32BytesSHA256": "25b6f7badd792c73705be006ac7a3c2e73dc1298fb75214ffa2ba0240427fa48",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual leaf size at physical release",
+          "nativeFloat32BytesSHA256": "0a681728a295a7c7fbb463119eaa9880ca1e034657c4bfb3d406ce7fe3214898",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual measured local contact clearance",
+          "nativeFloat32BytesSHA256": "c889fc842191c92bd190fdd362be4be306a7aca13dfb1559fb2f8e5f6fae586d",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 11,
+          "name": "Actual paired drift and terrain center",
+          "nativeFloat32BytesSHA256": "f961732334606b1c867dca398cf746fcbbb75f15e7b0afbadc49d30ebfc4c08b",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual paired spray exit",
+          "nativeFloat32BytesSHA256": "a1ae084e0ae6e4026d12e895b15ea03f79d893ed89312a19e440b1e91f724a63",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual paired spray row",
+          "nativeFloat32BytesSHA256": "648d1d7bfaf98f735c37cc4ce2ffc4c7437b8c305d0eb4f42489bc38826d69b1",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual paired spray senescence span",
+          "nativeFloat32BytesSHA256": "4b26e487ea0e462ad08d61630885769191627cdf3f28d8162305578aea32188b",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual real blade loss frame",
+          "nativeFloat32BytesSHA256": "c6185cef85ceebd2680655bcd6e7b8cf134d3ee2ede99da05b99a8cab6fa166b",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual real blade loss threshold",
+          "nativeFloat32BytesSHA256": "0fbb823ac3a613483ed84e5192f67fd9768b04053220d3ae43568dc8357cd65a",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual real leaf contact offset 0",
+          "nativeFloat32BytesSHA256": "9fc5a2e01bce40704357a527f0f2120603329775c37a86f2e2838796d9a50f51",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual real leaf contact offset 1",
+          "nativeFloat32BytesSHA256": "e534b3770ed5c72537626a101f16e509285c5f8f800a3b000d2575baa3c36d66",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual real leaf contact offset 2",
+          "nativeFloat32BytesSHA256": "cfd9b3e672025e164854366362e6686ca0908052e66654428307f55a91e202e6",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual real leaf contact offset 3",
+          "nativeFloat32BytesSHA256": "ebbc1c4bb888dda88121ef83a8e339c3eb88e7aecfcafecba838fdb38aaaf2a2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual real leaf contact offset 4",
+          "nativeFloat32BytesSHA256": "fa6f1503afca0d839405b59174fc26b0b62918063de4b25612b9cb58e07b661a",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual real leaf contact offset 5",
+          "nativeFloat32BytesSHA256": "0e2252af1bdc76c5e6ebf4e41a8d1c41e7e588b049c2168d40e0aaf03f578ab0",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual real leaf contact offset 6",
+          "nativeFloat32BytesSHA256": "b5551695db47130f6429fbbf5630dc53a72d24ef20c799371c4a1eb869c37192",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual real leaf contact offset 7",
+          "nativeFloat32BytesSHA256": "fda2756f598af1a6ebf55d9f6413a3fe56189898b993d984e2dea11257307218",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual real leaf contact offset 8",
+          "nativeFloat32BytesSHA256": "5795cddbd7e7db21061e863456c8bf6ec3f267a47b5d5db6fe612bee4a8f15aa",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactActualNativeDonorPivotsSHA256": "869113db2b2359db4311b962c1fcac7bb6cda7a717371fbcd62ebda7768479bb",
+      "actualExactActualNativeLocalDonorShapeHashes": [
+        {
+          "alternate": "c72f6f132fc8e1f03b262942737f3fe667bc8fdd698f7353ef84e25bc0143d90",
+          "basis": "28bbd7cad77a682e199ed27e613ad80d7ea7c9e6b2016abc3f3c616b2c4be9c5"
+        },
+        {
+          "alternate": "e1f6e3764b47f1be843eaf8d79bac3e8fffb25d9703dc707c5e820e8c006dcc0",
+          "basis": "eaa20354f6c8028c3e03a8918d34dbf6a1da5bf17d3c4d5779f1624c4fd19841"
+        },
+        {
+          "alternate": "154a0274f79b9b9dbe5640d7c8c9bbc158c4f64ba81a61e1083130d9c6960e70",
+          "basis": "cc91fc2a309f046b9559a2eb836fbeda88f31e7753a5ea63fce42379ad4984f9"
+        },
+        {
+          "alternate": "c617019dc66b526fca73ae8688bd277e6c8a09267c81b1dd7e1aa09ed8e59978",
+          "basis": "72fed03230d97ae30ee40142dfe431e4074be0da2e7d84978a15aa9442d09612"
+        },
+        {
+          "alternate": "6f7227cd2d1c569aa0049140ae41cdc1cdfbb4bde800a81a7a259b4ae8bfe553",
+          "basis": "580bee6ccc869a3bad45883658c0d4c7a1308197564c4a58cb3c47d370aa22f4"
+        },
+        {
+          "alternate": "448d751a529a9e3c4aa76abb264b94e971d16ff6cd347d2af373bceeea11899e",
+          "basis": "48aab0b198854e79eba179f6c82bd0e0ff8060b8685b22b9153bbe7231eaf5ce"
+        },
+        {
+          "alternate": "ddc13aec8e4495c2a29b109eb2dda9f42e5d5fa6d051be057446ae673d4b1178",
+          "basis": "95a5ac9e20d07a46945b5ee27ed2da059917b812c577238968ea8ab0c24e7bc7"
+        },
+        {
+          "alternate": "00f1b1bc99d32354e4d4741d7c5e1f72dc3a5a4cd51c541956fc461f88b2250b",
+          "basis": "c223b2add79a67fb0ef1a31145cde8860bd4c54a079a2b71a883ff36be490dbe"
+        },
+        {
+          "alternate": "8a8779192aba89aa4d723554a8b57ac23be3530638c6bf2c8a414639bb120341",
+          "basis": "34b1064b6ac05cc1ac997d8a30e7dbc1363f0a1ed421330e806b7471acffd9ba"
+        },
+        {
+          "alternate": "498df01a20634d3d2c279e7bc0456f043ca7d44d8dfac55eea390cd14363e088",
+          "basis": "c7761da78af4acb131742781bd7cf7537feeebd712aba9cf54ad4d88f3aa0f99"
+        }
+      ],
+      "actualExactCurrentAllNativeTransferFieldHashes": {
+        "Actual abscised blade ordinal": "3458e93b65a5cbf3481796159433104759835db1f55872e62a549ddcd86433e0",
+        "Actual after-landing decay start": "59bff70348fa0cfae144588a60bd674755c92ce160fb8ff0d3bdb37d5cf2018f",
+        "Actual detached routed petiole origin": "5dd4a6d680f0a699f4c987a42e0c930598afb65058086e34429a6505c0ab5918",
+        "Actual detached source Euler": "0ae2fa3d3a1ae1bc5031d66e714dc327ce91ccf9fc6b90bca6ce13aae121a7d9",
+        "Actual grounded leaf exit": "25b6f7badd792c73705be006ac7a3c2e73dc1298fb75214ffa2ba0240427fa48",
+        "Actual leaf size at physical release": "0a681728a295a7c7fbb463119eaa9880ca1e034657c4bfb3d406ce7fe3214898",
+        "Actual measured local contact clearance": "c889fc842191c92bd190fdd362be4be306a7aca13dfb1559fb2f8e5f6fae586d",
+        "Actual paired drift and terrain center": "f961732334606b1c867dca398cf746fcbbb75f15e7b0afbadc49d30ebfc4c08b",
+        "Actual paired spray exit": "a1ae084e0ae6e4026d12e895b15ea03f79d893ed89312a19e440b1e91f724a63",
+        "Actual paired spray row": "648d1d7bfaf98f735c37cc4ce2ffc4c7437b8c305d0eb4f42489bc38826d69b1",
+        "Actual paired spray senescence span": "4b26e487ea0e462ad08d61630885769191627cdf3f28d8162305578aea32188b",
+        "Actual real blade loss frame": "c6185cef85ceebd2680655bcd6e7b8cf134d3ee2ede99da05b99a8cab6fa166b",
+        "Actual real blade loss threshold": "0fbb823ac3a613483ed84e5192f67fd9768b04053220d3ae43568dc8357cd65a",
+        "Actual real leaf contact offset 0": "9fc5a2e01bce40704357a527f0f2120603329775c37a86f2e2838796d9a50f51",
+        "Actual real leaf contact offset 1": "e534b3770ed5c72537626a101f16e509285c5f8f800a3b000d2575baa3c36d66",
+        "Actual real leaf contact offset 2": "cfd9b3e672025e164854366362e6686ca0908052e66654428307f55a91e202e6",
+        "Actual real leaf contact offset 3": "ebbc1c4bb888dda88121ef83a8e339c3eb88e7aecfcafecba838fdb38aaaf2a2",
+        "Actual real leaf contact offset 4": "fa6f1503afca0d839405b59174fc26b0b62918063de4b25612b9cb58e07b661a",
+        "Actual real leaf contact offset 5": "0e2252af1bdc76c5e6ebf4e41a8d1c41e7e588b049c2168d40e0aaf03f578ab0",
+        "Actual real leaf contact offset 6": "b5551695db47130f6429fbbf5630dc53a72d24ef20c799371c4a1eb869c37192",
+        "Actual real leaf contact offset 7": "fda2756f598af1a6ebf55d9f6413a3fe56189898b993d984e2dea11257307218",
+        "Actual real leaf contact offset 8": "5795cddbd7e7db21061e863456c8bf6ec3f267a47b5d5db6fe612bee4a8f15aa"
+      },
+      "actualExactOriginalPairedAnnualPoseHashesByDate": {
+        "1": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "106": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "132": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "161": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "18": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "193": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "226": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "254": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "28": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "282": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "38": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "48": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "58": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "70": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "82": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3",
+        "9": "0e80ce4e4db7765387f9c5b526d5725c7dd5fa9666bcd7d58117ae66553c63c3"
+      },
+      "actualExactOriginalPairedAnnualScalarFieldHashes": {
+        "Exit frame": "40e4e645e8563cbf4eb93b2630dd0b9472c2b8fa2a87f99e1f7cc17a8e034eb7",
+        "Flight length": "d43502994af5523c41cc55f28d069828a226fb547d886ba4e2726ced9c30c4b1",
+        "Open span": "a9b0ad65b6e6c2f5252a6cbbef18399eeadf5bc7616f73af18ff303f2eab2534",
+        "Release frame": "869734e89258e0bdd2924b8d1556c1c263b2468d232dcb65ccbe49bdd432f739",
+        "Senescence span": "27bab3a589ac89aef1069a587aab8c9e43ef327634406bd84460beabec2c296d",
+        "Specimen scale": "22aa455787355e2a05b2d2bc70825d95149d8eb1ce1092e154b64b42f78ed678",
+        "Start frame": "4c958f9ea202f3beb47d85f0a9cc5a036db1d6af160214fafdf515732d278ab3",
+        "Support axis ordinal": "be3903a491221e2a7b128a99f2e88273de88e35d6e661939a1025e740b812e57",
+        "Wind and phyllotaxis phase": "0cedc8d27d62b9e4fbe352f6ae040e64849938726613a33c5834c23e4d983012"
+      },
+      "actualExactOriginalPairedAnnualStationAttitudeSHA256": "64810cda06329d7bfbbec1ced3c663d36654d652e1bb5000e05c589d20c358ff",
+      "actualFixtureSourceBytes": 734315,
+      "actualFixtureSourcePath": "src/field-fixtures/falling-leaf-2.csv",
+      "actualFixtureSourceSHA256": "eac7bf0f7ca46b3230492f2789b7ff75ad8a11a7eb0b52db58230bfc20a41746",
+      "actualFullFloat32TableSHA256": "995d316957ac27374e490cd02578b6300ef59ec2da82b861aca1d3ec4d564408",
+      "actualOriginalDetachedRepresentativeCount": 2232,
+      "actualOriginalNativeDetachedHistoricalFrozenSourceAnchorSHA256": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+      "actualOriginalNativeDetachedHistoricalGradeSHA256": "98509352286927082a81fd841f2130f48b07c9f7f70bea16bb737548e831e825",
+      "actualOriginalNativeDetachedPoseHashesByDate": {
+        "1": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "106": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "132": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "161": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "18": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "193": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "226": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "254": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "28": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "282": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "38": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "48": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "58": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "70": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "82": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0",
+        "9": "123433b9806619512992d5c7c9766d31f20ff70757e05051a36b21c0bccc23e0"
+      },
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "0720ac97ac91d547ce9f4a29158fd0616123d67428bc7a6448a2aa65d65c4906",
+        "Flight length": "6f9ffe7d170e7967eb12dfa4c483bf6dc75798deb6030c2d3dd998153124c796",
+        "Open span": "17e0107eb7e8f552a48e0ac746e4e46ad7677d2e91759c838eb705e6adc30975",
+        "Release frame": "f6212454c70762d69578da4146dbec2ff5dbbd84b0f22a339a33368841e3a3f4",
+        "Senescence span": "df8722edddf65ce5e4c8447ad36ebe887ec924b3194b8fc4f7746154703bc39d",
+        "Specimen scale": "0a681728a295a7c7fbb463119eaa9880ca1e034657c4bfb3d406ce7fe3214898",
+        "Start frame": "7bcce353becb02f06f139553d9cda55daeffc7c918170db85d40bcea11deaf56",
+        "Support axis ordinal": "9457f225fcf113a8a63222ac394c53e93aba364289c5b0c2e7088701f98a6b88",
+        "Wind and phyllotaxis phase": "a6a2fd2167a304206fcbe9cbfd70740711708265240f62029364b03b4ecd5440"
+      },
+      "actualOriginalParentAnnualGroup": "adult spray 2"
+    },
+    "falling leaf 3": {
+      "actualColumns": [
+        {
+          "columnCount": 1,
+          "firstColumn": 0,
+          "name": "Actual abscised blade ordinal",
+          "nativeFloat32BytesSHA256": "0d7621f148ecefd25a372173d69d9b9c5e934efd11be2e639bb53e82a37a6cc5",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 1,
+          "name": "Actual after-landing decay start",
+          "nativeFloat32BytesSHA256": "9040e248e20bc79741ff454bc84c13fa21716d766d2ac079bdf38ea8603c0363",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 2,
+          "name": "Actual detached routed petiole origin",
+          "nativeFloat32BytesSHA256": "1edce539fd0638e77832b08d4e14437d4865e3aa0705a2570490ca7723e70091",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 5,
+          "name": "Actual detached source Euler",
+          "nativeFloat32BytesSHA256": "0bec178cb10413bdfb1fb7d023ec1bb8be7bd5360d8dbee309f93e6162f53cf1",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 8,
+          "name": "Actual grounded leaf exit",
+          "nativeFloat32BytesSHA256": "2e281daad498881bc594d87eeef268c9aadd1a62fab4759a77038a9939422d58",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual leaf size at physical release",
+          "nativeFloat32BytesSHA256": "3e3f17ed983b851c4cbba6dff4caaa41381aeef5c1686640768e452ca62d940f",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual measured local contact clearance",
+          "nativeFloat32BytesSHA256": "4f90495d30ecc25296c1f9e6d89b290f2df92adfbab4e3100e5022f00463fdd5",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 11,
+          "name": "Actual paired drift and terrain center",
+          "nativeFloat32BytesSHA256": "7691ac7bcf7459101584e549e7e3d06b804bac0f1bd43510daecbc222f934702",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual paired spray exit",
+          "nativeFloat32BytesSHA256": "a2c55e08763b2cec18561c74348b1895d7106a514e580bc0fbc1b686d8a7446f",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual paired spray row",
+          "nativeFloat32BytesSHA256": "8eb1e2e0e74df88f52eaa33061fb531bfcf6946786fc5a62cc24b4026f642dca",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual paired spray senescence span",
+          "nativeFloat32BytesSHA256": "32415fe93d1be0bca60aa3c526db07f36ebce2f6e45a11572dcbdbf082b5f423",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual real blade loss frame",
+          "nativeFloat32BytesSHA256": "59c30c34ecf0b3ea5e0e90ad85dc929731834b75ccb3ff5cc7e03026fed2495d",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual real blade loss threshold",
+          "nativeFloat32BytesSHA256": "e8d3a6fe92b896d8b2a52d4aa5671834c404683849540305ead368c4a8e2cba9",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual real leaf contact offset 0",
+          "nativeFloat32BytesSHA256": "0906d63cba07dcb0d0221cf6e08310d4aaa7ba651961df3c0c39ca328caa0ee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual real leaf contact offset 1",
+          "nativeFloat32BytesSHA256": "ec4f9d214c7d86ff9d0e7a19fa9c02419150e2dca3d5330bbe30abb51c980f9a",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual real leaf contact offset 2",
+          "nativeFloat32BytesSHA256": "8534670a1abaafe0ef75b977c1653c57dcab278827c312462a13d0de61e4cdb4",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual real leaf contact offset 3",
+          "nativeFloat32BytesSHA256": "421bcbc2510233217d37fc4585f166cd1a6a25c1ef2af92bb47db94ecbedaa74",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual real leaf contact offset 4",
+          "nativeFloat32BytesSHA256": "514e5619f1475a71366e469bb87c0fdcfe81dcd67d304e77f958daf627a609da",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual real leaf contact offset 5",
+          "nativeFloat32BytesSHA256": "c550321cf047e05a11f09a9727d8abcaf598e17e0aed9ffcf20422f6edb56759",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual real leaf contact offset 6",
+          "nativeFloat32BytesSHA256": "be59849af27be0fcb02a33b2ae9a5914621cd1d0ef610bd9732042cae2169180",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual real leaf contact offset 7",
+          "nativeFloat32BytesSHA256": "59b10955f71b8fe4a8e15f2dc387e96c50803a5c5ad2a3caaca828ef177b9cc9",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual real leaf contact offset 8",
+          "nativeFloat32BytesSHA256": "143490565402356c13cbf9da94e97c617d08a1e13532800172fc716796d2b6dc",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactActualNativeDonorPivotsSHA256": "f2aa9e24986231493cb232e400a8b37f4567aa4bad6826716fba24d9b3c50099",
+      "actualExactActualNativeLocalDonorShapeHashes": [
+        {
+          "alternate": "5588e8f6a0a7366316a86436d528521e72f912dc6bbab8cc45fb8e57d1bf968a",
+          "basis": "e646c12578ddbc31483f0a672a398a7722a753f2673a31d508886bbd388fb677"
+        },
+        {
+          "alternate": "48b6105c71c5697aae1390899fd7c89ae6980f32822fd212af5bdb9608995039",
+          "basis": "625dcf226d007383ea331238888585a410724ee42a8a34bf69166c367c776a6d"
+        },
+        {
+          "alternate": "76d579231f06dd90afe804f0b77262f9637784a44c753b75130dc83ab2917c44",
+          "basis": "f5feb68bba74bbaa077085142e685f1cc1cb6c9b3ab4302c07f5a4052400c4fe"
+        },
+        {
+          "alternate": "28076cd3fe62b6612c1cea3ed15e40f93f9672fede50ba0ee5df9b3579160820",
+          "basis": "ebb1c3cae65961e7310c50569091aefed30be2cd2664f22641afba9c24fee34b"
+        },
+        {
+          "alternate": "dc21399f38b1572aa2edc03fa0befdf43c57f2b29147ce5938f5b13f8c245d2f",
+          "basis": "cb35db386e682d56186cb394e54a65c947fc8602599ccb9d0bfd86ff11ad9feb"
+        },
+        {
+          "alternate": "8a7e5be73a2bd70e3bdbe372a878ffbed430827fb2760858c5f0984ba625646e",
+          "basis": "c79a2dacfe4d343cca409d680acef3d0c215d0b347247a8408b651b0b1240f97"
+        },
+        {
+          "alternate": "4a2b1d22c4fc598bc66efddf487876288cb69374586c753a44aed832ecce0933",
+          "basis": "74070e77091ffc86c2df682622ccaf4d9e1e849f05f29096da22caab0bc7e146"
+        },
+        {
+          "alternate": "9d01739ad0a0118af8e46e6c960a42bbe6c039380fede26fceaf4850fe4a4290",
+          "basis": "51b0759cddafa4df969f8f9463f3b180d1a5e381aa97aab2ab145f0567d8f510"
+        },
+        {
+          "alternate": "de5d5ba7a5a51e56275f8ea6f9aa8830d53f3f24e2ce8477aa23b9d4e357e854",
+          "basis": "16c7878b5b169d81cde8bc5170ad75ede20b159a78af4dee60ca368cfd5aff9a"
+        },
+        {
+          "alternate": "1bcd62dacbe2f7f476cf7688e6844a91ac83947a008ba860e9d2665c6b53b829",
+          "basis": "7b55c16f6927c075f99294c11c909414117f0f1a6c3798e42f7c1d05d3dd0440"
+        }
+      ],
+      "actualExactCurrentAllNativeTransferFieldHashes": {
+        "Actual abscised blade ordinal": "0d7621f148ecefd25a372173d69d9b9c5e934efd11be2e639bb53e82a37a6cc5",
+        "Actual after-landing decay start": "9040e248e20bc79741ff454bc84c13fa21716d766d2ac079bdf38ea8603c0363",
+        "Actual detached routed petiole origin": "1edce539fd0638e77832b08d4e14437d4865e3aa0705a2570490ca7723e70091",
+        "Actual detached source Euler": "0bec178cb10413bdfb1fb7d023ec1bb8be7bd5360d8dbee309f93e6162f53cf1",
+        "Actual grounded leaf exit": "2e281daad498881bc594d87eeef268c9aadd1a62fab4759a77038a9939422d58",
+        "Actual leaf size at physical release": "3e3f17ed983b851c4cbba6dff4caaa41381aeef5c1686640768e452ca62d940f",
+        "Actual measured local contact clearance": "4f90495d30ecc25296c1f9e6d89b290f2df92adfbab4e3100e5022f00463fdd5",
+        "Actual paired drift and terrain center": "7691ac7bcf7459101584e549e7e3d06b804bac0f1bd43510daecbc222f934702",
+        "Actual paired spray exit": "a2c55e08763b2cec18561c74348b1895d7106a514e580bc0fbc1b686d8a7446f",
+        "Actual paired spray row": "8eb1e2e0e74df88f52eaa33061fb531bfcf6946786fc5a62cc24b4026f642dca",
+        "Actual paired spray senescence span": "32415fe93d1be0bca60aa3c526db07f36ebce2f6e45a11572dcbdbf082b5f423",
+        "Actual real blade loss frame": "59c30c34ecf0b3ea5e0e90ad85dc929731834b75ccb3ff5cc7e03026fed2495d",
+        "Actual real blade loss threshold": "e8d3a6fe92b896d8b2a52d4aa5671834c404683849540305ead368c4a8e2cba9",
+        "Actual real leaf contact offset 0": "0906d63cba07dcb0d0221cf6e08310d4aaa7ba651961df3c0c39ca328caa0ee8",
+        "Actual real leaf contact offset 1": "ec4f9d214c7d86ff9d0e7a19fa9c02419150e2dca3d5330bbe30abb51c980f9a",
+        "Actual real leaf contact offset 2": "8534670a1abaafe0ef75b977c1653c57dcab278827c312462a13d0de61e4cdb4",
+        "Actual real leaf contact offset 3": "421bcbc2510233217d37fc4585f166cd1a6a25c1ef2af92bb47db94ecbedaa74",
+        "Actual real leaf contact offset 4": "514e5619f1475a71366e469bb87c0fdcfe81dcd67d304e77f958daf627a609da",
+        "Actual real leaf contact offset 5": "c550321cf047e05a11f09a9727d8abcaf598e17e0aed9ffcf20422f6edb56759",
+        "Actual real leaf contact offset 6": "be59849af27be0fcb02a33b2ae9a5914621cd1d0ef610bd9732042cae2169180",
+        "Actual real leaf contact offset 7": "59b10955f71b8fe4a8e15f2dc387e96c50803a5c5ad2a3caaca828ef177b9cc9",
+        "Actual real leaf contact offset 8": "143490565402356c13cbf9da94e97c617d08a1e13532800172fc716796d2b6dc"
+      },
+      "actualExactOriginalPairedAnnualPoseHashesByDate": {
+        "1": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "106": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "132": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "161": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "18": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "193": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "226": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "254": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "28": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "282": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "38": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "48": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "58": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "70": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "82": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9",
+        "9": "048e8ea7fd0a7515492f153f4b6a51615b4237e70366f3bbc510a58d6a1d7bb9"
+      },
+      "actualExactOriginalPairedAnnualScalarFieldHashes": {
+        "Exit frame": "18464f830708667abe606f567f52b8174333197272103f102d7aed2620f0b321",
+        "Flight length": "46737705a068340db84e0fd22605f0333bc0236b385d012f3a5bfb68dd526133",
+        "Open span": "eb1d35ebc31e7f0ebe6713cd86337ff6f9325486218594d14ed3048c8f92d91b",
+        "Release frame": "1b9a129ba9e3adbdabd034885fa89a29eba2451e20289095b8ac5262cad5f7f3",
+        "Senescence span": "0c134e5993882cc3e80cd7f6539e315c80c09545073873ea706faf397a915d49",
+        "Specimen scale": "e531330095d82011041e30d40fabe4b36f055f5be30bccb6706e32970ed7470f",
+        "Start frame": "6ea1ebbdc299d105aa5850ef2e0bdf11f31d02502232955687b60cee691a170f",
+        "Support axis ordinal": "33201f233153995c3b012f2ae7e5006ca395cf5a60950a0b19d88632056b6350",
+        "Wind and phyllotaxis phase": "44f5d0b2baec709bf0f49fcbdfb6892245748053e7b563a160f1229186e52d16"
+      },
+      "actualExactOriginalPairedAnnualStationAttitudeSHA256": "fe335cca55902c7bf716160f26032684e90b0e41a1e74a5d1800fa2da8da6957",
+      "actualFixtureSourceBytes": 710450,
+      "actualFixtureSourcePath": "src/field-fixtures/falling-leaf-3.csv",
+      "actualFixtureSourceSHA256": "f470c7696e048277935b35128c8376c898fb4798bb04e02e5524b6f4d2aab034",
+      "actualFullFloat32TableSHA256": "15c2b8d71d0ae09f814bdb37bb664fdcc3340bb72064ef7389820595a187cbf6",
+      "actualOriginalDetachedRepresentativeCount": 2212,
+      "actualOriginalNativeDetachedHistoricalFrozenSourceAnchorSHA256": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+      "actualOriginalNativeDetachedHistoricalGradeSHA256": "4fbd931333e9497e675a9e475832bce2240f23e47be36bc0d02e748f29790c59",
+      "actualOriginalNativeDetachedPoseHashesByDate": {
+        "1": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "106": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "132": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "161": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "18": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "193": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "226": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "254": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "28": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "282": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "38": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "48": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "58": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "70": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "82": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a",
+        "9": "f833fbb1ffed258476001207b6b873a6c742eaefef5b6a990739486976ab5d7a"
+      },
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "10324a317ca7e86f4afd7085358330a28b7e043764199e22b231a82d76c3163f",
+        "Flight length": "407533415480e6c4229afcd6346b8c413098163d46841b597c28ff0003ed59e4",
+        "Open span": "033f515b2ca712b0cf0026ecc379c38e54575a1e34cefbe417917252d7a14613",
+        "Release frame": "0dda091222b1e2d94522c1f6803255b22386a30c55dca994a0eec02d70d140e9",
+        "Senescence span": "7dff86fc5f0f63259674598cf480356aa0e910d35d441a7ec2cee8d3eb983002",
+        "Specimen scale": "3e3f17ed983b851c4cbba6dff4caaa41381aeef5c1686640768e452ca62d940f",
+        "Start frame": "34cd9b878eaba00e297d8b5b8fcf9a1c5f96ce24c60f6b8f9649ed33f8f903ef",
+        "Support axis ordinal": "278a0d969b53097b4187c15446e1dd3eba9e43fc93d46f6d82407cabcfa9a0ee",
+        "Wind and phyllotaxis phase": "1f0f81f12ea021258c0fb8b4d31a9372ad8c54dca1c0f1fcae9221b9fc3f501b"
+      },
+      "actualOriginalParentAnnualGroup": "adult spray 3"
+    },
+    "young detached leaf": {
+      "actualColumns": [
+        {
+          "columnCount": 1,
+          "firstColumn": 0,
+          "name": "Actual abscised blade ordinal",
+          "nativeFloat32BytesSHA256": "c670f882bc81fc0afd7ee53bc6b70de4acfe1553711438e3bc266b7350179105",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 1,
+          "name": "Actual after-landing decay start",
+          "nativeFloat32BytesSHA256": "3828ddcc7e97b7f00ee00383e55761ae0553df293621ebf9e46b69c8e2e31517",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 2,
+          "name": "Actual detached routed petiole origin",
+          "nativeFloat32BytesSHA256": "b4c20076e7206975378b326471e2b5ca1a1b9400fb7074271335809f4749b653",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 5,
+          "name": "Actual detached source Euler",
+          "nativeFloat32BytesSHA256": "0ecfa27c48976d9df48f245991f809f538c5491a5f14f1ae49b02b5f7e0ea0a0",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 8,
+          "name": "Actual grounded leaf exit",
+          "nativeFloat32BytesSHA256": "c9c8885db0e1ad6df734def40adaa959f040fdc3a96d80e517883ed7086c8afa",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual leaf size at physical release",
+          "nativeFloat32BytesSHA256": "278994170b55af0c2bfc4d2f105a8722021a84e2a4de3915ff10f5d37c3e01ce",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual measured local contact clearance",
+          "nativeFloat32BytesSHA256": "80ee8853764e436fe6e2acbcdc51de18a741e026b0fa12108c245b6e9477f7da",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 11,
+          "name": "Actual paired drift and terrain center",
+          "nativeFloat32BytesSHA256": "e498fed3d6615c4c304a3c766b7e428f147c1e66fc4786891655d864b86f8cfe",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual paired spray exit",
+          "nativeFloat32BytesSHA256": "c645a59fc1ed3a0c2523a6318e2e347e91fcb2354bcc8586ef0ac60c923b519c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual paired spray row",
+          "nativeFloat32BytesSHA256": "cb82e3b968144aa42c6d1cacfb897ef682207b99c7755ed9ef7bc02d0c4b68a5",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual paired spray senescence span",
+          "nativeFloat32BytesSHA256": "8e54f223e03b00266b67716577f9afdfb1feaeb57518318aca8b92d3e81aba6c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual real blade loss frame",
+          "nativeFloat32BytesSHA256": "6b10de84a3f01c4152b77a8db4b9f53bff4204405451d8b51d027252c3e240d1",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual real blade loss threshold",
+          "nativeFloat32BytesSHA256": "0c6edcc6e52220982a2bd9b5ca562d16f6e64a9d10e273a49604120670b0c489",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual real leaf contact offset 0",
+          "nativeFloat32BytesSHA256": "68588135f121d9d13e583a1c46a7eab02558d61ab03cd9ac3d81b09b6d80c752",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual real leaf contact offset 1",
+          "nativeFloat32BytesSHA256": "74fac80e931fe6c374e926cb84be3bb1b0ced1559a2f9fea5d3e02e3a19ec31e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual real leaf contact offset 2",
+          "nativeFloat32BytesSHA256": "d56ff992b0d47da42881ce82c7205f45317dd66e7191c75adbb97ef5cb9d9fb0",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual real leaf contact offset 3",
+          "nativeFloat32BytesSHA256": "730517a7acb89ff4baf9dbee2e04bb00e8c49c2078287aa9622ddf62de3cb3dd",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual real leaf contact offset 4",
+          "nativeFloat32BytesSHA256": "1de32a1bedcd6b9076a3311ab7d96f68f5d3e3b89173460c8cc598b06a7998b3",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual real leaf contact offset 5",
+          "nativeFloat32BytesSHA256": "c81e7b3443cb0a897a1fad70c4dd47cba24109e8b06e402af48dc6cdfdc03849",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual real leaf contact offset 6",
+          "nativeFloat32BytesSHA256": "018761f297559c724312129d60e6b168244053a338ea0b32cf45a30f72d6e543",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual real leaf contact offset 7",
+          "nativeFloat32BytesSHA256": "703c37a493ee335f23a07d37e30fd72af9ed470789322d76d0e19c8409cc320e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual real leaf contact offset 8",
+          "nativeFloat32BytesSHA256": "03db8b2c5b3247ba0b5963aefbece803d10e472602726e7b203f4bcdb8110c74",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactActualNativeDonorPivotsSHA256": "ccd2531c676cd9fdcb3907937b44a4809ec38e28c06fdfb1fe8044d9ce354ccc",
+      "actualExactActualNativeLocalDonorShapeHashes": [
+        {
+          "alternate": "f46a2c6dabbd21bb1641a2b061c064e7d656bebf7b28cee05005c61f3232d71c",
+          "basis": "f96aab67eee8e806dadec2d50b428c0133241cff3759f7e6169dc3da0dc66161"
+        },
+        {
+          "alternate": "cb9e99574196ec6c146b8b175ccd0b9863e43949248e4e0846fecfc0980fa5e7",
+          "basis": "9faf02e4030f64345858864640b6e9226a51d479041c68935a96aef09f346169"
+        },
+        {
+          "alternate": "2996cea669b74429ccfe0c99a8467c1702c8e27a1bb061c1ed1089e91b9f7f9f",
+          "basis": "e3b21796bc91cf9f3976a16d8cdab8f08d1a1d9d6967f6594b4ac457b20c822c"
+        },
+        {
+          "alternate": "596011310933ea4b5aadeb85732249a7f11e24f458bb9bc0b53e78bc02c035c1",
+          "basis": "6260c5c074aa7402044bc260a73825b9be00222beecb0267fae5ca59707a2522"
+        },
+        {
+          "alternate": "d908bbf028acc1d8c4cdea480174dcc811139bed367a18078bff36b103f15d39",
+          "basis": "25226aa290137b77b2bc19402e3d116aa9846cb61b948897bcd9de9f7427890e"
+        },
+        {
+          "alternate": "c866ab5cbccaa69c8e4f62c991e822094dd0a2c9406a41e44f0744cf0da2268c",
+          "basis": "4d505d5c87ed2ae1e633d044963302eacde2a4c31e14c96a855aca3166bfecbf"
+        },
+        {
+          "alternate": "1f25b1715a0b6b21366aad7d5d993d7ba1579e6b29bbfe7def0a17345137f555",
+          "basis": "f5d77dc5e713bf5d933d00ad935bc2c17e6b7c3162a92a812de61a0630a6122a"
+        },
+        {
+          "alternate": "af989e91236ab3d5cd1be9040828595f3496b035c43a15433ff1e02e5a52cade",
+          "basis": "8cb930ce124317f4f4263574768158bfc0d83f4f465d223d61bcb9f99bb7b75a"
+        },
+        {
+          "alternate": "f48fc5e9c301549dc11c4d736752c648b90d93485fe865fe1a4d64f68d9e894e",
+          "basis": "fddc12433d3d438acf857e63c4165ec22050d04751a3af7b0f7e3594d3c2fe94"
+        },
+        {
+          "alternate": "d4527f0272a23d797a4435123a0c15e6036a49aa93a890adb83e57e3a6b98dd7",
+          "basis": "c703bd7ec4dd30c4b84e634cae06481899f45cfd86c3b001e15076d253f5874a"
+        }
+      ],
+      "actualExactCurrentAllNativeTransferFieldHashes": {
+        "Actual abscised blade ordinal": "c670f882bc81fc0afd7ee53bc6b70de4acfe1553711438e3bc266b7350179105",
+        "Actual after-landing decay start": "3828ddcc7e97b7f00ee00383e55761ae0553df293621ebf9e46b69c8e2e31517",
+        "Actual detached routed petiole origin": "b4c20076e7206975378b326471e2b5ca1a1b9400fb7074271335809f4749b653",
+        "Actual detached source Euler": "0ecfa27c48976d9df48f245991f809f538c5491a5f14f1ae49b02b5f7e0ea0a0",
+        "Actual grounded leaf exit": "c9c8885db0e1ad6df734def40adaa959f040fdc3a96d80e517883ed7086c8afa",
+        "Actual leaf size at physical release": "278994170b55af0c2bfc4d2f105a8722021a84e2a4de3915ff10f5d37c3e01ce",
+        "Actual measured local contact clearance": "80ee8853764e436fe6e2acbcdc51de18a741e026b0fa12108c245b6e9477f7da",
+        "Actual paired drift and terrain center": "e498fed3d6615c4c304a3c766b7e428f147c1e66fc4786891655d864b86f8cfe",
+        "Actual paired spray exit": "c645a59fc1ed3a0c2523a6318e2e347e91fcb2354bcc8586ef0ac60c923b519c",
+        "Actual paired spray row": "cb82e3b968144aa42c6d1cacfb897ef682207b99c7755ed9ef7bc02d0c4b68a5",
+        "Actual paired spray senescence span": "8e54f223e03b00266b67716577f9afdfb1feaeb57518318aca8b92d3e81aba6c",
+        "Actual real blade loss frame": "6b10de84a3f01c4152b77a8db4b9f53bff4204405451d8b51d027252c3e240d1",
+        "Actual real blade loss threshold": "0c6edcc6e52220982a2bd9b5ca562d16f6e64a9d10e273a49604120670b0c489",
+        "Actual real leaf contact offset 0": "68588135f121d9d13e583a1c46a7eab02558d61ab03cd9ac3d81b09b6d80c752",
+        "Actual real leaf contact offset 1": "74fac80e931fe6c374e926cb84be3bb1b0ced1559a2f9fea5d3e02e3a19ec31e",
+        "Actual real leaf contact offset 2": "d56ff992b0d47da42881ce82c7205f45317dd66e7191c75adbb97ef5cb9d9fb0",
+        "Actual real leaf contact offset 3": "730517a7acb89ff4baf9dbee2e04bb00e8c49c2078287aa9622ddf62de3cb3dd",
+        "Actual real leaf contact offset 4": "1de32a1bedcd6b9076a3311ab7d96f68f5d3e3b89173460c8cc598b06a7998b3",
+        "Actual real leaf contact offset 5": "c81e7b3443cb0a897a1fad70c4dd47cba24109e8b06e402af48dc6cdfdc03849",
+        "Actual real leaf contact offset 6": "018761f297559c724312129d60e6b168244053a338ea0b32cf45a30f72d6e543",
+        "Actual real leaf contact offset 7": "703c37a493ee335f23a07d37e30fd72af9ed470789322d76d0e19c8409cc320e",
+        "Actual real leaf contact offset 8": "03db8b2c5b3247ba0b5963aefbece803d10e472602726e7b203f4bcdb8110c74"
+      },
+      "actualExactOriginalPairedAnnualPoseHashesByDate": {
+        "1": "c3ba9b6f7c37611747c521349da3f54ad0302d6c5e7cb4770a40566c30f36865",
+        "106": "64fec0c443853f1d04b93ce6dbc7d3ffc0e798eda57f91b33e24845f3180f58e",
+        "132": "45a7ae369b55ace5831bc71f3a4c795f798c3be05a487679a8a8cc1cb48c7b1f",
+        "161": "581cdc3453ea7b3fa62c4679c2ce930e72810ce99926bc1453ed6d6836e178ab",
+        "18": "c915a5a162023a0c976f95121c8f7f147875bed7a1bb6055fb83512f81363db5",
+        "193": "037bac1aef08d5b93f1f49c80e817f2b422d393597b5cb4184a684ffce6a3774",
+        "226": "0ff416e8294ef212b015208d14212817677cb3b619239fb7f8043bd2f679071a",
+        "254": "eccc8af90aff779dff1a0a3c54f60fe79bfb83777bc486a893fed05bd6a4d420",
+        "28": "1b1feead7f4dc9eb9b28668f13be8655498647a3e358e59c2254be88197229a4",
+        "282": "07ccf9f66e2eb156180d845ccf58257de271fb2fe1ef91dc2e5b769616e5feea",
+        "38": "645a58fd2fffe1009c70aa0c42e08766b23ba87283accbeb18dc1d8496268ff7",
+        "48": "faf397eacaa99d7c9636aab529ece5e75c6a6425b3dffb2e0f34eb5f1c1a7f46",
+        "58": "2d342b7c30911fecb5933e44a1025186dcd9da76496acb4504508fbf577c99ed",
+        "70": "992b3fa9a86472c12a73b6806b9944406672791174f54035a30de5b0fbb5fd5c",
+        "82": "3045958bb86b48a8297e2b04342d96f87df2b2e4601f445c0bdc1fd6cf845428",
+        "9": "e287202354c612d63880341b6e1a8475dc4c31cc6f19629c88e989d0b96ee280"
+      },
+      "actualExactOriginalPairedAnnualScalarFieldHashes": {
+        "Exit frame": "1908759e365bd7fdc8193816da7bb4f2efd3793c947d815c6576c69ddb81a181",
+        "Flight length": "3443ab044e22555d1c6c47b72da608faa509d5967e7132b7404e674c18bde012",
+        "Open span": "6a65196838881466e171fca82106c0346493fbedffbf0e2b0a539e3ef94d14d7",
+        "Release frame": "019f3d03f06310c8ecc6d653120352e09af9f362d8a7860ba9d8b179e3c7123f",
+        "Senescence span": "6ac483e551867dbe26b24770631c78bed91ebf7f80294d45084e33939fd47e04",
+        "Specimen scale": "9cf93f48485373bba70bdf6a7e175d8b2c520d4bdee8ab3a8de8551ded5ef3c8",
+        "Start frame": "5a9518057f967b27021e3ac510a60d807e23584eca5d185345d22d5103986503",
+        "Support axis ordinal": "4fbedde185c684c207ea13d2d7cadecc9974a8d682aa41b71c5ccd0add917536",
+        "Wind and phyllotaxis phase": "b02824c7a351922dd44da7a02bf602bc2d256c4dfe152c9c1d79f3d775f7ad8c"
+      },
+      "actualExactOriginalPairedAnnualStationAttitudeSHA256": "0464fb8a6ad64fde16b51baa4642939f2333d557a2af6171895d5da32791abf8",
+      "actualFixtureSourceBytes": 1004997,
+      "actualFixtureSourcePath": "src/field-fixtures/young-detached-leaf.csv",
+      "actualFixtureSourceSHA256": "8043c8a7aba7f7d200a350710e68af7859f27e755718a28895ab7e945afbb357",
+      "actualFullFloat32TableSHA256": "0c1f0f678a9e18016a82688becf849a571c795a0376b014ef779b2bda0df247b",
+      "actualOriginalDetachedRepresentativeCount": 3075,
+      "actualOriginalNativeDetachedHistoricalFrozenSourceAnchorSHA256": "f16a19dae20b09626e86d4caac35071d21a66f1c04fe317a17ee95cba30205d5",
+      "actualOriginalNativeDetachedHistoricalGradeSHA256": "2132dfd9ff5a5d6903a5eb3b89f96656b8129c491ef2358497cae8c4521270c5",
+      "actualOriginalNativeDetachedPoseHashesByDate": {
+        "1": "b4cf0132ad5f7d63dd9ff61047e0affdace8a1dbf419c60e6eeca0f37f6ec010",
+        "106": "458347385e49321b7874900843e611018a2a37132fbaf1479ad27e7564bde895",
+        "132": "57ac90c06200c83e4c504daffa9f10db89478005eee72d23efe2cdb5dd063be1",
+        "161": "9f3c967d6adddef43beb407f6ba502daa29a16b87dcace7e54eb760de9310f5f",
+        "18": "93d5c854ed5119182d6566db9eaab5a3f4e62634c02d581cfc15a736527cf8bc",
+        "193": "691cb5097763b52570d01aead4ef1f2ccef75f2466da4e5c874e2e738a6eac2a",
+        "226": "8fc9cd3deb4d8f9e70c4f7905e36ba3dec87aeee19de1f3e5a2efcf7c5458268",
+        "254": "531817402497ab6eb87386310f55185b8cd88153b0bfdc1d9825616e813c82cf",
+        "28": "554352598d9b6c7770ade7d69413d4965ae16d186463ae170e0757666425a8a0",
+        "282": "8040ffe6a1ea9159c5663ce0feb10cc7f828362f40850be681628d2a4cc5233f",
+        "38": "2a40d62d127745e674cacac94c4b23f0049c841fb4c72ffa5056a0cf3710cc23",
+        "48": "e312932deaf0b1d1b17cc8ee9f7a7432bfc6fc5ed2f72a28de521e8fb76eba22",
+        "58": "aa79853675971dd980733e8a2d2036c0b46b736c7d22145bee52760b7f771a88",
+        "70": "4b9e4de1ae48341b35f07ecfe3cab4b25a44b77191d992e579953bde55a7f299",
+        "82": "3cc7b2bdebfae518f52eabd3ffa90842dab2cabe699c1cded78f237585e5614d",
+        "9": "e3457334131ba285b49cca530fbc9476b12003b90fecd8368e4666285edc2849"
+      },
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "e25de8774eecad45d14579481360aa488f97ababcf4aa511633319b8428099b4",
+        "Flight length": "0717c7667c8455abadb249e9a43e5c4a74cf9860314b1c2ca2fb1b29f2b3704b",
+        "Open span": "e3d8f256bbc894adc641c3ccad0461866414e797a8192de756db6823fd085cdb",
+        "Release frame": "7dcc9f378e8d834e845de086595558e343369df1ad48dfd90adfdd8754a9a300",
+        "Senescence span": "77f7f6b584c6a49e84b2874ac9b0d7fd9aa6a2cf561fabbbe31d94cfce6aab48",
+        "Specimen scale": "c3ec6a1b7a3fff228ad3cc5f836910a73845f346ce96c1809766f0bf00d283cc",
+        "Start frame": "7c80f905095e640222997fbc8ea14e77d695a2fab107e225df838e2a88a47066",
+        "Support axis ordinal": "941514c6845c5150a47fce26f47292ecbf1e8a2c0367283c7c374a4d721c2b4b",
+        "Wind and phyllotaxis phase": "c5e378308b66fc3d3cf084e92df8c8312c521a68f1eef5a3fc150625b1ab4666"
+      },
+      "actualOriginalParentAnnualGroup": "young spray"
+    }
+  },
+  "actualAllOriginalDetachedRepresentativeRows": 11988,
+  "actualAllSourceFieldHashesMatched": true,
+  "actualExactParentC29RawSHA256": "204532b3be4069be6f7569d42686c31b4733b4867b58c7ef5ba271ac1a2a9cac",
+  "actualExactPriorC2101SourceManifestSHA256": "0300ca9bb6b4071222cae3a71c49b6f194ac276a028e3f987f810857020390b0",
+  "actualExactPriorC2101TransferExpectationSHA256": "fb7aebb8572c75c4141ab8b999b81ff33d01643865e987ba05d3457feebb4483",
+  "actualOriginalSourceTerrainSHA256": "3845335b016dd01e0aeef48670ff278ca9a95146629a506d7fc66cee6abadfc2",
+  "actualOriginalWindControlPoseHashes": {
+    "1": "c16dd3dcafe6b35815161d539932a68cd38ca0d4a479345d6047b446bea77a1d",
+    "106": "49d1555745380bb95ac36da5a5bed3441287e27eb0944aadc2a11d40beaea669",
+    "111": "7ccaad10e6e4281ae787c6f2882ac09b4f30c8b7c7b3d8582748f7194bb2ec76",
+    "117": "203b431852e8584ecb5816a39dc570f8f5763d410238af3cc2382b138cdb2db0",
+    "129": "bbe855f5e37d2e5e1d07f9fbabe12eb89d7deaaaeb5daf8bd009467620a3cab6",
+    "132": "b19457dfe4175a57d9448ee6b79144a944f1b8e64ba806379933d6ce3b87d417",
+    "138": "495917abcda1bede601dacf07f9e9f79b079c6d0b9b996da5f587def938182d2",
+    "148": "13f3fb2cc3ca98c3432ad98ce9a204cd8c027fb34c01961d3569bc5fdf30a22a",
+    "161": "406362390b804fe2a38dd203f9723a1ef38934c5c8130751edeb1ecadb37790c",
+    "169": "0fb576afe7f5695f43ff0c9de8346448f8c082e849759c90473de581f290495c",
+    "18": "04f9437299638812cc06b73e3f0642ef29b1ba4acbb6dbcc2e5934511c6c0683",
+    "193": "59a2c88de0d2dd47866e004cac2a2ed031d7b2f4eb41e8b5454de154579f881c",
+    "226": "8effb5c11e8c4756a61d68c3fb97f2454f213a31e851573e797a75803b3d91e3",
+    "254": "618f881c30d60aa238527db6bb028fe50df1ea43bf8c30f401b6012544d1043e",
+    "28": "8a81c272d76193c824ad5ca2e08d7befef394e18064288e1500d251eb9170721",
+    "282": "7dc84a349c74c7edecec9b92cf282891ea2af08ca9e56ef237e8e1a791ea1bd5",
+    "38": "59747b346083faa0cf2279462e66eda26cd6d218ec2e56a0e5652644f4b578b9",
+    "48": "fa72dd864f901e7d9c2f976a81345e647f13750fd2fd87ad4d427d7a7c0cb74c",
+    "58": "3672f7cfe394a0535d4d386d9d33d1ecf40b406c116a2152e5c5f8b229e37088",
+    "70": "c8fb4557ee63ec4e51e1b8ac439cd2dd984dcbea571afc8866f5f6c2161eee18",
+    "82": "0726de43172dcb2a987a3c2b83dde057203926cabc2492c4adbe9a120c5f2c94",
+    "9": "9493c8d8f1918273804b4fe30cf0ff492e4271686d1db3094538d8ab31756242",
+    "96": "a18a2631ab838c9765ff11cd198c25be1c7a941d332d40a676deded6a4582c9f"
+  },
+  "actualSourceBundledNumpyVersion": "1.24.3",
+  "kind": "Actual independently replayed COMPLETE C2.10.1 detached field fixtures from exact C2.9 parent source arrays. Every new source Float32 field has identical previously proven hash, no dense physics rerun or waiver. Local-native composable author can bind these exact source fields without generating any untouched wood/scene.",
+  "nativeStarted": false
+}

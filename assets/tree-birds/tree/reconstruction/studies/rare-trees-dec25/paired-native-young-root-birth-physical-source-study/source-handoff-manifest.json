@@ -1,0 +1,99 @@
+{
+  "files": {
+    "paired-native-r7-direct-original-root-fork-source-study/ginkgo-Actual-R6-Preexisting-Young-Root-Crossing-Source-Proof.json": {
+      "bytes": 52418,
+      "sha256": "0307a575fa98bfe483d96a8565e5024371ae7c9d47848863b621308f38cec2eb"
+    },
+    "paired-native-young-root-birth-physical-source-study/README-physical-young-root-birth.md": {
+      "bytes": 2358,
+      "sha256": "d7045b81ebeb5f0d202b3e01f1d1d118249bdf80a03885ea3d811fcd78702b8c"
+    },
+    "paired-native-young-root-birth-physical-source-study/actual_ginkgo_root_reference_and_stock_key_replay.py": {
+      "bytes": 2793,
+      "sha256": "14e22591d33e14521f5cd5c47d19be4b37f0306533563ddf01a689961e85a887"
+    },
+    "paired-native-young-root-birth-physical-source-study/actual_ginkgo_young_root_birth_source_pilot.py": {
+      "bytes": 3212,
+      "sha256": "821b63c738be1308f33232940612d25f1fbd72665f4f0bffe1234d98ea7790a6"
+    },
+    "paired-native-young-root-birth-physical-source-study/actual_ginkgo_young_root_turf_stock_replay.py": {
+      "bytes": 2265,
+      "sha256": "111e06caa6d377cfa6a9a34146226a4e4b992a18ab2de46434b9a037be9ef8c2"
+    },
+    "paired-native-young-root-birth-physical-source-study/actual_juvenile_root_birth_census.py": {
+      "bytes": 3657,
+      "sha256": "9b4ecc9cb20ef45b596f8e8fbf591c8a886e6317325425b8bcc8cf53a4e1c52b"
+    },
+    "paired-native-young-root-birth-physical-source-study/actual_r7_ginkgo_full_age_young_root_birth_source.py": {
+      "bytes": 4120,
+      "sha256": "dfe2232320dc64e8ffe1665bae6ab9ed2f52b7bffbac3c37c079b68d5df1884d"
+    },
+    "paired-native-young-root-birth-physical-source-study/actual_r7_young_root_true_existing_turf_contact.py": {
+      "bytes": 4765,
+      "sha256": "07616c2a9818f817745a14e6bf242617c5f7315dd3d1a306a6d92b1dc0e42d9c"
+    },
+    "paired-native-young-root-birth-physical-source-study/ginkgo-Actual-Original-R6-Root-Directional-Reference.json": {
+      "bytes": 2221,
+      "sha256": "bc7e03efd91f2af42087369644ab4480a68537bec74e912fdbfe57dc23e83c1d"
+    },
+    "paired-native-young-root-birth-physical-source-study/ginkgo-Actual-R6-Original-Young-Root-Birth-Source-Census.json": {
+      "bytes": 439760,
+      "sha256": "e2d16d8e1ef9afd3591e4fa8b605e66d781c86481cdaa8c44ec5b77991cdb425"
+    },
+    "paired-native-young-root-birth-physical-source-study/ginkgo-Actual-R6-Young-Root-Birth-Physical-Correction-Source-Pilot.json": {
+      "bytes": 40964,
+      "sha256": "f02b7308230a30ac04b105deb79d070c96b2171a43b1fefa7384bb4ba3e33bfc"
+    },
+    "paired-native-young-root-birth-physical-source-study/ginkgo-Actual-R7-Full-39-Age-Young-Root-Birth-Physical-Correction-Source-Proof.json": {
+      "bytes": 55694,
+      "sha256": "f6c5c000bc03d3ce7f1446716743f771f4f4d37266bc779f4ea874296fbfad5d"
+    },
+    "paired-native-young-root-birth-physical-source-study/ginkgo-Actual-R7-Young-Root-Birth-Stock-224-Exact-Key-Replay.json": {
+      "bytes": 6435,
+      "sha256": "011f19cc3c50a0cc681dd88b6e2f97fc8674937d4f8a8c38c8c995d7a2e1d90c"
+    },
+    "paired-native-young-root-birth-physical-source-study/ginkgo-Actual-R7-Young-Root-Birth-True-Turf-Contact-Source-Proof.json": {
+      "bytes": 11934,
+      "sha256": "0ea9363fb0d1ea66f35c33711f2b8aadc3ba213f3abfa5d89d98361c51a8ed75"
+    },
+    "paired-native-young-root-birth-physical-source-study/ginkgo-Actual-R7-Young-Root-Birth-Turf-Stock-224-Exact-Replay.json": {
+      "bytes": 2217,
+      "sha256": "a88defdf7c6d562712253d9c31c374db25db8e2fb8576e624dea8044d7d8c9e7"
+    },
+    "paired-native-young-root-birth-physical-source-study/ginkgo_young_root_birth_physical_geometry.py": {
+      "bytes": 4945,
+      "sha256": "72efa3b13a4cf5f8e3fbbb6cad7c15e7815b9ea5c4d4f761b0192b920a6ad451"
+    },
+    "paired-native-young-root-birth-physical-source-study/ginkgo_young_root_birth_physical_geometry_v2.py": {
+      "bytes": 5373,
+      "sha256": "297adbfa8977c025f847ad5a2d719907f75ce3a1fa0a31b9993eaf57a3f1830a"
+    },
+    "paired-native-young-root-birth-physical-source-study/r8_young_root_birth_native_author_reopen.py": {
+      "bytes": 13260,
+      "sha256": "c2002cf23d5158285dbeb9582ca09d6a9ab4d1e3f008e83e43c2cee6356bf759"
+    },
+    "paired-native-young-root-birth-physical-source-study/r8_young_root_birth_native_guard.py": {
+      "bytes": 12797,
+      "sha256": "4ece4edfec754ee4f3287fdc2b7fef583bbdda4113df88bc82d25889e37b958d"
+    },
+    "paired-native-young-root-birth-physical-source-study/read_actual_r7_broad_foot_native_keys.py": {
+      "bytes": 4380,
+      "sha256": "53f4019538079b7f5978c7018711d8cc7955890bbb7d4661942a5e698802c064"
+    },
+    "paired-native-young-root-birth-physical-source-study/root-run-r8-ginkgo-physical-young-root-birth-author-local.sh": {
+      "bytes": 635,
+      "sha256": "9dc5dd0295c437441d12eef896e135a318ac3ff38af37f256073465921b2aa10"
+    },
+    "paired-native-young-root-birth-physical-source-study/source-manifest.json": {
+      "bytes": 29398,
+      "sha256": "a63f2520569ab5a80347259549781424c2427be7e0fa6f596dd4f9fb129018b2"
+    },
+    "paired-native-young-root-birth-physical-source-study/sweetgum-Actual-R6-Original-Young-Root-Birth-Source-Census.json": {
+      "bytes": 434623,
+      "sha256": "b50b9f8eb0e86354840fe171e6a2e2d931b9c703942434110ae4782fef97ab0a"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r8-ginkgo-physical-young-root-birth-readable-source-handoff.v1",
+  "scope": "Exact readable original physical source and actual R7 stock lineage; no opaque binary, native launch or ref write.",
+  "stage": "paired-native-young-root-birth-physical-source-study"
+}

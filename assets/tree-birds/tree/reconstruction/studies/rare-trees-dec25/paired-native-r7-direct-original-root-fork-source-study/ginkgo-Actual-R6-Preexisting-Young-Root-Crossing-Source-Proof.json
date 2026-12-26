@@ -1,0 +1,2385 @@
+{
+  "actual_direct_v3_held_source_proof_sha256": "bbfd56b433797f5f52aee96ea2a9e6a7df40f40eb2c1a872516cf298b1a3065f",
+  "actual_exact_same_source_raw_crossing_rows": [
+    {
+      "actual_old_key_sha256": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "actual_original_age": 0.083,
+      "actual_source_date_kind": "saved",
+      "axes": [
+        {
+          "actual_bounds_m": [
+            [
+              0.006130502559244633,
+              0.0062864613719284534
+            ],
+            [
+              0.006903063040226698,
+              0.00713911559432745
+            ],
+            [
+              0.006855239160358906,
+              0.007041737902909517
+            ]
+          ],
+          "original_face_id": 3522,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            3747,
+            3748,
+            3762,
+            3761
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.006424347870051861,
+              0.006693108938634396
+            ],
+            [
+              0.006652762182056904,
+              0.006829190533608198
+            ],
+            [
+              0.006741558667272329,
+              0.007047716062515974
+            ]
+          ],
+          "original_face_id": 3534,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            3759,
+            3760,
+            3774,
+            3773
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.006245009135454893,
+              0.006493931170552969
+            ],
+            [
+              0.006743296980857849,
+              0.006976720876991749
+            ],
+            [
+              0.006737870629876852,
+              0.00700148893520236
+            ]
+          ],
+          "original_face_id": 3535,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            3760,
+            3761,
+            3775,
+            3774
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.006130502559244633,
+              0.006328986492007971
+            ],
+            [
+              0.006903063040226698,
+              0.007166699040681124
+            ],
+            [
+              0.006737870629876852,
+              0.007041737902909517
+            ]
+          ],
+          "original_face_id": 3536,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            3761,
+            3762,
+            3776,
+            3775
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.006479846313595772,
+              0.006818580441176891
+            ],
+            [
+              0.006408410146832466,
+              0.00679534487426281
+            ],
+            [
+              0.005323235411196947,
+              0.0069351582787930965
+            ]
+          ],
+          "original_face_id": 3718,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            500934,
+            500935,
+            3746,
+            3745
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.006243450101464987,
+              0.006539587862789631
+            ],
+            [
+              0.0066681839525699615,
+              0.006964479573071003
+            ],
+            [
+              0.005323235411196947,
+              0.006855239160358906
+            ]
+          ],
+          "original_face_id": 3719,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            500935,
+            500936,
+            3747,
+            3746
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005968254990875721,
+              0.0062864613719284534
+            ],
+            [
+              0.006936429999768734,
+              0.007202985230833292
+            ],
+            [
+              0.005324195604771376,
+              0.006939392536878586
+            ]
+          ],
+          "original_face_id": 3720,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            500936,
+            500937,
+            3748,
+            3747
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "candidate_old_face_ids_mapped_back": [
+        3522,
+        3534,
+        3535,
+        3536,
+        3718,
+        3719,
+        3720
+      ],
+      "direct_new_affected_strict_face_ids": [],
+      "raw_direct_R7_local_strict": {
+        "above_grade_face_ids": [
+          3522,
+          3534,
+          3535,
+          3536,
+          3718,
+          3719,
+          3720
+        ],
+        "candidates": 27548,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 9,
+        "strict_nonadjacent_cross_pairs": 9
+      },
+      "raw_untouched_original_R6_local_strict": {
+        "above_grade_face_ids": [
+          3522,
+          3534,
+          3535,
+          3536,
+          3718,
+          3719,
+          3720
+        ],
+        "candidates": 20176,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 9,
+        "strict_nonadjacent_cross_pairs": 9
+      },
+      "same_old_face_id_set": true
+    },
+    {
+      "actual_old_key_sha256": "124758819d5d159517b4b19ae22bfde10173e16941aecee6c6bd6c669446bf6a",
+      "actual_original_age": 0.0605,
+      "actual_source_date_kind": "native_midpoint",
+      "axes": [
+        {
+          "actual_bounds_m": [
+            [
+              0.006151274777948856,
+              0.006278323009610176
+            ],
+            [
+              0.006379877217113972,
+              0.006437181960791349
+            ],
+            [
+              0.006069247145205736,
+              0.006407419219613075
+            ]
+          ],
+          "original_face_id": 3533,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            3758,
+            3759,
+            3773,
+            3772
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.006046946160495281,
+              0.006181326694786549
+            ],
+            [
+              0.006381539162248373,
+              0.006469753570854664
+            ],
+            [
+              0.0060577355325222015,
+              0.006366824731230736
+            ]
+          ],
+          "original_face_id": 3534,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            3759,
+            3760,
+            3774,
+            3773
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005957277026027441,
+              0.006081738043576479
+            ],
+            [
+              0.006426806561648846,
+              0.0065435185097157955
+            ],
+            [
+              0.006055891513824463,
+              0.006343711167573929
+            ]
+          ],
+          "original_face_id": 3535,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            3760,
+            3761,
+            3775,
+            3774
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005900023505091667,
+              0.00599926570430398
+            ],
+            [
+              0.006506689824163914,
+              0.006638507358729839
+            ],
+            [
+              0.006055891513824463,
+              0.006363835651427507
+            ]
+          ],
+          "original_face_id": 3536,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            3761,
+            3762,
+            3776,
+            3775
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005886564962565899,
+              0.005950247403234243
+            ],
+            [
+              0.006605392787605524,
+              0.00673589576035738
+            ],
+            [
+              0.006064085755497217,
+              0.0064031099900603294
+            ]
+          ],
+          "original_face_id": 3537,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            3762,
+            3763,
+            3777,
+            3776
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.006074695847928524,
+              0.00638043787330389
+            ],
+            [
+              0.006132800132036209,
+              0.006452830508351326
+            ],
+            [
+              0.0048261662013828754,
+              0.006340931169688702
+            ]
+          ],
+          "original_face_id": 3718,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            500934,
+            500935,
+            3746,
+            3745
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005944377742707729,
+              0.00617072731256485
+            ],
+            [
+              0.006342804525047541,
+              0.006549561396241188
+            ],
+            [
+              0.0048261662013828754,
+              0.006300971377640963
+            ]
+          ],
+          "original_face_id": 3719,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            500935,
+            500936,
+            3747,
+            3746
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005726615432649851,
+              0.005978003144264221
+            ],
+            [
+              0.006537397857755423,
+              0.006753109395503998
+            ],
+            [
+              0.00482664629817009,
+              0.006343048065900803
+            ]
+          ],
+          "original_face_id": 3720,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            500936,
+            500937,
+            3748,
+            3747
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.0061718616634607315,
+              0.006421093828976154
+            ],
+            [
+              0.006103865802288055,
+              0.006387745030224323
+            ],
+            [
+              0.004852220416069031,
+              0.006415065377950668
+            ]
+          ],
+          "original_face_id": 3731,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              2,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            500947,
+            500934,
+            3745,
+            3744
+          ],
+          "original_vertex_owners": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005473511293530464,
+              0.005482916720211506
+            ],
+            [
+              -0.006887540686875582,
+              -0.006876001600176096
+            ],
+            [
+              0.003853463800624013,
+              0.0047356849536299706
+            ]
+          ],
+          "original_face_id": 4663,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4711,
+            4712,
+            4726,
+            4725
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005477959755808115,
+              0.00548928789794445
+            ],
+            [
+              -0.006880462169647217,
+              -0.006869945675134659
+            ],
+            [
+              0.003853463800624013,
+              0.004735663067549467
+            ]
+          ],
+          "original_face_id": 4664,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4712,
+            4713,
+            4727,
+            4726
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005479128565639257,
+              0.005488108843564987
+            ],
+            [
+              -0.006890836171805859,
+              -0.006880462169647217
+            ],
+            [
+              0.002928472124040127,
+              0.003853484056890011
+            ]
+          ],
+          "original_face_id": 4677,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4725,
+            4726,
+            4740,
+            4739
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005482916720211506,
+              0.005493395961821079
+            ],
+            [
+              -0.006884926930069923,
+              -0.006875257473438978
+            ],
+            [
+              0.002928472124040127,
+              0.0038534707855433226
+            ]
+          ],
+          "original_face_id": 4678,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4726,
+            4727,
+            4741,
+            4740
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.00548928789794445,
+              0.0054998090490698814
+            ],
+            [
+              -0.006880607455968857,
+              -0.006872959900647402
+            ],
+            [
+              0.0029284802731126547,
+              0.0038535031490027905
+            ]
+          ],
+          "original_face_id": 4679,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4727,
+            4728,
+            4742,
+            4741
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005510958377271891,
+              0.0055138044990599155
+            ],
+            [
+              -0.0068925051018595695,
+              -0.006883257068693638
+            ],
+            [
+              0.0020274496637284756,
+              0.002928651636466384
+            ]
+          ],
+          "original_face_id": 4682,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4730,
+            4731,
+            4745,
+            4744
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005492076743394136,
+              0.005501823499798775
+            ],
+            [
+              -0.006907186470925808,
+              -0.006906239781528711
+            ],
+            [
+              0.0020274498965591192,
+              0.002928663045167923
+            ]
+          ],
+          "original_face_id": 4687,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4735,
+            4736,
+            4750,
+            4749
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005487195216119289,
+              0.005496807396411896
+            ],
+            [
+              -0.0069063869304955006,
+              -0.006902663968503475
+            ],
+            [
+              0.0020274065900593996,
+              0.002928618574514985
+            ]
+          ],
+          "original_face_id": 4688,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4736,
+            4737,
+            4751,
+            4750
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005484666675329208,
+              0.0054928818717598915
+            ],
+            [
+              -0.006903487257659435,
+              -0.006897166837006807
+            ],
+            [
+              0.0020273677073419094,
+              0.002928568050265312
+            ]
+          ],
+          "original_face_id": 4689,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4737,
+            4738,
+            4752,
+            4751
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005484666675329208,
+              0.0054910434409976006
+            ],
+            [
+              -0.006899061147123575,
+              -0.006890836171805859
+            ],
+            [
+              0.0020273406989872456,
+              0.0029285207856446505
+            ]
+          ],
+          "original_face_id": 4690,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4738,
+            4739,
+            4753,
+            4752
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005484993569552898,
+              0.0054934946820139885
+            ],
+            [
+              -0.006893985904753208,
+              -0.006884926930069923
+            ],
+            [
+              0.0020273311529308558,
+              0.0029284865595400333
+            ]
+          ],
+          "original_face_id": 4691,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4739,
+            4740,
+            4754,
+            4753
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005493395961821079,
+              0.005502806045114994
+            ],
+            [
+              -0.006885837763547897,
+              -0.00687873549759388
+            ],
+            [
+              0.0020273406989872456,
+              0.0029285093769431114
+            ]
+          ],
+          "original_face_id": 4693,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4741,
+            4742,
+            4756,
+            4755
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.0054998090490698814,
+              0.005507822148501873
+            ],
+            [
+              -0.006885179318487644,
+              -0.00687873549759388
+            ],
+            [
+              0.0020273674745112658,
+              0.0029285538475960493
+            ]
+          ],
+          "original_face_id": 4694,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4742,
+            4743,
+            4757,
+            4756
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005506076849997044,
+              0.005511747673153877
+            ],
+            [
+              -0.006888079456984997,
+              -0.006879681721329689
+            ],
+            [
+              0.002027406357228756,
+              0.002928604371845722
+            ]
+          ],
+          "original_face_id": 4695,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4743,
+            4730,
+            4744,
+            4757
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005511747673153877,
+              0.0055142915807664394
+            ],
+            [
+              -0.0068959398195147514,
+              -0.006888079456984997
+            ],
+            [
+              0.0012168019311502576,
+              0.0020274885464459658
+            ]
+          ],
+          "original_face_id": 4696,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4744,
+            4745,
+            4759,
+            4758
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.0055135865695774555,
+              0.0055142915807664394
+            ],
+            [
+              -0.006899772211909294,
+              -0.0068925051018595695
+            ],
+            [
+              0.0012168347602710128,
+              0.0020275155548006296
+            ]
+          ],
+          "original_face_id": 4697,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4745,
+            4746,
+            4760,
+            4759
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005511135794222355,
+              0.005514158867299557
+            ],
+            [
+              -0.006903321482241154,
+              -0.006897580344229937
+            ],
+            [
+              0.0012168565299361944,
+              0.002027525333687663
+            ]
+          ],
+          "original_face_id": 4698,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4746,
+            4747,
+            4761,
+            4760
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005506937392055988,
+              0.0055123427882790565
+            ],
+            [
+              -0.006905884947627783,
+              -0.0069022998213768005
+            ],
+            [
+              0.001216852106153965,
+              0.002027525333687663
+            ]
+          ],
+          "original_face_id": 4699,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4747,
+            4748,
+            4762,
+            4761
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005501823499798775,
+              0.005509203299880028
+            ],
+            [
+              -0.006907186470925808,
+              -0.006905727554112673
+            ],
+            [
+              0.0012168269604444504,
+              0.0020275157876312733
+            ]
+          ],
+          "original_face_id": 4700,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4748,
+            4749,
+            4763,
+            4762
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.005496807396411896,
+              0.0055053625255823135
+            ],
+            [
+              -0.006907186470925808,
+              -0.006906320806592703
+            ],
+            [
+              0.001216792268678546,
+              0.0020274887792766094
+            ]
+          ],
+          "original_face_id": 4701,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4749,
+            4750,
+            4764,
+            4763
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.0052916123531758785,
+              0.00589363556355238
+            ],
+            [
+              -0.007052380591630936,
+              -0.006548158824443817
+            ],
+            [
+              -0.0008051108452491462,
+              0.0028973871376365423
+            ]
+          ],
+          "original_face_id": 4772,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            120,
+            501063,
+            501062
+          ],
+          "original_vertex_owners": [
+            0,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.0052916123531758785,
+              0.00589363556355238
+            ],
+            [
+              -0.007052380591630936,
+              -0.006548158824443817
+            ],
+            [
+              0.0028973068110644817,
+              0.004970714449882507
+            ]
+          ],
+          "original_face_id": 4799,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            501062,
+            501063,
+            501077,
+            501076
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "candidate_old_face_ids_mapped_back": [
+        3533,
+        3534,
+        3535,
+        3536,
+        3537,
+        3718,
+        3719,
+        3720,
+        3731,
+        4663,
+        4664,
+        4677,
+        4678,
+        4679,
+        4682,
+        4687,
+        4688,
+        4689,
+        4690,
+        4691,
+        4693,
+        4694,
+        4695,
+        4696,
+        4697,
+        4698,
+        4699,
+        4700,
+        4701,
+        4772,
+        4799
+      ],
+      "direct_new_affected_strict_face_ids": [],
+      "raw_direct_R7_local_strict": {
+        "above_grade_face_ids": [
+          3533,
+          3534,
+          3535,
+          3536,
+          3537,
+          3718,
+          3719,
+          3720,
+          3731,
+          4659,
+          4660,
+          4673,
+          4674,
+          4675,
+          4678,
+          4683,
+          4684,
+          4685,
+          4686,
+          4687,
+          4689,
+          4690,
+          4691,
+          4692,
+          4693,
+          4694,
+          4695,
+          4696,
+          4697,
+          4768,
+          4795
+        ],
+        "candidates": 27871,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 51,
+        "strict_nonadjacent_cross_pairs": 51
+      },
+      "raw_untouched_original_R6_local_strict": {
+        "above_grade_face_ids": [
+          3533,
+          3534,
+          3535,
+          3536,
+          3537,
+          3718,
+          3719,
+          3720,
+          3731,
+          4663,
+          4664,
+          4677,
+          4678,
+          4679,
+          4682,
+          4687,
+          4688,
+          4689,
+          4690,
+          4691,
+          4693,
+          4694,
+          4695,
+          4696,
+          4697,
+          4698,
+          4699,
+          4700,
+          4701,
+          4772,
+          4799
+        ],
+        "candidates": 20529,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 51,
+        "strict_nonadjacent_cross_pairs": 51
+      },
+      "same_old_face_id_set": true
+    },
+    {
+      "actual_old_key_sha256": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "actual_original_age": 0.18,
+      "actual_source_date_kind": "saved",
+      "axes": [
+        {
+          "actual_bounds_m": [
+            [
+              0.02391992323100567,
+              0.028315307572484016
+            ],
+            [
+              -0.01637539081275463,
+              -0.011625442653894424
+            ],
+            [
+              0.0025766966864466667,
+              0.011046591214835644
+            ]
+          ],
+          "original_face_id": 3508,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              1,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            500917,
+            500918,
+            3561,
+            3560
+          ],
+          "original_vertex_owners": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.024099105969071388,
+              0.028962640091776848
+            ],
+            [
+              -0.01637539081275463,
+              -0.011768319644033909
+            ],
+            [
+              -0.001395978033542633,
+              0.005409987177699804
+            ]
+          ],
+          "original_face_id": 3509,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              1,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            500918,
+            500919,
+            3562,
+            3561
+          ],
+          "original_vertex_owners": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.026150664314627647,
+              0.029297590255737305
+            ],
+            [
+              -0.01933933235704899,
+              -0.015053953044116497
+            ],
+            [
+              0.002925667678937316,
+              0.007776849903166294
+            ]
+          ],
+          "original_face_id": 4598,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4646,
+            4647,
+            4661,
+            4660
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.02688591368496418,
+              0.029297590255737305
+            ],
+            [
+              -0.019392725080251694,
+              -0.015053953044116497
+            ],
+            [
+              -0.0007653308566659689,
+              0.0033909061457961798
+            ]
+          ],
+          "original_face_id": 4611,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4659,
+            4646,
+            4660,
+            4673
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.022001784294843674,
+              0.027432968840003014
+            ],
+            [
+              -0.01621553674340248,
+              -0.013437889516353607
+            ],
+            [
+              -0.0019703691359609365,
+              0.0033909061457961798
+            ]
+          ],
+          "original_face_id": 4815,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            501078,
+            501079,
+            4646,
+            4659
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.021758701652288437,
+              0.027432968840003014
+            ],
+            [
+              -0.015336403623223305,
+              -0.013437889516353607
+            ],
+            [
+              0.001608209335245192,
+              0.007776849903166294
+            ]
+          ],
+          "original_face_id": 4816,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            501079,
+            501080,
+            4647,
+            4646
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "candidate_old_face_ids_mapped_back": [
+        3508,
+        3509,
+        4598,
+        4611,
+        4815,
+        4816
+      ],
+      "direct_new_affected_strict_face_ids": [],
+      "raw_direct_R7_local_strict": {
+        "above_grade_face_ids": [
+          3508,
+          3509,
+          4594,
+          4607,
+          4811,
+          4812
+        ],
+        "candidates": 12417,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 8,
+        "strict_nonadjacent_cross_pairs": 8
+      },
+      "raw_untouched_original_R6_local_strict": {
+        "above_grade_face_ids": [
+          3508,
+          3509,
+          4598,
+          4611,
+          4815,
+          4816
+        ],
+        "candidates": 5139,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 8,
+        "strict_nonadjacent_cross_pairs": 8
+      },
+      "same_old_face_id_set": true
+    },
+    {
+      "actual_old_key_sha256": "ae57ad72a4addb32563c7e80b9f49fad5ac74d3649d5f3ffc02986362d173a7d",
+      "actual_original_age": 0.208,
+      "actual_source_date_kind": "native_midpoint",
+      "axes": [
+        {
+          "actual_bounds_m": [
+            [
+              0.03078439086675644,
+              0.036443497985601425
+            ],
+            [
+              -0.020954784005880356,
+              -0.01490012090653181
+            ],
+            [
+              0.0027589737437665462,
+              0.01261901669204235
+            ]
+          ],
+          "original_face_id": 3508,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              1,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            500917,
+            500918,
+            3561,
+            3560
+          ],
+          "original_vertex_owners": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.03102852776646614,
+              0.03727412596344948
+            ],
+            [
+              -0.020954784005880356,
+              -0.015112010762095451
+            ],
+            [
+              -0.0020496146753430367,
+              0.005978795699775219
+            ]
+          ],
+          "original_face_id": 3509,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              1,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            500918,
+            500919,
+            3562,
+            3561
+          ],
+          "original_vertex_owners": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.03457263857126236,
+              0.03919963538646698
+            ],
+            [
+              -0.026770245283842087,
+              -0.020604997873306274
+            ],
+            [
+              0.0018690222641453147,
+              0.008409012109041214
+            ]
+          ],
+          "original_face_id": 4598,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4646,
+            4647,
+            4661,
+            4660
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.03555566444993019,
+              0.03919963538646698
+            ],
+            [
+              -0.026953628286719322,
+              -0.020604997873306274
+            ],
+            [
+              -0.0023239098954945803,
+              0.0031089207623153925
+            ]
+          ],
+          "original_face_id": 4611,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            4659,
+            4646,
+            4660,
+            4673
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.028974076732993126,
+              0.03622230887413025
+            ],
+            [
+              -0.022098608314990997,
+              -0.01807199791073799
+            ],
+            [
+              -0.002873688703402877,
+              0.0031089207623153925
+            ]
+          ],
+          "original_face_id": 4815,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            501078,
+            501079,
+            4646,
+            4659
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "actual_bounds_m": [
+            [
+              0.02862125262618065,
+              0.03622230887413025
+            ],
+            [
+              -0.02094079926609993,
+              -0.01807199791073799
+            ],
+            [
+              0.0014732514973729849,
+              0.008467750623822212
+            ]
+          ],
+          "original_face_id": 4816,
+          "original_material_role": 0,
+          "original_owner_axis_order": [
+            [
+              7,
+              -1
+            ]
+          ],
+          "original_vertex_ids": [
+            501079,
+            501080,
+            4647,
+            4646
+          ],
+          "original_vertex_owners": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "original_vertex_part_ring_0_collar_1": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "candidate_old_face_ids_mapped_back": [
+        3508,
+        3509,
+        4598,
+        4611,
+        4815,
+        4816
+      ],
+      "direct_new_affected_strict_face_ids": [],
+      "raw_direct_R7_local_strict": {
+        "above_grade_face_ids": [
+          3508,
+          3509,
+          4594,
+          4607,
+          4811,
+          4812
+        ],
+        "candidates": 12567,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 10,
+        "strict_nonadjacent_cross_pairs": 10
+      },
+      "raw_untouched_original_R6_local_strict": {
+        "above_grade_face_ids": [
+          3508,
+          3509,
+          4598,
+          4611,
+          4815,
+          4816
+        ],
+        "candidates": 5289,
+        "local_triangles": 4240,
+        "strict_above_grade_cross_pairs": 10,
+        "strict_nonadjacent_cross_pairs": 10
+      },
+      "same_old_face_id_set": true
+    }
+  ],
+  "actual_original_R6_native": {
+    "actual_exact_key_sha256s": [
+      "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca"
+    ],
+    "block_header_counts": 34601,
+    "native_frames_decoded": 93,
+    "requested_keys": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+    "source_compressed_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+    "total_native_frames": 293
+  },
+  "scope": "Exact original untouched native R6 same source local root/trunk strict gate at actual held new source age dates. No adjusted gate or source/native launch.",
+  "species": "ginkgo"
+}

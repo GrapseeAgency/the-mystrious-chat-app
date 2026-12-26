@@ -1,0 +1,119 @@
+{
+  "actual_365_real_year_source_frames": true,
+  "actual_actual_future_native_wind_measure_at_release_required": true,
+  "actual_all256_distinct_existing_prototype_new_leaf_flight_source_plans": true,
+  "actual_all_flight_prototype_vertex_clearances_ge_1mm": true,
+  "actual_all_new_leaves_detached_by_winter": true,
+  "actual_all_new_woody_surface_triangle_growth_witnesses": 1845440,
+  "actual_max_source_petiole_transform_attachment_error_m": 4.440892098500626e-16,
+  "actual_min_new_shoot_pair_physical_clearance_m": 0.003399236845142863,
+  "actual_min_new_triangle_area_all_source_frames_m2": 6.0154184858153136e-12,
+  "actual_min_new_wood_arc_when_leaf_visibly_opens_m": 0.0036737198291926674,
+  "actual_native_or_visual_acceptance": false,
+  "actual_new_annual_wood_monotonic_arclength_level_tolerance_m": 2e-07,
+  "actual_new_shoot_pair_clearance_tests": 1275,
+  "actual_selected_annual_source_census": [
+    {
+      "actual_attached_source_new_leaves": 0,
+      "actual_living_new_annual_wood_shoots": 0,
+      "actual_new_leaf_release_count_this_frame": 0,
+      "actual_total_new_wood_source_arclength_m": 9.688971831163213e-06,
+      "frame": 721
+    },
+    {
+      "actual_attached_source_new_leaves": 0,
+      "actual_living_new_annual_wood_shoots": 43,
+      "actual_new_leaf_release_count_this_frame": 0,
+      "actual_total_new_wood_source_arclength_m": 0.00919453371729111,
+      "frame": 750
+    },
+    {
+      "actual_attached_source_new_leaves": 110,
+      "actual_living_new_annual_wood_shoots": 64,
+      "actual_new_leaf_release_count_this_frame": 0,
+      "actual_total_new_wood_source_arclength_m": 0.5670031196500404,
+      "frame": 770
+    },
+    {
+      "actual_attached_source_new_leaves": 256,
+      "actual_living_new_annual_wood_shoots": 64,
+      "actual_new_leaf_release_count_this_frame": 0,
+      "actual_total_new_wood_source_arclength_m": 2.2374932000195598,
+      "frame": 810
+    },
+    {
+      "actual_attached_source_new_leaves": 256,
+      "actual_living_new_annual_wood_shoots": 64,
+      "actual_new_leaf_release_count_this_frame": 0,
+      "actual_total_new_wood_source_arclength_m": 2.240790469395356,
+      "frame": 845
+    },
+    {
+      "actual_attached_source_new_leaves": 256,
+      "actual_living_new_annual_wood_shoots": 64,
+      "actual_new_leaf_release_count_this_frame": 0,
+      "actual_total_new_wood_source_arclength_m": 2.240790469395356,
+      "frame": 880
+    },
+    {
+      "actual_attached_source_new_leaves": 256,
+      "actual_living_new_annual_wood_shoots": 64,
+      "actual_new_leaf_release_count_this_frame": 0,
+      "actual_total_new_wood_source_arclength_m": 2.240790469395356,
+      "frame": 930
+    },
+    {
+      "actual_attached_source_new_leaves": 246,
+      "actual_living_new_annual_wood_shoots": 64,
+      "actual_new_leaf_release_count_this_frame": 10,
+      "actual_total_new_wood_source_arclength_m": 2.240790469395356,
+      "frame": 940
+    },
+    {
+      "actual_attached_source_new_leaves": 181,
+      "actual_living_new_annual_wood_shoots": 64,
+      "actual_new_leaf_release_count_this_frame": 8,
+      "actual_total_new_wood_source_arclength_m": 2.240790469395356,
+      "frame": 950
+    },
+    {
+      "actual_attached_source_new_leaves": 44,
+      "actual_living_new_annual_wood_shoots": 64,
+      "actual_new_leaf_release_count_this_frame": 6,
+      "actual_total_new_wood_source_arclength_m": 2.240790469395356,
+      "frame": 970
+    },
+    {
+      "actual_attached_source_new_leaves": 0,
+      "actual_living_new_annual_wood_shoots": 64,
+      "actual_new_leaf_release_count_this_frame": 0,
+      "actual_total_new_wood_source_arclength_m": 2.240790469395356,
+      "frame": 980
+    },
+    {
+      "actual_attached_source_new_leaves": 0,
+      "actual_living_new_annual_wood_shoots": 64,
+      "actual_new_leaf_release_count_this_frame": 0,
+      "actual_total_new_wood_source_arclength_m": 2.240790469395356,
+      "frame": 1040
+    },
+    {
+      "actual_attached_source_new_leaves": 0,
+      "actual_living_new_annual_wood_shoots": 64,
+      "actual_new_leaf_release_count_this_frame": 0,
+      "actual_total_new_wood_source_arclength_m": 2.240790469395356,
+      "frame": 1085
+    }
+  ],
+  "actual_source_all_256_leaf_physical_petiole_root_pose_witnesses": 46217,
+  "actual_source_terrain_stored_position_sha256": "49c43a3c17a0a20581534e1e06aceaba36c7ceaf13e23d56494e8e60970e9f33",
+  "actual_source_terrain_topology_sha256": "f4c422444abffcae857422f75a7a5f08b6faa0cc693f57869d62e7cbeb1ee6f6",
+  "actual_true_new_wood_all64_shoots_persist_to_winter": true,
+  "local_source_fall_plan": {
+    "bytes": 3196827,
+    "name": "actual-prototype-grounded-new-leaf-flight-source.json",
+    "sha256": "f91153cf133938a319b0e250871b5b0ef3ebc9add32d48081df4c37e745053a2"
+  },
+  "scope": "Actual source V16.4 true vegetative annual wood growth over all365 adult source dates, physical old actual leaf prototype attached via exact new ring vertex and explicit terrain-contact planned detached paths. Actual native wind release and optics still required.",
+  "source_V16_4_geometry_proof_sha256": "47777d49934b665f350a7bb6eacf53f9b7a3c3038ca5fd5df91cc2fa576ea7ce"
+}

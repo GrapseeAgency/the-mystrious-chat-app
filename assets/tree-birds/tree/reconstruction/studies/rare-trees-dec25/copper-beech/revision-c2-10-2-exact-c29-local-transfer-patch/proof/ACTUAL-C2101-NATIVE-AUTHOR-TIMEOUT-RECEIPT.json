@@ -1,0 +1,29 @@
+{
+  "actualASRssCapBytes": 2684354560,
+  "actualActualExitCode": 124,
+  "actualCause": "Original full source rebuild spent 228.546 seconds generating exact old wood poses; bounded author ended before detached field/graph construction. This does not establish a deterministic geometry defect or donor failure. A distinct composable local author opens independently accepted exact C2.9 source instead of rebuilding its unmodified contents. No original rerun/cap change.",
+  "actualExecutionClosureSHA256": "3ab6417f12f1f121b9497474212ca1ce1fdbac30c0e92837d096d28bb7c07b33",
+  "actualLastTwoNativeSourceStageReceipts": [
+    {
+      "elapsedSeconds": 151.649,
+      "poseCount": 23,
+      "stage": "exact_root_state_deck_ready"
+    },
+    {
+      "elapsedSeconds": 228.546,
+      "poseCount": 23,
+      "stage": "exact_wood_pose_deck_ready"
+    }
+  ],
+  "actualNativeBinarySHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "actualNetworkMandatoryChildSeccomp": "mandatory child unprivileged seccomp; no fallback",
+  "actualOriginalFileCapBytes": 134217728,
+  "actualOriginalWallCapSeconds": 260,
+  "actualPrivateGuardLogBytes": 1461,
+  "actualPrivateGuardLogSHA256": "039d65417a51a64eb5996daabdb36bbff5780e53990915695416f8b01e0f47f3",
+  "actualSourceManifestSHA256": "0300ca9bb6b4071222cae3a71c49b6f194ac276a028e3f987f810857020390b0",
+  "actualSourceSceneOutputExists": false,
+  "actualWallSeconds": 260.082,
+  "kind": "Actual prior C2.10.1 native author hit original bounded timeout, no source output; exact private log retained in prior immutable scope",
+  "nativeRerunStarted": false
+}

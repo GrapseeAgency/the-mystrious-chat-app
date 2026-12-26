@@ -1,0 +1,70 @@
+{
+  "actual_40_original_flower_sites_and_398_existing_samara_flights_not_used_or_moved": true,
+  "actual_annual_new_shoot_local_length_m": [
+    0.023,
+    0.04605125246059806
+  ],
+  "actual_distinct_new_leaf_real_prototype_physical_chord_m": [
+    0.04400596057427154,
+    0.06499880791594931
+  ],
+  "actual_earlier_dormant_original_surface_area_15_pose_witnesses": 960,
+  "actual_excluded_source_old_degenerate_host_triangles": 7,
+  "actual_first_dormant_coarse_to_fine_zipper_midpoint_factor": 1.0,
+  "actual_global_old_dormant_source_patch_area_max_residual_m2": 2.0709357391363127e-19,
+  "actual_later_dormant_six_ring_convex_midpoint_radial_factor": 1.025,
+  "actual_local_annual_welded_source_quads_replaced": 64,
+  "actual_max_original_host_quad_plane_dev_m": 5.134126810528915e-07,
+  "actual_min_existing_flower_support_clearance_m": 0.03027835701884878,
+  "actual_min_new_growth_stage_face_area_m2": 6.908487717297075e-12,
+  "actual_min_new_twig_other_old_wood_clearance_m": 0.005502480575749607,
+  "actual_native_or_artist_acceptance": false,
+  "actual_new_opposite_real_leaf_count": 256,
+  "actual_new_terminal_winter_bud_count": 128,
+  "actual_new_true_short_annual_wood_year_phase_groups": {
+    "0": 9,
+    "1": 4,
+    "2": 4,
+    "3": 6,
+    "4": 6,
+    "5": 2,
+    "6": 7,
+    "7": 5,
+    "8": 9,
+    "9": 6,
+    "10": 6
+  },
+  "actual_new_woody_growth_native_groups_at_most_11": true,
+  "actual_old_all_53505_original_vertices_unchanged": true,
+  "actual_old_all_existing_leaf_support_faces_untouched": true,
+  "actual_old_source_all_food_and_organ_actor_clocks_preserved": true,
+  "actual_original_wood_surface_closed_winding_full": true,
+  "actual_real_new_annual_shoot_count": 64,
+  "actual_selected_real_source_sterile_bud_axes": 57,
+  "actual_source_native_leaf_flight_and_ground_requires_actual_world_release_sample": true,
+  "actual_source_new_topology_faces": 52531,
+  "actual_source_new_topology_vertices": 56001,
+  "actual_true_inner_socket_centroid_used_for_all_annual_branch_growth_ring_centers": true,
+  "local_exact_source_cache": [
+    {
+      "bytes": 2274222,
+      "name": "annual-shoot-grafts-and-seats.json",
+      "sha256": "595ec7c31d3bd6b99daf31a65dc1f6db208b75916cf99f1b42ba575d9d004b30"
+    },
+    {
+      "bytes": 449280,
+      "name": "annual-shoot-dormant-added-15-source-poses.f32",
+      "sha256": "d26df0c3495f0f11ebe4fef8a9403fb2dad3f5555c8329eebe97448988d91678"
+    },
+    {
+      "bytes": 29952,
+      "name": "annual-shoot-new-full-mature-offsets.f32",
+      "sha256": "f88b4b3cc071c87ef7925ae10c2909b3e1fc0351af201b2385878ae0a8b092ac"
+    }
+  ],
+  "scope": "Distinct true adult-year Maple vegetative wood and opposite leaves from actual sterile original V12 terminal bud sites. Full original pre-existing vertex IDs preserved, physically welded parent socket patch dormant exactly prior triangle all earlier actual source poses, no native optics/resource acceptance. Actual native old quad triangulation/leaf/root/wind verification remains required.",
+  "source_exact_V12_source_bud_flower_flight_sites_sha256": "b0c1edaf4ef57e063c6817ee086b6093b8ea81c0c99b0b9e3b5796d00b61b1a8",
+  "source_exact_V15_merge_proof_sha256": "a856456324e693de777035444f0a1a3c8ddc03b0ed9fad24839f022e95fd4bdb",
+  "source_exact_V15_merged_wood_sha256": "f0d8461bda7a45198c55a0e486c380fe08e254259a0bc506ab63d1a56cbd3e84",
+  "source_exact_native_existing_leaf_prototype_position_sha256": "bc5a76f7544e9e47364a93011a05dc865408775a7ef6b740a8aa60b260cefee4"
+}
