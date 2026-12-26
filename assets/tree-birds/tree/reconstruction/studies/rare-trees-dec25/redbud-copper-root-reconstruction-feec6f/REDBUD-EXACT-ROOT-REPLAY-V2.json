@@ -1,0 +1,1229 @@
+{
+  "base_file_count": 33,
+  "base_manifest_sha256": "3a22dcce626c0221b24fc1363b8af7b19b244a16fa43c291f0a5d0947f15c8e4",
+  "dates": [
+    1,
+    9,
+    18,
+    28,
+    37,
+    38,
+    48,
+    58,
+    70,
+    82,
+    90,
+    106,
+    119,
+    125,
+    132,
+    135,
+    143,
+    152,
+    161,
+    173,
+    183,
+    192,
+    193,
+    205,
+    216,
+    225,
+    226,
+    233,
+    240,
+    248,
+    254,
+    263,
+    270,
+    275,
+    282
+  ],
+  "exact_real_source_terrain_sha256": "543f0799fe2ef141b49f39a1a0871ebe2848c7b387d5f40b8c224189a7d9849b",
+  "git_commit": "feec6fed69040ee585a6f072eb1e638821e55fb1",
+  "kind": "pure exact source replay from immutable GitHub paths after local reset; not a historical native asset or a scene/visual claim",
+  "later_unpublished_source_restored": false,
+  "mature_bark_field_sha256": "94901c0f7de5347e8a3e0c6bf1d5ea8359e552fe42dd473e0cbbf87540fb21c5",
+  "native_scene_exact_bytes_recovered": false,
+  "native_started": false,
+  "numpy_version": "1.24.3",
+  "original_organ_owner_and_season_clock_source_unchanged": true,
+  "original_topology_unchanged": true,
+  "outside_exact": 99246,
+  "polygons": 93591,
+  "record": [
+    {
+      "after": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16",
+      "before": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16",
+      "changed": 0,
+      "frame": 1,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforeLocalRootGrowth": true
+      },
+      "weight": 0.0
+    },
+    {
+      "after": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488",
+      "before": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488",
+      "changed": 0,
+      "frame": 9,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforeLocalRootGrowth": true
+      },
+      "weight": 0.0
+    },
+    {
+      "after": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610",
+      "before": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610",
+      "changed": 0,
+      "frame": 18,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforeLocalRootGrowth": true
+      },
+      "weight": 0.0
+    },
+    {
+      "after": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4",
+      "before": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4",
+      "changed": 0,
+      "frame": 28,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforeLocalRootGrowth": true
+      },
+      "weight": 0.0
+    },
+    {
+      "after": "ed8e4d43faa663d90765a8a36a81a908f1c400c16e4f820aeced794d3b12cc86",
+      "before": "ed8e4d43faa663d90765a8a36a81a908f1c400c16e4f820aeced794d3b12cc86",
+      "changed": 0,
+      "frame": 37,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforeLocalRootGrowth": true
+      },
+      "weight": 0.0
+    },
+    {
+      "after": "d94650b7a69b3e3a1cddd3cddee8f72773a567ef8989ddc96a683812e2d64068",
+      "before": "d94650b7a69b3e3a1cddd3cddee8f72773a567ef8989ddc96a683812e2d64068",
+      "changed": 0,
+      "frame": 38,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforeLocalRootGrowth": true
+      },
+      "weight": 0.0
+    },
+    {
+      "after": "6b430bd10f6dbc21cd6ec7c449d2d3bd659ba099b6b0d6978b3192d103b2a533",
+      "before": "6b430bd10f6dbc21cd6ec7c449d2d3bd659ba099b6b0d6978b3192d103b2a533",
+      "changed": 0,
+      "frame": 48,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforeLocalRootGrowth": true
+      },
+      "weight": 0.0
+    },
+    {
+      "after": "97976eea6399d18648e624087f1346e7634fb435c592ad366a4384a25d3954df",
+      "before": "97976eea6399d18648e624087f1346e7634fb435c592ad366a4384a25d3954df",
+      "changed": 0,
+      "frame": 58,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.005950978899614716,
+        "actualOriginalPhysicalRootHalfM": 0.011101495389224603,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.0021993410276553204
+    },
+    {
+      "after": "15589e234c4ee1a40fa2688ded4c0d97ca3a4f147226b976098c0d490ee6b65a",
+      "before": "15589e234c4ee1a40fa2688ded4c0d97ca3a4f147226b976098c0d490ee6b65a",
+      "changed": 0,
+      "frame": 70,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.008283281070185014,
+        "actualOriginalPhysicalRootHalfM": 0.013888526462810118,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.04337291742421194
+    },
+    {
+      "after": "df2d733837100c4dc805077b3cdc3488c6664746c969defe30a2e93996545cea",
+      "before": "df2d733837100c4dc805077b3cdc3488c6664746c969defe30a2e93996545cea",
+      "changed": 0,
+      "frame": 82,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.010811061335719272,
+        "actualOriginalPhysicalRootHalfM": 0.01701856181212843,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.13264592736679792
+    },
+    {
+      "after": "f08356e8c249bf5ec84a8b106e9f9283103bb8f68b72d66eb59157bc99f3f333",
+      "before": "f08356e8c249bf5ec84a8b106e9f9283103bb8f68b72d66eb59157bc99f3f333",
+      "changed": 0,
+      "frame": 90,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.012569303484735467,
+        "actualOriginalPhysicalRootHalfM": 0.019268631053022296,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.22121803723386288
+    },
+    {
+      "after": "59f7ce28d9f76c27623596e6548e9fcc3ca9b15780f9c949ef665fe9a1f12b99",
+      "before": "59f7ce28d9f76c27623596e6548e9fcc3ca9b15780f9c949ef665fe9a1f12b99",
+      "changed": 0,
+      "frame": 106,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.0165438143318209,
+        "actualOriginalPhysicalRootHalfM": 0.023683102097146375,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.43334572682074135
+    },
+    {
+      "after": "e245acaf0d010d22d88686b75b1f6f85879f6b0dd4a1fea6c6945055bdbd8143",
+      "before": "e245acaf0d010d22d88686b75b1f6f85879f6b0dd4a1fea6c6945055bdbd8143",
+      "changed": 0,
+      "frame": 119,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.020198707755101013,
+        "actualOriginalPhysicalRootHalfM": 0.02714939809304466,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.610845753465069
+    },
+    {
+      "after": "0de0fb3d5d10202e5d6d1ce32273cf645c8e7070a16a1697fd9f1e1786db5572",
+      "before": "0de0fb3d5d10202e5d6d1ce32273cf645c8e7070a16a1697fd9f1e1786db5572",
+      "changed": 0,
+      "frame": 125,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.022006595554512454,
+        "actualOriginalPhysicalRootHalfM": 0.028711205182436354,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.6872501942767283
+    },
+    {
+      "after": "586c0c4aab5dd22810936586245ef39645acaeaf3be8bdb802e99a185ab48be4",
+      "before": "586c0c4aab5dd22810936586245ef39645acaeaf3be8bdb802e99a185ab48be4",
+      "changed": 0,
+      "frame": 132,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.024207344887067342,
+        "actualOriginalPhysicalRootHalfM": 0.030499504228480863,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.768837832179839
+    },
+    {
+      "after": "b48406dbbaf6b09d50f117d283f9a7c6947a62da612cb926b75da9f866a397f3",
+      "before": "b48406dbbaf6b09d50f117d283f9a7c6947a62da612cb926b75da9f866a397f3",
+      "changed": 0,
+      "frame": 135,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.025202004387486723,
+        "actualOriginalPhysicalRootHalfM": 0.03125254208226127,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.8007746064656563
+    },
+    {
+      "after": "06db78a68dac677cc788e398e176f0daf9e575bae6efc6f9e511048805eebde0",
+      "before": "06db78a68dac677cc788e398e176f0daf9e575bae6efc6f9e511048805eebde0",
+      "changed": 0,
+      "frame": 143,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.028126841170395073,
+        "actualOriginalPhysicalRootHalfM": 0.03321117673583806,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.8755241852471035
+    },
+    {
+      "after": "029c294104429ef94c6d31af988f3e32a63d39f6176a9593e7ebaf31a6e9d3d5",
+      "before": "029c294104429ef94c6d31af988f3e32a63d39f6176a9593e7ebaf31a6e9d3d5",
+      "changed": 0,
+      "frame": 152,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.03179009777401071,
+        "actualOriginalPhysicalRootHalfM": 0.0353193277890289,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.9395959834821623
+    },
+    {
+      "after": "f9584d2d7c7bfac7e128494072cae817587dfb19ab3f54d18cf07f5b4e676c69",
+      "before": "f9584d2d7c7bfac7e128494072cae817587dfb19ab3f54d18cf07f5b4e676c69",
+      "changed": 0,
+      "frame": 161,
+      "physical_measurements": {
+        "actualNoCrestAlterationBeforePhysicalApertureAllowsIt": true,
+        "actualOriginalHostHalfWidthM": 0.03569891589632222,
+        "actualOriginalPhysicalRootHalfM": 0.037307638183005476,
+        "actualOriginalRootAlreadyFitsNarrowYoungHostAperture": true
+      },
+      "weight": 0.9807699148589817
+    },
+    {
+      "after": "5f07f91feb8a0bad9a307537bb8eb532724c0c38669e11e460db6b62fe31fc7b",
+      "before": "35d13135a99cc333f1b08955f0e0cb423818495dffc0920c8798bcb2259515d2",
+      "changed": 260,
+      "frame": 173,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.07391281100772379,
+          0.072063027943705,
+          0.07020182617042889,
+          0.06832351956999294,
+          0.06631778267700682,
+          0.06085617324540207,
+          0.05852740317898521,
+          0.05611570539667958,
+          0.05368419375603237
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.07760745829970156,
+          0.0754164897827479,
+          0.07331543573472833,
+          0.0713565734386781,
+          0.0691292969894212,
+          0.06660687480427605,
+          0.06376466239108469,
+          0.06070676614389278,
+          0.05765812661969735
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.0111630503499736,
+        "actualNewRootFlatGradeScaleAtBase": 0.996651084895008,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.07309685392331589,
+          0.0712725928909518,
+          0.06946443047663502,
+          0.06767620084085402,
+          0.06578481611773336,
+          0.060480000951247975,
+          0.058285647674292715,
+          0.055994989532657,
+          0.05365081245337204
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.03973446599968672,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.0767528968078681,
+          0.07459147872028034,
+          0.07254751134477029,
+          0.07068225706411285,
+          0.0685749045473447,
+          0.06619495859803169,
+          0.06350117433488561,
+          0.060576150097391535,
+          0.05762227283154715
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.04099798351456177,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "e444dbac37fd8a36375d809d0c73f2f496d7dccfe50d716e279eb434da9a64e8",
+      "before": "eba79101f81d6a6ee1ced236304e299887ed27c68a42fa47dc956e5330b38963",
+      "changed": 260,
+      "frame": 183,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.08151546108020738,
+          0.07956569867480809,
+          0.07745010087186413,
+          0.07513005477121626,
+          0.07256422454220898,
+          0.06617232968915561,
+          0.06313628513793007,
+          0.06007523297512379,
+          0.057177974981183474
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.08565760694669586,
+          0.08333956659187067,
+          0.0807894564570982,
+          0.07844962488872473,
+          0.07570095332815016,
+          0.07251838590717682,
+          0.06892866918062807,
+          0.06513468149324889,
+          0.061504807729376845
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.0671763179879044,
+        "actualNewRootFlatGradeScaleAtBase": 0.9798471046036287,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.07638585313666031,
+          0.07459014520803395,
+          0.07280417100555261,
+          0.07104590879395165,
+          0.06919391086172473,
+          0.06378498445381443,
+          0.06159678483996128,
+          0.059303517980713705,
+          0.056963592852906864
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.04150641216485367,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08027851302073397,
+          0.07813961705588757,
+          0.0759558656563129,
+          0.07419543851070703,
+          0.0721921965984059,
+          0.06990109161646688,
+          0.06724741310844412,
+          0.06429784816798625,
+          0.06127419512887104
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.04519863276222133,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "c16abed611b4c922f981550cc04bf56dc3d8743c1209106ea480de95bdc759d6",
+      "before": "e5b293908135139ad615f7aae5b227186724d0226657aad88b739a6016a4389a",
+      "changed": 260,
+      "frame": 192,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.08761194522278702,
+          0.0855829260137664,
+          0.08325633416981458,
+          0.0805695182178377,
+          0.07753984841476892,
+          0.0704054589681336,
+          0.06677470979714224,
+          0.063163947612223,
+          0.05986820437804631
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.0921195767255107,
+          0.08970235417691688,
+          0.0868819854121484,
+          0.08413947934405226,
+          0.08095936363591784,
+          0.07722961258842569,
+          0.073018485387139,
+          0.06861035944154283,
+          0.06449266621940562
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.110259876800136,
+        "actualNewRootFlatGradeScaleAtBase": 0.9669220369599593,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.07891528040634392,
+          0.07714003558092583,
+          0.0753686294444536,
+          0.07362990442061441,
+          0.07180471846511434,
+          0.0663316959735159,
+          0.06414125459159509,
+          0.06183985672359263,
+          0.05949896809110934
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.04286953078047544,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08299174159987527,
+          0.08087038316699954,
+          0.07867067453011012,
+          0.076909520881604,
+          0.07498352866597621,
+          0.07275967695290614,
+          0.07013807794936575,
+          0.06717191925477427,
+          0.06409489799506221
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.048567673431439085,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "21ec467316d93c836b5f2b8cab7902e3093df4bd847d5e613faeaa7b279605d1",
+      "before": "1d1c37f7bc437b5de1d2f3faaef5c495386df842e899ebeee8084cf60bafea27",
+      "changed": 260,
+      "frame": 193,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.08822804063157225,
+          0.08619114220501421,
+          0.08384299249890848,
+          0.0811188282312686,
+          0.07804209628582684,
+          0.07083369191307308,
+          0.06714214349787635,
+          0.0634750390539039,
+          0.06013818818661379
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.09277316769010988,
+          0.09034614803387568,
+          0.08750146898815966,
+          0.08471578689970338,
+          0.08149195569674154,
+          0.07770672127142932,
+          0.07343241091222533,
+          0.06896158166715376,
+          0.06479372153268366
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.1144939848233515,
+        "actualNewRootFlatGradeScaleAtBase": 0.9656518045529946,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.07916857367704458,
+          0.07739532992105491,
+          0.07562530680034892,
+          0.0738884751313302,
+          0.0720658796855216,
+          0.06658738439748524,
+          0.06439633184727546,
+          0.06209388541064205,
+          0.05975282332998394
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.04300618934772108,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08326370457084956,
+          0.08114413449228282,
+          0.07894576805734171,
+          0.07718264154226175,
+          0.07526428203580661,
+          0.07304706318518416,
+          0.07042863335562669,
+          0.06746086525461191,
+          0.06437851319861204
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.04890830544715229,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "59102728083d33faf2cd1747179739f035558e8e2ff86141b6bf76024e8cb8cb",
+      "before": "d7099f8d5009170f9a733d2f5da5b5e75c75e54641ca00334413aa44142a71eb",
+      "changed": 260,
+      "frame": 205,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.0956507393918142,
+          0.09350154973184852,
+          0.09085473311907621,
+          0.08761837226054543,
+          0.0839018472340485,
+          0.07575959421588142,
+          0.07124908681399349,
+          0.0668234450724335,
+          0.06292986249866955
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.1006487907041951,
+          0.09808652896528902,
+          0.09490935420695817,
+          0.09156482329864075,
+          0.08773509563585975,
+          0.08319284873764751,
+          0.07806899276995032,
+          0.07276520647895443,
+          0.06793733158255291
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.1704865490476593,
+        "actualNewRootFlatGradeScaleAtBase": 0.9488540352857022,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08172668910401168,
+          0.07997305766868244,
+          0.07821471850285655,
+          0.07649390709671483,
+          0.07469596317160788,
+          0.06919505519194895,
+          0.06699051902564798,
+          0.0646711449179876,
+          0.06232528625610574
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.04438649375309699,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08601928122153696,
+          0.08391894815630195,
+          0.08173458748227781,
+          0.07996597993383181,
+          0.07812814746188643,
+          0.07598308444575155,
+          0.0734020653910284,
+          0.07042132984726643,
+          0.06728463532985415
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.053014075405497935,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "50911618f1913e0c7726710989ff3e7a4b8c065f78e6eddaf2204ae8d8f0b500",
+      "before": "7afa0b22d8c94f9daf2aab124f3438427ed5ea75e23699f57f4833d0c5aeb34b",
+      "changed": 260,
+      "frame": 216,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.10239726018071718,
+          0.1001144602468089,
+          0.09712785117013972,
+          0.09332112751767198,
+          0.08890217355536344,
+          0.07983419832044886,
+          0.07444085641056995,
+          0.06919913236616043,
+          0.06470074634932908
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.10780994271929811,
+          0.10509304866830958,
+          0.10154352747344615,
+          0.0976133505019158,
+          0.09310261485528804,
+          0.0877277575461188,
+          0.08168805322336944,
+          0.0755012041569217,
+          0.06998236378353401
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.2303765445910921,
+        "actualNewRootFlatGradeScaleAtBase": 0.9308870366226724,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08323537081353186,
+          0.08149187717510098,
+          0.07973605009020199,
+          0.07801992474813926,
+          0.07623396805532019,
+          0.0707733987830554,
+          0.06854842271160136,
+          0.06620886869959952,
+          0.06385562385770925
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045200111642796206,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08766251420311004,
+          0.08557517938755949,
+          0.08339943054981397,
+          0.08164428964933618,
+          0.07986263737853484,
+          0.07777076848506936,
+          0.07522147654172387,
+          0.07223844870223431,
+          0.06906824130299632
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.05674811956958693,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "24f248e36a2ac2d1fd6cb86ac212e979d22c27f92a475d436fb1e8096462f401",
+      "before": "3e1c218f56419f783e0722de44469dbc3cf43eed3c029d129fbeb368229ed32a",
+      "changed": 260,
+      "frame": 225,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.10760977190766494,
+          0.10519781940390094,
+          0.10189616920672051,
+          0.09757216396151812,
+          0.0925251607438743,
+          0.08267979537700756,
+          0.07651167734549212,
+          0.07055480373609674,
+          0.06552210027164912
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.11334706574609085,
+          0.11048456346993468,
+          0.1065930528458307,
+          0.10214080722083904,
+          0.09701321716621643,
+          0.0908957447242009,
+          0.0840498936951688,
+          0.07709370105808674,
+          0.07097691932943614
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.2839268381265954,
+        "actualNewRootFlatGradeScaleAtBase": 0.9148219485620214,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08382643453515094,
+          0.0820847681919503,
+          0.08032507304254652,
+          0.07860615231083835,
+          0.07682281730973436,
+          0.07142510673612185,
+          0.06918025790490184,
+          0.06682279286731595,
+          0.06446222178291305
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.04551754545103724,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08832712112344426,
+          0.08624600544424428,
+          0.08407354953466194,
+          0.0823304286667037,
+          0.08058220532551674,
+          0.0785234794856538,
+          0.07599606065686342,
+          0.07301572097374769,
+          0.06982879610809797
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.059633875724728405,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "db2586a2ae2bd954252cfd39d88c40bf7241421b8a302241c1714b330c81ba78",
+      "before": "f86f253cd899e198767bba68f7ff51ee383434931703bc56f60e90e060ab92c0",
+      "changed": 260,
+      "frame": 226,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.10816168736797521,
+          0.10573437471327826,
+          0.1023960609633632,
+          0.09801252342010766,
+          0.09289391949290352,
+          0.08296214434932647,
+          0.07670662017164888,
+          0.07066912446357873,
+          0.06557595570775601
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.11393370615065924,
+          0.11105405916342043,
+          0.10712292169263256,
+          0.10261063587471021,
+          0.09741232543564718,
+          0.09121032521681849,
+          0.08427327006246346,
+          0.07723049533919377,
+          0.07104658446761453
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.290083465059525,
+        "actualNewRootFlatGradeScaleAtBase": 0.9129749604821426,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.0838545283457849,
+          0.08211270288417194,
+          0.08035225166533863,
+          0.07863262039096197,
+          0.07684922599131828,
+          0.07145968075135263,
+          0.06921254877900836,
+          0.06685307591872773,
+          0.06449164535651812
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045532461006466976,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08836124203540875,
+          0.08628054380540226,
+          0.08410824303267381,
+          0.08236609193457824,
+          0.08062089511903463,
+          0.07856522815063967,
+          0.07603991048163522,
+          0.07306005765601387,
+          0.0698718085905329
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.05993946435501084,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "f0b3636d1ddd8d43d8fb724aa1e256a41ef4d32c4958ec82da8c89f4893e412b",
+      "before": "67479339242d92a94294b84933d7ebea2ad044403feaae17d7972aa2feb3d439",
+      "changed": 260,
+      "frame": 233,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.11182157385123793,
+          0.10928658164826802,
+          0.10569058160871408,
+          0.10088677741766952,
+          0.09526150190876044,
+          0.08473156563986563,
+          0.07787614665734449,
+          0.07128393478088062,
+          0.06577259868425493
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.11780030893482465,
+          0.11479886358158999,
+          0.11058944850586841,
+          0.10563913013888632,
+          0.09993554031475317,
+          0.09314209526064465,
+          0.08557853432597382,
+          0.07794989018321308,
+          0.0713188365025933
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.3332533966685376,
+        "actualNewRootFlatGradeScaleAtBase": 0.9000239809994387,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08388634441964449,
+          0.08214362356739197,
+          0.08037722492291789,
+          0.07864817094044868,
+          0.07685592083438327,
+          0.07152119352699063,
+          0.06926110411272024,
+          0.06688870585164285,
+          0.06451984762861296
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.04554221007039291,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08840645140882197,
+          0.08632723756287883,
+          0.08415465736628393,
+          0.08240283356366301,
+          0.08066489079155016,
+          0.07862227768302149,
+          0.07611173375898363,
+          0.07314365118986672,
+          0.06996044540164933
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06195847578381983,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "89374ed99603e028f85be1cffc464bdd0497ab469a312b1832e7d013715ead03",
+      "before": "a1e997030a94db24f4e59b7eca604238703f1c7b8370a4f3abce58909e670b28",
+      "changed": 260,
+      "frame": 240,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.11505271061137846,
+          0.1124204284404887,
+          0.10858999603765075,
+          0.10340458954796553,
+          0.09331703773866407,
+          0.08625679707812799,
+          0.07886812965050803,
+          0.07178152099737409,
+          0.06589522306071828
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.12120460075618252,
+          0.11809216791800084,
+          0.11362975971993851,
+          0.10827634144812516,
+          0.10211406228632867,
+          0.0947898443222797,
+          0.0866687258689317,
+          0.0785215006616626,
+          0.07149587616678185
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.3721314332476717,
+        "actualNewRootFlatGradeScaleAtBase": 0.8883605700256985,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08386585434608211,
+          0.08212271115506231,
+          0.08035105519031115,
+          0.07861199205203959,
+          0.07368058182066058,
+          0.07152042640263301,
+          0.06925008357230844,
+          0.0668666233875905,
+          0.06449066415933818
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.0455228716192123,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08838790919702318,
+          0.08630947037777201,
+          0.08413625404617693,
+          0.08236991988463804,
+          0.08063299458652229,
+          0.07859828077128461,
+          0.07610006774475471,
+          0.07314520700417809,
+          0.06997194309267847
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06373812559226483,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "165bb5efef4f566b790bf43786c2977a8a05147aae0412e7562617690f7f6330",
+      "before": "dfae79490a5558307447c75afd7bc6dda473e455054798877498ac1539d0ed6f",
+      "changed": 260,
+      "frame": 248,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.11808550430200063,
+          0.115361128480896,
+          0.11130812491322906,
+          0.1057625895232673,
+          0.09522262443534019,
+          0.08768547570040998,
+          0.07979904020495585,
+          0.07225027419472056,
+          0.0660116312165264
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.12439956947931996,
+          0.12118217089489033,
+          0.11647960091833813,
+          0.11074520504079799,
+          0.1041521045317445,
+          0.09633156726888,
+          0.08768988589442551,
+          0.07905769522713599,
+          0.07166151639897132
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.4086219460671205,
+        "actualNewRootFlatGradeScaleAtBase": 0.8774134161798639,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08384767970862092,
+          0.08210416465003391,
+          0.0803278019885174,
+          0.0785795781866277,
+          0.07368536665804572,
+          0.0715192045210426,
+          0.06923939044941885,
+          0.06684579115558363,
+          0.06446326841630814
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.04550566066812345,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08837119684623843,
+          0.08629345394026397,
+          0.08411959157808196,
+          0.0823396886613783,
+          0.08060294338104453,
+          0.07857466219086315,
+          0.07608711222999721,
+          0.07314419415557526,
+          0.06998064164562254
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06540844110959396,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "91be6b4163cb66f895255231622d0732232e93804e471cd36f6eb27e5e9eaea5",
+      "before": "78b4b186c6d0513a9d6015669c7e87c651d66dec5037d38000dea386a6990f02",
+      "changed": 260,
+      "frame": 254,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.11980686745818565,
+          0.11702995710151361,
+          0.11284952867897895,
+          0.10709871297194579,
+          0.09630206477779085,
+          0.08849516901559505,
+          0.08032742991407274,
+          0.07251712695596856,
+          0.06607833573201836
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.12621282558689742,
+          0.12293553128830305,
+          0.11809547864333464,
+          0.11214374628446212,
+          0.10530603409354587,
+          0.09720463941441336,
+          0.0882686734565975,
+          0.07936198315400678,
+          0.07175534072412838
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.4293331884105966,
+        "actualNewRootFlatGradeScaleAtBase": 0.871200043476821,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08383777391682055,
+          0.08209410645897099,
+          0.08031515490504373,
+          0.07856179141367811,
+          0.07368779096596814,
+          0.07151829871246067,
+          0.06923319329080807,
+          0.06683391979129955,
+          0.06444775494273886
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.04549623756696612,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08836197104603469,
+          0.08628462545834162,
+          0.0841103651740844,
+          0.08232279052928286,
+          0.08058584837990586,
+          0.07856083832978664,
+          0.07607893654459146,
+          0.07314259599748438,
+          0.06998468734841327
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06635641051252822,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "1375820f6f67486d75a8109342248a8c476a00cfc258e4ba4e9784079a4fcca1",
+      "before": "0f99a224016e9981c5cbc6eb4723a0b6970d5df44bb188c56b201200597a908d",
+      "changed": 260,
+      "frame": 263,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.12198048306546877,
+          0.1191368541701045,
+          0.11479439307696403,
+          0.10878354959102025,
+          0.0976629190533688,
+          0.08951631965587034,
+          0.08099465443161948,
+          0.07285492635134877,
+          0.06616321813653217
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.12850237233117373,
+          0.12514903971325597,
+          0.12013419543563272,
+          0.11390689832853135,
+          0.1067602903207186,
+          0.09830513312852932,
+          0.088998746097526,
+          0.07974625368145859,
+          0.07187375953538525
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.4554856340643956,
+        "actualNewRootFlatGradeScaleAtBase": 0.8633543097806813,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08382567005432323,
+          0.08208179250739085,
+          0.08029965256999945,
+          0.07853991278181637,
+          0.0736905610907094,
+          0.07151687335213468,
+          0.0692251823003008,
+          0.06681884090806926,
+          0.06442817567414866
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045484712565359235,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08835061947723132,
+          0.08627372504499624,
+          0.08409894427422865,
+          0.08230170548651405,
+          0.0805642564089409,
+          0.078542986357801,
+          0.07606777674559835,
+          0.07313955674244753,
+          0.06998898810550008
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06755341398819252,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "d3e03a2a5eb38fb684c306ddc9e38203056a234bb6ac5a8900a96186f5874b79",
+      "before": "5a4823a607ec4b4c32374c303f511b112f84d26e2a76a277fffc0c36819cbe54",
+      "changed": 260,
+      "frame": 270,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.12342711238924492,
+          0.1205388960593517,
+          0.11608787563734192,
+          0.1099034516692454,
+          0.09856729906704403,
+          0.09019522281524908,
+          0.08143876578795159,
+          0.07308028623885446,
+          0.06622011084384438
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.13002607260975788,
+          0.12662193680707473,
+          0.12148999362163325,
+          0.11507860195997077,
+          0.10772638638811832,
+          0.09903633005984863,
+          0.08948422597769995,
+          0.08000206100337114,
+          0.07195246095450696
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.4728908729197845,
+        "actualNewRootFlatGradeScaleAtBase": 0.8581327381240647,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.0838178609081803,
+          0.08207386869991921,
+          0.08028963875243347,
+          0.07852570615828394,
+          0.07369224586334061,
+          0.07151580051423478,
+          0.06921974637749868,
+          0.06680874937495303,
+          0.06441513425669369
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045477250906957034,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08834323406047745,
+          0.08626664687572727,
+          0.08409148434486084,
+          0.08228782368668994,
+          0.08054986567736708,
+          0.07853084068590793,
+          0.07605987366268259,
+          0.07313691777326345,
+          0.06999126344270383
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06835002835340817,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "1c84314271f78ca8d9b45635b94caf5848f84130b339c7229aad8d8e403a9a6d",
+      "before": "9845f83254313ecd5ca6bcb9c7503df64a9c17b350ac44049bfc0fd02b23d7fa",
+      "changed": 260,
+      "frame": 275,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.12417004630487367,
+          0.12125886898548763,
+          0.1167519008675199,
+          0.11047813080480502,
+          0.09903134782660875,
+          0.09054366355097083,
+          0.08166684867328465,
+          0.07319620946746187,
+          0.06624946880601135
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.13080854252071294,
+          0.1273782390094605,
+          0.12218595685996521,
+          0.11567978140166277,
+          0.10822200491232627,
+          0.09941148771308454,
+          0.08973341437192836,
+          0.08013346579411508,
+          0.07199288428862066
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.4818295384905813,
+        "actualNewRootFlatGradeScaleAtBase": 0.8554511384528256,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08381391957446716,
+          0.08206987261448066,
+          0.08028459850354402,
+          0.07851850018039556,
+          0.07369306194301575,
+          0.07151520734554141,
+          0.06921690869467163,
+          0.06680356165543545,
+          0.06440844564074391
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045473491184904416,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08833947595254173,
+          0.08626303770866796,
+          0.08408769353077795,
+          0.08228072056743399,
+          0.08054247718440778,
+          0.07852453316177835,
+          0.0760556571020189,
+          0.0731353793428222,
+          0.06999228544542166
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06875914536334941,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    },
+    {
+      "after": "9e9038027b17f4fba1b9fce031ddad3dd1eed8e7bfbe465f16b1c7a29b459862",
+      "before": "617c920b498cda1f804e010a9a386dac118db75caaf58dab3bc7f2b157511913",
+      "changed": 260,
+      "frame": 282,
+      "physical_measurements": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.12460044869254255,
+          0.12167596064369805,
+          0.11713649688062916,
+          0.11081091107924215,
+          0.09930006751807474,
+          0.09074545072970387,
+          0.08179901258203887,
+          0.07326344702032597,
+          0.06626650422099233
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.13126184502711596,
+          0.12781638396732914,
+          0.12258905177317841,
+          0.11602790865449188,
+          0.10850894191714415,
+          0.09962871241988516,
+          0.08987775267743615,
+          0.0802096094103722,
+          0.07201630348215021
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.4870080153477705,
+        "actualNewRootFlatGradeScaleAtBase": 0.8538975953956689,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08381165396235299,
+          0.0820675840110717,
+          0.08028169801146184,
+          0.07851434664259986,
+          0.0736935235578333,
+          0.07151484402907879,
+          0.06921527181782709,
+          0.06680057311840344,
+          0.06440455828487458
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045471317998315504,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08833731152298192,
+          0.08626097524388829,
+          0.08408550965239912,
+          0.08227662615933229,
+          0.080538176059245,
+          0.07852085296094193,
+          0.07605317912219316,
+          0.07313443637706289,
+          0.06999283159754101
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.0689961370733903,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "weight": 1.0
+    }
+  ],
+  "scope_vertices": 260,
+  "source_policy_sha256": "c3ee32fe930ec1a58ebaaf418dcc3bfaeff1be41041ac293e4049f39e06604d5",
+  "species": "rising-sun-redbud",
+  "vertices": 99506
+}
