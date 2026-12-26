@@ -1,0 +1,12 @@
+{
+  "actualExactExistingNeutralCompactSHA256": "b305bafb1d6052acca3a32419475aa42fe94a4e44a7185377c10f7b752feb020",
+  "actualExactTrustedOriginalAnnualSourceSHA256": "4edf538a988769b04c262354229cf0e379ea8ee3f96c7a7f131d8febe2f8a5a5",
+  "actualExistingImmutableLocalBindingSHA256": "1aba9d973a3f3a90307f1bc3456386cf6bfa338b64a0ba36a7934515c18864ba",
+  "actualFailureBeforeNative": "Original wrapper preflight addressed annual source expectation at new local patch source path; the identical unchanged annual-source expectation is in exact original C2.9 ancestor. No source-author or materialization retry; no physics, source or caps change. New wrapper explicitly requires original old binding, original wrapper identity and current revision source receipt.",
+  "actualNewWrapperSHA256": "1be76b3b7b51832cda3a58e967fd065862f7c131c41904bb15ed398306fd9356",
+  "actualPriorWrapperSHA256": "3728baefa33a3006ac63b1a6a01a34497fe9c525d3d97451fbc56b0d3617324b",
+  "actualUnchangedMetadataLocalHelperSHA256": "1b62e64d7b72bf27edab24f82d5fd95559419d72b242759329cafe6a9047f7df",
+  "actualUnchangedNativeProbeSHA256": "7d6c5269ce526497539bc70395ad2129e65090f84e628e778ddcd0732e072fcd",
+  "kind": "Distinct pure stock wrapper path-binding correction, no prior actual native stock launched",
+  "nativeStarted": false
+}

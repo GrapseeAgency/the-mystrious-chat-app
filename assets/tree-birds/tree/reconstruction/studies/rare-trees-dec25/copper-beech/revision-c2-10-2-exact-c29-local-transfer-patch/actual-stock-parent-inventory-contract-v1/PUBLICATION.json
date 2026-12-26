@@ -1,0 +1,17 @@
+{
+  "bytes": 4318,
+  "fileCount": 2,
+  "files": {
+    "ACTUAL-C29-PARENT-SDNA-INVENTORY-SOURCE-CONTRACT.json": {
+      "bytes": 2045,
+      "sha256": "510970bab3cd20cd4c88d93b549977ccf67804342d0dbfd6528ce0fd2f6ac3a1"
+    },
+    "read_actual_parent_sdna_layer_types.py": {
+      "bytes": 2273,
+      "sha256": "685965fa71391ebdc30a41f1faf50964becb06861d10b908926b641be1316baf"
+    }
+  },
+  "kind": "Exact actual native parent raw source inventory contract, no native",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/actual-stock-parent-inventory-contract-v1/"
+}

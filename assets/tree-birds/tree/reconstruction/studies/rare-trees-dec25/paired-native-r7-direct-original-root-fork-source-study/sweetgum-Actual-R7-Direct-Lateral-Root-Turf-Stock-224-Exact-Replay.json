@@ -1,0 +1,35 @@
+{
+  "actual_changed_fade_vertices": 374,
+  "actual_contact_end_sha256": "2363c810e1835a2b9adf781797cb91f7c7d83cb2ed9075a4c4985e59c3b98b1b",
+  "actual_direct_lateral_root_turf_proof_sha256": "21343c42bb786a94d8c0cbfecd0057ddd3e9ffc791bd47a9c3ee4e970fb488c3",
+  "actual_new_native_turf_witness": {
+    "exact_old_far_vertices": 47335,
+    "exact_old_far_vertices_sha256": "b9358f60f4f944d54ec3a444765acb97b7b15ffee62418c718db245b8440a9f3",
+    "face_sizes_sha256": "f1a9fab3a00d4957a68337b6cd2674520d46ed8a1d53214c7319dfd67362f1d5",
+    "faces": 111166,
+    "faces_flat_sha256": "4372a9a621ae1f2513e07a3c39895c331ea6dbf353f530edd20888b1e0139bf0",
+    "fade_sha256": "417402abf0456ad4ab15e906aa27be467177237ec83b593db23748b8b42da3c7",
+    "near_sha256": "f71b4b5250ab3a258e1232a77ec2a63f7b23f1c5d1c7f8ee2723228ac7f02dd3",
+    "origin_sha256": "c662d32d1ddaa76850d16fba242371e40f2167f9a652386eb9a27d1f36498497",
+    "roles_sha256": "9413206ae8e946a4fbfa6fb18cec27020955ce520745d62c8be50d42d3eb42cf",
+    "smooth_sha256": "644f6a692e6510eeb8220285c816b8a920e1760faa3aa0647bb41418383fbe4e",
+    "vertices": 192271,
+    "vertices_sha256": "2e7f3d4822df571a405ded227c52d374a00051360a16fb3ed82aaf986819a8c8"
+  },
+  "actual_old_native_turf_witness": {
+    "exact_old_far_vertices": 47335,
+    "exact_old_far_vertices_sha256": "b9358f60f4f944d54ec3a444765acb97b7b15ffee62418c718db245b8440a9f3",
+    "face_sizes_sha256": "f1a9fab3a00d4957a68337b6cd2674520d46ed8a1d53214c7319dfd67362f1d5",
+    "faces": 111166,
+    "faces_flat_sha256": "4372a9a621ae1f2513e07a3c39895c331ea6dbf353f530edd20888b1e0139bf0",
+    "fade_sha256": "9fd9c7841a8d4eb8d3b436e0a24c6450fb07ad017f9a4ecd41b1eb71d3ef8c0c",
+    "near_sha256": "f71b4b5250ab3a258e1232a77ec2a63f7b23f1c5d1c7f8ee2723228ac7f02dd3",
+    "origin_sha256": "c662d32d1ddaa76850d16fba242371e40f2167f9a652386eb9a27d1f36498497",
+    "roles_sha256": "9413206ae8e946a4fbfa6fb18cec27020955ce520745d62c8be50d42d3eb42cf",
+    "smooth_sha256": "644f6a692e6510eeb8220285c816b8a920e1760faa3aa0647bb41418383fbe4e",
+    "vertices": 192271,
+    "vertices_sha256": "2e7f3d4822df571a405ded227c52d374a00051360a16fb3ed82aaf986819a8c8"
+  },
+  "numpy": "2.2.4",
+  "species": "sweetgum"
+}

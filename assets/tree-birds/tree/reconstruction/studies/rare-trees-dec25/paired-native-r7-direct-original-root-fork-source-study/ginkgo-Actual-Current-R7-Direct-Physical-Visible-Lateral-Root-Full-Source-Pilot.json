@@ -1,0 +1,3488 @@
+{
+  "actual_all_source_gate_rows": [
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 157,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 444,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1",
+      "actual_original_R7_native_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 1.0,
+          "actual_genuine_child_lateral_length_m": 0.34329216729777134,
+          "actual_native_socket_radial_m": 0.05608983531476107,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.008471206610501547,
+              "distance_m": 0.030926762401882708,
+              "physical_bottom_below_grade_m": -0.03401656472143738,
+              "physical_radius_m": 0.033989323494828846,
+              "physical_top_above_grade_m": 0.013880603587058081,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.013913030119856302,
+              "distance_m": 0.06187732005052711,
+              "physical_bottom_below_grade_m": -0.027053939221865032,
+              "physical_radius_m": 0.03093028438029425,
+              "physical_top_above_grade_m": 0.009573376267303316,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.016365239681235905,
+              "distance_m": 0.10311735927248944,
+              "physical_bottom_below_grade_m": -0.025314472031485902,
+              "physical_radius_m": 0.0265116723259665,
+              "physical_top_above_grade_m": 0.004399820498717405,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14775580244738917,
+              "physical_bottom_below_grade_m": -0.040643849241542476,
+              "physical_radius_m": 0.021073380566793885,
+              "physical_top_above_grade_m": -0.017023740065784883,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.19597423140874567,
+              "physical_bottom_below_grade_m": -0.03747434814515311,
+              "physical_radius_m": 0.01563508880762127,
+              "physical_top_above_grade_m": -0.01994894104889536,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.24456201622789345,
+              "physical_bottom_below_grade_m": -0.03264464456351215,
+              "physical_radius_m": 0.010196797048448654,
+              "physical_top_above_grade_m": -0.02121452981012916,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2972955599288202,
+              "physical_bottom_below_grade_m": -0.02947691613399063,
+              "physical_radius_m": 0.005778184994120904,
+              "physical_top_above_grade_m": -0.022999560301798803,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.34726369523164363,
+              "physical_bottom_below_grade_m": -0.029792677574202793,
+              "physical_radius_m": 0.0023792526446380193,
+              "physical_top_above_grade_m": -0.027125425593571378,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 1.0,
+          "actual_genuine_child_lateral_length_m": 0.3432302151816642,
+          "actual_native_socket_radial_m": 0.04743151912360909,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.007896237684210642,
+              "distance_m": 0.030916380565658368,
+              "physical_bottom_below_grade_m": -0.03880089667719261,
+              "physical_radius_m": 0.03398318962194695,
+              "physical_top_above_grade_m": 0.011733585486436972,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.012228231827973186,
+              "distance_m": 0.06186037085623724,
+              "physical_bottom_below_grade_m": -0.03322696003493759,
+              "physical_radius_m": 0.030924702555971725,
+              "physical_top_above_grade_m": 0.008087334366690034,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.014390605957619172,
+              "distance_m": 0.10312330267247188,
+              "physical_bottom_below_grade_m": -0.03113087001520657,
+              "physical_radius_m": 0.026506887905118622,
+              "physical_top_above_grade_m": 0.0037164079136931417,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14784580656446092,
+              "physical_bottom_below_grade_m": -0.04320165613902049,
+              "physical_radius_m": 0.02106957756560711,
+              "physical_top_above_grade_m": -0.01550192750985859,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.19620603911635262,
+              "physical_bottom_below_grade_m": -0.0390226888360336,
+              "physical_radius_m": 0.0156322672260956,
+              "physical_top_above_grade_m": -0.01847081604878959,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2449550925166803,
+              "physical_bottom_below_grade_m": -0.0334926720658592,
+              "physical_radius_m": 0.010194956886584084,
+              "physical_top_above_grade_m": -0.020088996446474397,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.29783355348320684,
+              "physical_bottom_below_grade_m": -0.029986627729783333,
+              "physical_radius_m": 0.0057771422357309815,
+              "physical_top_above_grade_m": -0.022391051917162647,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.3479009986645873,
+              "physical_bottom_below_grade_m": -0.030037176055367112,
+              "physical_radius_m": 0.0023788232735362865,
+              "physical_top_above_grade_m": -0.02690952943640384,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+      "age": 1.0,
+      "index": 19,
+      "kind": "adult_first",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6990,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 1176,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 555756,
+        "changed_triangles": 2628,
+        "foreign_candidate_triangles": 3009,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "44963a919e46ac9abd786909240befd9067c5d2b10f8c2476804c5e36acc8ca3",
+      "actual_original_R7_native_sha256": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 3,
+          "physical_root_sections": []
+        },
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 5,
+          "physical_root_sections": []
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "e6df0b60ed4f0fa617dab6e1b64f4d48dd75d435713234b1e0689cea1b9ad5dd",
+      "age": 0.0,
+      "index": 0,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 559768,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 1176,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 555756,
+        "changed_triangles": 2628,
+        "foreign_candidate_triangles": 3009,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "d02c6e88663de761f2e468134689459b2cb29e325cf7e313fc6f4baff18ce570",
+      "actual_original_R7_native_sha256": "22a5aaa748a2ffd5a1b21e54bf4b56be40aef9e7ab11484ce3ac73f3a910f196",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "2e7a5d0c9bd0efa4511c00b3af179e5e6a0871ba813dede0060c6fb720d4060b",
+      "age": 0.019,
+      "index": 1,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 559768,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 1176,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 555756,
+        "changed_triangles": 2628,
+        "foreign_candidate_triangles": 3009,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "55fa4a277fea4ce808b585332c2bb7e504204de5264dd709fe3fd8e851313600",
+      "actual_original_R7_native_sha256": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 3,
+          "physical_root_sections": []
+        },
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 5,
+          "physical_root_sections": []
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "1f1c3f18f967b6fab4c0825fe1a3e647833fe3b9221fae06b1c52b2643f3f318",
+      "age": 0.038,
+      "index": 1,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 559770,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 1344,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 82172,
+        "changed_triangles": 2966,
+        "foreign_candidate_triangles": 3468,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "a7dda74eeefa082affd6b2cc738f1f679a8ba6b39e4edb8c1a6673d3139a5664",
+      "actual_original_R7_native_sha256": "124758819d5d159517b4b19ae22bfde10173e16941aecee6c6bd6c669446bf6a",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "aa25ef88afd32361e5757e1a5acdf48a1fca30c3e0d41e598568bb0edb70c127",
+      "age": 0.0605,
+      "index": 2,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 83673,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 1190,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 81380,
+        "changed_triangles": 2682,
+        "foreign_candidate_triangles": 3357,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "5d1a8c4f6ea6fd1af0b5ac4f5f0204a4d50ea5a8610a8c186bd426cfb10a3a71",
+      "actual_original_R7_native_sha256": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 3,
+          "physical_root_sections": []
+        },
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 5,
+          "physical_root_sections": []
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "e44cd67afe36b5173732282d0ff333d69e30710d11f735795b923d1d2e20586d",
+      "age": 0.083,
+      "index": 2,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 83583,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 1190,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 11204,
+        "changed_triangles": 2682,
+        "foreign_candidate_triangles": 3341,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "6b27e37da8afa6f3fd5a9c0119325e1da11cdcf1f16264c9e0eb916e87a31f17",
+      "actual_original_R7_native_sha256": "4b41493bf4ed6e2dbcad9b0a5b4a31718be7fbc8d7d943c5e9d8a1e4d4846abd",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "dd5e90e2b763112f96dfc47da821aead1e15fc5d9f3cb209158426b451a5a7a6",
+      "age": 0.10650000000000001,
+      "index": 3,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 12626,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 476,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 8385,
+        "changed_triangles": 1266,
+        "foreign_candidate_triangles": 2084,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "49dec2d24555e9561392d0124b38bfdf9782b63620e52b7ee7446f23b2b2d6cc",
+      "actual_original_R7_native_sha256": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 3,
+          "physical_root_sections": []
+        },
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 5,
+          "physical_root_sections": []
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "bcc7b8adfdfb037125f7b96b80c0aef3ad5db2d0d5494077e8ef9f8b8d88d7bf",
+      "age": 0.13,
+      "index": 3,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 11983,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 476,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 8305,
+        "changed_triangles": 1266,
+        "foreign_candidate_triangles": 2084,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "573dc9b951bcc93cd64a8e4e7e7e6efc4ba6443636e6d4af7bded97c998bb87d",
+      "actual_original_R7_native_sha256": "d48375b3db3baae8962b871dcf157c36ffd7b58b341d842aa9fda97ceea05c6b",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "93b3b8d01d2f9d9d72da9be4bd252f538e5989aaa911efc661d120b85467ba3e",
+      "age": 0.155,
+      "index": 4,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 12076,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 182,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 7571,
+        "changed_triangles": 624,
+        "foreign_candidate_triangles": 1724,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "a2737e30bfda9d58ddf0d7b97fe392a50d21a188754a537b1812dbbcbbd8f7d7",
+      "actual_original_R7_native_sha256": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 3,
+          "physical_root_sections": []
+        },
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 5,
+          "physical_root_sections": []
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "fe71f7153e5822c40dc607c79a7bbec519b93b24d5aaffaf4eccf768b58e63cf",
+      "age": 0.18,
+      "index": 4,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 12332,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 182,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 7609,
+        "changed_triangles": 624,
+        "foreign_candidate_triangles": 1746,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "b9f17ca3c3fcdca1719c8adfc3f7d77f5f51d8654fbf834c1cc86c46c60ed970",
+      "actual_original_R7_native_sha256": "ae57ad72a4addb32563c7e80b9f49fad5ac74d3649d5f3ffc02986362d173a7d",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "94ec949eb9d0cf3a1f9a2df5e040156d1e1b668a7b00ac9b2f63b51a17e8307c",
+      "age": 0.208,
+      "index": 5,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 12486,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 84,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 7512,
+        "changed_triangles": 428,
+        "foreign_candidate_triangles": 1420,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "362213719d8d3570b62600efe1851fe99eadd38d4f4441ef4dc2cdae1188822d",
+      "actual_original_R7_native_sha256": "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 3,
+          "physical_root_sections": []
+        },
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 5,
+          "physical_root_sections": []
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "f04ea89082f3f1a1322e24ba2b02a5f1709c45e442fb48e7a5818320ad4cef53",
+      "age": 0.236,
+      "index": 5,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 12623,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 84,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 7539,
+        "changed_triangles": 428,
+        "foreign_candidate_triangles": 1402,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "8c373ed450ab772ffbb66eefd31d644240283da3978477bbaace08f1e424a2d2",
+      "actual_original_R7_native_sha256": "7d103585ea3005535e99fee00019290a3864e49ae8d40349e3667ffb4ba5415c",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "45cee5a7e3f57c660f80f49d3b7a9ab80bbd5efde6b50d160578bc20f0c48e5c",
+      "age": 0.263,
+      "index": 6,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 12786,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 84,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 7556,
+        "changed_triangles": 428,
+        "foreign_candidate_triangles": 1405,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "c723fff6d444be7a7ad08df7c1023592eac9fb9fc36ff45189b215c33c6abd34",
+      "actual_original_R7_native_sha256": "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 3,
+          "physical_root_sections": []
+        },
+        {
+          "actual_child_growth_factor": 0.0,
+          "actual_exact_two_native_original_dormant_faces": true,
+          "actual_genuine_child_lateral_length_m": 0.0,
+          "actual_native_socket_radial_m": 0.0,
+          "axis": 5,
+          "physical_root_sections": []
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "fb5d5349d828efa09dc90df2dfc9af775561a055551bda8d636b10cfa8823e13",
+      "age": 0.29,
+      "index": 6,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 13747,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 84,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 1579,
+        "changed_triangles": 428,
+        "foreign_candidate_triangles": 1389,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "48d4d806f7bdbb735a455dcad2c6d1a5f24123ddae831d7d610698a26e75c825",
+      "actual_original_R7_native_sha256": "526411b9635ef3176e30db48ed5f028bc33c6abf0cf1b9eb9299a542761c5d7b",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "23f00cf44ee3529f0385f0cf56e42245d8f9cb5ec1606c472b404ae4b5e3f29b",
+      "age": 0.3175,
+      "index": 7,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7867,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 884,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 433,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "a03ad8f698d45b99fc2101115391dda57fed6c16529f30f6bd07c69a136bf1f4",
+      "actual_original_R7_native_sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.017124779613760292,
+          "actual_genuine_child_lateral_length_m": 0.07426684277283246,
+          "actual_native_socket_radial_m": 0.021588029664168867,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0015424322333846855,
+              "distance_m": 0.006685345062895428,
+              "physical_bottom_below_grade_m": -0.008300410205842245,
+              "physical_radius_m": 0.013081916175252058,
+              "physical_top_above_grade_m": -0.005851384594966405,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.006388479105465642,
+              "distance_m": 0.013375155954708498,
+              "physical_bottom_below_grade_m": -0.008032367785876833,
+              "physical_radius_m": 0.011904543719479374,
+              "physical_top_above_grade_m": -0.005852031660732145,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0069257203280746185,
+              "distance_m": 0.02230780696958566,
+              "physical_bottom_below_grade_m": -0.008167705687938075,
+              "physical_radius_m": 0.010203894616696605,
+              "physical_top_above_grade_m": -0.006145198728676808,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.032012582799600287,
+              "physical_bottom_below_grade_m": -0.008842590565561559,
+              "physical_radius_m": 0.008110788028656276,
+              "physical_top_above_grade_m": -0.006946754058696677,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.042516408092125306,
+              "physical_bottom_below_grade_m": -0.009065201335725167,
+              "physical_radius_m": 0.006017681440615947,
+              "physical_top_above_grade_m": -0.007296046561517931,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.053099782885258774,
+              "physical_bottom_below_grade_m": -0.00928768531586789,
+              "physical_radius_m": 0.003924574852575617,
+              "physical_top_above_grade_m": -0.007645226115078282,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.06456436234655766,
+              "physical_bottom_below_grade_m": -0.009544244063771891,
+              "physical_radius_m": 0.00222392574979285,
+              "physical_top_above_grade_m": -0.008004738339187278,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.07541459220257615,
+              "physical_bottom_below_grade_m": -0.009795765519635636,
+              "physical_radius_m": 0.0009157341322676442,
+              "physical_top_above_grade_m": -0.008335469718495154,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 0.017124779613760292,
+          "actual_genuine_child_lateral_length_m": 0.07885322027024191,
+          "actual_native_socket_radial_m": 0.019386469667482878,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.003748089009374107,
+              "distance_m": 0.007098170597309288,
+              "physical_bottom_below_grade_m": -0.008521444790506327,
+              "physical_radius_m": 0.013889794950342801,
+              "physical_top_above_grade_m": -0.007113426073687443,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.007353420856063835,
+              "distance_m": 0.014200653773757649,
+              "physical_bottom_below_grade_m": -0.008395750715661529,
+              "physical_radius_m": 0.01263971340481195,
+              "physical_top_above_grade_m": -0.0071879069022639285,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.007353420856063835,
+              "distance_m": 0.02368303416508848,
+              "physical_bottom_below_grade_m": -0.00861264291052577,
+              "physical_radius_m": 0.010834040061267385,
+              "physical_top_above_grade_m": -0.007536720392966103,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.03398303556285183,
+              "physical_bottom_below_grade_m": -0.009347164414986444,
+              "physical_radius_m": 0.008611672869212536,
+              "physical_top_above_grade_m": -0.008403773446334238,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.045129172979413976,
+              "physical_bottom_below_grade_m": -0.009600833636018435,
+              "physical_radius_m": 0.006389305677157689,
+              "physical_top_above_grade_m": -0.008789994088312113,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.05635881977352853,
+              "physical_bottom_below_grade_m": -0.009852392589593304,
+              "physical_radius_m": 0.00416693848510284,
+              "physical_top_above_grade_m": -0.009174120722335026,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.06852455102439751,
+              "physical_bottom_below_grade_m": -0.010139116351156066,
+              "physical_radius_m": 0.0023612651415582764,
+              "physical_top_above_grade_m": -0.009568595891966713,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.0800412495192113,
+              "physical_bottom_below_grade_m": -0.010417806538522353,
+              "physical_radius_m": 0.0009722856465239962,
+              "physical_top_above_grade_m": -0.00993020640968974,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "age": 0.345,
+      "index": 7,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7558,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 511,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 447,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "b228a9a5be81ab020ea4fc532b5ae4b5d668ed0988988ffde4dad2b285e34cc6",
+      "actual_original_R7_native_sha256": "8a161e9700413c3f36b21680c836b182cb4e55556e903980c6c6e01b2969d170",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "8a161e9700413c3f36b21680c836b182cb4e55556e903980c6c6e01b2969d170",
+      "age": 0.3745,
+      "index": 8,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7254,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 401,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 452,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "e85671b1291c9c716336995bdbd553e3275f35a196c634ea29cd212a0041ab21",
+      "actual_original_R7_native_sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.084926155233917,
+          "actual_genuine_child_lateral_length_m": 0.10248770263349294,
+          "actual_native_socket_radial_m": 0.028271888461601703,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.009227157106857458,
+              "physical_bottom_below_grade_m": -0.01397580420889198,
+              "physical_radius_m": 0.017132201535956546,
+              "physical_top_above_grade_m": -0.0061537504339134914,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.005232922997818949,
+              "distance_m": 0.01846036848675954,
+              "physical_bottom_below_grade_m": -0.012532217324022906,
+              "physical_radius_m": 0.015590303397720457,
+              "physical_top_above_grade_m": -0.0062069349308361095,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.009069989048447582,
+              "distance_m": 0.03078294030494084,
+              "physical_bottom_below_grade_m": -0.011888653759041643,
+              "physical_radius_m": 0.013363117198046106,
+              "physical_top_above_grade_m": -0.006438581340021096,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.04415706075863614,
+              "physical_bottom_below_grade_m": -0.014646131234520009,
+              "physical_radius_m": 0.010621964952293058,
+              "physical_top_above_grade_m": -0.009891067799626521,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.058618584344542625,
+              "physical_bottom_below_grade_m": -0.015125494933940215,
+              "physical_radius_m": 0.007880812706540011,
+              "physical_top_above_grade_m": -0.01106551819076495,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.0731802334385221,
+              "physical_bottom_below_grade_m": -0.015593713221788989,
+              "physical_radius_m": 0.005139660460786964,
+              "physical_top_above_grade_m": -0.012228913617127598,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.0889622914302336,
+              "physical_bottom_below_grade_m": -0.01620999674816906,
+              "physical_radius_m": 0.0029124742611126133,
+              "physical_top_above_grade_m": -0.013410103827617191,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.10391552736978328,
+              "physical_bottom_below_grade_m": -0.016883691239269468,
+              "physical_radius_m": 0.0011992541075169583,
+              "physical_top_above_grade_m": -0.014518423353411497,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 0.084926155233917,
+          "actual_genuine_child_lateral_length_m": 0.10921080274969658,
+          "actual_native_socket_radial_m": 0.0254806153234305,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.003925721998314605,
+              "distance_m": 0.00983244537770254,
+              "physical_bottom_below_grade_m": -0.014095052951276303,
+              "physical_radius_m": 0.0182560583809979,
+              "physical_top_above_grade_m": -0.008235563534654267,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.008687476513148832,
+              "distance_m": 0.01966951041571926,
+              "physical_bottom_below_grade_m": -0.01307603777291395,
+              "physical_radius_m": 0.016613013126708088,
+              "physical_top_above_grade_m": -0.008258661427037187,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.00966497208405771,
+              "distance_m": 0.03279193556381561,
+              "physical_bottom_below_grade_m": -0.013375802709893523,
+              "physical_radius_m": 0.01423972553717836,
+              "physical_top_above_grade_m": -0.009253885484270929,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.047024526255519734,
+              "physical_bottom_below_grade_m": -0.016407575268656327,
+              "physical_radius_m": 0.011318756196218697,
+              "physical_top_above_grade_m": -0.012998705776680901,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.06240523943548145,
+              "physical_bottom_below_grade_m": -0.017005645072339776,
+              "physical_radius_m": 0.008397786855259033,
+              "physical_top_above_grade_m": -0.014309928246700515,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.0778882076517398,
+              "physical_bottom_below_grade_m": -0.01758155071370379,
+              "physical_radius_m": 0.00547681751429937,
+              "physical_top_above_grade_m": -0.015599060967714675,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.09467381125319414,
+              "physical_bottom_below_grade_m": -0.018313084567672524,
+              "physical_radius_m": 0.003103529924769643,
+              "physical_top_above_grade_m": -0.016910302149113463,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.11059075331983866,
+              "physical_bottom_below_grade_m": -0.01910008533972653,
+              "physical_radius_m": 0.001277924086669853,
+              "physical_top_above_grade_m": -0.018143406289058094,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "age": 0.404,
+      "index": 8,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7259,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 310,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 461,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "d52699e9680c0a442c1f5073d75284469ab7457b750a1a1b2b249f24b0a1da3a",
+      "actual_original_R7_native_sha256": "4475158e80c0b05002cbf9b82653cf1fbaa04c14c1fe81f4341513753519e92e",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "4475158e80c0b05002cbf9b82653cf1fbaa04c14c1fe81f4341513753519e92e",
+      "age": 0.43200000000000005,
+      "index": 9,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7427,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 237,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 466,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "805e8dd01c21cc790d81a16236239e303401b2b5c48fb8b3039aca1ac3b8df0a",
+      "actual_original_R7_native_sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.1863135019886015,
+          "actual_genuine_child_lateral_length_m": 0.13514884617402878,
+          "actual_native_socket_radial_m": 0.03463979442950091,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.00020031725735998032,
+              "distance_m": 0.012169556765320102,
+              "physical_bottom_below_grade_m": -0.020367198632356375,
+              "physical_radius_m": 0.020991025772343935,
+              "physical_top_above_grade_m": -0.004979369568967479,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.006216566483703458,
+              "distance_m": 0.024346867342511264,
+              "physical_bottom_below_grade_m": -0.01699979274097747,
+              "physical_radius_m": 0.01910183345283298,
+              "physical_top_above_grade_m": -0.005131833138811957,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.011112895997123258,
+              "distance_m": 0.04059030732290378,
+              "physical_bottom_below_grade_m": -0.01512224044906692,
+              "physical_radius_m": 0.01637300010242827,
+              "physical_top_above_grade_m": -0.005323827378841713,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.05820259608706252,
+              "physical_bottom_below_grade_m": -0.02121452995856574,
+              "physical_radius_m": 0.01301443597885324,
+              "physical_top_above_grade_m": -0.013080875792490326,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.07723091726587122,
+              "physical_bottom_below_grade_m": -0.021859819298688004,
+              "physical_radius_m": 0.009655871855278211,
+              "physical_top_above_grade_m": -0.01539116788472275,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.09638157902101126,
+              "physical_bottom_below_grade_m": -0.02242782693114653,
+              "physical_radius_m": 0.00629730773170318,
+              "physical_top_above_grade_m": -0.017624438528386268,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.11714720310874134,
+              "physical_bottom_below_grade_m": -0.023352525392123437,
+              "physical_radius_m": 0.0035684743812984692,
+              "physical_top_above_grade_m": -0.019902351577146128,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.13684135227980532,
+              "physical_bottom_below_grade_m": -0.02455044580957705,
+              "physical_radius_m": 0.0014693718040640757,
+              "physical_top_above_grade_m": -0.022141390101636904,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 0.1863135019886015,
+          "actual_genuine_child_lateral_length_m": 0.1470340165550798,
+          "actual_native_socket_radial_m": 0.03187440130473659,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0048451829096386005,
+              "distance_m": 0.013239286331406029,
+              "physical_bottom_below_grade_m": -0.021099569585698728,
+              "physical_radius_m": 0.02283700466776186,
+              "physical_top_above_grade_m": -0.007178514770840716,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.010077471426200985,
+              "distance_m": 0.026484219285153814,
+              "physical_bottom_below_grade_m": -0.018743322894298843,
+              "physical_radius_m": 0.020781674247663293,
+              "physical_top_above_grade_m": -0.007327894245370216,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.012090178941756277,
+              "distance_m": 0.04414442453749388,
+              "physical_bottom_below_grade_m": -0.018649366282159133,
+              "physical_radius_m": 0.017812863640854253,
+              "physical_top_above_grade_m": -0.008917757030830937,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.06328222559650114,
+              "physical_bottom_below_grade_m": -0.025125410600037423,
+              "physical_radius_m": 0.014158942894012353,
+              "physical_top_above_grade_m": -0.01738993518660298,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.08394948241594463,
+              "physical_bottom_below_grade_m": -0.025742026852012514,
+              "physical_radius_m": 0.010505022147170456,
+              "physical_top_above_grade_m": -0.019919473535547738,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.10474583849993409,
+              "physical_bottom_below_grade_m": -0.026324293344451046,
+              "physical_radius_m": 0.006851101400328558,
+              "physical_top_above_grade_m": -0.02235511666456003,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.12730104163229125,
+              "physical_bottom_below_grade_m": -0.02731278707454386,
+              "physical_radius_m": 0.0038822907935195166,
+              "physical_top_above_grade_m": -0.024849872157855304,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14870571076113648,
+              "physical_bottom_below_grade_m": -0.028634149839526602,
+              "physical_radius_m": 0.0015985903267433303,
+              "physical_top_above_grade_m": -0.027330195889117576,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "age": 0.46,
+      "index": 9,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7519,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 194,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 482,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "51a312f45200c49cb206c9678473f61ac122df43aa229fb0c538d99ebcfce885",
+      "actual_original_R7_native_sha256": "22f917050f9b39d2fcf0660652e253b9cc89a1808c6c2bfaac42bb1e8cf7cb25",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "22f917050f9b39d2fcf0660652e253b9cc89a1808c6c2bfaac42bb1e8cf7cb25",
+      "age": 0.488,
+      "index": 10,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7675,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 175,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 484,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "47fbba45c0aab3dc336746a2a95adf7055c9585a4bc9f3a644cf0cbd3d204e24",
+      "actual_original_R7_native_sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.3127744474968224,
+          "actual_genuine_child_lateral_length_m": 0.1724997676637729,
+          "actual_native_socket_radial_m": 0.04062262474496974,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0012569115303753793,
+              "distance_m": 0.015534829444950249,
+              "physical_bottom_below_grade_m": -0.026306374912460555,
+              "physical_radius_m": 0.024616501829921575,
+              "physical_top_above_grade_m": -0.0018034696720946337,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0076489391286445755,
+              "distance_m": 0.031079884156793646,
+              "physical_bottom_below_grade_m": -0.020871859476461786,
+              "physical_radius_m": 0.022401016665228635,
+              "physical_top_above_grade_m": -0.002317787652495464,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.01259649710337069,
+              "distance_m": 0.05180874899839611,
+              "physical_bottom_below_grade_m": -0.017964829872972404,
+              "physical_radius_m": 0.01920087142733883,
+              "physical_top_above_grade_m": -0.0029319612466804025,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.0742707356141188,
+              "physical_bottom_below_grade_m": -0.027818364120605576,
+              "physical_radius_m": 0.015262231134551376,
+              "physical_top_above_grade_m": -0.01566181140531192,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.09852945417410647,
+              "physical_bottom_below_grade_m": -0.028330447270269073,
+              "physical_radius_m": 0.011323590841763926,
+              "physical_top_above_grade_m": -0.019050756653824243,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.12294266357857374,
+              "physical_bottom_below_grade_m": -0.02860226950218263,
+              "physical_radius_m": 0.007384950548976472,
+              "physical_top_above_grade_m": -0.02219997611843541,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14942434602655041,
+              "physical_bottom_below_grade_m": -0.029528534499081917,
+              "physical_radius_m": 0.004184805311086668,
+              "physical_top_above_grade_m": -0.025464449357883688,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.1745474841314782,
+              "physical_bottom_below_grade_m": -0.031163118897435275,
+              "physical_radius_m": 0.0017231551280945103,
+              "physical_top_above_grade_m": -0.028897919878620223,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 0.3127744474968224,
+          "actual_genuine_child_lateral_length_m": 0.1907099239612822,
+          "actual_native_socket_radial_m": 0.0379851644434185,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0059960589361360474,
+              "distance_m": 0.01717379502729962,
+              "physical_bottom_below_grade_m": -0.028111660578563277,
+              "physical_radius_m": 0.02721517400143742,
+              "physical_top_above_grade_m": -0.0032269063122447174,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.011401938853814178,
+              "distance_m": 0.034356507451678495,
+              "physical_bottom_below_grade_m": -0.02447074037625225,
+              "physical_radius_m": 0.024765808341308055,
+              "physical_top_above_grade_m": -0.003759858646458842,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.014408033294878633,
+              "distance_m": 0.05726511986405729,
+              "physical_bottom_below_grade_m": -0.023347217597377845,
+              "physical_radius_m": 0.02122783572112119,
+              "physical_top_above_grade_m": -0.0056492469899256164,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.0820852210335403,
+              "physical_bottom_below_grade_m": -0.03404889477098075,
+              "physical_radius_m": 0.0168734078808912,
+              "physical_top_above_grade_m": -0.019981034994654374,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.10888869425495501,
+              "physical_bottom_below_grade_m": -0.03405104021779521,
+              "physical_radius_m": 0.012518980040661215,
+              "physical_top_above_grade_m": -0.023613407256376912,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.13586302778844947,
+              "physical_bottom_below_grade_m": -0.03379254851763452,
+              "physical_radius_m": 0.008164552200431226,
+              "physical_top_above_grade_m": -0.02698527756942899,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.1651229798363326,
+              "physical_bottom_below_grade_m": -0.03445514249204476,
+              "physical_radius_m": 0.004626579580244362,
+              "physical_top_above_grade_m": -0.030503842580713116,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.19288566077250938,
+              "physical_bottom_below_grade_m": -0.036097066363953385,
+              "physical_radius_m": 0.0019050621801006196,
+              "physical_top_above_grade_m": -0.034284538851640865,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "age": 0.516,
+      "index": 10,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7897,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 169,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 475,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "2bc6957d16944c1cb3f9e29c88a9427187559a43bd368341ac9acfb0f8224b37",
+      "actual_original_R7_native_sha256": "e8b14136cdc9695a6e25f035c5ebeda01ab91da84893e136052e6cbe849620fa",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "e8b14136cdc9695a6e25f035c5ebeda01ab91da84893e136052e6cbe849620fa",
+      "age": 0.546,
+      "index": 11,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7888,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 150,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 468,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "869d978f945ebaae76c45faea1f8a3478f70d84598be61e81c8fa35be9417c91",
+      "actual_original_R7_native_sha256": "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.463821230882775,
+          "actual_genuine_child_lateral_length_m": 0.21677658329944713,
+          "actual_native_socket_radial_m": 0.04653568196623674,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.003321433432990056,
+              "distance_m": 0.01952433935288707,
+              "physical_bottom_below_grade_m": -0.03137629953611208,
+              "physical_radius_m": 0.028199696781542088,
+              "physical_top_above_grade_m": 0.0029592468005821266,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.009934747530054591,
+              "distance_m": 0.03906137119803045,
+              "physical_bottom_below_grade_m": -0.02412831210445296,
+              "physical_radius_m": 0.0256617240712033,
+              "physical_top_above_grade_m": 0.0016860882282867446,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.014686894521366123,
+              "distance_m": 0.06510460811377963,
+              "physical_bottom_below_grade_m": -0.020797396363959723,
+              "physical_radius_m": 0.02199576348960283,
+              "physical_top_above_grade_m": 0.00016755426116058745,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.09331009803104204,
+              "physical_bottom_below_grade_m": -0.03479847315952671,
+              "physical_radius_m": 0.017483812004556093,
+              "physical_top_above_grade_m": -0.018133434934875882,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.12376583349531393,
+              "physical_bottom_below_grade_m": -0.034647674835659045,
+              "physical_radius_m": 0.01297186051950936,
+              "physical_top_above_grade_m": -0.022279473042969986,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.15441816118103563,
+              "physical_bottom_below_grade_m": -0.034054028842744485,
+              "physical_radius_m": 0.008459909034462625,
+              "physical_top_above_grade_m": -0.025875747218728172,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.18767424436807842,
+              "physical_bottom_below_grade_m": -0.034481385796590026,
+              "physical_radius_m": 0.004793948452862155,
+              "physical_top_above_grade_m": -0.02970789463320968,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.21922525078196495,
+              "physical_bottom_below_grade_m": -0.03635007653351654,
+              "physical_radius_m": 0.001973978774707946,
+              "physical_top_above_grade_m": -0.03419596315647566,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 0.463821230882775,
+          "actual_genuine_child_lateral_length_m": 0.23695815526334624,
+          "actual_native_socket_radial_m": 0.04302358813104683,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.007932730417676854,
+              "distance_m": 0.021341576779184534,
+              "physical_bottom_below_grade_m": -0.033439133061316274,
+              "physical_radius_m": 0.030825045891185874,
+              "physical_top_above_grade_m": 0.002602585424472479,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.013663679551566409,
+              "distance_m": 0.042692593749616155,
+              "physical_bottom_below_grade_m": -0.028386009374335195,
+              "physical_radius_m": 0.028050791760979146,
+              "physical_top_above_grade_m": 0.0013199005541143951,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.01631914194239252,
+              "distance_m": 0.07114078772691569,
+              "physical_bottom_below_grade_m": -0.027473628527897302,
+              "physical_radius_m": 0.02404353579512498,
+              "physical_top_above_grade_m": -0.002094542906691709,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.10193213571199153,
+              "physical_bottom_below_grade_m": -0.04256346993652563,
+              "physical_radius_m": 0.01911152845253524,
+              "physical_top_above_grade_m": -0.022389825582950523,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.13516269688877647,
+              "physical_bottom_below_grade_m": -0.04184788984684798,
+              "physical_radius_m": 0.014179521109945503,
+              "physical_top_above_grade_m": -0.02687993838657551,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.16859936819078794,
+              "physical_bottom_below_grade_m": -0.040494250273329986,
+              "physical_radius_m": 0.009247513767355761,
+              "physical_top_above_grade_m": -0.030732284731417796,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.20487804386493766,
+              "physical_bottom_below_grade_m": -0.04041722577060315,
+              "physical_radius_m": 0.005240257801501599,
+              "physical_top_above_grade_m": -0.03488529250347784,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.23930728053588446,
+              "physical_bottom_below_grade_m": -0.04228364029204013,
+              "physical_radius_m": 0.0021577532123830115,
+              "physical_top_above_grade_m": -0.039924785465806044,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "age": 0.576,
+      "index": 11,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7945,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 161,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 465,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "ea878dd5a287c661b9a665fbfd41119e543dff62922e929185c2cb6f535f3699",
+      "actual_original_R7_native_sha256": "26e1272d8829c6811b849fbf9cc1a155d61062061e63adcfb152246fa25d7990",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "26e1272d8829c6811b849fbf9cc1a155d61062061e63adcfb152246fa25d7990",
+      "age": 0.6054999999999999,
+      "index": 12,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 8013,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 149,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 465,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "8f26b742d9b53980880cb9d63a14cbd2b59b6132632f7897e862c635976a8679",
+      "actual_original_R7_native_sha256": "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.6154452314568044,
+          "actual_genuine_child_lateral_length_m": 0.25967512445667473,
+          "actual_native_socket_radial_m": 0.051200275181174884,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.006061148813133067,
+              "distance_m": 0.023390016441502782,
+              "physical_bottom_below_grade_m": -0.0336936386586657,
+              "physical_radius_m": 0.031026347401295146,
+              "physical_top_above_grade_m": 0.00710359048998688,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.012748527366431882,
+              "distance_m": 0.0467932508765265,
+              "physical_bottom_below_grade_m": -0.0260565144772476,
+              "physical_radius_m": 0.028233976135178585,
+              "physical_top_above_grade_m": 0.0048940494370502356,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.016425713330097427,
+              "distance_m": 0.07797586125768137,
+              "physical_bottom_below_grade_m": -0.023597977609836576,
+              "physical_radius_m": 0.024200550973010215,
+              "physical_top_above_grade_m": 0.0015708217999255585,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.11172648288357419,
+              "physical_bottom_below_grade_m": -0.04012846410415998,
+              "physical_radius_m": 0.01923633538880299,
+              "physical_top_above_grade_m": -0.020121637625286404,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.1481605701683974,
+              "physical_bottom_below_grade_m": -0.03907313682082417,
+              "physical_radius_m": 0.014272119804595768,
+              "physical_top_above_grade_m": -0.024228690490138535,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.184836782654601,
+              "physical_bottom_below_grade_m": -0.037076116217555036,
+              "physical_radius_m": 0.009307904220388543,
+              "physical_top_above_grade_m": -0.027394528367068332,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2246367648066444,
+              "physical_bottom_below_grade_m": -0.03642742022149677,
+              "physical_radius_m": 0.0052744790582201755,
+              "physical_top_above_grade_m": -0.030940933386108677,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2623911233790488,
+              "physical_bottom_below_grade_m": -0.038070741144821285,
+              "physical_radius_m": 0.0021718443180906606,
+              "physical_top_above_grade_m": -0.03581150468332687,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 0.6154452314568044,
+          "actual_genuine_child_lateral_length_m": 0.27971805665507243,
+          "actual_native_socket_radial_m": 0.04664699807597862,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.009902759722789043,
+              "distance_m": 0.02519491664331226,
+              "physical_bottom_below_grade_m": -0.03645915661018341,
+              "physical_radius_m": 0.03342110499938709,
+              "physical_top_above_grade_m": 0.006979303691935283,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.015799144606001313,
+              "distance_m": 0.050398269802963816,
+              "physical_bottom_below_grade_m": -0.030550799356636578,
+              "physical_radius_m": 0.03041320554944225,
+              "physical_top_above_grade_m": 0.004807159745367136,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.017693526176146102,
+              "distance_m": 0.08396147327589414,
+              "physical_bottom_below_grade_m": -0.03044240062147819,
+              "physical_radius_m": 0.02606846189952193,
+              "physical_top_above_grade_m": -0.00027509602608486046,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.12026165720665469,
+              "physical_bottom_below_grade_m": -0.04772668163412307,
+              "physical_radius_m": 0.020721085099619993,
+              "physical_top_above_grade_m": -0.02374676882770042,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.15942503500672942,
+              "physical_bottom_below_grade_m": -0.04592991931798111,
+              "physical_radius_m": 0.015373708299718061,
+              "physical_top_above_grade_m": -0.02813776895933122,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.198838120237944,
+              "physical_bottom_below_grade_m": -0.04305329848289291,
+              "physical_radius_m": 0.010026331499816125,
+              "physical_top_above_grade_m": -0.031449342033657415,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.24160380171302165,
+              "physical_bottom_below_grade_m": -0.041740010624989624,
+              "physical_radius_m": 0.005681587849895805,
+              "physical_top_above_grade_m": -0.035164211404528724,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2821770784539355,
+              "physical_bottom_below_grade_m": -0.04324984528292028,
+              "physical_radius_m": 0.0023394773499570963,
+              "physical_top_above_grade_m": -0.04054208038515245,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "age": 0.635,
+      "index": 12,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 8027,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 154,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 460,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "94cd625ab7e69f1cc2d44e5cf28ebd65c20edf321cebbf9c6dba2d24bbdd7d0a",
+      "actual_original_R7_native_sha256": "3034a92d8800a6b7ce05473ed74d42567623f1262a35efc70c83f508d8aeb43d",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "3034a92d8800a6b7ce05473ed74d42567623f1262a35efc70c83f508d8aeb43d",
+      "age": 0.663,
+      "index": 13,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 8127,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 154,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 456,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "46c7275b0db8a83e734d82b6dc9b09fefb5dd491f121d42eff957356eef91665",
+      "actual_original_R7_native_sha256": "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.7506457726844069,
+          "actual_genuine_child_lateral_length_m": 0.29598537904446226,
+          "actual_native_socket_radial_m": 0.0544047538640974,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.008438307134812023,
+              "distance_m": 0.026661872996144507,
+              "physical_bottom_below_grade_m": -0.03414980667505243,
+              "physical_radius_m": 0.03296819768441538,
+              "physical_top_above_grade_m": 0.009798779758025651,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.01493866565839333,
+              "distance_m": 0.05333805823750615,
+              "physical_bottom_below_grade_m": -0.026620076534181577,
+              "physical_radius_m": 0.030001059892818,
+              "physical_top_above_grade_m": 0.006762163319371154,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.01745375171527873,
+              "distance_m": 0.0888744761776173,
+              "physical_bottom_below_grade_m": -0.025266801632500502,
+              "physical_radius_m": 0.025715194193844,
+              "physical_top_above_grade_m": 0.00190950793265384,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.1273293328077719,
+              "physical_bottom_below_grade_m": -0.042327642066659045,
+              "physical_radius_m": 0.02044028256433754,
+              "physical_top_above_grade_m": -0.020724986338089026,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.16884690135119468,
+              "physical_bottom_below_grade_m": -0.040310350506884085,
+              "physical_radius_m": 0.015165370934831076,
+              "physical_top_above_grade_m": -0.02428181390296156,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.21065745276963657,
+              "physical_bottom_below_grade_m": -0.03704054964491676,
+              "physical_radius_m": 0.009890459305324615,
+              "physical_top_above_grade_m": -0.026586675463971605,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.25603021618415495,
+              "physical_bottom_below_grade_m": -0.03528237313853725,
+              "physical_radius_m": 0.005604593606350615,
+              "physical_top_above_grade_m": -0.029358227184134254,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2990484731988301,
+              "physical_bottom_below_grade_m": -0.03643575661367584,
+              "physical_radius_m": 0.002307773837909077,
+              "physical_top_above_grade_m": -0.033996296995540486,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 0.7506457726844069,
+          "actual_genuine_child_lateral_length_m": 0.31345037991024893,
+          "actual_native_socket_radial_m": 0.048730026014006306,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.011267762244036836,
+              "distance_m": 0.02823473577895302,
+              "physical_bottom_below_grade_m": -0.03799081074456909,
+              "physical_radius_m": 0.034913528913142214,
+              "physical_top_above_grade_m": 0.009296561471693028,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.01723653413919888,
+              "distance_m": 0.05647666640254148,
+              "physical_bottom_below_grade_m": -0.03159657190778737,
+              "physical_radius_m": 0.031771311310959414,
+              "physical_top_above_grade_m": 0.006404200472316717,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.018483632954016466,
+              "distance_m": 0.0940725890011537,
+              "physical_bottom_below_grade_m": -0.032043815177595796,
+              "physical_radius_m": 0.02723255255225093,
+              "physical_top_above_grade_m": 0.00025632174687510115,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.13471659328778038,
+              "physical_bottom_below_grade_m": -0.049564862323229326,
+              "physical_radius_m": 0.02164638792614817,
+              "physical_top_above_grade_m": -0.023889499793027253,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.1785658676556406,
+              "physical_bottom_below_grade_m": -0.04666193388207871,
+              "physical_radius_m": 0.016060223300045418,
+              "physical_top_above_grade_m": -0.027611774208583507,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.22271018771462653,
+              "physical_bottom_below_grade_m": -0.04228235709940252,
+              "physical_radius_m": 0.010474058673942663,
+              "physical_top_above_grade_m": -0.02985789941547879,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2706106762832866,
+              "physical_bottom_below_grade_m": -0.039606827084044775,
+              "physical_radius_m": 0.005935299915234176,
+              "physical_top_above_grade_m": -0.03256604237607317,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.31602516396035035,
+              "physical_bottom_below_grade_m": -0.04049084709121258,
+              "physical_radius_m": 0.002443947023919955,
+              "physical_top_above_grade_m": -0.037591604948470726,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "age": 0.691,
+      "index": 13,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 8241,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 172,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 448,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "d4ee5f005e320c76b3bf7940c47de0f191f7db1bfa71b5318ec435a56e959d2f",
+      "actual_original_R7_native_sha256": "1f86612782e9a163a27887e34fd29a0315c4ef7acd89f3038bb57b0633c902d7",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "1f86612782e9a163a27887e34fd29a0315c4ef7acd89f3038bb57b0633c902d7",
+      "age": 0.7195,
+      "index": 14,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 8175,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 176,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 442,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "151f4c09bac807a892c15ae9c38faf6870a3cc87d66547de8727c7dc0166fb7c",
+      "actual_original_R7_native_sha256": "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.8681894296609128,
+          "actual_genuine_child_lateral_length_m": 0.32253369766489565,
+          "actual_native_socket_radial_m": 0.05598607053049215,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.008030424315349366,
+              "distance_m": 0.029057612056890444,
+              "physical_bottom_below_grade_m": -0.034747922347932336,
+              "physical_radius_m": 0.03392644410143973,
+              "physical_top_above_grade_m": 0.012001742886594089,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.015212737261720743,
+              "distance_m": 0.058122054452981825,
+              "physical_bottom_below_grade_m": -0.026864109537643552,
+              "physical_radius_m": 0.030873064132310158,
+              "physical_top_above_grade_m": 0.008278704858406828,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.017961058641938678,
+              "distance_m": 0.09679267345018605,
+              "physical_bottom_below_grade_m": -0.026004079164650088,
+              "physical_radius_m": 0.02646262639912299,
+              "physical_top_above_grade_m": 0.0025786405116641938,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.13855928184763924,
+              "physical_bottom_below_grade_m": -0.04373859338514488,
+              "physical_radius_m": 0.021034395342892632,
+              "physical_top_above_grade_m": -0.02101774906597023,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.18359247584261024,
+              "physical_bottom_below_grade_m": -0.0412241878498892,
+              "physical_radius_m": 0.015606164286662278,
+              "physical_top_above_grade_m": -0.024365818213639315,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2289293930494955,
+              "physical_bottom_below_grade_m": -0.03689049712860901,
+              "physical_radius_m": 0.010177933230431918,
+              "physical_top_above_grade_m": -0.025895297916627258,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2781519416687169,
+              "physical_bottom_below_grade_m": -0.033990545862908575,
+              "physical_radius_m": 0.005767495497244755,
+              "physical_top_above_grade_m": -0.027759574553603235,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.324837815230016,
+              "physical_bottom_below_grade_m": -0.034652448277772745,
+              "physical_radius_m": 0.0023748510871007813,
+              "physical_top_above_grade_m": -0.03208662201406851,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 0.8681894296609128,
+          "actual_genuine_child_lateral_length_m": 0.3343719906253756,
+          "actual_native_socket_radial_m": 0.04909033925368943,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.009755644158879662,
+              "distance_m": 0.030123217251204915,
+              "physical_bottom_below_grade_m": -0.03998195199369131,
+              "physical_radius_m": 0.03517168200150398,
+              "physical_top_above_grade_m": 0.010904569738322389,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.016803766577220866,
+              "distance_m": 0.06024058428384404,
+              "physical_bottom_below_grade_m": -0.0329301611437315,
+              "physical_radius_m": 0.03200623062136862,
+              "physical_top_above_grade_m": 0.007514328500191755,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.01862030223609034,
+              "distance_m": 0.10027113815728805,
+              "physical_bottom_below_grade_m": -0.03291306646446383,
+              "physical_radius_m": 0.027433911961173105,
+              "physical_top_above_grade_m": 0.0008316741836376924,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14344824153302624,
+              "physical_bottom_below_grade_m": -0.05062823701837229,
+              "physical_radius_m": 0.02180644284093247,
+              "physical_top_above_grade_m": -0.023804313837058704,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.18995776301196843,
+              "physical_bottom_below_grade_m": -0.047014643855650295,
+              "physical_radius_m": 0.016178973720691832,
+              "physical_top_above_grade_m": -0.027112100370606438,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.23676719525862988,
+              "physical_bottom_below_grade_m": -0.041282476177902816,
+              "physical_radius_m": 0.010551504600451194,
+              "physical_top_above_grade_m": -0.028301970640871223,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.28758355882387837,
+              "physical_bottom_below_grade_m": -0.037104837620021924,
+              "physical_radius_m": 0.005979185940255677,
+              "physical_top_above_grade_m": -0.02974887374780954,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.3357689703273407,
+              "physical_bottom_below_grade_m": -0.03723066806838661,
+              "physical_radius_m": 0.0024620177401052787,
+              "physical_top_above_grade_m": -0.034201614573182264,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "age": 0.748,
+      "index": 14,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 8128,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 187,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 442,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "734d826d5d59eca521ba4867c6bb03e59fb5d9b71da9dfd68d5221007c5c43bf",
+      "actual_original_R7_native_sha256": "ecdad14b1aee8f09f5469498745c1efbad685ffa0870db6114d3afae4d8fe442",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "ecdad14b1aee8f09f5469498745c1efbad685ffa0870db6114d3afae4d8fe442",
+      "age": 0.7775000000000001,
+      "index": 15,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7981,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 187,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 436,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "4aeb4b7b6811d5cf00a6195cbe12e896f431a478cb6ee4b34cf7192b667d4cb6",
+      "actual_original_R7_native_sha256": "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.9564638464061669,
+          "actual_genuine_child_lateral_length_m": 0.3352193085371668,
+          "actual_native_socket_radial_m": 0.05585424811449616,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.004758274225105788,
+              "distance_m": 0.03020694587032871,
+              "physical_bottom_below_grade_m": -0.03634908968561457,
+              "physical_radius_m": 0.0338465623418301,
+              "physical_top_above_grade_m": 0.01316736633792913,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.013808371611206476,
+              "distance_m": 0.060393315187342686,
+              "physical_bottom_below_grade_m": -0.027447243587124897,
+              "physical_radius_m": 0.030800371731065396,
+              "physical_top_above_grade_m": 0.009081012059058712,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.017918768298615932,
+              "distance_m": 0.10043483202562047,
+              "physical_bottom_below_grade_m": -0.026112812530976328,
+              "physical_radius_m": 0.02640031862662748,
+              "physical_top_above_grade_m": 0.0029546610962467084,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.1434790819550135,
+              "physical_bottom_below_grade_m": -0.04458684823890944,
+              "physical_radius_m": 0.020984868651934663,
+              "physical_top_above_grade_m": -0.021480280197422683,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.18971996131193058,
+              "physical_bottom_below_grade_m": -0.041893111192321045,
+              "physical_radius_m": 0.015569418677241847,
+              "physical_top_above_grade_m": -0.024748246864335178,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.23621342635649153,
+              "physical_bottom_below_grade_m": -0.03645868664116184,
+              "physical_radius_m": 0.01015396870254903,
+              "physical_top_above_grade_m": -0.025276448624417903,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2867502856233019,
+              "physical_bottom_below_grade_m": -0.03200390288490776,
+              "physical_radius_m": 0.005753915598111118,
+              "physical_top_above_grade_m": -0.025666830838624408,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.334754045957794,
+              "physical_bottom_below_grade_m": -0.0318128924994854,
+              "physical_radius_m": 0.0023692593639281076,
+              "physical_top_above_grade_m": -0.02920333719973141,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 0.9564638464061669,
+          "actual_genuine_child_lateral_length_m": 0.3368669708487499,
+          "actual_native_socket_radial_m": 0.04747302069989516,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.007021624581298572,
+              "distance_m": 0.030351948466181614,
+              "physical_bottom_below_grade_m": -0.042862384283467087,
+              "physical_radius_m": 0.03401292419428616,
+              "physical_top_above_grade_m": 0.011239325653655038,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.016423653963314428,
+              "distance_m": 0.06065328964289492,
+              "physical_bottom_below_grade_m": -0.034246898919623424,
+              "physical_radius_m": 0.030951761016800403,
+              "physical_top_above_grade_m": 0.0077517560384456835,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.018006842220504433,
+              "distance_m": 0.10076266796340669,
+              "physical_bottom_below_grade_m": -0.03517516848883129,
+              "physical_radius_m": 0.026530080871543203,
+              "physical_top_above_grade_m": -0.000792440501301924,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14377095938813583,
+              "physical_bottom_below_grade_m": -0.05256311848852941,
+              "physical_radius_m": 0.021088013000457418,
+              "physical_top_above_grade_m": -0.0252340647249289,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.18991120628833527,
+              "physical_bottom_below_grade_m": -0.04807354433225914,
+              "physical_radius_m": 0.015645945129371633,
+              "physical_top_above_grade_m": -0.02779828665830304,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.23631612243591094,
+              "physical_bottom_below_grade_m": -0.040463636257733596,
+              "physical_radius_m": 0.010203877258285846,
+              "physical_top_above_grade_m": -0.02724170609046484,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.28677502714423075,
+              "physical_bottom_below_grade_m": -0.033962606796297146,
+              "physical_radius_m": 0.005782197113028647,
+              "physical_top_above_grade_m": -0.02647101903530039,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.334668467903098,
+              "physical_bottom_below_grade_m": -0.03276813118227044,
+              "physical_radius_m": 0.0023809046936000312,
+              "physical_top_above_grade_m": -0.029683752454231414,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "age": 0.807,
+      "index": 15,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7806,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 179,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 439,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "7e9680a6c127ba60d47196c3dd89589c8f45f7a599c2bebb87d0bfc6e6b9361f",
+      "actual_original_R7_native_sha256": "cd5c46c2d8ea1d90b61ccea459eac81ff03d29cd61a03767d714d59e58b1a25e",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "cd5c46c2d8ea1d90b61ccea459eac81ff03d29cd61a03767d714d59e58b1a25e",
+      "age": 0.8335,
+      "index": 16,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7434,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 184,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 437,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "8a363d0a0afb68b2a4e843b0947feedbc0f59dadbf479f65f24b0b2f7d582d48",
+      "actual_original_R7_native_sha256": "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 0.9965148222559351,
+          "actual_genuine_child_lateral_length_m": 0.3389086301719915,
+          "actual_native_socket_radial_m": 0.05545973575000933,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0030140687426002295,
+              "distance_m": 0.030540779234571748,
+              "physical_bottom_below_grade_m": -0.035728871338980124,
+              "physical_radius_m": 0.03360749570339189,
+              "physical_top_above_grade_m": 0.013532282154092124,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.012086322992163613,
+              "distance_m": 0.061065840336841384,
+              "physical_bottom_below_grade_m": -0.027031362791470167,
+              "physical_radius_m": 0.03058282109008662,
+              "physical_top_above_grade_m": 0.00933191996151929,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.01739202537464605,
+              "distance_m": 0.10156536139585881,
+              "physical_bottom_below_grade_m": -0.024825476585047315,
+              "physical_radius_m": 0.026213846648645674,
+              "physical_top_above_grade_m": 0.004287174231212836,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.1451065572404472,
+              "physical_bottom_below_grade_m": -0.04282283531572126,
+              "physical_radius_m": 0.02083664733610297,
+              "physical_top_above_grade_m": -0.01968040895685195,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.19187832779592864,
+              "physical_bottom_below_grade_m": -0.04013425858591739,
+              "physical_radius_m": 0.015459448023560269,
+              "physical_top_above_grade_m": -0.022962831787252128,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.23889679700036964,
+              "physical_bottom_below_grade_m": -0.03459901198701863,
+              "physical_radius_m": 0.010082248711017566,
+              "physical_top_above_grade_m": -0.023399478503691524,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2899973049314042,
+              "physical_bottom_below_grade_m": -0.0299516067326368,
+              "physical_radius_m": 0.005713274269576621,
+              "physical_top_above_grade_m": -0.0236047513546508,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.3385256396025902,
+              "physical_bottom_below_grade_m": -0.029523663612207807,
+              "physical_radius_m": 0.002352524699237432,
+              "physical_top_above_grade_m": -0.026910086747643006,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 0.9965148222559351,
+          "actual_genuine_child_lateral_length_m": 0.33625493876619494,
+          "actual_native_socket_radial_m": 0.04653986197841284,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.004947736448689464,
+              "distance_m": 0.030297637544458658,
+              "physical_bottom_below_grade_m": -0.041840177100206856,
+              "physical_radius_m": 0.03334434535967483,
+              "physical_top_above_grade_m": 0.011265069236099762,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.014051715934861066,
+              "distance_m": 0.06055839464761955,
+              "physical_bottom_below_grade_m": -0.03364185793037821,
+              "physical_radius_m": 0.030343354277304096,
+              "physical_top_above_grade_m": 0.0077730457281647986,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.01765288871982785,
+              "distance_m": 0.10065420310632156,
+              "physical_bottom_below_grade_m": -0.03245802355963551,
+              "physical_radius_m": 0.026008589380546367,
+              "physical_top_above_grade_m": 0.001539976090759676,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.1437040031206655,
+              "physical_bottom_below_grade_m": -0.04936342900255696,
+              "physical_radius_m": 0.020673494122998393,
+              "physical_top_above_grade_m": -0.02234029559623595,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.18993197026807235,
+              "physical_bottom_below_grade_m": -0.04488764982627308,
+              "physical_radius_m": 0.015338398865450423,
+              "physical_top_above_grade_m": -0.02483942124377044,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.23643628511993398,
+              "physical_bottom_below_grade_m": -0.037369671537019214,
+              "physical_radius_m": 0.010003303607902449,
+              "physical_top_above_grade_m": -0.024295817293091916,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.28698445850956933,
+              "physical_bottom_below_grade_m": -0.03092368122613574,
+              "physical_radius_m": 0.005668538711144721,
+              "physical_top_above_grade_m": -0.023515997360008024,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.33493275081128165,
+              "physical_bottom_below_grade_m": -0.029563445194991905,
+              "physical_radius_m": 0.002334104175177238,
+              "physical_top_above_grade_m": -0.026513607260156162,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "age": 0.86,
+      "index": 16,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 7162,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 174,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 437,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "17f9f3ee396bbe2e7c516463773bf8dfb74033a091598215c09fcd65e9bea808",
+      "actual_original_R7_native_sha256": "6dc983c9e0ccba97d6ba5770824939e01c00b044bd2fcce51bb4ac96cb3f709e",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "6dc983c9e0ccba97d6ba5770824939e01c00b044bd2fcce51bb4ac96cb3f709e",
+      "age": 0.883,
+      "index": 17,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6998,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 185,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 437,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "8ff1d1be91183be2c65174b9202eb48d3ebd84609ea15a03c124aacaf2b75ffc",
+      "actual_original_R7_native_sha256": "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 1.0,
+          "actual_genuine_child_lateral_length_m": 0.34346182182803553,
+          "actual_native_socket_radial_m": 0.05611755483640884,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.006001730164114455,
+              "distance_m": 0.03094677918569601,
+              "physical_bottom_below_grade_m": -0.03398519668524614,
+              "physical_radius_m": 0.034006120973072824,
+              "physical_top_above_grade_m": 0.013897951670313869,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.012967371673822541,
+              "distance_m": 0.06190392167724378,
+              "physical_bottom_below_grade_m": -0.02701207890812552,
+              "physical_radius_m": 0.030945570085496272,
+              "physical_top_above_grade_m": 0.009584266910781505,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.01665892745579007,
+              "distance_m": 0.10308623275112852,
+              "physical_bottom_below_grade_m": -0.025272940282153124,
+              "physical_radius_m": 0.026524774358996805,
+              "physical_top_above_grade_m": 0.004406190079413158,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14754602809677267,
+              "physical_bottom_below_grade_m": -0.04165715423540083,
+              "physical_radius_m": 0.02108379500330515,
+              "physical_top_above_grade_m": -0.018064741400933212,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.19546904419286784,
+              "physical_bottom_below_grade_m": -0.038728504028618084,
+              "physical_radius_m": 0.0156428156476135,
+              "physical_top_above_grade_m": -0.02122344700619551,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2437142291679808,
+              "physical_bottom_below_grade_m": -0.03358766984131801,
+              "physical_radius_m": 0.010201836291921847,
+              "physical_top_above_grade_m": -0.022170699815288006,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2961055714237755,
+              "physical_bottom_below_grade_m": -0.02977445967838468,
+              "physical_radius_m": 0.00578104056542238,
+              "physical_top_above_grade_m": -0.02330447799421219,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.34579128864180586,
+              "physical_bottom_below_grade_m": -0.029760195070159,
+              "physical_radius_m": 0.002380428468115098,
+              "physical_top_above_grade_m": -0.027095951916903446,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 1.0,
+          "actual_genuine_child_lateral_length_m": 0.3441619052502565,
+          "actual_native_socket_radial_m": 0.047560270828298966,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.006287724929030096,
+              "distance_m": 0.03100617753529848,
+              "physical_bottom_below_grade_m": -0.03876961980196715,
+              "physical_radius_m": 0.03407543616339173,
+              "physical_top_above_grade_m": 0.01180126237693252,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.012523601937211908,
+              "distance_m": 0.062021894977531855,
+              "physical_bottom_below_grade_m": -0.03326444306359902,
+              "physical_radius_m": 0.031008646908686478,
+              "physical_top_above_grade_m": 0.008136241442378553,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.016153518900353426,
+              "distance_m": 0.10329454971882789,
+              "physical_bottom_below_grade_m": -0.03120646195332228,
+              "physical_radius_m": 0.02657884020744555,
+              "physical_top_above_grade_m": 0.003740346860649128,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14788439672656095,
+              "physical_bottom_below_grade_m": -0.04579970992675206,
+              "physical_radius_m": 0.021126770421302874,
+              "physical_top_above_grade_m": -0.01802043776275881,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.1959855322924864,
+              "physical_bottom_below_grade_m": -0.04159150228914984,
+              "physical_radius_m": 0.0156747006351602,
+              "physical_top_above_grade_m": -0.020980268797654217,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.24443419042696388,
+              "physical_bottom_below_grade_m": -0.03528616719232468,
+              "physical_radius_m": 0.01022263084901752,
+              "physical_top_above_grade_m": -0.021843552345808703,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2970226092328545,
+              "physical_bottom_below_grade_m": -0.030589273523319964,
+              "physical_radius_m": 0.005792824147776595,
+              "physical_top_above_grade_m": -0.022971497383497727,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.34684925258858834,
+              "physical_bottom_below_grade_m": -0.03006686721781502,
+              "physical_radius_m": 0.0023852805314374215,
+              "physical_top_above_grade_m": -0.026930028301382157,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "age": 0.906,
+      "index": 17,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6922,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 163,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 432,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "c113296058e733d3dc21c3af862eef12c1da2b873d1e2e32390af21650f742db",
+      "actual_original_R7_native_sha256": "7e17d03e99423f79763370dafd4b763493ef792cf5cb00e1f9ce4304416ca806",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "7e17d03e99423f79763370dafd4b763493ef792cf5cb00e1f9ce4304416ca806",
+      "age": 0.9305,
+      "index": 18,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6941,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 157,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 442,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "3af321894675aedc27e1139440dec2caf35ac123826452f85d8c82adee622331",
+      "actual_original_R7_native_sha256": "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 1.0,
+          "actual_genuine_child_lateral_length_m": 0.34328558708031554,
+          "actual_native_socket_radial_m": 0.056088760185909935,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.008468828389551,
+              "distance_m": 0.030926164110329786,
+              "physical_bottom_below_grade_m": -0.03401621118312346,
+              "physical_radius_m": 0.03398867198815005,
+              "physical_top_above_grade_m": 0.013880511065349002,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.01391030433058188,
+              "distance_m": 0.06187614753018682,
+              "physical_bottom_below_grade_m": -0.027052635146694343,
+              "physical_radius_m": 0.03092969150921655,
+              "physical_top_above_grade_m": 0.009573495356883387,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.01636185983597338,
+              "distance_m": 0.10311552875691957,
+              "physical_bottom_below_grade_m": -0.025312910320565943,
+              "physical_radius_m": 0.026511164150757043,
+              "physical_top_above_grade_m": 0.004400000882841367,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14775340688462782,
+              "physical_bottom_below_grade_m": -0.04063887362743244,
+              "physical_radius_m": 0.021072976632653034,
+              "physical_top_above_grade_m": -0.017019862008278635,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.19597134533587227,
+              "physical_bottom_below_grade_m": -0.03747080880097543,
+              "physical_radius_m": 0.015634789114549026,
+              "physical_top_above_grade_m": -0.019946215661453333,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.24455847633246527,
+              "physical_bottom_below_grade_m": -0.03264051180442931,
+              "physical_radius_m": 0.010196601596445016,
+              "physical_top_above_grade_m": -0.021210927640449434,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2972914385396306,
+              "physical_bottom_below_grade_m": -0.029475415518626303,
+              "physical_radius_m": 0.005778074237985509,
+              "physical_top_above_grade_m": -0.022998360188391822,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.34725891537260134,
+              "physical_bottom_below_grade_m": -0.029791670668984954,
+              "physical_radius_m": 0.002379207039170504,
+              "physical_top_above_grade_m": -0.027124542356016086,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 1.0,
+          "actual_genuine_child_lateral_length_m": 0.34324961060824133,
+          "actual_native_socket_radial_m": 0.047434199407878685,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.007894345515919464,
+              "distance_m": 0.030918122493254065,
+              "physical_bottom_below_grade_m": -0.03879892138396017,
+              "physical_radius_m": 0.03398510996121201,
+              "physical_top_above_grade_m": 0.011735285967089719,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.012226908995644615,
+              "distance_m": 0.061863876164725516,
+              "physical_bottom_below_grade_m": -0.03322437148716687,
+              "physical_radius_m": 0.03092645006470293,
+              "physical_top_above_grade_m": 0.008089369313052364,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.014388292343638042,
+              "distance_m": 0.1031292473202484,
+              "physical_bottom_below_grade_m": -0.031129265814610133,
+              "physical_radius_m": 0.02650838576974537,
+              "physical_top_above_grade_m": 0.0037173923307326807,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14785452374132566,
+              "physical_bottom_below_grade_m": -0.043198150059490584,
+              "physical_radius_m": 0.021070768175951448,
+              "physical_top_above_grade_m": -0.015498914277279726,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.196217784194393,
+              "physical_bottom_below_grade_m": -0.03901978715284597,
+              "physical_radius_m": 0.015633150582157525,
+              "physical_top_above_grade_m": -0.018468280213634877,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.24496993315323184,
+              "physical_bottom_below_grade_m": -0.033491561120410046,
+              "physical_radius_m": 0.010195532988363603,
+              "physical_top_above_grade_m": -0.020088124242783115,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2978516696333975,
+              "physical_bottom_below_grade_m": -0.02998641285367736,
+              "physical_radius_m": 0.005777468693406043,
+              "physical_top_above_grade_m": -0.02239097241950473,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.3479222174891509,
+              "physical_bottom_below_grade_m": -0.03003827354862875,
+              "physical_radius_m": 0.002378957697284841,
+              "physical_top_above_grade_m": -0.02691068271158028,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "age": 0.955,
+      "index": 18,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6955,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 157,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 444,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "f265c60b81e28459d8fe035973c0d77e0457bc388fb8259c926dbb87514364e0",
+      "actual_original_R7_native_sha256": "5c58a64f223175f398b7518b024e0344227f92bc5952438a04326c8ab41b30c0",
+      "actual_same_original_root_body_after_proven_young_source_sha256": "5c58a64f223175f398b7518b024e0344227f92bc5952438a04326c8ab41b30c0",
+      "age": 0.9775,
+      "index": 19,
+      "kind": "native_midpoint",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6970,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    },
+    {
+      "actual_changed_existing_original_root_vertices": 0,
+      "actual_global_all_changed_source_strict": {
+        "candidate_pairs": 157,
+        "changed_triangles": 200,
+        "foreign_candidate_triangles": 444,
+        "strict_cross_pairs": 0,
+        "strict_face_pairs": []
+      },
+      "actual_new_lateral_root_candidate_sha256": "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1",
+      "actual_original_R7_native_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+      "actual_physical_new_lateral_root_sections": [
+        {
+          "actual_child_growth_factor": 1.0,
+          "actual_genuine_child_lateral_length_m": 0.34329216729777134,
+          "actual_native_socket_radial_m": 0.05608983531476107,
+          "axis": 3,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.008471206610501547,
+              "distance_m": 0.030926762401882708,
+              "physical_bottom_below_grade_m": -0.03401656472143738,
+              "physical_radius_m": 0.033989323494828846,
+              "physical_top_above_grade_m": 0.013880603587058081,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.013913030119856302,
+              "distance_m": 0.06187732005052711,
+              "physical_bottom_below_grade_m": -0.027053939221865032,
+              "physical_radius_m": 0.03093028438029425,
+              "physical_top_above_grade_m": 0.009573376267303316,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.016365239681235905,
+              "distance_m": 0.10311735927248944,
+              "physical_bottom_below_grade_m": -0.025314472031485902,
+              "physical_radius_m": 0.0265116723259665,
+              "physical_top_above_grade_m": 0.004399820498717405,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14775580244738917,
+              "physical_bottom_below_grade_m": -0.040643849241542476,
+              "physical_radius_m": 0.021073380566793885,
+              "physical_top_above_grade_m": -0.017023740065784883,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.19597423140874567,
+              "physical_bottom_below_grade_m": -0.03747434814515311,
+              "physical_radius_m": 0.01563508880762127,
+              "physical_top_above_grade_m": -0.01994894104889536,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.24456201622789345,
+              "physical_bottom_below_grade_m": -0.03264464456351215,
+              "physical_radius_m": 0.010196797048448654,
+              "physical_top_above_grade_m": -0.02121452981012916,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2972955599288202,
+              "physical_bottom_below_grade_m": -0.02947691613399063,
+              "physical_radius_m": 0.005778184994120904,
+              "physical_top_above_grade_m": -0.022999560301798803,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.34726369523164363,
+              "physical_bottom_below_grade_m": -0.029792677574202793,
+              "physical_radius_m": 0.0023792526446380193,
+              "physical_top_above_grade_m": -0.027125425593571378,
+              "source_station": 7
+            }
+          ]
+        },
+        {
+          "actual_child_growth_factor": 1.0,
+          "actual_genuine_child_lateral_length_m": 0.3432302151816642,
+          "actual_native_socket_radial_m": 0.04743151912360909,
+          "axis": 5,
+          "physical_root_sections": [
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.007896237684210642,
+              "distance_m": 0.030916380565658368,
+              "physical_bottom_below_grade_m": -0.03880089667719261,
+              "physical_radius_m": 0.03398318962194695,
+              "physical_top_above_grade_m": 0.011733585486436972,
+              "source_station": 0
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.012228231827973186,
+              "distance_m": 0.06186037085623724,
+              "physical_bottom_below_grade_m": -0.03322696003493759,
+              "physical_radius_m": 0.030924702555971725,
+              "physical_top_above_grade_m": 0.008087334366690034,
+              "source_station": 1
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.014390605957619172,
+              "distance_m": 0.10312330267247188,
+              "physical_bottom_below_grade_m": -0.03113087001520657,
+              "physical_radius_m": 0.026506887905118622,
+              "physical_top_above_grade_m": 0.0037164079136931417,
+              "source_station": 2
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.14784580656446092,
+              "physical_bottom_below_grade_m": -0.04320165613902049,
+              "physical_radius_m": 0.02106957756560711,
+              "physical_top_above_grade_m": -0.01550192750985859,
+              "source_station": 3
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.19620603911635262,
+              "physical_bottom_below_grade_m": -0.0390226888360336,
+              "physical_radius_m": 0.0156322672260956,
+              "physical_top_above_grade_m": -0.01847081604878959,
+              "source_station": 4
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.2449550925166803,
+              "physical_bottom_below_grade_m": -0.0334926720658592,
+              "physical_radius_m": 0.010194956886584084,
+              "physical_top_above_grade_m": -0.020088996446474397,
+              "source_station": 5
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.29783355348320684,
+              "physical_bottom_below_grade_m": -0.029986627729783333,
+              "physical_radius_m": 0.0057771422357309815,
+              "physical_top_above_grade_m": -0.022391051917162647,
+              "source_station": 6
+            },
+            {
+              "actual_individual_near_soil_crest_lift_m": 0.0,
+              "distance_m": 0.3479009986645873,
+              "physical_bottom_below_grade_m": -0.030037176055367112,
+              "physical_radius_m": 0.0023788232735362865,
+              "physical_top_above_grade_m": -0.02690952943640384,
+              "source_station": 7
+            }
+          ]
+        }
+      ],
+      "actual_same_original_root_body_after_proven_young_source_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+      "age": 1.0,
+      "index": 19,
+      "kind": "saved",
+      "raw_same_local_strict": {
+        "above_grade_face_ids": [],
+        "candidates": 6990,
+        "local_triangles": 4432,
+        "strict_above_grade_cross_pairs": 0,
+        "strict_nonadjacent_cross_pairs": 0
+      }
+    }
+  ],
+  "actual_current_R7_native_source": {
+    "actual_R7_native_master_sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e",
+    "actual_R7_native_readback_sha256": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a",
+    "actual_exact_R7_key_sha256": [
+      "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778"
+    ],
+    "actual_native_frames_decoded": 205,
+    "actual_old_R6_named_key_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+    "actual_requested_original_key_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "source_scope": "Exact actual separate current R7 stock source data-addressed payloads, verified original unchanged names from actual earlier R6 stock."
+  },
+  "actual_exact_original_stable_host_addresses": 29486,
+  "actual_native_direct_lateral_root_source_topology": {
+    "faces": 572888,
+    "nonmanifold_edges": 0,
+    "vertices": 530060,
+    "winding_bad": 0
+  },
+  "actual_new_lateral_root_socket_params": [
+    {
+      "actual_adult_socket_above_grade_m": -0.014830584103423137,
+      "actual_adult_socket_centre_m": [
+        -0.1118826021750768,
+        0.5816923777262369,
+        -0.016206740712126095
+      ],
+      "actual_long_parent_root_m": 0.31563781461329826,
+      "actual_outward_adult_direction": [
+        -0.9997723424338132,
+        0.02133690006552553,
+        0.0
+      ],
+      "actual_parent_forward_direction": [
+        0.02133690006552553,
+        0.9997723424338132,
+        0.0
+      ],
+      "actual_parent_socket_radius_m": 0.05610745388892535,
+      "actual_side_alignment": 0.984493127826571,
+      "axis": 3,
+      "boundary": [
+        3918,
+        3932,
+        3945,
+        3944,
+        3930,
+        3931
+      ],
+      "dormant_exact_original_shared_edge_source_map": [
+        3931,
+        3945,
+        3945,
+        3945,
+        3931,
+        3931
+      ],
+      "dormant_two_original_native_face_windings": [
+        [
+          3930,
+          3931,
+          3945,
+          3944
+        ],
+        [
+          3931,
+          3918,
+          3932,
+          3945
+        ]
+      ],
+      "native_old_source_socket_faces": [
+        3744,
+        3745
+      ],
+      "new_ring_ids": [
+        [
+          529964,
+          529965,
+          529966,
+          529967,
+          529968,
+          529969
+        ],
+        [
+          529970,
+          529971,
+          529972,
+          529973,
+          529974,
+          529975
+        ],
+        [
+          529976,
+          529977,
+          529978,
+          529979,
+          529980,
+          529981
+        ],
+        [
+          529982,
+          529983,
+          529984,
+          529985,
+          529986,
+          529987
+        ],
+        [
+          529988,
+          529989,
+          529990,
+          529991,
+          529992,
+          529993
+        ],
+        [
+          529994,
+          529995,
+          529996,
+          529997,
+          529998,
+          529999
+        ],
+        [
+          530000,
+          530001,
+          530002,
+          530003,
+          530004,
+          530005
+        ],
+        [
+          530006,
+          530007,
+          530008,
+          530009,
+          530010,
+          530011
+        ]
+      ],
+      "original_parent_rings": [
+        [
+          3918,
+          3919,
+          3920,
+          3921,
+          3922,
+          3923,
+          3924,
+          3925,
+          3926,
+          3927,
+          3928,
+          3929,
+          3930,
+          3931
+        ],
+        [
+          3932,
+          3933,
+          3934,
+          3935,
+          3936,
+          3937,
+          3938,
+          3939,
+          3940,
+          3941,
+          3942,
+          3943,
+          3944,
+          3945
+        ]
+      ],
+      "source_angular_sector": 12,
+      "source_station": 0
+    },
+    {
+      "actual_adult_socket_above_grade_m": -0.018172672501216458,
+      "actual_adult_socket_centre_m": [
+        -0.4814312408367793,
+        -0.3666646132866542,
+        -0.02038295652406911
+      ],
+      "actual_long_parent_root_m": 0.26434894323739977,
+      "actual_outward_adult_direction": [
+        0.4703958911514293,
+        -0.8824554977945644,
+        0.0
+      ],
+      "actual_parent_forward_direction": [
+        -0.8824554977945644,
+        -0.4703958911514293,
+        0.0
+      ],
+      "actual_parent_socket_radius_m": 0.04745498195264217,
+      "actual_side_alignment": 0.9791929907496146,
+      "axis": 5,
+      "boundary": [
+        4282,
+        4296,
+        4309,
+        4308,
+        4294,
+        4295
+      ],
+      "dormant_exact_original_shared_edge_source_map": [
+        4295,
+        4309,
+        4309,
+        4309,
+        4295,
+        4295
+      ],
+      "dormant_two_original_native_face_windings": [
+        [
+          4294,
+          4295,
+          4309,
+          4308
+        ],
+        [
+          4295,
+          4282,
+          4296,
+          4309
+        ]
+      ],
+      "native_old_source_socket_faces": [
+        4174,
+        4175
+      ],
+      "new_ring_ids": [
+        [
+          530012,
+          530013,
+          530014,
+          530015,
+          530016,
+          530017
+        ],
+        [
+          530018,
+          530019,
+          530020,
+          530021,
+          530022,
+          530023
+        ],
+        [
+          530024,
+          530025,
+          530026,
+          530027,
+          530028,
+          530029
+        ],
+        [
+          530030,
+          530031,
+          530032,
+          530033,
+          530034,
+          530035
+        ],
+        [
+          530036,
+          530037,
+          530038,
+          530039,
+          530040,
+          530041
+        ],
+        [
+          530042,
+          530043,
+          530044,
+          530045,
+          530046,
+          530047
+        ],
+        [
+          530048,
+          530049,
+          530050,
+          530051,
+          530052,
+          530053
+        ],
+        [
+          530054,
+          530055,
+          530056,
+          530057,
+          530058,
+          530059
+        ]
+      ],
+      "original_parent_rings": [
+        [
+          4282,
+          4283,
+          4284,
+          4285,
+          4286,
+          4287,
+          4288,
+          4289,
+          4290,
+          4291,
+          4292,
+          4293,
+          4294,
+          4295
+        ],
+        [
+          4296,
+          4297,
+          4298,
+          4299,
+          4300,
+          4301,
+          4302,
+          4303,
+          4304,
+          4305,
+          4306,
+          4307,
+          4308,
+          4309
+        ]
+      ],
+      "source_angular_sector": 12,
+      "source_station": 0
+    }
+  ],
+  "actual_new_native_source_vertices": 530060,
+  "actual_original_native_vertices": 529964,
+  "actual_original_removed_face_ids": [
+    3744,
+    3745,
+    4174,
+    4175
+  ],
+  "actual_source_topology_sha256": {
+    "indices": "446f09947cc6c8614ee29ed073f0e88d48c508d195d9c961c04fc36434f061ab",
+    "offset": "121dd74bbe2290fcf229a21f9b24deb740d62289cfc48fcf399462c78fd6517a",
+    "roles": "75e570cd4eeecc075cde2e1ea8db0f1a1942f7b672ba71d28523f2aa8c2a5265"
+  },
+  "failures": [],
+  "schema": "anuxeve.rare-tree.r7-direct-visible-original-lateral-root-source-pilot.v1",
+  "scope": "Actual current R7 same original tree, two physical directly welded lateral roots with small visible irregular near-grade shoulders and genuinely buried tapered continuations. Ginkgo early source composition explicitly not native yet. Exact all original old addresses preserved. No native author or visual signoff.",
+  "separate_ginkgo_proven_young_source_composition_sha256": "f6c5c000bc03d3ce7f1446716743f771f4f4d37266bc779f4ea874296fbfad5d",
+  "species": "ginkgo"
+}

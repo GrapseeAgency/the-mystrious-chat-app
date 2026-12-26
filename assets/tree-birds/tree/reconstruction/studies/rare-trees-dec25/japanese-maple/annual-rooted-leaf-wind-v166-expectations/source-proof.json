@@ -1,0 +1,31 @@
+{
+  "actual_256_distinct_same_pose_release_max_origin_or_rotation_norm_gap": 0.0,
+  "actual_all256_exact_source_plant_petiole_tissue_wind_pivots": true,
+  "actual_all_256_fallen_leaf_final_prototype_ground_contact_1mm": true,
+  "actual_all_quarter_and_integer_flight_source_prototype_vertex_grade_clearance_minimum_m": 0.0009999999999999974,
+  "actual_before_quarter_grade_correction_negative_gap_subframe_count": 0,
+  "actual_future_native_interframe_and_exact_release_wind_proof_required": true,
+  "actual_max_consecutive_source_leaf_orientation_deg": 107.33727711296022,
+  "actual_max_consecutive_source_leaf_origin_step_m": 0.00063792713697634,
+  "actual_max_quarter_frame_ground_clearance_correction_m": 2.0280686432996506e-06,
+  "actual_max_rooted_leaf_petiole_seat_error_m": 2.7755575615628914e-17,
+  "actual_max_source_wind_angle_deg": 15.588212345477716,
+  "actual_native_or_visual_acceptance": false,
+  "actual_quarter_frame_flight_prototype_vertex_grade_witnesses": 19073916,
+  "actual_source_attached_rooted_wind_date_witnesses": 46217,
+  "actual_true_integer_frame_flight_prototype_vertex_grade_witnesses": 6502356,
+  "local_source_caches": [
+    {
+      "bytes": 7659469,
+      "name": "source-actual-rooted-leaf-wind-poses.json",
+      "sha256": "73830dfe6f35d2673944da4288c2653ebdb3cac2507b9d08789be2a03aab0692"
+    },
+    {
+      "bytes": 7613272,
+      "name": "source-wind-release-quarter-frame-paths.json",
+      "sha256": "7042278f58867758744c53f26894ac2fc079d4ac339d6f5968a7b898c16682dd"
+    }
+  ],
+  "scope": "Actual pure same-maple annual new leaf movement. Original full-size prototype, physical new cambial seat, local and spatially coherent natural wind, exact same-pose release. Native actual evaluated proof/optics remain required.",
+  "source_exact_365date_proof_sha256": "b635607a1d69e689dc0fd01bb1340a5ab59d12aa8f935ef853c727b10f4e88f7"
+}

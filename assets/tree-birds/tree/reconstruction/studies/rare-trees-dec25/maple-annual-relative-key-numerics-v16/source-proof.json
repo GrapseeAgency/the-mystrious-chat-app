@@ -1,0 +1,22 @@
+{
+  "actual_all365_future_adult_native_f32_source_triangle_witnesses": 1845440,
+  "actual_exact_old_53505_vertices_unchanged_against_same_original_native_f32_evaluation": true,
+  "actual_future_native_f32_collapsed_triangle_dates": [],
+  "actual_max_consecutive_new_annual_source_vertex_step_m": 0.0013563365642466313,
+  "actual_max_future_mature_body_Basis_add_subtract_error_m": 0.0,
+  "actual_max_future_native_model_new_geometry_error_vs_pure_source_m": 2.4382040301887216e-07,
+  "actual_max_old_active_dormant_source_patch_area_error_m2": 7.525543087965583e-11,
+  "actual_max_old_active_dormant_source_patch_plane_error_m": 3.8086379543987457e-07,
+  "actual_max_prior_interpolated_source_barycentric_vertex_error_m": 4.956522503379753e-07,
+  "actual_max_prior_native_quad_planarity_deviation_m": 1.592576490017852e-06,
+  "actual_min_future_native_f32_surface_triangle_area_m2": 6.0154184858153136e-12,
+  "actual_native_acceptance": false,
+  "actual_old_collapsed_latent_source_patch_count": 9044,
+  "actual_old_interpolated_quad_dates_above3um": [],
+  "actual_old_visible_host_triangle_patch_sample_count": 14380,
+  "actual_original_366_source_frame_dormant_barycentric_witnesses": 913536,
+  "actual_source_only_numerical_candidate_ready": true,
+  "scope": "Pure actual native F32 relative-key model numerical audit, no Blender. Actual original old faces are untouched except selected source annual sockets; native source evaluation still mandatory.",
+  "source_exact_annual_source_proof_sha256": "b635607a1d69e689dc0fd01bb1340a5ab59d12aa8f935ef853c727b10f4e88f7",
+  "source_exact_native_topology_sha256": "8f6b80f92e13e9206bbe166e9ad9ef0103e2c2ded8926ba61b0cc919b5f8389f"
+}

@@ -1,0 +1,170 @@
+{
+  "actual_native_master_sha256": "5d7c64979fda431761899995250117d1cabcc47ef6360a70ecc809a5e6d5d84a",
+  "actual_native_on_disk_layers": {
+    "CORNER": {
+      "actual_domain_count": 1197648,
+      "actual_native_layers": [
+        {
+          "actual_custom_native_type": 11,
+          "exact_payloads": [
+            {
+              "bytes": 4790592,
+              "sha256": "5c103199ede477f1fe5d79971d19360fa8025545f596145bc25e8663e2702c78"
+            }
+          ],
+          "name": ".corner_vert"
+        },
+        {
+          "actual_custom_native_type": 11,
+          "exact_payloads": [
+            {
+              "bytes": 4790592,
+              "sha256": "ec8ba6b087cbd6fa512e0091053fc3035c9e7c98cbfd18571c178cc4b967f2ff"
+            }
+          ],
+          "name": ".corner_edge"
+        }
+      ]
+    },
+    "EDGE": {
+      "actual_domain_count": 598824,
+      "actual_native_layers": [
+        {
+          "actual_custom_native_type": 46,
+          "exact_payloads": [
+            {
+              "bytes": 4790592,
+              "sha256": "4efe34d5eca12fcf81ff0d7ead89db67876d2ed90fdf71ca2fb5b39dd3c6150f"
+            }
+          ],
+          "name": ".edge_verts"
+        },
+        {
+          "actual_custom_native_type": 50,
+          "exact_payloads": [
+            {
+              "bytes": 598824,
+              "sha256": "dea41efb4a8f787b0e5c7bcf7e66c61e21238041d16eac4648c62916586b0d74"
+            }
+          ],
+          "name": ".select_edge"
+        }
+      ]
+    },
+    "FACE": {
+      "actual_domain_count": 308379,
+      "actual_native_layers": [
+        {
+          "actual_custom_native_type": 11,
+          "exact_payloads": [
+            {
+              "bytes": 1233516,
+              "sha256": "f4c9f9225513cca591d2791d0525b41e3dc5641ef928fe376c13a4b08865f62f"
+            }
+          ],
+          "name": "material_index"
+        },
+        {
+          "actual_custom_native_type": 50,
+          "exact_payloads": [
+            {
+              "bytes": 308380,
+              "sha256": "a71317776f3e629a1a2837efbd9a9e0c716a0e6d74edfd610edda885c4079ab8"
+            }
+          ],
+          "name": ".select_poly"
+        },
+        {
+          "actual_custom_native_type": 50,
+          "exact_payloads": [
+            {
+              "bytes": 308380,
+              "sha256": "5f7f85f85374a839a62afda878807e5b5579143256340332fcee560333731316"
+            }
+          ],
+          "name": "sharp_face"
+        }
+      ]
+    },
+    "POINT": {
+      "actual_domain_count": 290447,
+      "actual_native_layers": [
+        {
+          "actual_custom_native_type": 10,
+          "exact_payloads": [
+            {
+              "bytes": 1161788,
+              "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+            }
+          ],
+          "name": "cambial_bark_birth_age"
+        },
+        {
+          "actual_custom_native_type": 10,
+          "exact_payloads": [
+            {
+              "bytes": 1161788,
+              "sha256": "110815e5a63be0a505212c522b9233d48c03c09026689666c29e52fc5344bb08"
+            }
+          ],
+          "name": "living_bark_axial_metres"
+        },
+        {
+          "actual_custom_native_type": 48,
+          "exact_payloads": [
+            {
+              "bytes": 3485364,
+              "sha256": "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033"
+            }
+          ],
+          "name": "position"
+        },
+        {
+          "actual_custom_native_type": 48,
+          "exact_payloads": [
+            {
+              "bytes": 3485364,
+              "sha256": "6f4dd936bd1b6130635dd0d0fa74e97e995f729807e54a09c5db263f00e396ce"
+            }
+          ],
+          "name": "cambial_bark_rest_m"
+        },
+        {
+          "actual_custom_native_type": 48,
+          "exact_payloads": [
+            {
+              "bytes": 3485364,
+              "sha256": "66d0c2f16a488b4985e4b121574f7687a5aa174849102fc83a218ed0703e3928"
+            }
+          ],
+          "name": "cambial_bark_axis_flow"
+        },
+        {
+          "actual_custom_native_type": 48,
+          "exact_payloads": [
+            {
+              "bytes": 3485364,
+              "sha256": "9f251e886ffc5cd3669a9e6d732005889bb89fe7e54d11a3e75db7accb260830"
+            }
+          ],
+          "name": "living_bark_radial_metres"
+        },
+        {
+          "actual_custom_native_type": 50,
+          "exact_payloads": [
+            {
+              "bytes": 290448,
+              "sha256": "29d3b544b78219bdb8594e27775e9a3876dc3f73f4d0f85e37d300a7b843bf86"
+            }
+          ],
+          "name": ".select_vert"
+        }
+      ]
+    }
+  },
+  "actual_native_stock_readback_sha256": "4ef0de49585158a7d6f9d8c2550e5b38695c547df84a2c279806172c3450b6b9",
+  "actual_original_native_wood_mesh_id": "MEOriginal seed topology | anatomical rings and rooted flares",
+  "schema": "anuxeve.rare-tree.actual-R7-native-wood-custom-layer-inventory.v1",
+  "scope": "Actual exact existing native wood mesh custom layers, source DATA identities and domains. No native launch.",
+  "species": "sweetgum"
+}

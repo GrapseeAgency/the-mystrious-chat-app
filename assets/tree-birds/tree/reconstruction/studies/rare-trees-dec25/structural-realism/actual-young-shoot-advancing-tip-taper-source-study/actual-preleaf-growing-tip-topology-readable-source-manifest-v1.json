@@ -1,0 +1,174 @@
+{
+  "scope": "Separate actual native ring/owner archived source preleaf true tip topology and sampled local material ring insertion candidate. Both original axes and old native source retained. Future actual native helper author/pilot, scene/cohort world-space geometry contact, actual rendered optics still unverified. No opaque archives or raw logs.",
+  "positive_members": [
+    {
+      "path": "actual_f48_physical_front_connected_cap_topology_v1.py",
+      "bytes": 6678,
+      "sha256": "a8b24bfbca0e68c50ee1f341df0682cb8922cc635fa0e49b6b6979ed044bf575"
+    },
+    {
+      "path": "actual_preleaf_advancing_cap_dynamic_topology_source_v2.py",
+      "bytes": 9648,
+      "sha256": "b575f526e9d4d0efc944f52238937fb21ab0623039af10db420e3c45eec51db7"
+    },
+    {
+      "path": "actual_preleaf_physical_material_ring_insertion_bridge_source_v1.py",
+      "bytes": 6341,
+      "sha256": "6a4909f07ee543fb38ebac3b638d8f77ad6b8ea04251ade71ba5b00e3612a7ad"
+    },
+    {
+      "path": "seal_actual_tip_cohort_interstage_and_boundary_source_v2.py",
+      "bytes": 9089,
+      "sha256": "7a716b2f5e993d5ff56d787639fa239ca9204a02d3a0dc47b7ec7fdd512cd64f"
+    },
+    {
+      "path": "native_preleaf_advancing_tip_cohort_pilot_or_author_v2.py",
+      "bytes": 14232,
+      "sha256": "1e2847553690556b7bd6d66569c0eb74ef53888c63e8e97d79e256686de420a5"
+    },
+    {
+      "path": "README-actual-pioneer-living-tip-source.md",
+      "bytes": 5625,
+      "sha256": "4d1ed3924c7ad2041b7b61a934ac04843b9442cebd641107db0eb2086947db25"
+    },
+    {
+      "path": "actual-f48-formed-growth-connected-cap-local-topology-attempt1/jac.json",
+      "bytes": 8757,
+      "sha256": "591fc95861b6cf8fde1403457e6b6d86db47a0b6ee87e05b2ffee253b3fb905e"
+    },
+    {
+      "path": "actual-f48-formed-growth-connected-cap-local-topology-attempt1/silk.json",
+      "bytes": 8684,
+      "sha256": "0743bbfd97ea9ddf77c7b675e4022a7baf76bba5849c55d0285361358cf895c8"
+    },
+    {
+      "path": "actual-preleaf-dynamic-pointed-source-topology-v2-attempt1/jac.json",
+      "bytes": 754133,
+      "sha256": "5dcc12f1c69a13b8e9318c01047ad00609fd8a3893802bcf8d16c0e6e6b3ebf1"
+    },
+    {
+      "path": "actual-preleaf-dynamic-pointed-source-topology-v2-attempt1/silk.json",
+      "bytes": 752177,
+      "sha256": "7e50982e1b4099915447e42288491017aa94be44032a9d0c783a3e6ca4306aff"
+    },
+    {
+      "path": "actual-material-ring-insertion-bridge-source-attempt1/jac.json",
+      "bytes": 23414,
+      "sha256": "fd0d73f3c4a2c6ef53e66470067506defc1332b43a7445233967a53ebfa5f274"
+    },
+    {
+      "path": "actual-material-ring-insertion-bridge-source-attempt1/silk.json",
+      "bytes": 23289,
+      "sha256": "7a3369b5c9f317497609f9aa8f4a24c845ba8a8202e8daad53b3dac0f96fbb29"
+    },
+    {
+      "path": "actual-tip-native-cohort-interstage-boundary-source-v2-attempt1/jac.json",
+      "bytes": 589974,
+      "sha256": "33be0e0ae555cb1566b93fa47f90dda972d2946da413fe899097d5108da9a726"
+    },
+    {
+      "path": "actual-tip-native-cohort-interstage-boundary-source-v2-attempt1/silk.json",
+      "bytes": 587931,
+      "sha256": "b42795483f226dfb7065a20fc384cb5d9c588d61dfff5a44bc7133bedc7fdf6e"
+    }
+  ],
+  "held_prior_source_and_actual_negative_evidence": [
+    {
+      "path": "actual_pioneer_growing_tip_local_taper_candidate_v1.py",
+      "bytes": 10373,
+      "sha256": "06fe19f3ffe62e7dd19764c941fae826569a6832703c135189a66e7582bd9438"
+    },
+    {
+      "path": "actual_reserved_ring_living_tip_cap_source_v1.py",
+      "bytes": 8687,
+      "sha256": "a69a002b8f77c82b812424e83aedcd474c2633c9cada49be8916a7c05fdb05c5"
+    },
+    {
+      "path": "actual_preleaf_advancing_cap_dynamic_topology_source_v1.py",
+      "bytes": 8689,
+      "sha256": "361e2bd4deaf9b7ea837f0962384f17ca7d37c99bf5be272ddd4abdce13b5ea9"
+    },
+    {
+      "path": "seal_actual_tip_cohort_interstage_and_boundary_source_v1.py",
+      "bytes": 9088,
+      "sha256": "45f3840efcba8099b16b5f54c2d7291f35bcba794a9d88c617d84aee02cb0942"
+    },
+    {
+      "path": "native_preleaf_advancing_tip_cohort_pilot_or_author_v1.py",
+      "bytes": 13443,
+      "sha256": "6393dbe17f69a27ada0dbeadaa88dae342985200d06c6d92a28b7186b437fb52"
+    },
+    {
+      "path": "actual-pioneer-f48-local-front-taper-attempt1/silk.json",
+      "bytes": 227964,
+      "sha256": "73646e0ab10ecfcbf5fa4cf6e40a38d66bf345865ac1a4531f1de3e0475be241"
+    },
+    {
+      "path": "actual-silk-reserved-ring-physical-tip-cap-source-attempt1/proof.json",
+      "bytes": 61291,
+      "sha256": "6adc156c981c3704255ba11452715bc2eed3fe2a77102dc69173b89bd13a2a3e"
+    },
+    {
+      "path": "actual-preleaf-dynamic-source-topology-attempt1/silk.json",
+      "bytes": 743003,
+      "sha256": "af095a1de3097a3c25c7fba54bc5ebc5c23a773696ff0989ac3520912041f8d8"
+    }
+  ],
+  "known_held_source_attempts": [
+    "Single-ring inflation source Silk failed all three candidate amplitudes, Jac wall cap before receipt.",
+    "Distinct same-topology reserved cap source Silk failed all actual three amplitudes.",
+    "Dynamic focal source V1 Silk had 10 bad candidate dates; pointed V2 passed both.",
+    "V1 cohort interstage source syntax failed before any proof; corrected source V2 exact positive. Native pilot V1 source unexecuted, V2 stronger actual state/root checks."
+  ],
+  "existing_readable_source_dependencies": [
+    {
+      "path": "../native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py",
+      "bytes": 3906,
+      "sha256": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+    },
+    {
+      "path": "../actual-source-proof-exact-acceleration/exact_source_proof_acceleration_v1.py",
+      "bytes": 3415,
+      "sha256": "605fa3a96c219adc1ce983877b62ac6f8c652a13690befd65dad9484a2b56e77"
+    },
+    {
+      "path": "../../cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/cerrado-jacaranda-native-v33-opaque-continued-bed-study.author.json",
+      "bytes": 1829118,
+      "sha256": "132d021ae664bb39743e3af04f2f40513d792909c2b1ffc23df7a330a9f857cf"
+    },
+    {
+      "path": "../../persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence.author.json",
+      "bytes": 950650,
+      "sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8"
+    },
+    {
+      "path": "../../cerrado-jacaranda-study/v31-supported-emergence-clean-native-source/independent-stock-v31-emergence-attempt1/native-v31-emergence-reopen.json",
+      "bytes": 4807,
+      "sha256": "a9cfa7f7f712b44c8127719d2ee353b9a4eeb562556b42db7081d03335990bde"
+    },
+    {
+      "path": "../../persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-emergence-attempt1/native-v42-emergence-reopen.json",
+      "bytes": 4789,
+      "sha256": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627"
+    }
+  ],
+  "exact_preexisting_local_only_native_inputs": [
+    {
+      "species_slug": "jac",
+      "actual_native_parent_sha256": "8a8dc71a0e8999d63f51508cf417ec36f250c323698573eb4fc7f27aac34751f",
+      "actual_old_source_ring_archive_sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+      "actual_old_source_owner_archive_sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+      "actual_native_stock_sha256": "1e7e8e4ddd3062a7d451666eb21a68de6df217c9bc1b225835a78ee4bb0a8c60"
+    },
+    {
+      "species_slug": "silk",
+      "actual_native_parent_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+      "actual_old_source_ring_archive_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+      "actual_old_source_owner_archive_sha256": "8cfdbb5879cce2fa9d2d55a3e165937af240affd9842c1b57f25b83494267486",
+      "actual_native_stock_sha256": "a799dfe6d175b167106d7f2945f525d5205bf1c91abd9cf2b84cb6d47d5766d4"
+    }
+  ],
+  "positive_member_count": 14,
+  "positive_and_held_readable_total_bytes": 3882510,
+  "actual_no_native_launch_or_save": true
+}

@@ -1,0 +1,2703 @@
+{
+  "actual_384_exact_native_source_curve_recipes": [
+    {
+      "actual_exact_native_f32_source_curve_sha256": "325811ec94bb30b0e0cfe34393058a3daca802821d2d8d0a9b8721df9040b803",
+      "actual_native_scalar_curve_key_count": 2736,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7950707694548185e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 784,
+      "name": "Maple V16 annual blade 000"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "651a526d058cf4b7ac607f13ed067620559bbd03e7d921e9a0363dda478f48bf",
+      "actual_native_scalar_curve_key_count": 2806,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6585948743296488e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 808,
+      "name": "Maple V16 annual blade 001"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e76b76745354f22ffe4e24a27807da1dc0c705aa12399c8982103f52d11781a6",
+      "actual_native_scalar_curve_key_count": 2659,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6392669439701466e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 616,
+      "name": "Maple V16 annual blade 002"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4c826fded55a5a374a9552031b6caee2eca56605de5d05f079f8e66d5ec562cf",
+      "actual_native_scalar_curve_key_count": 2722,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5840967880177614e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 640,
+      "name": "Maple V16 annual blade 003"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "60d1187dabaa5ebbcd3621833cce381c72546925adb8bd6a6d5fbb1a20c9d7f6",
+      "actual_native_scalar_curve_key_count": 2736,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2669744038008272e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 784,
+      "name": "Maple V16 annual blade 004"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "170d94d0f7c5a0509a2ae046f8849854c6e54241d865c9cdcad75a1b3b2c291a",
+      "actual_native_scalar_curve_key_count": 2806,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.126694642831083e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 808,
+      "name": "Maple V16 annual blade 005"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "fcc976d57bad33dbd6ff7d2d7cb3cbea7f871fd0aaa23ecd1261818f740aeff1",
+      "actual_native_scalar_curve_key_count": 2645,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.789277569647776e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 616,
+      "name": "Maple V16 annual blade 006"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b501475c8ca2d163dfcbbd297e2b1a4b21d09be4802281096a74cbb011ebcc83",
+      "actual_native_scalar_curve_key_count": 2701,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.998200880581761e-06,
+      "actual_source_midframe_physical_petiole_keys": 15,
+      "actual_source_quarter_attached_root_witness_count": 640,
+      "name": "Maple V16 annual blade 007"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9e763d220dce8a992242591ed6f300c46aa404f2b6b5fb606c2b15bb6d931532",
+      "actual_native_scalar_curve_key_count": 2337,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.697605409457149e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 716,
+      "name": "Maple V16 annual blade 008"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9ce626550f89a8191fd247626b52ee61b552352f9491435cfa8c20a73d808b1a",
+      "actual_native_scalar_curve_key_count": 2407,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.550372167164264e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 740,
+      "name": "Maple V16 annual blade 009"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bdb85624230078d98e757e5a577947fce61f41833882473bc44b2a9c76693ca4",
+      "actual_native_scalar_curve_key_count": 2519,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5022356411113666e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 696,
+      "name": "Maple V16 annual blade 010"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "50c18958275cd544020846f78968472aa083fdb5d47e107f16977b9969841ace",
+      "actual_native_scalar_curve_key_count": 2575,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9488741180995992e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 720,
+      "name": "Maple V16 annual blade 011"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2f6a603b0b6588474132fca0b152d5198cb829b45f94f10dc2bed68db3b04275",
+      "actual_native_scalar_curve_key_count": 2575,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7764565784446352e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 740,
+      "name": "Maple V16 annual blade 012"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5fd363c42be11f34f5f5eda510522543c6bc3a72d7aec5a59d6c9ecc457d2f14",
+      "actual_native_scalar_curve_key_count": 2645,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6378934891177505e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 764,
+      "name": "Maple V16 annual blade 013"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0fa2fba3684d5be38f3da7592c9353ec99761254d59825edf8e126c8512138e3",
+      "actual_native_scalar_curve_key_count": 2757,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5707683499268238e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 720,
+      "name": "Maple V16 annual blade 014"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "8c16e7bf0e2c4e0a165ed44a60f10c2661967e8502dc273c23d84f1f0332a1d9",
+      "actual_native_scalar_curve_key_count": 2561,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6020102318412198e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 596,
+      "name": "Maple V16 annual blade 015"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d568033d5be3f01bef63ed194b209f29b2311f9f31e561890f5ec6189b27518c",
+      "actual_native_scalar_curve_key_count": 2890,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5431051423267793e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 808,
+      "name": "Maple V16 annual blade 016"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "a946735cee0e9e6a3406d638ce7cd06f411488a115e8966887ed4969b8b34bd3",
+      "actual_native_scalar_curve_key_count": 2960,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3778685158298767e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 832,
+      "name": "Maple V16 annual blade 017"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "757df2a6b59dbd74b8746f70a5f3ff05e762f1de3853ff9b0d4893d299e55568",
+      "actual_native_scalar_curve_key_count": 2274,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7854803910376138e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 640,
+      "name": "Maple V16 annual blade 018"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4ecd0c76a21fb5e349ff713fd92367d710a32c1807ae81b2d15849563ba4cbe4",
+      "actual_native_scalar_curve_key_count": 2337,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7806608155351444e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 664,
+      "name": "Maple V16 annual blade 019"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "a46a1fe18e0fbec6bfa98eedd1366377da5e4540b11c1b5540eae6777e18963c",
+      "actual_native_scalar_curve_key_count": 2512,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9284817050889536e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 832,
+      "name": "Maple V16 annual blade 020"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "378cd40e9c283d7bbd409e391d600362b3b127d0ec45088a9c12041cbf2589e4",
+      "actual_native_scalar_curve_key_count": 2323,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7871981406102043e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 708,
+      "name": "Maple V16 annual blade 021"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "030fbdf30cb282773e7dee6a74391743ece1132dea760f32fafdfb9b87a6fca0",
+      "actual_native_scalar_curve_key_count": 2435,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7151665290326348e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 664,
+      "name": "Maple V16 annual blade 022"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bd8572c97302164f578ac7be3a1c20e7029ad49d51a07b7d66c2b8ef64b6367a",
+      "actual_native_scalar_curve_key_count": 2498,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6409323373330672e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 688,
+      "name": "Maple V16 annual blade 023"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bcbe87409a9f033dbbc4af946f7534a3f99547be71a0e8079354b2b8e2ac6d38",
+      "actual_native_scalar_curve_key_count": 2568,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3818365289240378e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 720,
+      "name": "Maple V16 annual blade 024"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bdb90969c00ac7d5b687fa115309e3f9e3523afc8b12894aa459c3b01b651772",
+      "actual_native_scalar_curve_key_count": 2638,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.30667021180556e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 744,
+      "name": "Maple V16 annual blade 025"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9d9d67777549e0ea73331244a75b32a1a3b59a36165494e5981c4912f1a3e162",
+      "actual_native_scalar_curve_key_count": 2743,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6911438940746954e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 700,
+      "name": "Maple V16 annual blade 026"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9117264ccd23f1d1fc9f49014f5e6130e74df26a011cddab7aca527a36fa3ca4",
+      "actual_native_scalar_curve_key_count": 2806,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.71320506226028e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 724,
+      "name": "Maple V16 annual blade 027"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "39dec56b9718c41d09ab8b05e6fe1749d61575bd2f1a76e7af8620d40456cb35",
+      "actual_native_scalar_curve_key_count": 2645,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9223157499107087e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 732,
+      "name": "Maple V16 annual blade 028"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "adcf36f0d4ff51df5f03bf16e45701faa3ff9bca66f8c14ca1d45ffa720040e4",
+      "actual_native_scalar_curve_key_count": 2715,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.74803631133127e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 756,
+      "name": "Maple V16 annual blade 029"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "cdf961512fc5c53db1581da465d7e65efb52799fd2373e9b81e67be65ee40730",
+      "actual_native_scalar_curve_key_count": 2827,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6943332368653101e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 712,
+      "name": "Maple V16 annual blade 030"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "91081858505b1c598a2f5801f60d226c9b5608eb67a81db016d6e562b3387ac4",
+      "actual_native_scalar_curve_key_count": 2631,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6443665781775595e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 588,
+      "name": "Maple V16 annual blade 031"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "70755e0a9e661eedec091b99f3e60e369f7cd3dbd6408e804c2dfa772c744e43",
+      "actual_native_scalar_curve_key_count": 2645,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3285575772170768e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 732,
+      "name": "Maple V16 annual blade 032"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2da0af08692e461aeb63b8d0b0846d02e5009eb7f90f2fc83b83874e8e3e2722",
+      "actual_native_scalar_curve_key_count": 2715,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.1893070574947933e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 756,
+      "name": "Maple V16 annual blade 033"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "fb3fefd75b281d1b98a97eda341107cbf3d1d2ebc003c21f8fc2b52766f52b41",
+      "actual_native_scalar_curve_key_count": 2813,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8609795274511427e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 712,
+      "name": "Maple V16 annual blade 034"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c196cbb72c6f2983e3dc658607b7896e22e13e966fe563d7afc46baa68b6cd92",
+      "actual_native_scalar_curve_key_count": 2617,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.869067209211823e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 588,
+      "name": "Maple V16 annual blade 035"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "8d59d55574a35de901c3544183562537a4b72fe1f95abc85e7100168e98e65a4",
+      "actual_native_scalar_curve_key_count": 2722,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7917125326810336e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 744,
+      "name": "Maple V16 annual blade 036"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "87d9f65b8865e93cabc441a5ef4100d8b5c47e5f71592d61a1838605d8733f13",
+      "actual_native_scalar_curve_key_count": 2792,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6582990737332798e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 768,
+      "name": "Maple V16 annual blade 037"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d9407b27d731ff16012025bacd8ab329b877e5e9a86a6f529179e6c29827a4be",
+      "actual_native_scalar_curve_key_count": 2904,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6106393621247929e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 724,
+      "name": "Maple V16 annual blade 038"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "17d1e428cd8c5ce328b706f5ebb5facf37324e00759c4d06a7b2962507d1749b",
+      "actual_native_scalar_curve_key_count": 2708,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5191095845541893e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 600,
+      "name": "Maple V16 annual blade 039"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "fb91372316b1972337d85de6d39c0a5fbfec0373a52d54a9ca535a6d754321fb",
+      "actual_native_scalar_curve_key_count": 2505,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.72976045883801e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 812,
+      "name": "Maple V16 annual blade 040"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "dd2dbffb0768c79b14a31e9a5b9c56ccdc5e09a79a01fd2f94d7314eb3b9df90",
+      "actual_native_scalar_curve_key_count": 2575,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6920179540236968e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 836,
+      "name": "Maple V16 annual blade 041"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e13e452e151340710b10a62b784f9be0f7df5016a6170ff441937e62de3a13fd",
+      "actual_native_scalar_curve_key_count": 2428,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5801266939897024e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 644,
+      "name": "Maple V16 annual blade 042"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "fb191a818a41d1aa2085e668c50cd78283d84da86a67219b2e27b8d714af0499",
+      "actual_native_scalar_curve_key_count": 2491,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5893295728490068e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 668,
+      "name": "Maple V16 annual blade 043"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5fa938d49af146c99b243851f9affb244d4e9d40edcd01fa2d630244e38924d4",
+      "actual_native_scalar_curve_key_count": 2561,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8058638177719823e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 732,
+      "name": "Maple V16 annual blade 044"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "3fa356b3dd25f1bca9f6136187e5c96699e25b6f43808d6d420f071a3756d80b",
+      "actual_native_scalar_curve_key_count": 2631,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6531653840140196e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 756,
+      "name": "Maple V16 annual blade 045"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "81fd3bcdec364ce89fd0a1227390f7cd42f9dd91cfc1d98b212f7ecfb34c9897",
+      "actual_native_scalar_curve_key_count": 2743,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6249085099377512e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 712,
+      "name": "Maple V16 annual blade 046"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "596411b66a05cbbcaaf5f8947c0926e480817d565cd748731dc473a20485a9aa",
+      "actual_native_scalar_curve_key_count": 2806,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5228329316930898e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 736,
+      "name": "Maple V16 annual blade 047"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f0280a8c89dff68093b35aab9b2905309f5acefd145e619fc551b7603c44b6a8",
+      "actual_native_scalar_curve_key_count": 2582,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3243375168919946e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 824,
+      "name": "Maple V16 annual blade 048"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ca9df8964305f9c956847aa41b7604849dd6da318dd37b0ebf6fa74b912af061",
+      "actual_native_scalar_curve_key_count": 2652,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.1815968235651394e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 848,
+      "name": "Maple V16 annual blade 049"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "708988ec3b1913ed99df16233d5ea715c1a39b4d1da30028d761db7e176b8509",
+      "actual_native_scalar_curve_key_count": 2491,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8028775596202157e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 656,
+      "name": "Maple V16 annual blade 050"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "3454f9efb3d9b41d1ab89ee63dec67958505ba42a5f59f3e1b532da9f939baef",
+      "actual_native_scalar_curve_key_count": 2547,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9882395172707075e-06,
+      "actual_source_midframe_physical_petiole_keys": 15,
+      "actual_source_quarter_attached_root_witness_count": 680,
+      "name": "Maple V16 annual blade 051"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0b7b034ee1e391c27c0cef9e2e6389527413a1cea166a54410755fd0c7a845da",
+      "actual_native_scalar_curve_key_count": 2561,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5696782233491996e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 700,
+      "name": "Maple V16 annual blade 052"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "82f415b9ac9e6f298edf9098456891c2a5fe70ed3ec750017e10eaeb93f0e9bc",
+      "actual_native_scalar_curve_key_count": 2631,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.4687444207061517e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 724,
+      "name": "Maple V16 annual blade 053"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "690009dd5b230c64adefb6bc6e9a6b18615fe58727c5034bfbcb33c397acf5cc",
+      "actual_native_scalar_curve_key_count": 2736,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8071461473000454e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 680,
+      "name": "Maple V16 annual blade 054"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d2a9676c8efab076a0ac8cdd5687fc5912a131b13b06e474af2a4f4ed4a8f37f",
+      "actual_native_scalar_curve_key_count": 2799,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7335236210026328e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 704,
+      "name": "Maple V16 annual blade 055"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "93055248c96078b0900cef167887c3e835763ec7827305aa86db5e60a95eafb0",
+      "actual_native_scalar_curve_key_count": 2876,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6750786609672898e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 768,
+      "name": "Maple V16 annual blade 056"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0d62a48f6555e5f61517b9981163e9eee46f4caf12414e547c6a48d03aceca44",
+      "actual_native_scalar_curve_key_count": 2414,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5169948556789718e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 792,
+      "name": "Maple V16 annual blade 057"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "6bceeb80784faac30032a09d75c7033bba9943b41b6226bad1a9bd6af3465042",
+      "actual_native_scalar_curve_key_count": 2267,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5027908244290628e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 600,
+      "name": "Maple V16 annual blade 058"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "8b898b2285f9c980df87716cde2618c6480fe4a6a48497ef69a697181cf90ccc",
+      "actual_native_scalar_curve_key_count": 2323,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8932799669281526e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 624,
+      "name": "Maple V16 annual blade 059"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bc922d886bf58d105bfa6a837c397a72febee97da84a99683f1a47bfbc182717",
+      "actual_native_scalar_curve_key_count": 2638,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.478655449612608e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 712,
+      "name": "Maple V16 annual blade 060"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bbc70964a6691b51e70e23e1616251c556a79e899dc719d8d688c897675397fa",
+      "actual_native_scalar_curve_key_count": 2708,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3490663876619095e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 736,
+      "name": "Maple V16 annual blade 061"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5b574d97ee28afb54a849f54ab3e965fda92922e5eab81eeb9b148312285aa53",
+      "actual_native_scalar_curve_key_count": 2813,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7788597773933108e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 692,
+      "name": "Maple V16 annual blade 062"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "3b62bfa713eee5af06132a0b9125a849932681d4d46f804ccb63dd655891d018",
+      "actual_native_scalar_curve_key_count": 2869,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9912918050765084e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 716,
+      "name": "Maple V16 annual blade 063"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ceb33cc6de683f3f3a8861a281cd3abd86bd7a66443a1e7a0aeafbf98026f27d",
+      "actual_native_scalar_curve_key_count": 2715,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8065780989402055e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 724,
+      "name": "Maple V16 annual blade 064"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f8c5f11cec0a117e10a24db59adc9a57e83d9b06078f91c7794822de4a822b9e",
+      "actual_native_scalar_curve_key_count": 2785,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6686004220559576e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 748,
+      "name": "Maple V16 annual blade 065"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c2585d73de499e145cbc464f5b9331eea2980f5351921cc2480388e711583015",
+      "actual_native_scalar_curve_key_count": 2897,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6115480605302683e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 704,
+      "name": "Maple V16 annual blade 066"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d31b784b4e80aa6fd0bb871bf0b63d30d2baf4e0f2c3cc7f5f8e25fc63b3a899",
+      "actual_native_scalar_curve_key_count": 2428,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6140372373702597e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 728,
+      "name": "Maple V16 annual blade 067"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "083aac8c872c5769e0339bc89a340d1f7bfd4f75fc6f6dd762cac6e3de061799",
+      "actual_native_scalar_curve_key_count": 2498,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.476850798336664e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 792,
+      "name": "Maple V16 annual blade 068"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "814213511512bd131b3a4e854d79af95114fce119ef51978a5cf4db282cbfb57",
+      "actual_native_scalar_curve_key_count": 2568,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3503640411924426e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 816,
+      "name": "Maple V16 annual blade 069"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5f951970e23648fd9385676e6dd90d06e32387c3adbe21883d48cb419fdae366",
+      "actual_native_scalar_curve_key_count": 2414,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.709196533602125e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 624,
+      "name": "Maple V16 annual blade 070"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "20afdee1c6d4d50aefb653120c53e2cbfa03f29ad98f1822af1f5690fa39e89d",
+      "actual_native_scalar_curve_key_count": 2477,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7239547408278634e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 648,
+      "name": "Maple V16 annual blade 071"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ccd2c481fffbf783d4b09b0e6a0cb8ea89327c86a901cd46310163f4cc53315a",
+      "actual_native_scalar_curve_key_count": 2554,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2372561337252446e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 680,
+      "name": "Maple V16 annual blade 072"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "55c4df048e441a7732628703ed25ece5c7f4b8947ffff6a56b5b7c6665c32042",
+      "actual_native_scalar_curve_key_count": 2624,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.102700224606394e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 704,
+      "name": "Maple V16 annual blade 073"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d9a18a8435a7f256acf0f65be4cebe3e4c4aa4b9d040b208d3056802a41816cf",
+      "actual_native_scalar_curve_key_count": 2722,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7504738558216393e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 660,
+      "name": "Maple V16 annual blade 074"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "176b285662209bbfce1cbc1c11f52abc5c1c617cbb3fdeaefa5abef33b44afdb",
+      "actual_native_scalar_curve_key_count": 2778,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.93949461339106e-06,
+      "actual_source_midframe_physical_petiole_keys": 15,
+      "actual_source_quarter_attached_root_witness_count": 684,
+      "name": "Maple V16 annual blade 075"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "665d3b350944a236e8b82c59d4d3cbd6b7548a2568c79552ffad01b327b645ac",
+      "actual_native_scalar_curve_key_count": 2631,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5198124451283346e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 692,
+      "name": "Maple V16 annual blade 076"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5b62525270a6d10050b711c8ea0372d55ec74728beff6d76967378d0a56f2add",
+      "actual_native_scalar_curve_key_count": 2701,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3672442324298198e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 716,
+      "name": "Maple V16 annual blade 077"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "373d580097a50e67c870419ef3929ae69a315e491c12495301d80696263f1888",
+      "actual_native_scalar_curve_key_count": 2806,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7648720342739493e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 672,
+      "name": "Maple V16 annual blade 078"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "457df8040682a9a3d84206ac478081deccc703f8da1d82eaac2ab0ac4a79dc93",
+      "actual_native_scalar_curve_key_count": 2869,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7202417283980515e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 696,
+      "name": "Maple V16 annual blade 079"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4f5b5e7fc7e694a1a78613ac2eca2072f2e66df986a18dee7fd5e92f4348fcb2",
+      "actual_native_scalar_curve_key_count": 2708,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.4650890373604173e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 704,
+      "name": "Maple V16 annual blade 080"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4db3bc0aa4027cee1bd5d2b5178c74af63e49dd3c39cf03972323e07b92194a0",
+      "actual_native_scalar_curve_key_count": 2778,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.288049316604452e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 728,
+      "name": "Maple V16 annual blade 081"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2436b13e64513b7549c1c11bedfad60f4e6d409c032fe3b6a4194a1f8b8eb190",
+      "actual_native_scalar_curve_key_count": 2351,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7427755619133205e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 684,
+      "name": "Maple V16 annual blade 082"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "65aeb5e35a1d96e305bd46c5f4cacee8fbda99ea5db0c4b503f10c9db7d63efb",
+      "actual_native_scalar_curve_key_count": 2407,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.999438271862953e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 708,
+      "name": "Maple V16 annual blade 083"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "137aabed1b4846f153bf936b070709b39eaa60fa53d35a4118569fdbfb9550a3",
+      "actual_native_scalar_curve_key_count": 2491,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2636422438002684e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 772,
+      "name": "Maple V16 annual blade 084"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "993a2ae32f2df207cb7134c9d69345a7b3957069b7ea3d19064f1194cfc091b8",
+      "actual_native_scalar_curve_key_count": 2561,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.1538303257502968e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 796,
+      "name": "Maple V16 annual blade 085"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5c39406624d974d81b10062706ad8bffde22715c75d25f6c7affee16678c408a",
+      "actual_native_scalar_curve_key_count": 2659,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8413108328411615e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 752,
+      "name": "Maple V16 annual blade 086"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "da32c83b748c08f176fa29534d730cf7b45230fed3a0a5f12566e4a25d55c599",
+      "actual_native_scalar_curve_key_count": 2463,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.811491534721212e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 628,
+      "name": "Maple V16 annual blade 087"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "224edbbc7ad3ebf0b9a9a28257257422a0b326bb6aedca041ae1f510b4dd04b2",
+      "actual_native_scalar_curve_key_count": 2806,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6156812021472843e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 840,
+      "name": "Maple V16 annual blade 088"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c6580c1de14343f1a229a17eb9366bd3d628a4b0eff55a5558c6847a0f994103",
+      "actual_native_scalar_curve_key_count": 2617,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.4546840494474126e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 716,
+      "name": "Maple V16 annual blade 089"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0e295ac18263132e7de2972428371c23f4a3cecbafbe88b0bc9eeb91ad6e6fe5",
+      "actual_native_scalar_curve_key_count": 2722,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8429117426207434e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 672,
+      "name": "Maple V16 annual blade 090"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "a374fad5ad23619928089e96521f5cc76d574c898506b740e8b9820db45633b4",
+      "actual_native_scalar_curve_key_count": 2785,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8297043469072057e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 696,
+      "name": "Maple V16 annual blade 091"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "1c8dd273882281502061cd8e61967155798eaeeec49914f0d3010407f634f5de",
+      "actual_native_scalar_curve_key_count": 2330,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9879432813520932e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 728,
+      "name": "Maple V16 annual blade 092"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bb45fb4f38b5adbe6ffebaf7b9fa2a7d15b3a48a071d24f20445724a136fb6af",
+      "actual_native_scalar_curve_key_count": 2400,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8154915146485544e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 752,
+      "name": "Maple V16 annual blade 093"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "735cd14247e31807d71dab72a292360bb281ba0e51f7c2a10431d292447d2c21",
+      "actual_native_scalar_curve_key_count": 2512,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7332049512780994e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 708,
+      "name": "Maple V16 annual blade 094"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "a873bf270def3659fac82c5361d8ef25d0ce2faec44ca60c96da653816990116",
+      "actual_native_scalar_curve_key_count": 2575,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7526174461077722e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 732,
+      "name": "Maple V16 annual blade 095"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "fd594b71de25b558461891bf21b7ac1bd1b51b33c05af4795607f7660fc57174",
+      "actual_native_scalar_curve_key_count": 2645,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6812066609803294e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 796,
+      "name": "Maple V16 annual blade 096"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "44578c9d2fa917603b5e8f6cec7582a93d9aca6748b54c45aabd1acb66e44250",
+      "actual_native_scalar_curve_key_count": 2715,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5401576427888466e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 820,
+      "name": "Maple V16 annual blade 097"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "98a675eb664a55c80edf626ef97d2a2799eb2415012670ecb8108b5038479181",
+      "actual_native_scalar_curve_key_count": 2561,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9670434563884972e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 628,
+      "name": "Maple V16 annual blade 098"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "112b2344bc8e36384d486474382598fe7e94838bc169cc4b320092b3435bd011",
+      "actual_native_scalar_curve_key_count": 2624,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9689847850995627e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 652,
+      "name": "Maple V16 annual blade 099"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "58d1ac4fb63f972f5e23872ff5767570e497f8b7803dc2320a0fbb0b0dd24dff",
+      "actual_native_scalar_curve_key_count": 2960,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2840947293407598e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 832,
+      "name": "Maple V16 annual blade 100"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "3a4de88f010b7031b0a156f0167c4e59d632014be6ded309478955ca8d8c351b",
+      "actual_native_scalar_curve_key_count": 2771,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2393880835509615e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 708,
+      "name": "Maple V16 annual blade 101"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4ce3359b53f5cb561df2706ae0285c8e225663be59c38c14a47db968de0d7205",
+      "actual_native_scalar_curve_key_count": 2337,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8654156081268913e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 664,
+      "name": "Maple V16 annual blade 102"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "605187761019d4d88628f3d5d07d5730c29200315fa02c510ad59f85647e8406",
+      "actual_native_scalar_curve_key_count": 2400,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.844390702760007e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 688,
+      "name": "Maple V16 annual blade 103"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "25b750028f3898829341b861fd7e319358db7fe8143c1f0113604041864faf1f",
+      "actual_native_scalar_curve_key_count": 2960,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7809194569245342e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 832,
+      "name": "Maple V16 annual blade 104"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f71447cfe8137c8f049feca97d5354f73b221c10022b82efb95ada837d474cc6",
+      "actual_native_scalar_curve_key_count": 2771,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6710006371612628e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 708,
+      "name": "Maple V16 annual blade 105"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d7a561df8ece3d1b8a9076c5366a92079c050a1032dbee055cfece8fdaad3713",
+      "actual_native_scalar_curve_key_count": 2351,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6170823781466061e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 664,
+      "name": "Maple V16 annual blade 106"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "1ef414f4e6706c49bcfa5f2a7517cf6ebf27f633f9feb5880610d7ed86421305",
+      "actual_native_scalar_curve_key_count": 2407,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.985963076435912e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 688,
+      "name": "Maple V16 annual blade 107"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "74c64fe15485d3afd77aaaf8aa593c3bdbe5e3aef392ed50a259d021a6ec6c31",
+      "actual_native_scalar_curve_key_count": 2799,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6497664628585922e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 820,
+      "name": "Maple V16 annual blade 108"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "a55af88dce9a60a095b588dca6f6526a0d7c0af2d55502eb7ad94544ae08c1ce",
+      "actual_native_scalar_curve_key_count": 2869,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5903551162084282e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 844,
+      "name": "Maple V16 annual blade 109"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "90663b127817970d5345b09af7d2de5dd7acd2707b13d4975e7106f9c4b23ba6",
+      "actual_native_scalar_curve_key_count": 2715,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9480323665993954e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 652,
+      "name": "Maple V16 annual blade 110"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ad2afe4585045ffa69631d629d2a54d2ee6abdbe17cfc0ff39b5ad31e3fc2e68",
+      "actual_native_scalar_curve_key_count": 2778,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9646027978625215e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 676,
+      "name": "Maple V16 annual blade 111"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "a904c6a128d8d2a88d2836bc7be1ab3f403c240e49171a9ca7b635df12b2115c",
+      "actual_native_scalar_curve_key_count": 2638,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.329920268079934e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 776,
+      "name": "Maple V16 annual blade 112"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5f8df162460d90f4794b90e5fdcdc8bfc716f626297c7863507421a861b8f60b",
+      "actual_native_scalar_curve_key_count": 2708,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.1777395404603794e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 800,
+      "name": "Maple V16 annual blade 113"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "83f1bd885d7cabf72a9f1b3444cd73aa788baf41b7f4a503ecfcb22562f0780b",
+      "actual_native_scalar_curve_key_count": 2806,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9768107516598336e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 756,
+      "name": "Maple V16 annual blade 114"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e38a6338ad79ab18c2052213a657238391c6e6b7ae660b042d5342c605e972ba",
+      "actual_native_scalar_curve_key_count": 2610,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8041320164176816e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 632,
+      "name": "Maple V16 annual blade 115"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bab3677cf2e17c9a1f7129ef1992a26a39ca3a46bb3b0b71a9aa58b16055f18a",
+      "actual_native_scalar_curve_key_count": 2876,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.4966815531859564e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 800,
+      "name": "Maple V16 annual blade 116"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "26d64b1e89f86be0480b3441fb990d291d9a84336aaf23c005d544167de6267d",
+      "actual_native_scalar_curve_key_count": 2946,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3879650437666203e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 824,
+      "name": "Maple V16 annual blade 117"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "085bde0e8c319c3dbd0ec4beb8c3dc1f36f001f9a7aebf353852c99e458f537a",
+      "actual_native_scalar_curve_key_count": 2260,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.803986993484313e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 632,
+      "name": "Maple V16 annual blade 118"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "525e4fdbac93f8c33d3009cafe1b18be9452ff057fab6a0b1a38fc889d6b6ab7",
+      "actual_native_scalar_curve_key_count": 2323,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.752911244600221e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 656,
+      "name": "Maple V16 annual blade 119"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "93866e35215b0d938e39fa09fb9b73c3c0489b0429ab9e9bbddafca5c4c4848b",
+      "actual_native_scalar_curve_key_count": 2400,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.265120018742844e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 720,
+      "name": "Maple V16 annual blade 120"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "dd5f3a3f71355f9e1337dc54b92df4a2ee4164322f52c55dff9a49d272178d36",
+      "actual_native_scalar_curve_key_count": 2470,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.1815259133443891e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 744,
+      "name": "Maple V16 annual blade 121"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0b5fecf39bbb74986bab4037f8f87da519591af79bc7c98a2cc5b10a444e35e1",
+      "actual_native_scalar_curve_key_count": 2568,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.943619882217201e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 700,
+      "name": "Maple V16 annual blade 122"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "503fe4a40bd0d4baae081ad3d4ba32f903721f1d85e2f1cefda63e32c16e22f2",
+      "actual_native_scalar_curve_key_count": 2631,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.775223837648575e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 724,
+      "name": "Maple V16 annual blade 123"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b338d4f6bbd00042e9d174d1e0f9db01ef382b4d6df79e3d110062776c020568",
+      "actual_native_scalar_curve_key_count": 2792,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3363119162875497e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 800,
+      "name": "Maple V16 annual blade 124"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "6eb662694094e1cadbc1fff34bd90ade964a5499e6490aef7da8dcb46de5733b",
+      "actual_native_scalar_curve_key_count": 2862,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2254217446779637e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 824,
+      "name": "Maple V16 annual blade 125"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9e8bb9a3dfdff0cb532386966e0f776e4d9b5a96b2482c841ff58d844c354486",
+      "actual_native_scalar_curve_key_count": 2701,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.926480938172768e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 632,
+      "name": "Maple V16 annual blade 126"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9a8c4d6d8d52d44b28d589f822816df6ae9141fad4ebdc1f04242bb5f08bf1a5",
+      "actual_native_scalar_curve_key_count": 2764,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8839601972884651e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 656,
+      "name": "Maple V16 annual blade 127"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c4e52c36a4707c3e63fb1a27fb53b0ba31ea6a628f7201bff60453d54f916caa",
+      "actual_native_scalar_curve_key_count": 2792,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6827726972478342e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 800,
+      "name": "Maple V16 annual blade 128"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2024fb3b9091b25d7740934a57ba551bb553618ddc5d8a931da5f72a31f13930",
+      "actual_native_scalar_curve_key_count": 2862,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5274721353244456e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 824,
+      "name": "Maple V16 annual blade 129"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0c8f89b0e8b088ddfd4a89196f5f8bd941028ef1e48466558f15278619fc1f06",
+      "actual_native_scalar_curve_key_count": 2708,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9156587007424267e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 632,
+      "name": "Maple V16 annual blade 130"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "de48cd71ed9bc068d51639f083cdf06f5fdccea6218d21a9bb056a80c50607d8",
+      "actual_native_scalar_curve_key_count": 2771,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9629516525395092e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 656,
+      "name": "Maple V16 annual blade 131"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "1f715aa9ef5541cbc4063080f33e03babf8952624af4a9fef49ae77ca369043b",
+      "actual_native_scalar_curve_key_count": 2554,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5531751796548605e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 744,
+      "name": "Maple V16 annual blade 132"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e88fb7a9a90ba7c7b58c35672a4662131a653df6f6093684465665d645057778",
+      "actual_native_scalar_curve_key_count": 2624,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.436042032452655e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 768,
+      "name": "Maple V16 annual blade 133"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ff51b8be3f549ab9486b5a5a406ab0d2a9bce151195adfd8e4fd4c91fecd160a",
+      "actual_native_scalar_curve_key_count": 2729,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7814326687280933e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 724,
+      "name": "Maple V16 annual blade 134"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "a76847ff3f288ee2809a7a297846dcfe07dee0d378d28a23cc774c569ec468af",
+      "actual_native_scalar_curve_key_count": 2792,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.76354655346019e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 748,
+      "name": "Maple V16 annual blade 135"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9acbfb1ed97eed543a575495ebd690dd14268c50d77ff190e44af1fd1f4a6656",
+      "actual_native_scalar_curve_key_count": 2554,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.48835158504818e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 744,
+      "name": "Maple V16 annual blade 136"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "a147aaceef242a2ed015314f9d6952f16a8d2c388960d43c5c038e69509fe877",
+      "actual_native_scalar_curve_key_count": 2624,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3587788488217579e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 768,
+      "name": "Maple V16 annual blade 137"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "638590421b310d4bc9105ba24a995f40bf8d22614310297cec6c7ebda15048fc",
+      "actual_native_scalar_curve_key_count": 2729,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7314218377093024e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 724,
+      "name": "Maple V16 annual blade 138"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4c299fee3585bd388c17ed15ce636d4104d45e8b57f8e73b296cb29a3a84f8af",
+      "actual_native_scalar_curve_key_count": 2792,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7485795533457204e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 748,
+      "name": "Maple V16 annual blade 139"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2500ec241348eb929dcbadad5fac182c08879cf8d788dd5edcee19240a26284d",
+      "actual_native_scalar_curve_key_count": 2575,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5899159958488548e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 836,
+      "name": "Maple V16 annual blade 140"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c445f248b88521cfc8d0113e95c5ca09ae67a2ba85700a08e069c2a0171d70d5",
+      "actual_native_scalar_curve_key_count": 2386,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.4557771013780303e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 712,
+      "name": "Maple V16 annual blade 141"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d9f1e4737245bf3929bba63eba135564b05f81956eb45c48a97df89b3df64e4d",
+      "actual_native_scalar_curve_key_count": 2491,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8772240590001333e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 668,
+      "name": "Maple V16 annual blade 142"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f6e2ed98bd8f280da0343a9aef743e97f39430326127f07789c8b64bd5b03fe9",
+      "actual_native_scalar_curve_key_count": 2554,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8668095523953884e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 692,
+      "name": "Maple V16 annual blade 143"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "85956de8a940fb893c13045109c842667772a6b5e2ff78257478859382821707",
+      "actual_native_scalar_curve_key_count": 2631,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7288882333350175e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 756,
+      "name": "Maple V16 annual blade 144"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0a1a0236e2232633dd619a8c96182f61f9b3a0975ada6aaf4afe0bffd6f679c5",
+      "actual_native_scalar_curve_key_count": 2701,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5758953772496794e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 780,
+      "name": "Maple V16 annual blade 145"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "45a46b2101dee920580404b9c8a9f6e06f557d628e859407fbc96c5a918918c4",
+      "actual_native_scalar_curve_key_count": 2813,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5077952131263772e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 736,
+      "name": "Maple V16 annual blade 146"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "49e833440e2526d644d1f24108e3dccc8bf3e42089f901d41fe03c443e6b322a",
+      "actual_native_scalar_curve_key_count": 2610,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9492761854230252e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 612,
+      "name": "Maple V16 annual blade 147"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "040b0b4bd9b69b3b7c93a709db7ead63f4bfe369007068cf3698380d3acfa844",
+      "actual_native_scalar_curve_key_count": 2785,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5055361969801012e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 748,
+      "name": "Maple V16 annual blade 148"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "add7a7b5df126bc353fbfe0b3c918a57c81aabe8b4a69c7fa85eac57667905ab",
+      "actual_native_scalar_curve_key_count": 2855,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3538330398860028e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 772,
+      "name": "Maple V16 annual blade 149"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "23b4b34c8265a2ec38c1b5141b7358791bd1ce952450782234c19d4c642dfbb1",
+      "actual_native_scalar_curve_key_count": 2428,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7352671058609598e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 728,
+      "name": "Maple V16 annual blade 150"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f45f934eef48924af14a2b3a3c11129b70a912172f2fe7ed4f010a40a8b028f8",
+      "actual_native_scalar_curve_key_count": 2225,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9814416194559215e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 604,
+      "name": "Maple V16 annual blade 151"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4519fe65c810babf77998d31258aa7c71c666c8da85a7d764a1a01632168bace",
+      "actual_native_scalar_curve_key_count": 2568,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7681102478879149e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 816,
+      "name": "Maple V16 annual blade 152"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "070c051b4b20b52ad60e80e4c77089ddc67c986b3659d43419738acc5705edf3",
+      "actual_native_scalar_curve_key_count": 2379,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.641966896418577e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 692,
+      "name": "Maple V16 annual blade 153"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f71beff6d0156af351d5087028e24e63737c3e146bccf73bd116b83e6ece9096",
+      "actual_native_scalar_curve_key_count": 2491,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5914792061861343e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 648,
+      "name": "Maple V16 annual blade 154"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0c69ba39c0d43bae1cf0ce142e03e2a3dc7bed09f0b765bbd4e2ce61fe6944c9",
+      "actual_native_scalar_curve_key_count": 2554,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5680415287260217e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 672,
+      "name": "Maple V16 annual blade 155"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "aacf044c044ee123db08edafb887a29a35f5744b8ee473d23b0c48d74c36bac5",
+      "actual_native_scalar_curve_key_count": 2645,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.062662863466127e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 828,
+      "name": "Maple V16 annual blade 156"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "51adbd0ab5e6dd21ab64590cb17003d5c521c94dcf7118b947daea85d8258efc",
+      "actual_native_scalar_curve_key_count": 2456,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 9.262617410456892e-07,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 704,
+      "name": "Maple V16 annual blade 157"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "479df788bb4a4cfcf14a15851cad3e596381a2908fee56a531e53288b1b252d0",
+      "actual_native_scalar_curve_key_count": 2533,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.978504468196243e-06,
+      "actual_source_midframe_physical_petiole_keys": 14,
+      "actual_source_quarter_attached_root_witness_count": 660,
+      "name": "Maple V16 annual blade 158"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "84ef0c8337e85ed5147eadc266f5c2af50d478a7ccdfff3257ef0b95f4a05c14",
+      "actual_native_scalar_curve_key_count": 2603,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.873459158516559e-06,
+      "actual_source_midframe_physical_petiole_keys": 14,
+      "actual_source_quarter_attached_root_witness_count": 684,
+      "name": "Maple V16 annual blade 159"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2e9c55725054e8bcee2b60ec89d12fd7bddd67af4d1d2dbeb79bafa2e6cbf6fb",
+      "actual_native_scalar_curve_key_count": 2701,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6345446491864072e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 748,
+      "name": "Maple V16 annual blade 160"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b705c5339f061a09632d9f6d2bdd1fcb89b2d566a052639ca42ade202c53c154",
+      "actual_native_scalar_curve_key_count": 2771,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.4890326453194892e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 772,
+      "name": "Maple V16 annual blade 161"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9b8b3dabb3b527b74670eff324cc8e4e59b66fea6c5729667aa7d68275697218",
+      "actual_native_scalar_curve_key_count": 2876,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9061540042390247e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 728,
+      "name": "Maple V16 annual blade 162"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f7b396933c9f2a58fab041b1a304f6e7ef4927bc5d6b7a7e24195d54231140c9",
+      "actual_native_scalar_curve_key_count": 2939,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.893629905050297e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 752,
+      "name": "Maple V16 annual blade 163"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b07247bb0d84580910f7ab83b827998c5c5521af6431efe8f50554cbe0b9fd27",
+      "actual_native_scalar_curve_key_count": 2722,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7520943940778103e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 840,
+      "name": "Maple V16 annual blade 164"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2d70a68ae21eae1f4e4b9e4365baebcfb2a05204043e5e5f1997a24f923ebc49",
+      "actual_native_scalar_curve_key_count": 2533,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6238002588404626e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 716,
+      "name": "Maple V16 annual blade 165"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "8651ee2690efec19fe8837dd9b1eacd34d0917a617fad9dc674827f74a9569c6",
+      "actual_native_scalar_curve_key_count": 2645,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5739061835693313e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 672,
+      "name": "Maple V16 annual blade 166"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bc1df9dd3362b54934f835cb267cb33c4a32d2bfed2df883fa573b7caa21360a",
+      "actual_native_scalar_curve_key_count": 2708,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5561349364052569e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 696,
+      "name": "Maple V16 annual blade 167"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "47c347da909bfeff0b61165a75c49cc7c9f84e4539418451fe6db5e9255d4ebe",
+      "actual_native_scalar_curve_key_count": 2778,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.412618795044132e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 760,
+      "name": "Maple V16 annual blade 168"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "84f4417a0b4d493c330e3cda33aa982bb2f9ba5919dfa372c12e17d5a7c91ab6",
+      "actual_native_scalar_curve_key_count": 2848,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2389086547461231e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 784,
+      "name": "Maple V16 annual blade 169"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "af7912148792091e000c98f78474739a94b08cea37f5abb44a23b431fd225a08",
+      "actual_native_scalar_curve_key_count": 2946,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9580283146568462e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 740,
+      "name": "Maple V16 annual blade 170"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "aca2a93091b14579c907c368ab0cbf4a2a771b71d50e2cf0a1f6d4e9d5cf6ed1",
+      "actual_native_scalar_curve_key_count": 2477,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8448244708384607e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 764,
+      "name": "Maple V16 annual blade 171"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "8fb1da2eeba5687e283d1179cb02bf347bf829362a9eac309fe139e5a9695424",
+      "actual_native_scalar_curve_key_count": 2778,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.752619198395534e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 728,
+      "name": "Maple V16 annual blade 172"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "093efae60f44a4eef92b1d00068d1f1dde8520507ac851f0522fe3e3fc0b2d9f",
+      "actual_native_scalar_curve_key_count": 2848,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6581609236090905e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 752,
+      "name": "Maple V16 annual blade 173"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "065a01767c9c35a4b2fbbdcbbe62f85b524921b1a4dc478ace03533ec925d7af",
+      "actual_native_scalar_curve_key_count": 2428,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.570556983807581e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 708,
+      "name": "Maple V16 annual blade 174"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "60073da64cf5d56781f22ed46197aaabc96b7dfd7e7b000a964ed7e7e6c6c931",
+      "actual_native_scalar_curve_key_count": 2232,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5455462198052813e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 584,
+      "name": "Maple V16 annual blade 175"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "94ab26c4b020d197441df1532b0aa459a4016e22086e4e8cfff455f232d6d079",
+      "actual_native_scalar_curve_key_count": 2561,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7593991363366885e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 796,
+      "name": "Maple V16 annual blade 176"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b1d7c722a1b90c7328f12f567c881dc43735fefcb7c053c167e2284593da8e34",
+      "actual_native_scalar_curve_key_count": 2631,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.630828845414258e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 820,
+      "name": "Maple V16 annual blade 177"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "150c7060d1e6d2f56a9a32d2aa63f89155384f3feb33f6c8f817b45b49d2d0bc",
+      "actual_native_scalar_curve_key_count": 2484,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5464394704421293e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 628,
+      "name": "Maple V16 annual blade 178"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "713b4c2d789ea47b02c558f1606be63c16d96daf371e82a006f12f851a6625ad",
+      "actual_native_scalar_curve_key_count": 2547,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5481167282748327e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 652,
+      "name": "Maple V16 annual blade 179"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b9ad0d82146c7d73f1cc1979ccfce9e7cec31cdf450b95ad5a0531e4520c151e",
+      "actual_native_scalar_curve_key_count": 2694,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7570061172362395e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 728,
+      "name": "Maple V16 annual blade 180"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f62efdb20b596466ed88092b7eb287eb652fad2f97260428232d1dfe3b3583b4",
+      "actual_native_scalar_curve_key_count": 2764,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5875045000443837e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 752,
+      "name": "Maple V16 annual blade 181"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "8849051e96a26086a5ff275463c256d0b60669ae4917b3e8bdd4c762861c4bee",
+      "actual_native_scalar_curve_key_count": 2876,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5545403599095038e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 708,
+      "name": "Maple V16 annual blade 182"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ffc453eaa92809bc10b9c7f1ce49041482e696688d24b2e5b56433f5b76c6b55",
+      "actual_native_scalar_curve_key_count": 2932,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.94834131262349e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 732,
+      "name": "Maple V16 annual blade 183"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9b82c13f7a9bc63ef9c610a7d8eef4807a3da14a786f51e1b3f06130d0e333f6",
+      "actual_native_scalar_curve_key_count": 2771,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6485158263255552e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 740,
+      "name": "Maple V16 annual blade 184"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "49ef321b6e66d23579a7aebc104c09ae8b32a3745dc5045c67c72296c9499cd8",
+      "actual_native_scalar_curve_key_count": 2841,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5141723704942477e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 764,
+      "name": "Maple V16 annual blade 185"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "be38ec0f69a0229418f9cf0c21ef6c655ec8b032c002548de955489dfd0f49a9",
+      "actual_native_scalar_curve_key_count": 2414,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9081027313963266e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 720,
+      "name": "Maple V16 annual blade 186"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0f915b41cfb258f88ea6ae3a542d592ac11255a84a86f3ba1e3ec5373d3dbd3f",
+      "actual_native_scalar_curve_key_count": 2477,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8574981220642756e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 744,
+      "name": "Maple V16 annual blade 187"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "1de4ec589145a40f695297bf6ad14afae0c56547cc4d7ea395e2dff58ff1e7f1",
+      "actual_native_scalar_curve_key_count": 2477,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2455943877732583e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 764,
+      "name": "Maple V16 annual blade 188"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "6b4f073a78e22384562a0c959027c45849eef60796001586a31a5daf2b7011c8",
+      "actual_native_scalar_curve_key_count": 2547,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.087808692652678e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 788,
+      "name": "Maple V16 annual blade 189"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "50a572d53d6c4177d1c2570558d4b6f85747838e304913fa3f1c9106b324891a",
+      "actual_native_scalar_curve_key_count": 2386,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7276780988287342e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 596,
+      "name": "Maple V16 annual blade 190"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "fd2a94a83af8fb03d8366c0b3f33a4d2c3a049f9dd51874c1415e9371993cdcb",
+      "actual_native_scalar_curve_key_count": 2449,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7571786362474453e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 620,
+      "name": "Maple V16 annual blade 191"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "908615d2f294c353525af3e17bf942cca847dfc9b61353dc3d37d77f3f7765b7",
+      "actual_native_scalar_curve_key_count": 2477,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7903736236166251e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 764,
+      "name": "Maple V16 annual blade 192"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "20a40a12a31774aee48461a9b45e112c94e6b978d42eb890b54cb7a624a2dd26",
+      "actual_native_scalar_curve_key_count": 2547,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6435592390832081e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 788,
+      "name": "Maple V16 annual blade 193"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f2b3c1c69d6d6093c98fdc7ba1170de2fcace940785458656e8c0db5e536471e",
+      "actual_native_scalar_curve_key_count": 2400,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5405638419433045e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 596,
+      "name": "Maple V16 annual blade 194"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c818b410088a3d66281e67c15e242a8b6674213bd047545093c4bc59816b7ed1",
+      "actual_native_scalar_curve_key_count": 2463,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5576708526333529e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 620,
+      "name": "Maple V16 annual blade 195"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "8a371994cd90643a19df0f1c310e2cb321de71fccf77ba7810e3d76df2630e06",
+      "actual_native_scalar_curve_key_count": 2316,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.4374849886397604e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 720,
+      "name": "Maple V16 annual blade 196"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "18f14bb846f8d6a690848443f0d662d983860451aa1e3cca97723b5d1c1e169d",
+      "actual_native_scalar_curve_key_count": 2386,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2805859405613763e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 744,
+      "name": "Maple V16 annual blade 197"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f5deddbf0e95b20c5ff97dc424031ccf017b1b15f4316ef682e234d5dd082adf",
+      "actual_native_scalar_curve_key_count": 2491,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6758484247182005e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 700,
+      "name": "Maple V16 annual blade 198"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "90665aaee72488f0671b33dfd27de26205f29e0bb14dd6f16a18d9a8d8f506bd",
+      "actual_native_scalar_curve_key_count": 2547,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9676717562292802e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 724,
+      "name": "Maple V16 annual blade 199"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9a343f9fa794a1f3adb5d44fd1188791bb69a39bac27ac343260a63f65d5f0fa",
+      "actual_native_scalar_curve_key_count": 2946,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3536829284919959e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 856,
+      "name": "Maple V16 annual blade 200"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ab91593c0bbae9dc991a32ade52872524f5e66869364982a9d3cbe98b4c0973b",
+      "actual_native_scalar_curve_key_count": 2757,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2164744314567846e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 732,
+      "name": "Maple V16 annual blade 201"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0c80b40408c07c5d8b02b5226c29dbb499d5c6fd30c46afdd7da6bb29c9512ac",
+      "actual_native_scalar_curve_key_count": 2855,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9490882135197805e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 688,
+      "name": "Maple V16 annual blade 202"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f3517a1ca0c34d36943b4e025d38b0b73410f1b314d0c51dee17f5619180d0e3",
+      "actual_native_scalar_curve_key_count": 2386,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8078437371148446e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 712,
+      "name": "Maple V16 annual blade 203"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "62e5a189e7f8eff0510b0e06f6351e93f1a400a714e396ee42669dcedd93a0c1",
+      "actual_native_scalar_curve_key_count": 2708,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6904726885500621e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 800,
+      "name": "Maple V16 annual blade 204"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "cbab53f890bd4adaf023fb07ae72700e199540c122759560a676d7e0c5d6dd6c",
+      "actual_native_scalar_curve_key_count": 2778,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.594124459922395e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 824,
+      "name": "Maple V16 annual blade 205"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4605b0fa37b69d917ff2e2e39ad11d20775d4ff5c1869d06d8acff05fb3bc3cf",
+      "actual_native_scalar_curve_key_count": 2624,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9805655994856683e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 632,
+      "name": "Maple V16 annual blade 206"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "de7807051daed4c612a4b45ac7374632fa97157d22d7c075a933858d7e90ceab",
+      "actual_native_scalar_curve_key_count": 2694,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5603616047405367e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 656,
+      "name": "Maple V16 annual blade 207"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "cb9bdeed32ce6197572bb99153006c2581a6c0e19496967e439f9196208db262",
+      "actual_native_scalar_curve_key_count": 2764,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7358830078598916e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 720,
+      "name": "Maple V16 annual blade 208"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b30a696a84a825e71b39e8dfaec7fea22a122be027de398325ee1977c041174f",
+      "actual_native_scalar_curve_key_count": 2834,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6898861389210073e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 744,
+      "name": "Maple V16 annual blade 209"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9497c39587d7d5a3f1dd415622017d802ff1b0f6c3451e596c8d1587f02aba80",
+      "actual_native_scalar_curve_key_count": 2414,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.58129372901051e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 700,
+      "name": "Maple V16 annual blade 210"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "03fa9104c6601b485b47f663eecc79d725d77db5dc8054c6ac8d9f9a2c735c3f",
+      "actual_native_scalar_curve_key_count": 2477,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5886658966113758e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 724,
+      "name": "Maple V16 annual blade 211"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9a3bcfa554626e912ff312c07be51f33d4da123bc3fcbc1197ecaa9649f599fc",
+      "actual_native_scalar_curve_key_count": 2470,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2358641763692498e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 744,
+      "name": "Maple V16 annual blade 212"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9150e81f2687f9ab5ac1bdb1094f404b783c64caeccf13f7a07415e7eaa0b44e",
+      "actual_native_scalar_curve_key_count": 2540,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2096850189676584e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 768,
+      "name": "Maple V16 annual blade 213"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "09cf97f6a8830d10676e3d51888e3296ddac0ce39b41a6b0771d4a1e34eea7bd",
+      "actual_native_scalar_curve_key_count": 2638,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7848752763545148e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 724,
+      "name": "Maple V16 annual blade 214"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "582f9de7c4e06ea148bb85a782bfebc9d363b06468804af6c12eaa9af264d055",
+      "actual_native_scalar_curve_key_count": 2435,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9584668529747596e-06,
+      "actual_source_midframe_physical_petiole_keys": 15,
+      "actual_source_quarter_attached_root_witness_count": 600,
+      "name": "Maple V16 annual blade 215"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "92df8fcd79670af1b89b774e4120813ce67fd8d67f83ed4a45045e47b328fb68",
+      "actual_native_scalar_curve_key_count": 2785,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.998193406639752e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 812,
+      "name": "Maple V16 annual blade 216"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "07274dc2319111fe7c659a8869d70dc151536b8326f53d95d96e3b1ba2f1d0fa",
+      "actual_native_scalar_curve_key_count": 2855,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9099751002686956e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 836,
+      "name": "Maple V16 annual blade 217"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "1d09fa6e89d9f9805e9c228fb94e122e78cbf9b45ebf88cccfa9629762ed5682",
+      "actual_native_scalar_curve_key_count": 2708,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8356191857346906e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 644,
+      "name": "Maple V16 annual blade 218"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "7acbf5a8b4e2791f3f8369efc599f7e7cdbe078269735bf59f60403a5f928a04",
+      "actual_native_scalar_curve_key_count": 2771,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7712948243103283e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 668,
+      "name": "Maple V16 annual blade 219"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "8a6f80750c5f81547ad786d6d94f241bf37eb8631d7f40800b6dea8672b21881",
+      "actual_native_scalar_curve_key_count": 2547,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.199492513574123e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 756,
+      "name": "Maple V16 annual blade 220"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d50e57926677340517498e459c351243ab07e07437c9d871e1f79fc8ba4af5f8",
+      "actual_native_scalar_curve_key_count": 2617,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.1362161310124257e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 780,
+      "name": "Maple V16 annual blade 221"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bed2eff727052c34f7da70302610610a3f91b3ce0953764188894ded0e547562",
+      "actual_native_scalar_curve_key_count": 2715,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.803771818658272e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 736,
+      "name": "Maple V16 annual blade 222"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "089c1ae14e73ea4037a0023c64ac208709726c67db1f8d8657a92fd26f30ed06",
+      "actual_native_scalar_curve_key_count": 2512,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9380760028930765e-06,
+      "actual_source_midframe_physical_petiole_keys": 15,
+      "actual_source_quarter_attached_root_witness_count": 612,
+      "name": "Maple V16 annual blade 223"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b28cb723201c2827b9bf954c2413d12eed29dc9a8f1566aa303b5895bf6b8e2f",
+      "actual_native_scalar_curve_key_count": 2862,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6162566704627864e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 824,
+      "name": "Maple V16 annual blade 224"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "81473bddb90dafebd7d59315d59280c4ffcccf54d2f8d2abc5734419d0921607",
+      "actual_native_scalar_curve_key_count": 2932,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.4661832797706253e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 848,
+      "name": "Maple V16 annual blade 225"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f69a8d0a4e12a01661a23ab74fe5726b07812f1fe9ec0e185134baa39a97d19e",
+      "actual_native_scalar_curve_key_count": 2778,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9557173141786093e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 656,
+      "name": "Maple V16 annual blade 226"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "08e7f0ab060d4514d813d07cc52588740aac128f7a644a0598c89196ecb27216",
+      "actual_native_scalar_curve_key_count": 2841,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7717554132444152e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 680,
+      "name": "Maple V16 annual blade 227"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "84e780d505c4118c8ec0551505ebc61dce19f7b3efd6cd70f3b2a091cb18a4ba",
+      "actual_native_scalar_curve_key_count": 2939,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.450369996892654e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 836,
+      "name": "Maple V16 annual blade 228"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4c4e7b874a7de928375e1f2667710fe4d5d7381b2c21fb070dca090dc55e651b",
+      "actual_native_scalar_curve_key_count": 2750,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3032301361694832e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 712,
+      "name": "Maple V16 annual blade 229"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "26cb738d8bac748ac6d3d1ac590cf18c20a1a45170855ee3dd47493c0372d0b3",
+      "actual_native_scalar_curve_key_count": 2323,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.677253411902204e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 668,
+      "name": "Maple V16 annual blade 230"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c2a65b1c12ace1bff77b8dcb6690e0dc402090c33090fe2d479c4b3f1d6ad1e0",
+      "actual_native_scalar_curve_key_count": 2386,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7049678861830427e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 692,
+      "name": "Maple V16 annual blade 231"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c1d3e60235f7720ad4b70a149f234f90fd27c29b1d7a29760faab386e901c23f",
+      "actual_native_scalar_curve_key_count": 2386,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.7412219143699129e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 712,
+      "name": "Maple V16 annual blade 232"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5504ddcb6cc6a9c0c8a0cd306e1f2c977680726f33dbd622942e2ac369f8c90d",
+      "actual_native_scalar_curve_key_count": 2456,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6422571695404893e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 736,
+      "name": "Maple V16 annual blade 233"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b0f1a5cfa9f44edb212d651dbe16476d00b6e33a1ebb250a15e0a614967daadd",
+      "actual_native_scalar_curve_key_count": 2568,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5526980304624917e-06,
+      "actual_source_midframe_physical_petiole_keys": 19,
+      "actual_source_quarter_attached_root_witness_count": 692,
+      "name": "Maple V16 annual blade 234"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "89a5a1521e983bc8015e224e11b251a5aa44f20d2167716afa06ecf82a17a942",
+      "actual_native_scalar_curve_key_count": 2631,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.544309294918263e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 716,
+      "name": "Maple V16 annual blade 235"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "705ecc8cbf6eec1f734e202b2bfc2c03627e40f32fd6cfb24bb6bd62a01b4174",
+      "actual_native_scalar_curve_key_count": 3016,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2859189825575091e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 848,
+      "name": "Maple V16 annual blade 236"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "14771dfef08329255edb0fb8bfe707200727ef7205137e6d2c30ed881e6587dc",
+      "actual_native_scalar_curve_key_count": 2295,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2361796959699726e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 724,
+      "name": "Maple V16 annual blade 237"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "591edd85a15e3f0e182093b78e93fe5eabf45a02b7522f38afe3daea25a1849c",
+      "actual_native_scalar_curve_key_count": 2393,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8913017317058277e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 680,
+      "name": "Maple V16 annual blade 238"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9b1feb933461b3f519f18c356ac240182711ec620863f12dbce39117d484faa3",
+      "actual_native_scalar_curve_key_count": 2456,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9384418523273847e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 704,
+      "name": "Maple V16 annual blade 239"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f7c27305d8fd87f5f5052c3d15d2ec25c3e8248458083b4f93b3ac964b1945d3",
+      "actual_native_scalar_curve_key_count": 2778,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.2801697688673423e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 792,
+      "name": "Maple V16 annual blade 240"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2e426272853972d7f2d57c756763f6ddd96d635da2d80c9236024d209661b012",
+      "actual_native_scalar_curve_key_count": 2848,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.174128030785745e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 816,
+      "name": "Maple V16 annual blade 241"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "79c4e95fc7fb77ff77ae09d6e8e9e096fc5f6d6ea036df8d0230cb51fb720687",
+      "actual_native_scalar_curve_key_count": 2687,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.82712616375508e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 624,
+      "name": "Maple V16 annual blade 242"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "686354c1c75c9471918c92a3c8e4e49bf0baa19b28a6c99b28d1a111dbec2485",
+      "actual_native_scalar_curve_key_count": 2750,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8847355480162799e-06,
+      "actual_source_midframe_physical_petiole_keys": 16,
+      "actual_source_quarter_attached_root_witness_count": 648,
+      "name": "Maple V16 annual blade 243"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "067ff9790d54e32c4b267181a8a8052f485d97b9efccce201046597f1d2f4276",
+      "actual_native_scalar_curve_key_count": 2834,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.672510009239202e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 808,
+      "name": "Maple V16 annual blade 244"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e396977e670806ca9c5d651af0a8ed95589f93ed55ca30559557e29582c0c6c3",
+      "actual_native_scalar_curve_key_count": 2645,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.603706372430956e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 684,
+      "name": "Maple V16 annual blade 245"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ff83b8d90953857bb981047f51bddcc3b6a705209889cb650dea6fd1495d89be",
+      "actual_native_scalar_curve_key_count": 2750,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9437705444820683e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 640,
+      "name": "Maple V16 annual blade 246"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "099523fda0ed18d00620ae05c1155f80236d1782855a3b99a6ee49fc9011daa5",
+      "actual_native_scalar_curve_key_count": 2820,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.5030141973005766e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 664,
+      "name": "Maple V16 annual blade 247"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2ccff6261e7475a51c3515498ebe16cae26a8b7c301e7bfb9df256cb91581988",
+      "actual_native_scalar_curve_key_count": 2911,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.0601297308655695e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 820,
+      "name": "Maple V16 annual blade 248"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "1928bfa6b4ca02d4ef1192fecd984ccfb9c76904f0f36854500be8d5d40c1459",
+      "actual_native_scalar_curve_key_count": 2722,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.033096957963289e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 696,
+      "name": "Maple V16 annual blade 249"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "3c291fec536e4560f2920d9cc4744e9bf8e99fb6c165960474125aed737beee6",
+      "actual_native_scalar_curve_key_count": 2267,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.9772671831664222e-06,
+      "actual_source_midframe_physical_petiole_keys": 14,
+      "actual_source_quarter_attached_root_witness_count": 652,
+      "name": "Maple V16 annual blade 250"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d2b7f1786bb0447db7bc51fd7a686a457665280ca280449fc1d4c41a0513866d",
+      "actual_native_scalar_curve_key_count": 2344,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.8266783942492231e-06,
+      "actual_source_midframe_physical_petiole_keys": 15,
+      "actual_source_quarter_attached_root_witness_count": 676,
+      "name": "Maple V16 annual blade 251"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "27b2010f340b3dc1a1e098861aef7dbb898d5e394770336433d79eb5a9c4990a",
+      "actual_native_scalar_curve_key_count": 2911,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.3656191448462049e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 820,
+      "name": "Maple V16 annual blade 252"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d5aed2eb55463562fbef7e3131343fbd4201b9c75d9b50c8bd21102ea950efde",
+      "actual_native_scalar_curve_key_count": 2722,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.362851594059443e-06,
+      "actual_source_midframe_physical_petiole_keys": 0,
+      "actual_source_quarter_attached_root_witness_count": 696,
+      "name": "Maple V16 annual blade 253"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "73c224998deaa9258780483cd03b14e3c80b947fe896702c6990fba5d5bfdab3",
+      "actual_native_scalar_curve_key_count": 2295,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.706960182127921e-06,
+      "actual_source_midframe_physical_petiole_keys": 18,
+      "actual_source_quarter_attached_root_witness_count": 652,
+      "name": "Maple V16 annual blade 254"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f9008932a4a9259cf40a12953633c5140ba733f4e567494bc8b277a77d8b6dc7",
+      "actual_native_scalar_curve_key_count": 2358,
+      "actual_source_max_quarter_attached_native_f32_recipe_root_error_m": 1.6699193787464504e-06,
+      "actual_source_midframe_physical_petiole_keys": 17,
+      "actual_source_quarter_attached_root_witness_count": 676,
+      "name": "Maple V16 annual blade 255"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "14fc68d3b13594edd799e2ea6221e54100cdfd7a2f0186a6b935a2e33aec4474",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 000"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "875b0c9f35ff996b307f353bfe141adc3a914920041c988d64cd6e9d65c83ef5",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 001"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e41db530ad5f7b3d3fc8e9f8bf9b9227798b47279f2f8c5d5fd431ae86e101f9",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 002"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "856072a70a7694c82151eeca75abddddbbc0adbacc96ce45d95db4a05604cc4f",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 003"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "89b0c312323a9f8e2195bdca9c2e68d6db5cc8c9f63e221f7cb53586eab01d56",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 004"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4f2604fcde58b134c4a69ba1fe34b54eca246f0a84a967ad5f97b110a168aa07",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 005"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "571442afe32268c3643a7be5b9eef2fb77f87058c52e2fd57adee118ea427a43",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 006"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c13a046d32cab22f0f307a8877b59412800bb19fcdad2ddbe3590bb9ef50d594",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 007"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "8e546b93fc57205358f710a28dc18719577bd6f053afd5bc013a4773adfdd986",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 008"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5e7dda8175f0117cec2cdd1cae87b2d7228f3d347832fd2ed12109f15a837333",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 009"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "1b7dc4011ab36987b20ea980ac78beb95bb31a76b1c5f3ad193a7f1086fdef1d",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 010"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "7c396bb68c957a602d95f994efcc708e6c0dd136c2764fd96b0c43e11926ad16",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 011"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "12bd6a161510860ccb02f2b069a517ff650772dcbff6a842eddbe7be2b3b4fcd",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 012"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c07cc46b4abc782624c5da43f06bb4c07d5284f2d9bdf551d35561150ff22281",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 013"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bc399b8c42fc490a1a843f67492b0ed394cf9eb39488c916c6d938534dc23601",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 014"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "6b9fa1c6b75d24605c5faa9914ddf51066c199d218ee7d280e9864decef90234",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 015"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "897dcf20ad90d8f38cf8cd6830ac3fba420288af5e1281dbefbda24b5b64f38d",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 016"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "259c9b31291389c70a749e57d098dfd62d38e39a76a9856f156c3aef3237e4fd",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 017"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "87f0a3a9c5375752c6d725bebcc1163bc67eaba4663d1fd39455adc482b4e612",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 018"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b91d31cb72381fac694e31da55db650bd2c5f26c270671a42cd8ff965c7102da",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 019"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e09caca659762f129d5072bfb42f94c10aada22b731cfd8cb666ee1cbb3fc3cf",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 020"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2726731434deff327e86c9fda781dea6d427182eb0aca0041f64ab758f62f043",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 021"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5a688d17169ace5480f7b332548b163152dae7eb13d298f4d571b9676f8cf24a",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 022"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2415e64b76dcf011db29cadef8e53565b87903765687d757eb487984222ee556",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 023"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4b80f437295702ca1fbe845d0a04a0e18e616ca7dcc5496c5d2dc5b0c609b77e",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 024"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "a41b03f1fe9c58f519cd3e8dd9a60c026ae6795ef5a50fc8a4c730686a2bff64",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 025"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e6b0ea79edeb0a59b4988be31f361b72146db748d01eefc6977ea46c85d5bf15",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 026"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e8a5c0912d8cf8e6e3422e2c7c1804eecf3b4b02bb0108ab0ac42fac7ee7b0f5",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 027"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ca7c10762317bca265f8938bd79b207e1c9df1f7e55f95c1d47aac8ff4e22996",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 028"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0b53d3aecac52a35d5eef8752f921c8376703383130b0fd1254fe4ea6ee877f6",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 029"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "27c992b9d9118182417751c79f825fcb9a70a8df915c8417cbd93538e6332fd7",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 030"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "1630182dfd1f3258c8cf7aa9d4bdbf88ca909902941a2655d5f354a9a74a5ded",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 031"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "1c3f66294a6303bd1a22e8eac437070e5f0dce9c9d10d321fecad62a2f6aaff4",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 032"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f116cc3e12e796c019d1a8e99240627d52bcb6046b2409f5ac5c56843a8cfe27",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 033"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e2b3ce447aa38dfb3ac9ffe1754293d1483bb27f36a73cae6cb6e2f24b7a7066",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 034"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "6ee4cf755acc63da1975f6a52511d3c89e45c0fdbe5812aef452db8f152e20cc",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 035"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e077b605f20116b2e2a3aea1bd4f3c2a7bcc6fb88cc8f3afa6802db04d6be672",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 036"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9aa9f56ea9e7e6d1e75efe7cad916ea76c4ec8258cb655a99ad381108fcc685b",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 037"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "7208d443f7f5815b218716769c31b52ae514acc80c08a971a833cb2edd12ccab",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 038"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ebeca2e6cae16b248a2c5e533b08cec512d85f4c69e824d7c6341d5e9d290593",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 039"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "72b20a60defb91dd9f72fd0b96ad2f456195c015dc609d6c97012dc448e5c6b4",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 040"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d5681e7b49c4b4b659e87a786268b8399a3f6069bc9f9220d678a9e8d71ccc22",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 041"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "79f131643d312097aec1a0ec548d7a41df3e9d8f53fe14a03dd79de2c2a2892c",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 042"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "103859417e2913d1be272b8ce92d5f46b6b720439e22577b03e3dd2f8782ba24",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 043"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9f96379a4a08b8cb6f13fecc7a1fa2dab662576212c638bb3d5d82ba23a269f0",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 044"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9599a538c9f2ebd611775a96dcfd2fb566abcea2c07069f913ba2fa2d27e8ff6",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 045"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0c05ffd55f4d82dc90a36e7a7a551064cd6ad5757a97d98dc6a89597c7a077b5",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 046"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "1bcb9e7b02975f8325118fb6978648bf994929a3a8dbb9ea8612ffe0b89d2cda",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 047"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "6075bd94a3f86b9d6a2bcae25e8e1066e7492a5a545b0d3b698d7667f6354183",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 048"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "49ea5ba188e5c96c68b13122318ba325e15c9599743d4296165764935e5087ce",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 049"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ea1b7a5d5842301ab81db1a538bf1f0e088da794b93c20b9effc88c5d5ad9f5a",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 050"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "31db69173b4895b3a263f81aa21d2681bdd065b3e5f343cfad53f1db3b262342",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 051"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "546df8e81ae5c2d30a854c76eb01b218ff7e246b84a5d44a8d046a8eab45ead1",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 052"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ad6e216381f2680c1b46ae3cb137b1fa4a6af0760ce9ce69c98bada91ea37f6a",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 053"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c5c7063538d35907fc47008b6c6e0e8e78dcd7cf7321b1a5d477f7b5871c143d",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 054"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "6a4838686bc49717bb0ed2ee6aa6324c565dfccf06d924472de15050d86a7e9e",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 055"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "01679a288cf76f327d4abce21c700650c4799a1481eaba573ea003caa2ddb204",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 056"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "3ffeaed2aa188daf74aa723224ef8b7dbc339ff9a4b8da82ee94952c53efa2f9",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 057"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9329b499015187098afa61c39294f0dc77e10a5a6c03f606ef5a30ad07c3f3f1",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 058"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "457f4089864cb067944b0a29daec0b43d4aa43042247ca6ca9a4886498180a1b",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 059"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "7420cf03f6652bfe46985fa00d9c3b7922dbf8d394ec6d34925ccdf016c07e40",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 060"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "fce347d9fcb91e22027837304eb0349a925de105bdac8936ecf4dfbb14b117e8",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 061"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "3b776561d5eb8f59549e65a2fc4869558a14e30e31e0cef2b0e90940e4863e44",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 062"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "9c828769f7641bda9ce45b3dbc230d4750e9715bbe514631240ce746441b7578",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 063"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "460aab8b5bafdf20e9023f84c764ddc199994ea12098612244cbc840f4a99ada",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 064"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "84af94dd8041605a64808b0ce14878592358b7ed18bf47ac501cd120171eafc6",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 065"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "6eb45c8b39c3322deea3e60fcd41f8d123c0c8d03a37100ff5b6f18388fe3acc",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 066"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ed6de6408bec8847fb81b2ba7d03345b12d2219eb6b5fcbf01c9c0e443e2dcc2",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 067"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2f3b27a740084e84d33a1c4a3d52830126c267fdc6afbc43506cde1ed4a9bf97",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 068"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c4e6816c86e4f07cb482ea6ceb5f8f91344b7f6312b39c395f97cadf177a01db",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 069"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "424f6a58317e13a721a1ba2e81bc9087ddecbfffc6fffe96cd2bca9c2e74cc73",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 070"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ee28dd035490a75dc94672921ac341cf6dbfba388601d36838109dbf32645cbd",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 071"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c6b90962d01a12432c3c04c4c26b44bc0a0c9ea69b4608ee4957ea1d40215587",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 072"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0b604c6ec56948cd70e8ee30974ed6b6ea364b091adcbb1023cd6536ae9d06f5",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 073"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "95129eb14af1975735b3f272822712d15185a15191cdf57781a1fbd7c38d007f",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 074"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "44c27bd03f454e5ecae36a4b76abee00ca6c3814bf2e2e51e13add720aa5dd86",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 075"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d2e51ec68ca2f9c1d2055c63e10f0c005ee0d0bd5dc26e43d2c9449423c8a85f",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 076"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "74aaaaaf7ae19b38dbc9aae95faf1f743ead41e05aff13c23d829943dc35d488",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 077"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "675ece39330cf3a2852e5ca3f40633cc41376960dd2bf039917e694c9d187be9",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 078"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "85632b3a7347c9e1cfc1ac1eb605ad66e5037684222a362ec5bbdc45df3f8d50",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 079"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "824fe0a9086f34a0c379acfbc41a32ac9cf426eee9274e91c3e343e5faa2414d",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 080"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b2226bdce22ec1d59e14125196ff03d3addb46482db8bcd04d03282c6f89eccb",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 081"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "7aa9e2e5ea3d263fe7e952c274de4951abdbc85300f9d13c74c0f8371b5da0f7",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 082"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "08bf3d2a351304c40c2889cbc9fdbceeac6a1aee43a6916e7829f916eb3650f3",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 083"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2125e3675e118b283228a9bb8dde81828250d12ed24de641a7db2cfc55d1716a",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 084"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "a2c8db8385ef82ca5d332db70c5878327b52a45978560f2c5b5e87f1782ac897",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 085"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2b7b7384290da6d3500f11472fa2ca0ce7dca4c723a1a3bc3a8d9ea71f921233",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 086"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ccebb28b551f715882b7aa806ffea748d8b841991ec7042d1179dfd5b43c0786",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 087"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d72b38a8d5eb047e2c58fa727a463bd5e9bb0ceb052368ddbe661e2838c3f924",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 088"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "dcee6351bada7010097c33270003362eb744c82b867cd49293305f12d9efe7bf",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 089"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5a4527778b3fcfb3ccf4ae4ffa63986e62fa85f7f6ca9a182fb4e5ef1fed962d",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 090"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "0587a9e7e22313610dbb3f3915135b82e4dae5fd743c8a2daddc742ea5d54492",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 091"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "34d821cf44111d69ed4a03ff502caacf1cefa73cae05e10c11d5d128ccc7763a",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 092"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "f040ec4d15c6f1cc6657fdb44304c61e0fbde16917208ff910cf5adbf06a8c2e",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 093"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "52ba5439671e1793b1980cab296cdaa56e8d5cdd220d439960e8d0e3acf36811",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 094"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d3c334fd776bcfe94a117815acd71a01b2f5d64858142ee08bea2a22c37fe559",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 095"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c7e2f174901586f3574baa7d0db351081c89b5b4ef5042eaaef639f8cb88786a",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 096"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "39de7a1685b71e27d7ac6290b75c753b02af276383f5685fb7662bc405b34a11",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 097"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "3beb69c48922575ba6c6a407f839bc4867f642c98baa849c2349ee071ef52bb6",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 098"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "6b43c7341a6122a5c1f7a6d0f9b06d72cd32fe7035174e2f040a3582a95cddb6",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 099"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "dec664cb4b148a4b0ba3d6f39efb63a3acdde5a6f605153efb614a679c2a4f3d",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 100"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "e17f9aabd26c17d5264019a2cf771591f68932b66db514317b7c2d4b0476943a",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 101"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "7b5201895641065c7b8d2e224457877d973dcbb03d094701442cacec47f76fd2",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 102"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "6bdb8bc3a809ba60ef16c2bacda645811f186e356c222f776d5fbf04793a0d0e",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 103"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5cf0b7b5357836b849ebdd979d13cb2aaf2bdbaab3c0335e14d127505f2ae661",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 104"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2a7d517e705ac4bbfb4f00f040a2537c8f6b1da356d5f5b1784232fc710db40b",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 105"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "c9a7da220804bdf3c46571482e751ebdea806631d6f8b3f599f6cabf1874fa82",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 106"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "b2a91a3c05b693a7ea6a4eb8a0842403150bd00f42bb211b0feee0ab080651cd",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 107"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "032ec451b81330882acec9d5c1e1eb98a5c2d28937e79d226c9017618c07bf70",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 108"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "8a0ae171f7594889fc38cc446e7e9f5afe0cb39e3c24af96f7f1e2764f3f078f",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 109"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "082da3bf77464fb574a92a4b74a8cc64b5557318b0504c7af7cb76499a428b38",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 110"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "843d4ce3ba55ac7f887109afa2998608b70e817034263b25663fd7cba4362e09",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 111"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "d80e7c2a48d7e900b03abc0567625fbd13242b77ba2a6b6de0e76ba8c71f242a",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 112"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "33288675e6986519710639b3dfb6317335bdf5de3c6ad99317b098cbd952308d",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 113"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "55ca101062c6c12c5c67d5cc88b99ee1df08fc9fe000d215c556c8a4c94e9e65",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 114"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "2ef3dc37a4c78f85df2e232d467ebb87ea7b3e944c3f89ff73cd3ad29152f194",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 115"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "60d43dc3eb7d2935668a568d48ea7b2c1607d4ff665fdada94fa55fb7a8617e1",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 116"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "a9ed1be64685956da268c04642a8d78881ffb8fad68a40d06d49842585ffb833",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 117"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "5af0f316fc2dc27a7aa03ddad6a5e1cdbee9dd5fc723f5eaff2550a203d63312",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 118"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "19632b672f9c187f4dd32f4fb5865d67a2cd606b975748f437949528ac68488d",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 119"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "861d9306f29d5968be3933c6dad1b99678475aa8aa57f79d4335248f8485028b",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 120"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "584b657b990d49042b488daa274230cfb30ac5c25c594800d1e171f0173a19c7",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 121"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "bfa6d6fbbb6477e5b898c47bc95220e659f87ff7a3a58ed32a3eb0eaf5767155",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 122"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "39c3867d4b76fb802e7297cd2f6436794f15a61fc4e4c2975cdd91e3ca961884",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 123"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "51708c9006d01ccb9d0dd238309bcf8e61c370924d3282f50413f179a236b9bf",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 124"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "ad7f81b3283ef1fa759bb6600aac33e076c03c2ecf0bfe60ab9518fe7862b085",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 125"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "4d8214b24e278169284a446d75ab56ec704e0df6c92d4c59af536829dfacd459",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 126"
+    },
+    {
+      "actual_exact_native_f32_source_curve_sha256": "1bec92c7d25e22046a32960505586a2ae7accea3faa02ce2d4a53e2a73926ef6",
+      "actual_native_scalar_curve_key_count": 130,
+      "name": "Maple V16 opposed winter bud 127"
+    }
+  ],
+  "actual_384_exact_recipe_curve_hashes_sha256": "19a1823b2f61a30330a48bae312adec73f8f6300e2c79b3cbaa28f3d01a33e13",
+  "actual_actual_max_quarter_attached_F32_native_curve_model_petiole_gap_m": 1.999438271862953e-06,
+  "actual_all_native_scalar_curve_key_count": 690848,
+  "actual_exact_actor_curves_count": 384,
+  "actual_native_required": true,
+  "actual_source_only_curvature_justified_added_midframe_keys": 2227,
+  "actual_source_quarter_frame_attached_petiole_witnesses": 184868,
+  "scope": "Pure actual source float32 native curve coordinates and exact quarter-frame root continuity for all256 real annual leaves plus128 same prototype winter buds. No Blender or visual acceptance.",
+  "source_128_exact_bud_sha256": "63fa65fd029c8f7be3283c953d2e484f57135a1e80aec29f25fe0c79e3da10ca",
+  "source_V167_exact_wind_sha256": "a86c7363228861d4573e71133c965514dfcb7915bc200a90128f759bf8a93413",
+  "source_exact_readable_module_sha256": "92a9adcd0cc75e3db06dcded4ac07c3fc524cee30bbca4f2281d12cbcedb787b"
+}

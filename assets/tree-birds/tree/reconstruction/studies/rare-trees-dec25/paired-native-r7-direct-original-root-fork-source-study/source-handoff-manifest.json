@@ -1,0 +1,115 @@
+{
+  "files": {
+    "paired-native-r7-direct-original-root-fork-source-study/README-direct-lateral-root-native-source.md": {
+      "bytes": 3305,
+      "sha256": "34b73fe7ddd697a55705fd14884827eb62139f995719060b57b398b9a6b15192"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/actual_r7_direct_lateral_root_current_lineage_source_pilot.py": {
+      "bytes": 5057,
+      "sha256": "f17ca43ec740a6cbfc533f5e14997e2e3a220767e0438f285280280b704d7821"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/actual_r7_direct_lateral_root_turf_contact_source.py": {
+      "bytes": 5032,
+      "sha256": "8c7f629f4381ca3862fb0f87214986607b66f7b59f54d6761b4063e70188f76f"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/actual_r7_direct_lateral_root_turf_stock_224_replay.py": {
+      "bytes": 2219,
+      "sha256": "4f6589fb81695f435471d1d0d36c1a75820dce9386bc6f0c50d68f00dfa1f9d0"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/actual_r7_lateral_root_stock_224_fields_replay.py": {
+      "bytes": 6648,
+      "sha256": "334a98dbebb9411f6af5b98e541827fc92042c9ed0fe2a8e4e76c0bf328205be"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/actual_r7_native_key_driver_inventory_v3.py": {
+      "bytes": 5252,
+      "sha256": "ba6ef2a11ccfd2e761238d1ca8cc802bcce263f46eaf27fa42cd29c33682bd36"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/actual_r7_native_wood_mesh_attribute_inventory_v3.py": {
+      "bytes": 4218,
+      "sha256": "e79a068059155e954b694ea0d8f2443d44d7a0d79031f02baf483e8955ff55cb"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/direct_lateral_root_native_author_reopen.py": {
+      "bytes": 16300,
+      "sha256": "05672aaa961e5b5da853fce36952ef3c26f5b67f16e01a9025ef1bb6aec8928e"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/direct_lateral_root_native_guard.py": {
+      "bytes": 15416,
+      "sha256": "b8dbc9243758f740a66a9908c77d043ff66fc26a6d1279e91ed0d19a63e83c58"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/direct_lateral_root_native_mesh_v2.py": {
+      "bytes": 10220,
+      "sha256": "b6d8b8bc6dd22b4dbceaadc0798b90aa1fe92a94f5287e3d2219937d59976e88"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/direct_lateral_root_native_stock_check.py": {
+      "bytes": 2796,
+      "sha256": "ae825206325e7bd10e21bda9ae39ddc876972c6c25c2edafb545360bd59e34d8"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/direct_lateral_root_physical_bark_fields.py": {
+      "bytes": 2734,
+      "sha256": "cd54d18ccb31ede297af2197cb89d9e663462ee2c2f17d4d95dc39554b84739f"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/direct_original_root_fork_geometry_v4.py": {
+      "bytes": 10685,
+      "sha256": "1f182bc7f25b174e0d8078b43c8256baf723a7b8ea6ef5b53816301244ac898f"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/ginkgo-Actual-Current-R7-Direct-Physical-Visible-Lateral-Root-Full-Source-Pilot.json": {
+      "bytes": 145431,
+      "sha256": "e000e4ed0fb57ead669a32d71848f9ac9460fa2d53ff25233b6bfffd7dc2f6f3"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/ginkgo-Actual-R7-Direct-Lateral-Root-Stock-224-Physical-Native-Mesh-Field-Proof.json": {
+      "bytes": 10436,
+      "sha256": "987198d77799ab4ae0a63307199c47091f8a00c2ad1fdfaf02ec8cd8a6f2a383"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/ginkgo-Actual-R7-Direct-Lateral-Root-True-Turf-Contact-Source-Proof.json": {
+      "bytes": 12908,
+      "sha256": "bd6919dd033d15fbb0a9c9ce99edbd8611cbf29fa2ca3f04bd53170f21134fc4"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/ginkgo-Actual-R7-Direct-Lateral-Root-Turf-Stock-224-Exact-Replay.json": {
+      "bytes": 2194,
+      "sha256": "3ef8e79d471ec4783dc0146fab5d385df6047f4df4212d88ffea13800f57273d"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/ginkgo-Actual-R7-Native-Original-Wood-Mesh-Layer-Inventory-v3.json": {
+      "bytes": 5096,
+      "sha256": "f26e82518ab5b4911894603b752b28f679d4c7c615eb12cc6d0667841f613db7"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/ginkgo-Actual-R7-Original-Key-Driver-Topology-Prerequisites-v3.json": {
+      "bytes": 14256,
+      "sha256": "c352ce9b49dc0e448feab3d7608f83a96ae3ee80c1330e6d8721f9091f44eaf1"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/root-run-r8L-direct-lateral-root-author-local.sh": {
+      "bytes": 824,
+      "sha256": "a73f03f73993ea66a790ee96474f90a09633d81b21e0a0c552465c6bd800cdd8"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/source-manifest.json": {
+      "bytes": 35726,
+      "sha256": "02e5395ea8e31a03656febaba2554598c64f5e754ed22dfe0cf45fbad25d6288"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/sweetgum-Actual-Current-R7-Direct-Physical-Visible-Lateral-Root-Full-Source-Pilot.json": {
+      "bytes": 144796,
+      "sha256": "f25403c9aa55bc762ac73a519a83077849dd18e7e4256eb26c7e49ce8052f970"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/sweetgum-Actual-R7-Direct-Lateral-Root-Stock-224-Physical-Native-Mesh-Field-Proof.json": {
+      "bytes": 10436,
+      "sha256": "a060d63dd2cc8aaa7a63a9cfbc5cc9798aaf9335e512b2e0170d1323d22784e5"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/sweetgum-Actual-R7-Direct-Lateral-Root-True-Turf-Contact-Source-Proof.json": {
+      "bytes": 12874,
+      "sha256": "21343c42bb786a94d8c0cbfecd0057ddd3e9ffc791bd47a9c3ee4e970fb488c3"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/sweetgum-Actual-R7-Direct-Lateral-Root-Turf-Stock-224-Exact-Replay.json": {
+      "bytes": 2196,
+      "sha256": "f3dd4d14997ee5c88535031824d092584a318f5b56cda49ae1a4d6c2223675e1"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/sweetgum-Actual-R7-Native-Original-Wood-Mesh-Layer-Inventory-v3.json": {
+      "bytes": 5096,
+      "sha256": "6d92689b66f42204b6cc33ff39feadf74328b4dde981d43df739aa232b6f0ea4"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/sweetgum-Actual-R7-Original-Key-Driver-Topology-Prerequisites-v3.json": {
+      "bytes": 14258,
+      "sha256": "c61a8816b1176fc62efa9f519206c3fec0f1cb759240e2b4c0e0c98c9b4b4aa9"
+    }
+  },
+  "schema": "anuxeve.rare-tree.direct-native-lateral-root-readable-source-handoff.v1",
+  "scope": "Exact readable source-only closed lateral-root/native-chart/grass closure; actual prior local native masters untouched; no native launch, binary upload or Git write by worker.",
+  "stage": "paired-native-r7-direct-original-root-fork-source-study"
+}

@@ -1,0 +1,72 @@
+{
+  "actualNativeCustomDataLayerTypes": {
+    "10": {
+      "count": 228,
+      "names": [
+        "Actual annual twig growth span",
+        "Actual annual twig start",
+        "Axis emerges at",
+        "Bark maturation span",
+        "Bark maturation starts at",
+        "Bark root tissue weight",
+        "Cambial face end",
+        "Cambial face start",
+        "Exit frame",
+        "Flight length",
+        "Open span",
+        "Physical distal wind host route",
+        "Release frame",
+        "Senescence span",
+        "Specimen scale",
+        "Start frame",
+        "Support axis ordinal",
+        "Wind and phyllotaxis phase"
+      ]
+    },
+    "11": {
+      "count": 398,
+      "names": [
+        ".corner_edge",
+        ".corner_vert",
+        "material_index"
+      ]
+    },
+    "46": {
+      "count": 133,
+      "names": [
+        ".edge_verts"
+      ]
+    },
+    "47": {
+      "count": 131,
+      "names": [
+        "Body tint"
+      ]
+    },
+    "48": {
+      "count": 210,
+      "names": [
+        "Actual leader release attachment",
+        "Drift and true grade",
+        "Station attitude",
+        "position"
+      ]
+    },
+    "50": {
+      "count": 578,
+      "names": [
+        ".select_edge",
+        ".select_poly",
+        ".select_vert",
+        "sharp_face"
+      ]
+    }
+  },
+  "actualNativeMeshBlockCount": 156,
+  "actualNativeRawParentSHA256": "204532b3be4069be6f7569d42686c31b4733b4867b58c7ef5ba271ac1a2a9cac",
+  "actualNewSourceInventoryImplementationSHA256": "4fb6183c7fe59e0df0b807e2cb5a118b403a9003cc41dd0a3c1d81f4a5aa3650",
+  "actualNoUnexpectedCustomDataLayerTypesInCurrentOriginalParent": true,
+  "kind": "Actual original stock C2.9 native raw SDNA source layer roster before future native snapshot; no Blender execution",
+  "limitations": "Raw SDNA source storage roster, not actual RNA calls. Exact point/edge-pair/face/corner/boolean/colour source families are implemented in current native inventory; execution remains subject to native guard and fail-closed behavior.",
+  "nativeStarted": false
+}

@@ -1,0 +1,34 @@
+{
+  "actual_256_distinct_same_pose_release_max_origin_or_rotation_norm_gap": 0.0,
+  "actual_all256_exact_source_plant_petiole_tissue_wind_pivots": true,
+  "actual_all_256_fallen_leaf_final_prototype_ground_contact_1mm": true,
+  "actual_all_quarter_and_integer_flight_source_prototype_vertex_grade_clearance_minimum_m": 0.0009999999999999974,
+  "actual_before_quarter_grade_correction_negative_gap_subframe_count": 0,
+  "actual_future_native_interframe_and_exact_release_wind_proof_required": true,
+  "actual_max_consecutive_source_leaf_orientation_deg": 5.438874972036967,
+  "actual_max_consecutive_source_leaf_origin_step_m": 0.00063792713697634,
+  "actual_max_quarter_frame_ground_clearance_correction_m": 2.0280686432996506e-06,
+  "actual_max_rooted_leaf_petiole_seat_error_m": 2.7755575615628914e-17,
+  "actual_max_source_wind_angle_deg": 15.588212345477716,
+  "actual_native_or_visual_acceptance": false,
+  "actual_quarter_frame_flight_prototype_vertex_grade_witnesses": 19073916,
+  "actual_source_V166_107deg_axis775_twist_singularity_removed_only_by_continuous_petiole_frame": true,
+  "actual_source_attached_rooted_wind_date_witnesses": 46217,
+  "actual_source_unchanged_real_outward_petiole_y_direction": true,
+  "actual_true_integer_frame_flight_prototype_vertex_grade_witnesses": 6502356,
+  "local_source_caches": [
+    {
+      "bytes": 7659080,
+      "name": "source-actual-rooted-leaf-wind-poses.json",
+      "sha256": "c0d514b45e86d059d24ef23b5ed2b3c32b53fa2c016678d7fd286830821abe55"
+    },
+    {
+      "bytes": 7613458,
+      "name": "source-wind-release-quarter-frame-paths.json",
+      "sha256": "5b3683ac86b9fbdec1b47d35896386f4c6cf6e76ed108471d82c3584c8636e1a"
+    }
+  ],
+  "prior_actual_v166_wind_hold_sha256": "ab5a4c9725b749b24836bc0a6d5bc14cad67ac6cd91a2e9977086ce1e1c661ba",
+  "scope": "Actual pure same-maple annual new leaf movement. Original full-size prototype, physical new cambial seat, local and spatially coherent natural wind, exact same-pose release. Native actual evaluated proof/optics remain required.",
+  "source_exact_365date_proof_sha256": "b635607a1d69e689dc0fd01bb1340a5ab59d12aa8f935ef853c727b10f4e88f7"
+}

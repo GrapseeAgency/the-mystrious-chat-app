@@ -1,0 +1,33 @@
+{
+  "actual_native_patch": {
+    "actualAllOriginalMaterialsVerified": 23,
+    "actualAllOriginalMeshDataAndSourceAttributesVerified": 156,
+    "actualAllOriginalNodeGraphsIntact": 23,
+    "actualAllOriginalObjectsAndCameraTransformsVerified": 243,
+    "actualCompleteCurrentTransferFixturesSHA256": "7d1aa0c9e902d888786f20ef0cd63028955656fb93bee3ebf229899ebd2f7493",
+    "actualExactInputCompactSHA256": "b4d89598c391f9aedc9138cab36d9e2898a9aea8c63d6da7c7560897507b6c94",
+    "actualExactOriginalParentIndependentStockSHA256": "560229e51ff90b3cdf544a1d9501a94a82b1ea0844501233351c8dbec60dac7c",
+    "actualExactOriginalParentNativeAuthorSHA256": "343f235ac1c8b068b7be8fa839c99ca57cb109f38fef43ba2128ef3d7b30cd50",
+    "actualFiveOriginalSourceRepresentativeVisualGraphsOnlyReplaced": true,
+    "actualLegacyOriginalGraphsAndModifiersPreservedDisabled": true,
+    "actualNewOriginalPhysicalRepresentativeGraphCount": 5,
+    "actualNewOriginalRepresentativeRows": 11988,
+    "actualOriginalSceneRegenerationAvoided": true,
+    "actualOriginalSceneSavedFileUnaffected": true,
+    "actualOriginalSourceInventorySHA256": "915720b4c5133d5a92e14bcc9c87d24d152dc3959825a8a7eb3a58d32d417a37",
+    "actualOriginalWorldCameraClockExact": true
+  },
+  "beauty_frames": 0,
+  "native_scene": {
+    "bytes": 67391289,
+    "remote_readback_verified": false,
+    "sha256": "1b1405b15b4d9eb0946ae9cf93ef3a6d5f18ef38902209c49f9a018d9b3cad52"
+  },
+  "original_full_author_receipt": {
+    "bytes": 1176719,
+    "sha256": "3c03b237398b58521b9089b7b7f6ca6aded47fa29fedf5aa71a7f58b97bcd4a8"
+  },
+  "peak_rss_kib": 609520,
+  "runtime_seconds": 13.178,
+  "scope": "Compact factual receipt for actual C2.10.2 Blender author, not a copy of full original receipt or native binary; local only master, independent reopen and art pending."
+}

@@ -1,0 +1,21 @@
+{
+  "actual_bud_attach_after_own_wood_full": true,
+  "actual_max_source_bud_root_transform_error_m": 0.0,
+  "actual_min_nominal_opposed_bud_tip_separation_m": 0.004290773363814526,
+  "actual_native_prototype_actual_bud_lengths_minmax_m": [
+    0.0023122982436945567,
+    0.0029488269439002985
+  ],
+  "actual_native_under_actual_rig_readback_and_visual_acceptance_required": true,
+  "actual_original_native_bud_base_vertices": 10,
+  "actual_original_native_bud_prototype_sha256": "f257f5247bd2970df034bde1af62b47aa65f2b87027e7c1b2e9b745e834174d5",
+  "actual_original_native_bud_prototype_vertices": 480,
+  "actual_true_new_annual_shoots_with_opposed_winter_buds": 64,
+  "actual_true_new_persistent_winter_bud_count": 128,
+  "local_source_data": {
+    "bytes": 107356,
+    "name": "new-128-physical-opposed-bud-source.json",
+    "sha256": "8cb7e15cc0cca74188fef6a9185b7c84ac78ec0217583de7a8fabe5dd4631eed"
+  },
+  "scope": "Pure actual same Maple V16 annual growth genuine next winter opposed bud support, no Blender/visual claim."
+}

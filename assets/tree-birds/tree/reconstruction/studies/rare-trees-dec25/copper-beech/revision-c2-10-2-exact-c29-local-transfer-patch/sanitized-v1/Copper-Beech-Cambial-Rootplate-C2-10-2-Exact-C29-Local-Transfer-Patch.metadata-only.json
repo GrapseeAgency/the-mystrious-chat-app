@@ -1,0 +1,16 @@
+{
+  "actualAuthorReceiptSHA256": "3c03b237398b58521b9089b7b7f6ca6aded47fa29fedf5aa71a7f58b97bcd4a8",
+  "bytesOutsideFieldUnchanged": true,
+  "candidateBytes": 136024445,
+  "candidateUncompressedNativeSHA256": "8068cc5bcf433c3c2a7d241ad10a3210bcd04243fb0c62af27d867e91df64811",
+  "changedByteCount": 0,
+  "changes": [],
+  "knownLocalPathNeedlesAbsent": true,
+  "nativeReopenPerformed": false,
+  "originalAlreadyMetadataNeutral": true,
+  "originalDecodedSHA256": "8068cc5bcf433c3c2a7d241ad10a3210bcd04243fb0c62af27d867e91df64811",
+  "originalPreserved": true,
+  "sameStockBLENDERSDNAAndBlockInventory": true,
+  "sealedOriginalSHA256": "1b1405b15b4d9eb0946ae9cf93ef3a6d5f18ef38902209c49f9a018d9b3cad52",
+  "sourceManifestSHA256": "9088ede9235e960a7db3213023223ea2ccdc4fcadc360c85cd712b4b60384618"
+}

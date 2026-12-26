@@ -1,0 +1,449 @@
+{
+  "actual_R7_native_master_sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e",
+  "actual_R7_native_stock_sha256": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a",
+  "actual_original_mesh_custom_id_props_empty": true,
+  "actual_original_mesh_vertex_groups_empty": true,
+  "actual_original_shape_key_NLA_empty": true,
+  "actual_original_shape_key_action_empty": true,
+  "actual_original_shape_key_drivers": [
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 01 | 0.038 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 02 | 0.083 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 03 | 0.130 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 04 | 0.180 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 05 | 0.236 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 06 | 0.290 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 07 | 0.345 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 08 | 0.404 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 09 | 0.460 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 10 | 0.516 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 11 | 0.576 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 12 | 0.635 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 13 | 0.691 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 14 | 0.748 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 15 | 0.807 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 16 | 0.860 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 17 | 0.906 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 18 | 0.955 structural envelope\"].value"
+    },
+    {
+      "actual_original_native_driver_modifiers": [
+        {
+          "actual_native_generator_coefficients": [
+            0.0,
+            1.0
+          ],
+          "actual_native_generator_flags": 0,
+          "actual_native_generator_mode": 0,
+          "actual_native_generator_poly_order": 1,
+          "actual_native_modifier_flags": 4,
+          "actual_native_modifier_type": 1,
+          "blendin": 0.0,
+          "blendout": 0.0,
+          "efra": 0.0,
+          "influence": 1.0,
+          "sfra": 0.0
+        }
+      ],
+      "original_curve_array_index": 0,
+      "original_curve_points": 0,
+      "original_shape_key_driver_path": "key_blocks[\"Age 19 | 1.000 structural envelope\"].value"
+    }
+  ],
+  "schema": "anuxeve.rare-tree.actual-R7-native-root-topology-author-driver-prerequisites.v1",
+  "species": "ginkgo"
+}

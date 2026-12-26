@@ -1,0 +1,17 @@
+{
+  "bytes": 9869,
+  "fileCount": 2,
+  "files": {
+    "SOURCE-WRAPPER-V10-1-ANCESTRY-BINDING.json": {
+      "bytes": 1303,
+      "sha256": "3a76275ff2b859e4fe67d0b5ad668a9a34edba6c4a5a79887310dc19b696c04e"
+    },
+    "run_composable_patch_stock_v10_1.py": {
+      "bytes": 8566,
+      "sha256": "1be76b3b7b51832cda3a58e967fd065862f7c131c41904bb15ed398306fd9356"
+    }
+  },
+  "kind": "Distinct preflight-only trusted ancestor source binding correction, actual original local compact unchanged",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/native-local-transfer-patch-stock-v10-ready/"
+}

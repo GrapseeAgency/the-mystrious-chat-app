@@ -1,0 +1,25 @@
+{
+  "actualPrivateOriginalNativeSHA256": "1b1405b15b4d9eb0946ae9cf93ef3a6d5f18ef38902209c49f9a018d9b3cad52",
+  "binaryAndPrivateLogExcluded": true,
+  "files": {
+    "compressed-portable-v1/Copper-Beech-Cambial-Rootplate-C2-10-2-Exact-C29-Local-Transfer-Patch.compression-only.json": {
+      "bytes": 842,
+      "sha256": "35a83184e7fef75575035c874f29671073dc909cbed9a5324f75c010cb5f8961"
+    },
+    "deliver/Copper-Beech-Cambial-Rootplate-C2-10-2-Exact-C29-Local-Transfer-Patch.author.json": {
+      "bytes": 1176719,
+      "sha256": "3c03b237398b58521b9089b7b7f6ca6aded47fa29fedf5aa71a7f58b97bcd4a8"
+    },
+    "native-local-transfer-patch-stock-v10-ready/NATIVE-LOCAL-TRANSFER-PATCH-PINS.json": {
+      "bytes": 2340,
+      "sha256": "1aba9d973a3f3a90307f1bc3456386cf6bfa338b64a0ba36a7934515c18864ba"
+    },
+    "sanitized-v1/Copper-Beech-Cambial-Rootplate-C2-10-2-Exact-C29-Local-Transfer-Patch.metadata-only.json": {
+      "bytes": 796,
+      "sha256": "103d0d762d7cfcdb635832cd8c91f525e65fb835e9c87a2846d325aef02725c1"
+    }
+  },
+  "localCompactSHA256": "b305bafb1d6052acca3a32419475aa42fe94a4e44a7185377c10f7b752feb020",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/",
+  "sourceManifestSHA256": "9088ede9235e960a7db3213023223ea2ccdc4fcadc360c85cd712b4b60384618"
+}

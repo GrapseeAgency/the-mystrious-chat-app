@@ -1,0 +1,22 @@
+{
+  "actualSourceManifestSHA256": "9088ede9235e960a7db3213023223ea2ccdc4fcadc360c85cd712b4b60384618",
+  "bytes": 47818,
+  "fileCount": 3,
+  "files": {
+    "prepare_local_composable_patch.py": {
+      "bytes": 17281,
+      "sha256": "1b62e64d7b72bf27edab24f82d5fd95559419d72b242759329cafe6a9047f7df"
+    },
+    "probe_composable_patch_stock.py": {
+      "bytes": 22972,
+      "sha256": "7d6c5269ce526497539bc70395ad2129e65090f84e628e778ddcd0732e072fcd"
+    },
+    "run_composable_patch_stock.py": {
+      "bytes": 7565,
+      "sha256": "3728baefa33a3006ac63b1a6a01a34497fe9c525d3d97451fbc56b0d3617324b"
+    }
+  },
+  "kind": "Distinct exact actual native local transfer composition stock readiness; no native launch",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/native-local-transfer-patch-stock-v10-ready/"
+}

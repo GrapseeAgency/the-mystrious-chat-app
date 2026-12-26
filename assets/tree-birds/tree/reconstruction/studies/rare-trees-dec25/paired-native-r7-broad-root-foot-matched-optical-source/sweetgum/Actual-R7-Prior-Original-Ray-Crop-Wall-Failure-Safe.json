@@ -1,0 +1,19 @@
+{
+  "actual_native_clean_image_exists": false,
+  "actual_native_master_sha256": "5d7c64979fda431761899995250117d1cabcc47ef6360a70ecc809a5e6d5d84a",
+  "actual_native_raw_image_exists": false,
+  "actual_prior_optical_source_guard": {
+    "bytes": 14726,
+    "sha256": "3817ea460c7943e5f45fbe107e86d351404b378c423cc27c4f118aa8a011a445"
+  },
+  "actual_private_log_identity_only": {
+    "bytes": 19322,
+    "sha256": "a1b6cf919adf36d2b5f3c5a67932593a3b7bb54e5443eb7139f1d38c8bba4c2d"
+  },
+  "last_actual_logged_sample": 11,
+  "native_guard_wall_cap_seconds": 150,
+  "native_samples_requested": 16,
+  "schema": "anuxeve.rare-tree.r7-sweetgum-actual-original-ray-crop-wall-failure-safe.v1",
+  "scope": "Actual prior distinct 455\u00d7367 native R7 root crop from original 768\u00d7512 ray lattice reached sample11/16 then existing wall cap; no output, no art acceptance, no same-scope retry or cap change.",
+  "species": "sweetgum"
+}

@@ -1,0 +1,213 @@
+{
+  "actual_20_stock_exact_candidate_keys": [
+    {
+      "actual_current_parent_source_key_sha256": "e6df0b60ed4f0fa617dab6e1b64f4d48dd75d435713234b1e0689cea1b9ad5dd",
+      "actual_stock_candidate_key_sha256": "44963a919e46ac9abd786909240befd9067c5d2b10f8c2476804c5e36acc8ca3",
+      "age": 0.0,
+      "index": 0
+    },
+    {
+      "actual_current_parent_source_key_sha256": "1f1c3f18f967b6fab4c0825fe1a3e647833fe3b9221fae06b1c52b2643f3f318",
+      "actual_stock_candidate_key_sha256": "55fa4a277fea4ce808b585332c2bb7e504204de5264dd709fe3fd8e851313600",
+      "age": 0.038,
+      "index": 1
+    },
+    {
+      "actual_current_parent_source_key_sha256": "e44cd67afe36b5173732282d0ff333d69e30710d11f735795b923d1d2e20586d",
+      "actual_stock_candidate_key_sha256": "5d1a8c4f6ea6fd1af0b5ac4f5f0204a4d50ea5a8610a8c186bd426cfb10a3a71",
+      "age": 0.083,
+      "index": 2
+    },
+    {
+      "actual_current_parent_source_key_sha256": "bcc7b8adfdfb037125f7b96b80c0aef3ad5db2d0d5494077e8ef9f8b8d88d7bf",
+      "actual_stock_candidate_key_sha256": "49dec2d24555e9561392d0124b38bfdf9782b63620e52b7ee7446f23b2b2d6cc",
+      "age": 0.13,
+      "index": 3
+    },
+    {
+      "actual_current_parent_source_key_sha256": "fe71f7153e5822c40dc607c79a7bbec519b93b24d5aaffaf4eccf768b58e63cf",
+      "actual_stock_candidate_key_sha256": "a2737e30bfda9d58ddf0d7b97fe392a50d21a188754a537b1812dbbcbbd8f7d7",
+      "age": 0.18,
+      "index": 4
+    },
+    {
+      "actual_current_parent_source_key_sha256": "f04ea89082f3f1a1322e24ba2b02a5f1709c45e442fb48e7a5818320ad4cef53",
+      "actual_stock_candidate_key_sha256": "362213719d8d3570b62600efe1851fe99eadd38d4f4441ef4dc2cdae1188822d",
+      "age": 0.236,
+      "index": 5
+    },
+    {
+      "actual_current_parent_source_key_sha256": "fb5d5349d828efa09dc90df2dfc9af775561a055551bda8d636b10cfa8823e13",
+      "actual_stock_candidate_key_sha256": "c723fff6d444be7a7ad08df7c1023592eac9fb9fc36ff45189b215c33c6abd34",
+      "age": 0.29,
+      "index": 6
+    },
+    {
+      "actual_current_parent_source_key_sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "actual_stock_candidate_key_sha256": "a03ad8f698d45b99fc2101115391dda57fed6c16529f30f6bd07c69a136bf1f4",
+      "age": 0.345,
+      "index": 7
+    },
+    {
+      "actual_current_parent_source_key_sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "actual_stock_candidate_key_sha256": "e85671b1291c9c716336995bdbd553e3275f35a196c634ea29cd212a0041ab21",
+      "age": 0.404,
+      "index": 8
+    },
+    {
+      "actual_current_parent_source_key_sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "actual_stock_candidate_key_sha256": "805e8dd01c21cc790d81a16236239e303401b2b5c48fb8b3039aca1ac3b8df0a",
+      "age": 0.46,
+      "index": 9
+    },
+    {
+      "actual_current_parent_source_key_sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "actual_stock_candidate_key_sha256": "47fbba45c0aab3dc336746a2a95adf7055c9585a4bc9f3a644cf0cbd3d204e24",
+      "age": 0.516,
+      "index": 10
+    },
+    {
+      "actual_current_parent_source_key_sha256": "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "actual_stock_candidate_key_sha256": "869d978f945ebaae76c45faea1f8a3478f70d84598be61e81c8fa35be9417c91",
+      "age": 0.576,
+      "index": 11
+    },
+    {
+      "actual_current_parent_source_key_sha256": "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "actual_stock_candidate_key_sha256": "8f26b742d9b53980880cb9d63a14cbd2b59b6132632f7897e862c635976a8679",
+      "age": 0.635,
+      "index": 12
+    },
+    {
+      "actual_current_parent_source_key_sha256": "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "actual_stock_candidate_key_sha256": "46c7275b0db8a83e734d82b6dc9b09fefb5dd491f121d42eff957356eef91665",
+      "age": 0.691,
+      "index": 13
+    },
+    {
+      "actual_current_parent_source_key_sha256": "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "actual_stock_candidate_key_sha256": "151f4c09bac807a892c15ae9c38faf6870a3cc87d66547de8727c7dc0166fb7c",
+      "age": 0.748,
+      "index": 14
+    },
+    {
+      "actual_current_parent_source_key_sha256": "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "actual_stock_candidate_key_sha256": "4aeb4b7b6811d5cf00a6195cbe12e896f431a478cb6ee4b34cf7192b667d4cb6",
+      "age": 0.807,
+      "index": 15
+    },
+    {
+      "actual_current_parent_source_key_sha256": "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "actual_stock_candidate_key_sha256": "8a363d0a0afb68b2a4e843b0947feedbc0f59dadbf479f65f24b0b2f7d582d48",
+      "age": 0.86,
+      "index": 16
+    },
+    {
+      "actual_current_parent_source_key_sha256": "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "actual_stock_candidate_key_sha256": "8ff1d1be91183be2c65174b9202eb48d3ebd84609ea15a03c124aacaf2b75ffc",
+      "age": 0.906,
+      "index": 17
+    },
+    {
+      "actual_current_parent_source_key_sha256": "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "actual_stock_candidate_key_sha256": "3af321894675aedc27e1139440dec2caf35ac123826452f85d8c82adee622331",
+      "age": 0.955,
+      "index": 18
+    },
+    {
+      "actual_current_parent_source_key_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+      "actual_stock_candidate_key_sha256": "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1",
+      "age": 1.0,
+      "index": 19
+    }
+  ],
+  "actual_direct_full_age_source_proof_sha256": "e000e4ed0fb57ead669a32d71848f9ac9460fa2d53ff25233b6bfffd7dc2f6f3",
+  "actual_native_wood_layer_inventory_sha256": "f26e82518ab5b4911894603b752b28f679d4c7c615eb12cc6d0667841f613db7",
+  "actual_new_complete_candidate_field_sha256": {
+    "cambial_bark_axis_flow": "49960ec27d2b2ca57def1b2360f4f97574a5b2e987b20f771f8aaa166d55b496",
+    "cambial_bark_birth_age": "dfef96f6d3852e81f87c4c506bec0afe591d7a5b83eb65bfeb030278f560f33f",
+    "cambial_bark_rest_m": "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1",
+    "living_bark_axial_metres": "5d3f8f3ade2c4ec086ac9b6dc0c240f6226b85622ad1d680a008fc3b7b2bef25",
+    "living_bark_radial_metres": "108121ffa87be76480464ca94292e9a84619f545fd195174ab7112f4674f66f1"
+  },
+  "actual_new_complete_edge_construct_order_sha256": "4de78ab0f249692b2bce28b4a2c2900618ab3e6c19b38f7a6ff7248d4de2e4ec",
+  "actual_new_complete_edge_count": 1102946,
+  "actual_new_edge_selection_construct_order_sha256": "7afb991100cee4cb36a8ef98727385517d71987d6d0957d1cd09c1308b60a5b7",
+  "actual_new_face_selection_sha256": "c061829a681606f80e7c1406e31df01f05ec88c75cbe8133cc43fecad89b4fdc",
+  "actual_new_face_sharp_sha256": "ff07cb6c288412d5356820cb5a7ad2c11f5a289d6169d82afde28dbb08bdd362",
+  "actual_new_point_selection_sha256": "e46748d8c8ef0dd271654a43e184f8fa8bbcf6e1522a3a1b8604345eac887494",
+  "actual_new_root_local_physical_bark_field_witnesses": [
+    {
+      "actual_new_radial_physical_max_per_ring_m": [
+        0.04401588995892633,
+        0.033466529829423095,
+        0.02689791267418094,
+        0.021249356017618567,
+        0.01589555817226223,
+        0.010309439382256837,
+        0.005774050394349803,
+        0.002356301745338006
+      ],
+      "actual_new_root_local_physical_arc_m": [
+        0.031068094918424674,
+        0.06186303850009318,
+        0.1029892845915665,
+        0.15142033162768506,
+        0.19997900437076543,
+        0.249086310963277,
+        0.3024085933956984,
+        0.3530473762309852
+      ],
+      "actual_root_parent_chart_mean_axial_m": 0.855196475982666,
+      "new_true_bark_field_vertices": 48,
+      "source_parent_root_axis": 3
+    },
+    {
+      "actual_new_radial_physical_max_per_ring_m": [
+        0.039833498928317564,
+        0.03244461155663038,
+        0.027100242588399857,
+        0.021437122262788582,
+        0.016070227663433412,
+        0.010428390911874209,
+        0.005843520133237166,
+        0.0023852468938210174
+      ],
+      "actual_new_root_local_physical_arc_m": [
+        0.0311459825884541,
+        0.06199075748532468,
+        0.10319216848111595,
+        0.15076256367998384,
+        0.19941998971253214,
+        0.24862334001070355,
+        0.30204275595022634,
+        0.3527795225077585
+      ],
+      "actual_root_parent_chart_mean_axial_m": 0.8788712024688721,
+      "new_true_bark_field_vertices": 48,
+      "source_parent_root_axis": 5
+    }
+  ],
+  "actual_old_original_native_field_sha256": {
+    "cambial_bark_axis_flow": "606f6bd1d38cdf48828d024b50ad2986f561591fc3be99d1f6f0de1ee1ad1b64",
+    "cambial_bark_birth_age": "165a497bb95b308aeedead9b8d20e6ef231eb27f88a25378579323582b461bb5",
+    "cambial_bark_rest_m": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+    "living_bark_axial_metres": "78bad5113216acd8bae8d4105ff505b5473459571c0f506c3cc589e9b3d4acf5",
+    "living_bark_radial_metres": "68f4c7f81704aaeb106cea29a5df86c13d8176805ffda5f2f9ad599ab2694985"
+  },
+  "actual_old_original_topology_and_material_addresses_exact": true,
+  "actual_old_retained_edge_indices_sha256": "af3dd4c78755bb1a9739fc68f7e449aab2b8403042c1e2bbd468314abbb44439",
+  "actual_old_retained_face_count": 572790,
+  "actual_old_retained_face_indices_sha256": "6567ed1ff0082567c6f8e26ced102b42bc1f00e3429f9e9cf40943ae184ead46",
+  "actual_original_edge_selection_sha256": "c3faa9ef087e4ebd5c96f09172c00f58bd07dccec04f79a78bda248403a352d8",
+  "actual_original_face_selection_sha256": "121e7cca1fa9167368cb2721551def11ad3ca46d617c28c17afbc359c6b59ce4",
+  "actual_original_face_sharp_sha256": "b5174835fd3c93829103617762b722073bc90c653745f15f9b9ee1a26bb3016e",
+  "actual_original_material_fields_prefix_exact": true,
+  "actual_original_native_edge_count": 1102756,
+  "actual_original_point_selection_sha256": "9c1d76c57ef6c872ef3cf6e848b94e36072a371aa3ca2bb0ae636e739087f47c",
+  "actual_retained_original_edge_count": 1102754,
+  "numpy": "2.2.4",
+  "schema": "anuxeve.rare-tree.r7-direct-lateral-root-stock224-native-mesh-physical-fields.v1",
+  "scope": "Exact stock source f32 old/new topology and age key replay; five original native material attribute values preserved byte exact, added true physical root charts and old original native selection/face shading retained. Native author/actual visual review still required.",
+  "species": "ginkgo"
+}
