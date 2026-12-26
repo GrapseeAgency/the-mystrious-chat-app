@@ -1,0 +1,27 @@
+{
+  "actualV1MissingSetupPureError": "NameError: G not defined before interkey trial",
+  "actualV1SourceSHA256": "649a31da9b935b51a205e399220ee2e5dda42e3e670bfd50eddf2c70b38ce375",
+  "actualV2CompletedSegments": [
+    {
+      "actualBroadPairs": 931536,
+      "newContacts": 0,
+      "newUninheritedContacts": 0,
+      "oldContacts": 335,
+      "sourceFromFrame": 28,
+      "sourceToFrame": 37
+    },
+    {
+      "actualBroadPairs": 858964,
+      "newContacts": 0,
+      "newUninheritedContacts": 0,
+      "oldContacts": 487,
+      "sourceFromFrame": 37,
+      "sourceToFrame": 38
+    }
+  ],
+  "actualV2SourceSHA256": "d9920b81bc46703f9a0ac81050f2d8e0f79126383eb41c50eca7baa9701bd8d5",
+  "actualV2StoppedOwnPureBroadPhaseBeforeFinalReceipt": true,
+  "kind": "Preserved pure numerical source trial history; no native attempt",
+  "nativeStarted": false,
+  "reason": "Conservative interval candidate-pair expansion produced ~0.9 million pairs, many separated at each actual instant. Use the same swept proof of candidate triangle eligibility, then exact per-instant AABB pair filter + existing same exact SAT contact test; no altered topology, thresholds, clocks, wind, native budgets or guards."
+}

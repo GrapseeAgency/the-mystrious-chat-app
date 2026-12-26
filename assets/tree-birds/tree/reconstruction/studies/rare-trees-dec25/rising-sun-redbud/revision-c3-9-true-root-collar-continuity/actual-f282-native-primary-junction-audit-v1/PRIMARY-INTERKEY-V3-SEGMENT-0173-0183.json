@@ -1,0 +1,10 @@
+{
+  "actualConservativeSweptCandidateTriangles": 6334,
+  "actualConservativeSweptMovingTriangles": 1452,
+  "actualFailedNewLocalSampleWitnesses": [],
+  "actualHalfFrameNewLocalContacts": 0,
+  "actualHalfFrameNewUninheritedContacts": 0,
+  "actualHalfFrameOldLocalContacts": 5928,
+  "sourceFromFrame": 173,
+  "sourceToFrame": 183
+}

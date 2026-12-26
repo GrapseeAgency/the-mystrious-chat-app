@@ -1,0 +1,208 @@
+{
+  "actualNoAcceptedFullLivingOrganSourceYet": true,
+  "actualPriorDynamicAzimuthQuarterStepPureTrialHeld": true,
+  "actualWholePrimarySourceContactProofSHA256": "2c12067ceb24b1a4362782c19453d8474a4c20f47a0d853947e164096ba799a1",
+  "bytes": 896853,
+  "fileCount": 49,
+  "files": {
+    "ACTUAL-PRIMARY-EXISTING-JUVENILE-NODE-GROUND-PROFILES-V1.csv": {
+      "bytes": 63282,
+      "sha256": "5e0ebe49bb3266037e7bdc0796e8b807538c2ebe552bc97b30e314b082888ea3"
+    },
+    "ACTUAL-PRIMARY-EXISTING-JUVENILE-NODE-GROUND-REBIND-V1.json": {
+      "bytes": 26369,
+      "sha256": "7bbb8380ecf3267d5f472269bec30a1505bd047076e53d6650041594599b94b1"
+    },
+    "ACTUAL-PRIMARY-GEOMETRY-ALL-LIFE-SOURCE-CONTACT-PASS-V1.json": {
+      "bytes": 5059,
+      "sha256": "2c12067ceb24b1a4362782c19453d8474a4c20f47a0d853947e164096ba799a1"
+    },
+    "ACTUAL-PRIMARY-INTERKEY-PURE-PREFLIGHT-HISTORY.json": {
+      "bytes": 1196,
+      "sha256": "d145298c246bf690c6da1a955dab99abf24f3c9f9a773a76670b697faf15d636"
+    },
+    "ACTUAL-PRIMARY-JUVENILE-NODE-MATERIAL-CORRECTION-PROFILES-V1.csv": {
+      "bytes": 299796,
+      "sha256": "622bf3fcb9d6747e24ab3df1a2ff7995cd3b3ef495a158f2427d9ba5125e8a5f"
+    },
+    "ACTUAL-PRIMARY-LIVING-MATERIAL-SEAT-KEY-AUDIT-V1.json": {
+      "bytes": 267583,
+      "sha256": "808d31df286c136dbd0efab805bf219beccd1f4d791cf4d1177583de4acaf56f"
+    },
+    "ACTUAL-PRIMARY-MATERIAL-ORGAN-DENSE-AGE-RELEASE-V1.json": {
+      "bytes": 65179,
+      "sha256": "b8738320bd569dbe1769d5f7b7d247a27dd591a0b45214f0d1c2935ac354ff5a"
+    },
+    "ACTUAL-PRIMARY-MATURE-ALL-SEASON-HALF-FRAME-WIND-TRIAL-V1.json": {
+      "bytes": 67751,
+      "sha256": "6ee163d634fa5b0d9db5d57513e8e59c99d89bfec8e19869d025faccd816791a"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0028-0037.json": {
+      "bytes": 327,
+      "sha256": "50804522f6d65b9f8e97f014a070e425dcc836605d86306237aff876a7a4a126"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0037-0038.json": {
+      "bytes": 327,
+      "sha256": "91ebb5bde94079130c4ae11c946ca901bfee7fcd9ec7a1f2257a63f0ac26c19a"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0038-0048.json": {
+      "bytes": 328,
+      "sha256": "eb243bb84581f6a8b239028c0d54dd918552906fa5d72bf511ee5655d46b5452"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0048-0058.json": {
+      "bytes": 329,
+      "sha256": "86d8f0baadacf5db2f3d33ac66353682595305ce2f8aaa615f42b9cd8dc340df"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0058-0070.json": {
+      "bytes": 328,
+      "sha256": "9ee605cc518e77823dd2e279688c8654e145b84f8457f6b390055fdfcfa16632"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0070-0082.json": {
+      "bytes": 327,
+      "sha256": "535a94008e0ed0d8fdb571a1d5262e978a86debdd10d726c7592331d9975f944"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0082-0090.json": {
+      "bytes": 328,
+      "sha256": "5d10128a3c0e4aad45065cebc3354b5bc5241f8aa156084b0f06df23b26317c6"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0090-0106.json": {
+      "bytes": 329,
+      "sha256": "c3a14f698d73e3df3b19d775a46c996663368ed5f551e36f4bf649c7aca09b4d"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0106-0119.json": {
+      "bytes": 330,
+      "sha256": "c571f736b8802c5bbf56e7efaa96f41f7aa3315b81ac622a9feb909fd938ac27"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0119-0125.json": {
+      "bytes": 330,
+      "sha256": "a0c4823553b8c28079ceabd869f51b8414d39b94696977b8092ef08bfc57f0e3"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0125-0132.json": {
+      "bytes": 330,
+      "sha256": "ff9d0d177cf63c9bc8a425b536fc36e96f32bf9b27384c2321d6b538aaf8124b"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0132-0135.json": {
+      "bytes": 330,
+      "sha256": "655e6f245388d2bf820a8a56c4c4027442585d3feadcfc3959d2fa443195e263"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0135-0143.json": {
+      "bytes": 330,
+      "sha256": "242473f3e66ba4826e8e7ec1f94271b5866c9946818b1834eb92ecfe01a4e8c8"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0143-0152.json": {
+      "bytes": 330,
+      "sha256": "f28728910925824ade00883eeaf225f048e09376214fdfabe538ce4e276088f8"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0152-0161.json": {
+      "bytes": 330,
+      "sha256": "31af09bec1dd06b70500b272546de6ec25ce823c4c9c1fd773e6601ebe486846"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0161-0173.json": {
+      "bytes": 330,
+      "sha256": "f01201975f0f30b8e29c1bcebc0ce1005c6ad45b71ddebae56af824a4012af0c"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0173-0183.json": {
+      "bytes": 330,
+      "sha256": "cc8289478fc8d280ea495837c5edd5805065a1cf7a263d258ff35246bf2e754d"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0183-0192.json": {
+      "bytes": 330,
+      "sha256": "83983bf417d439b2e6cf43943811087a3d822bece6488b5fad9d242cb5c0ffd8"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0192-0193.json": {
+      "bytes": 329,
+      "sha256": "b5b0d08b5e848d7ffb196b2a1e83031b6522da261115f1f06152f53cb463ab94"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0193-0205.json": {
+      "bytes": 330,
+      "sha256": "dab8c6ac761473241c8300732b6b06859711423a0b9e0966ecdf2e09c7ad98ed"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0205-0216.json": {
+      "bytes": 330,
+      "sha256": "ee08427a807f438eb45a740ab5f1564ebab88b5c7e60d5de47fc5a9ecd88f761"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0216-0225.json": {
+      "bytes": 330,
+      "sha256": "ccfb08f4cd47d35406c8976b5b245297eac0ebf87f7470a4ca94677a968e912f"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0225-0226.json": {
+      "bytes": 329,
+      "sha256": "3ab83dc7d7fb74d6418dce2b42150591949bb017f4af5435aec0bba936cc51a0"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0226-0233.json": {
+      "bytes": 330,
+      "sha256": "8d515670a1549544642b70ff4908cb3f55c7db7167ca198672c4ad739fec7161"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0233-0240.json": {
+      "bytes": 330,
+      "sha256": "7ce873e764e0d791e857234fca319bb53fa02ea41fb245394c2b11aa57f48568"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0240-0248.json": {
+      "bytes": 330,
+      "sha256": "5e4921eed7d3b6c7a9ce18222e7ef905f4a3de210ef62623a89c24ec1f0f190f"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0248-0254.json": {
+      "bytes": 330,
+      "sha256": "9eadce0b0848891189e0dea1aac581cb948d83d90598ff881ab8085761ac73fc"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0254-0263.json": {
+      "bytes": 330,
+      "sha256": "04aabee3e6e570a4399f97a3e26b30187afa6a79069563a86a60b96bdd5f5df3"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0263-0270.json": {
+      "bytes": 330,
+      "sha256": "e3dfa1d3f28be241db259748289227187e0d98de77c60c417ddd73811d62ae88"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0270-0275.json": {
+      "bytes": 330,
+      "sha256": "71203f62197c458c513c51bdb95dbd59283f1e76a500da5e4c16ea1b22ebbaf4"
+    },
+    "PRIMARY-INTERKEY-V3-SEGMENT-0275-0282.json": {
+      "bytes": 330,
+      "sha256": "c8018237428a74306a7273c9ced63feab764b121c317d2bf5348999e958a4a08"
+    },
+    "leaf_mass_contact_exact_primary_override.py": {
+      "bytes": 13701,
+      "sha256": "26cd9faba5a8af1b8d8871fdb314a4717d0e7a57df4539585e6d5a11207e5b47"
+    },
+    "primary_attachment_material.py": {
+      "bytes": 2914,
+      "sha256": "76c5756a0b4044f911028dcd75f93301277064398dc94f9f4960c78e400d28e6"
+    },
+    "prove_primary_material_same_leaf_ground_v1.py": {
+      "bytes": 8852,
+      "sha256": "0ea402c93cfff811fefae2fd497aafdc4d8863168eda6c96f49414fc09473e3e"
+    },
+    "run_primary_attachment_dense_release_v1.py": {
+      "bytes": 14027,
+      "sha256": "2c1c4f74eb33029bf618c2b6297ba3bd0d3f696ca54a9f8abe1a366225166317"
+    },
+    "run_primary_attachment_material_audit_v1.py": {
+      "bytes": 9106,
+      "sha256": "fb51ddb896070cb8e8898ae371ce60ca340491196d7d65c79f9e3f7222650136"
+    },
+    "run_primary_coupled_interkey_v1.py": {
+      "bytes": 7573,
+      "sha256": "649a31da9b935b51a205e399220ee2e5dda42e3e670bfd50eddf2c70b38ce375"
+    },
+    "run_primary_coupled_interkey_v2.py": {
+      "bytes": 7631,
+      "sha256": "d9920b81bc46703f9a0ac81050f2d8e0f79126383eb41c50eca7baa9701bd8d5"
+    },
+    "run_primary_coupled_interkey_v3.py": {
+      "bytes": 8604,
+      "sha256": "ed041b49072f4715cda2f22a2112aa38d05c76504f01b26b70a104768f55791a"
+    },
+    "run_primary_material_interkey_source_v1.py": {
+      "bytes": 11555,
+      "sha256": "cd42b735dc1bbec29bb83ffcdaa8dc116fd8ef9bd562d988363a60aad0f3a12b"
+    },
+    "run_primary_mature_static_wind_v1.py": {
+      "bytes": 6464,
+      "sha256": "eca2512f4f577b659fa0f989952288c476e7d7caf5cc6fcc5ced28a8af81ed90"
+    }
+  },
+  "kind": "Complete physical primary branch geometry pure all-life source contact pass; earlier separate living organ dynamic azimuth candidate NOT yet accepted (interkey held)",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/"
+}

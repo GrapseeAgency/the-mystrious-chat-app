@@ -1,0 +1,27 @@
+{
+  "actualCorrectCurrentEditionManifestAndPublicationBasenames": true,
+  "actualGuardConstraintsUnchanged": true,
+  "actualNativeC29ReboundSourceProofSHA256": "fb7aebb8572c75c4141ab8b999b81ff33d01643865e987ba05d3457feebb4483",
+  "actualParentNativeStockSHA256": "560229e51ff90b3cdf544a1d9501a94a82b1ea0844501233351c8dbec60dac7c",
+  "actualPureSourcePreflightPassed": true,
+  "bytes": 44887,
+  "fileCount": 3,
+  "files": {
+    "prepare_local_actual_detached_transfer.py": {
+      "bytes": 15424,
+      "sha256": "fa0cfbb375d1364c99c9446a65a075e38c109ab3b207ecf7b58478ca277c148f"
+    },
+    "probe_actual_detached_transfer_stock.py": {
+      "bytes": 22173,
+      "sha256": "3e0a3d7b10b121faff2a8e77706adb6a2ad836707f229e7ec2dfd5ce04afbe6d"
+    },
+    "run_actual_detached_transfer_stock.py": {
+      "bytes": 7290,
+      "sha256": "1d8274ef341ea48ea64165780a59205198a5374b67da888d98be6eb7e2362fe3"
+    }
+  },
+  "kind": "Exact future local metadata and one stock readback of C2.10.1 exact C2.9 donor rebind; pure preflight only",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-10-1-exact-c29-native-node-provenance/native-exact-c29-detached-transfer-stock-v9-ready/",
+  "sourceManifestSHA256": "0300ca9bb6b4071222cae3a71c49b6f194ac276a028e3f987f810857020390b0"
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "Fresh distinct native source scopes only: original exact physical V24731 across first five same-original AST scopes, actual exact V249 new three source leaves and previous V248 native habitat/old inventory sixth, all original V249 full physical receipt comparison and parent postconditions compose exact. Both prior failures retained, no cap change, no worker native/transfer.",
+  "files": [
+    {
+      "path": "compose_exact_actual_cam_v249_scopes.py",
+      "bytes": 6398,
+      "sha256": "def743d9b1744c1dca5b3153e886b44daae12bd6bbb0b9e5d8dfe3ea0a10f46c"
+    },
+    {
+      "path": "coverage_cam_v249_composition.py",
+      "bytes": 3964,
+      "sha256": "212b2f5576a729d898ea0052f4466c4289c79db4310666470ce52e71d5412e8b"
+    },
+    {
+      "path": "native_cam_new_three_leaves_and_inventory_scope.py",
+      "bytes": 3879,
+      "sha256": "5b3ac21b26bcb5bb7e9b7d9b5ad58b2e74744d526944ccce50369a6bc78c15f5"
+    },
+    {
+      "path": "native_cam_original_stock_scope.py",
+      "bytes": 1524,
+      "sha256": "ff042d1c168142598b6be114817a4fdda93f4617b0471f687a0f586ec82c52a5"
+    },
+    {
+      "path": "root_guard_cam_v249_composable.py",
+      "bytes": 7614,
+      "sha256": "2e60807b857a22230e3c0af984aae1043998bf06f5979bab16a2c9e06f2b6f47"
+    },
+    {
+      "path": "v249-exact-original-outer-guard-coverage.json",
+      "bytes": 1938,
+      "sha256": "6e3de13539764ff65b2799255b012b1e5052096123ed6410160720e3ddec5f9a"
+    }
+  ]
+}

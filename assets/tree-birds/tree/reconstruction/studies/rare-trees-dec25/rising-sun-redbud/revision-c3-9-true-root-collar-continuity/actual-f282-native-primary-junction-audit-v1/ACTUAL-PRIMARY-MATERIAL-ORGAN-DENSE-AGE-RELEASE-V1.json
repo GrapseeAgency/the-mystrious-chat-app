@@ -1,0 +1,1933 @@
+{
+  "actualAllOriginalPairedFruitNodesUnaffected": true,
+  "actualAllOtherGroupRowsRemainExact": 418,
+  "actualChangedOriginalRows": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    25,
+    26,
+    27,
+    28,
+    29,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    61,
+    62,
+    63,
+    64
+  ],
+  "actualConstrainedMaterialEulerOriginalFlutterOutwardDotMinimum": 0.8220235345396851,
+  "actualCorrectionSourceCSVBytes": 299796,
+  "actualCorrectionSourceCSVName": "ACTUAL-PRIMARY-JUVENILE-NODE-MATERIAL-CORRECTION-PROFILES-V1.csv",
+  "actualCorrectionSourceCSVSHA256": "622bf3fcb9d6747e24ab3df1a2ff7995cd3b3ef495a158f2427d9ba5125e8a5f",
+  "actualCorrectionSourceFrameTimes": [
+    1.0,
+    45.5,
+    46.0,
+    46.5,
+    47.0,
+    47.5,
+    48.0,
+    48.5,
+    49.0,
+    49.5,
+    50.0,
+    50.5,
+    51.0,
+    51.5,
+    52.0,
+    52.5,
+    53.0,
+    53.5,
+    54.0,
+    54.5,
+    55.0,
+    55.5,
+    56.0,
+    56.5,
+    57.0,
+    57.5,
+    58.0,
+    58.5,
+    59.0,
+    59.5,
+    60.0,
+    60.5,
+    61.0,
+    61.5,
+    62.0,
+    62.5,
+    63.0,
+    63.5,
+    64.0,
+    64.5,
+    65.0,
+    65.5,
+    66.0,
+    66.5,
+    67.0,
+    67.5,
+    68.0,
+    68.5,
+    69.0,
+    69.5,
+    70.0,
+    70.5,
+    71.0,
+    71.5,
+    72.0,
+    72.5,
+    73.0,
+    73.5,
+    74.0,
+    74.5,
+    75.0,
+    75.5,
+    76.0,
+    76.5,
+    77.0,
+    77.5,
+    78.0,
+    78.5,
+    79.0,
+    79.5,
+    80.0,
+    80.5,
+    81.0,
+    81.5,
+    82.0,
+    82.5,
+    83.0,
+    83.5,
+    84.0,
+    84.5,
+    85.0,
+    85.5,
+    86.0,
+    86.5,
+    87.0,
+    87.5,
+    88.0,
+    88.5,
+    89.0,
+    89.5,
+    90.0,
+    90.5,
+    91.0,
+    91.5,
+    92.0,
+    92.5,
+    93.0,
+    93.5,
+    94.0,
+    94.5,
+    95.0,
+    95.5,
+    95.71488189697266,
+    96.0,
+    96.21488189697266,
+    96.5,
+    97.0,
+    97.5,
+    98.0,
+    98.5,
+    99.0,
+    99.5,
+    100.0,
+    100.5,
+    101.0,
+    101.5,
+    101.97449493408203,
+    102.0,
+    102.47449493408203,
+    102.5,
+    103.0,
+    103.0701904296875,
+    103.5,
+    103.5701904296875,
+    104.0,
+    104.5,
+    105.0,
+    105.5,
+    106.0,
+    106.5,
+    107.0,
+    107.5,
+    108.0,
+    108.5,
+    109.0,
+    109.5,
+    110.0,
+    110.30937957763672,
+    110.5,
+    110.80937957763672,
+    111.0,
+    111.5,
+    112.0,
+    112.5,
+    113.0,
+    113.5,
+    114.0,
+    114.05535888671875,
+    114.5,
+    114.55535888671875,
+    115.0,
+    115.5,
+    116.0,
+    116.5,
+    117.0,
+    117.5,
+    118.0,
+    118.5,
+    118.71434783935547,
+    119.0,
+    119.21434783935547,
+    119.5,
+    120.0,
+    120.5,
+    121.0,
+    121.13212585449219,
+    121.5,
+    121.63212585449219,
+    122.0,
+    122.5,
+    123.0,
+    123.35539245605469,
+    123.5,
+    123.85539245605469,
+    124.0,
+    124.5,
+    125.0,
+    125.5,
+    126.0,
+    126.5,
+    127.0,
+    127.5,
+    128.0,
+    128.25942993164062,
+    128.5,
+    128.75942993164062,
+    129.0,
+    129.5,
+    129.66587829589844,
+    130.0,
+    130.16587829589844,
+    130.5,
+    131.0,
+    131.5,
+    132.0,
+    132.5,
+    132.74961853027344,
+    133.0,
+    133.24961853027344,
+    133.5,
+    134.0,
+    134.5,
+    135.0,
+    135.5,
+    136.0,
+    136.5,
+    137.0,
+    137.5,
+    138.0,
+    138.5,
+    139.0,
+    139.5,
+    140.0,
+    140.5,
+    141.0,
+    141.5,
+    142.0,
+    142.5,
+    143.0,
+    143.5,
+    144.0,
+    144.5,
+    145.0,
+    145.5,
+    146.0,
+    146.5,
+    147.0,
+    147.5,
+    148.0,
+    148.5,
+    149.0,
+    149.5,
+    150.0,
+    150.5,
+    151.0,
+    151.5,
+    152.0,
+    152.5,
+    153.0,
+    153.5,
+    154.0,
+    154.5,
+    154.54837036132812,
+    155.0,
+    155.04837036132812,
+    155.5,
+    156.0,
+    156.5,
+    156.69277954101562,
+    157.0,
+    157.19277954101562,
+    157.5,
+    158.0,
+    158.5,
+    158.56504821777344,
+    159.0,
+    159.06504821777344,
+    159.5,
+    160.0,
+    160.1090087890625,
+    160.5,
+    160.6090087890625,
+    161.0,
+    161.5,
+    162.0,
+    162.5,
+    162.50027465820312,
+    163.0,
+    163.00027465820312,
+    163.5,
+    163.95269775390625,
+    164.0,
+    164.45269775390625,
+    164.5,
+    165.0,
+    165.5,
+    166.0,
+    166.5,
+    167.0,
+    167.5,
+    168.0,
+    168.5,
+    169.0,
+    169.5,
+    170.0,
+    170.5,
+    171.0,
+    171.5,
+    172.0,
+    172.5,
+    173.0,
+    173.5,
+    174.0,
+    174.5,
+    175.0,
+    175.5,
+    176.0,
+    176.5,
+    177.0,
+    177.5,
+    178.0,
+    178.5,
+    179.0,
+    179.5,
+    180.0,
+    180.5,
+    181.0,
+    181.5,
+    182.0,
+    182.5,
+    183.0,
+    183.5,
+    184.0,
+    184.5,
+    185.0,
+    185.5,
+    186.0,
+    186.5,
+    187.0,
+    187.5,
+    188.0,
+    188.5,
+    189.0,
+    189.5,
+    190.0,
+    190.3777618408203,
+    190.5,
+    190.8777618408203,
+    191.0,
+    191.5,
+    192.0,
+    192.5,
+    193.0,
+    193.5,
+    193.62631225585938,
+    194.0,
+    194.12631225585938,
+    194.5,
+    195.0,
+    195.5,
+    196.0,
+    196.5,
+    196.88577270507812,
+    197.0,
+    197.0555877685547,
+    197.38577270507812,
+    197.5,
+    197.5555877685547,
+    198.0,
+    282.0
+  ],
+  "actualCorrectionSourceNumericFloat32SHA256": "00e7e4e959ac15bcefc14d95364b18509e01bccf18ac4c92d0a3cf2e4ebc8ff4",
+  "actualEveryRealAffectedJuvenileMaterialEuler": {
+    "10": {
+      "actualAllActualSourceSamples": 135,
+      "actualChosenPhysicalMaterialFrame": 118.71434783935547,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8575198568258583,
+      "actualNewFixedMaterialEuler": [
+        0.4440300762653351,
+        -0.001023908145725727,
+        -0.6126741170883179
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8557601348380754,
+      "actualOriginalNativeEuler": [
+        0.37733888626098633,
+        -1.2636419910450059e-08,
+        -0.546174168586731
+      ]
+    },
+    "11": {
+      "actualAllActualSourceSamples": 146,
+      "actualChosenPhysicalMaterialFrame": 70.0,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8413881816484722,
+      "actualNewFixedMaterialEuler": [
+        -0.08031447976827621,
+        -0.022979285567998886,
+        1.5618200302124023
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8379067269884402,
+      "actualOriginalNativeEuler": [
+        -0.06318851560354233,
+        4.112482354656777e-09,
+        1.5910589694976807
+      ]
+    },
+    "25": {
+      "actualAllActualSourceSamples": 124,
+      "actualChosenPhysicalMaterialFrame": 77.5,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8659963717835621,
+      "actualNewFixedMaterialEuler": [
+        -0.3087063729763031,
+        -0.26626911759376526,
+        -1.0138702392578125
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.36240261015408776,
+      "actualOriginalNativeEuler": [
+        0.362589567899704,
+        1.688990280968028e-08,
+        -0.5371592044830322
+      ]
+    },
+    "26": {
+      "actualAllActualSourceSamples": 159,
+      "actualChosenPhysicalMaterialFrame": 129.66587829589844,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8782468996125687,
+      "actualNewFixedMaterialEuler": [
+        0.9529927372932434,
+        0.1267838031053543,
+        2.572463035583496
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.824659208491917,
+      "actualOriginalNativeEuler": [
+        0.8819340467453003,
+        3.297110495736888e-08,
+        2.6718623638153076
+      ]
+    },
+    "27": {
+      "actualAllActualSourceSamples": 159,
+      "actualChosenPhysicalMaterialFrame": 64.0,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8420311301532433,
+      "actualNewFixedMaterialEuler": [
+        -0.23993167281150818,
+        -0.04076462984085083,
+        -1.7159090042114258
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8640619889400392,
+      "actualOriginalNativeEuler": [
+        -0.28451183438301086,
+        -1.5191394808766745e-08,
+        -1.6726419925689697
+      ]
+    },
+    "28": {
+      "actualAllActualSourceSamples": 126,
+      "actualChosenPhysicalMaterialFrame": 121.13212585449219,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8682793982078254,
+      "actualNewFixedMaterialEuler": [
+        0.9251736402511597,
+        -0.02664443850517273,
+        0.43190857768058777
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8557603596144497,
+      "actualOriginalNativeEuler": [
+        0.9390347003936768,
+        1.86471602603433e-08,
+        0.4294503629207611
+      ]
+    },
+    "29": {
+      "actualAllActualSourceSamples": 138,
+      "actualChosenPhysicalMaterialFrame": 128.25942993164062,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8427127166663662,
+      "actualNewFixedMaterialEuler": [
+        0.32062968611717224,
+        0.005231299437582493,
+        -2.734046697616577
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8431888272644038,
+      "actualOriginalNativeEuler": [
+        0.31782644987106323,
+        4.546549092765417e-08,
+        -2.7335751056671143
+      ]
+    },
+    "46": {
+      "actualAllActualSourceSamples": 133,
+      "actualChosenPhysicalMaterialFrame": 117.0,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8717024692418058,
+      "actualNewFixedMaterialEuler": [
+        -0.6332063674926758,
+        -0.1566714197397232,
+        -2.179163932800293
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.0896851808431482,
+      "actualOriginalNativeEuler": [
+        0.45232081413269043,
+        1.1027803559215954e-08,
+        -1.784091830253601
+      ]
+    },
+    "47": {
+      "actualAllActualSourceSamples": 135,
+      "actualChosenPhysicalMaterialFrame": 104.5,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8886213413548041,
+      "actualNewFixedMaterialEuler": [
+        1.2061643600463867,
+        -0.05443793162703514,
+        1.3522379398345947
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8169680962520514,
+      "actualOriginalNativeEuler": [
+        0.7758563756942749,
+        9.117806598624156e-08,
+        1.6075799465179443
+      ]
+    },
+    "48": {
+      "actualAllActualSourceSamples": 147,
+      "actualChosenPhysicalMaterialFrame": 119.21434783935547,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8393918146092095,
+      "actualNewFixedMaterialEuler": [
+        -0.4566360116004944,
+        -0.1250058114528656,
+        -2.886211395263672
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8123893292536899,
+      "actualOriginalNativeEuler": [
+        -0.41349655389785767,
+        -1.5261854002801556e-08,
+        -2.8189144134521484
+      ]
+    },
+    "49": {
+      "actualAllActualSourceSamples": 129,
+      "actualChosenPhysicalMaterialFrame": 118.71434783935547,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8902353659227817,
+      "actualNewFixedMaterialEuler": [
+        1.0307090282440186,
+        -0.004166404716670513,
+        -1.042091727256775
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8663154985845144,
+      "actualOriginalNativeEuler": [
+        1.109404444694519,
+        -8.200665035928978e-09,
+        -0.9949720501899719
+      ]
+    },
+    "50": {
+      "actualAllActualSourceSamples": 135,
+      "actualChosenPhysicalMaterialFrame": 108.0,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8514862266206575,
+      "actualNewFixedMaterialEuler": [
+        0.19968083500862122,
+        -0.01844390481710434,
+        2.2367379665374756
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8539411693273444,
+      "actualOriginalNativeEuler": [
+        0.15409432351589203,
+        8.29998043627711e-08,
+        2.283130168914795
+      ]
+    },
+    "51": {
+      "actualAllActualSourceSamples": 126,
+      "actualChosenPhysicalMaterialFrame": 121.13212585449219,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8220235345396851,
+      "actualNewFixedMaterialEuler": [
+        0.12873630225658417,
+        -0.002427642932161689,
+        -1.8269221782684326
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8212752981308273,
+      "actualOriginalNativeEuler": [
+        0.13150851428508759,
+        1.808660243796112e-08,
+        -1.8237240314483643
+      ]
+    },
+    "6": {
+      "actualAllActualSourceSamples": 120,
+      "actualChosenPhysicalMaterialFrame": 61.0,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8702819781893549,
+      "actualNewFixedMaterialEuler": [
+        -0.48412004113197327,
+        -0.3008711040019989,
+        1.3804640769958496
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.4295732132177702,
+      "actualOriginalNativeEuler": [
+        0.19345462322235107,
+        6.831071708290892e-09,
+        1.686133623123169
+      ]
+    },
+    "61": {
+      "actualAllActualSourceSamples": 163,
+      "actualChosenPhysicalMaterialFrame": 152.0,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.842227870708021,
+      "actualNewFixedMaterialEuler": [
+        -0.48401445150375366,
+        -0.2576083540916443,
+        0.37290245294570923
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": -0.0706576143826842,
+      "actualOriginalNativeEuler": [
+        0.5800004601478577,
+        -2.210237148858596e-08,
+        0.864305317401886
+      ]
+    },
+    "62": {
+      "actualAllActualSourceSamples": 151,
+      "actualChosenPhysicalMaterialFrame": 131.0,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8618310131367561,
+      "actualNewFixedMaterialEuler": [
+        0.9035964012145996,
+        0.03596636652946472,
+        -2.191192150115967
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.6886967408776901,
+      "actualOriginalNativeEuler": [
+        0.6464564800262451,
+        -1.383759382633798e-07,
+        -2.0014703273773193
+      ]
+    },
+    "63": {
+      "actualAllActualSourceSamples": 126,
+      "actualChosenPhysicalMaterialFrame": 139.0,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8399538901922963,
+      "actualNewFixedMaterialEuler": [
+        -0.38727691769599915,
+        -0.1716093271970749,
+        -0.18659648299217224
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8280497959113722,
+      "actualOriginalNativeEuler": [
+        -0.3681142330169678,
+        9.609941731270055e-10,
+        -0.06256670504808426
+      ]
+    },
+    "64": {
+      "actualAllActualSourceSamples": 133,
+      "actualChosenPhysicalMaterialFrame": 193.62631225585938,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8830522043405413,
+      "actualNewFixedMaterialEuler": [
+        1.171356201171875,
+        -0.010804381221532822,
+        1.895290493965149
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8696330979503839,
+      "actualOriginalNativeEuler": [
+        1.19878089427948,
+        1.3835874668188808e-08,
+        1.9041622877120972
+      ]
+    },
+    "7": {
+      "actualAllActualSourceSamples": 132,
+      "actualChosenPhysicalMaterialFrame": 48.0,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8983136157448077,
+      "actualNewFixedMaterialEuler": [
+        1.1052367687225342,
+        0.017161445692181587,
+        -1.2977465391159058
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8679540172314198,
+      "actualOriginalNativeEuler": [
+        1.0300843715667725,
+        8.859277755846051e-09,
+        -1.2456003427505493
+      ]
+    },
+    "8": {
+      "actualAllActualSourceSamples": 89,
+      "actualChosenPhysicalMaterialFrame": 52.0,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8387524502436408,
+      "actualNewFixedMaterialEuler": [
+        -0.4433821439743042,
+        0.0035221457947045565,
+        0.4557742476463318
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8438627315338101,
+      "actualOriginalNativeEuler": [
+        -0.4523985981941223,
+        6.117706341512985e-09,
+        0.4516785740852356
+      ]
+    },
+    "9": {
+      "actualAllActualSourceSamples": 101,
+      "actualChosenPhysicalMaterialFrame": 69.5,
+      "actualMaterialTransportedWorstLiveFlutterRadialDot": 0.8955232909340232,
+      "actualNewFixedMaterialEuler": [
+        0.7708349227905273,
+        -0.023529069498181343,
+        2.2305190563201904
+      ],
+      "actualOriginalGlobalAttitudeWorstNewRadialDot": 0.8671776329165306,
+      "actualOriginalNativeEuler": [
+        0.881572961807251,
+        -6.510311734153618e-10,
+        2.3109991550445557
+      ]
+    }
+  },
+  "actualFullRelativeCorrectionKeyCoordinateSHA256": [
+    "8a277535694e06b9d98e945b4f581d3fc6a03735276787f67d0b3c6108c18131",
+    "8a277535694e06b9d98e945b4f581d3fc6a03735276787f67d0b3c6108c18131",
+    "949be1f358c628425e209a91df26a417d0e05b8023f95c7bff95bc88283a4035",
+    "8a8e579b999cb404a554ee517b0815f011f32373b8206f9e02bb70f6c00dd116",
+    "30401d27d70b6ba14778095d7b656e319bdc8976543980577947875bb29871ca",
+    "1298c95f6a6215f917285404db8ff0a8f2493a5928d69527a05a4499bb05426a",
+    "c7e557dfeea063e6b050742f205998480d5cba1fad181d7a6b54c88552587125",
+    "390100c6f0bc594de35ff31d5e6dd4ad91b88210c2501c68448f90ccb7276b3d",
+    "97307c1dd4e8e8fe7fce22c94952249810b88c5c5bc29407e25a30ea41e6d0ea",
+    "162efbb6170b058590e9867137bc8415e16158f2509ab8780b168dc222a37625",
+    "7575c19b2c9f09e39053ba9cd0139b9eac3c10d8d85a536b4d3a46893db3093f",
+    "ad8196abdfce82c7ac7cd8ec55c47e5dc7edec28e382bba8aaaa4f8fe17bd10b",
+    "bc10386d6034869d2b43d8b4a7a9b4552d832e48d1e69253027a9aacf2ed18f0",
+    "0cee5cb8b4ee8fadac47fc05629ef8cc3a98e9a336aedeefbc5ea5ae8ac967d3",
+    "7429c05c34db0aa1dc10d43c6eaaa58f34c9e9c3ef34c823e5b97f8a1bb63fca",
+    "8d9228e90e97f02d4b2ce99268da99113f6facaeb1c553f479130e8f1cd3bddc",
+    "5de840ad894e5292901a0ddfbdf3a06622d4330f0e02fc14652eec7ed3e32835",
+    "c86f1b2886469c5acc58e56f8c1d5ed9cca8d2f8cc3f2585a24ac9ec39f1cc2d",
+    "36c92c94ca14a822e1d898aac04b62a9a6858fba4c2d49a629ecb74112d49b46",
+    "daa7be102d28a3435bd5737159108b7bb223fb37e6eeffc39f43d1cb08fdc42e",
+    "1ec6b43b0cab49460cfe4c6ec4a1ef90d74131b8163fdc3cc478783b5a9660b5",
+    "879561e5c8cbd3be27006b2f45f814572659755a8a4def1c6ba53b9a755ab0bf",
+    "68eb45fa54908b0cd494c7ccf9f20995486067f9a83da93deafecbf97d979af1",
+    "5977eee8b247bf0c81ace7c089f4137dd1d27602073cb58fbb14b2492ad9dec1",
+    "9ba3183abf9ec1a0912c42e712e7e40f8d6da23157bd2b61bd23b8e49f760c01",
+    "43d01f00cdd427ed73c4d87edad6854c5718494e2410ae27b013b92029ca3fdb",
+    "62539e67328c9cc341fddc1a5c855ef56322f16eee0638def3b2f6f76ac7449a",
+    "900d4558b24fb6405852750f473a0de39565466cda3700f13bff6d7da42fd980",
+    "55baad1ddd1a11a02e7974ea0d1ae1e2dc73e96357fe061bdcfb004086adf33c",
+    "08fcdc5585684bfae0d620e1100275d82d643a88ad8822f5e53a1ab889fd7c05",
+    "3dd9eb8fd86348c1edc04620e59e977bc8c4aede8c3dbbecdd0246d512c90f19",
+    "e5a8b914eb1fb198c37ac946683b852807e2c3227788ab1466e18fd2f85ec711",
+    "018aa781e4daee2e49ad331192db92e1e94fd958c53fc3d7d990e8e5502ac62a",
+    "79df6c8875d49873294299d94c650bcc6fe4ef6e1087a6ac26fbfc872b5e56f4",
+    "5572f9f86c3d9609c634923a254cfbb2a277c14892a8ed51877b00793f040170",
+    "8fd4eeedd50dbf8e5b5887fe0526e656dccd72597923914c6654c55b218be929",
+    "f3ef6cd59f032389e3ff82ae468d33f54d9afd776866c684885387b4137a523b",
+    "df94f9c79e9c5a2e3384a61f6d0effc3832f5b17d88b8565574c40f31e4a879f",
+    "9df8c616ec5ff95c6607f378001c52160fea1c3f37d25180d8f9da550f4bce87",
+    "535fad853cf4812860322e7ee2a30e0e80b9e78ddcebf9ae76ed289034a75106",
+    "d3e8257815b57b9c1c5713e675987896490c6dd029fb2ac26cb9812c9698c524",
+    "3b17d58bcaa9d7e3d6891ab9ea9b782814068402dbf218c941a06dd76e848cb0",
+    "39d5b8aea1bd2e48edd539e274a943a998d9d1683898d2cd64908bb633d266f5",
+    "ef2a14d71d73a7d7279ece859066502c3cd128d3a519e8fe057678598a3fd989",
+    "2a308ddd46d1b1852f99ae192afca7b0d1ceb9c0dfdbf3c4654550f3ac4bb9ec",
+    "31743bd12b026630760d2e6ed2c347c8e56c616ea2834289842009e17a3be3dd",
+    "96889486f271759db55643b685eebe6a563e17f16d6e6d4d29cb3c4952947c6b",
+    "19daecfbcd6b8192b37867462b63092ae24182fc9a385bf8b392608f7f8697d4",
+    "0e85e88c35b94c88af9060f8950ba53ba3d22fd7fe2214f1fa934421f0f3fc05",
+    "9369fbcbf2320ac6e35ce1f590ab5d11b7ced2af11572a6e659dcad849cd208d",
+    "cf25a2547dead7ea59fda084d5563dfcaf4dc6c0f1947219a9df734e4ff05415",
+    "2dfab18593500c4dfd9a5fcf5e58dae089827f73d9b2981de9a85e391ee6eff2",
+    "a23a57a6b6262ebeebb108bdfc4cbe4e4f534ad2f966c801f3265a7bdbe5042c",
+    "5166910de593f3da7b85d4d32a1fc63355dfd4aa1d449f432beb60e612936ade",
+    "2b7001a17636c4c72b3be243fb5c8c9824822dcb90fb30063221a68bff135768",
+    "0e55546ad56e88bbbdca17326ea542058504a13e46e02685f2a0f6aba15981b4",
+    "6793def6952f1f805f356063c045a12d68412c6b79b8c5435899396ad5f1a691",
+    "ed7737ce0cba2e3136a19c7bd63bbed5ac26481efc202047b5173844054ba21b",
+    "0a5bfc52235449bd10bcc33eac5b918a0a78cdd2449a2b989bd9a18d6addbe56",
+    "1ebc6b7f7d45f1b56eec72fc4e3540b3440c721c4cf9ad5eb37909c0c53f1083",
+    "04f56e781677617bb9f55ca0b49bd658ce88b80c3415ba7239d8501345b46e52",
+    "b396700e19e0a8e9ca9e8a2bcc3f3bdb4ec619376d44cef06e90f05c5ee037e4",
+    "fa2434dfb8b1a53b9a596222c50c33eadf1d2be581bdf09426f17cedabf03d62",
+    "0acebf52c7b4328c20fc47e938fdac4751fda40a927d9c565841af9230aaac1c",
+    "8b3bedfaa4c1890f21ada4310b94cc7688ebf650de961c1cc29586b3a9657a27",
+    "ff384201268e6c8502392d5b8c9ecd976e841fa98841cea73b963d22ceefc216",
+    "b8cbc8bc932066ae0d76d785530613068aa95d758a38911b0c1524d49d53c117",
+    "150d8e945b4ba27ac413840e90ec88f9600ed9ebb0e8087afb1d62aa39114d82",
+    "3d3b86f0fbef15c8d3d8f0befaf2d06b6da6a1b65a35b508d91fecc1a07a749e",
+    "e62a36c4b6ce3bc91774c2029de303f29ccd53c684d54d17e95605d902d7b91d",
+    "a04f0bd70b49e660cb9837e3d476e161c20da90b6ab4bedb6cb66e8dca241405",
+    "b6aa4add882d7d5719f68cdc75cc9f7101c8390e7a3e5258cd58b56d2154551a",
+    "fd28002595d18be40f789aa92f80d2694fde2ea8a710937f8c559706d465628b",
+    "53449f8784276e9a5301c45b186199c6596f48b3c21d9963dd32b2691e24c92a",
+    "647542e028a2303bdf21226e0e92b42f682a8172f0e04c551b82968d52876638",
+    "a044f43a913d05af008a314f06a2296c4c7c54388cb4df12ea57e046f67502f6",
+    "fd32f17bcacf4881b45ad9b47cfa0a037388dee128913d76af731d77e16cac04",
+    "ef77e1b93397ad44949bec9f620dfbaf99fc82ce82cdafc165296892eea97a62",
+    "c2f01f0f4cff1612e7ea55d85ff63ffe079ef0655437b1cbf02aafd4937d695b",
+    "2810e835bc930ccc61a01695cce8903a5e97e45883eff20d20c15808315167f8",
+    "f10992a1b8ded3e09d003a9a27c45a46449c1385258a5b9c948e19c8aa090f90",
+    "44473ecbd65a7c91ec3b2d01051d339bef9334ba5cb32d7ed5c9461bbbd6df00",
+    "81c36bb0b3d7d3cc295f7c89573aaabe5060e990461aa415eeafa46dd6daa8fa",
+    "60140ac5d93e7bc185185560c78bfc683356c3453cf01fd60fdb979f7dc0a4e9",
+    "34aa158a8995187333a386e0b26df4fbfd2e3e179bb353bb2bc5a374c010a112",
+    "8fd47151665057809bb6b161f895c1e458b446c505e0503229c353db9657d722",
+    "33d6592bf9e02432e4f44352e97163a318ce488d7f998c0da730bdd5855488eb",
+    "cbf8bc437d4c9d7c5e8da1a9e0c5e69da474989300dbcbd0a962ee9ce84740d8",
+    "51fcd3d961c3a533bb247e319acd9f5c931b6fc1e4a604020d42f489e6a98f04",
+    "9ea774d83328858d27a7e6a704b21fb1bd5f2fe90e939ac32560c25abd4f9c47",
+    "83909b36c7763c609f910589ad272298881529f01c156da06a755a045e12e25c",
+    "3340b881cee0ee17d1c2b0afa5cf2a522a8d892c453d0746a4f6d84a8210d834",
+    "96e6ace80f0acd16b43a4e6e781350a0fd99a0b86ee513332cbb9c4d91892c20",
+    "455217d7a0929677e2f3be1923baffe74f625943c5a3d1d105daccdc8cc26ec6",
+    "bedcf7f60236a3be97d12b560c9b9b867d0cf0420bb7b8363c6611fcf27bad26",
+    "968d74f18902624c03167cd61d2a3b05f9d342e39dc47c7097b2ce069333dc7f",
+    "996395197c4e5aa762847954290a29166fd2c2fae9e083141a788c886a4e891e",
+    "05f98655103e0342bd6a9c2d509a02f38796b91d0d9eab0e7a2549dc846cebb0",
+    "c4e1165325025987f31f53aa1500029f66ecc6270392b8ac3daee0704c32e0ba",
+    "a59b8c60dfba68d3229afd453b6c1b2d1760c53741e44222770ebd706e54f587",
+    "e7a4f024190f093a22cd0390bfe5b6aeb6009b64757d56de606e94ec8407e7cf",
+    "6e559338ed92753c325a65f6701441ab7d9dd0d4c62e616f960c22411f91af34",
+    "23ffb5e7f5ee8727e84090a31b9d39822de79d72eba0d3b887c291b5e4461fef",
+    "fa620ecdc4e3e2d43632e8b9663e020632d47251c4459e2d440287ebef3884b0",
+    "e03da14e5835530a187d2eb0270a082df9bb71db64af7f42a3d057bdee7d92b2",
+    "685fae8ffb2899bf26e50abed978a870146c8aac0c6ba7eb139f1d06ce7c8bc9",
+    "b9cd331b06c8e6732ed6c90f4ee8a50a682a61ab74546fd1064bdc84a6f9c7ea",
+    "3e1d82fb8c34849c4bec4a9544e482ac377f14785bd12195aecd9bb6fe6d5166",
+    "54e487bf38b7be442bb32577d49c0c9db72f12b1586a3692f2396ae7b5d3dbae",
+    "a2c444b2c98392a93f788dc282ca15fcfe15d0c2906fb4ee52db770c84bb4970",
+    "209dcd8d9e87dfef646deba076f47e1b317f2a1996587cf4708c2bfd354bfb9b",
+    "78a16d00f977c595fd5c269630a87dfd34cd8e3dce0b57b0756916a525e0373c",
+    "0ab0be8903c1764ad3cead3fa900de711650e538bbd78e20a851159edc3cabb3",
+    "8335bd7b3f5010113995a687e31700f2a515afd04d3d221753cb78af13ba1da9",
+    "06b9e7a0cc898435fdb70d6bc6923748e68560e2754d8a3bf4f24736dea05277",
+    "3cadbc7fc6a96d0e4bf90927082516304bb5d562dbc7d1871f80c0c7be622fa0",
+    "990cdde4b6a3910feb423d880f3fdf314a83f07230a25b76b6c09b081492e7dd",
+    "211baf47e20ca7aa5af60c1b2184526845cc3e484ecc195b206bfc8b58c8ca95",
+    "9c767cffa09ec5ee52a0f0ebb2f03d79a8f3e79a27ed0843df15da0a2a7e1785",
+    "c1b95c43d7b231ce94a6b5fbd98c3af783f0992ac97df14e3fbbd6855e884a27",
+    "052762131d81f7566c350c421271b9c7cd33d994315a604f3730d0e98664199d",
+    "dc23d00c98e100c2d4f8c294b386274c9ae0e4a61849d1c09ce5c823bc0621b7",
+    "1bd50f356e2ff9c2d580b1a839b6833cec4ce2fb1be17512b7020a9f2fb3a73d",
+    "8a75f8cc7d8b996eab668cb55e6758875826d17acb87ccab2d4c7f9047e531ae",
+    "ab71f1e3bf0187e0999f1ca74308c07ef87a92763961d2a68a2870090a6ef544",
+    "de0d4b8050f135f64b63ae0471d18f37848bd85f3e978a284193c8c7deb0ba67",
+    "2c8a870ce4a450716b73e4b7b0a395f52502ed21615757ed7d689f0f7cb07599",
+    "d2be3b9b4b741d77d7704839ac71f91362a3c870870c9ed0e457fe91f3c2a403",
+    "b59d08ece6113e7cd107c36aac240b235db73a85812efc1236d204de8f183e5d",
+    "a33d33ee701731682b2acf9530b6735426b3efe9f896bdef0a61b48afcc8ea4f",
+    "4c3516bebec79889a216f10ea0648a60d1ee49c59bf16ff13a870dc6c6a73bfd",
+    "1e44ddfbacc0596cfb2705e69a39876f7ac79bd76fa0391c499cd913252a41ec",
+    "45abbbfb592f4fbef9836d0d77834e6e13d18ee79248abdf62637782323818ec",
+    "cf97de81029be14e7cbe72de6763bb6ce54ad176ec5413b3acfa1fec02ebc943",
+    "c9697503aadd067c6a9dfa544878117f40202cb64ecf14dfda3487d9f8ee2138",
+    "89582cf066ad4194d126cc71d1d20e7aa91076d4bcfbd4d2417502504bdafa8a",
+    "172d7a7aeaea3e548b995abd4d23be3915acd9c69aa669b3259c6750a31c83e2",
+    "1ed41a996f2446398a68c30b40ae0fa7738c0fd925fbfb4f69c36eeef4e43fff",
+    "1869bdab31d0d7727457ceaf51857e61f9572f96a226e33b689b8530fd16e366",
+    "e996073645b6060a66f0bc6c9b58bfea6ce84b49562093f9602a19c85940401c",
+    "c950bb67d0c3dfd19acc72838510635d94e40b65c36809d4551ffe3c5ca2f0f9",
+    "528cfdd2649dbfdd495766a48ea355901e43a2cf77767974b2ce18c155d62814",
+    "6369473e34ca79728f1bb4d3832e34d2108ae9b582051709442cb800260ae18e",
+    "ebf0c8fff4af8f162d7014d4a05429f5d5deeff5b87712234dc907fa5db99421",
+    "8f2683ca9c00399221532be6181f576e38e49e597bf08d3966d9dd2ce15197be",
+    "cf13cbec2a0f912a1985bd912ac1b2c92476120f71dc984d5a4ef260ea4eb9f3",
+    "03708ab37fc198ae50afae90181f909fbdfb85a83f5f8b0de485a8c499d22118",
+    "d3fa3e5c3b4906459e5b210ab39c60a40131081994a02d2f4c2e794b5edd3886",
+    "db7d53217a17bc631212f26a3b45e83034759200bc1c82b740994cbea24cbd6e",
+    "8ba9667ee63fda7b78af31b2d201731db21ad20579b14ad5cf9e18e38aee7b49",
+    "42778851f610047c16ed1dc0b9ef203830e4dccd028a4b8df763a5fada55b93c",
+    "022ca52c0025ecaff0a5550e8c9a622a97bdab2e5d34ce7e7b52f529dbb1e8c7",
+    "20eb6010dde75be79ebf581d998b6cb2784c59a7ad0b6f62db44fe0849be1a4c",
+    "2aba757810ce4cbd5c054158926d5745ee958b310fbd643360185b7de5b7641d",
+    "b59707004409899dfacc3a60bfe09cd943886c47d5725ef545f33b7ed90e763c",
+    "69d810def2186add8fc091e0bf4acf89e9246d4f1cc4b114a3ece7725b74fec4",
+    "139727fb6670d6c9f8a83e67440fe6a9345f9a2b7c4884a66b90ef83ba84bda3",
+    "c768a0b1417076b4ffc3a87e0ecc1d2e7775263b5f9db6feab9b34cd24126d9a",
+    "15b06b849a011f8eb185778702f762116c651ae142d0172f77926b4b557df48d",
+    "01912637f3bd7eba52a42f4e6d6c65acdd0ee7182182f97643fb2245c1284485",
+    "50d0067df8f0f0a6c15675f5b078d3b4702b6a418aa09e98a611e8fd5d1c5e5f",
+    "d20619ba02d5b5200d5608a3d2d9cb4a48c4b054cfa8d3c872f22bcf9fc16250",
+    "f87028000914eb19ba8480791b26f6a726daf9bffb92d85d4429423975972bac",
+    "9e958c7ab4fc5f3fdfa37f8c3b36e63bc51eb3e7526f8aecacedf9b2ba06457f",
+    "69ea193fc85fecb6218a05a858793101961218234212d199ba927cfd2b0b4152",
+    "9a45e52822d7dd2e410568a6133a6f8add8fc8fa49af5d226cfa8f5ec5fd9e3b",
+    "ce98196c3329aaeefdd3a90300c5dab45eca8b690ed2894b93f507a8f8babc2b",
+    "9bced810656a957cdf4967894c0e73634a61b05cc6464e0c4b840a2ac638efcd",
+    "2a046c6f595e0e8aa0b573a44c85210046b87e56aec3fbfd4b34c5991649a83f",
+    "ed3b4ae6acba80e7d63aebba4a294c623180267c745d41936f6eece498511782",
+    "9f6381df4f8ca42ffc993b5cb15906e5a8416214562ef9f566efbf075a3d8c48",
+    "4c2c209d50969574e15dacf9c240735ed3da5676c4114e0274bf18ac09790938",
+    "8b04909d0b006943afce718f27c47869ce7df18630ca4e3b51f84083657d424b",
+    "d123737278f6746729b9cbd3aae82ad8c8f27c16480adf328b64b20f8c174e23",
+    "f2dc8d8d58bd815ae431e963cee8a183396766d462ae7b766e216d2ebd0b98dd",
+    "959cda2cb8db90b54871ae5166cae4fe1f3a720271b4daa3858b1fdefb71e553",
+    "8171352ca88abbcb5fd172565b81240e9196080b676dcef0865edce85cb880f8",
+    "ac20271b5d1b7644f9159ab2895c4cbe6564f93847737a65b8c09663ecbd0a15",
+    "4eb6cf3f6fb6326bf3159c85abe92fbb152acaf005c5f3d6313818dfc5e05f73",
+    "48d553e53a498c31b200bb04d3ca4f0d330821c951e40c65b2d9d673d3c21e11",
+    "529fa546d4a49e19b3c9503b682b4656b2e7e6c6ebde8efaececc316f5133713",
+    "cb0e773673371c8c497ea884faa850bc6535be612019b7fa07202ff7610cac49",
+    "26a061176e7209559d96fe8ff57195acbe80575635b13ab933f2b0a1bb17616d",
+    "3675cf5a1a7f4baa2775c923409a93366b0039bfbf78df9708727d66dd648c75",
+    "0fa1fc630f7b06ca1ba3558832bbeee06850eb3c125ea0923d096a3b1406be10",
+    "2229b216ec3da27013bab8952998cc840a37248f003635aa4ea9728487073ac5",
+    "009f05fe2e7bbb5ca2cd9fe2410eaa37ad46e3b70883564e3a175d102c3b3617",
+    "711d18fcb03cc368a972944bf6479071ee17fea05dd3501d98c0c85d4929da6b",
+    "79628061e2936549b54014232b017392bc195e4c131417809b2e1c4c9a612593",
+    "77ba9bd805390d69cd73df2ea66be24d0ac5f658146128885e18ec577f380b8e",
+    "a7002517e1cd8e4627546d90bb1f52002ab69bc4b9a674ba41cf59e5e5416524",
+    "041c5db6b7bfa0b80798c544490fb7edf7bdda1c1be9eabd6c3a9c0556af7dbb",
+    "09651708889f41b4c3cf0d01507ef55d11cd399141769ada4760f8401663f8dd",
+    "ea609193d317f50418a1aa79ffc0094a7ece1a12c8f2d9f59e9f55da9fbd66f8",
+    "76f17a476928dc8c7316b6c730384d77703e07d8c4f6c5454fc9e2dfe3bb5285",
+    "12d5ef56818f9ff778f952365f43a8165a697a6cce8697b2160ee0125ef5d130",
+    "86aff98547316a0d522215cdc3037a425b82613daedceda56480c886bde5d04c",
+    "af5d394367d866f83d030deae4da6d6e2946820fa753a2502c56bd8819660c25",
+    "b5e65e9fd64f71f42013995a505c47fc25b6f7ec338899cda204f37208f0c4d0",
+    "eba23e779064b9ca90576943ea6473e4339819e88704fe14f57508d26ff97c63",
+    "eede31fa17e863b5e5ec04e8445ece08c8f43a49051ee30348eb104b4e4e54d7",
+    "211c86b77164a101b5bcf001f8e8342fd3ad6ded48bdb49021d5458420e06846",
+    "112640c2f90fc8c23adffb983703c50ac2fab6170c83d0aa02172ad41d9d01f9",
+    "ac728f069265c4c2c95f97586f031d83057cae01af5c2de6a02151c84cc20a9c",
+    "60b6e62ca706de79b2c88cc2d80724e8fe7716bad440f335012fc2efcf01d0f8",
+    "f07ebbb126558ec5fe0b9beeb65ca07e4d9b02097da1ca57049e59b52daac533",
+    "da8aec400967a6d47cab3252e53fa2294a67f0f733fbe330c404ee2b70fb581e",
+    "305adff1200adc17eae41034b246c58c71385a443c6f1374e0283476fe4f9917",
+    "88dc285c6ccbf5dec9ace7e1cd8a30cdab35ee00a9a9bed276651996782c48d6",
+    "80531bfccccf5be186db9e86c5a5dd39b3fc72eae2ef792ba6732c06a685a487",
+    "2251a362837070d9208e5cac3282df05c72971a516940d3be13110259dd5ee93",
+    "f5fefa252884cb6d258c4018e10bf57d50c6a30287e67e2da53794c4c06ca333",
+    "235fff83db218100949869ed58c4f707ca9242f822064f9d6daa3b542718d588",
+    "753ecef14b48435bef85dfe105e58f389622deb741c6295ca754db2b760289f7",
+    "34a3faf8b51045370e5961527419ed84025ab9f7d89e4fb3e456cc3cf973e84d",
+    "2a2f32a3383cd19e0bd4efd98029c222251b07eebe29564038feb2075616eb99",
+    "1d1b0176d21712e3ec57b11eb058733d80e0f7f0751fafdf3a7fae2489bb6c53",
+    "393a0458f26dae46f85321755f415cec8903fb5876411662908e16329a016f73",
+    "3074a3d9ce4225c6224f57e71d52675327a43842d0140d123af3248dbb6fb2d4",
+    "b741310adc90329398d84483fd70a92b54f18872b4faaf2ba50efdeb567fff4e",
+    "7ad1900a2ddb8fc4241d8c40691e2e2c35d5faca29d340176217fc7e2219ceee",
+    "95309b60abd2efafd3472d5e36e628a7e901fd87b253154d51521860b121ebd8",
+    "9a1aff94910d901aa2b3629f64b21e5d3681814cd8c850c2aa702dbef2b000ab",
+    "6931ae2c70267e606e15fd306a46980ce98e239ceab959f14996fa681a0e70be",
+    "bb3c9902484e9a062c13da3085399f0e50c7335b51cfefa51e248aa542d1358b",
+    "8cf563d0625a6c5218cd0f130e5be67ffc4581b5a45eb2d664ae2942157ad20c",
+    "d1cf952aa05804b2626d4e784258acb0d08b774c3f168f86a93d8d81cb9fca00",
+    "64ef5bb644427d72302d0c67bbdf631cef8c9b63c0f95871423aa75bd0e91915",
+    "776b077afda68425d53e9995978d890e0792f17cedc23ce646730c16233db27c",
+    "c1a8350b6685aad0646bf753a5afcd687572cd10ea6caf51345b623e1ba6c8b3",
+    "6102b42534a48d1e0c6a9af86b26d1e992e64d8f1ad3fd13990bdf12b4559caf",
+    "3d33a098dde709bd6585b059757b053f405e6585ed945ee561edaa03bc0a089d",
+    "48d1269581f6cc8a7cc350c167c7eef28ec73ed583dbd74a3ea67ca7b3cb0010",
+    "681e4e62c84af0a65f30ad042b75e7f0448656913a1375dcb04eca0b70be19f8",
+    "d5ed067282ae4723a2e7cb87959e22220e94d17cac3eaa0e03fbb6697ad87a73",
+    "bfd8c04ab34721c9bf48db414d8d9a52f1819d1332cf59f4d3cd73ba0f1ef72c",
+    "fc73ddd19d21150d13644a73bbac8ebc265b34fbc7dcfc92e8fd06a983cd9c5b",
+    "f29aa595bf1d71da79a7551e5e0fe5433d9892abe259d27e2a19a5636cc9f1f4",
+    "6eb7e56b1d0bc08c4e41803045017dad04903697d95c9510aa737c993bcd25c9",
+    "5d2da7ac6c40069d71909ab5b51439ef1d476ab25a34eb16281ac4de3cbb3fe8",
+    "a07c9598fb6d05953c808321aadb27c2932082277eb87a32d672f84b96194f95",
+    "a941e868ad1f35d86863c49467da1b79d296a54cdc35df5b8404bd653194319d",
+    "e686c85e39edd6f63c869530479712a21969e07faacf0277b546abe0c2e64f2f",
+    "9d59b51e00c0fba37e71c54c5fe52abeb6aa9cba94d7cf62851c8fc1a2bf9191",
+    "b57237bd1fa7c670480d02741e18390b7fb1aed9abcc87b27594f6d9bfd60b64",
+    "590a1dc6592ea92be8b9290a88341f550ef64bdee3f58743934dbc414295c537",
+    "14215dabeb4d87979e40a8e9171874d4df997c2be925ae0180e6eae6e9d3edc3",
+    "470143746c83abf05ae94fa6061046c6f8051ae559051cc2c6af11ad9d678e8f",
+    "abbf916c2a85786b357582120dc0523b27315c09f137ea091ea8a9c1ebd4aab3",
+    "2416daffbbfc4dfa8f6eb6c6f0baacad56ee16e9edbed309e3789fa2f27c196f",
+    "9e619d055aa5e8a7af8a5acfa8bfe508abd7b239fba07e2173a6ad2369ba1d77",
+    "cc38e9c60a1a789046b88c005c1ea90dac783893232c60ffce6c71b9ffe1b4ad",
+    "b69f3fd7d6263376498f38ee4fada30198194cafdb7b07c106494123aba005d8",
+    "efbe287649fbb1384e66a2b502727b600574d4d101d9caa0ffef53d4bcf68ee9",
+    "b3832cb385ec6f9a70dc6c729afdceacf4ca67e46c653f696d6f834f86852356",
+    "ece95199f32e00414033dead879566b1b075a9bc744c69b72a0167cd375bc9ad",
+    "f41a46aae5ffea2bca7df16154c7486158c530e33318ea41b886ae4f3732af57",
+    "05d26a7973b03cdb05e8e78af0d4aa4071c76373207412e2672db4bc8a4d7b32",
+    "a4cb2126ec2d9e02c13674b7ed332524cef955d65b958fc458074d15b3875954",
+    "2a95482db9d8308511a42348dbb3dac664ceb02af016a72f3955402e629e44e0",
+    "3430911e3942a30dc2d9a0dfc11e5a6333822a718100774b8cc6397c0fee9947",
+    "d64751889ceb340fb294696410ce3b9f50997fb5799d3947dc7a23d825c27638",
+    "64c4181f33cbf5cf09d0563b6862e59ba25628ed3430e9354f9aec1d1485c0c4",
+    "28773c32dd17bc3603bc5f7d73fb0f16ef22ac07caf2bde7857524ec812d55c9",
+    "cd3b2a4bab15ca98517dbd28e6c42a6afb030d6ec45a18769a7aa74d882a58ce",
+    "6db45c84f763f52739f9b8880650c5298cb7086896a2dda67e2b3435b21df2f8",
+    "7539a811d23718251ced56918d42aece3a68f8631ac6b44b9b490ade990df319",
+    "019eda888e62fb336b251b47d9b92cbc1c5abe3bb75dddbf42cc0a8daaf1b8ee",
+    "f49719821ad5518fc887efd39d9374035371d01ee5c6bd56161fec38cf0282d0",
+    "53f5b1c969dc90b57d2ee34c1495ce7e2bd78ddca5b6e2e065dcca4f13435240",
+    "c7c562ff20354087611812dabfc4b6f2d7533d68b6a7102d280efb20e48987ee",
+    "a4f7b5608f8b0a50374335f2e0f2478625d4e1654f88dbbf77e68b18af4c14f0",
+    "b3e5e8019375fce64b28ca06139455fdda5cc91994cc711df91c12839cf39cda",
+    "134f2681ba98832bb7411e21355b34d62709e254693c92fccf329408c2e4da05",
+    "9aaeb05adedc19e8d9ef99898909983d5953bc8aa5a7c940254bd1015daf2a45",
+    "85155f9d206b0beda5a044dc0e291308bc7f563bf6d951e7f4dc83f18dd8a4a2",
+    "df2154cc14df4574760e69b6396c3d67df698dfe2f860fb6bc4ad6c5ba59ff95",
+    "71af438981e18a5dda3bc60eb16ac9a178e9f88da1930b4950eaf01eaae38563",
+    "da8a8c1a33a6786e4064e3a32865009bcd8bc5c170eacb1d6d8f59b8d1e27b12",
+    "b800e5abca7a888ea6deec0f5d282abab148a5c3510c6c9a434c35064f550441",
+    "06ed1d71f47f96ac2dadeecb20754d4f8588dde345b20a1abf5bd53346d2a75e",
+    "13d4184c45120145eb7b66400f483a5064026c1ab92713a9f28a65feb80d2147",
+    "5003d1b0790c512392b827c3652408d38c50e67cce948fc31960d99414276220",
+    "153745e4b9d222e153fa7bbfdb5b2bc9ecb844ee05a35adc76373253ad3c43f9",
+    "aba7fff5ac7bf25f2edd357082d3166d2e3630676be7859bbcb10f3e296f6416",
+    "583d70249a4fb13e8818105da9ddc62106afa0119221cd1431a358c94e8872cb",
+    "780b90abf58eb1b8bb9c373eccbf6a9cd5b0b1e88607549047c4957584ab830d",
+    "eb787a596d777bf8117b5af9e1030a931703e312a3cab46949200581c3e000fd",
+    "70558d88954581edaa5e8d8bcf4b1d32ebf24b28e019a2db8ab3e25b8a00d495",
+    "16ccab67cd0b30df23cc37d7ca03ef858a6f1d0a9825565fd14c3704dead989e",
+    "18fb2de9b9f14b4b3d9c8e7561b5cb0e4675ed2074012bcb1a3dce0c23eabb0b",
+    "ed933ec40ab8835bb390d402af9a0be4c96f86163d164bc18aa9917d9ace2e71",
+    "d3382c6f9b245c515b6b9f141aeb4ddb0c6ef6ef0007fbdabc52ca72f3a981cd",
+    "6912deb2d165ea7e8db41d8bd1095accc644961128b1cf4b7367a2afd6c1e59a",
+    "7fb7c001a33bd10ceb2cafa81788f17e665573c1f8edb44c06eb1a322d02f64b",
+    "1fbeb811462fca47dee2911728ab22edd7306590931f5e94013da3a186d0d642",
+    "486103e83452ede06fdc217ff257c02d9aaec80c7ea5e2431bde704a9fd65423",
+    "bdc40a7ec355ff96a3dc36f6986de9883b6daacac5b1b47262998629747a668a",
+    "d4c65211f9e69e89064a6bce06d11840656630a3304e640c0aca104abc53df0e",
+    "45c9327105aee11e741f8d6d7e1e764c1d32a2a309877be11ca182ac7e1f9bfb",
+    "acd174eed195b5350a0422a2e2e76797a2ee3b8fca3606d689b67c52745c0117",
+    "3661dc74300f3eafe53e71341e6dc259c819a20e7dc1d02d8a4ce16d6e468d95",
+    "f0605628adf5cee427e8120582993178b7f3bceda62956d87804819cd96329c7",
+    "3c0e9566f3650f2e4bcd9e30c09e56c82e43b128d3cbf2c3cc798bdfac019bb9",
+    "c50233b411c717e8455f96479e75fa1de07b2b16185c621da81cab8128cdb8ef",
+    "e7061483cabe40c94c81050e022666ac233e811a57ccaec52f9163ae4d951a90",
+    "c11f5e3561faeccd64dd403763c3fd362fd4e86a8aa723f95af89d1441ee3b7a",
+    "eef77b707954e25da66364ea1feb88ae537be0660ba92bf280b0c66f2d07fdfe",
+    "f7fe8c42630c8d16ba1452d635ae17e3fff90feaf40dde83cca93f605faaac4a",
+    "f3a7c3dec655d7fab15187b5a573e02b69a3ede5cdd51d4603b1f7a08214a0d9",
+    "a9fe0df9f632096a01d32af0b8b7a1d1b69c45c034e3a946b96e96b430157251",
+    "d3bf599810897cac1d274f1d2746ab154af87e1df3edf64ac356b17a9b0b3ba3",
+    "54f19942394eae5fcab4ea5a42faba206e304a753f49f9b2771181f78d6990cc",
+    "c0bedea21849298178fdf3eebda00f5704fd64221094688337f248b31be5fb82",
+    "d1c2c065c63625d11d052999b3ce6797c39c9e010570440fa5152cb61b700b1d",
+    "6cc5187a5e894ec67d5543601acc377753e213cece0f586d8d0a149d6bdfbc94",
+    "c9a81e7b5f282c841ce426657a8968f8d5bb1a08eccc2ba48400a92df5da97a8",
+    "1ed8299d22f6560b05e54514a1cfcdd4d628ddb671b48cdbce787f6550b2d547",
+    "37d27110d7421982b319464a0e8f1da3e9bfb68c2045cfb94f0ac8328aa8eb8d",
+    "20504737d5f956c296a80e79b988db4452b688cc4775d71590367adbbd6acb21",
+    "84179546441dc0599273a2faf43b48cea21f0267efaa3c794868b385100aeda0",
+    "94afe443a9495bd00558a2e0ae0c0d3cd79166df47e51191335e7a099379023a",
+    "fbb580b0785af1c74c7ee3c47259ab7609c104b182abce657559668426d69d04",
+    "8598d134c56961f31fb96790d2e57795cd1a3ac2d9b146c38f816ffde9074caf",
+    "999247f671afb2878c6584f1a37adaffc7cae822f71c9b40713537bfdf1e6a18",
+    "78a59b1196a20a172270ba7c937b1c048ccb95cc5187f253051fa32152b558ad",
+    "1e5d3d7da7900f380059fc326e10d82532dc99bc8c51aa52df6a05bb49aea005",
+    "6d71c46da33489de048ea6fbfa8d9a0eeb0c942cda1970d4ef10bd4caeb14f70",
+    "d2331e300397582bbdbb515f420d5c67bfd57e1660a98b254c4d403489bab327",
+    "f2b5b3d1d9214e6344ee6d51ea9d034a9d3c0241e78c87051a143c85e7a9d6bd",
+    "33ff89da84be100d5c30c9db687503e1068bdd903b4a2ba0a8e398892337a89d",
+    "0ee9a7094ad5fddef9c83ad245a9aaf50061a0d94a0ba1fc83b37f63ca61762b",
+    "ca821b9e732238192ed108e8dde0f56fda48a626fa485e5532f1c6885458f0ed",
+    "e0ed10de56d00df0c21b064db0452cc4786432763831b5570f159d9885ee727c",
+    "c3541387da36d48e4d89738c61995521cbbea9fab550d94a7770b4b3dc33f269",
+    "7cdee839fc5d0d9679d25406ab94bc6b2715eee158ff2c67ccc28231f6141119",
+    "61e7cd8a46e2acb832d9f8195e4407701f7db5b3b1766cf173d9a27c8627fc67",
+    "0caffeda7720978e476a39f9814da64930b5af5ce35019bcd234fb5e5378bfec",
+    "a43e8a9c77af718cd45deaec23f0a05f2b30697f49adf66be62d962a283188f7",
+    "fa615343d73bd188060fa90948a1b1868c6f0e1d1f39a43aaf0545b2d0d730e6",
+    "b4125ed2f1efdfa0fc49787c7f2d884c292c12136e3bcfd10deff89566aa3506",
+    "7253c8c919039a196960a55a486165664aa5c91bef2370b6f808998950f40ed5",
+    "23955c9f1d04eb6b5e1a46c88969ce20acf109410f47b63c5f4b9d39bbc1f135",
+    "7c385d90c90a2192ffcce4155ef287dbd73d8b82d87774cc7b8cbef778dd0b92",
+    "8393e364d6cc322daee4cb2f0918a8e169c1a5b8b02197716592a4c68fb73e8a",
+    "8a277535694e06b9d98e945b4f581d3fc6a03735276787f67d0b3c6108c18131",
+    "8a277535694e06b9d98e945b4f581d3fc6a03735276787f67d0b3c6108c18131",
+    "8a277535694e06b9d98e945b4f581d3fc6a03735276787f67d0b3c6108c18131",
+    "8a277535694e06b9d98e945b4f581d3fc6a03735276787f67d0b3c6108c18131",
+    "8a277535694e06b9d98e945b4f581d3fc6a03735276787f67d0b3c6108c18131"
+  ],
+  "actualJuvenileSourceGroup": "juvenile node leaf",
+  "actualMatureFascicleSameMaterialSeatAndEuler": {
+    "flower cluster 0": {
+      "17": {
+        "actualNewMaterialSeatM": [
+          -0.3039991557598114,
+          0.3630925118923187,
+          0.5006624460220337
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.7713099718093872,
+          0.0158328078687191,
+          -0.16943654417991638
+        ],
+        "actualOriginalNativeEuler": [
+          0.7355374097824097,
+          5.287422055744173e-09,
+          -0.14705580472946167
+        ],
+        "actualOriginalNativePointM": [
+          -0.2859107553958893,
+          0.3503119945526123,
+          0.4956526458263397
+        ],
+        "actualPreservedOwnerAxis": "arm/00",
+        "actualPreservedSeat": 0.16838461538461538
+      },
+      "26": {
+        "actualNewMaterialSeatM": [
+          0.44041818380355835,
+          -0.04656432196497917,
+          0.41236612200737
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.7416510581970215,
+          -0.011020376347005367,
+          1.9632492065429688
+        ],
+        "actualOriginalNativeEuler": [
+          1.8426426649093628,
+          -4.073928039360908e-08,
+          1.8908674716949463
+        ],
+        "actualOriginalNativePointM": [
+          0.40874120593070984,
+          -0.050804540514945984,
+          0.40783414244651794
+        ],
+        "actualPreservedOwnerAxis": "arm/01",
+        "actualPreservedSeat": 0.1356923076923077
+      },
+      "43": {
+        "actualNewMaterialSeatM": [
+          0.19489899277687073,
+          0.3747061789035797,
+          1.1819909811019897
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.5368874073028564,
+          -0.005275399424135685,
+          -0.1105862632393837
+        ],
+        "actualOriginalNativeEuler": [
+          0.5350770950317383,
+          1.186170162092992e-09,
+          -0.10708066821098328
+        ],
+        "actualOriginalNativePointM": [
+          0.1947963684797287,
+          0.3734568953514099,
+          1.1823207139968872
+        ],
+        "actualPreservedOwnerAxis": "arm/03",
+        "actualPreservedSeat": 0.17469565217391303
+      },
+      "779": {
+        "actualNewMaterialSeatM": [
+          -0.22583399713039398,
+          0.24201568961143494,
+          0.30528542399406433
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.7710589170455933,
+          0.08032869547605515,
+          -0.33695104718208313
+        ],
+        "actualOriginalNativeEuler": [
+          0.5676410794258118,
+          2.0725750005112786e-09,
+          -0.23238852620124817
+        ],
+        "actualOriginalNativePointM": [
+          -0.1660717874765396,
+          0.19759626686573029,
+          0.3200456202030182
+        ],
+        "actualPreservedOwnerAxis": "arm/00",
+        "actualPreservedSeat": 0.0858994519352208
+      },
+      "780": {
+        "actualNewMaterialSeatM": [
+          -0.19813860952854156,
+          0.40443795919418335,
+          0.44082555174827576
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.8200141787528992,
+          -0.0005153630045242608,
+          1.7199150323867798
+        ],
+        "actualOriginalNativeEuler": [
+          0.6907304525375366,
+          2.739288262887385e-08,
+          1.6307425498962402
+        ],
+        "actualOriginalNativePointM": [
+          -0.17215727269649506,
+          0.37441137433052063,
+          0.44211840629577637
+        ],
+        "actualPreservedOwnerAxis": "arm/00",
+        "actualPreservedSeat": 0.14255216312115215
+      },
+      "781": {
+        "actualNewMaterialSeatM": [
+          -0.3096869885921478,
+          0.5246314406394958,
+          0.5537875890731812
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.2000938653945923,
+          -0.0026844043750315905,
+          2.5254735946655273
+        ],
+        "actualOriginalNativeEuler": [
+          1.1994754076004028,
+          5.866774444029943e-08,
+          2.5246646404266357
+        ],
+        "actualOriginalNativePointM": [
+          -0.30791062116622925,
+          0.5231735706329346,
+          0.5527986288070679
+        ],
+        "actualPreservedOwnerAxis": "arm/00",
+        "actualPreservedSeat": 0.2091281618591494
+      },
+      "788": {
+        "actualNewMaterialSeatM": [
+          0.3655836284160614,
+          0.0012353104539215565,
+          0.4270990788936615
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.0289795398712158,
+          0.15046106278896332,
+          -3.0022525787353516
+        ],
+        "actualOriginalNativeEuler": [
+          1.0048450231552124,
+          9.264568490152669e-08,
+          -3.028428316116333
+        ],
+        "actualOriginalNativePointM": [
+          0.32494083046913147,
+          0.004245350137352943,
+          0.4350539743900299
+        ],
+        "actualPreservedOwnerAxis": "arm/01",
+        "actualPreservedSeat": 0.12358638643499113
+      },
+      "793": {
+        "actualNewMaterialSeatM": [
+          0.019447321072220802,
+          -0.38243669271469116,
+          0.6163262128829956
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.886046051979065,
+          -0.0665624737739563,
+          -0.5713704824447632
+        ],
+        "actualOriginalNativeEuler": [
+          1.9651038646697998,
+          -1.2581132580180565e-08,
+          -0.5886808037757874
+        ],
+        "actualOriginalNativePointM": [
+          0.012608333490788937,
+          -0.34960779547691345,
+          0.6321458220481873
+        ],
+        "actualPreservedOwnerAxis": "arm/02",
+        "actualPreservedSeat": 0.10433133875644236
+      },
+      "797": {
+        "actualNewMaterialSeatM": [
+          0.13201145827770233,
+          0.21091781556606293,
+          0.978297233581543
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.47244036197662354,
+          -0.2802659869194031,
+          0.3600353002548218
+        ],
+        "actualOriginalNativeEuler": [
+          0.7404196262359619,
+          -4.3995498799631605e-08,
+          0.6069587469100952
+        ],
+        "actualOriginalNativePointM": [
+          0.14202988147735596,
+          0.1755765676498413,
+          0.9858277440071106
+        ],
+        "actualPreservedOwnerAxis": "arm/03",
+        "actualPreservedSeat": 0.08244201359163356
+      },
+      "798": {
+        "actualNewMaterialSeatM": [
+          0.24174098670482635,
+          0.34860482811927795,
+          1.1008201837539673
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.0064952373504639,
+          -0.02899063192307949,
+          1.0193978548049927
+        ],
+        "actualOriginalNativeEuler": [
+          1.065704584121704,
+          -6.015639542056306e-08,
+          1.070799708366394
+        ],
+        "actualOriginalNativePointM": [
+          0.2415899932384491,
+          0.34234854578971863,
+          1.0987972021102905
+        ],
+        "actualPreservedOwnerAxis": "arm/03",
+        "actualPreservedSeat": 0.15301503482155338
+      }
+    },
+    "flower cluster 1": {
+      "1006": {
+        "actualNewMaterialSeatM": [
+          0.2828036844730377,
+          -0.04716239497065544,
+          0.32152703404426575
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.8385311365127563,
+          0.14988097548484802,
+          -1.9112236499786377
+        ],
+        "actualOriginalNativeEuler": [
+          0.5540887117385864,
+          7.133370161227504e-08,
+          -2.0414977073669434
+        ],
+        "actualOriginalNativePointM": [
+          0.2077675759792328,
+          -0.029485788196325302,
+          0.359815776348114
+        ],
+        "actualPreservedOwnerAxis": "arm/01",
+        "actualPreservedSeat": 0.08157493749322917
+      },
+      "1015": {
+        "actualNewMaterialSeatM": [
+          0.10856397449970245,
+          -0.36865565180778503,
+          0.7229533195495605
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.1113554239273071,
+          0.04396997392177582,
+          1.8224858045578003
+        ],
+        "actualOriginalNativeEuler": [
+          0.9805254936218262,
+          -1.00809458558615e-07,
+          1.9219634532928467
+        ],
+        "actualOriginalNativePointM": [
+          0.10111392289400101,
+          -0.34598055481910706,
+          0.7411254048347473
+        ],
+        "actualPreservedOwnerAxis": "arm/02",
+        "actualPreservedSeat": 0.12755860961318422
+      },
+      "1023": {
+        "actualNewMaterialSeatM": [
+          0.1811058074235916,
+          0.33584752678871155,
+          0.9245893955230713
+        ],
+        "actualNewMaterialTransportEuler": [
+          2.021899938583374,
+          0.09988360106945038,
+          2.504931926727295
+        ],
+        "actualOriginalNativeEuler": [
+          -0.9913192391395569,
+          -3.141592502593994,
+          -0.54896479845047
+        ],
+        "actualOriginalNativePointM": [
+          0.1545359194278717,
+          0.30412688851356506,
+          0.9353821277618408
+        ],
+        "actualPreservedOwnerAxis": "arm/03",
+        "actualPreservedSeat": 0.10363208987384544
+      },
+      "17": {
+        "actualNewMaterialSeatM": [
+          -0.29758742451667786,
+          0.5155767202377319,
+          0.5350130200386047
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.2127532958984375,
+          -0.006474776193499565,
+          2.511944055557251
+        ],
+        "actualOriginalNativeEuler": [
+          1.2111823558807373,
+          -6.463093171760192e-08,
+          2.5099241733551025
+        ],
+        "actualOriginalNativePointM": [
+          -0.2930370271205902,
+          0.511842668056488,
+          0.5324817895889282
+        ],
+        "actualPreservedOwnerAxis": "arm/00",
+        "actualPreservedSeat": 0.20107692307692307
+      },
+      "25": {
+        "actualNewMaterialSeatM": [
+          0.3760834038257599,
+          -0.04050308093428612,
+          0.5737468600273132
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.7123481631278992,
+          0.007125708274543285,
+          -2.074455976486206
+        ],
+        "actualOriginalNativeEuler": [
+          0.6989807486534119,
+          -3.887497612709012e-08,
+          -2.0759994983673096
+        ],
+        "actualOriginalNativePointM": [
+          0.3703211843967438,
+          -0.04035016521811485,
+          0.5743497610092163
+        ],
+        "actualPreservedOwnerAxis": "arm/01",
+        "actualPreservedSeat": 0.16838461538461538
+      },
+      "34": {
+        "actualNewMaterialSeatM": [
+          0.08847120404243469,
+          -0.4298008680343628,
+          0.7049469351768494
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.821938395500183,
+          0.06263254582881927,
+          0.945290207862854
+        ],
+        "actualOriginalNativeEuler": [
+          1.8170711994171143,
+          -1.7114505368454047e-08,
+          0.9846973419189453
+        ],
+        "actualOriginalNativePointM": [
+          0.08791983872652054,
+          -0.41408511996269226,
+          0.7109445929527283
+        ],
+        "actualPreservedOwnerAxis": "arm/02",
+        "actualPreservedSeat": 0.13699999999999998
+      },
+      "999": {
+        "actualNewMaterialSeatM": [
+          -0.18601733446121216,
+          0.3933413326740265,
+          0.2835187315940857
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.4820196628570557,
+          -0.16270114481449127,
+          2.476011037826538
+        ],
+        "actualOriginalNativeEuler": [
+          1.5504493713378906,
+          2.0003456668860053e-08,
+          2.499936819076538
+        ],
+        "actualOriginalNativePointM": [
+          -0.13714508712291718,
+          0.34483802318573,
+          0.2778376638889313
+        ],
+        "actualPreservedOwnerAxis": "arm/00",
+        "actualPreservedSeat": 0.10375106852140589
+      }
+    },
+    "flower cluster 2": {
+      "1001": {
+        "actualNewMaterialSeatM": [
+          -0.3092288076877594,
+          0.32921746373176575,
+          0.35862061381340027
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.2101988792419434,
+          0.11397119611501694,
+          -0.9834023118019104
+        ],
+        "actualOriginalNativeEuler": [
+          1.3188116550445557,
+          -8.026053599508032e-09,
+          -1.0536205768585205
+        ],
+        "actualOriginalNativePointM": [
+          -0.2726529836654663,
+          0.30067703127861023,
+          0.34590184688568115
+        ],
+        "actualPreservedOwnerAxis": "arm/00",
+        "actualPreservedSeat": 0.12571839283544045
+      },
+      "1002": {
+        "actualNewMaterialSeatM": [
+          -0.3396455645561218,
+          0.3857671022415161,
+          0.5391489267349243
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.8692951202392578,
+          0.007525874301791191,
+          -0.297066867351532
+        ],
+        "actualOriginalNativeEuler": [
+          0.8595728874206543,
+          -2.3531407933319315e-08,
+          -0.291135311126709
+        ],
+        "actualOriginalNativePointM": [
+          -0.3311181366443634,
+          0.3790748417377472,
+          0.5349238514900208
+        ],
+        "actualPreservedOwnerAxis": "arm/00",
+        "actualPreservedSeat": 0.18962948858852433
+      },
+      "1006": {
+        "actualNewMaterialSeatM": [
+          0.40632298588752747,
+          -0.11516153812408447,
+          0.33075034618377686
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.5938246250152588,
+          -0.16344790160655975,
+          0.6601630449295044
+        ],
+        "actualOriginalNativeEuler": [
+          1.7674497365951538,
+          -9.373199105766616e-08,
+          0.6428165435791016
+        ],
+        "actualOriginalNativePointM": [
+          0.33257246017456055,
+          -0.10834040492773056,
+          0.3321758210659027
+        ],
+        "actualPreservedOwnerAxis": "arm/01",
+        "actualPreservedSeat": 0.1057087723304413
+      },
+      "1011": {
+        "actualNewMaterialSeatM": [
+          0.013674208894371986,
+          -0.2605034112930298,
+          0.6677644848823547
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.5166111588478088,
+          -0.17611052095890045,
+          -2.3832767009735107
+        ],
+        "actualOriginalNativeEuler": [
+          0.5856291055679321,
+          3.8336679608619306e-08,
+          -2.2681779861450195
+        ],
+        "actualOriginalNativePointM": [
+          -0.00347546162083745,
+          -0.23562277853488922,
+          0.6894093155860901
+        ],
+        "actualPreservedOwnerAxis": "arm/02",
+        "actualPreservedSeat": 0.08642720299821413
+      },
+      "1012": {
+        "actualNewMaterialSeatM": [
+          0.0007468558032996953,
+          -0.41549572348594666,
+          0.7748454213142395
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.9661223888397217,
+          -0.03679670765995979,
+          -1.5824936628341675
+        ],
+        "actualOriginalNativeEuler": [
+          1.022012710571289,
+          -1.4191115838002588e-08,
+          -1.5265129804611206
+        ],
+        "actualOriginalNativePointM": [
+          -0.0029089064337313175,
+          -0.4097616374492645,
+          0.7753530144691467
+        ],
+        "actualPreservedOwnerAxis": "arm/02",
+        "actualPreservedSeat": 0.14531529119652298
+      },
+      "1021": {
+        "actualNewMaterialSeatM": [
+          0.1096443235874176,
+          0.33334365487098694,
+          1.0634676218032837
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.7577424645423889,
+          0.06515507400035858,
+          -1.497098684310913
+        ],
+        "actualOriginalNativeEuler": [
+          0.7292500734329224,
+          -1.3486632255421682e-08,
+          -1.5135729312896729
+        ],
+        "actualOriginalNativePointM": [
+          0.10099786520004272,
+          0.31638410687446594,
+          1.0736708641052246
+        ],
+        "actualPreservedOwnerAxis": "arm/03",
+        "actualPreservedSeat": 0.12706092551532214
+      },
+      "17": {
+        "actualNewMaterialSeatM": [
+          -0.3011922836303711,
+          0.4195514917373657,
+          0.3359157145023346
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.9526128768920898,
+          -0.11938456445932388,
+          -2.3706276416778564
+        ],
+        "actualOriginalNativeEuler": [
+          2.051417112350464,
+          -8.294185960266987e-08,
+          -2.4798777103424072
+        ],
+        "actualOriginalNativePointM": [
+          -0.2565048635005951,
+          0.3973206877708435,
+          0.3220025300979614
+        ],
+        "actualPreservedOwnerAxis": "arm/00",
+        "actualPreservedSeat": 0.1356923076923077
+      },
+      "34": {
+        "actualNewMaterialSeatM": [
+          0.06565234065055847,
+          -0.42146748304367065,
+          0.8628906607627869
+        ],
+        "actualNewMaterialTransportEuler": [
+          0.5731643438339233,
+          -3.8098820368759334e-05,
+          -3.055579900741577
+        ],
+        "actualOriginalNativeEuler": [
+          0.56853848695755,
+          -4.974582079597667e-09,
+          -3.055610179901123
+        ],
+        "actualOriginalNativePointM": [
+          0.06510540097951889,
+          -0.41995325684547424,
+          0.8637332320213318
+        ],
+        "actualPreservedOwnerAxis": "arm/02",
+        "actualPreservedSeat": 0.17241666666666666
+      },
+      "42": {
+        "actualNewMaterialSeatM": [
+          0.14443732798099518,
+          0.4082646071910858,
+          1.0177791118621826
+        ],
+        "actualNewMaterialTransportEuler": [
+          1.6990737915039062,
+          0.08540786802768707,
+          -2.5316030979156494
+        ],
+        "actualOriginalNativeEuler": [
+          1.6323000192642212,
+          3.8684841996428077e-08,
+          -2.45422101020813
+        ],
+        "actualOriginalNativePointM": [
+          0.13006582856178284,
+          0.391044944524765,
+          1.0258351564407349
+        ],
+        "actualPreservedOwnerAxis": "arm/03",
+        "actualPreservedSeat": 0.13773913043478261
+      }
+    }
+  },
+  "actualMaxStoredRelativeCorrectionPointErrorM": 1.862645149230957e-09,
+  "actualMinimumPhysicalRadialInsideMarginAtAuthoredSourceSamplesM": 4.7517935426443945e-05,
+  "actualNativeRawSHA256": "4e6c928fae3ebedbfd0aca5444241862cd1de6ddb3037966ad0611a649ee7e73",
+  "actualNewSourceRestPositionAtExactReleaseByRow": {
+    "10": [
+      -0.22475354373455048,
+      0.386554092168808,
+      0.4146299362182617
+    ],
+    "11": [
+      -0.31371232867240906,
+      0.41734910011291504,
+      0.4741060435771942
+    ],
+    "25": [
+      0.13474123179912567,
+      -0.0022220853716135025,
+      0.1651049256324768
+    ],
+    "26": [
+      0.19628190994262695,
+      -0.056454263627529144,
+      0.2755650579929352
+    ],
+    "27": [
+      0.30990248918533325,
+      -0.05952334776520729,
+      0.333329975605011
+    ],
+    "28": [
+      0.3271220922470093,
+      -0.045150477439165115,
+      0.466986745595932
+    ],
+    "29": [
+      0.4015319049358368,
+      -0.08904220163822174,
+      0.5317877531051636
+    ],
+    "46": [
+      0.05268431827425957,
+      -0.11551285535097122,
+      0.5017274618148804
+    ],
+    "47": [
+      0.014282367192208767,
+      -0.16781364381313324,
+      0.5974245071411133
+    ],
+    "48": [
+      0.04284575954079628,
+      -0.28663697838783264,
+      0.5854867696762085
+    ],
+    "49": [
+      0.05808066949248314,
+      -0.3038523495197296,
+      0.7026996612548828
+    ],
+    "50": [
+      0.018714502453804016,
+      -0.40825513005256653,
+      0.7478532195091248
+    ],
+    "51": [
+      0.10849861055612564,
+      -0.45841118693351746,
+      0.8155527114868164
+    ],
+    "6": [
+      -0.0681801587343216,
+      0.08078492432832718,
+      0.12333181500434875
+    ],
+    "61": [
+      0.021959662437438965,
+      0.18126392364501953,
+      0.8358396887779236
+    ],
+    "62": [
+      0.11087905615568161,
+      0.1868615746498108,
+      0.94491046667099
+    ],
+    "63": [
+      0.14436545968055725,
+      0.3107454776763916,
+      0.9365453124046326
+    ],
+    "64": [
+      0.14155885577201843,
+      0.32593369483947754,
+      1.0933505296707153
+    ],
+    "7": [
+      -0.0797293409705162,
+      0.1477057784795761,
+      0.20677386224269867
+    ],
+    "8": [
+      -0.14144110679626465,
+      0.23582519590854645,
+      0.23574212193489075
+    ],
+    "9": [
+      -0.19270463287830353,
+      0.28047552704811096,
+      0.3338296115398407
+    ]
+  },
+  "actualOldNativeOrganKeyProofSHA256": "808d31df286c136dbd0efab805bf219beccd1f4d791cf4d1177583de4acaf56f",
+  "actualOriginalGroupTotalRows": 439,
+  "actualOriginalNewHostOutwardDotMinimum": -0.0706576143826842,
+  "actualOriginalPointBasisSHA256": "8a277535694e06b9d98e945b4f581d3fc6a03735276787f67d0b3c6108c18131",
+  "actualOriginalStoredSourceRestPositionAtExactReleaseByRow": {
+    "10": [
+      -0.2119961827993393,
+      0.3785272538661957,
+      0.4079324007034302
+    ],
+    "11": [
+      -0.30778706073760986,
+      0.41225382685661316,
+      0.47011154890060425
+    ],
+    "25": [
+      0.08608995378017426,
+      0.008575157262384892,
+      0.19164884090423584
+    ],
+    "26": [
+      0.14303138852119446,
+      -0.054822295904159546,
+      0.29605454206466675
+    ],
+    "27": [
+      0.2680720090866089,
+      -0.05481758341193199,
+      0.34197765588760376
+    ],
+    "28": [
+      0.31145989894866943,
+      -0.0454278364777565,
+      0.46873217821121216
+    ],
+    "29": [
+      0.397426038980484,
+      -0.08933030068874359,
+      0.531528115272522
+    ],
+    "46": [
+      0.06915473192930222,
+      -0.09320251643657684,
+      0.5454719066619873
+    ],
+    "47": [
+      -0.00261830841191113,
+      -0.15436257421970367,
+      0.6016566753387451
+    ],
+    "48": [
+      0.04527939110994339,
+      -0.2639785706996918,
+      0.6062196493148804
+    ],
+    "49": [
+      0.055598340928554535,
+      -0.28963905572891235,
+      0.7164645195007324
+    ],
+    "50": [
+      0.017299337312579155,
+      -0.4048035144805908,
+      0.7470407485961914
+    ],
+    "51": [
+      0.10845235735177994,
+      -0.45793241262435913,
+      0.8158102035522461
+    ],
+    "6": [
+      -0.054452285170555115,
+      0.058028705418109894,
+      0.13723017275333405
+    ],
+    "61": [
+      -0.0048189847730100155,
+      0.13905762135982513,
+      0.8819838762283325
+    ],
+    "62": [
+      0.12120658159255981,
+      0.15587690472602844,
+      0.94768226146698
+    ],
+    "63": [
+      0.1199813038110733,
+      0.2871406376361847,
+      0.9514085054397583
+    ],
+    "64": [
+      0.13790392875671387,
+      0.3148224949836731,
+      1.0981563329696655
+    ],
+    "7": [
+      -0.05334929749369621,
+      0.12968431413173676,
+      0.20984511077404022
+    ],
+    "8": [
+      -0.12077634036540985,
+      0.21542216837406158,
+      0.23883157968521118
+    ],
+    "9": [
+      -0.17393973469734192,
+      0.26445910334587097,
+      0.3327365517616272
+    ]
+  },
+  "actualPreservedOriginalShapeKeysAndAdditionalSparseRelativeCorrections": true,
+  "actualPrimaryKeyProofSHA256": "67574e34b340f27cc08f1144a6b10da204700210346c760d1b90ac15335606fa",
+  "actualStillNeedsBetweenCorrectionKeyAndGroundContactProof": true,
+  "kind": "Actual native original material ring source + exact source candidate, dense real leaf age/actual release and same old fascicle nodes. Pure only; no native or donor-size change",
+  "nativeStarted": false
+}

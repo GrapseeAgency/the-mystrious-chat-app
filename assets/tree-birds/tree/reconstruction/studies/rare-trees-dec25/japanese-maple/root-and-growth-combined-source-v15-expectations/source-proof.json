@@ -1,0 +1,31 @@
+{
+  "actual_all_V23_1007400_source_root_positive_triangle_witnesses_unchanged_by_crown_merge": true,
+  "actual_all_existing_V14_76640_early_leaf_source_contacts_unchanged_by_root_only_merge": true,
+  "actual_all_independent_root_and_crown_source_faces_equal_each_verified_candidate_exactly": true,
+  "actual_all_old_unaffected_source_faces_15_shapes_byte_exact": true,
+  "actual_disjoint_upper_root_changed_vertices": true,
+  "actual_exact_old_first_life_leaf_source_from_V14_sha256": "1dc951f09e21f32e31b7144fc645c4b60279be2be1f8670d2ca3adcd37438fb0",
+  "actual_exact_root_changed_generated_wood_vertices": 1409,
+  "actual_exact_root_changed_triangle_count": 2824,
+  "actual_exact_trunk_candidate_fields_from_V23": {
+    "bark_metric_chart_sha256": "a7872eabcdcdc2e1399e0c84b4d6c4e996395aa20770685aeac9f447334585a8",
+    "rest_height_above_grade_sha256": "44cf64845136028b38bedb69583f36a5cd494445fe6d917638d56ed2ea2ca9f8"
+  },
+  "actual_exact_upper_changed_triangle_count": 10883,
+  "actual_exact_upper_changed_wood_vertices": 5773,
+  "actual_mature_root_candidate_exact_all_upper_mature_original_source_preserved": true,
+  "actual_native_or_visual_acceptance": false,
+  "actual_native_prior_V12_adult_source_and_full_flight_acceptance_required": true,
+  "actual_whole_same_53505_vertex_49971_face_wood_lineage": true,
+  "actual_zero_shared_changed_triangle_count": 0,
+  "local_combined_exact_wood_cache": {
+    "bytes": 9630900,
+    "name": "root-and-persistent-growth-combined-wood-poses.f32",
+    "sha256": "f0d8461bda7a45198c55a0e486c380fe08e254259a0bc506ab63d1a56cbd3e84"
+  },
+  "scope": "Strict pure disjoint additive merge from same actual V11 wood retained in V12. Source root and early crown/leaf biological correction each exact, no intersecting changed source faces. No actual native/visual acceptance.",
+  "source_V14_exact_366_frame_proof_sha256": "86349989cfff52270ef514f75ee941d3d9e80a18cf09040b4b81102e0c000f29",
+  "source_V14_exact_source_sha256": "95a847ca4147d02236ff52b4589e1ab18bc4d41f3599638df8d60fffee98baee",
+  "source_V23_exact_root_366_frame_proof_sha256": "8535f25739501d54c67120f4a1c93dcd3573ade493d10e025e312713f9c09935",
+  "source_actual_V11_native_sha256": "e80fac8c82ca68e5a26c05452dd0ce3ab4ff1e6881b419b1c66c23a8264deb54"
+}

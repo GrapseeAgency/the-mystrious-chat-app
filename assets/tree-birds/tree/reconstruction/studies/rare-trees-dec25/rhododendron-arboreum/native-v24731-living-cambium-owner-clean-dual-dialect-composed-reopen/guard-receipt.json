@@ -1,0 +1,152 @@
+{
+  "species": "rhododendron-arboreum",
+  "mode": "distinct-dual-dialect-composed-reopen",
+  "actual_full_original_physical_assertion_coverage": true,
+  "full_single_native_process_claim": false,
+  "actual_core_original_supervisor_exact_numeric_metrics_missing": true,
+  "actual_core_original_guard_predicates_observed_pass": true,
+  "guard_scope_proofs": [
+    {
+      "scope": "01-core",
+      "native_scope_sha256": "c21d5725bff671d7c31d5d09f0a28e93b076f4c0af437d2fbf86e62d13be663a",
+      "guard_scope_sha256": "a86f8431acd343efcf51f51fc358f69e73027389bf6b00cdfad262f5ad5e1011",
+      "original_completed_native_core_marker_recovered_no_rerun": true,
+      "original_exact_resource_predicates_observed_pass": [
+        "rc==0",
+        "0<seconds<150",
+        "peak_rss_kib<2800*1024",
+        "min_host_kib>=4608*1024",
+        "two distinct CPUs",
+        "AS==6GiB",
+        "file_bytes==96MiB",
+        "21 network syscalls blocked",
+        "3 socket EPERM proofs"
+      ],
+      "original_native_internal_elapsed_seconds": 60.338,
+      "original_supervisor_exact_numeric_measurements_missing": true
+    },
+    {
+      "scope": "02-juvenile-material",
+      "native_scope_sha256": "9703a0da99dd028efec2b2999bc3ab949df1818f38c59a230702c238501a4a31",
+      "guard_scope_sha256": "7ea4cdba735fa0b6e2dc2ad5891d4844d9c8613a49da94b013b411afd0691169",
+      "guard_proof": {
+        "rc": 0,
+        "seconds": 47.537,
+        "peak_rss_kib": 1751300,
+        "min_host_kib": 7094288,
+        "guard": {
+          "cpus": [
+            0,
+            1
+          ],
+          "as_bytes": 6442450944,
+          "file_bytes": 100663296,
+          "blocked_syscalls": 21,
+          "socket_eperm_proofs": 3
+        }
+      },
+      "both_exact_ast_dialects": {
+        "host_scope_digest": "439ad77d839237c6ae0ea2adf3af7adb3d60226df70819ae7af660caa205bb5c",
+        "actual_same_bundled_native_scope_digest": "a741501509b0bba9fc97a613e6edcb0aab8e1bbef220736b143181018b94d2b6",
+        "original_statement_indices_and_receipt_fields_exact_same": true,
+        "source_only_ast_dialect_difference": "original_base_exact_statement_digest"
+      }
+    },
+    {
+      "scope": "03-apical-support",
+      "native_scope_sha256": "fcee4d55e27791075a9bb988575f25f95277e8eeeeb2c7542d1dab2d65b9a79d",
+      "guard_scope_sha256": "1a68299c438554d53509027f67ff0ca3d1d952c898f1438881163a59f54d0eb3",
+      "guard_proof": {
+        "rc": 0,
+        "seconds": 77.39,
+        "peak_rss_kib": 1731180,
+        "min_host_kib": 6804244,
+        "guard": {
+          "cpus": [
+            0,
+            1
+          ],
+          "as_bytes": 6442450944,
+          "file_bytes": 100663296,
+          "blocked_syscalls": 21,
+          "socket_eperm_proofs": 3
+        }
+      },
+      "both_exact_ast_dialects": {
+        "host_scope_digest": "3ac0cb041c2296042d3bdb3918146018ca69eb4d5926c3f2285a10c9f627cff5",
+        "actual_same_bundled_native_scope_digest": "e5393f2f164af9368c26b8ff4f455cbfac0957ce72cc43f9451d10e6fcc4b9c6",
+        "original_statement_indices_and_receipt_fields_exact_same": true,
+        "source_only_ast_dialect_difference": "original_base_exact_statement_digest"
+      }
+    },
+    {
+      "scope": "04-branch-bud",
+      "native_scope_sha256": "5b156fd613db5a976e652a242cd2d23bbe1310bfbb9d2b2ab9f16406e715dab3",
+      "guard_scope_sha256": "9e446c29952dc3c02dfa71d2a5e13ab5dd6323e0b5d43404bc2aae4ecd7d9fb5",
+      "guard_proof": {
+        "rc": 0,
+        "seconds": 89.844,
+        "peak_rss_kib": 1693648,
+        "min_host_kib": 7605268,
+        "guard": {
+          "cpus": [
+            0,
+            1
+          ],
+          "as_bytes": 6442450944,
+          "file_bytes": 100663296,
+          "blocked_syscalls": 21,
+          "socket_eperm_proofs": 3
+        }
+      },
+      "both_exact_ast_dialects": {
+        "host_scope_digest": "bc2ba28ad77b1b9bde2058e4fb19d0a1eca87ac9b5730050b83f3333462b88a3",
+        "actual_same_bundled_native_scope_digest": "9e29d5728a11f74de4ab769b4b30d3e4dcb357e05dfcfa4110bccaab0c2474db",
+        "original_statement_indices_and_receipt_fields_exact_same": true,
+        "source_only_ast_dialect_difference": "original_base_exact_statement_digest"
+      }
+    },
+    {
+      "scope": "05-body-owner",
+      "native_scope_sha256": "7fd9459764f3eac5f3a9905977f93adef506f82a22a8e44796b4a5402a669e65",
+      "guard_scope_sha256": "3cffb31498913cb5749606a44401e899422a2cd28abd26edbca14e5923a3143b",
+      "guard_proof": {
+        "rc": 0,
+        "seconds": 31.37,
+        "peak_rss_kib": 1678632,
+        "min_host_kib": 7741776,
+        "guard": {
+          "cpus": [
+            0,
+            1
+          ],
+          "as_bytes": 6442450944,
+          "file_bytes": 100663296,
+          "blocked_syscalls": 21,
+          "socket_eperm_proofs": 3
+        }
+      },
+      "both_exact_ast_dialects": {
+        "host_scope_digest": "920cca1c4259f0dd3cc9e25b60517c8d0b919724a08c558c7c5ffd19cdcf8f22",
+        "actual_same_bundled_native_scope_digest": "920cca1c4259f0dd3cc9e25b60517c8d0b919724a08c558c7c5ffd19cdcf8f22",
+        "original_statement_indices_and_receipt_fields_exact_same": true,
+        "source_only_ast_dialect_difference": "none"
+      }
+    }
+  ],
+  "actual_native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "actual_neutral_master_sha256": "8915716d147a68f3860437f54f823e1d7f5904ecb45470811eb5743293695f4d",
+  "actual_original_master_sha256": "b6dacba9a25cd56945a115bc4a823c04d455dea227c7a829451328d37663ded1",
+  "actual_original_author_receipt_sha256": "dd7b15dfc88ca0ca9bfa3af40bbddb713fef9ef4068ec2c2dc2e41755d18f891",
+  "actual_original_author_guard_receipt_sha256": "089e4c7801fbba6aae3c9ad82f2c57262679c2945f200ce9b834bf5b773b8b73",
+  "actual_neutral_metadata_receipt_sha256": "0da66c924be880f24d615cbce824a076b030fbc72ce644d19705cd4ff4426883",
+  "actual_native_reopen_receipt_sha256": "fd8f869db020a71587b3509417a2a2be0e89414e87fb650ff1e648bcb5cac716",
+  "actual_native_reopen_receipt_bytes": 300987,
+  "actual_source_plan_coverage_sha256": "669568c1d268f7d68ffb80da575ec53146641ae2e4c3e68e1b47a598f525afba",
+  "actual_native_dialect_plan_sha256": "83da245da5f57fcb5bb380a33391d21ac86f326068ad1b3b1d61380c2eed8706",
+  "exact_native_dialect_binding_sha256": "eed376c53058b181836c93da33b512d37d75026c6643e0593af808bc565eafe9",
+  "actual_old_native_body_key_count": 56,
+  "actual_native_owner_group_count": 64,
+  "local_only": true,
+  "remote_readback_verified": false
+}

@@ -1,0 +1,568 @@
+{
+  "scope": "Static exact earlier source import closure after adding one authentic missing original directory. No native import/runtime proof; original prior complete verifier source untouched. All direct recursive local imports resolved, builtin bpy/mathutils in native runtime.",
+  "original_verifier_sha256": "19de52c3a543d4d8e5a2ec8f911610e6e2bf1d43239d9542ee1c72a80fd20560",
+  "authentic_old_branch_source_sha256": "cc90a189d95245018060cf6caa57cca6deb1b0d8e5d27539612000a532f687de",
+  "authentic_branch_previous_actual_V24731_guard_pin": true,
+  "original_old_stock_log_import_failure_source_sha256": "949f73dfc06ef5ce4f249f59a005b581957d6bd53ebd58ab2f2f625010e6bce2",
+  "source_search_dirs": [
+    "floral-v248-additive-native-derivative-prep",
+    "floral-v248-local-preserve-reopen-prep",
+    "floral-v249-camellia-additive-native-source",
+    "floral-v246-mature-cambial-union-source",
+    "floral-v24-juvenile-persistence",
+    "floral-v241-juvenile-surface-seats",
+    "floral-v244-apical-evaluated-skin-source",
+    "floral-v2421-apical-runtime-source",
+    "floral-v244-integrated-physical-candidate",
+    "floral-v245-young-branch-anatomy-source",
+    "floral-v248-additive-native-derivative-prep",
+    "floral-v248-actual-shade-understory-source",
+    "floral-pair-engine-v2.3-root-ribs",
+    "floral-v243-branch-flush-bark-source"
+  ],
+  "source_recursive_local_file_count": 30,
+  "source_recursive_unique_files": [
+    {
+      "path": "floral-pair-engine-v2.3-root-ribs/animation_plan.py",
+      "sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "path": "floral-pair-engine-v2.3-root-ribs/legacy_plant_graph.py",
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    {
+      "path": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "sha256": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e"
+    },
+    {
+      "path": "floral-pair-engine-v2.3-root-ribs/prior_plant_graph.py",
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    {
+      "path": "floral-pair-engine-v2.3-root-ribs/root_refinement.py",
+      "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    {
+      "path": "floral-pair-engine-v2.3-root-ribs/surface_floor.py",
+      "sha256": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6"
+    },
+    {
+      "path": "floral-pair-engine-v2.3-root-ribs/vascular_skin_final.py",
+      "sha256": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+    },
+    {
+      "path": "floral-v24-juvenile-persistence/organs_traced.py",
+      "sha256": "6d26086c2b5cb15784d08679ed10b87c14a9b49990d759fdb35cab5a14e3a6ff"
+    },
+    {
+      "path": "floral-v241-juvenile-surface-seats/juvenile_living_organs_v241.py",
+      "sha256": "9444edeef31b818aea81ed0613b521586707b6ebbfe38ca9dc570ac3cfc74bf6"
+    },
+    {
+      "path": "floral-v2421-apical-runtime-source/apical_node_plan.py",
+      "sha256": "b416f10dbb40a18d5c1b12a8d23314cffc28d425c807c2f6d00236600e79ecc2"
+    },
+    {
+      "path": "floral-v243-branch-flush-bark-source/branch_flush_plan.py",
+      "sha256": "cc90a189d95245018060cf6caa57cca6deb1b0d8e5d27539612000a532f687de"
+    },
+    {
+      "path": "floral-v244-apical-evaluated-skin-source/limit_apical_seats.py",
+      "sha256": "6b515c8100ad5a06a1b05732e472cfad66317b98a71af7f350f1675b7410d874"
+    },
+    {
+      "path": "floral-v244-apical-evaluated-skin-source/subdivided_apical_seats.py",
+      "sha256": "10fcf3913315bb4418601ba72f3cffe61d4aa29a8d46dc2630fad3e5ebfc5c23"
+    },
+    {
+      "path": "floral-v244-integrated-physical-candidate/apical_native_organs_v244.py",
+      "sha256": "eae1283602f4b0ecbd37ddd01d0f1cf4d07dc128902ec58595895e3e5f9f3074"
+    },
+    {
+      "path": "floral-v244-integrated-physical-candidate/limit_support_track.py",
+      "sha256": "2bbf7649b860143172d34b064f556fbe57353c4e2c15d22edc62dd60459f4edf"
+    },
+    {
+      "path": "floral-v244-integrated-physical-candidate/verify_apical_native_v244.py",
+      "sha256": "f36abcdb27d7bd74070eb8966da7b93020329b5592ced3cbd0d57a99aab052aa"
+    },
+    {
+      "path": "floral-v245-young-branch-anatomy-source/branch_limit_support_tracks.py",
+      "sha256": "fd0e37712802271ebca739fc7485d2b38eaba4a6af49e38d71555f8653a88810"
+    },
+    {
+      "path": "floral-v245-young-branch-anatomy-source/chronological_flower_bud_source.py",
+      "sha256": "90215da8d877acd9333a06c148fac2a232b4215438e4e018cb0b566a67c4c504"
+    },
+    {
+      "path": "floral-v245-young-branch-anatomy-source/native_branch_leaf_nodes.py",
+      "sha256": "29a0a9c9d0e7d4bc3392444f7978d8038c865e64750047308a09f598c82e539a"
+    },
+    {
+      "path": "floral-v245-young-branch-anatomy-source/terminal_branch_leaf_nodes.py",
+      "sha256": "7e901d6c2fba7fe602a549ecb81b7b776bc792ed1a5aa662106f8753848bc8eb"
+    },
+    {
+      "path": "floral-v245-young-branch-anatomy-source/verify_v245_chronology_and_branch.py",
+      "sha256": "12a4958ae0f8b0f4dbcd974883efeb05c1624b7e0286ca32a0c3e01ab773da62"
+    },
+    {
+      "path": "floral-v248-actual-shade-understory-source/native_shade_understory_v248.py",
+      "sha256": "86893eed1a077c06f03c1b802a69badc1f7dfa4f424540ea4869e3ac4ce7cf01"
+    },
+    {
+      "path": "floral-v248-actual-shade-understory-source/shade_sedge_source_v248.py",
+      "sha256": "3303749dbc6363dca3af19504d84a45cc49f4ca6b2e8889cbedfb3cbd1a3ec7c"
+    },
+    {
+      "path": "floral-v248-additive-native-derivative-prep/v248_actual_native_inventory.py",
+      "sha256": "0e781be6fa329a16046c2644210721ca24350b7e40b1962f111c1b280deaa434"
+    },
+    {
+      "path": "floral-v248-additive-native-derivative-prep/v248_prior_exact_binding.py",
+      "sha256": "1dd0439ff0bb5902e76c469e436c826947e75e7fb95076c123374b8ff1296b04"
+    },
+    {
+      "path": "floral-v248-local-preserve-reopen-prep/v248_actual_local_custody.py",
+      "sha256": "13a2365b5c8accf27284995640b3f206b7d95bedf7f20cb43209cab49e473bbd"
+    },
+    {
+      "path": "floral-v249-camellia-additive-native-source/native_distal_leaf_actors_v249.py",
+      "sha256": "8c05c2f6f18c4548aec28c01d7cfed479c5d7f3cccd4872dbf7b7f2770dfae06"
+    },
+    {
+      "path": "floral-v249-camellia-additive-native-source/v249_actual_prior_camellia.py",
+      "sha256": "183d459c3187412618ab9d15dd3f5aa02e7ebfddaf54ccbe1c93632859eb8acf"
+    },
+    {
+      "path": "floral-v249-camellia-additive-native-source/verify_new_distal_native_v249.py",
+      "sha256": "bb9ada162d19196bdc6084a411642c5e2bc0c7a5ad4ee83348e3cededa2f963d"
+    },
+    {
+      "path": "floral-v249-camellia-additive-native-source/verify_v249_complete_current_local.py",
+      "sha256": "19de52c3a543d4d8e5a2ec8f911610e6e2bf1d43239d9542ee1c72a80fd20560"
+    }
+  ],
+  "source_recursive_local_module_edges": [
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_v249_complete_current_local.py",
+      "module": "v249_actual_prior_camellia",
+      "resolved": "floral-v249-camellia-additive-native-source/v249_actual_prior_camellia.py",
+      "source_sha256": "183d459c3187412618ab9d15dd3f5aa02e7ebfddaf54ccbe1c93632859eb8acf"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_v249_complete_current_local.py",
+      "module": "v248_actual_native_inventory",
+      "resolved": "floral-v248-additive-native-derivative-prep/v248_actual_native_inventory.py",
+      "source_sha256": "0e781be6fa329a16046c2644210721ca24350b7e40b1962f111c1b280deaa434"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_v249_complete_current_local.py",
+      "module": "native_shade_understory_v248",
+      "resolved": "floral-v248-actual-shade-understory-source/native_shade_understory_v248.py",
+      "source_sha256": "86893eed1a077c06f03c1b802a69badc1f7dfa4f424540ea4869e3ac4ce7cf01"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_v249_complete_current_local.py",
+      "module": "verify_new_distal_native_v249",
+      "resolved": "floral-v249-camellia-additive-native-source/verify_new_distal_native_v249.py",
+      "source_sha256": "bb9ada162d19196bdc6084a411642c5e2bc0c7a5ad4ee83348e3cededa2f963d"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/v249_actual_prior_camellia.py",
+      "module": "v248_actual_local_custody",
+      "resolved": "floral-v248-local-preserve-reopen-prep/v248_actual_local_custody.py",
+      "source_sha256": "13a2365b5c8accf27284995640b3f206b7d95bedf7f20cb43209cab49e473bbd"
+    },
+    {
+      "source": "floral-v248-actual-shade-understory-source/native_shade_understory_v248.py",
+      "module": "root_refinement",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/root_refinement.py",
+      "source_sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    {
+      "source": "floral-v248-actual-shade-understory-source/native_shade_understory_v248.py",
+      "module": "surface_floor",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/surface_floor.py",
+      "source_sha256": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6"
+    },
+    {
+      "source": "floral-v248-actual-shade-understory-source/native_shade_understory_v248.py",
+      "module": "shade_sedge_source_v248",
+      "resolved": "floral-v248-actual-shade-understory-source/shade_sedge_source_v248.py",
+      "source_sha256": "3303749dbc6363dca3af19504d84a45cc49f4ca6b2e8889cbedfb3cbd1a3ec7c"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_new_distal_native_v249.py",
+      "module": "animation_plan",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/animation_plan.py",
+      "source_sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_new_distal_native_v249.py",
+      "module": "terminal_branch_leaf_nodes",
+      "resolved": "floral-v245-young-branch-anatomy-source/terminal_branch_leaf_nodes.py",
+      "source_sha256": "7e901d6c2fba7fe602a549ecb81b7b776bc792ed1a5aa662106f8753848bc8eb"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_new_distal_native_v249.py",
+      "module": "branch_limit_support_tracks",
+      "resolved": "floral-v245-young-branch-anatomy-source/branch_limit_support_tracks.py",
+      "source_sha256": "fd0e37712802271ebca739fc7485d2b38eaba4a6af49e38d71555f8653a88810"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_new_distal_native_v249.py",
+      "module": "apical_native_organs_v244",
+      "resolved": "floral-v244-integrated-physical-candidate/apical_native_organs_v244.py",
+      "source_sha256": "eae1283602f4b0ecbd37ddd01d0f1cf4d07dc128902ec58595895e3e5f9f3074"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_new_distal_native_v249.py",
+      "module": "verify_apical_native_v244",
+      "resolved": "floral-v244-integrated-physical-candidate/verify_apical_native_v244.py",
+      "source_sha256": "f36abcdb27d7bd74070eb8966da7b93020329b5592ced3cbd0d57a99aab052aa"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_new_distal_native_v249.py",
+      "module": "verify_v245_chronology_and_branch",
+      "resolved": "floral-v245-young-branch-anatomy-source/verify_v245_chronology_and_branch.py",
+      "source_sha256": "12a4958ae0f8b0f4dbcd974883efeb05c1624b7e0286ca32a0c3e01ab773da62"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_new_distal_native_v249.py",
+      "module": "surface_floor",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/surface_floor.py",
+      "source_sha256": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/verify_new_distal_native_v249.py",
+      "module": "native_distal_leaf_actors_v249",
+      "resolved": "floral-v249-camellia-additive-native-source/native_distal_leaf_actors_v249.py",
+      "source_sha256": "8c05c2f6f18c4548aec28c01d7cfed479c5d7f3cccd4872dbf7b7f2770dfae06"
+    },
+    {
+      "source": "floral-v248-local-preserve-reopen-prep/v248_actual_local_custody.py",
+      "module": "v248_prior_exact_binding",
+      "resolved": "floral-v248-additive-native-derivative-prep/v248_prior_exact_binding.py",
+      "source_sha256": "1dd0439ff0bb5902e76c469e436c826947e75e7fb95076c123374b8ff1296b04"
+    },
+    {
+      "source": "floral-pair-engine-v2.3-root-ribs/root_refinement.py",
+      "module": "prior_plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/prior_plant_graph.py",
+      "source_sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    {
+      "source": "floral-v248-actual-shade-understory-source/shade_sedge_source_v248.py",
+      "module": "surface_floor",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/surface_floor.py",
+      "source_sha256": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6"
+    },
+    {
+      "source": "floral-v248-actual-shade-understory-source/shade_sedge_source_v248.py",
+      "module": "root_refinement",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/root_refinement.py",
+      "source_sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    {
+      "source": "floral-pair-engine-v2.3-root-ribs/animation_plan.py",
+      "module": "plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "source_sha256": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/terminal_branch_leaf_nodes.py",
+      "module": "plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "source_sha256": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/terminal_branch_leaf_nodes.py",
+      "module": "vascular_skin_final",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/vascular_skin_final.py",
+      "source_sha256": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/terminal_branch_leaf_nodes.py",
+      "module": "animation_plan",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/animation_plan.py",
+      "source_sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/terminal_branch_leaf_nodes.py",
+      "module": "branch_flush_plan",
+      "resolved": "floral-v243-branch-flush-bark-source/branch_flush_plan.py",
+      "source_sha256": "cc90a189d95245018060cf6caa57cca6deb1b0d8e5d27539612000a532f687de"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/terminal_branch_leaf_nodes.py",
+      "module": "apical_node_plan",
+      "resolved": "floral-v2421-apical-runtime-source/apical_node_plan.py",
+      "source_sha256": "b416f10dbb40a18d5c1b12a8d23314cffc28d425c807c2f6d00236600e79ecc2"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/branch_limit_support_tracks.py",
+      "module": "limit_support_track",
+      "resolved": "floral-v244-integrated-physical-candidate/limit_support_track.py",
+      "source_sha256": "2bbf7649b860143172d34b064f556fbe57353c4e2c15d22edc62dd60459f4edf"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/branch_limit_support_tracks.py",
+      "module": "plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "source_sha256": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/apical_native_organs_v244.py",
+      "module": "apical_node_plan",
+      "resolved": "floral-v2421-apical-runtime-source/apical_node_plan.py",
+      "source_sha256": "b416f10dbb40a18d5c1b12a8d23314cffc28d425c807c2f6d00236600e79ecc2"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/apical_native_organs_v244.py",
+      "module": "limit_support_track",
+      "resolved": "floral-v244-integrated-physical-candidate/limit_support_track.py",
+      "source_sha256": "2bbf7649b860143172d34b064f556fbe57353c4e2c15d22edc62dd60459f4edf"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/apical_native_organs_v244.py",
+      "module": "organs_traced",
+      "resolved": "floral-v24-juvenile-persistence/organs_traced.py",
+      "source_sha256": "6d26086c2b5cb15784d08679ed10b87c14a9b49990d759fdb35cab5a14e3a6ff"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/apical_native_organs_v244.py",
+      "module": "juvenile_living_organs_v241",
+      "resolved": "floral-v241-juvenile-surface-seats/juvenile_living_organs_v241.py",
+      "source_sha256": "9444edeef31b818aea81ed0613b521586707b6ebbfe38ca9dc570ac3cfc74bf6"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/verify_apical_native_v244.py",
+      "module": "apical_node_plan",
+      "resolved": "floral-v2421-apical-runtime-source/apical_node_plan.py",
+      "source_sha256": "b416f10dbb40a18d5c1b12a8d23314cffc28d425c807c2f6d00236600e79ecc2"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/verify_apical_native_v244.py",
+      "module": "limit_support_track",
+      "resolved": "floral-v244-integrated-physical-candidate/limit_support_track.py",
+      "source_sha256": "2bbf7649b860143172d34b064f556fbe57353c4e2c15d22edc62dd60459f4edf"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/verify_apical_native_v244.py",
+      "module": "apical_native_organs_v244",
+      "resolved": "floral-v244-integrated-physical-candidate/apical_native_organs_v244.py",
+      "source_sha256": "eae1283602f4b0ecbd37ddd01d0f1cf4d07dc128902ec58595895e3e5f9f3074"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/verify_apical_native_v244.py",
+      "module": "animation_plan",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/animation_plan.py",
+      "source_sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/verify_apical_native_v244.py",
+      "module": "branch_flush_plan",
+      "resolved": "floral-v243-branch-flush-bark-source/branch_flush_plan.py",
+      "source_sha256": "cc90a189d95245018060cf6caa57cca6deb1b0d8e5d27539612000a532f687de"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/verify_apical_native_v244.py",
+      "module": "organs_traced",
+      "resolved": "floral-v24-juvenile-persistence/organs_traced.py",
+      "source_sha256": "6d26086c2b5cb15784d08679ed10b87c14a9b49990d759fdb35cab5a14e3a6ff"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/verify_apical_native_v244.py",
+      "module": "surface_floor",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/surface_floor.py",
+      "source_sha256": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/verify_apical_native_v244.py",
+      "module": "plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "source_sha256": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/verify_v245_chronology_and_branch.py",
+      "module": "animation_plan",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/animation_plan.py",
+      "source_sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/verify_v245_chronology_and_branch.py",
+      "module": "chronological_flower_bud_source",
+      "resolved": "floral-v245-young-branch-anatomy-source/chronological_flower_bud_source.py",
+      "source_sha256": "90215da8d877acd9333a06c148fac2a232b4215438e4e018cb0b566a67c4c504"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/verify_v245_chronology_and_branch.py",
+      "module": "terminal_branch_leaf_nodes",
+      "resolved": "floral-v245-young-branch-anatomy-source/terminal_branch_leaf_nodes.py",
+      "source_sha256": "7e901d6c2fba7fe602a549ecb81b7b776bc792ed1a5aa662106f8753848bc8eb"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/verify_v245_chronology_and_branch.py",
+      "module": "branch_limit_support_tracks",
+      "resolved": "floral-v245-young-branch-anatomy-source/branch_limit_support_tracks.py",
+      "source_sha256": "fd0e37712802271ebca739fc7485d2b38eaba4a6af49e38d71555f8653a88810"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/verify_v245_chronology_and_branch.py",
+      "module": "apical_native_organs_v244",
+      "resolved": "floral-v244-integrated-physical-candidate/apical_native_organs_v244.py",
+      "source_sha256": "eae1283602f4b0ecbd37ddd01d0f1cf4d07dc128902ec58595895e3e5f9f3074"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/verify_v245_chronology_and_branch.py",
+      "module": "verify_apical_native_v244",
+      "resolved": "floral-v244-integrated-physical-candidate/verify_apical_native_v244.py",
+      "source_sha256": "f36abcdb27d7bd74070eb8966da7b93020329b5592ced3cbd0d57a99aab052aa"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/verify_v245_chronology_and_branch.py",
+      "module": "surface_floor",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/surface_floor.py",
+      "source_sha256": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/native_distal_leaf_actors_v249.py",
+      "module": "native_branch_leaf_nodes",
+      "resolved": "floral-v245-young-branch-anatomy-source/native_branch_leaf_nodes.py",
+      "source_sha256": "29a0a9c9d0e7d4bc3392444f7978d8038c865e64750047308a09f598c82e539a"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/native_distal_leaf_actors_v249.py",
+      "module": "apical_native_organs_v244",
+      "resolved": "floral-v244-integrated-physical-candidate/apical_native_organs_v244.py",
+      "source_sha256": "eae1283602f4b0ecbd37ddd01d0f1cf4d07dc128902ec58595895e3e5f9f3074"
+    },
+    {
+      "source": "floral-v249-camellia-additive-native-source/native_distal_leaf_actors_v249.py",
+      "module": "animation_plan",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/animation_plan.py",
+      "source_sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "source": "floral-pair-engine-v2.3-root-ribs/prior_plant_graph.py",
+      "module": "legacy_plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/legacy_plant_graph.py",
+      "source_sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    {
+      "source": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "module": "prior_plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/prior_plant_graph.py",
+      "source_sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    {
+      "source": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "module": "prior_plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/prior_plant_graph.py",
+      "source_sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    {
+      "source": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "module": "root_refinement",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/root_refinement.py",
+      "source_sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    {
+      "source": "floral-pair-engine-v2.3-root-ribs/vascular_skin_final.py",
+      "module": "plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "source_sha256": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e"
+    },
+    {
+      "source": "floral-v243-branch-flush-bark-source/branch_flush_plan.py",
+      "module": "animation_plan",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/animation_plan.py",
+      "source_sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "source": "floral-v243-branch-flush-bark-source/branch_flush_plan.py",
+      "module": "plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "source_sha256": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e"
+    },
+    {
+      "source": "floral-v2421-apical-runtime-source/apical_node_plan.py",
+      "module": "plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "source_sha256": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e"
+    },
+    {
+      "source": "floral-v2421-apical-runtime-source/apical_node_plan.py",
+      "module": "vascular_skin_final",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/vascular_skin_final.py",
+      "source_sha256": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+    },
+    {
+      "source": "floral-v2421-apical-runtime-source/apical_node_plan.py",
+      "module": "animation_plan",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/animation_plan.py",
+      "source_sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/limit_support_track.py",
+      "module": "plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "source_sha256": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/limit_support_track.py",
+      "module": "apical_node_plan",
+      "resolved": "floral-v2421-apical-runtime-source/apical_node_plan.py",
+      "source_sha256": "b416f10dbb40a18d5c1b12a8d23314cffc28d425c807c2f6d00236600e79ecc2"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/limit_support_track.py",
+      "module": "subdivided_apical_seats",
+      "resolved": "floral-v244-apical-evaluated-skin-source/subdivided_apical_seats.py",
+      "source_sha256": "10fcf3913315bb4418601ba72f3cffe61d4aa29a8d46dc2630fad3e5ebfc5c23"
+    },
+    {
+      "source": "floral-v244-integrated-physical-candidate/limit_support_track.py",
+      "module": "limit_apical_seats",
+      "resolved": "floral-v244-apical-evaluated-skin-source/limit_apical_seats.py",
+      "source_sha256": "6b515c8100ad5a06a1b05732e472cfad66317b98a71af7f350f1675b7410d874"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/chronological_flower_bud_source.py",
+      "module": "animation_plan",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/animation_plan.py",
+      "source_sha256": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/native_branch_leaf_nodes.py",
+      "module": "apical_native_organs_v244",
+      "resolved": "floral-v244-integrated-physical-candidate/apical_native_organs_v244.py",
+      "source_sha256": "eae1283602f4b0ecbd37ddd01d0f1cf4d07dc128902ec58595895e3e5f9f3074"
+    },
+    {
+      "source": "floral-v245-young-branch-anatomy-source/native_branch_leaf_nodes.py",
+      "module": "branch_limit_support_tracks",
+      "resolved": "floral-v245-young-branch-anatomy-source/branch_limit_support_tracks.py",
+      "source_sha256": "fd0e37712802271ebca739fc7485d2b38eaba4a6af49e38d71555f8653a88810"
+    },
+    {
+      "source": "floral-v244-apical-evaluated-skin-source/subdivided_apical_seats.py",
+      "module": "plant_graph",
+      "resolved": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "source_sha256": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e"
+    },
+    {
+      "source": "floral-v244-apical-evaluated-skin-source/subdivided_apical_seats.py",
+      "module": "apical_node_plan",
+      "resolved": "floral-v2421-apical-runtime-source/apical_node_plan.py",
+      "source_sha256": "b416f10dbb40a18d5c1b12a8d23314cffc28d425c807c2f6d00236600e79ecc2"
+    },
+    {
+      "source": "floral-v244-apical-evaluated-skin-source/limit_apical_seats.py",
+      "module": "subdivided_apical_seats",
+      "resolved": "floral-v244-apical-evaluated-skin-source/subdivided_apical_seats.py",
+      "source_sha256": "10fcf3913315bb4418601ba72f3cffe61d4aa29a8d46dc2630fad3e5ebfc5c23"
+    }
+  ]
+}

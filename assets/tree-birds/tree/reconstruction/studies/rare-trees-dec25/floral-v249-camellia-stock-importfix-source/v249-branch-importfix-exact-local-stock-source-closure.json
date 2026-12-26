@@ -1,0 +1,25 @@
+{
+  "scope": "Only original authentic missing module search path and fresh output/permit changed, exact entire original verifier and all old guard AST postconditions retained. Static recursive original import closure pass; no native run or retry of unchanged source.",
+  "files": [
+    {
+      "path": "audit_exact_early_import_closure.py",
+      "bytes": 4064,
+      "sha256": "02c841bf44dff8320ef835b4228f59ab0d549927c2c2ddd3cdce11403c6d4a62"
+    },
+    {
+      "path": "guard_v249_exact_importfix_reopen.py",
+      "bytes": 3731,
+      "sha256": "ff279b90fbc21dbe2c372b384022641f091d40106b17f1d6e42c44d677b32294"
+    },
+    {
+      "path": "verify_v249_exact_original_with_branch_path.py",
+      "bytes": 1796,
+      "sha256": "1c728da4a8db7af79f995eed03f7db726fdd5ed876a6370916e93c9034b2771d"
+    },
+    {
+      "path": "v249-exact-authentic-early-import-closure-proof.json",
+      "bytes": 28680,
+      "sha256": "59ff1856de808ef4fa7f89256cfa500c21fdc453ab095aba5d4610abbef31fbe"
+    }
+  ]
+}
