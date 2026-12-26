@@ -1,0 +1,184 @@
+{
+  "scope": "Actual distinct stagger V3 sampled integer source collision/area and anchor evidence. Previously failed first-ramp/interstage samples retained separately. These five native source reference dates passed; full 502 changed integer source dates and rendered native optics still pending.",
+  "source_plan_sha256": "b407130925d64b38ac559b4dda74c31889404a73108bbe747c61c9bfb0af2bdb",
+  "actual_sample_source_frames": [
+    339,
+    362,
+    401,
+    451,
+    474
+  ],
+  "actual_all_sample_source_guards_passed": true,
+  "actual_sample_receipts": [
+    {
+      "scope": "Actual exact-source pure integer chunk: candidate recomputed from preserved native archive and actual owner trajectories, old/target topology, root and attachment source, cap/area and entire existing nonzero wood collision changes under both native face fans. Conservative contact tolerance, original pre-existing intersections not claimed resolved. All original leaf/blade surface intersections and subframes not certified. No native source or optics.",
+      "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+      "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+      "source_plan_sha256": "b407130925d64b38ac559b4dda74c31889404a73108bbe747c61c9bfb0af2bdb",
+      "source_topology_sha256": "7114b3ff5f75fc2ac8e777d45c41264d2b7d64fbc5a2a96cc7e29ce9167e53c7",
+      "source_gate_sha256": "c4793862a452ecdad252c52944fb05b4e42fcc30a76c26adfe5a578c34b5f318",
+      "actual_source_integer_range": [
+        339,
+        339
+      ],
+      "actual_source_integer_frames": 1,
+      "actual_parent_and_root_and_real_owner_brackets_verified": true,
+      "actual_changed_region_axis_pair_fan_checks": 20,
+      "actual_new_touched_possible_native_triangle_pairs": 0,
+      "actual_new_concealed_intentional_parent_union_triangle_pairs": 0,
+      "actual_old_other_organ_anchor_checks": 5,
+      "actual_maximum_trunk_centerline_residual_m": 1.8099461936515798e-9,
+      "actual_maximum_source_vertex_move_m": 0.0003074445908743467,
+      "actual_minimum_affected_native_triangle_area_ratio": 0.9999550618387473,
+      "actual_failure_count": 0,
+      "actual_failure_rows": [],
+      "actual_source_integer_witnesses": [
+        {
+          "frame": 339,
+          "actual_existing_nonzero_owner_wood_axes": 105,
+          "changed_axes": 1,
+          "two_fan_changed_region_pairs": 20,
+          "new_touched_possible_triangle_pairs": 0,
+          "new_concealed_parent_union_pairs": 0
+        }
+      ],
+      "actual_all_integer_source_checks_passed": true
+    },
+    {
+      "scope": "Actual exact-source pure integer chunk: candidate recomputed from preserved native archive and actual owner trajectories, old/target topology, root and attachment source, cap/area and entire existing nonzero wood collision changes under both native face fans. Conservative contact tolerance, original pre-existing intersections not claimed resolved. All original leaf/blade surface intersections and subframes not certified. No native source or optics.",
+      "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+      "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+      "source_plan_sha256": "b407130925d64b38ac559b4dda74c31889404a73108bbe747c61c9bfb0af2bdb",
+      "source_topology_sha256": "7114b3ff5f75fc2ac8e777d45c41264d2b7d64fbc5a2a96cc7e29ce9167e53c7",
+      "source_gate_sha256": "c4793862a452ecdad252c52944fb05b4e42fcc30a76c26adfe5a578c34b5f318",
+      "actual_source_integer_range": [
+        362,
+        362
+      ],
+      "actual_source_integer_frames": 1,
+      "actual_parent_and_root_and_real_owner_brackets_verified": true,
+      "actual_changed_region_axis_pair_fan_checks": 20,
+      "actual_new_touched_possible_native_triangle_pairs": 0,
+      "actual_new_concealed_intentional_parent_union_triangle_pairs": 0,
+      "actual_old_other_organ_anchor_checks": 8,
+      "actual_maximum_trunk_centerline_residual_m": 4.3438696671214906e-8,
+      "actual_maximum_source_vertex_move_m": 0.007378670180984525,
+      "actual_minimum_affected_native_triangle_area_ratio": 0.9988737209202275,
+      "actual_failure_count": 0,
+      "actual_failure_rows": [],
+      "actual_source_integer_witnesses": [
+        {
+          "frame": 362,
+          "actual_existing_nonzero_owner_wood_axes": 274,
+          "changed_axes": 1,
+          "two_fan_changed_region_pairs": 20,
+          "new_touched_possible_triangle_pairs": 0,
+          "new_concealed_parent_union_pairs": 0
+        }
+      ],
+      "actual_all_integer_source_checks_passed": true
+    },
+    {
+      "scope": "Actual exact-source pure integer chunk: candidate recomputed from preserved native archive and actual owner trajectories, old/target topology, root and attachment source, cap/area and entire existing nonzero wood collision changes under both native face fans. Conservative contact tolerance, original pre-existing intersections not claimed resolved. All original leaf/blade surface intersections and subframes not certified. No native source or optics.",
+      "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+      "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+      "source_plan_sha256": "b407130925d64b38ac559b4dda74c31889404a73108bbe747c61c9bfb0af2bdb",
+      "source_topology_sha256": "7114b3ff5f75fc2ac8e777d45c41264d2b7d64fbc5a2a96cc7e29ce9167e53c7",
+      "source_gate_sha256": "c4793862a452ecdad252c52944fb05b4e42fcc30a76c26adfe5a578c34b5f318",
+      "actual_source_integer_range": [
+        401,
+        401
+      ],
+      "actual_source_integer_frames": 1,
+      "actual_parent_and_root_and_real_owner_brackets_verified": true,
+      "actual_changed_region_axis_pair_fan_checks": 86,
+      "actual_new_touched_possible_native_triangle_pairs": 491,
+      "actual_new_concealed_intentional_parent_union_triangle_pairs": 33,
+      "actual_old_other_organ_anchor_checks": 1115,
+      "actual_maximum_trunk_centerline_residual_m": 4.337668718469196e-8,
+      "actual_maximum_source_vertex_move_m": 0.05138245575138949,
+      "actual_minimum_affected_native_triangle_area_ratio": 0.9889342684570844,
+      "actual_failure_count": 0,
+      "actual_failure_rows": [],
+      "actual_source_integer_witnesses": [
+        {
+          "frame": 401,
+          "actual_existing_nonzero_owner_wood_axes": 616,
+          "changed_axes": 7,
+          "two_fan_changed_region_pairs": 86,
+          "new_touched_possible_triangle_pairs": 491,
+          "new_concealed_parent_union_pairs": 33
+        }
+      ],
+      "actual_all_integer_source_checks_passed": true
+    },
+    {
+      "scope": "Actual exact-source pure integer chunk: candidate recomputed from preserved native archive and actual owner trajectories, old/target topology, root and attachment source, cap/area and entire existing nonzero wood collision changes under both native face fans. Conservative contact tolerance, original pre-existing intersections not claimed resolved. All original leaf/blade surface intersections and subframes not certified. No native source or optics.",
+      "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+      "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+      "source_plan_sha256": "b407130925d64b38ac559b4dda74c31889404a73108bbe747c61c9bfb0af2bdb",
+      "source_topology_sha256": "7114b3ff5f75fc2ac8e777d45c41264d2b7d64fbc5a2a96cc7e29ce9167e53c7",
+      "source_gate_sha256": "c4793862a452ecdad252c52944fb05b4e42fcc30a76c26adfe5a578c34b5f318",
+      "actual_source_integer_range": [
+        451,
+        451
+      ],
+      "actual_source_integer_frames": 1,
+      "actual_parent_and_root_and_real_owner_brackets_verified": true,
+      "actual_changed_region_axis_pair_fan_checks": 92,
+      "actual_new_touched_possible_native_triangle_pairs": 574,
+      "actual_new_concealed_intentional_parent_union_triangle_pairs": 47,
+      "actual_old_other_organ_anchor_checks": 1374,
+      "actual_maximum_trunk_centerline_residual_m": 4.340902416835251e-8,
+      "actual_maximum_source_vertex_move_m": 0.10345147111553171,
+      "actual_minimum_affected_native_triangle_area_ratio": 0.981472717791458,
+      "actual_failure_count": 0,
+      "actual_failure_rows": [],
+      "actual_source_integer_witnesses": [
+        {
+          "frame": 451,
+          "actual_existing_nonzero_owner_wood_axes": 802,
+          "changed_axes": 8,
+          "two_fan_changed_region_pairs": 92,
+          "new_touched_possible_triangle_pairs": 574,
+          "new_concealed_parent_union_pairs": 47
+        }
+      ],
+      "actual_all_integer_source_checks_passed": true
+    },
+    {
+      "scope": "Actual exact-source pure integer chunk: candidate recomputed from preserved native archive and actual owner trajectories, old/target topology, root and attachment source, cap/area and entire existing nonzero wood collision changes under both native face fans. Conservative contact tolerance, original pre-existing intersections not claimed resolved. All original leaf/blade surface intersections and subframes not certified. No native source or optics.",
+      "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+      "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+      "source_plan_sha256": "b407130925d64b38ac559b4dda74c31889404a73108bbe747c61c9bfb0af2bdb",
+      "source_topology_sha256": "7114b3ff5f75fc2ac8e777d45c41264d2b7d64fbc5a2a96cc7e29ce9167e53c7",
+      "source_gate_sha256": "c4793862a452ecdad252c52944fb05b4e42fcc30a76c26adfe5a578c34b5f318",
+      "actual_source_integer_range": [
+        474,
+        474
+      ],
+      "actual_source_integer_frames": 1,
+      "actual_parent_and_root_and_real_owner_brackets_verified": true,
+      "actual_changed_region_axis_pair_fan_checks": 92,
+      "actual_new_touched_possible_native_triangle_pairs": 576,
+      "actual_new_concealed_intentional_parent_union_triangle_pairs": 49,
+      "actual_old_other_organ_anchor_checks": 1365,
+      "actual_maximum_trunk_centerline_residual_m": 2.1753225002987136e-8,
+      "actual_maximum_source_vertex_move_m": 0.10346353302134913,
+      "actual_minimum_affected_native_triangle_area_ratio": 0.9814588267000172,
+      "actual_failure_count": 0,
+      "actual_failure_rows": [],
+      "actual_source_integer_witnesses": [
+        {
+          "frame": 474,
+          "actual_existing_nonzero_owner_wood_axes": 802,
+          "changed_axes": 8,
+          "two_fan_changed_region_pairs": 92,
+          "new_touched_possible_triangle_pairs": 576,
+          "new_concealed_parent_union_pairs": 49
+        }
+      ],
+      "actual_all_integer_source_checks_passed": true
+    }
+  ]
+}

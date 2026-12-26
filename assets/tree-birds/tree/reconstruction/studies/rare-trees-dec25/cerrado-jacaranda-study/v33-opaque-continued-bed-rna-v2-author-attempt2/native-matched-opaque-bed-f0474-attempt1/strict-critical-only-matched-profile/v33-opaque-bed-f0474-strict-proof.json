@@ -1,0 +1,38 @@
+{
+  "scope": "Exact actual current native f474 matched opaque-bed still derivative only, no image edit or recompression. Optical appearance and full lifecycle acceptance require human review.",
+  "native_source_sha256": "8a8dc71a0e8999d63f51508cf417ec36f250c323698573eb4fc7f27aac34751f",
+  "previous_source_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+  "native_source_frame": 474,
+  "actual_camera_plan_sha256": "f98517f3c2ec68f1035cae77b42eec41c2dce755cbc6ffd939d61a89e567b981",
+  "actual_native_receipt_sha256": "bafb53114cc6f7284267052db6616aa42e1c426dbd2ffa3a4e79981ac1263d62",
+  "actual_native_geometry_sha256": "9e6af524cdb47d08a846809d46801132d20d9bb7e27f3557a318e1f16ae9ce9d",
+  "actual_native_stock_sha256": "1e7e8e4ddd3062a7d451666eb21a68de6df217c9bc1b225835a78ee4bb0a8c60",
+  "exact_previous_strict_png_sha256": "e2f264b07d759879b7d35b8471214d429811fcb5efcc3c87b3fc3e0ef440190b",
+  "exact_previous_strict_proof_sha256": "113917586775456a9d4c19e31a46ea7b5735d62e557d7a6471e092eeece7bb7b",
+  "same_native_render_camera_and_settings_exact": true,
+  "original_raw_png_sha256": "d3b9e25620cb90a804f5d105b7d5f3068a681f71e4d5fecb54b6a54badff77a0",
+  "strict_png_sha256": "4139b4c2bd6b254ac8feb07fa7ed0ff26f95b19a6657feeab55d2bfde49a6c78",
+  "strict_png_bytes": 273325,
+  "strict_chunk_whitelist": [
+    "IHDR",
+    "IDAT",
+    "IEND"
+  ],
+  "removed_counts": {
+    "eXIf": 1,
+    "oFFs": 1,
+    "pHYs": 1,
+    "tEXt": 11
+  },
+  "retained_encoded_chunks_crc_and_bytes_exact": true,
+  "IDAT_payload_sha256": "1faa7b1fed08acbd39530498790430f1a0c0193a0df07831632c7a5525d6be5c",
+  "decoded_RGB_sha256": "7a0c8b21d3c18afbd92039b71727806ed7965952608fb32c5325b04b4515da43",
+  "original_exif_orientation": 1,
+  "strict_default_orientation": 1,
+  "decoded_RGB_exact": true,
+  "oriented_RGB_exact": true,
+  "remaining_metadata_chunks": 0,
+  "previous_current_true_RGB_pair_pixel_change_fraction": 0.9692583514887436,
+  "previous_current_true_RGB_pair_mean_absolute_channel_delta": 32.522748729121275,
+  "not_visual_acceptance": true
+}

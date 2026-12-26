@@ -1,0 +1,16 @@
+{
+  "files": {
+    "continuous-source-seat-audit-v1/COPPER-ACTUAL-SOURCE-INTERKEY-STATION-CONTACT.json": {
+      "bytes": 9760,
+      "sha256": "5afd6f6424a8237204bf9b32c73fd64f7bbc8b240f875f8ca670c53db04caa0a"
+    },
+    "continuous-source-seat-audit-v1/audit_copper_interkey_station_contact.py": {
+      "bytes": 7733,
+      "sha256": "e5cd68c233f3e25faeed1a9ee62a45cb9edb2f108738d8405e89d06646daf16f"
+    }
+  },
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-7-deformed-host-continuity/",
+  "sourceManifestSHA256": "2dffb22e62e87d527199f010fe24453a59987ec9faf552e2889c72e9c67c1e1a",
+  "sourceOnly": true
+}

@@ -1,0 +1,4837 @@
+{
+  "actual_all_seven_roots_continuous_sample_statistics": {
+    "actual_exposed_radius_by_height_m": {
+      "-0.0015": 0.05399118635657033,
+      "0.0": 0.05063909144102975,
+      "0.003": 0.04391542887145804,
+      "0.01": 0.033840725421227895
+    },
+    "actual_highest_above_grade_m": 0.03275870718061924,
+    "samples": 406276
+  },
+  "actual_all_seven_roots_vertex_statistics": {
+    "actual_exposed_radius_by_height_m": {
+      "-0.0015": 0.0029206264018416805,
+      "0.0": 0.0029206264018416805,
+      "0.003": 0.0029206264018416805,
+      "0.01": 0.0029206264018416805
+    },
+    "actual_highest_above_grade_m": 0.03275870718061924,
+    "samples": 1596
+  },
+  "actual_bole_lowest_48_vertices": [
+    {
+      "actual_height_above_terrain_m": -0.011028971523046494,
+      "actual_radius_from_original_base_m": 0.004909133501503279,
+      "vertex": 8,
+      "world_m": [
+        3.696810017572716e-05,
+        0.004908994305878878,
+        -0.035026755183935165
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011009234935045242,
+      "actual_radius_from_original_base_m": 0.0047769178326506284,
+      "vertex": 9,
+      "world_m": [
+        -0.0009043519967235625,
+        0.004690532106906176,
+        -0.035025615245103836
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011054843664169312,
+      "actual_radius_from_original_base_m": 0.004509125592415577,
+      "vertex": 7,
+      "world_m": [
+        0.0009232024312950671,
+        0.004413605201989412,
+        -0.035024017095565796
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010991308838129044,
+      "actual_radius_from_original_base_m": 0.004436110706581472,
+      "vertex": 10,
+      "world_m": [
+        -0.001680833869613707,
+        0.004105347208678722,
+        -0.035022471100091934
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.01107926294207573,
+      "actual_radius_from_original_base_m": 0.004448172177560986,
+      "vertex": 6,
+      "world_m": [
+        0.0017484630225226283,
+        0.004090123809874058,
+        -0.03502221032977104
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011108927428722382,
+      "actual_radius_from_original_base_m": 0.004777310565943165,
+      "vertex": 5,
+      "world_m": [
+        0.0026988238096237183,
+        0.003941959701478481,
+        -0.035021357238292694
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.0109742172062397,
+      "actual_radius_from_original_base_m": 0.004414078943586816,
+      "vertex": 11,
+      "world_m": [
+        -0.0024460714776068926,
+        0.003674347186461091,
+        -0.03502016142010689
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011135909706354141,
+      "actual_radius_from_original_base_m": 0.005097267620019888,
+      "vertex": 4,
+      "world_m": [
+        0.0036434733774513006,
+        0.0035647214390337467,
+        -0.03501925244927406
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010957188904285431,
+      "actual_radius_from_original_base_m": 0.004482779611466256,
+      "vertex": 12,
+      "world_m": [
+        -0.0031722087878733873,
+        0.0031673971097916365,
+        -0.03501743823289871
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010939858853816986,
+      "actual_radius_from_original_base_m": 0.004710093588726933,
+      "vertex": 13,
+      "world_m": [
+        -0.00392416724935174,
+        0.00260497466661036,
+        -0.03501441329717636
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.01112392544746399,
+      "actual_radius_from_original_base_m": 0.004749770866880647,
+      "vertex": 3,
+      "world_m": [
+        0.00397972809150815,
+        0.0025926989037543535,
+        -0.035013943910598755
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.01091885194182396,
+      "actual_radius_from_original_base_m": 0.005230027369128735,
+      "vertex": 14,
+      "world_m": [
+        -0.004841212648898363,
+        0.001978849759325385,
+        -0.03501104936003685
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.01111544668674469,
+      "actual_radius_from_original_base_m": 0.0046749508076800225,
+      "vertex": 2,
+      "world_m": [
+        0.004338993690907955,
+        0.001740200794301927,
+        -0.03500927984714508
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010913539677858353,
+      "actual_radius_from_original_base_m": 0.004866831972358648,
+      "vertex": 15,
+      "world_m": [
+        -0.0047797830775380135,
+        0.0009163662907667458,
+        -0.03500526025891304
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011103011667728424,
+      "actual_radius_from_original_base_m": 0.004646688202201241,
+      "vertex": 1,
+      "world_m": [
+        0.004566553048789501,
+        0.0008592464728280902,
+        -0.035004474222660065
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010911650955677032,
+      "actual_radius_from_original_base_m": 0.004577936353694163,
+      "vertex": 16,
+      "world_m": [
+        -0.004577746149152517,
+        -4.173071283730678e-05,
+        -0.0350000336766243
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011090464890003204,
+      "actual_radius_from_original_base_m": 0.004768919713167431,
+      "vertex": 0,
+      "world_m": [
+        0.004768737126141787,
+        -4.173071283730678e-05,
+        -0.034999556839466095
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010891217738389969,
+      "actual_radius_from_original_base_m": 0.0048509361850695275,
+      "vertex": 17,
+      "world_m": [
+        -0.004748103674501181,
+        -0.0009935257257893682,
+        -0.034994859248399734
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011090286076068878,
+      "actual_radius_from_original_base_m": 0.005137244938590747,
+      "vertex": 31,
+      "world_m": [
+        0.005031850654631853,
+        -0.0010352606186643243,
+        -0.034994132816791534
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.01088319718837738,
+      "actual_radius_from_original_base_m": 0.004706357688631339,
+      "vertex": 18,
+      "world_m": [
+        -0.0043276771903038025,
+        -0.0018495980184525251,
+        -0.03499017655849457
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011070530861616135,
+      "actual_radius_from_original_base_m": 0.004594443811915822,
+      "vertex": 30,
+      "world_m": [
+        0.004235321655869484,
+        -0.0017807201948016882,
+        -0.034990113228559494
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010883871465921402,
+      "actual_radius_from_original_base_m": 0.004431316954142767,
+      "vertex": 19,
+      "world_m": [
+        -0.003653549589216709,
+        -0.002507617464289069,
+        -0.03498655930161476
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011056244373321533,
+      "actual_radius_from_original_base_m": 0.004448894249850365,
+      "vertex": 29,
+      "world_m": [
+        0.003691251389682293,
+        -0.002483409596607089,
+        -0.03498631715774536
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010881472378969193,
+      "actual_radius_from_original_base_m": 0.004478405998872202,
+      "vertex": 20,
+      "world_m": [
+        -0.0031271420884877443,
+        -0.003205792047083378,
+        -0.03498272970318794
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011044569313526154,
+      "actual_radius_from_original_base_m": 0.004686620598991518,
+      "vertex": 28,
+      "world_m": [
+        0.0033115826081484556,
+        -0.0033162981271743774,
+        -0.03498179465532303
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010898597538471222,
+      "actual_radius_from_original_base_m": 0.004558261353522288,
+      "vertex": 21,
+      "world_m": [
+        -0.0024874494411051273,
+        -0.0038197305984795094,
+        -0.03497935086488724
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010920830070972443,
+      "actual_radius_from_original_base_m": 0.004616087644156444,
+      "vertex": 22,
+      "world_m": [
+        -0.0017201118171215057,
+        -0.004283629357814789,
+        -0.034976787865161896
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011030837893486023,
+      "actual_radius_from_original_base_m": 0.005241699776459549,
+      "vertex": 27,
+      "world_m": [
+        0.0029184366576373577,
+        -0.004354095086455345,
+        -0.03497616946697235
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.011010468006134033,
+      "actual_radius_from_original_base_m": 0.004893660757548072,
+      "vertex": 26,
+      "world_m": [
+        0.0018895313842222095,
+        -0.0045141540467739105,
+        -0.03497534990310669
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.01099160686135292,
+      "actual_radius_from_original_base_m": 0.004755792790960963,
+      "vertex": 25,
+      "world_m": [
+        0.0009553805575706065,
+        -0.004658842459321022,
+        -0.034974608570337296
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010943159461021423,
+      "actual_radius_from_original_base_m": 0.0049019339892725075,
+      "vertex": 23,
+      "world_m": [
+        -0.0009127513039857149,
+        -0.00481620617210865,
+        -0.03497384488582611
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": -0.010971151292324066,
+      "actual_radius_from_original_base_m": 0.00518464576095666,
+      "vertex": 24,
+      "world_m": [
+        3.696529529406689e-05,
+        -0.005184513982385397,
+        -0.03497179597616196
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04418059438467026,
+      "actual_radius_from_original_base_m": 0.0051755356577394005,
+      "vertex": 40,
+      "world_m": [
+        3.381254282430746e-05,
+        0.0051754252053797245,
+        0.020182810723781586
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04420036822557449,
+      "actual_radius_from_original_base_m": 0.005041416817212954,
+      "vertex": 41,
+      "world_m": [
+        -0.0009012724622152746,
+        0.004960200749337673,
+        0.020184464752674103
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04415687546133995,
+      "actual_radius_from_original_base_m": 0.004771588224779676,
+      "vertex": 39,
+      "world_m": [
+        0.0009138097520917654,
+        0.0046832687221467495,
+        0.02018674835562706
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04422017186880112,
+      "actual_radius_from_original_base_m": 0.004688849707419411,
+      "vertex": 42,
+      "world_m": [
+        -0.0016731382347643375,
+        0.0043801735155284405,
+        0.020189009606838226
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04413323290646076,
+      "actual_radius_from_original_base_m": 0.004693552567994211,
+      "vertex": 38,
+      "world_m": [
+        0.0017331638373434544,
+        0.004361832048743963,
+        0.020189331844449043
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04410344921052456,
+      "actual_radius_from_original_base_m": 0.004992688467700545,
+      "vertex": 37,
+      "world_m": [
+        0.002676664851605892,
+        0.0042145466431975365,
+        0.020190542563796043
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04423830658197403,
+      "actual_radius_from_original_base_m": 0.004640585411914331,
+      "vertex": 43,
+      "world_m": [
+        -0.0024332657922059298,
+        0.003951487131416798,
+        0.020192362368106842
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.044076891615986824,
+      "actual_radius_from_original_base_m": 0.005274180167257424,
+      "vertex": 36,
+      "world_m": [
+        0.0036149860825389624,
+        0.003840423421934247,
+        0.020193548873066902
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04425608366727829,
+      "actual_radius_from_original_base_m": 0.004672171391693275,
+      "vertex": 44,
+      "world_m": [
+        -0.003153935307636857,
+        0.003447009949013591,
+        0.02019631117582321
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04427429847419262,
+      "actual_radius_from_original_base_m": 0.004852579719602066,
+      "vertex": 45,
+      "world_m": [
+        -0.003899856936186552,
+        0.00288767134770751,
+        0.02020069770514965
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04408786818385124,
+      "actual_radius_from_original_base_m": 0.004886718154678624,
+      "vertex": 35,
+      "world_m": [
+        0.003950527403503656,
+        0.0028763427399098873,
+        0.0202011875808239
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.044296812266111374,
+      "actual_radius_from_original_base_m": 0.005316071489356685,
+      "vertex": 46,
+      "world_m": [
+        -0.004809238947927952,
+        0.002265355782583356,
+        0.02020556852221489
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04409934766590595,
+      "actual_radius_from_original_base_m": 0.004761942591483099,
+      "vertex": 34,
+      "world_m": [
+        0.004307749681174755,
+        0.002029628027230501,
+        0.020207898691296577
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.044304199516773224,
+      "actual_radius_from_original_base_m": 0.00490145419507111,
+      "vertex": 47,
+      "world_m": [
+        -0.004749549087136984,
+        0.0012108000228181481,
+        0.020213909447193146
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.044112954288721085,
+      "actual_radius_from_original_base_m": 0.004678043341019022,
+      "vertex": 33,
+      "world_m": [
+        0.004533382598310709,
+        0.0011543533764779568,
+        0.020214829593896866
+      ]
+    },
+    {
+      "actual_height_above_terrain_m": 0.04430839605629444,
+      "actual_radius_from_original_base_m": 0.004557083121468703,
+      "vertex": 48,
+      "world_m": [
+        -0.004549696575850248,
+        0.0002593600656837225,
+        0.020221443846821785
+      ]
+    }
+  ],
+  "actual_ground_at_original_base_m": -0.024000167846679688,
+  "actual_highest_distal_tip_m": -0.15987956523895264,
+  "actual_native_png_sha256": "3914d97380e84e87f7b43ad2ecd263c7de01a5ef854747b8a39d59c96d31bc76",
+  "actual_native_rgb_sha256": "17671d77b31b5fb0ea664235cb39bce33253629296f7678a068f31ff2199fce0",
+  "actual_optical_exposure_sha256": "29f6457f3fc6b017af58c9d0db550722ee5b44a68db4999491df0aab4d0d4242",
+  "actual_root_rows": [
+    {
+      "actual_continuous_triangle_samples": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.053507224700968664,
+          "0.0": 0.05017209246683704,
+          "0.003": 0.04349433038008048,
+          "0.01": 0.03348543272253083
+        },
+        "actual_highest_above_grade_m": 0.032090188935399055,
+        "samples": 72408
+      },
+      "actual_segment_triangle_sample_statistics": {
+        "0": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.053507224700968664,
+            "0.0": 0.05017209246683704,
+            "0.003": 0.04349433038008048,
+            "0.01": 0.03348543272253083
+          },
+          "actual_highest_above_grade_m": 0.032090188935399055,
+          "samples": 5040
+        },
+        "1": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.003554780036211014,
+          "samples": 3808
+        },
+        "10": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.06694519892334938,
+          "samples": 3808
+        },
+        "11": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.07566934823989868,
+          "samples": 3808
+        },
+        "12": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.08700117468833923,
+          "samples": 3808
+        },
+        "13": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.09899391233921051,
+          "samples": 4284
+        },
+        "14": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.1141049936413765,
+          "samples": 4284
+        },
+        "15": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.1326349377632141,
+          "samples": 4284
+        },
+        "16": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.15204644203186035,
+          "samples": 4284
+        },
+        "17": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.16891993582248688,
+          "samples": 4284
+        },
+        "18": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.18310821056365967,
+          "samples": 252
+        },
+        "2": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.00406305119395256,
+          "samples": 3808
+        },
+        "3": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.016519837081432343,
+          "samples": 3808
+        },
+        "4": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.022056180983781815,
+          "samples": 3808
+        },
+        "5": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.026807479560375214,
+          "samples": 3808
+        },
+        "6": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.03356568515300751,
+          "samples": 3808
+        },
+        "7": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.03995676711201668,
+          "samples": 3808
+        },
+        "8": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.04894786328077316,
+          "samples": 3808
+        },
+        "9": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.05687428265810013,
+          "samples": 3808
+        }
+      },
+      "actual_vertex_surface_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.002211000807007235,
+          "0.0": 0.002211000807007235,
+          "0.003": 0.002211000807007235,
+          "0.01": 0.002211000807007235
+        },
+        "actual_highest_above_grade_m": 0.032090188935399055,
+        "samples": 266
+      },
+      "identity": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "kind": "MESH",
+        "object": "Wood seamless proximal support 0032",
+        "original_native_axis": 32,
+        "replacement_support_id": 32,
+        "source_parent": "Alive axis 0032 \u00b7 root"
+      },
+      "ring_rows": [
+        {
+          "actual_crest_above_grade_m": 0.032090188935399055,
+          "actual_max_section_radius_m": 0.002113730066351356,
+          "actual_mean_section_radius_m": 0.001791944170947245,
+          "center": {
+            "actual_height_above_terrain_m": 0.0306732258759439,
+            "actual_radius_from_original_base_m": 9.759288445774585e-05,
+            "world_m": [
+              -3.4105690360775043e-07,
+              9.759228851180524e-05,
+              0.006673058029264212
+            ]
+          },
+          "ring": 0
+        },
+        {
+          "actual_crest_above_grade_m": -0.003554780036211014,
+          "actual_max_section_radius_m": 0.0019758255731943146,
+          "actual_mean_section_radius_m": 0.0016696553489902247,
+          "center": {
+            "actual_height_above_terrain_m": -0.004876160994172096,
+            "actual_radius_from_original_base_m": 0.05678254475322819,
+            "world_m": [
+              0.056609854102134705,
+              -0.00442513357847929,
+              -0.0277953390032053
+            ]
+          },
+          "ring": 1
+        },
+        {
+          "actual_crest_above_grade_m": -0.00406305119395256,
+          "actual_max_section_radius_m": 0.0018687170435638051,
+          "actual_mean_section_radius_m": 0.0015739848271523842,
+          "center": {
+            "actual_height_above_terrain_m": -0.00530599057674408,
+            "actual_radius_from_original_base_m": 0.11354847057281674,
+            "world_m": [
+              0.1132807582616806,
+              -0.007792623247951269,
+              -0.02712605893611908
+            ]
+          },
+          "ring": 2
+        },
+        {
+          "actual_crest_above_grade_m": -0.016519837081432343,
+          "actual_max_section_radius_m": 0.0018270083419312589,
+          "actual_mean_section_radius_m": 0.0015341713779250205,
+          "center": {
+            "actual_height_above_terrain_m": -0.01773311197757721,
+            "actual_radius_from_original_base_m": 0.1703284635146312,
+            "world_m": [
+              0.1702020764350891,
+              -0.0065603856928646564,
+              -0.03508712351322174
+            ]
+          },
+          "ring": 3
+        },
+        {
+          "actual_crest_above_grade_m": -0.022056180983781815,
+          "actual_max_section_radius_m": 0.0017935526153547304,
+          "actual_mean_section_radius_m": 0.001503581314752541,
+          "center": {
+            "actual_height_above_terrain_m": -0.023249730467796326,
+            "actual_radius_from_original_base_m": 0.227143556285485,
+            "world_m": [
+              0.22708657383918762,
+              -0.0050875479355454445,
+              -0.035810574889183044
+            ]
+          },
+          "ring": 4
+        },
+        {
+          "actual_crest_above_grade_m": -0.026807479560375214,
+          "actual_max_section_radius_m": 0.0015588802501436988,
+          "actual_mean_section_radius_m": 0.001303194942149193,
+          "center": {
+            "actual_height_above_terrain_m": -0.027843289077281952,
+            "actual_radius_from_original_base_m": 0.28393489423568397,
+            "world_m": [
+              0.2839162349700928,
+              -0.0032551013864576817,
+              -0.03474312275648117
+            ]
+          },
+          "ring": 5
+        },
+        {
+          "actual_crest_above_grade_m": -0.03356568515300751,
+          "actual_max_section_radius_m": 0.0012684756873702341,
+          "actual_mean_section_radius_m": 0.0010566557940861136,
+          "center": {
+            "actual_height_above_terrain_m": -0.034406401216983795,
+            "actual_radius_from_original_base_m": 0.34072903123796094,
+            "world_m": [
+              0.340707391500473,
+              -0.0038400657940655947,
+              -0.035375334322452545
+            ]
+          },
+          "ring": 6
+        },
+        {
+          "actual_crest_above_grade_m": -0.03995676711201668,
+          "actual_max_section_radius_m": 0.0011156878870938307,
+          "actual_mean_section_radius_m": 0.0009270791410902655,
+          "center": {
+            "actual_height_above_terrain_m": -0.04069463908672333,
+            "actual_radius_from_original_base_m": 0.39751863726122466,
+            "world_m": [
+              0.3974727988243103,
+              -0.006036651786416769,
+              -0.03724329173564911
+            ]
+          },
+          "ring": 7
+        },
+        {
+          "actual_crest_above_grade_m": -0.04894786328077316,
+          "actual_max_section_radius_m": 0.0009908370234029402,
+          "actual_mean_section_radius_m": 0.0008211059367738164,
+          "center": {
+            "actual_height_above_terrain_m": -0.04960137978196144,
+            "actual_radius_from_original_base_m": 0.4542663682927472,
+            "world_m": [
+              0.4540722966194153,
+              -0.013277153484523296,
+              -0.042411867529153824
+            ]
+          },
+          "ring": 8
+        },
+        {
+          "actual_crest_above_grade_m": -0.05687428265810013,
+          "actual_max_section_radius_m": 0.0008723749550793495,
+          "actual_mean_section_radius_m": 0.0007215807566455173,
+          "center": {
+            "actual_height_above_terrain_m": -0.05745435878634453,
+            "actual_radius_from_original_base_m": 0.5110945347937548,
+            "world_m": [
+              0.5106303095817566,
+              -0.021778669208288193,
+              -0.04864741489291191
+            ]
+          },
+          "ring": 9
+        },
+        {
+          "actual_crest_above_grade_m": -0.06694519892334938,
+          "actual_max_section_radius_m": 0.0007605565699528065,
+          "actual_mean_section_radius_m": 0.0006281613384918626,
+          "center": {
+            "actual_height_above_terrain_m": -0.06745873019099236,
+            "actual_radius_from_original_base_m": 0.5678004904068401,
+            "world_m": [
+              0.5666618347167969,
+              -0.03594109043478966,
+              -0.057998042553663254
+            ]
+          },
+          "ring": 10
+        },
+        {
+          "actual_crest_above_grade_m": -0.07566934823989868,
+          "actual_max_section_radius_m": 0.000655742667358545,
+          "actual_mean_section_radius_m": 0.0005412378779936035,
+          "center": {
+            "actual_height_above_terrain_m": -0.07611092180013657,
+            "actual_radius_from_original_base_m": 0.6246328427201696,
+            "world_m": [
+              0.6225714087486267,
+              -0.05070531740784645,
+              -0.06806310266256332
+            ]
+          },
+          "ring": 11
+        },
+        {
+          "actual_crest_above_grade_m": -0.08700117468833923,
+          "actual_max_section_radius_m": 0.0005583515853326013,
+          "actual_mean_section_radius_m": 0.0004602226185326438,
+          "center": {
+            "actual_height_above_terrain_m": -0.08738093823194504,
+            "actual_radius_from_original_base_m": 0.6813821061215968,
+            "world_m": [
+              0.6779928803443909,
+              -0.06787656992673874,
+              -0.08008676022291183
+            ]
+          },
+          "ring": 12
+        },
+        {
+          "actual_crest_above_grade_m": -0.09899391233921051,
+          "actual_max_section_radius_m": 0.0004689471066941145,
+          "actual_mean_section_radius_m": 0.0003872041499842455,
+          "center": {
+            "actual_height_above_terrain_m": -0.09931109845638275,
+            "actual_radius_from_original_base_m": 0.7382020738617,
+            "world_m": [
+              0.7332733273506165,
+              -0.08516178280115128,
+              -0.09394977986812592
+            ]
+          },
+          "ring": 13
+        },
+        {
+          "actual_crest_above_grade_m": -0.1141049936413765,
+          "actual_max_section_radius_m": 0.0003876779757128869,
+          "actual_mean_section_radius_m": 0.00031979487717521715,
+          "center": {
+            "actual_height_above_terrain_m": -0.11436717212200165,
+            "actual_radius_from_original_base_m": 0.7949935590484684,
+            "world_m": [
+              0.7883427739143372,
+              -0.10261788219213486,
+              -0.11042658984661102
+            ]
+          },
+          "ring": 14
+        },
+        {
+          "actual_crest_above_grade_m": -0.1326349377632141,
+          "actual_max_section_radius_m": 0.0003154144442875561,
+          "actual_mean_section_radius_m": 0.00026157007352560914,
+          "center": {
+            "actual_height_above_terrain_m": -0.13284379243850708,
+            "actual_radius_from_original_base_m": 0.8517888801905238,
+            "world_m": [
+              0.8433300852775574,
+              -0.11974415928125381,
+              -0.1302669644355774
+            ]
+          },
+          "ring": 15
+        },
+        {
+          "actual_crest_above_grade_m": -0.15204644203186035,
+          "actual_max_section_radius_m": 0.00025387764949899946,
+          "actual_mean_section_radius_m": 0.00021047292277743564,
+          "center": {
+            "actual_height_above_terrain_m": -0.15221738815307617,
+            "actual_radius_from_original_base_m": 0.9085975670986622,
+            "world_m": [
+              0.8982628583908081,
+              -0.13665056228637695,
+              -0.15242433547973633
+            ]
+          },
+          "ring": 16
+        },
+        {
+          "actual_crest_above_grade_m": -0.16891993582248688,
+          "actual_max_section_radius_m": 0.00020632857050989647,
+          "actual_mean_section_radius_m": 0.00017011462999156666,
+          "center": {
+            "actual_height_above_terrain_m": -0.16905851662158966,
+            "actual_radius_from_original_base_m": 0.9653642101052905,
+            "world_m": [
+              0.9528827667236328,
+              -0.15473361313343048,
+              -0.17126770317554474
+            ]
+          },
+          "ring": 17
+        },
+        {
+          "actual_crest_above_grade_m": -0.18310821056365967,
+          "actual_max_section_radius_m": 0.00018205527457809312,
+          "actual_mean_section_radius_m": 0.00015006091675221994,
+          "center": {
+            "actual_height_above_terrain_m": -0.18323202431201935,
+            "actual_radius_from_original_base_m": 1.022189409478414,
+            "world_m": [
+              1.0074243545532227,
+              -0.17311082780361176,
+              -0.1894504576921463
+            ]
+          },
+          "ring": 18
+        }
+      ]
+    },
+    {
+      "actual_continuous_triangle_samples": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.04616301515976998,
+          "0.0": 0.04616301515976998,
+          "0.003": 0.03959709974605178,
+          "0.01": 0.02975325436002448
+        },
+        "actual_highest_above_grade_m": 0.03206205926835537,
+        "samples": 48328
+      },
+      "actual_segment_triangle_sample_statistics": {
+        "0": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.04616301515976998,
+            "0.0": 0.04616301515976998,
+            "0.003": 0.03959709974605178,
+            "0.01": 0.02975325436002448
+          },
+          "actual_highest_above_grade_m": 0.03206205926835537,
+          "samples": 4536
+        },
+        "1": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.0044500622898340225,
+          "samples": 3360
+        },
+        "10": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.11717665940523148,
+          "samples": 4284
+        },
+        "11": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.14165033400058746,
+          "samples": 4284
+        },
+        "12": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.16673091053962708,
+          "samples": 4284
+        },
+        "13": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.18829384446144104,
+          "samples": 252
+        },
+        "2": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.0204940065741539,
+          "samples": 3360
+        },
+        "3": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.028589636087417603,
+          "samples": 3360
+        },
+        "4": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.03620890527963638,
+          "samples": 3360
+        },
+        "5": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.044830381870269775,
+          "samples": 3360
+        },
+        "6": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.054882824420928955,
+          "samples": 3360
+        },
+        "7": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.06716196238994598,
+          "samples": 3360
+        },
+        "8": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.08075375854969025,
+          "samples": 3360
+        },
+        "9": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.09655725210905075,
+          "samples": 3808
+        }
+      },
+      "actual_vertex_surface_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.002144992828803108,
+          "0.0": 0.002144992828803108,
+          "0.003": 0.002144992828803108,
+          "0.01": 0.002144992828803108
+        },
+        "actual_highest_above_grade_m": 0.03206205926835537,
+        "samples": 196
+      },
+      "identity": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "kind": "MESH",
+        "object": "Wood seamless proximal support 0033",
+        "original_native_axis": 33,
+        "replacement_support_id": 33,
+        "source_parent": "Alive axis 0033 \u00b7 root"
+      },
+      "ring_rows": [
+        {
+          "actual_crest_above_grade_m": 0.03206205926835537,
+          "actual_max_section_radius_m": 0.002080074737045051,
+          "actual_mean_section_radius_m": 0.0017454051009407224,
+          "center": {
+            "actual_height_above_terrain_m": 0.030673226341605186,
+            "actual_radius_from_original_base_m": 9.759284815982796e-05,
+            "world_m": [
+              -3.410802662529022e-07,
+              9.759225213201717e-05,
+              0.006673058494925499
+            ]
+          },
+          "ring": 0
+        },
+        {
+          "actual_crest_above_grade_m": -0.0044500622898340225,
+          "actual_max_section_radius_m": 0.0018812107182703767,
+          "actual_mean_section_radius_m": 0.0015724428248952307,
+          "center": {
+            "actual_height_above_terrain_m": -0.005697796121239662,
+            "actual_radius_from_original_base_m": 0.052615650850269174,
+            "world_m": [
+              0.034126900136470795,
+              0.04004698991775513,
+              -0.02859503962099552
+            ]
+          },
+          "ring": 1
+        },
+        {
+          "actual_crest_above_grade_m": -0.0204940065741539,
+          "actual_max_section_radius_m": 0.0016967531855419662,
+          "actual_mean_section_radius_m": 0.0014131902452633436,
+          "center": {
+            "actual_height_above_terrain_m": -0.021618716418743134,
+            "actual_radius_from_original_base_m": 0.10512805543450861,
+            "world_m": [
+              0.0710408091545105,
+              0.07749265432357788,
+              -0.04332482069730759
+            ]
+          },
+          "ring": 2
+        },
+        {
+          "actual_crest_above_grade_m": -0.028589636087417603,
+          "actual_max_section_radius_m": 0.0015499141398712813,
+          "actual_mean_section_radius_m": 0.001285669984379609,
+          "center": {
+            "actual_height_above_terrain_m": -0.029620077461004257,
+            "actual_radius_from_original_base_m": 0.1576440360825734,
+            "world_m": [
+              0.11074286699295044,
+              0.1121947392821312,
+              -0.05004635080695152
+            ]
+          },
+          "ring": 3
+        },
+        {
+          "actual_crest_above_grade_m": -0.03620890527963638,
+          "actual_max_section_radius_m": 0.001446125676279339,
+          "actual_mean_section_radius_m": 0.0011959531147731752,
+          "center": {
+            "actual_height_above_terrain_m": -0.037166181951761246,
+            "actual_radius_from_original_base_m": 0.2102233365587575,
+            "world_m": [
+              0.15303176641464233,
+              0.14413580298423767,
+              -0.05444008484482765
+            ]
+          },
+          "ring": 4
+        },
+        {
+          "actual_crest_above_grade_m": -0.044830381870269775,
+          "actual_max_section_radius_m": 0.0012437766877446503,
+          "actual_mean_section_radius_m": 0.0010257491704693,
+          "center": {
+            "actual_height_above_terrain_m": -0.045653361827135086,
+            "actual_radius_from_original_base_m": 0.26275748136217897,
+            "world_m": [
+              0.19708721339702606,
+              0.1737760752439499,
+              -0.059152621775865555
+            ]
+          },
+          "ring": 5
+        },
+        {
+          "actual_crest_above_grade_m": -0.054882824420928955,
+          "actual_max_section_radius_m": 0.0009508055822534955,
+          "actual_mean_section_radius_m": 0.0007820679434871311,
+          "center": {
+            "actual_height_above_terrain_m": -0.055509231984615326,
+            "actual_radius_from_original_base_m": 0.31531246808409535,
+            "world_m": [
+              0.2401372790336609,
+              0.20434294641017914,
+              -0.06529917567968369
+            ]
+          },
+          "ring": 6
+        },
+        {
+          "actual_crest_above_grade_m": -0.06716196238994598,
+          "actual_max_section_radius_m": 0.0007809052332239544,
+          "actual_mean_section_radius_m": 0.0006409387546983329,
+          "center": {
+            "actual_height_above_terrain_m": -0.06767376512289047,
+            "actual_radius_from_original_base_m": 0.3678639099758169,
+            "world_m": [
+              0.28062692284584045,
+              0.23784950375556946,
+              -0.07353218644857407
+            ]
+          },
+          "ring": 7
+        },
+        {
+          "actual_crest_above_grade_m": -0.08075375854969025,
+          "actual_max_section_radius_m": 0.0006374289370529334,
+          "actual_mean_section_radius_m": 0.0005227779650239352,
+          "center": {
+            "actual_height_above_terrain_m": -0.08117400109767914,
+            "actual_radius_from_original_base_m": 0.4203727390559029,
+            "world_m": [
+              0.3173709809780121,
+              0.27566084265708923,
+              -0.0841899961233139
+            ]
+          },
+          "ring": 8
+        },
+        {
+          "actual_crest_above_grade_m": -0.09655725210905075,
+          "actual_max_section_radius_m": 0.0005082266366094535,
+          "actual_mean_section_radius_m": 0.00041646620817876865,
+          "center": {
+            "actual_height_above_terrain_m": -0.09689299017190933,
+            "actual_radius_from_original_base_m": 0.47293859582132913,
+            "world_m": [
+              0.3483690619468689,
+              0.31985920667648315,
+              -0.0976816788315773
+            ]
+          },
+          "ring": 9
+        },
+        {
+          "actual_crest_above_grade_m": -0.11717665940523148,
+          "actual_max_section_radius_m": 0.0003942505502235971,
+          "actual_mean_section_radius_m": 0.0003239247213700826,
+          "center": {
+            "actual_height_above_terrain_m": -0.11743674427270889,
+            "actual_radius_from_original_base_m": 0.5253550715079264,
+            "world_m": [
+              0.37226855754852295,
+              0.37069404125213623,
+              -0.1163707748055458
+            ]
+          },
+          "ring": 10
+        },
+        {
+          "actual_crest_above_grade_m": -0.14165033400058746,
+          "actual_max_section_radius_m": 0.00029695109400199873,
+          "actual_mean_section_radius_m": 0.0002457295966492979,
+          "center": {
+            "actual_height_above_terrain_m": -0.1418454498052597,
+            "actual_radius_from_original_base_m": 0.5778254292368715,
+            "world_m": [
+              0.3919389545917511,
+              0.424577534198761,
+              -0.1397697776556015
+            ]
+          },
+          "ring": 11
+        },
+        {
+          "actual_crest_above_grade_m": -0.16673091053962708,
+          "actual_max_section_radius_m": 0.00022159295111525082,
+          "actual_mean_section_radius_m": 0.00018210881252783744,
+          "center": {
+            "actual_height_above_terrain_m": -0.16687974333763123,
+            "actual_radius_from_original_base_m": 0.630475333483039,
+            "world_m": [
+              0.4090750813484192,
+              0.4797465205192566,
+              -0.16420063376426697
+            ]
+          },
+          "ring": 12
+        },
+        {
+          "actual_crest_above_grade_m": -0.18829384446144104,
+          "actual_max_section_radius_m": 0.00018209540168017915,
+          "actual_mean_section_radius_m": 0.0001497958646987499,
+          "center": {
+            "actual_height_above_terrain_m": -0.1884167343378067,
+            "actual_radius_from_original_base_m": 0.6831365106075559,
+            "world_m": [
+              0.42564913630485535,
+              0.5343204140663147,
+              -0.18464376032352448
+            ]
+          },
+          "ring": 13
+        }
+      ]
+    },
+    {
+      "actual_continuous_triangle_samples": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.05399118635657033,
+          "0.0": 0.05063909144102975,
+          "0.003": 0.04391542887145804,
+          "0.01": 0.033840725421227895
+        },
+        "actual_highest_above_grade_m": 0.03242872562259436,
+        "samples": 70504
+      },
+      "actual_segment_triangle_sample_statistics": {
+        "0": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.05399118635657033,
+            "0.0": 0.05063909144102975,
+            "0.003": 0.04391542887145804,
+            "0.01": 0.033840725421227895
+          },
+          "actual_highest_above_grade_m": 0.03242872562259436,
+          "samples": 5040
+        },
+        "1": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.003607276827096939,
+          "samples": 3808
+        },
+        "10": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.06724828481674194,
+          "samples": 3808
+        },
+        "11": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.0778687447309494,
+          "samples": 3808
+        },
+        "12": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.08915512263774872,
+          "samples": 3808
+        },
+        "13": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.10260587185621262,
+          "samples": 3808
+        },
+        "14": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.11805997788906097,
+          "samples": 3808
+        },
+        "15": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.1365884393453598,
+          "samples": 3808
+        },
+        "16": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.15657535195350647,
+          "samples": 3808
+        },
+        "17": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.17388327419757843,
+          "samples": 4284
+        },
+        "18": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.18999655544757843,
+          "samples": 252
+        },
+        "2": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.0050831083208322525,
+          "samples": 3808
+        },
+        "3": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.018412623554468155,
+          "samples": 3808
+        },
+        "4": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.024809855967760086,
+          "samples": 3808
+        },
+        "5": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.030544906854629517,
+          "samples": 3808
+        },
+        "6": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.03707561641931534,
+          "samples": 3808
+        },
+        "7": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.04369998723268509,
+          "samples": 3808
+        },
+        "8": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.050679683685302734,
+          "samples": 3808
+        },
+        "9": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.05862801522016525,
+          "samples": 3808
+        }
+      },
+      "actual_vertex_surface_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.0026078403726225727,
+          "0.0": 0.0026078403726225727,
+          "0.003": 0.0026078403726225727,
+          "0.01": 0.0026078403726225727
+        },
+        "actual_highest_above_grade_m": 0.03242872562259436,
+        "samples": 266
+      },
+      "identity": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "kind": "MESH",
+        "object": "Wood seamless proximal support 0034",
+        "original_native_axis": 34,
+        "replacement_support_id": 34,
+        "source_parent": "Alive axis 0034 \u00b7 root"
+      },
+      "ring_rows": [
+        {
+          "actual_crest_above_grade_m": 0.03242872562259436,
+          "actual_max_section_radius_m": 0.002613240047202988,
+          "actual_mean_section_radius_m": 0.002174730573576619,
+          "center": {
+            "actual_height_above_terrain_m": 0.0306732258759439,
+            "actual_radius_from_original_base_m": 9.759282639029837e-05,
+            "world_m": [
+              -3.4109692137462844e-07,
+              9.759223030414432e-05,
+              0.006673058029264212
+            ]
+          },
+          "ring": 0
+        },
+        {
+          "actual_crest_above_grade_m": -0.003607276827096939,
+          "actual_max_section_radius_m": 0.0024579923095114486,
+          "actual_mean_section_radius_m": 0.002040841527277111,
+          "center": {
+            "actual_height_above_terrain_m": -0.005258176475763321,
+            "actual_radius_from_original_base_m": 0.05728762435708532,
+            "world_m": [
+              -0.004427114501595497,
+              0.0571163073182106,
+              -0.029329393059015274
+            ]
+          },
+          "ring": 1
+        },
+        {
+          "actual_crest_above_grade_m": -0.0050831083208322525,
+          "actual_max_section_radius_m": 0.0023456865923525967,
+          "actual_mean_section_radius_m": 0.0019440585386823247,
+          "center": {
+            "actual_height_above_terrain_m": -0.006649421527981758,
+            "actual_radius_from_original_base_m": 0.1144747394082027,
+            "world_m": [
+              -0.008169591426849365,
+              0.11418285220861435,
+              -0.03081648238003254
+            ]
+          },
+          "ring": 2
+        },
+        {
+          "actual_crest_above_grade_m": -0.018412623554468155,
+          "actual_max_section_radius_m": 0.0022854362941261974,
+          "actual_mean_section_radius_m": 0.0018901981172296032,
+          "center": {
+            "actual_height_above_terrain_m": -0.019935276359319687,
+            "actual_radius_from_original_base_m": 0.17166434528936134,
+            "world_m": [
+              -0.009167212061583996,
+              0.1714193969964981,
+              -0.04419245943427086
+            ]
+          },
+          "ring": 3
+        },
+        {
+          "actual_crest_above_grade_m": -0.024809855967760086,
+          "actual_max_section_radius_m": 0.0021924386693463276,
+          "actual_mean_section_radius_m": 0.0018090428894958226,
+          "center": {
+            "actual_height_above_terrain_m": -0.026270609349012375,
+            "actual_radius_from_original_base_m": 0.22886355281339296,
+            "world_m": [
+              -0.009604333899915218,
+              0.2286619395017624,
+              -0.05050395056605339
+            ]
+          },
+          "ring": 4
+        },
+        {
+          "actual_crest_above_grade_m": -0.030544906854629517,
+          "actual_max_section_radius_m": 0.0019092749257970559,
+          "actual_mean_section_radius_m": 0.0015725954347177791,
+          "center": {
+            "actual_height_above_terrain_m": -0.03180426359176636,
+            "actual_radius_from_original_base_m": 0.28605990309307355,
+            "world_m": [
+              -0.009200189262628555,
+              0.2859119176864624,
+              -0.05632275342941284
+            ]
+          },
+          "ring": 5
+        },
+        {
+          "actual_crest_above_grade_m": -0.03707573935389519,
+          "actual_max_section_radius_m": 0.0015574933898590082,
+          "actual_mean_section_radius_m": 0.0012808201472895406,
+          "center": {
+            "actual_height_above_terrain_m": -0.038101740181446075,
+            "actual_radius_from_original_base_m": 0.34326086292895597,
+            "world_m": [
+              -0.010139774531126022,
+              0.3431110680103302,
+              -0.06272179633378983
+            ]
+          },
+          "ring": 6
+        },
+        {
+          "actual_crest_above_grade_m": -0.04369998723268509,
+          "actual_max_section_radius_m": 0.0013477729123396941,
+          "actual_mean_section_radius_m": 0.0011067791143269568,
+          "center": {
+            "actual_height_above_terrain_m": -0.04459196329116821,
+            "actual_radius_from_original_base_m": 0.4004554551086731,
+            "world_m": [
+              -0.011975175701081753,
+              0.4002763628959656,
+              -0.06962209939956665
+            ]
+          },
+          "ring": 7
+        },
+        {
+          "actual_crest_above_grade_m": -0.050679683685302734,
+          "actual_max_section_radius_m": 0.0011909270456695055,
+          "actual_mean_section_radius_m": 0.0009768432026796936,
+          "center": {
+            "actual_height_above_terrain_m": -0.05147013068199158,
+            "actual_radius_from_original_base_m": 0.4576274617465521,
+            "world_m": [
+              -0.01823445037007332,
+              0.4572640359401703,
+              -0.07717737555503845
+            ]
+          },
+          "ring": 8
+        },
+        {
+          "actual_crest_above_grade_m": -0.05862801522016525,
+          "actual_max_section_radius_m": 0.0010433217759140106,
+          "actual_mean_section_radius_m": 0.0008549604261005058,
+          "center": {
+            "actual_height_above_terrain_m": -0.05931755155324936,
+            "actual_radius_from_original_base_m": 0.5148441458939144,
+            "world_m": [
+              -0.025599678978323936,
+              0.5142073035240173,
+              -0.08516594022512436
+            ]
+          },
+          "ring": 9
+        },
+        {
+          "actual_crest_above_grade_m": -0.06724828481674194,
+          "actual_max_section_radius_m": 0.000904084525275511,
+          "actual_mean_section_radius_m": 0.0007403393485445376,
+          "center": {
+            "actual_height_above_terrain_m": -0.06785096228122711,
+            "actual_radius_from_original_base_m": 0.5719675523997778,
+            "world_m": [
+              -0.03943091630935669,
+              0.5706067681312561,
+              -0.09415806829929352
+            ]
+          },
+          "ring": 10
+        },
+        {
+          "actual_crest_above_grade_m": -0.0778687447309494,
+          "actual_max_section_radius_m": 0.0007736662520751952,
+          "actual_mean_section_radius_m": 0.0006332395175698142,
+          "center": {
+            "actual_height_above_terrain_m": -0.07838724553585052,
+            "actual_radius_from_original_base_m": 0.6291940793083355,
+            "world_m": [
+              -0.05406370013952255,
+              0.6268670558929443,
+              -0.10352848470211029
+            ]
+          },
+          "ring": 11
+        },
+        {
+          "actual_crest_above_grade_m": -0.08915512263774872,
+          "actual_max_section_radius_m": 0.0006525789381903971,
+          "actual_mean_section_radius_m": 0.0005339487061296896,
+          "center": {
+            "actual_height_above_terrain_m": -0.08959484100341797,
+            "actual_radius_from_original_base_m": 0.6863473958185845,
+            "world_m": [
+              -0.07190266251564026,
+              0.6825706958770752,
+              -0.11340999603271484
+            ]
+          },
+          "ring": 12
+        },
+        {
+          "actual_crest_above_grade_m": -0.10260587185621262,
+          "actual_max_section_radius_m": 0.0005412496554538195,
+          "actual_mean_section_radius_m": 0.0004432686740304201,
+          "center": {
+            "actual_height_above_terrain_m": -0.10297295451164246,
+            "actual_radius_from_original_base_m": 0.7435862343938404,
+            "world_m": [
+              -0.0892268717288971,
+              0.7382134199142456,
+              -0.12449309229850769
+            ]
+          },
+          "ring": 13
+        },
+        {
+          "actual_crest_above_grade_m": -0.11805997788906097,
+          "actual_max_section_radius_m": 0.00044017279982106475,
+          "actual_mean_section_radius_m": 0.0003605046976203063,
+          "center": {
+            "actual_height_above_terrain_m": -0.11835923790931702,
+            "actual_radius_from_original_base_m": 0.8007821611640955,
+            "world_m": [
+              -0.10577892512083054,
+              0.7937650084495544,
+              -0.137216717004776
+            ]
+          },
+          "ring": 14
+        },
+        {
+          "actual_crest_above_grade_m": -0.1365884393453598,
+          "actual_max_section_radius_m": 0.0003501147102688211,
+          "actual_mean_section_radius_m": 0.00028791832178056684,
+          "center": {
+            "actual_height_above_terrain_m": -0.1368262767791748,
+            "actual_radius_from_original_base_m": 0.8580057286889171,
+            "world_m": [
+              -0.11789068579673767,
+              0.8498679995536804,
+              -0.15303301811218262
+            ]
+          },
+          "ring": 15
+        },
+        {
+          "actual_crest_above_grade_m": -0.15657535195350647,
+          "actual_max_section_radius_m": 0.0002733187319560699,
+          "actual_mean_section_radius_m": 0.0002249255447425941,
+          "center": {
+            "actual_height_above_terrain_m": -0.15675978362560272,
+            "actual_radius_from_original_base_m": 0.9151988905656646,
+            "world_m": [
+              -0.12704221904277802,
+              0.9063383936882019,
+              -0.1709943264722824
+            ]
+          },
+          "ring": 16
+        },
+        {
+          "actual_crest_above_grade_m": -0.17388327419757843,
+          "actual_max_section_radius_m": 0.0002134330188044836,
+          "actual_mean_section_radius_m": 0.00017539446155193095,
+          "center": {
+            "actual_height_above_terrain_m": -0.17403216660022736,
+            "actual_radius_from_original_base_m": 0.9723512382002055,
+            "world_m": [
+              -0.12684068083763123,
+              0.9640427231788635,
+              -0.18659444153308868
+            ]
+          },
+          "ring": 17
+        },
+        {
+          "actual_crest_above_grade_m": -0.18999655544757843,
+          "actual_max_section_radius_m": 0.0001817910794334083,
+          "actual_mean_section_radius_m": 0.00014954705432721835,
+          "center": {
+            "actual_height_above_terrain_m": -0.19012276828289032,
+            "actual_radius_from_original_base_m": 1.0295861624640643,
+            "world_m": [
+              -0.12430082261562347,
+              1.0220552682876587,
+              -0.201791450381279
+            ]
+          },
+          "ring": 18
+        }
+      ]
+    },
+    {
+      "actual_continuous_triangle_samples": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.044234106893328504,
+          "0.0": 0.044231313836648765,
+          "0.003": 0.03794690989988739,
+          "0.01": 0.028526909610229204
+        },
+        "actual_highest_above_grade_m": 0.03271025139838457,
+        "samples": 58790
+      },
+      "actual_segment_triangle_sample_statistics": {
+        "0": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.044234106893328504,
+            "0.0": 0.044231313836648765,
+            "0.003": 0.03794690989988739,
+            "0.01": 0.028526909610229204
+          },
+          "actual_highest_above_grade_m": 0.03271025139838457,
+          "samples": 4536
+        },
+        "1": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.004280798137187958,
+          "samples": 2940
+        },
+        "10": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.07043115794658661,
+          "samples": 3360
+        },
+        "11": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.08253580331802368,
+          "samples": 3360
+        },
+        "12": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.09922941029071808,
+          "samples": 3808
+        },
+        "13": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.11669261753559113,
+          "samples": 4788
+        },
+        "14": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.1377573013305664,
+          "samples": 5016
+        },
+        "15": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.15799401700496674,
+          "samples": 5320
+        },
+        "16": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.1747332513332367,
+          "samples": 252
+        },
+        "2": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.006059534847736359,
+          "samples": 2940
+        },
+        "3": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.01429828256368637,
+          "samples": 3150
+        },
+        "4": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.021051205694675446,
+          "samples": 3360
+        },
+        "5": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.02828114479780197,
+          "samples": 3360
+        },
+        "6": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.035507507622241974,
+          "samples": 3360
+        },
+        "7": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.04256092756986618,
+          "samples": 3360
+        },
+        "8": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.05075755715370178,
+          "samples": 2940
+        },
+        "9": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.05974259227514267,
+          "samples": 2940
+        }
+      },
+      "actual_vertex_surface_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.0028987091825254372,
+          "0.0": 0.0028987091825254372,
+          "0.003": 0.0028987091825254372,
+          "0.01": 0.0028987091825254372
+        },
+        "actual_highest_above_grade_m": 0.03271025139838457,
+        "samples": 238
+      },
+      "identity": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "kind": "MESH",
+        "object": "Wood seamless proximal support 0035",
+        "original_native_axis": 35,
+        "replacement_support_id": 35,
+        "source_parent": "Alive axis 0035 \u00b7 root"
+      },
+      "ring_rows": [
+        {
+          "actual_crest_above_grade_m": 0.03271025139838457,
+          "actual_max_section_radius_m": 0.0029904870999372013,
+          "actual_mean_section_radius_m": 0.0024788129436461577,
+          "center": {
+            "actual_height_above_terrain_m": 0.030673225410282612,
+            "actual_radius_from_original_base_m": 9.759285531952847e-05,
+            "world_m": [
+              -3.4104701285286865e-07,
+              9.759225940797478e-05,
+              0.006673057563602924
+            ]
+          },
+          "ring": 0
+        },
+        {
+          "actual_crest_above_grade_m": -0.004280798137187958,
+          "actual_max_section_radius_m": 0.002782000375830621,
+          "actual_mean_section_radius_m": 0.0023015535845162904,
+          "center": {
+            "actual_height_above_terrain_m": -0.006174897775053978,
+            "actual_radius_from_original_base_m": 0.05043650548401695,
+            "world_m": [
+              -0.04755600914359093,
+              0.016800805926322937,
+              -0.031079625710844994
+            ]
+          },
+          "ring": 1
+        },
+        {
+          "actual_crest_above_grade_m": -0.006059534847736359,
+          "actual_max_section_radius_m": 0.0025991276239634717,
+          "actual_mean_section_radius_m": 0.00215111786865946,
+          "center": {
+            "actual_height_above_terrain_m": -0.007827956229448318,
+            "actual_radius_from_original_base_m": 0.10080916948112971,
+            "world_m": [
+              -0.09575577825307846,
+              0.03151697292923927,
+              -0.0337655134499073
+            ]
+          },
+          "ring": 2
+        },
+        {
+          "actual_crest_above_grade_m": -0.01429828256368637,
+          "actual_max_section_radius_m": 0.0024462906795151298,
+          "actual_mean_section_radius_m": 0.002021326003315535,
+          "center": {
+            "actual_height_above_terrain_m": -0.01596791297197342,
+            "actual_radius_from_original_base_m": 0.15123297478268485,
+            "world_m": [
+              -0.1449185311794281,
+              0.04324386641383171,
+              -0.045045919716358185
+            ]
+          },
+          "ring": 3
+        },
+        {
+          "actual_crest_above_grade_m": -0.021051205694675446,
+          "actual_max_section_radius_m": 0.0022893579483085082,
+          "actual_mean_section_radius_m": 0.0018912475826036192,
+          "center": {
+            "actual_height_above_terrain_m": -0.02261625975370407,
+            "actual_radius_from_original_base_m": 0.20156020734441002,
+            "world_m": [
+              -0.19528843462467194,
+              0.049889322370290756,
+              -0.05609499663114548
+            ]
+          },
+          "ring": 4
+        },
+        {
+          "actual_crest_above_grade_m": -0.02828114479780197,
+          "actual_max_section_radius_m": 0.0020539929730163417,
+          "actual_mean_section_radius_m": 0.0016950138480649906,
+          "center": {
+            "actual_height_above_terrain_m": -0.029687315225601196,
+            "actual_radius_from_original_base_m": 0.2519914764777718,
+            "world_m": [
+              -0.2461206465959549,
+              0.054077088832855225,
+              -0.06796064972877502
+            ]
+          },
+          "ring": 5
+        },
+        {
+          "actual_crest_above_grade_m": -0.035507507622241974,
+          "actual_max_section_radius_m": 0.0016930897756209106,
+          "actual_mean_section_radius_m": 0.0013957874047609779,
+          "center": {
+            "actual_height_above_terrain_m": -0.03666695952415466,
+            "actual_radius_from_original_base_m": 0.3023685749259091,
+            "world_m": [
+              -0.2975950241088867,
+              0.053515948355197906,
+              -0.08029231429100037
+            ]
+          },
+          "ring": 6
+        },
+        {
+          "actual_crest_above_grade_m": -0.04256092756986618,
+          "actual_max_section_radius_m": 0.0013725292321192352,
+          "actual_mean_section_radius_m": 0.0011293857545792026,
+          "center": {
+            "actual_height_above_terrain_m": -0.04349728673696518,
+            "actual_radius_from_original_base_m": 0.35276769544585856,
+            "world_m": [
+              -0.3490035831928253,
+              0.051395971328020096,
+              -0.09215136617422104
+            ]
+          },
+          "ring": 7
+        },
+        {
+          "actual_crest_above_grade_m": -0.05075755715370178,
+          "actual_max_section_radius_m": 0.0011654963490014586,
+          "actual_mean_section_radius_m": 0.0009582985628850247,
+          "center": {
+            "actual_height_above_terrain_m": -0.05154871195554733,
+            "actual_radius_from_original_base_m": 0.4032634291737077,
+            "world_m": [
+              -0.4003680944442749,
+              0.04823673143982887,
+              -0.10381483286619186
+            ]
+          },
+          "ring": 8
+        },
+        {
+          "actual_crest_above_grade_m": -0.05974269658327103,
+          "actual_max_section_radius_m": 0.000987249299028496,
+          "actual_mean_section_radius_m": 0.0008113507946301682,
+          "center": {
+            "actual_height_above_terrain_m": -0.060402847826480865,
+            "actual_radius_from_original_base_m": 0.4536512657846965,
+            "world_m": [
+              -0.45103779435157776,
+              0.048624880611896515,
+              -0.11525390297174454
+            ]
+          },
+          "ring": 9
+        },
+        {
+          "actual_crest_above_grade_m": -0.07043115794658661,
+          "actual_max_section_radius_m": 0.0008222537223554283,
+          "actual_mean_section_radius_m": 0.0006755081710440724,
+          "center": {
+            "actual_height_above_terrain_m": -0.07098241150379181,
+            "actual_radius_from_original_base_m": 0.5040595135108608,
+            "world_m": [
+              -0.5012255907058716,
+              0.05337509140372276,
+              -0.12700648605823517
+            ]
+          },
+          "ring": 10
+        },
+        {
+          "actual_crest_above_grade_m": -0.08253580331802368,
+          "actual_max_section_radius_m": 0.0006705729787656963,
+          "actual_mean_section_radius_m": 0.00055110808431131,
+          "center": {
+            "actual_height_above_terrain_m": -0.08298742771148682,
+            "actual_radius_from_original_base_m": 0.5544744705140076,
+            "world_m": [
+              -0.5506904125213623,
+              0.0646684467792511,
+              -0.13902151584625244
+            ]
+          },
+          "ring": 11
+        },
+        {
+          "actual_crest_above_grade_m": -0.09922941029071808,
+          "actual_max_section_radius_m": 0.000533394644719088,
+          "actual_mean_section_radius_m": 0.00043897884963645003,
+          "center": {
+            "actual_height_above_terrain_m": -0.0995851457118988,
+            "actual_radius_from_original_base_m": 0.6046585492652281,
+            "world_m": [
+              -0.5980041027069092,
+              0.08945979177951813,
+              -0.15276536345481873
+            ]
+          },
+          "ring": 12
+        },
+        {
+          "actual_crest_above_grade_m": -0.11669261753559113,
+          "actual_max_section_radius_m": 0.0004108492703484071,
+          "actual_mean_section_radius_m": 0.00033914085690884145,
+          "center": {
+            "actual_height_above_terrain_m": -0.11696925759315491,
+            "actual_radius_from_original_base_m": 0.6550110970360821,
+            "world_m": [
+              -0.6436688303947449,
+              0.12136710435152054,
+              -0.16770091652870178
+            ]
+          },
+          "ring": 13
+        },
+        {
+          "actual_crest_above_grade_m": -0.1377573013305664,
+          "actual_max_section_radius_m": 0.00030635717969406523,
+          "actual_mean_section_radius_m": 0.00025330959590803587,
+          "center": {
+            "actual_height_above_terrain_m": -0.13796284794807434,
+            "actual_radius_from_original_base_m": 0.7052496139192906,
+            "world_m": [
+              -0.6848884224891663,
+              0.1682405024766922,
+              -0.18502381443977356
+            ]
+          },
+          "ring": 14
+        },
+        {
+          "actual_crest_above_grade_m": -0.15799401700496674,
+          "actual_max_section_radius_m": 0.0002246527547173681,
+          "actual_mean_section_radius_m": 0.00018548327732876587,
+          "center": {
+            "actual_height_above_terrain_m": -0.1581493467092514,
+            "actual_radius_from_original_base_m": 0.7551855840049234,
+            "world_m": [
+              -0.721199095249176,
+              0.22400252521038055,
+              -0.19893990457057953
+            ]
+          },
+          "ring": 15
+        },
+        {
+          "actual_crest_above_grade_m": -0.1747332513332367,
+          "actual_max_section_radius_m": 0.00018043362920787309,
+          "actual_mean_section_radius_m": 0.0001492720628257243,
+          "center": {
+            "actual_height_above_terrain_m": -0.17485813796520233,
+            "actual_radius_from_original_base_m": 0.806531347045609,
+            "world_m": [
+              -0.7542372941970825,
+              0.2856902480125427,
+              -0.21067528426647186
+            ]
+          },
+          "ring": 16
+        }
+      ]
+    },
+    {
+      "actual_continuous_triangle_samples": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.04764193967044979,
+          "0.0": 0.04763749226641351,
+          "0.003": 0.041310260320809165,
+          "0.01": 0.03181976250631441
+        },
+        "actual_highest_above_grade_m": 0.03275870718061924,
+        "samples": 55944
+      },
+      "actual_segment_triangle_sample_statistics": {
+        "0": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.04764193967044979,
+            "0.0": 0.04763749226641351,
+            "0.003": 0.041310260320809165,
+            "0.01": 0.03181976250631441
+          },
+          "actual_highest_above_grade_m": 0.03275870718061924,
+          "samples": 5040
+        },
+        "1": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.004000350832939148,
+          "samples": 3360
+        },
+        "10": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.0760982483625412,
+          "samples": 3808
+        },
+        "11": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.09099936485290527,
+          "samples": 3808
+        },
+        "12": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.10819320380687714,
+          "samples": 4284
+        },
+        "13": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.12800168991088867,
+          "samples": 3808
+        },
+        "14": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.14485767483711243,
+          "samples": 3808
+        },
+        "15": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.15987956523895264,
+          "samples": 252
+        },
+        "2": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.00498870387673378,
+          "samples": 3360
+        },
+        "3": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.011720750480890274,
+          "samples": 3360
+        },
+        "4": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.01859498769044876,
+          "samples": 3360
+        },
+        "5": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.026002615690231323,
+          "samples": 3360
+        },
+        "6": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.033719390630722046,
+          "samples": 3360
+        },
+        "7": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.04219808429479599,
+          "samples": 3360
+        },
+        "8": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.05209381878376007,
+          "samples": 3808
+        },
+        "9": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.06338929384946823,
+          "samples": 3808
+        }
+      },
+      "actual_vertex_surface_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.0029206264018416805,
+          "0.0": 0.0029206264018416805,
+          "0.003": 0.0029206264018416805,
+          "0.01": 0.0029206264018416805
+        },
+        "actual_highest_above_grade_m": 0.03275870718061924,
+        "samples": 224
+      },
+      "identity": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "kind": "MESH",
+        "object": "Wood seamless proximal support 0036",
+        "original_native_axis": 36,
+        "replacement_support_id": 36,
+        "source_parent": "Alive axis 0036 \u00b7 root"
+      },
+      "ring_rows": [
+        {
+          "actual_crest_above_grade_m": 0.03275870718061924,
+          "actual_max_section_radius_m": 0.003015764095716305,
+          "actual_mean_section_radius_m": 0.0025000590378198087,
+          "center": {
+            "actual_height_above_terrain_m": 0.030673225410282612,
+            "actual_radius_from_original_base_m": 9.759290628002253e-05,
+            "world_m": [
+              -3.4105534041373176e-07,
+              9.759231033967808e-05,
+              0.006673057563602924
+            ]
+          },
+          "ring": 0
+        },
+        {
+          "actual_crest_above_grade_m": -0.004000350832939148,
+          "actual_max_section_radius_m": 0.002791318783114988,
+          "actual_mean_section_radius_m": 0.002310885204605478,
+          "center": {
+            "actual_height_above_terrain_m": -0.005921041592955589,
+            "actual_radius_from_original_base_m": 0.05389426621446126,
+            "world_m": [
+              -0.052559901028871536,
+              -0.011918419972062111,
+              -0.031082307919859886
+            ]
+          },
+          "ring": 1
+        },
+        {
+          "actual_crest_above_grade_m": -0.00498870387673378,
+          "actual_max_section_radius_m": 0.002597176043676942,
+          "actual_mean_section_radius_m": 0.002151989778874536,
+          "center": {
+            "actual_height_above_terrain_m": -0.006764724850654602,
+            "actual_radius_from_original_base_m": 0.10779840655362358,
+            "world_m": [
+              -0.10476020723581314,
+              -0.025412505492568016,
+              -0.0331009179353714
+            ]
+          },
+          "ring": 2
+        },
+        {
+          "actual_crest_above_grade_m": -0.011720750480890274,
+          "actual_max_section_radius_m": 0.0024346458515786076,
+          "actual_mean_section_radius_m": 0.0020159613389743674,
+          "center": {
+            "actual_height_above_terrain_m": -0.013407822698354721,
+            "actual_radius_from_original_base_m": 0.16172407118188215,
+            "world_m": [
+              -0.1565990149974823,
+              -0.04039088636636734,
+              -0.04306184872984886
+            ]
+          },
+          "ring": 3
+        },
+        {
+          "actual_crest_above_grade_m": -0.01859498769044876,
+          "actual_max_section_radius_m": 0.002252039203233144,
+          "actual_mean_section_radius_m": 0.0018639252018453187,
+          "center": {
+            "actual_height_above_terrain_m": -0.02015988901257515,
+            "actual_radius_from_original_base_m": 0.215609211253841,
+            "world_m": [
+              -0.2071661800146103,
+              -0.059745341539382935,
+              -0.054180312901735306
+            ]
+          },
+          "ring": 4
+        },
+        {
+          "actual_crest_above_grade_m": -0.026002615690231323,
+          "actual_max_section_radius_m": 0.0019512007511576887,
+          "actual_mean_section_radius_m": 0.0016142889438643896,
+          "center": {
+            "actual_height_above_terrain_m": -0.02736303210258484,
+            "actual_radius_from_original_base_m": 0.2695136055541077,
+            "world_m": [
+              -0.2571512460708618,
+              -0.08068965375423431,
+              -0.06594201922416687
+            ]
+          },
+          "ring": 5
+        },
+        {
+          "actual_crest_above_grade_m": -0.033719390630722046,
+          "actual_max_section_radius_m": 0.0015532932186299205,
+          "actual_mean_section_radius_m": 0.0012848894837078234,
+          "center": {
+            "actual_height_above_terrain_m": -0.03480213135480881,
+            "actual_radius_from_original_base_m": 0.3234666194851383,
+            "world_m": [
+              -0.30655422806739807,
+              -0.10322383046150208,
+              -0.07828586548566818
+            ]
+          },
+          "ring": 6
+        },
+        {
+          "actual_crest_above_grade_m": -0.04219808429479599,
+          "actual_max_section_radius_m": 0.0012719375635011673,
+          "actual_mean_section_radius_m": 0.0010522731119785977,
+          "center": {
+            "actual_height_above_terrain_m": -0.043085940182209015,
+            "actual_radius_from_original_base_m": 0.37736670940749895,
+            "world_m": [
+              -0.35589537024497986,
+              -0.12547557055950165,
+              -0.09144867211580276
+            ]
+          },
+          "ring": 7
+        },
+        {
+          "actual_crest_above_grade_m": -0.05209381878376007,
+          "actual_max_section_radius_m": 0.001071035330639719,
+          "actual_mean_section_radius_m": 0.0008877604635874544,
+          "center": {
+            "actual_height_above_terrain_m": -0.05283684283494949,
+            "actual_radius_from_original_base_m": 0.43129755591999924,
+            "world_m": [
+              -0.40602952241897583,
+              -0.14545655250549316,
+              -0.10597176104784012
+            ]
+          },
+          "ring": 8
+        },
+        {
+          "actual_crest_above_grade_m": -0.06338929384946823,
+          "actual_max_section_radius_m": 0.0008875333991651454,
+          "actual_mean_section_radius_m": 0.0007365082908770552,
+          "center": {
+            "actual_height_above_terrain_m": -0.06400634348392487,
+            "actual_radius_from_original_base_m": 0.4852140348822594,
+            "world_m": [
+              -0.45695650577545166,
+              -0.1631668210029602,
+              -0.1218271404504776
+            ]
+          },
+          "ring": 9
+        },
+        {
+          "actual_crest_above_grade_m": -0.0760982483625412,
+          "actual_max_section_radius_m": 0.0007194078332418205,
+          "actual_mean_section_radius_m": 0.0005979075912765643,
+          "center": {
+            "actual_height_above_terrain_m": -0.07659944891929626,
+            "actual_radius_from_original_base_m": 0.5391021408437051,
+            "world_m": [
+              -0.5105220675468445,
+              -0.17320027947425842,
+              -0.13918957114219666
+            ]
+          },
+          "ring": 10
+        },
+        {
+          "actual_crest_above_grade_m": -0.09099936485290527,
+          "actual_max_section_radius_m": 0.0005674479794134897,
+          "actual_mean_section_radius_m": 0.00047349313962731325,
+          "center": {
+            "actual_height_above_terrain_m": -0.09139023721218109,
+            "actual_radius_from_original_base_m": 0.5929586895196971,
+            "world_m": [
+              -0.5652188658714294,
+              -0.1792418509721756,
+              -0.15801440179347992
+            ]
+          },
+          "ring": 11
+        },
+        {
+          "actual_crest_above_grade_m": -0.10819320380687714,
+          "actual_max_section_radius_m": 0.000432765910289519,
+          "actual_mean_section_radius_m": 0.00036211282154490247,
+          "center": {
+            "actual_height_above_terrain_m": -0.10849021375179291,
+            "actual_radius_from_original_base_m": 0.646966609907718,
+            "world_m": [
+              -0.6210468411445618,
+              -0.18129152059555054,
+              -0.17828486859798431
+            ]
+          },
+          "ring": 12
+        },
+        {
+          "actual_crest_above_grade_m": -0.12800168991088867,
+          "actual_max_section_radius_m": 0.0003176749086560936,
+          "actual_mean_section_radius_m": 0.0002666673412613527,
+          "center": {
+            "actual_height_above_terrain_m": -0.12821952998638153,
+            "actual_radius_from_original_base_m": 0.7007774266788949,
+            "world_m": [
+              -0.6776152849197388,
+              -0.178679957985878,
+              -0.20062582194805145
+            ]
+          },
+          "ring": 13
+        },
+        {
+          "actual_crest_above_grade_m": -0.14485767483711243,
+          "actual_max_section_radius_m": 0.00022769331617198015,
+          "actual_mean_section_radius_m": 0.00018985659336327086,
+          "center": {
+            "actual_height_above_terrain_m": -0.14501526951789856,
+            "actual_radius_from_original_base_m": 0.7547380311808022,
+            "world_m": [
+              -0.7337303757667542,
+              -0.17683108150959015,
+              -0.21868708729743958
+            ]
+          },
+          "ring": 14
+        },
+        {
+          "actual_crest_above_grade_m": -0.15987956523895264,
+          "actual_max_section_radius_m": 0.00017878328063102874,
+          "actual_mean_section_radius_m": 0.00014944771655067872,
+          "center": {
+            "actual_height_above_terrain_m": -0.1600041389465332,
+            "actual_radius_from_original_base_m": 0.808718913157292,
+            "world_m": [
+              -0.7893921732902527,
+              -0.1757449209690094,
+              -0.23245716094970703
+            ]
+          },
+          "ring": 15
+        }
+      ]
+    },
+    {
+      "actual_continuous_triangle_samples": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.047314769800461044,
+          "0.0": 0.047314769800461044,
+          "0.003": 0.041010471279564725,
+          "0.01": 0.03155694969634447
+        },
+        "actual_highest_above_grade_m": 0.03228220995515585,
+        "samples": 47852
+      },
+      "actual_segment_triangle_sample_statistics": {
+        "0": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.047314769800461044,
+            "0.0": 0.047314769800461044,
+            "0.003": 0.041010471279564725,
+            "0.01": 0.03155694969634447
+          },
+          "actual_highest_above_grade_m": 0.03228220995515585,
+          "samples": 5040
+        },
+        "1": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.003992432728409767,
+          "samples": 3360
+        },
+        "10": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.10259346663951874,
+          "samples": 3808
+        },
+        "11": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.1259276270866394,
+          "samples": 3808
+        },
+        "12": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.15026523172855377,
+          "samples": 3808
+        },
+        "13": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.17066584527492523,
+          "samples": 252
+        },
+        "2": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.012671362608671188,
+          "samples": 3360
+        },
+        "3": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.020884200930595398,
+          "samples": 3360
+        },
+        "4": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.028229515999555588,
+          "samples": 3360
+        },
+        "5": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.0364038459956646,
+          "samples": 3360
+        },
+        "6": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.04563170671463013,
+          "samples": 3360
+        },
+        "7": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.05645763874053955,
+          "samples": 3360
+        },
+        "8": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.0693533644080162,
+          "samples": 3808
+        },
+        "9": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.08321920782327652,
+          "samples": 3808
+        }
+      },
+      "actual_vertex_surface_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.002286865814039632,
+          "0.0": 0.002286865814039632,
+          "0.003": 0.002286865814039632,
+          "0.01": 0.002286865814039632
+        },
+        "actual_highest_above_grade_m": 0.03228220995515585,
+        "samples": 196
+      },
+      "identity": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "kind": "MESH",
+        "object": "Wood seamless proximal support 0037",
+        "original_native_axis": 37,
+        "replacement_support_id": 37,
+        "source_parent": "Alive axis 0037 \u00b7 root"
+      },
+      "ring_rows": [
+        {
+          "actual_crest_above_grade_m": 0.03228220995515585,
+          "actual_max_section_radius_m": 0.0022926866370305337,
+          "actual_mean_section_radius_m": 0.0019094543226713002,
+          "center": {
+            "actual_height_above_terrain_m": 0.030673225410282612,
+            "actual_radius_from_original_base_m": 9.759281893996254e-05,
+            "world_m": [
+              -3.4104701285286865e-07,
+              9.759222302818671e-05,
+              0.006673057563602924
+            ]
+          },
+          "ring": 0
+        },
+        {
+          "actual_crest_above_grade_m": -0.003992432728409767,
+          "actual_max_section_radius_m": 0.0020706878049540243,
+          "actual_mean_section_radius_m": 0.0017232296335871048,
+          "center": {
+            "actual_height_above_terrain_m": -0.005449598655104637,
+            "actual_radius_from_original_base_m": 0.05350509854012227,
+            "world_m": [
+              -0.004145191982388496,
+              -0.05334428697824478,
+              -0.029594724997878075
+            ]
+          },
+          "ring": 1
+        },
+        {
+          "actual_crest_above_grade_m": -0.012671362608671188,
+          "actual_max_section_radius_m": 0.001869976933615454,
+          "actual_mean_section_radius_m": 0.0015568803837152502,
+          "center": {
+            "actual_height_above_terrain_m": -0.013980679214000702,
+            "actual_radius_from_original_base_m": 0.1071020749596751,
+            "world_m": [
+              -0.007413667161017656,
+              -0.1068451777100563,
+              -0.038242630660533905
+            ]
+          },
+          "ring": 2
+        },
+        {
+          "actual_crest_above_grade_m": -0.020884200930595398,
+          "actual_max_section_radius_m": 0.0017122323339611686,
+          "actual_mean_section_radius_m": 0.0014231437534995266,
+          "center": {
+            "actual_height_above_terrain_m": -0.02209409326314926,
+            "actual_radius_from_original_base_m": 0.1607013537087703,
+            "world_m": [
+              -0.010144984349608421,
+              -0.16038081049919128,
+              -0.04668935388326645
+            ]
+          },
+          "ring": 3
+        },
+        {
+          "actual_crest_above_grade_m": -0.028229515999555588,
+          "actual_max_section_radius_m": 0.0015795104672522771,
+          "actual_mean_section_radius_m": 0.001312757262855667,
+          "center": {
+            "actual_height_above_terrain_m": -0.029346179217100143,
+            "actual_radius_from_original_base_m": 0.21430022692278244,
+            "world_m": [
+              -0.012826203368604183,
+              -0.21391604840755463,
+              -0.054120730608701706
+            ]
+          },
+          "ring": 4
+        },
+        {
+          "actual_crest_above_grade_m": -0.0364038459956646,
+          "actual_max_section_radius_m": 0.0013369203373612601,
+          "actual_mean_section_radius_m": 0.0011113877134095189,
+          "center": {
+            "actual_height_above_terrain_m": -0.03734893351793289,
+            "actual_radius_from_original_base_m": 0.26789859452866693,
+            "world_m": [
+              -0.017229152843356133,
+              -0.26734399795532227,
+              -0.06239861994981766
+            ]
+          },
+          "ring": 5
+        },
+        {
+          "actual_crest_above_grade_m": -0.04563170671463013,
+          "actual_max_section_radius_m": 0.0010201533598697327,
+          "actual_mean_section_radius_m": 0.0008486798355505497,
+          "center": {
+            "actual_height_above_terrain_m": -0.04635297507047653,
+            "actual_radius_from_original_base_m": 0.32148511122778617,
+            "world_m": [
+              -0.024921249598264694,
+              -0.32051771879196167,
+              -0.07179319113492966
+            ]
+          },
+          "ring": 6
+        },
+        {
+          "actual_crest_above_grade_m": -0.05645763874053955,
+          "actual_max_section_radius_m": 0.0008321463620981341,
+          "actual_mean_section_radius_m": 0.0006933734383257949,
+          "center": {
+            "actual_height_above_terrain_m": -0.057045578956604004,
+            "actual_radius_from_original_base_m": 0.37506477457765736,
+            "world_m": [
+              -0.0356416329741478,
+              -0.37336745858192444,
+              -0.08269894123077393
+            ]
+          },
+          "ring": 7
+        },
+        {
+          "actual_crest_above_grade_m": -0.0693533644080162,
+          "actual_max_section_radius_m": 0.0006744052829521317,
+          "actual_mean_section_radius_m": 0.0005631104837231424,
+          "center": {
+            "actual_height_above_terrain_m": -0.0698273554444313,
+            "actual_radius_from_original_base_m": 0.4286785494351965,
+            "world_m": [
+              -0.04892462119460106,
+              -0.42587754130363464,
+              -0.09521368891000748
+            ]
+          },
+          "ring": 8
+        },
+        {
+          "actual_crest_above_grade_m": -0.08321920782327652,
+          "actual_max_section_radius_m": 0.000532909991110265,
+          "actual_mean_section_radius_m": 0.0004458374196134558,
+          "center": {
+            "actual_height_above_terrain_m": -0.0835937038064003,
+            "actual_radius_from_original_base_m": 0.4822868029329463,
+            "world_m": [
+              -0.06363412737846375,
+              -0.47807034850120544,
+              -0.10927662998437881
+            ]
+          },
+          "ring": 9
+        },
+        {
+          "actual_crest_above_grade_m": -0.10259346663951874,
+          "actual_max_section_radius_m": 0.0004084991210833257,
+          "actual_mean_section_radius_m": 0.0003434815900275517,
+          "center": {
+            "actual_height_above_terrain_m": -0.10287675261497498,
+            "actual_radius_from_original_base_m": 0.5358899505166207,
+            "world_m": [
+              -0.07527422159910202,
+              -0.5305768847465515,
+              -0.1271425187587738
+            ]
+          },
+          "ring": 10
+        },
+        {
+          "actual_crest_above_grade_m": -0.12592777609825134,
+          "actual_max_section_radius_m": 0.000302576000761099,
+          "actual_mean_section_radius_m": 0.0002571548593087166,
+          "center": {
+            "actual_height_above_terrain_m": -0.12613362073898315,
+            "actual_radius_from_original_base_m": 0.5894844798143579,
+            "world_m": [
+              -0.08091306686401367,
+              -0.5839049816131592,
+              -0.1494261622428894
+            ]
+          },
+          "ring": 11
+        },
+        {
+          "actual_crest_above_grade_m": -0.15026523172855377,
+          "actual_max_section_radius_m": 0.00022008023735259347,
+          "actual_mean_section_radius_m": 0.0001863162144110539,
+          "center": {
+            "actual_height_above_terrain_m": -0.15042060613632202,
+            "actual_radius_from_original_base_m": 0.6430194762425887,
+            "world_m": [
+              -0.07863861322402954,
+              -0.6381927728652954,
+              -0.17279618978500366
+            ]
+          },
+          "ring": 12
+        },
+        {
+          "actual_crest_above_grade_m": -0.17066584527492523,
+          "actual_max_section_radius_m": 0.00017652717887701322,
+          "actual_mean_section_radius_m": 0.00014993188371514738,
+          "center": {
+            "actual_height_above_terrain_m": -0.17079241573810577,
+            "actual_radius_from_original_base_m": 0.6966959738437276,
+            "world_m": [
+              -0.06670459359884262,
+              -0.6934953331947327,
+              -0.19251473248004913
+            ]
+          },
+          "ring": 13
+        }
+      ]
+    },
+    {
+      "actual_continuous_triangle_samples": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.04684958928680867,
+          "0.0": 0.046848997740159964,
+          "0.003": 0.04060912344996498,
+          "0.01": 0.03125329401282253
+        },
+        "actual_highest_above_grade_m": 0.032475825399160385,
+        "samples": 52450
+      },
+      "actual_segment_triangle_sample_statistics": {
+        "0": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.04684958928680867,
+            "0.0": 0.046848997740159964,
+            "0.003": 0.04060912344996498,
+            "0.01": 0.03125329401282253
+          },
+          "actual_highest_above_grade_m": 0.032475825399160385,
+          "samples": 4878
+        },
+        "1": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.003992505371570587,
+          "samples": 3360
+        },
+        "10": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.1032896339893341,
+          "samples": 3808
+        },
+        "11": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.12405619025230408,
+          "samples": 4284
+        },
+        "12": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.14875273406505585,
+          "samples": 4284
+        },
+        "13": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.17147643864154816,
+          "samples": 3808
+        },
+        "14": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.19094569981098175,
+          "samples": 252
+        },
+        "2": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.014553762972354889,
+          "samples": 3360
+        },
+        "3": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.022021129727363586,
+          "samples": 3360
+        },
+        "4": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.02875858172774315,
+          "samples": 3360
+        },
+        "5": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.03660733625292778,
+          "samples": 3360
+        },
+        "6": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.046047892421483994,
+          "samples": 3360
+        },
+        "7": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.055891916155815125,
+          "samples": 3360
+        },
+        "8": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.07030225545167923,
+          "samples": 3808
+        },
+        "9": {
+          "actual_exposed_radius_by_height_m": {
+            "-0.0015": 0.0,
+            "0.0": 0.0,
+            "0.003": 0.0,
+            "0.01": 0.0
+          },
+          "actual_highest_above_grade_m": -0.08584069460630417,
+          "samples": 3808
+        }
+      },
+      "actual_vertex_surface_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.002597415751690855,
+          "0.0": 0.002597415751690855,
+          "0.003": 0.002597415751690855,
+          "0.01": 0.002597415751690855
+        },
+        "actual_highest_above_grade_m": 0.032475825399160385,
+        "samples": 210
+      },
+      "identity": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "kind": "MESH",
+        "object": "Wood seamless proximal support 0038",
+        "original_native_axis": 38,
+        "replacement_support_id": 38,
+        "source_parent": "Alive axis 0038 \u00b7 root"
+      },
+      "ring_rows": [
+        {
+          "actual_crest_above_grade_m": 0.032475825399160385,
+          "actual_max_section_radius_m": 0.0025367741773904533,
+          "actual_mean_section_radius_m": 0.0021288511713250012,
+          "center": {
+            "actual_height_above_terrain_m": 0.0306732258759439,
+            "actual_radius_from_original_base_m": 9.759283340458717e-05,
+            "world_m": [
+              -3.4102205859198875e-07,
+              9.759223758010194e-05,
+              0.006673058029264212
+            ]
+          },
+          "ring": 0
+        },
+        {
+          "actual_crest_above_grade_m": -0.003992505371570587,
+          "actual_max_section_radius_m": 0.00231527883448476,
+          "actual_mean_section_radius_m": 0.0019427338204408653,
+          "center": {
+            "actual_height_above_terrain_m": -0.005631834268569946,
+            "actual_radius_from_original_base_m": 0.05300521956046439,
+            "world_m": [
+              0.03250247240066528,
+              -0.04187054559588432,
+              -0.029020220041275024
+            ]
+          },
+          "ring": 1
+        },
+        {
+          "actual_crest_above_grade_m": -0.014553762972354889,
+          "actual_max_section_radius_m": 0.0021198551062827776,
+          "actual_mean_section_radius_m": 0.001778651139026746,
+          "center": {
+            "actual_height_above_terrain_m": -0.016049280762672424,
+            "actual_radius_from_original_base_m": 0.10603975678565998,
+            "world_m": [
+              0.06796779483556747,
+              -0.08139292895793915,
+              -0.03830374777317047
+            ]
+          },
+          "ring": 2
+        },
+        {
+          "actual_crest_above_grade_m": -0.022021129727363586,
+          "actual_max_section_radius_m": 0.0019653893487367236,
+          "actual_mean_section_radius_m": 0.0016497165591262924,
+          "center": {
+            "actual_height_above_terrain_m": -0.023410629481077194,
+            "actual_radius_from_original_base_m": 0.15915493087827612,
+            "world_m": [
+              0.1056145578622818,
+              -0.1190624088048935,
+              -0.04376060888171196
+            ]
+          },
+          "ring": 3
+        },
+        {
+          "actual_crest_above_grade_m": -0.02875858172774315,
+          "actual_max_section_radius_m": 0.0018233021953538305,
+          "actual_mean_section_radius_m": 0.0015310262510544461,
+          "center": {
+            "actual_height_above_terrain_m": -0.030062299221754074,
+            "actual_radius_from_original_base_m": 0.2122368236021797,
+            "world_m": [
+              0.14408405125141144,
+              -0.15583406388759613,
+              -0.04666004702448845
+            ]
+          },
+          "ring": 4
+        },
+        {
+          "actual_crest_above_grade_m": -0.03660733625292778,
+          "actual_max_section_radius_m": 0.0015668583550112083,
+          "actual_mean_section_radius_m": 0.0013167876769227226,
+          "center": {
+            "actual_height_above_terrain_m": -0.03772967308759689,
+            "actual_radius_from_original_base_m": 0.26532303373545646,
+            "world_m": [
+              0.1804414689540863,
+              -0.1945178359746933,
+              -0.049813203513622284
+            ]
+          },
+          "ring": 5
+        },
+        {
+          "actual_crest_above_grade_m": -0.046047892421483994,
+          "actual_max_section_radius_m": 0.0012189656074809375,
+          "actual_mean_section_radius_m": 0.0010247478835807204,
+          "center": {
+            "actual_height_above_terrain_m": -0.046920545399188995,
+            "actual_radius_from_original_base_m": 0.3183752312064079,
+            "world_m": [
+              0.21425200998783112,
+              -0.23549705743789673,
+              -0.05433345586061478
+            ]
+          },
+          "ring": 6
+        },
+        {
+          "actual_crest_above_grade_m": -0.055891916155815125,
+          "actual_max_section_radius_m": 0.0009973106708667113,
+          "actual_mean_section_radius_m": 0.0008393934083204462,
+          "center": {
+            "actual_height_above_terrain_m": -0.05660426989197731,
+            "actual_radius_from_original_base_m": 0.37147786225414076,
+            "world_m": [
+              0.24503429234027863,
+              -0.2792024314403534,
+              -0.06069934740662575
+            ]
+          },
+          "ring": 7
+        },
+        {
+          "actual_crest_above_grade_m": -0.07030225545167923,
+          "actual_max_section_radius_m": 0.0008259943766724976,
+          "actual_mean_section_radius_m": 0.0006967622855640588,
+          "center": {
+            "actual_height_above_terrain_m": -0.07089032977819443,
+            "actual_radius_from_original_base_m": 0.4244910915825356,
+            "world_m": [
+              0.2702675759792328,
+              -0.3273348808288574,
+              -0.0726860985159874
+            ]
+          },
+          "ring": 8
+        },
+        {
+          "actual_crest_above_grade_m": -0.08584069460630417,
+          "actual_max_section_radius_m": 0.0006700115663566436,
+          "actual_mean_section_radius_m": 0.000568206188901517,
+          "center": {
+            "actual_height_above_terrain_m": -0.08631885796785355,
+            "actual_radius_from_original_base_m": 0.4775305534808737,
+            "world_m": [
+              0.29306554794311523,
+              -0.37702521681785583,
+              -0.08821285516023636
+            ]
+          },
+          "ring": 9
+        },
+        {
+          "actual_crest_above_grade_m": -0.1032896339893341,
+          "actual_max_section_radius_m": 0.0005297030651098579,
+          "actual_mean_section_radius_m": 0.00045277502478044526,
+          "center": {
+            "actual_height_above_terrain_m": -0.10366538912057877,
+            "actual_radius_from_original_base_m": 0.5306692289040938,
+            "world_m": [
+              0.3139461874961853,
+              -0.4278406500816345,
+              -0.10719350725412369
+            ]
+          },
+          "ring": 10
+        },
+        {
+          "actual_crest_above_grade_m": -0.12405619025230408,
+          "actual_max_section_radius_m": 0.0004060049570944205,
+          "actual_mean_section_radius_m": 0.00034782391266942596,
+          "center": {
+            "actual_height_above_terrain_m": -0.12434424459934235,
+            "actual_radius_from_original_base_m": 0.583752653622084,
+            "world_m": [
+              0.33365151286125183,
+              -0.4790029525756836,
+              -0.1304415613412857
+            ]
+          },
+          "ring": 11
+        },
+        {
+          "actual_crest_above_grade_m": -0.14875273406505585,
+          "actual_max_section_radius_m": 0.00030058452753038207,
+          "actual_mean_section_radius_m": 0.0002604999427047345,
+          "center": {
+            "actual_height_above_terrain_m": -0.14896422624588013,
+            "actual_radius_from_original_base_m": 0.6368243664840224,
+            "world_m": [
+              0.35379207134246826,
+              -0.5295058488845825,
+              -0.15849906206130981
+            ]
+          },
+          "ring": 12
+        },
+        {
+          "actual_crest_above_grade_m": -0.17147643864154816,
+          "actual_max_section_radius_m": 0.00021842987635474443,
+          "actual_mean_section_radius_m": 0.00018802302091938973,
+          "center": {
+            "actual_height_above_terrain_m": -0.171633780002594,
+            "actual_radius_from_original_base_m": 0.6899271559643472,
+            "world_m": [
+              0.37423810362815857,
+              -0.5796079039573669,
+              -0.18552786111831665
+            ]
+          },
+          "ring": 13
+        },
+        {
+          "actual_crest_above_grade_m": -0.19094569981098175,
+          "actual_max_section_radius_m": 0.0001744728877405264,
+          "actual_mean_section_radius_m": 0.0001506477015529933,
+          "center": {
+            "actual_height_above_terrain_m": -0.19107146561145782,
+            "actual_radius_from_original_base_m": 0.7430329399981895,
+            "world_m": [
+              0.3949793875217438,
+              -0.6293562054634094,
+              -0.2091478854417801
+            ]
+          },
+          "ring": 14
+        }
+      ]
+    }
+  ],
+  "actual_scene_hit_census": {
+    "Uneven continuous terrain under and beyond real roots": 8,
+    "Wood continuous bole \u00b7 shared annual rings": 3,
+    "Wood seamless proximal support 0032": 1,
+    "Wood seamless proximal support 0033": 3,
+    "Wood seamless proximal support 0034": 4
+  },
+  "actual_source_frame_camera_and_master_restored": true,
+  "actual_targeted_pixel_ray_rows": [
+    {
+      "actual_pinned_image_rgb": [
+        146,
+        128,
+        100
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.4184954511001706,
+        "face_index": 9,
+        "hit": {
+          "actual_height_above_terrain_m": 0.024222570471465588,
+          "actual_radius_from_original_base_m": 0.012454256241457283,
+          "world_m": [
+            0.012452608905732632,
+            -0.00020255855633877218,
+            0.0004603443667292595
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.7442167773842812,
+        "object": "Wood seamless proximal support 0032",
+        "original_native_axis": 32,
+        "replacement_support_id": 32,
+        "source_parent": "Alive axis 0032 \u00b7 root"
+      },
+      "actual_target_root_or_bole_hits": [
+        {
+          "actual_face_root_radial_m": [
+            0.0014034871896251517,
+            0.0005379745702835376,
+            0.05684705896511888,
+            0.0568505699094543
+          ],
+          "actual_face_vertex_above_grade_m": [
+            0.03184502013027668,
+            0.0320484908297658,
+            -0.0035920236259698868,
+            -0.0037844907492399216
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.4184954212978482,
+          "face_index": 9,
+          "face_vertex_indices": [
+            9,
+            10,
+            24,
+            23
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.024222582578659058,
+            "actual_radius_from_original_base_m": 0.012454308962463601,
+            "world_m": [
+              0.012452661991119385,
+              -0.00020253658294677734,
+              0.0004603564739227295
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.7442169114947319,
+          "object": "Wood seamless proximal support 0032",
+          "original_native_axis": 32,
+          "replacement_support_id": 32,
+          "source_parent": "Alive axis 0032 \u00b7 root"
+        }
+      ],
+      "pixel": [
+        202,
+        665
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        114,
+        105,
+        87
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.4765835450962186,
+        "face_index": 3159,
+        "hit": {
+          "actual_height_above_terrain_m": -1.1920928955078125e-07,
+          "actual_radius_from_original_base_m": 0.04739246887037077,
+          "world_m": [
+            -0.020076751708984375,
+            -0.04292982816696167,
+            -0.024653077125549316
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.30755734982085414,
+        "object": "Uneven continuous terrain under and beyond real roots",
+        "original_native_axis": null,
+        "replacement_support_id": null,
+        "source_parent": null
+      },
+      "actual_target_root_or_bole_hits": [],
+      "pixel": [
+        186,
+        675
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        123,
+        113,
+        90
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.4546664105728269,
+        "face_index": 3160,
+        "hit": {
+          "actual_height_above_terrain_m": -5.662441253662109e-07,
+          "actual_radius_from_original_base_m": 0.03575695967605701,
+          "world_m": [
+            0.004138827323913574,
+            -0.03551661968231201,
+            -0.023929208517074585
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.3167305762617616,
+        "object": "Uneven continuous terrain under and beyond real roots",
+        "original_native_axis": null,
+        "replacement_support_id": null,
+        "source_parent": null
+      },
+      "actual_target_root_or_bole_hits": [],
+      "pixel": [
+        169,
+        686
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        147,
+        131,
+        105
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.41968743968755,
+        "face_index": 9,
+        "hit": {
+          "actual_height_above_terrain_m": 0.023502565920352936,
+          "actual_radius_from_original_base_m": 0.014220635981247126,
+          "world_m": [
+            -0.0016533604357391596,
+            0.014124195091426373,
+            -0.0005257353186607361
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.39049315452575684,
+        "object": "Wood seamless proximal support 0034",
+        "original_native_axis": 34,
+        "replacement_support_id": 34,
+        "source_parent": "Alive axis 0034 \u00b7 root"
+      },
+      "actual_target_root_or_bole_hits": [
+        {
+          "actual_face_root_radial_m": [
+            0.00154416026340077,
+            0.0005502842004125405,
+            0.05735137234278213,
+            0.05735653365466715
+          ],
+          "actual_face_vertex_above_grade_m": [
+            0.03209604602307081,
+            0.03236323781311512,
+            -0.00366821326315403,
+            -0.003925656899809837
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.4196871565654874,
+          "face_index": 9,
+          "face_vertex_indices": [
+            9,
+            10,
+            24,
+            23
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.023502588272094727,
+            "actual_radius_from_original_base_m": 0.014220754507450422,
+            "world_m": [
+              -0.0016531944274902344,
+              0.01412433385848999,
+              -0.0005257129669189453
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.3904927372932434,
+          "object": "Wood seamless proximal support 0034",
+          "original_native_axis": 34,
+          "replacement_support_id": 34,
+          "source_parent": "Alive axis 0034 \u00b7 root"
+        },
+        {
+          "actual_face_root_radial_m": [
+            0.0027186585461583734,
+            0.0019501027123825657,
+            0.05387174073942214,
+            0.05392451458943654
+          ],
+          "actual_face_vertex_above_grade_m": [
+            0.029773132875561714,
+            0.02900615567341447,
+            -0.007485635578632355,
+            -0.006786663085222244
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.4463732289150357,
+          "face_index": 1,
+          "face_vertex_indices": [
+            1,
+            2,
+            16,
+            15
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.01508358120918274,
+            "actual_radius_from_original_base_m": 0.020568660298754062,
+            "world_m": [
+              -0.0203893780708313,
+              -0.002709805965423584,
+              -0.009341448545455933
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.44703127443790436,
+          "object": "Wood seamless proximal support 0036",
+          "original_native_axis": 36,
+          "replacement_support_id": 36,
+          "source_parent": "Alive axis 0036 \u00b7 root"
+        }
+      ],
+      "pixel": [
+        234,
+        666
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        161,
+        142,
+        116
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.412588675506413,
+        "face_index": 9,
+        "hit": {
+          "actual_height_above_terrain_m": 0.011064189486205578,
+          "actual_radius_from_original_base_m": 0.03389948039546616,
+          "world_m": [
+            -0.0033005797304213047,
+            0.03373841941356659,
+            -0.012990814633667469
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.39049315452575684,
+        "object": "Wood seamless proximal support 0034",
+        "original_native_axis": 34,
+        "replacement_support_id": 34,
+        "source_parent": "Alive axis 0034 \u00b7 root"
+      },
+      "actual_target_root_or_bole_hits": [
+        {
+          "actual_face_root_radial_m": [
+            0.00154416026340077,
+            0.0005502842004125405,
+            0.05735137234278213,
+            0.05735653365466715
+          ],
+          "actual_face_vertex_above_grade_m": [
+            0.03209604602307081,
+            0.03236323781311512,
+            -0.00366821326315403,
+            -0.003925656899809837
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.412588362582028,
+          "face_index": 9,
+          "face_vertex_indices": [
+            9,
+            10,
+            24,
+            23
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.011064708232879639,
+            "actual_radius_from_original_base_m": 0.0338996526526187,
+            "world_m": [
+              -0.0033003687858581543,
+              0.03373861312866211,
+              -0.012990772724151611
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.3904927372932434,
+          "object": "Wood seamless proximal support 0034",
+          "original_native_axis": 34,
+          "replacement_support_id": 34,
+          "source_parent": "Alive axis 0034 \u00b7 root"
+        }
+      ],
+      "pixel": [
+        259,
+        691
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        156,
+        139,
+        116
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.4073281781747937,
+        "face_index": 11,
+        "hit": {
+          "actual_height_above_terrain_m": 0.0044825635850429535,
+          "actual_radius_from_original_base_m": 0.04418068997679741,
+          "world_m": [
+            -0.0020622252486646175,
+            0.0441325344145298,
+            -0.019546691328287125
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.7305767014622688,
+        "object": "Wood seamless proximal support 0034",
+        "original_native_axis": 34,
+        "replacement_support_id": 34,
+        "source_parent": "Alive axis 0034 \u00b7 root"
+      },
+      "actual_target_root_or_bole_hits": [
+        {
+          "actual_face_root_radial_m": [
+            0.0005919392459628321,
+            0.001672307778947038,
+            0.05736373805720353,
+            0.057354896524333
+          ],
+          "actual_face_vertex_above_grade_m": [
+            0.03242872562259436,
+            0.03213376272469759,
+            -0.003883732482790947,
+            -0.003607276827096939
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.4073281334713101,
+          "face_index": 11,
+          "face_vertex_indices": [
+            11,
+            12,
+            26,
+            25
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.004482060670852661,
+            "actual_radius_from_original_base_m": 0.04418068514705286,
+            "world_m": [
+              -0.002062201499938965,
+              0.0441325306892395,
+              -0.019546717405319214
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.7305767312645912,
+          "object": "Wood seamless proximal support 0034",
+          "original_native_axis": 34,
+          "replacement_support_id": 34,
+          "source_parent": "Alive axis 0034 \u00b7 root"
+        }
+      ],
+      "pixel": [
+        270,
+        705
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        142,
+        126,
+        102
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.4047460900619626,
+        "face_index": 11,
+        "hit": {
+          "actual_height_above_terrain_m": 1.3388693332672119e-05,
+          "actual_radius_from_original_base_m": 0.05127820409763891,
+          "world_m": [
+            -0.0026364908553659916,
+            0.05121038109064102,
+            -0.02402540296316147
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.7308927029371262,
+        "object": "Wood seamless proximal support 0034",
+        "original_native_axis": 34,
+        "replacement_support_id": 34,
+        "source_parent": "Alive axis 0034 \u00b7 root"
+      },
+      "actual_target_root_or_bole_hits": [
+        {
+          "actual_face_root_radial_m": [
+            0.0005919392459628321,
+            0.001672307778947038,
+            0.05736373805720353,
+            0.057354896524333
+          ],
+          "actual_face_vertex_above_grade_m": [
+            0.03242872562259436,
+            0.03213376272469759,
+            -0.003883732482790947,
+            -0.003607276827096939
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.4047460602596402,
+          "face_index": 11,
+          "face_vertex_indices": [
+            11,
+            12,
+            26,
+            25
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 1.290440559387207e-05,
+            "actual_radius_from_original_base_m": 0.05127822955627695,
+            "world_m": [
+              -0.002636551856994629,
+              0.05121040344238281,
+              -0.024025410413742065
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.7308933213353157,
+          "object": "Wood seamless proximal support 0034",
+          "original_native_axis": 34,
+          "replacement_support_id": 34,
+          "source_parent": "Alive axis 0034 \u00b7 root"
+        }
+      ],
+      "pixel": [
+        279,
+        714
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        111,
+        96,
+        72
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.3987019108608365,
+        "face_index": 9,
+        "hit": {
+          "actual_height_above_terrain_m": 0.00656403973698616,
+          "actual_radius_from_original_base_m": 0.03659256069469948,
+          "world_m": [
+            0.022870762273669243,
+            0.028564728796482086,
+            -0.016697030514478683
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.7482047826051712,
+        "object": "Wood seamless proximal support 0033",
+        "original_native_axis": 33,
+        "replacement_support_id": 33,
+        "source_parent": "Alive axis 0033 \u00b7 root"
+      },
+      "actual_target_root_or_bole_hits": [
+        {
+          "actual_face_root_radial_m": [
+            0.0013288907850979106,
+            0.0005262429912536453,
+            0.0527253532265311,
+            0.0527193402625003
+          ],
+          "actual_face_vertex_above_grade_m": [
+            0.03181921178475022,
+            0.03201772179454565,
+            -0.004480559378862381,
+            -0.004658395424485207
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.398701791651547,
+          "face_index": 9,
+          "face_vertex_indices": [
+            9,
+            10,
+            24,
+            23
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.006564050912857056,
+            "actual_radius_from_original_base_m": 0.0365927096559012,
+            "world_m": [
+              0.022870898246765137,
+              0.028564810752868652,
+              -0.016697019338607788
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.7482054680585861,
+          "object": "Wood seamless proximal support 0033",
+          "original_native_axis": 33,
+          "replacement_support_id": 33,
+          "source_parent": "Alive axis 0033 \u00b7 root"
+        }
+      ],
+      "pixel": [
+        225,
+        705
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        122,
+        106,
+        80
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.3924747603014112,
+        "face_index": 9,
+        "hit": {
+          "actual_height_above_terrain_m": 0.0007267668843269348,
+          "actual_radius_from_original_base_m": 0.0451600734171985,
+          "world_m": [
+            0.028828520327806473,
+            0.03476130962371826,
+            -0.022341184318065643
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.7482047826051712,
+        "object": "Wood seamless proximal support 0033",
+        "original_native_axis": 33,
+        "replacement_support_id": 33,
+        "source_parent": "Alive axis 0033 \u00b7 root"
+      },
+      "actual_target_root_or_bole_hits": [
+        {
+          "actual_face_root_radial_m": [
+            0.0013288907850979106,
+            0.0005262429912536453,
+            0.0527253532265311,
+            0.0527193402625003
+          ],
+          "actual_face_vertex_above_grade_m": [
+            0.03181921178475022,
+            0.03201772179454565,
+            -0.004480559378862381,
+            -0.004658395424485207
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.3924747752025723,
+          "face_index": 9,
+          "face_vertex_indices": [
+            9,
+            10,
+            24,
+            23
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.000727236270904541,
+            "actual_radius_from_original_base_m": 0.04516002347740068,
+            "world_m": [
+              0.028828442096710205,
+              0.03476130962371826,
+              -0.02234119176864624
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.7482054680585861,
+          "object": "Wood seamless proximal support 0033",
+          "original_native_axis": 33,
+          "replacement_support_id": 33,
+          "source_parent": "Alive axis 0033 \u00b7 root"
+        }
+      ],
+      "pixel": [
+        226,
+        718
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        75,
+        63,
+        44
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.4196265386417508,
+        "face_index": 9,
+        "hit": {
+          "actual_height_above_terrain_m": 0.026926921447739005,
+          "actual_radius_from_original_base_m": 0.007358828236049085,
+          "world_m": [
+            0.003756130812689662,
+            0.00632801977917552,
+            0.0030488239135593176
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.7482047826051712,
+        "object": "Wood seamless proximal support 0033",
+        "original_native_axis": 33,
+        "replacement_support_id": 33,
+        "source_parent": "Alive axis 0033 \u00b7 root"
+      },
+      "actual_target_root_or_bole_hits": [
+        {
+          "actual_face_root_radial_m": [
+            0.0013288907850979106,
+            0.0005262429912536453,
+            0.0527253532265311,
+            0.0527193402625003
+          ],
+          "actual_face_vertex_above_grade_m": [
+            0.03181921178475022,
+            0.03201772179454565,
+            -0.004480559378862381,
+            -0.004658395424485207
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.4196265982463956,
+          "face_index": 9,
+          "face_vertex_indices": [
+            9,
+            10,
+            24,
+            23
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.02692684531211853,
+            "actual_radius_from_original_base_m": 0.007358735833871889,
+            "world_m": [
+              0.003756105899810791,
+              0.006327927112579346,
+              0.0030487477779388428
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.7482054680585861,
+          "object": "Wood seamless proximal support 0033",
+          "original_native_axis": 33,
+          "replacement_support_id": 33,
+          "source_parent": "Alive axis 0033 \u00b7 root"
+        },
+        {
+          "actual_face_root_radial_m": [
+            0.004448172177560986,
+            0.004509125592415577,
+            0.004771588224779676,
+            0.004693552567994211
+          ],
+          "actual_face_vertex_above_grade_m": [
+            -0.01107926294207573,
+            -0.011054843664169312,
+            0.04415687546133995,
+            0.04413323290646076
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.4227682398632169,
+          "face_index": 6,
+          "face_vertex_indices": [
+            6,
+            7,
+            39,
+            38
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.025960981845855713,
+            "actual_radius_from_original_base_m": 0.004614383253555186,
+            "world_m": [
+              0.0015503764152526855,
+              0.004346132278442383,
+              0.0020108819007873535
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.8421729871770367,
+          "object": "Wood continuous bole \u00b7 shared annual rings",
+          "original_native_axis": null,
+          "replacement_support_id": null,
+          "source_parent": null
+        }
+      ],
+      "pixel": [
+        219,
+        660
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        36,
+        29,
+        20
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.426613857038319,
+        "face_index": 29,
+        "hit": {
+          "actual_height_above_terrain_m": 0.021110892295837402,
+          "actual_radius_from_original_base_m": 0.004409246600607361,
+          "world_m": [
+            0.003970682621002197,
+            -0.0019170641899108887,
+            -0.0028139352798461914
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.17081226676236838,
+        "object": "Wood continuous bole \u00b7 shared annual rings",
+        "original_native_axis": null,
+        "replacement_support_id": null,
+        "source_parent": null
+      },
+      "actual_target_root_or_bole_hits": [
+        {
+          "actual_face_root_radial_m": [
+            0.004448894249850365,
+            0.004594443811915822,
+            0.004453227984484044,
+            0.004256767761334818
+          ],
+          "actual_face_vertex_above_grade_m": [
+            -0.011056244373321533,
+            -0.011070530861616135,
+            0.044155605137348175,
+            0.044171588495373726
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.4266138123348355,
+          "face_index": 29,
+          "face_vertex_indices": [
+            29,
+            30,
+            62,
+            61
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.021110892295837402,
+            "actual_radius_from_original_base_m": 0.004409246600607361,
+            "world_m": [
+              0.003970682621002197,
+              -0.0019170641899108887,
+              -0.0028139352798461914
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.17081226676236838,
+          "object": "Wood continuous bole \u00b7 shared annual rings",
+          "original_native_axis": null,
+          "replacement_support_id": null,
+          "source_parent": null
+        }
+      ],
+      "pixel": [
+        209,
+        666
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        108,
+        99,
+        81
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.467396398074925,
+        "face_index": 3159,
+        "hit": {
+          "actual_height_above_terrain_m": -1.4901161193847656e-07,
+          "actual_radius_from_original_base_m": 0.035652017292911974,
+          "world_m": [
+            -0.017889022827148438,
+            -0.030839085578918457,
+            -0.024580150842666626
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.30755734982085414,
+        "object": "Uneven continuous terrain under and beyond real roots",
+        "original_native_axis": null,
+        "replacement_support_id": null,
+        "source_parent": null
+      },
+      "actual_target_root_or_bole_hits": [],
+      "pixel": [
+        198,
+        680
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        98,
+        90,
+        75
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.4229653226211667,
+        "face_index": 3160,
+        "hit": {
+          "actual_height_above_terrain_m": -2.9802322387695312e-08,
+          "actual_radius_from_original_base_m": 0.026236295426134426,
+          "world_m": [
+            0.024823129177093506,
+            -0.008494436740875244,
+            -0.02352765202522278
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.3167305762617616,
+        "object": "Uneven continuous terrain under and beyond real roots",
+        "original_native_axis": null,
+        "replacement_support_id": null,
+        "source_parent": null
+      },
+      "actual_target_root_or_bole_hits": [],
+      "pixel": [
+        179,
+        703
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        70,
+        63,
+        50
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.4057261245325208,
+        "face_index": 3160,
+        "hit": {
+          "actual_height_above_terrain_m": -5.960464477539063e-08,
+          "actual_radius_from_original_base_m": 0.0438361729782244,
+          "world_m": [
+            0.043768107891082764,
+            -0.002441883087158203,
+            -0.023164331912994385
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.3167305762617616,
+        "object": "Uneven continuous terrain under and beyond real roots",
+        "original_native_axis": null,
+        "replacement_support_id": null,
+        "source_parent": null
+      },
+      "actual_target_root_or_bole_hits": [],
+      "pixel": [
+        166,
+        712
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        94,
+        84,
+        71
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.3712974833324552,
+        "face_index": 3240,
+        "hit": {
+          "actual_height_above_terrain_m": -3.5762786865234375e-07,
+          "actual_radius_from_original_base_m": 0.06715367411298293,
+          "world_m": [
+            0.05016183853149414,
+            0.04464757442474365,
+            -0.022454142570495605
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.3085531545802951,
+        "object": "Uneven continuous terrain under and beyond real roots",
+        "original_native_axis": null,
+        "replacement_support_id": null,
+        "source_parent": null
+      },
+      "actual_target_root_or_bole_hits": [],
+      "pixel": [
+        215,
+        730
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        66,
+        57,
+        42
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.420127903111279,
+        "face_index": 31,
+        "hit": {
+          "actual_height_above_terrain_m": 0.035676389932632446,
+          "actual_radius_from_original_base_m": 0.004873423579361949,
+          "world_m": [
+            0.00486600399017334,
+            -0.0002688169479370117,
+            0.011769205331802368
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.8395322877040599,
+        "object": "Wood continuous bole \u00b7 shared annual rings",
+        "original_native_axis": null,
+        "replacement_support_id": null,
+        "source_parent": null
+      },
+      "actual_target_root_or_bole_hits": [
+        {
+          "actual_face_root_radial_m": [
+            0.005137244938590747,
+            0.004768919713167431,
+            0.00474041192217488,
+            0.005046246052861692
+          ],
+          "actual_face_vertex_above_grade_m": [
+            -0.011090286076068878,
+            -0.011090464890003204,
+            0.044128624722361565,
+            0.04413405433297157
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.4201278733089566,
+          "face_index": 31,
+          "face_vertex_indices": [
+            31,
+            0,
+            32,
+            63
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.035676389932632446,
+            "actual_radius_from_original_base_m": 0.004873423579361949,
+            "world_m": [
+              0.00486600399017334,
+              -0.0002688169479370117,
+              0.011769205331802368
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.8395322877040599,
+          "object": "Wood continuous bole \u00b7 shared annual rings",
+          "original_native_axis": null,
+          "replacement_support_id": null,
+          "source_parent": null
+        }
+      ],
+      "pixel": [
+        210,
+        645
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        113,
+        102,
+        83
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.3982403920963407,
+        "face_index": 3240,
+        "hit": {
+          "actual_height_above_terrain_m": -2.384185791015625e-07,
+          "actual_radius_from_original_base_m": 0.041754707481422716,
+          "world_m": [
+            0.03915375471115112,
+            0.014506518840789795,
+            -0.023061037063598633
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.3085531545802951,
+        "object": "Uneven continuous terrain under and beyond real roots",
+        "original_native_axis": null,
+        "replacement_support_id": null,
+        "source_parent": null
+      },
+      "actual_target_root_or_bole_hits": [],
+      "pixel": [
+        191,
+        716
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        78,
+        70,
+        58
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.4090340482071042,
+        "face_index": 3240,
+        "hit": {
+          "actual_height_above_terrain_m": -2.384185791015625e-07,
+          "actual_radius_from_original_base_m": 0.03159070851891991,
+          "world_m": [
+            0.010249853134155273,
+            0.029881656169891357,
+            -0.02366471290588379
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.30755735078128055,
+        "object": "Uneven continuous terrain under and beyond real roots",
+        "original_native_axis": null,
+        "replacement_support_id": null,
+        "source_parent": null
+      },
+      "actual_target_root_or_bole_hits": [],
+      "pixel": [
+        240,
+        711
+      ]
+    },
+    {
+      "actual_pinned_image_rgb": [
+        24,
+        18,
+        9
+      ],
+      "actual_scene_nearest_hit": {
+        "actual_hide_render": false,
+        "actual_hide_viewport": false,
+        "depth_m": 1.424785097129643,
+        "face_index": 1,
+        "hit": {
+          "actual_height_above_terrain_m": 0.01872152090072632,
+          "actual_radius_from_original_base_m": 0.004704513107180031,
+          "world_m": [
+            0.004347801208496094,
+            0.0017969608306884766,
+            -0.005171835422515869
+          ]
+        },
+        "kind": "MESH",
+        "normal_dot_camera": 0.8372957184619736,
+        "object": "Wood continuous bole \u00b7 shared annual rings",
+        "original_native_axis": null,
+        "replacement_support_id": null,
+        "source_parent": null
+      },
+      "actual_target_root_or_bole_hits": [
+        {
+          "actual_face_root_radial_m": [
+            0.004646688202201241,
+            0.0046749508076800225,
+            0.004761942591483099,
+            0.004678043341019022
+          ],
+          "actual_face_vertex_above_grade_m": [
+            -0.011103011667728424,
+            -0.01111544668674469,
+            0.04409934766590595,
+            0.044112954288721085
+          ],
+          "actual_hide_render": false,
+          "actual_hide_viewport": false,
+          "depth_m": 1.424785022623837,
+          "face_index": 1,
+          "face_vertex_indices": [
+            1,
+            2,
+            34,
+            33
+          ],
+          "hit": {
+            "actual_height_above_terrain_m": 0.01872152090072632,
+            "actual_radius_from_original_base_m": 0.004704513107180031,
+            "world_m": [
+              0.004347801208496094,
+              0.0017969608306884766,
+              -0.005171835422515869
+            ]
+          },
+          "kind": "MESH",
+          "material": "D8 living juvenile wood, exact old adult shader",
+          "normal_dot_camera": 0.8372956439561676,
+          "object": "Wood continuous bole \u00b7 shared annual rings",
+          "original_native_axis": null,
+          "replacement_support_id": null,
+          "source_parent": null
+        }
+      ],
+      "pixel": [
+        213,
+        671
+      ]
+    }
+  ],
+  "age_years": 2.799999952316284,
+  "camera": {
+    "clip_end": 180.0,
+    "clip_start": 0.004999999888241291,
+    "lens": 50.0,
+    "matrix": [
+      [
+        -0.6683406829833984,
+        -0.24573276937007904,
+        0.7020940184593201,
+        0.9642258286476135
+      ],
+      [
+        0.7438551783561707,
+        -0.22078636288642883,
+        0.6308191418647766,
+        0.866339921951294
+      ],
+      [
+        -1.416755992522667e-07,
+        0.9438583850860596,
+        0.3303501605987549,
+        0.6168658137321472
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "name": "Temporary native structural review camera",
+    "ortho_scale": 0.5221986770629883,
+    "sensor_fit": "VERTICAL",
+    "shift_x": 0.0,
+    "shift_y": 0.0,
+    "type": "ORTHO"
+  },
+  "continuity_sha256": "21c7c64120931203a4575d4b6a7b93b1a23a6649e97ea90287cc42d3e73407d8",
+  "juvenile_sha256": "2b096d6ada50b6a0dbebdf31a86bcd3001de4be9ae543daf29e0b2f3de228c35",
+  "local_day": 100.0,
+  "native_sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "native_stock_sha256": "90e25df770fbc4c04dc12cdd4cfe4ec02faa858c1f2e656705ffbc891d5e14f3",
+  "original_base_world_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "root_expected_vertex_only_stock": {
+    "actual_camera_selection_with_old_grade_margin_radius_m": 0.0029206264018416805,
+    "actual_exposed_root_radius_m": 0.0029206264018416805,
+    "actual_max_root_shape_reconstruction_error_m": 6.044947867826038e-08,
+    "actual_max_root_socket_gap_m": 9.32134522293342e-10,
+    "actual_root_burial_shape_value": 1.0,
+    "actual_root_radius_above_3mm_m": 0.0029206264018416805,
+    "actual_root_shoulder_maximum_height_m": 0.03275870718061924,
+    "actual_root_tip_highest_above_grade_m": -0.15987956523895264,
+    "age_years": 2.799999952316284,
+    "frame": 43,
+    "local_day": 100.0,
+    "mature_old_root_shape_exact_when_no_correction": false
+  },
+  "scope": "Actual D8 f43 previously rendered camera, real evaluated ray hit ownership and continuous root face/vertex samples. Forensic only, no geometry edits, render, save or art claim."
+}

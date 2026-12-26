@@ -1,0 +1,22 @@
+{"kind": "inspect-deformed-host-neutral", "pinManifestSHA256": "d4799e65aa141db1449d53a1ee67cced5dad85054e00117fb72291533e2df456", "binarySHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4", "asAndProcessRssUpperBoundBytes": 2684354560, "CPUs": [0, 1], "fileCapBytes": 134217728, "wallBudgetSec": 165, "HostFreeMemoryBefore": 9255391232, "diskBefore": 53531131904, "envKeyCount": 21, "network": "mandatory child unprivileged seccomp; no fallback", "denoising": false}
+MAGNOLIA_OFFLINE_CAPABILITY {"outerFilters":1,"childFilters":2,"seccompMode":2,"noNewPrivileges":1,"twoCPUIds":[0,1],"rawAddressLimitBytes":[2684354560,2684354560],"environmentKeyCount":21,"deniedNativeSyscalls":["socket","socketpair","connect","bind","listen","accept","accept4","sendto","sendmsg","sendmmsg","recvfrom","recvmsg","recvmmsg","shutdown","getsockname","getpeername","setsockopt","getsockopt","io_uring_setup","io_uring_enter","io_uring_register","pidfd_getfd","ptrace","bpf","setns","unshare"],"ordinarySocketProbesErrno":{"IPv4":1,"IPv6":1,"AF_UNIX":1,"socketpair":1},"capabilityRSSKiB":9472,"nativeStarted":false}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/workspace/shared/rare-trees-dec25/copper-beech/revision-c2-7-deformed-host-continuity/compressed-portable-v1/Copper-Beech-Cambial-Rootplate-C2-7-Deformed-Host-Continuity.portable.blend"
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/copper-beech/revision-c2-7-deformed-host-continuity/native-deformed-host-stock-v5/probe_deformed_stock.py", line 173, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/shared/rare-trees-dec25/copper-beech/revision-c2-7-deformed-host-continuity/native-deformed-host-stock-v5/probe_deformed_stock.py", line 152, in main
+    if str(f) in E['actualSelectedTargetNativeSampleWitnesses']:r['actualSelectedNativeContactFrames'].append(native_physical_wood(scene,wood,E,f,old,checks))
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/copper-beech/revision-c2-7-deformed-host-continuity/native-deformed-host-stock-v5/probe_deformed_stock.py", line 94, in native_physical_wood
+    need(bad==0,'actual native deformed selected cap point outside assigned physical parent ring')
+  File "/workspace/shared/rare-trees-dec25/copper-beech/revision-c2-7-deformed-host-continuity/native-deformed-host-stock-v5/probe_deformed_stock.py", line 16, in need
+    if not c:raise RuntimeError(m)
+             ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: actual native deformed selected cap point outside assigned physical parent ring
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/copper-beech/revision-c2-7-deformed-host-continuity/native-deformed-host-stock-v5/probe_deformed_stock.py', exiting.
+
+Blender quit
+{"exit": 19, "wallSeconds": 45.246, "outputExists": false}

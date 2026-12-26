@@ -1,0 +1,233 @@
+{
+  "actual_D8_source_pitch_before": [
+    {
+      "active_sites": 97,
+      "actual_source_opening_length_bounds_m": [
+        0.010299599548059691,
+        0.026484043358322884
+      ],
+      "actual_source_pitch_distribution_deg": [
+        2.187549132425127,
+        6.91999300730403,
+        10.679174354037311,
+        15.644254502145412,
+        19.456862242941437,
+        22.190601521721383,
+        24.856109472790926
+      ],
+      "age_years": 0.8500000238418579,
+      "frame": 1
+    },
+    {
+      "active_sites": 533,
+      "actual_source_opening_length_bounds_m": [
+        0.006891516817211769,
+        0.026484043358322884
+      ],
+      "actual_source_pitch_distribution_deg": [
+        2.008610109992753,
+        6.380191286967937,
+        9.269440026121343,
+        14.01326183367803,
+        18.085586914606797,
+        21.700051051601417,
+        25.341762083953075
+      ],
+      "age_years": 2.799999952316284,
+      "frame": 43
+    },
+    {
+      "active_sites": 2018,
+      "actual_source_opening_length_bounds_m": [
+        1.8619208333634396e-07,
+        0.026499194021038622
+      ],
+      "actual_source_pitch_distribution_deg": [
+        0.7104994858445193,
+        6.503769988551069,
+        9.595611444059024,
+        13.959641552977725,
+        18.03198829570531,
+        21.849143181116823,
+        27.077597476216436
+      ],
+      "age_years": 6.199999809265137,
+      "frame": 85
+    },
+    {
+      "active_sites": 0,
+      "age_years": 34.176395416259766,
+      "frame": 239
+    },
+    {
+      "active_sites": 0,
+      "age_years": 34.20000076293945,
+      "frame": 241
+    },
+    {
+      "active_sites": 0,
+      "age_years": 34.20000076293945,
+      "frame": 593
+    }
+  ],
+  "actual_D9_candidate_pitch_after": [
+    {
+      "active_sites": 97,
+      "actual_source_forward_pitch_standard_deviation_deg": 10.57883975069715,
+      "actual_source_minimum_radial_outward_component": 0.4757446425103605,
+      "actual_source_opening_length_bounds_m": [
+        0.010299599548059691,
+        0.026484043358322884
+      ],
+      "actual_source_pitch_distribution_deg": [
+        13.015548993590146,
+        21.08297933910276,
+        25.63897191227563,
+        33.57604117858913,
+        41.6418575847931,
+        49.13092095171857,
+        61.59215529531998
+      ],
+      "actual_source_same_length_and_azimuth": true,
+      "age_years": 0.8500000238418579,
+      "frame": 1
+    },
+    {
+      "active_sites": 533,
+      "actual_source_forward_pitch_standard_deviation_deg": 13.009365744165814,
+      "actual_source_minimum_radial_outward_component": 0.46947156278589075,
+      "actual_source_opening_length_bounds_m": [
+        0.006891516817211769,
+        0.026484043358322884
+      ],
+      "actual_source_pitch_distribution_deg": [
+        3.0,
+        17.427698048608107,
+        23.21953194427561,
+        32.75256634301756,
+        41.86270121727076,
+        50.653823172953786,
+        62.0
+      ],
+      "actual_source_same_length_and_azimuth": true,
+      "age_years": 2.799999952316284,
+      "frame": 43
+    },
+    {
+      "active_sites": 2018,
+      "actual_source_forward_pitch_standard_deviation_deg": 13.638268703985677,
+      "actual_source_minimum_radial_outward_component": 0.46947156278589075,
+      "actual_source_opening_length_bounds_m": [
+        1.8619208333634396e-07,
+        0.026499194021038622
+      ],
+      "actual_source_pitch_distribution_deg": [
+        3.0,
+        13.01234929336473,
+        21.546468103574824,
+        31.314554925786105,
+        40.65762208551171,
+        49.187822222144284,
+        62.0
+      ],
+      "actual_source_same_length_and_azimuth": true,
+      "age_years": 6.199999809265137,
+      "frame": 85
+    },
+    {
+      "active_sites": 0,
+      "age_years": 34.176395416259766,
+      "frame": 239
+    },
+    {
+      "active_sites": 0,
+      "age_years": 34.20000076293945,
+      "frame": 241
+    },
+    {
+      "active_sites": 0,
+      "age_years": 34.20000076293945,
+      "frame": 593
+    }
+  ],
+  "actual_direction_cache_bytes": 1917354,
+  "actual_direction_cache_sha256": "30f666d4037cdfdd693feaec43a08c1d49ea61fde73031b97acf4efd2d66c390",
+  "actual_direction_records_by_carrier": {
+    "0:0": 30,
+    "0:1": 36,
+    "0:124": 16,
+    "0:152": 13,
+    "0:180": 15,
+    "0:2": 34,
+    "0:208": 17,
+    "0:238": 15,
+    "0:265": 13,
+    "0:293": 16,
+    "0:3": 35,
+    "0:323": 18,
+    "0:353": 21,
+    "0:381": 16,
+    "0:39": 11,
+    "0:4": 48,
+    "0:408": 21,
+    "0:438": 25,
+    "0:466": 20,
+    "0:494": 17,
+    "0:5": 69,
+    "0:523": 21,
+    "0:551": 26,
+    "0:579": 23,
+    "0:6": 78,
+    "0:609": 20,
+    "0:636": 20,
+    "0:664": 24,
+    "0:67": 14,
+    "0:95": 12,
+    "1:0": 67,
+    "1:1": 79,
+    "1:124": 35,
+    "1:152": 28,
+    "1:180": 34,
+    "1:2": 74,
+    "1:208": 37,
+    "1:238": 34,
+    "1:265": 28,
+    "1:293": 36,
+    "1:3": 78,
+    "1:323": 39,
+    "1:353": 47,
+    "1:381": 36,
+    "1:39": 25,
+    "1:4": 106,
+    "1:408": 46,
+    "1:438": 57,
+    "1:466": 43,
+    "1:494": 37,
+    "1:5": 153,
+    "1:523": 46,
+    "1:551": 58,
+    "1:579": 49,
+    "1:6": 162,
+    "1:609": 43,
+    "1:636": 45,
+    "1:664": 54,
+    "1:67": 32,
+    "1:95": 27
+  },
+  "actual_existing_3110_axes_5488_later_sprays_unchanged": true,
+  "actual_original_site_and_axial_azimuth_unchanged": true,
+  "all_2379_actual_direct_station_source_fields_except_only_direction_exact": true,
+  "scope": "Pure source directional refinement for same actual D8 juvenile tree, no root revision or native art claim. Existing original 24-vertex curved needle and actual lengths untouched.",
+  "source_D6_manifest_sha256": "4064163478fd96a444014caab92fc9b41f0da30331f42b1a208e7c9ff318c794",
+  "source_D8_actual_RGB_sha256": "17671d77b31b5fb0ea664235cb39bce33253629296f7678a068f31ff2199fce0",
+  "source_D8_actual_continuity_sha256": "21c7c64120931203a4575d4b6a7b93b1a23a6649e97ea90287cc42d3e73407d8",
+  "source_D8_actual_optic_sha256": "29f6457f3fc6b017af58c9d0db550722ee5b44a68db4999491df0aab4d0d4242",
+  "source_D8_actual_png_sha256": "3914d97380e84e87f7b43ad2ecd263c7de01a5ef854747b8a39d59c96d31bc76",
+  "source_D8_actual_supplementary_sites_sha256": "e55871590b49851127e492a91a3aeb181f2855598ad5c2a090b4f886cadf12fe",
+  "source_D8_author_sha256": "f0a6347ceb19788a177f59cca25416e78d63b9c61b0116f025fe3778e7421ef6",
+  "source_D8_independent_base_sha256": "90e25df770fbc4c04dc12cdd4cfe4ec02faa858c1f2e656705ffbc891d5e14f3",
+  "source_D8_independent_juvenile_sha256": "2b096d6ada50b6a0dbebdf31a86bcd3001de4be9ae543daf29e0b2f3de228c35",
+  "source_D8_native_sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "source_D8_pure_sha256": "2853664c1fc92dfab7620c36c3f654a1a1efc9417da7967675e8eeb146333051",
+  "source_original_all_2379_site_rows_sha256": "102e15011eeb9b7b2b13b359ce2ad596a381e2bba6a2fe84457cbfaeafce1fdb"
+}
