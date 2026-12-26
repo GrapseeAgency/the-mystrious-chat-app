@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Actual-Sweetgum-R8L-Distinct-Native-Geometry-Scout-Receipt.json": {
+      "bytes": 4835,
+      "sha256": "4edd568f48c8eea41c16b88a66b2805a00c8e254e316d94f4d60e81306aaebf8"
+    },
+    "Actual-Sweetgum-R8L-Geometry-Only-Art-Readback.json": {
+      "bytes": 1013,
+      "sha256": "44ba1a0d7e7998e989484d0995d75f9af171580529196ea5f96ad5a9b8427a07"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r8L-actual-native-root-scout-readable-source-handoff.v1",
+  "scope": "Actual safe readback and direct worker visual assessment, not full art acceptance. Native pixel file stays local."
+}

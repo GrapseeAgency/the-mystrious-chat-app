@@ -1,0 +1,321 @@
+{
+  "actual_direct_root_geometry_proof_sha256": "e000e4ed0fb57ead669a32d71848f9ac9460fa2d53ff25233b6bfffd7dc2f6f3",
+  "actual_ginkgo_young_geometry_composition_sha256": "f6c5c000bc03d3ce7f1446716743f771f4f4d37266bc779f4ea874296fbfad5d",
+  "actual_native_bark_fields": {
+    "birth": {
+      "bytes": 2120240,
+      "sha256": "dfef96f6d3852e81f87c4c506bec0afe591d7a5b83eb65bfeb030278f560f33f"
+    },
+    "flow": {
+      "bytes": 6360720,
+      "sha256": "49960ec27d2b2ca57def1b2360f4f97574a5b2e987b20f771f8aaa166d55b496"
+    },
+    "rest": {
+      "bytes": 6360720,
+      "sha256": "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1"
+    }
+  },
+  "actual_native_curvilinear_chart": {
+    "axial": {
+      "bytes": 2120240,
+      "sha256": "5d3f8f3ade2c4ec086ac9b6dc0c240f6226b85622ad1d680a008fc3b7b2bef25"
+    },
+    "radial": {
+      "bytes": 6360720,
+      "sha256": "108121ffa87be76480464ca94292e9a84619f545fd195174ab7112f4674f66f1"
+    }
+  },
+  "actual_native_grass": {
+    "actual_clock_drivers_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+    "actual_node_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+    "face_sizes_sha256": "745dbbf553a0dd205d09f169e28aca942f44e979885948c740c6a44f5f9a400c",
+    "faces": 111718,
+    "faces_flat_sha256": "a15384a50bb2ffffe0d4ea3e3705a372120ff26114e9cb0df8b4aa086a2f5d9d",
+    "fade_sha256": "c6eb07dfa52c63c6bfb08c97713e151c9b3a7d7b2eeb21d6cc8f6033342c2dfd",
+    "near_sha256": "c84e260ff623a1cfa60b7c15e306b7d8a19ee9b2a374e84e1a7cf17ae3afb270",
+    "origin_sha256": "906f229225c3e4892f246daf32a92ec12e6986fd980175944546091c4499b90b",
+    "roles_sha256": "66a1e033bc1b9e79894c371c86c3887732022cc39c3850ca7f75b1d4627c93e3",
+    "smooth_sha256": "5b97d52589a0f8af6731567aa40c019b8786783082f8d2b97abfa1f9d480278d",
+    "vertices": 193040,
+    "vertices_sha256": "91b1a786630842e3d7b33764196fc4c797b70b074a17e41a8fc6188340282604"
+  },
+  "actual_new_earlier_turf_proof_sha256": "bd6919dd033d15fbb0a9c9ce99edbd8611cbf29fa2ca3f04bd53170f21134fc4",
+  "actual_new_native_keys": [
+    {
+      "actual_old_R7_original_key_sha256": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "actual_original_source_prefix_sha256": "e6df0b60ed4f0fa617dab6e1b64f4d48dd75d435713234b1e0689cea1b9ad5dd",
+      "age": 0.0,
+      "index": 0,
+      "sha256": "44963a919e46ac9abd786909240befd9067c5d2b10f8c2476804c5e36acc8ca3"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "actual_original_source_prefix_sha256": "1f1c3f18f967b6fab4c0825fe1a3e647833fe3b9221fae06b1c52b2643f3f318",
+      "age": 0.038,
+      "index": 1,
+      "sha256": "55fa4a277fea4ce808b585332c2bb7e504204de5264dd709fe3fd8e851313600"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "actual_original_source_prefix_sha256": "e44cd67afe36b5173732282d0ff333d69e30710d11f735795b923d1d2e20586d",
+      "age": 0.083,
+      "index": 2,
+      "sha256": "5d1a8c4f6ea6fd1af0b5ac4f5f0204a4d50ea5a8610a8c186bd426cfb10a3a71"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "actual_original_source_prefix_sha256": "bcc7b8adfdfb037125f7b96b80c0aef3ad5db2d0d5494077e8ef9f8b8d88d7bf",
+      "age": 0.13,
+      "index": 3,
+      "sha256": "49dec2d24555e9561392d0124b38bfdf9782b63620e52b7ee7446f23b2b2d6cc"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "actual_original_source_prefix_sha256": "fe71f7153e5822c40dc607c79a7bbec519b93b24d5aaffaf4eccf768b58e63cf",
+      "age": 0.18,
+      "index": 4,
+      "sha256": "a2737e30bfda9d58ddf0d7b97fe392a50d21a188754a537b1812dbbcbbd8f7d7"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "actual_original_source_prefix_sha256": "f04ea89082f3f1a1322e24ba2b02a5f1709c45e442fb48e7a5818320ad4cef53",
+      "age": 0.236,
+      "index": 5,
+      "sha256": "362213719d8d3570b62600efe1851fe99eadd38d4f4441ef4dc2cdae1188822d"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "actual_original_source_prefix_sha256": "fb5d5349d828efa09dc90df2dfc9af775561a055551bda8d636b10cfa8823e13",
+      "age": 0.29,
+      "index": 6,
+      "sha256": "c723fff6d444be7a7ad08df7c1023592eac9fb9fc36ff45189b215c33c6abd34"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "actual_original_source_prefix_sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "age": 0.345,
+      "index": 7,
+      "sha256": "a03ad8f698d45b99fc2101115391dda57fed6c16529f30f6bd07c69a136bf1f4"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "actual_original_source_prefix_sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "age": 0.404,
+      "index": 8,
+      "sha256": "e85671b1291c9c716336995bdbd553e3275f35a196c634ea29cd212a0041ab21"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "actual_original_source_prefix_sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "age": 0.46,
+      "index": 9,
+      "sha256": "805e8dd01c21cc790d81a16236239e303401b2b5c48fb8b3039aca1ac3b8df0a"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "actual_original_source_prefix_sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "age": 0.516,
+      "index": 10,
+      "sha256": "47fbba45c0aab3dc336746a2a95adf7055c9585a4bc9f3a644cf0cbd3d204e24"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "actual_original_source_prefix_sha256": "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "age": 0.576,
+      "index": 11,
+      "sha256": "869d978f945ebaae76c45faea1f8a3478f70d84598be61e81c8fa35be9417c91"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "actual_original_source_prefix_sha256": "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "age": 0.635,
+      "index": 12,
+      "sha256": "8f26b742d9b53980880cb9d63a14cbd2b59b6132632f7897e862c635976a8679"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "actual_original_source_prefix_sha256": "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "age": 0.691,
+      "index": 13,
+      "sha256": "46c7275b0db8a83e734d82b6dc9b09fefb5dd491f121d42eff957356eef91665"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "actual_original_source_prefix_sha256": "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "age": 0.748,
+      "index": 14,
+      "sha256": "151f4c09bac807a892c15ae9c38faf6870a3cc87d66547de8727c7dc0166fb7c"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "actual_original_source_prefix_sha256": "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "age": 0.807,
+      "index": 15,
+      "sha256": "4aeb4b7b6811d5cf00a6195cbe12e896f431a478cb6ee4b34cf7192b667d4cb6"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "actual_original_source_prefix_sha256": "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "age": 0.86,
+      "index": 16,
+      "sha256": "8a363d0a0afb68b2a4e843b0947feedbc0f59dadbf479f65f24b0b2f7d582d48"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "actual_original_source_prefix_sha256": "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "age": 0.906,
+      "index": 17,
+      "sha256": "8ff1d1be91183be2c65174b9202eb48d3ebd84609ea15a03c124aacaf2b75ffc"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "actual_original_source_prefix_sha256": "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "age": 0.955,
+      "index": 18,
+      "sha256": "3af321894675aedc27e1139440dec2caf35ac123826452f85d8c82adee622331"
+    },
+    {
+      "actual_old_R7_original_key_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+      "actual_original_source_prefix_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+      "age": 1.0,
+      "index": 19,
+      "sha256": "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1"
+    }
+  ],
+  "actual_new_native_mesh_source": {
+    "actual_new_native_edge_count": 1102946,
+    "actual_new_native_edge_order_sha256": "3fa967278a3f3a7d68f98a86d3c8c4856082fff99dcbe9aa8b4b031c75503ed4",
+    "actual_new_native_mesh": "Living root forks | original cambial mesh",
+    "actual_new_native_original_shape_driver_sha256": "727d486a2f15056e0361752ddfa49775753569ce36c33e11cee9a4c1932ac271",
+    "actual_new_native_physical_fields_sha256": {
+      "cambial_bark_axis_flow": "49960ec27d2b2ca57def1b2360f4f97574a5b2e987b20f771f8aaa166d55b496",
+      "cambial_bark_birth_age": "dfef96f6d3852e81f87c4c506bec0afe591d7a5b83eb65bfeb030278f560f33f",
+      "cambial_bark_rest_m": "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1",
+      "living_bark_axial_metres": "5d3f8f3ade2c4ec086ac9b6dc0c240f6226b85622ad1d680a008fc3b7b2bef25",
+      "living_bark_radial_metres": "108121ffa87be76480464ca94292e9a84619f545fd195174ab7112f4674f66f1"
+    },
+    "actual_new_physical_root_material_chart": [
+      {
+        "actual_new_radial_physical_max_per_ring_m": [
+          0.04401588995892633,
+          0.033466529829423095,
+          0.02689791267418094,
+          0.021249356017618567,
+          0.01589555817226223,
+          0.010309439382256837,
+          0.005774050394349803,
+          0.002356301745338006
+        ],
+        "actual_new_root_local_physical_arc_m": [
+          0.031068094918424674,
+          0.06186303850009318,
+          0.1029892845915665,
+          0.15142033162768506,
+          0.19997900437076543,
+          0.249086310963277,
+          0.3024085933956984,
+          0.3530473762309852
+        ],
+        "actual_root_parent_chart_mean_axial_m": 0.855196475982666,
+        "new_true_bark_field_vertices": 48,
+        "source_parent_root_axis": 3
+      },
+      {
+        "actual_new_radial_physical_max_per_ring_m": [
+          0.039833498928317564,
+          0.03244461155663038,
+          0.027100242588399857,
+          0.021437122262788582,
+          0.016070227663433412,
+          0.010428390911874209,
+          0.005843520133237166,
+          0.0023852468938210174
+        ],
+        "actual_new_root_local_physical_arc_m": [
+          0.0311459825884541,
+          0.06199075748532468,
+          0.10319216848111595,
+          0.15076256367998384,
+          0.19941998971253214,
+          0.24862334001070355,
+          0.30204275595022634,
+          0.3527795225077585
+        ],
+        "actual_root_parent_chart_mean_axial_m": 0.8788712024688721,
+        "new_true_bark_field_vertices": 48,
+        "source_parent_root_axis": 5
+      }
+    ],
+    "actual_old_original_material_data_names": [
+      "Historical wood 0 | Ginkgo biloba 'Autumn Gold'",
+      "Historical wood 1 | Ginkgo biloba 'Autumn Gold'",
+      "Historical wood 2 | Ginkgo biloba 'Autumn Gold'",
+      "Historical wood 3 | Ginkgo biloba 'Autumn Gold'"
+    ],
+    "actual_physical_native_edge_selection_sha256": "fafc24852fa6c198f71cd7c88ae76e47380cecf3ccd3112025e54962a1a69522"
+  },
+  "actual_new_native_topology_sha256": {
+    "indices": "446f09947cc6c8614ee29ed073f0e88d48c508d195d9c961c04fc36434f061ab",
+    "offset": "121dd74bbe2290fcf229a21f9b24deb740d62289cfc48fcf399462c78fd6517a",
+    "roles": "75e570cd4eeecc075cde2e1ea8db0f1a1942f7b672ba71d28523f2aa8c2a5265"
+  },
+  "actual_new_physical_field_proof_sha256": "987198d77799ab4ae0a63307199c47091f8a00c2ad1fdfaf02ec8cd8a6f2a383",
+  "edition": "native-v5.2r8L-direct-lateral-root-forks",
+  "new_master": {
+    "bytes": 72158953,
+    "name": "Autumn-Gold-Ginkgo-Living-Lateral-Root-Forks-v5.2r8L.blend",
+    "sha256": "c82332c9ab8ee96a05aa7be236293733b4f26b55a84c10e6e4bc0bd26ab80307"
+  },
+  "original_exact_scene_state": {
+    "actual_original_bark_graphs": {
+      "0": "3d23d4a8fc83c2a92fc48bd531d5993bf5ff0721267fa9e1b911ed8c5f0f6200",
+      "1": "d2c8935f73c40688ba9177024298a2facca5a4e761579ef947a7cd6dc7b5ecdb",
+      "2": "0bd9ae2a7dc58b9cd50958ce8ee17f3477d636ba90c835a4954a9eeccaae7ace",
+      "3": "f1fa8f2eb521b6e1607489b4864f656c48b02c28140423fe6c074efe0b6ceb94"
+    },
+    "old_meadow_fixed": {
+      "driver_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+      "hide_render": false,
+      "material_slots": [
+        "Young meadow blade 0",
+        "Young meadow blade 1",
+        "Young meadow blade 2",
+        "Young meadow blade 3",
+        "Young meadow blade 4"
+      ],
+      "modifier_ids": [
+        [
+          "Rooted fine meadow | curved true blade tufts",
+          "NODES",
+          "Rooted fine meadow | curved true blade tufts"
+        ]
+      ],
+      "native_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+      "parent": null,
+      "transform": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "prior_note_sha256": "6680da2ea5c16daf69ba43e15a0272d5f53d5272a97c3a365a77fa6ab66a83b4",
+    "protected_scene": "01360c6d884bba80d9d261e4fe44d0bd15ac41c07a36347291c73768b2a9f8e8"
+  },
+  "prior_native_readback_sha256": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a",
+  "prior_native_sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e",
+  "schema": "anuxeve.rare-tree.direct-native-lateral-root-author.v1",
+  "scope": "Actual original same R7 tree two new welded rooted lateral branches, true material physical grain charts and existing source turf. Ginkgo separately proven young geometry composition disclosed. No optical acceptance.",
+  "species": "ginkgo"
+}

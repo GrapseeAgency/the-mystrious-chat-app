@@ -1,0 +1,26 @@
+{
+  "actual_full_decoded_sha256": "5f2205181cb2ec81bcee615d30f937e02e18e80def53c6f06b210dede415e4eb",
+  "actual_independent_stock_source_sha256": "0387e13656f9e1dcf2e03f63700df214edf96e92f0858803fa85f8940ce5a4c4",
+  "actual_master": {
+    "decoded_bytes": 143175356,
+    "encoded_bytes": 47842315,
+    "encoded_sha": "46d0b9c66021b3422f35726df83eb720ea9fc4a9ca2b8db4dacf960933746821",
+    "frames": 201,
+    "readback_sha": "0387e13656f9e1dcf2e03f63700df214edf96e92f0858803fa85f8940ce5a4c4",
+    "vertices": 290543
+  },
+  "exact_factory_ui_relative_neutral": [
+    {
+      "bytes": 1090,
+      "exact_relative_neutral": true,
+      "field": "dir[1090]",
+      "field_offset": 171624,
+      "sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+      "structure": "FileSelectParams"
+    }
+  ],
+  "host_prefix_hits": 0,
+  "schema": "anuxeve.rare-tree.r8L-direct-lateral-root-actual-native-neutral-identity.v1",
+  "scope": "Exact full decoded actual local native R8L source, neutral metadata, independent native root geometry stock readback. No rewrite, transfer or optics.",
+  "species": "sweetgum"
+}

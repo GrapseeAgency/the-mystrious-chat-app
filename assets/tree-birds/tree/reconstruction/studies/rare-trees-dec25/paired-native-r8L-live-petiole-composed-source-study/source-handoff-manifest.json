@@ -1,0 +1,47 @@
+{
+  "exact_dependency_count": 148,
+  "files": {
+    "actual_r8L_same_living_petiole_source_rebind.py": {
+      "bytes": 7144,
+      "sha256": "b49827e8c99816b7067cca12a7e357594332bb07a842f598cc440697b0f7e417"
+    },
+    "ginkgo-Actual-R8L-Live-Petiole-Current-Lateral-Root-Disjoint-Rebind.json": {
+      "bytes": 41997,
+      "sha256": "032b74cc7d5ede710f17a93165779d961ce5c15453cc0ed15657647056104965"
+    },
+    "native_r8L_life_with_petioles_stock.py": {
+      "bytes": 1796,
+      "sha256": "60ad25a35fb727d7e20185b15b34d602adca2a62f9f3a037130ce428fe6844b6"
+    },
+    "native_r8L_live_petioles_combined_author_reopen.py": {
+      "bytes": 15049,
+      "sha256": "a25c143a3d0c6c018915019cad71e4ae0227574cffdecf35ef6ddebe61c67133"
+    },
+    "r8L_combined_live_petiole_native_guard.py": {
+      "bytes": 15338,
+      "sha256": "c132a4494473bd946754c08524bc03115565bed849419aaa7d111d4e5ed9ba1f"
+    },
+    "read_actual_r8L_direct_root_native_keys.py": {
+      "bytes": 4746,
+      "sha256": "9f5cd0fd27763fafe27f1b6888ba05cafaf3e337cc9b6b9f99024f11c55c383b"
+    },
+    "root-run-r8L-composed-live-petiole-author-local.sh": {
+      "bytes": 785,
+      "sha256": "9035c696e6c38a6636dc8a158244b5ad70263bdaebec6f00d7e65145a91c750d"
+    },
+    "source-manifest.json": {
+      "bytes": 40765,
+      "sha256": "1fcf34fcf74b377c75a27d8a99111616203a2f1b326031189e964db083282f5f"
+    },
+    "sweetgum-Actual-R8L-Live-Petiole-Current-Lateral-Root-Disjoint-Rebind.json": {
+      "bytes": 42582,
+      "sha256": "2644394f3500a0f444086a1227e628b5b0cd511744d717aa4462891a46ad6eaa"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r8L-current-native-roots-and-original-living-petioles-convergence-source-handoff.v1",
+  "scope": "Both actual R8L independently reopened and decoded key banks, current R8L original living donor/foreign-root disjoint all39 native source dates, 5,478 G and21,387 S original physically supported native leaf rows. Native root/wood/bark/chart/grass and all original actor host/time/rest/ground fields retained; additive living orientation smoothly returns to original flight rotation. Actual source closure only; no native output or visual acceptance. Supersedes separate proposal for root native author selection, no prior source overwrite.",
+  "source_manifest": {
+    "bytes": 40765,
+    "sha256": "1fcf34fcf74b377c75a27d8a99111616203a2f1b326031189e964db083282f5f"
+  }
+}

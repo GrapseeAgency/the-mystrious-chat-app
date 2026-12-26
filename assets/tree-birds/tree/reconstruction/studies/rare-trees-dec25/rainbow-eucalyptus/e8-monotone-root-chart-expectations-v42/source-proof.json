@@ -1,0 +1,293 @@
+{
+  "actual_all_13_true_developmental_age_projection_grade_witness": [
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.010969485609761995,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 1452,
+      "actual_small_early_generated_tip_xy_difference_m": 0.002287271676115641,
+      "age_years": 0.0
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.010969707068665461,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 1438,
+      "actual_small_early_generated_tip_xy_difference_m": 0.0022797588392978268,
+      "age_years": 0.15
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.010948321301849452,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 1390,
+      "actual_small_early_generated_tip_xy_difference_m": 0.0022671164649425706,
+      "age_years": 0.4
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.010951072229308655,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 1198,
+      "actual_small_early_generated_tip_xy_difference_m": 0.002246574118861015,
+      "age_years": 0.8
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.010952407727222519,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 1142,
+      "actual_small_early_generated_tip_xy_difference_m": 0.0022439791051775664,
+      "age_years": 0.85
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.010970607513392974,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 973,
+      "actual_small_early_generated_tip_xy_difference_m": 0.002236157770229553,
+      "age_years": 1.0
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.011260855083623046,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 357,
+      "actual_small_early_generated_tip_xy_difference_m": 0.002209693469844743,
+      "age_years": 1.5
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.011846812014003977,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 263,
+      "actual_small_early_generated_tip_xy_difference_m": 0.002182624271165425,
+      "age_years": 2.0
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.012672001579071678,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 269,
+      "actual_small_early_generated_tip_xy_difference_m": 0.0021380553648259284,
+      "age_years": 2.8
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.013000745346535517,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 279,
+      "actual_small_early_generated_tip_xy_difference_m": 0.002044271933245115,
+      "age_years": 4.4
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.014377405105289336,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 281,
+      "actual_small_early_generated_tip_xy_difference_m": 0.0019313616175918892,
+      "age_years": 6.2
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.01796383888782318,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 281,
+      "actual_small_early_generated_tip_xy_difference_m": 0.0014177424757235144,
+      "age_years": 13.2
+    },
+    {
+      "actual_generated_buried_tip_max_grade_m": -0.0669999911270595,
+      "actual_new_negative_triangle_exposed_gt1mm_count": 0,
+      "actual_new_negative_triangle_max_above_grade_m": 0.0,
+      "actual_new_projection_negative_triangle_count": 0,
+      "actual_old_inherited_negative_projection_triangle_count": 286,
+      "actual_small_early_generated_tip_xy_difference_m": 2.168404344971009e-19,
+      "age_years": 27.5
+    }
+  ],
+  "actual_all_curvature_variants": [
+    {
+      "crest_m": 0.19212646319660587,
+      "dihedral_p90_deg": 50.6362369403063,
+      "dihedral_p99_deg": 109.67627292494693,
+      "far_visible_area_m2": 0.00026581646971198013,
+      "max_dihedral_deg": 151.85045339955084,
+      "minimum_xy_projected_twice_area": 3.207950806897551e-05,
+      "negative_projection_triangles": 0,
+      "reach_m": 0.8502211742247944,
+      "source_metric_gradient_smoothing_weight": 0.0,
+      "visible_negative_projection_triangles": 0,
+      "visible_projected_area_m2": 0.29679619045833244
+    },
+    {
+      "crest_m": 0.19212646319660587,
+      "dihedral_p90_deg": 48.718843561808804,
+      "dihedral_p99_deg": 106.3986523964552,
+      "far_visible_area_m2": 0.00026581646971198013,
+      "max_dihedral_deg": 137.2898220637299,
+      "minimum_xy_projected_twice_area": 3.207950806897551e-05,
+      "negative_projection_triangles": 0,
+      "reach_m": 0.8502211742247944,
+      "source_metric_gradient_smoothing_weight": 1e-06,
+      "visible_negative_projection_triangles": 0,
+      "visible_projected_area_m2": 0.2913910920172112
+    },
+    {
+      "crest_m": 0.19212646319660587,
+      "dihedral_p90_deg": 46.43143111322252,
+      "dihedral_p99_deg": 100.86643966051662,
+      "far_visible_area_m2": 0.00026581646971198013,
+      "max_dihedral_deg": 127.2918516091204,
+      "minimum_xy_projected_twice_area": 3.207950806897551e-05,
+      "negative_projection_triangles": 0,
+      "reach_m": 0.8502211742247944,
+      "source_metric_gradient_smoothing_weight": 3e-06,
+      "visible_negative_projection_triangles": 0,
+      "visible_projected_area_m2": 0.28869364687102395
+    },
+    {
+      "crest_m": 0.19212646319660587,
+      "dihedral_p90_deg": 42.21706022346728,
+      "dihedral_p99_deg": 91.13261463030328,
+      "far_visible_area_m2": 0.00026581646971198013,
+      "max_dihedral_deg": 118.21980464455662,
+      "minimum_xy_projected_twice_area": 3.207950806897551e-05,
+      "negative_projection_triangles": 0,
+      "reach_m": 0.8502211742247944,
+      "source_metric_gradient_smoothing_weight": 1e-05,
+      "visible_negative_projection_triangles": 0,
+      "visible_projected_area_m2": 0.28622054208968284
+    },
+    {
+      "crest_m": 0.19212646319660587,
+      "dihedral_p90_deg": 40.10915585476813,
+      "dihedral_p99_deg": 81.9252615271098,
+      "far_visible_area_m2": 0.00044663547335628816,
+      "max_dihedral_deg": 116.2813553445726,
+      "minimum_xy_projected_twice_area": 3.207950806897551e-05,
+      "negative_projection_triangles": 0,
+      "reach_m": 0.8445542976270681,
+      "source_metric_gradient_smoothing_weight": 2e-05,
+      "visible_negative_projection_triangles": 0,
+      "visible_projected_area_m2": 0.28610416717590736
+    },
+    {
+      "crest_m": 0.19212646319660587,
+      "dihedral_p90_deg": 38.33048016825971,
+      "dihedral_p99_deg": 74.56449320784635,
+      "far_visible_area_m2": 0.00044663547335628816,
+      "max_dihedral_deg": 114.81731486069039,
+      "minimum_xy_projected_twice_area": 3.207950806897551e-05,
+      "negative_projection_triangles": 0,
+      "reach_m": 0.8445542976270681,
+      "source_metric_gradient_smoothing_weight": 3e-05,
+      "visible_negative_projection_triangles": 0,
+      "visible_projected_area_m2": 0.2875624794128162
+    },
+    {
+      "crest_m": 0.19212646319660587,
+      "dihedral_p90_deg": 35.97886934928054,
+      "dihedral_p99_deg": 67.10228566304767,
+      "far_visible_area_m2": 0.0007415904759507929,
+      "max_dihedral_deg": 114.41580839696292,
+      "minimum_xy_projected_twice_area": 3.207950806897551e-05,
+      "negative_projection_triangles": 0,
+      "reach_m": 0.8462426708308258,
+      "source_metric_gradient_smoothing_weight": 5e-05,
+      "visible_negative_projection_triangles": 0,
+      "visible_projected_area_m2": 0.2916950315992896
+    },
+    {
+      "crest_m": 0.19212646319660587,
+      "dihedral_p90_deg": 32.60006176493342,
+      "dihedral_p99_deg": 62.63517605182751,
+      "far_visible_area_m2": 0.001684223010242195,
+      "max_dihedral_deg": 114.72719287260762,
+      "minimum_xy_projected_twice_area": 3.207950806897551e-05,
+      "negative_projection_triangles": 0,
+      "reach_m": 0.8669572398658684,
+      "source_metric_gradient_smoothing_weight": 0.0001,
+      "visible_negative_projection_triangles": 0,
+      "visible_projected_area_m2": 0.305038605344876
+    },
+    {
+      "crest_m": 0.19212646319660587,
+      "dihedral_p90_deg": 29.101301240368045,
+      "dihedral_p99_deg": 57.11324500777118,
+      "far_visible_area_m2": 0.012501425887065924,
+      "max_dihedral_deg": 107.12010272982025,
+      "minimum_xy_projected_twice_area": 3.207950806897551e-05,
+      "negative_projection_triangles": 0,
+      "reach_m": 0.9791094378464047,
+      "source_metric_gradient_smoothing_weight": 0.0003,
+      "visible_negative_projection_triangles": 0,
+      "visible_projected_area_m2": 0.36434940288338846
+    }
+  ],
+  "actual_all_generated_buried_tip_z_coordinates_exact_three_keys": true,
+  "actual_all_original_shared_bole_and_original_other_geometry_exact_three_keys": true,
+  "actual_all_true_original_eight_underlying_root_sources_unchanged": true,
+  "actual_mature_full_and_root_full_generated_buried_tip_endpoints_exact": true,
+  "actual_native_acceptance": false,
+  "actual_new_mature_root_projection_and_curvature": {
+    "crest_m": 0.19212646319660587,
+    "dihedral_p90_deg": 32.60006176493342,
+    "dihedral_p99_deg": 62.63517605182751,
+    "far_visible_area_m2": 0.001684223010242195,
+    "max_dihedral_deg": 114.72719287260762,
+    "minimum_xy_projected_twice_area": 3.207950806897551e-05,
+    "negative_projection_triangles": 0,
+    "reach_m": 0.8669572398658684,
+    "source_metric_gradient_smoothing_weight": 0.0001,
+    "visible_negative_projection_triangles": 0,
+    "visible_projected_area_m2": 0.305038605344876
+  },
+  "actual_old_mature_root_projection_and_curvature": {
+    "crest_m": 0.19212646319660587,
+    "dihedral_p90_deg": 42.99849208004455,
+    "dihedral_p99_deg": 151.93636193796897,
+    "far_visible_area_m2": 0.009798756893042547,
+    "max_dihedral_deg": 179.88575340069983,
+    "minimum_xy_projected_twice_area": -0.006684971263776873,
+    "negative_projection_triangles": 286,
+    "reach_m": 0.9830722990159569,
+    "visible_negative_projection_triangles": 9,
+    "visible_projected_area_m2": 0.35768824182184356
+  },
+  "actual_only_tiny_thin_pre_emergence_generated_tip_xy_position_fix_m": 0.002287272060642342,
+  "actual_source_native_root_chart_ready": true,
+  "actual_three_existing_root_shape_clock_functions_unchanged": true,
+  "local_source_files": [
+    {
+      "bytes": 274956,
+      "name": "thin-root-chart.f32",
+      "sha256": "1ed226079e361b87b3df6693614c5a9b7d91107757574bd8e465e50e6dbbbce7"
+    },
+    {
+      "bytes": 274956,
+      "name": "full-root-chart.f32",
+      "sha256": "9e9b2b410f758a109a641c5a413ad07c8f3931a0ab7949fa8f6f5d10089f6964"
+    },
+    {
+      "bytes": 274956,
+      "name": "root-full-chart.f32",
+      "sha256": "6d6db366207ad7e3fa5d39868897aa9ea369eaf24cea4c298c8c02c8d9175aff"
+    }
+  ],
+  "scope": "E8 actual same-tree root chart correction, preserving all original shared bole, tip and other vertices across three real native source shape keys; no Blender/optical acceptance.",
+  "source_exact_E7_native_sha256": "1e233178ce1561956447e27c445671e06092bb552bbd13473a8fd4087b0975b0",
+  "source_exact_failed_E7_image_sha256": "c053dfe06d4fbba01c9a58e468b9832fd14271e35e86833b3f50bde13cee60da"
+}

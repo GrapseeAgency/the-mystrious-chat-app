@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Actual-Ginkgo-R8L-Distinct-Native-Geometry-Scout-Receipt.json": {
+      "bytes": 4827,
+      "sha256": "c21e77aa79f19d677517336e43750229693e5447e4d3df51319c96bf7a566a66"
+    },
+    "Actual-Ginkgo-R8L-Geometry-Only-Art-Readback.json": {
+      "bytes": 1046,
+      "sha256": "9bafc9b5d5328181e3683bd1c720a940f667afb8b4f7fb48d71a7fba774f31e4"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r8L-actual-native-root-scout-readable-source-handoff.v1",
+  "scope": "Actual safe readback and direct worker visual assessment, not full art acceptance. Native image remains local."
+}

@@ -1,0 +1,102 @@
+{
+  "input_files": {
+    "author": {
+      "path": "american-sweetgum-v41r8L-direct-lateral-root-native-author-first/American-Sweetgum-Living-Lateral-Root-Forks-v4.1r8L.author.json",
+      "pin": {
+        "bytes": 14702,
+        "sha256": "0a1358fef0785c8e2d9297a8bb2c7961964c9d2b1361f36a8ebf8642f0a87048"
+      }
+    },
+    "author_guard": {
+      "path": "american-sweetgum-v41r8L-direct-lateral-root-native-author-first-state/Direct-Lateral-Root-Native-Guard-Receipt.json",
+      "pin": {
+        "bytes": 1551,
+        "sha256": "ef86c1356f5cbf025f19ec5eb75e11a1c72a01f79de926b48943f71d0aab69a6"
+      }
+    },
+    "geometry_proof": {
+      "path": "paired-native-r7-direct-original-root-fork-source-study/sweetgum-Actual-Current-R7-Direct-Physical-Visible-Lateral-Root-Full-Source-Pilot.json",
+      "pin": {
+        "bytes": 144796,
+        "sha256": "f25403c9aa55bc762ac73a519a83077849dd18e7e4256eb26c7e49ce8052f970"
+      }
+    },
+    "master": {
+      "path": "american-sweetgum-v41r8L-direct-lateral-root-native-author-first/American-Sweetgum-Living-Lateral-Root-Forks-v4.1r8L.blend",
+      "pin": {
+        "bytes": 47842315,
+        "sha256": "46d0b9c66021b3422f35726df83eb720ea9fc4a9ca2b8db4dacf960933746821"
+      }
+    },
+    "old_helper": {
+      "path": "paired-native-r7-broad-root-foot-matched-optical-source/sweetgum/r7_broad_foot_optical_renderer.py",
+      "pin": {
+        "bytes": 12685,
+        "sha256": "0db488e4d80a1094db72354b3d1c6663394b082db7a4e1eab4c413728c337398"
+      }
+    },
+    "plan": {
+      "path": "paired-r6-side-root-mantle-matched-optical-source/cambial_close_review_plan_v2.json",
+      "pin": {
+        "bytes": 18809,
+        "sha256": "77fac29fc899614d66c0ace2cd4b4396197dc9640886787787680a81571f4755"
+      }
+    },
+    "previous_png": {
+      "path": "sweetgum-v41r5-native-root-front-f0506-first/Cambial-sweetgum-adult-root-front-f0506.png",
+      "pin": {
+        "bytes": 502023,
+        "sha256": "f4b8e391239dd04aae47b0d2e01e80e9d594b9544bce0ee94896f6febf562faa"
+      }
+    },
+    "previous_receipt": {
+      "path": "sweetgum-v41r5-native-root-front-f0506-first/Native-Cambial-Review-Receipt.json",
+      "pin": {
+        "bytes": 4331,
+        "sha256": "4be96835621a7926f8071260c5825ec4962aa600967db25d644900eccc417c6e"
+      }
+    },
+    "prior_failure": {
+      "path": "paired-native-r7-broad-root-foot-matched-optical-source/sweetgum/Actual-R7-Prior-Original-Ray-Crop-Wall-Failure-Safe.json",
+      "pin": {
+        "bytes": 927,
+        "sha256": "c71edf070fd80b0bf1f5536949b20a8255ac0bbd9da93e558c0c9f1a482bce1c"
+      }
+    },
+    "projection": {
+      "path": "paired-native-r7-direct-original-root-fork-source-study/sweetgum-Actual-R8L-Direct-Lateral-Root-Same-Ray-Diagnostic-Source-Plan.json",
+      "pin": {
+        "bytes": 4034,
+        "sha256": "6e075b37ed5bb3a5d77659104458699e1cc6d4ce4fdaeb4a9ee99af042c8b4a2"
+      }
+    },
+    "source_manifest": {
+      "path": "paired-native-r7-direct-original-root-fork-source-study/source-manifest.json",
+      "pin": {
+        "bytes": 35726,
+        "sha256": "02e5395ea8e31a03656febaba2554598c64f5e754ed22dfe0cf45fbad25d6288"
+      }
+    },
+    "stock": {
+      "path": "american-sweetgum-v41r8L-direct-lateral-root-native-reopen-first/Native-Lifecycle-Readback.json",
+      "pin": {
+        "bytes": 40715,
+        "sha256": "0387e13656f9e1dcf2e03f63700df214edf96e92f0858803fa85f8940ce5a4c4"
+      }
+    },
+    "stock_guard": {
+      "path": "american-sweetgum-v41r8L-direct-lateral-root-native-reopen-first-state/Direct-Lateral-Root-Native-Guard-Receipt.json",
+      "pin": {
+        "bytes": 1335,
+        "sha256": "46e4a9d2277dda533cd142ffb1b75487793736d1c1bebae2e95d72316f39101f"
+      }
+    }
+  },
+  "renderer": {
+    "bytes": 8847,
+    "sha256": "4fe1ae3a534e574a6f18a338ddc6114545e606414f1f1aa0aa5da6c16ce6f7ff"
+  },
+  "schema": "anuxeve.rare-tree.r8L-distinct-root-geometry-optical-bound-inputs.v1",
+  "scope": "Actual post-R8L distinct eight native sample root geometry only. Earlier failed R7 not rerun. Same exact physical rays and held author/stock native evidence; lower OIDN stochastic quality and border context explicit.",
+  "species": "sweetgum"
+}

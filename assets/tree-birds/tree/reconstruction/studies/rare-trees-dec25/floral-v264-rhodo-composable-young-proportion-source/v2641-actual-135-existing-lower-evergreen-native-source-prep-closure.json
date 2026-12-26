@@ -1,0 +1,33 @@
+{
+  "actual_new_fixed_true_leaf_pairs_future_distinct_stage": 20,
+  "authored_native_by_worker": false,
+  "older_source_kept_exact": true,
+  "other_original_true_leaf_pairs_future_distinct_stage": 164,
+  "pure_exact_source_pin_preflight_passed": true,
+  "remote_readback_verified": false,
+  "scope": "Distinct first genuine partial source-only native author candidate. No native launch. Only existing135 true original paired low evergreen leaves of future319; their staggered actual old-clock retention dates and actual source same-metric world/ground and noninteger visibility handoff proof. All56 actual original raw body keys, unchanged original static owner/data/action roster and source event clock. Original complete custody host before/after, native compressed SHA custody only, no expensive duplicate decoded whole-stream prior proof within guarded native job, no full evaluated scene pose snapshots or frame_set or body age retime. New20/remaining164/common age action clock/bark all independent future stages. No full or final claim. Same original240s native caps.",
+  "source_files": [
+    {
+      "bytes": 11271,
+      "path": "floral-v264-rhodo-composable-young-proportion-source/author_actual_v2641_lower_retention.py",
+      "sha256": "c374e9993a49d4d292487a256235081c75f3b94ea2fda37fca48793d44061b70"
+    },
+    {
+      "bytes": 5645,
+      "path": "floral-v264-rhodo-composable-young-proportion-source/exact_metric_handoff_by_scope.py",
+      "sha256": "edfb03361843c98cf31f3a0e90afb78c70c96ed8ce5be59635fc4ab891d80415"
+    },
+    {
+      "bytes": 9822,
+      "path": "floral-v264-rhodo-composable-young-proportion-source/guard_actual_v2641_lower_retention_author.py",
+      "sha256": "ccca0576af7082f43f8f9ed42a00a2b5df03d6d4d11778d8418144771a2471a2"
+    }
+  ],
+  "source_previous_guard_failure": {
+    "bytes": 1683,
+    "path": "floral-v264-rhodo-composable-young-proportion-source/v2633-safe-author-failure-receipt.json",
+    "sha256": "3eb1d30e47b69c56e3caefea8bc5ea5f4b141a9238adf75e668dbec998c1d817"
+  },
+  "target_scope_native_leaf_count": 135,
+  "total_future_physical_pairs": 319
+}

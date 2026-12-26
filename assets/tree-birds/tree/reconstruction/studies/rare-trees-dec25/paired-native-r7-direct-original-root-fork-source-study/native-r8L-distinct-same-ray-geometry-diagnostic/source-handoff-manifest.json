@@ -1,0 +1,238 @@
+{
+  "actual_native_local_master_and_safe_receipts": {
+    "ginkgo": {
+      "author": {
+        "bytes": 14911,
+        "sha256": "062a416ed3dac23a279211e2a9e816e9040c83e5e4d8f26e2ef146a7d8405177"
+      },
+      "author_guard": {
+        "bytes": 1550,
+        "sha256": "d621c75614a79120b83d24c875af87038133214318d1a32f76dd8d7e331e6227"
+      },
+      "master": {
+        "bytes": 72158953,
+        "sha256": "c82332c9ab8ee96a05aa7be236293733b4f26b55a84c10e6e4bc0bd26ab80307"
+      },
+      "stock": {
+        "bytes": 34988,
+        "sha256": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6"
+      },
+      "stock_guard": {
+        "bytes": 1333,
+        "sha256": "2401cb5e19ec6f0c57129986627951745c6bb60e81e9674756726aeb28bdb63e"
+      }
+    },
+    "sweetgum": {
+      "author": {
+        "bytes": 14702,
+        "sha256": "0a1358fef0785c8e2d9297a8bb2c7961964c9d2b1361f36a8ebf8642f0a87048"
+      },
+      "author_guard": {
+        "bytes": 1551,
+        "sha256": "ef86c1356f5cbf025f19ec5eb75e11a1c72a01f79de926b48943f71d0aab69a6"
+      },
+      "master": {
+        "bytes": 47842315,
+        "sha256": "46d0b9c66021b3422f35726df83eb720ea9fc4a9ca2b8db4dacf960933746821"
+      },
+      "stock": {
+        "bytes": 40715,
+        "sha256": "0387e13656f9e1dcf2e03f63700df214edf96e92f0858803fa85f8940ce5a4c4"
+      },
+      "stock_guard": {
+        "bytes": 1335,
+        "sha256": "46e4a9d2277dda533cd142ffb1b75487793736d1c1bebae2e95d72316f39101f"
+      }
+    }
+  },
+  "existing_exact_local_dependencies": {
+    "american-sweetgum-v41r8L-direct-lateral-root-native-author-first-state/Direct-Lateral-Root-Native-Guard-Receipt.json": {
+      "bytes": 1551,
+      "sha256": "ef86c1356f5cbf025f19ec5eb75e11a1c72a01f79de926b48943f71d0aab69a6"
+    },
+    "american-sweetgum-v41r8L-direct-lateral-root-native-author-first/American-Sweetgum-Living-Lateral-Root-Forks-v4.1r8L.author.json": {
+      "bytes": 14702,
+      "sha256": "0a1358fef0785c8e2d9297a8bb2c7961964c9d2b1361f36a8ebf8642f0a87048"
+    },
+    "american-sweetgum-v41r8L-direct-lateral-root-native-author-first/American-Sweetgum-Living-Lateral-Root-Forks-v4.1r8L.blend": {
+      "bytes": 47842315,
+      "sha256": "46d0b9c66021b3422f35726df83eb720ea9fc4a9ca2b8db4dacf960933746821"
+    },
+    "american-sweetgum-v41r8L-direct-lateral-root-native-reopen-first-state/Direct-Lateral-Root-Native-Guard-Receipt.json": {
+      "bytes": 1335,
+      "sha256": "46e4a9d2277dda533cd142ffb1b75487793736d1c1bebae2e95d72316f39101f"
+    },
+    "american-sweetgum-v41r8L-direct-lateral-root-native-reopen-first/Native-Lifecycle-Readback.json": {
+      "bytes": 40715,
+      "sha256": "0387e13656f9e1dcf2e03f63700df214edf96e92f0858803fa85f8940ce5a4c4"
+    },
+    "autumn-gold-ginkgo-v52r8L-direct-lateral-root-native-author-first-state/Direct-Lateral-Root-Native-Guard-Receipt.json": {
+      "bytes": 1550,
+      "sha256": "d621c75614a79120b83d24c875af87038133214318d1a32f76dd8d7e331e6227"
+    },
+    "autumn-gold-ginkgo-v52r8L-direct-lateral-root-native-author-first/Autumn-Gold-Ginkgo-Living-Lateral-Root-Forks-v5.2r8L.author.json": {
+      "bytes": 14911,
+      "sha256": "062a416ed3dac23a279211e2a9e816e9040c83e5e4d8f26e2ef146a7d8405177"
+    },
+    "autumn-gold-ginkgo-v52r8L-direct-lateral-root-native-author-first/Autumn-Gold-Ginkgo-Living-Lateral-Root-Forks-v5.2r8L.blend": {
+      "bytes": 72158953,
+      "sha256": "c82332c9ab8ee96a05aa7be236293733b4f26b55a84c10e6e4bc0bd26ab80307"
+    },
+    "autumn-gold-ginkgo-v52r8L-direct-lateral-root-native-reopen-first-state/Direct-Lateral-Root-Native-Guard-Receipt.json": {
+      "bytes": 1333,
+      "sha256": "2401cb5e19ec6f0c57129986627951745c6bb60e81e9674756726aeb28bdb63e"
+    },
+    "autumn-gold-ginkgo-v52r8L-direct-lateral-root-native-reopen-first/Native-Lifecycle-Readback.json": {
+      "bytes": 34988,
+      "sha256": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6"
+    },
+    "ginkgo-v52r6-native-root-crop-f0506-first/Cambial-ginkgo-adult-root-front-cropped-f0506.png": {
+      "bytes": 281715,
+      "sha256": "f56f98ba279c867a0972680597e39ba5f609bad9dd6a2eca9601fdf70f68c36f"
+    },
+    "ginkgo-v52r6-native-root-crop-f0506-first/Native-Cambial-Review-Receipt.json": {
+      "bytes": 4967,
+      "sha256": "9b55ecca9ef1946cf0c86a0aaf2f4db8a118a21bdbf76bc2e7a3858272836f04"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/ginkgo-tighter-original-ray-crop/Actual-R7-Prior-Matched-Crop-Wall-Failure-Safe.json": {
+      "bytes": 915,
+      "sha256": "6c1cc0a9281446cb3bd4e227814d91a4f22def6a9318a7c1bc12d171d450bafb"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/ginkgo/r7_broad_foot_optical_renderer.py": {
+      "bytes": 12550,
+      "sha256": "907fb767363f16e60b84cbdff498af412f458849dda32df7d3f1c211e12a9082"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/sweetgum/Actual-R7-Prior-Original-Ray-Crop-Wall-Failure-Safe.json": {
+      "bytes": 927,
+      "sha256": "c71edf070fd80b0bf1f5536949b20a8255ac0bbd9da93e558c0c9f1a482bce1c"
+    },
+    "paired-native-r7-broad-root-foot-matched-optical-source/sweetgum/r7_broad_foot_optical_renderer.py": {
+      "bytes": 12685,
+      "sha256": "0db488e4d80a1094db72354b3d1c6663394b082db7a4e1eab4c413728c337398"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/ginkgo-Actual-Current-R7-Direct-Physical-Visible-Lateral-Root-Full-Source-Pilot.json": {
+      "bytes": 145431,
+      "sha256": "e000e4ed0fb57ead669a32d71848f9ac9460fa2d53ff25233b6bfffd7dc2f6f3"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/ginkgo-Actual-R8L-Direct-Lateral-Root-Same-Ray-Diagnostic-Source-Plan.json": {
+      "bytes": 4005,
+      "sha256": "9bb59ef079a29f5f340f94651276f2804c6bca1efca221e62c3ccb6ea8a6b238"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/source-manifest.json": {
+      "bytes": 35726,
+      "sha256": "02e5395ea8e31a03656febaba2554598c64f5e754ed22dfe0cf45fbad25d6288"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/sweetgum-Actual-Current-R7-Direct-Physical-Visible-Lateral-Root-Full-Source-Pilot.json": {
+      "bytes": 144796,
+      "sha256": "f25403c9aa55bc762ac73a519a83077849dd18e7e4256eb26c7e49ce8052f970"
+    },
+    "paired-native-r7-direct-original-root-fork-source-study/sweetgum-Actual-R8L-Direct-Lateral-Root-Same-Ray-Diagnostic-Source-Plan.json": {
+      "bytes": 4034,
+      "sha256": "6e075b37ed5bb3a5d77659104458699e1cc6d4ce4fdaeb4a9ee99af042c8b4a2"
+    },
+    "paired-r6-side-root-mantle-matched-optical-source/cambial_close_review_plan_v2.json": {
+      "bytes": 18809,
+      "sha256": "77fac29fc899614d66c0ace2cd4b4396197dc9640886787787680a81571f4755"
+    },
+    "paired-r6-side-root-mantle-matched-optical-source/ginkgo_cambial_close_review_plan_v51.json": {
+      "bytes": 15409,
+      "sha256": "f82a1f69406fba75f15ce83f3275755296903f7060d74a4e8263c9e0a63d09cd"
+    },
+    "sweetgum-v41r5-native-root-front-f0506-first/Cambial-sweetgum-adult-root-front-f0506.png": {
+      "bytes": 502023,
+      "sha256": "f4b8e391239dd04aae47b0d2e01e80e9d594b9544bce0ee94896f6febf562faa"
+    },
+    "sweetgum-v41r5-native-root-front-f0506-first/Native-Cambial-Review-Receipt.json": {
+      "bytes": 4331,
+      "sha256": "4be96835621a7926f8071260c5825ec4962aa600967db25d644900eccc417c6e"
+    }
+  },
+  "files": {
+    "bind_actual_r8L_diagnostic.py": {
+      "bytes": 4266,
+      "sha256": "a983426b8ee1a6dcf39937546ab5e0bde56f298548fdda9376c80b246afaeecf"
+    },
+    "bind_ginkgo_actual_r8L_diagnostic.py": {
+      "bytes": 846,
+      "sha256": "c9147fd581fd18a8bc0de9acf7c359be5b00080bf625a63d38b72d001be9c2d4"
+    },
+    "ginkgo-Actual-R8L-Native-Local-Neutral-Proof.json": {
+      "bytes": 1121,
+      "sha256": "b9205d41f172a500e6995ca68bdef92eed65114378ba17545d45cccc7bc956a7"
+    },
+    "ginkgo-actual-R8L-diagnostic-config.json": {
+      "bytes": 4213,
+      "sha256": "156d90e841a1dbe39d5166c24402fb295c1ef553b1a1e506e29f6fdae86f0804"
+    },
+    "ginkgo/Actual-R8L-author-guard.json": {
+      "bytes": 1550,
+      "sha256": "d621c75614a79120b83d24c875af87038133214318d1a32f76dd8d7e331e6227"
+    },
+    "ginkgo/Actual-R8L-author.json": {
+      "bytes": 14911,
+      "sha256": "062a416ed3dac23a279211e2a9e816e9040c83e5e4d8f26e2ef146a7d8405177"
+    },
+    "ginkgo/Actual-R8L-stock-guard.json": {
+      "bytes": 1333,
+      "sha256": "2401cb5e19ec6f0c57129986627951745c6bb60e81e9674756726aeb28bdb63e"
+    },
+    "ginkgo/Actual-R8L-stock.json": {
+      "bytes": 34988,
+      "sha256": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6"
+    },
+    "ginkgo/root-run-ginkgo-r8L-independent-stock-local.sh": {
+      "bytes": 968,
+      "sha256": "7a679171715f8341239cee325c37e8e5e3371585c5fbeadb227ecfdbfba56941"
+    },
+    "r8l_actual_native_neutral_identity.py": {
+      "bytes": 3051,
+      "sha256": "ec59b5a74189607b1aa33a4574d261c24a3b397ef2eceb78111853ab54fddc3c"
+    },
+    "r8l_geometry_diagnostic.py": {
+      "bytes": 8847,
+      "sha256": "4fe1ae3a534e574a6f18a338ddc6114545e606414f1f1aa0aa5da6c16ce6f7ff"
+    },
+    "r8l_geometry_diagnostic_guard.py": {
+      "bytes": 10643,
+      "sha256": "786aad54e7a54d612cd2cb21dec7ffec6056d5f027805ef5dff7325d73eb545b"
+    },
+    "root-run-ginkgo-r8L-distinct-geometry-diagnostic-local.sh": {
+      "bytes": 722,
+      "sha256": "096f83c1d14cfe59d8655076d752497e3c94ecc404680f2a5cb5f93a598ba84b"
+    },
+    "root-run-sweetgum-r8L-distinct-geometry-diagnostic-local.sh": {
+      "bytes": 723,
+      "sha256": "df94d88c7d365419768622e2ea80b1eede48be99ca24c536cc695d146bafac1b"
+    },
+    "sweetgum-Actual-R8L-Native-Local-Neutral-Proof.json": {
+      "bytes": 1123,
+      "sha256": "655dd3a69a627630ca329378e136e8f446f84f59290cd79b18977b2636382415"
+    },
+    "sweetgum-actual-R8L-diagnostic-config.json": {
+      "bytes": 4187,
+      "sha256": "65a7257ae5b41f93a6f9e67d3bfa398d1f68bb83bbcd0a82c570fdb02a89f70b"
+    },
+    "sweetgum/Actual-R8L-author-guard.json": {
+      "bytes": 1551,
+      "sha256": "ef86c1356f5cbf025f19ec5eb75e11a1c72a01f79de926b48943f71d0aab69a6"
+    },
+    "sweetgum/Actual-R8L-author.json": {
+      "bytes": 14702,
+      "sha256": "0a1358fef0785c8e2d9297a8bb2c7961964c9d2b1361f36a8ebf8642f0a87048"
+    },
+    "sweetgum/Actual-R8L-stock-guard.json": {
+      "bytes": 1335,
+      "sha256": "46e4a9d2277dda533cd142ffb1b75487793736d1c1bebae2e95d72316f39101f"
+    },
+    "sweetgum/Actual-R8L-stock.json": {
+      "bytes": 40715,
+      "sha256": "0387e13656f9e1dcf2e03f63700df214edf96e92f0858803fa85f8940ce5a4c4"
+    },
+    "sweetgum/root-run-sweetgum-r8L-independent-stock-local.sh": {
+      "bytes": 967,
+      "sha256": "2340948b2874a77cc6caee6d531cfb891d71222392c8cf17ae7861331f181f70"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r8L-new-native-root-diagnostic-and-stock-source-handoff.v1",
+  "scope": "Actual exact R8L native author/stock receipts and both complete local metadata-neutral identities. New exact 8spp geometry-only original-ray diagnostic wrappers, prior R7 16spp wall failure retained; not beauty, no new optical claim yet. Masters and historical PNGs referenced local only, no binary transfer or ref writes."
+}

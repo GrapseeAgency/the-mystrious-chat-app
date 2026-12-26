@@ -1,0 +1,29 @@
+{
+  "files": [
+    {
+      "bytes": 3523,
+      "path": "floral-v264-rhodo-composable-young-proportion-source/read_actual_native_action_semantics_scoped.py",
+      "sha256": "945355fc6dc3371cea5bef3217f607b573d1ea7dbccccc76bfa4307f318efcfe"
+    },
+    {
+      "bytes": 4557,
+      "path": "floral-v264-rhodo-composable-young-proportion-source/audit_actual_v2641_only_target_actions.py",
+      "sha256": "d4cd06716155bf0870151f5167e87b0dacbb150124056bdc214dd6261e5a18bd"
+    },
+    {
+      "bytes": 8479,
+      "path": "floral-v264-rhodo-composable-young-proportion-source/verify_actual_v2641_lower_retention_scope.py",
+      "sha256": "a7702585dc2b54d2b23260164db5d3fd9dbc3d08340f2be3be0eb7a7ccb616a0"
+    },
+    {
+      "bytes": 7902,
+      "path": "floral-v264-rhodo-composable-young-proportion-source/add_actual_twenty_new_fixed_lower_v2642.py",
+      "sha256": "710be5c73c4edef213eb40ef50295207ed8240d3c8c52f461c6fa807d6662b42"
+    }
+  ],
+  "native_new_actual_master_not_yet_available": true,
+  "original_native_raw_action_count_verified": 1900,
+  "original_native_raw_action_ledger_sha256": "c13acb53dd98487947d7581ad8e8534122dc33c26a968e96829f96024ac8c048",
+  "scope": "Read-only current native raw action semantic reader tested on exact prior actual original master, every one of1900 source action hashes/curves/key counts agreed earlier actual proof. Future original native V2641 exact only-target 270 action delta and exact independent native135 body/leaf clock/world ground stock source prepared; no actual V2641 result assumed. New20 true distinct fixed lower native actor component extracted from prior exact V2633 source same actual 3991 measured raw body support tracks; no native execution. Future old164 and full319 metric closure required before globally retiming. No binary transfer.",
+  "worker_native_launched": false
+}

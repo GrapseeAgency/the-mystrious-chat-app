@@ -1,0 +1,31 @@
+{
+  "actual_native_expected_old_115_live_body_max_m_range": [
+    2,
+    3
+  ],
+  "actual_native_expected_older_low_attached_nodes": 117,
+  "actual_native_rendered_here": false,
+  "original_native_composed_stock_sha256": "fd8f869db020a71587b3509417a2a2be0e89414e87fb650ff1e648bcb5cac716",
+  "original_native_scene_sha256": "8915716d147a68f3860437f54f823e1d7f5904ecb45470811eb5743293695f4d",
+  "original_support": "exact previous composed old f180 guard and contextual actual receipt exist and pinned; no binary transferred",
+  "previous_f180_art_accepted": false,
+  "remote_master_readback_verified": false,
+  "scope": "Distinct, source-only exact local old source f115 real whole-young, no derivative authored scene or source final art claim. Existing composed stock identical, old source f180 real rejected prior. Pure path pin preflight passed. Original renderer AST retained except exact frame/camera/receipt/label; same 420s render caps and native quality. No new native launch.",
+  "source_files": [
+    {
+      "bytes": 5489,
+      "path": "floral-v264-rhodo-composable-young-proportion-source/actual_old_age115_whole_young.py",
+      "sha256": "9f3002aa20e285e2fc55fdf0375279d1da757267a4cafe11d07d25312ee5b908"
+    },
+    {
+      "bytes": 2347,
+      "path": "floral-v264-rhodo-composable-young-proportion-source/render_actual_old_rhodo_age115.py",
+      "sha256": "0bd9b2fa6e9c03f0033b5a92d89e715861ed212410c93f57bb5169782d0bb127"
+    },
+    {
+      "bytes": 6230,
+      "path": "floral-v264-rhodo-composable-young-proportion-source/guard_actual_old_age115_young.py",
+      "sha256": "6df98a0d46818d3b38d8d016154c2ee95ac2c7d03a8778c41d4640eb679af097"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "actual_native_guard": {
+    "guards": {
+      "address_space_bytes": 6442450944,
+      "cpus": [
+        0,
+        1
+      ],
+      "mode": "proof",
+      "network_seccomp_deny_rules": 21,
+      "no_new_privileges": true,
+      "per_file_bytes": 4000000,
+      "socket_eperm_proofs": 3
+    },
+    "native_author_guard_sha256": "d621c75614a79120b83d24c875af87038133214318d1a32f76dd8d7e331e6227",
+    "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "native_master_sha256": "c82332c9ab8ee96a05aa7be236293733b4f26b55a84c10e6e4bc0bd26ab80307",
+    "native_readback_sha256": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6",
+    "native_renderer_sha256": "4fe1ae3a534e574a6f18a338ddc6114545e606414f1f1aa0aa5da6c16ce6f7ff",
+    "native_reopen_guard_sha256": "2401cb5e19ec6f0c57129986627951745c6bb60e81e9674756726aeb28bdb63e",
+    "peak_sampled_descendant_rss_kib": 1417128,
+    "private_witness_sha256": "94a1a6dc91ef135c72f3783c58ce2a55617080979dd14968eeed24ae54ca53aa",
+    "runtime_guard_sha256": "ac7442c6c2bf32f0c1d5740eca2581da638942125d8854afd74686e8c24d2643",
+    "wall_seconds": 116.385
+  },
+  "actual_new_native_topology_sha256": {
+    "indices": "446f09947cc6c8614ee29ed073f0e88d48c508d195d9c961c04fc36434f061ab",
+    "offset": "121dd74bbe2290fcf229a21f9b24deb740d62289cfc48fcf399462c78fd6517a",
+    "roles": "75e570cd4eeecc075cde2e1ea8db0f1a1942f7b672ba71d28523f2aa8c2a5265"
+  },
+  "camera": {
+    "lens_mm": 42.0,
+    "location": [
+      2.293846607208252,
+      -2.0101661682128906,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1350672245025635,
+      4.201550396487619e-08,
+      0.851213812828064
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "crop": {
+    "actual_native_target_margin_pixels": [
+      18.769448264204698,
+      18.717097279131536,
+      18.188340462490487,
+      19.021080696823162
+    ],
+    "arc_scope": "Same actual physical camera and integer primary ray density, changed border denoiser context.",
+    "integer_bottom_origin_exclusive": [
+      171,
+      79,
+      551,
+      442
+    ],
+    "original_full_ray_lattice": [
+      768,
+      512
+    ]
+  },
+  "current_native_author_sha256": "062a416ed3dac23a279211e2a9e816e9040c83e5e4d8f26e2ef146a7d8405177",
+  "current_native_stock_sha256": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6",
+  "denoiser": "OPENIMAGEDENOISE",
+  "edition": "native-v5.2r8L-direct-lateral-root-forks",
+  "frame": 506,
+  "growth_age": 1.0,
+  "height": 363,
+  "new_lateral_root_actual_visible_source": [
+    {
+      "source_lateral_branch_index": 0,
+      "visible_native_vertices": 5
+    },
+    {
+      "source_lateral_branch_index": 1,
+      "visible_native_vertices": 4
+    }
+  ],
+  "original_idat_chunks_crc_sha256": "d4656e9ec578ef6ad99ad0fdea1a9a4ebc12132b858bc03e610a49cba31f6ecc",
+  "original_root_counts": {
+    "1": 37,
+    "2": 27,
+    "3": 41,
+    "4": 24,
+    "5": 40,
+    "6": 25,
+    "7": 34
+  },
+  "previous_original_actual_pixels_sha256": "f56f98ba279c867a0972680597e39ba5f609bad9dd6a2eca9601fdf70f68c36f",
+  "previous_reference_samples": 16,
+  "prior_failed_R7_safe_receipt_sha256": "6c1cc0a9281446cb3bd4e227814d91a4f22def6a9318a7c1bc12d171d450bafb",
+  "projection": {
+    "inside_fraction": 1.0,
+    "samples": 367,
+    "uv_max": [
+      0.6937651816894654,
+      0.8261307017640173
+    ],
+    "uv_min": [
+      0.24709563576068322,
+      0.19085370562330378
+    ]
+  },
+  "raw_png": {
+    "bytes": 181223,
+    "file": "Cambial-ginkgo-R8L-root-geometry-diagnostic-f0506.png",
+    "sha256": "b700a198d34c7c367a2f0a8ccb336079c2309da88009037cd654904604195eb9"
+  },
+  "removed_private_ancillary_chunk_types": [
+    "eXIf",
+    "oFFs",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "same_filtered_scanline_sha256": "ff41c94819be6a98c33f8b54c113eecbb9f378d338075a810c676bf9c6f9003a",
+  "samples": 8,
+  "sanitized_png": {
+    "bytes": 180531,
+    "file": "Cambial-ginkgo-R8L-root-geometry-diagnostic-f0506.png",
+    "sha256": "3b34d4c5f853e13a045d281b0f4489162a7db81dc8f9650259d0ae0d4dc43e40"
+  },
+  "schema": "anuxeve.rare-tree.r8L-distinct-root-geometry-only-native-optical.v1",
+  "scope": "New R8L wood geometry only. Eight samples instead of 16, same physical rays in smaller crop. Lower stochastic quality and different OIDN context: not comparable bark/noise/material fine detail, no beauty/production or film acceptance.",
+  "season_clock": 2.5299603939056396,
+  "shot": "R8L-root-geometry-diagnostic",
+  "source_config_sha256": "156d90e841a1dbe39d5166c24402fb295c1ef553b1a1e506e29f6fdae86f0804",
+  "source_sha256": "c82332c9ab8ee96a05aa7be236293733b4f26b55a84c10e6e4bc0bd26ab80307",
+  "source_unchanged": true,
+  "species": "ginkgo",
+  "width": 380
+}

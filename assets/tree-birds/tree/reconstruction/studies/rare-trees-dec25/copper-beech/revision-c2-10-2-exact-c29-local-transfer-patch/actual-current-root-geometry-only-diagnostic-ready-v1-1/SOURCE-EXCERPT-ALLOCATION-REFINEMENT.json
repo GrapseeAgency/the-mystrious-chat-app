@@ -1,0 +1,7 @@
+{
+  "actualNewProbeSHA256": "fa42f82f2682e882588293ddec7ff7cf51f6b4c3206051c707a1f5282f093923",
+  "actualPriorDraftManifestSHA256": "2657c02f0bcc163a727ffe63f68edce380f836d2dfaf1f8a781b29135541c4d0",
+  "actualPriorDraftProbeSHA256": "09b0887f57b10c5fc5d14141f2e51c5656f4fc4d3402d1ed86a3d240ff422cad",
+  "kind": "Distinct source-only lower allocation excerpt extraction before any native execution. Same exact actual source triangles and identical physical/camera diagnostic, replaced millions of temporary Python edge/triangle objects with vectorized integer array and exact sorted edge-index search. Original draft and scope retained, no quality/cap/source geometry change.",
+  "nativeStarted": false
+}

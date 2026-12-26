@@ -1,0 +1,60 @@
+{
+  "bytes": 1447861,
+  "fileCount": 13,
+  "files": {
+    "native-physical-root-stock-v11-ready/EXACT-ACTUAL-ROOT-EVALUATION-WITNESSES.json": {
+      "bytes": 27445,
+      "sha256": "1592f078ba36aa7cd417c6cd13aefc83bd19a23a83071626d164dd5f7ef74aa0"
+    },
+    "native-physical-root-stock-v11-ready/actual-root-native-evaluation-witness-f106p0.csv": {
+      "bytes": 154142,
+      "sha256": "840fa1687d00f9e75fed988d9ba4704420edd7325a255d1ac25ea30e986a8156"
+    },
+    "native-physical-root-stock-v11-ready/actual-root-native-evaluation-witness-f126p0.csv": {
+      "bytes": 158507,
+      "sha256": "2803bd6175f3d35c576b763d53c41c2ddbc063bf3fd1c0f56ea055bf6163a21c"
+    },
+    "native-physical-root-stock-v11-ready/actual-root-native-evaluation-witness-f129p5.csv": {
+      "bytes": 158697,
+      "sha256": "e042ae69a6e874eb4f1e521d778b194b2b6af198bf031fe16542d196b86ef5b7"
+    },
+    "native-physical-root-stock-v11-ready/actual-root-native-evaluation-witness-f138p0.csv": {
+      "bytes": 158224,
+      "sha256": "07c3a7079f4fbbd408a2acff33914b6079c78ce4fd6806d030cdce114747006e"
+    },
+    "native-physical-root-stock-v11-ready/actual-root-native-evaluation-witness-f148p0.csv": {
+      "bytes": 161569,
+      "sha256": "475318e08101a2aaf005abf22cadc33be4b3e9891c68c64b8adc22d6f603a7e3"
+    },
+    "native-physical-root-stock-v11-ready/actual-root-native-evaluation-witness-f282p0.csv": {
+      "bytes": 198762,
+      "sha256": "3316f78633e815aa620a7293cb4b95ca824fb7077bd9402aca7677662da68bb7"
+    },
+    "native-physical-root-stock-v11-ready/actual-root-native-evaluation-witness-f470p0.csv": {
+      "bytes": 198798,
+      "sha256": "dc9b8dc618fce49bf2535fc23b82138f50e6a9b02e3e14d1621f8aad4f1d0d91"
+    },
+    "native-physical-root-stock-v11-ready/actual-root-native-evaluation-witness-f651p0.csv": {
+      "bytes": 198855,
+      "sha256": "1e9eaa5e6b388a64aa747e48d468372c414a65db683ac1635792ba1facdcc837"
+    },
+    "native-physical-root-stock-v11-ready/derive_actual_native_root_evaluation_witness.py": {
+      "bytes": 5930,
+      "sha256": "d690d14cc4ed116f1fe00998ed9ffa0876de7c2b290c5ecdd973b73c74a8808f"
+    },
+    "native-physical-root-stock-v11-ready/prepare_local_physical_root.py": {
+      "bytes": 11019,
+      "sha256": "2576b3f478089422417d4aafcdc775559a46bf302022dc0811acd528df514480"
+    },
+    "native-physical-root-stock-v11-ready/probe_physical_root_stock.py": {
+      "bytes": 10466,
+      "sha256": "218b462c8250cd996fc2959812288c4850180fb622c5ae203b46a22bb305ef0e"
+    },
+    "native-physical-root-stock-v11-ready/run_physical_root_stock.py": {
+      "bytes": 5447,
+      "sha256": "f06528eacdbfe1947254aa8dc2ca9434777d0b5fa86ea1fddd2919b03c5bd30c"
+    }
+  },
+  "kind": "Exact physical root native stock readiness, eight old/native-derived local root true evaluation witnesses; no native launch",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-11-physical-root-aperture-local-continuity/"
+}

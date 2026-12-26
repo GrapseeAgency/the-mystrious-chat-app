@@ -1,0 +1,33 @@
+{
+  "bytes": 20047,
+  "fileCount": 6,
+  "files": {
+    "README.md": {
+      "bytes": 1148,
+      "sha256": "2c75582e9e1251515f1e7487456838aaf1ffe8918892c21a31cdd57d29693c95"
+    },
+    "ROOT-GEOMETRY-ONLY-DIAGNOSTIC-EXECUTION-PINS.json": {
+      "bytes": 360,
+      "sha256": "ca8ada26679b0e9fccfa197cf083c93afbace2775707b561dc56826f676666a7"
+    },
+    "ROOT-GEOMETRY-ONLY-DIAGNOSTIC-POLICY.json": {
+      "bytes": 2538,
+      "sha256": "d858268e465b40f5cf75399567e035033420ceab62fe35429c56de3ae9fb2e21"
+    },
+    "SOURCE-EXCERPT-ALLOCATION-REFINEMENT.json": {
+      "bytes": 704,
+      "sha256": "1d651ccce69b97d1f1dffce3176c337f0d71198c134b227ed4fe5e37002b8781"
+    },
+    "probe_literal_current_root_geometry.py": {
+      "bytes": 11488,
+      "sha256": "fa42f82f2682e882588293ddec7ff7cf51f6b4c3206051c707a1f5282f093923"
+    },
+    "run_literal_current_root_geometry.py": {
+      "bytes": 3809,
+      "sha256": "78b07535c6568a6b72cf4d42efe51a27fec86d31593ea16efbabc4fab7106c9f"
+    }
+  },
+  "kind": "Exact current literal lower allocation clay geometry diagnostic source; no native",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/actual-current-root-geometry-only-diagnostic-ready-v1-1/"
+}

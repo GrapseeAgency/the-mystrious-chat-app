@@ -1,0 +1,53 @@
+{
+  "actual_actual_native_contact_clock_geometry_and_optics_required": true,
+  "actual_candidate_rejection_source_counts": {
+    "actual_host_triangle_diagonal": 66,
+    "actual_local_phase_identity": 4109,
+    "actual_physical_face_orientation": 33,
+    "actual_true_old_or_new_sheet_uv_footprint_overlap": 1397
+  },
+  "actual_existing_or_new_physical_footprint_nonoverlap_proven": true,
+  "actual_max_new_free_edge_lift_m": 0.02706529939796428,
+  "actual_min_new_full_curl_outer_bole_clearance_m": 0.0007300000014125491,
+  "actual_new_additive_true_physical_closed_two_layer_laminae": 75,
+  "actual_old45_exact_pose_bytes_and_records_retained": true,
+  "actual_old_original_48_sheets_and_clocks_unchanged": true,
+  "actual_potential_active_front_laminae_f261": [
+    17,
+    47,
+    50,
+    69,
+    92,
+    96
+  ],
+  "actual_source_active_f261_count": 32,
+  "actual_source_projected_camera_is_not_native_acceptance": true,
+  "actual_total_new_approx_sheet_area_m2": 0.9841374103484273,
+  "actual_total_new_laminae": 120,
+  "actual_true_all_azimuths_phase_stratified_counts": {
+    "0": 15,
+    "1": 15,
+    "2": 15,
+    "3": 14,
+    "4": 15,
+    "5": 15,
+    "6": 16,
+    "7": 15
+  },
+  "local_source_files": [
+    {
+      "bytes": 1370880,
+      "name": "new-physical-lamina-poses.f32",
+      "sha256": "ede7e35268d39b86ae537b49c105d5f7d9231dbd4d89e21316754c65b205fdbc"
+    },
+    {
+      "bytes": 897132,
+      "name": "new-real-laminae-source.json",
+      "sha256": "b665582dec8683d77693e57416685a62b6feea2d23fe60b6279c5904b06a1986"
+    }
+  ],
+  "scope": "E8 all-around source phase balanced true physical thin irregular peeling lamina continuation. Actual initial45 source and original48 existing native sheets preserved, no camera-only selection or invented old phases. No native or visual acceptance.",
+  "source_E7_failed_png_sha256": "c053dfe06d4fbba01c9a58e468b9832fd14271e35e86833b3f50bde13cee60da",
+  "source_E7_native_sha256": "1e233178ce1561956447e27c445671e06092bb552bbd13473a8fd4087b0975b0",
+  "source_old45_physical_laminae_sha256": "59b25df290674b7f2df06ddb39bd83765549ce0f7f1a7492031c24917987bab7"
+}

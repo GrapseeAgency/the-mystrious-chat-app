@@ -1,0 +1,1134 @@
+{
+  "actual_R8L_direct_topology_and_root_motion_source_proof_sha256": "e000e4ed0fb57ead669a32d71848f9ac9460fa2d53ff25233b6bfffd7dc2f6f3",
+  "actual_current_R8L_native_source": {
+    "actual_R8L_native_master_sha256": "c82332c9ab8ee96a05aa7be236293733b4f26b55a84c10e6e4bc0bd26ab80307",
+    "actual_R8L_native_readback_sha256": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6",
+    "actual_exact_R8L_key_sha256": [
+      "44963a919e46ac9abd786909240befd9067c5d2b10f8c2476804c5e36acc8ca3",
+      "55fa4a277fea4ce808b585332c2bb7e504204de5264dd709fe3fd8e851313600",
+      "5d1a8c4f6ea6fd1af0b5ac4f5f0204a4d50ea5a8610a8c186bd426cfb10a3a71",
+      "49dec2d24555e9561392d0124b38bfdf9782b63620e52b7ee7446f23b2b2d6cc",
+      "a2737e30bfda9d58ddf0d7b97fe392a50d21a188754a537b1812dbbcbbd8f7d7",
+      "362213719d8d3570b62600efe1851fe99eadd38d4f4441ef4dc2cdae1188822d",
+      "c723fff6d444be7a7ad08df7c1023592eac9fb9fc36ff45189b215c33c6abd34",
+      "a03ad8f698d45b99fc2101115391dda57fed6c16529f30f6bd07c69a136bf1f4",
+      "e85671b1291c9c716336995bdbd553e3275f35a196c634ea29cd212a0041ab21",
+      "805e8dd01c21cc790d81a16236239e303401b2b5c48fb8b3039aca1ac3b8df0a",
+      "47fbba45c0aab3dc336746a2a95adf7055c9585a4bc9f3a644cf0cbd3d204e24",
+      "869d978f945ebaae76c45faea1f8a3478f70d84598be61e81c8fa35be9417c91",
+      "8f26b742d9b53980880cb9d63a14cbd2b59b6132632f7897e862c635976a8679",
+      "46c7275b0db8a83e734d82b6dc9b09fefb5dd491f121d42eff957356eef91665",
+      "151f4c09bac807a892c15ae9c38faf6870a3cc87d66547de8727c7dc0166fb7c",
+      "4aeb4b7b6811d5cf00a6195cbe12e896f431a478cb6ee4b34cf7192b667d4cb6",
+      "8a363d0a0afb68b2a4e843b0947feedbc0f59dadbf479f65f24b0b2f7d582d48",
+      "8ff1d1be91183be2c65174b9202eb48d3ebd84609ea15a03c124aacaf2b75ffc",
+      "3af321894675aedc27e1139440dec2caf35ac123826452f85d8c82adee622331",
+      "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1"
+    ],
+    "actual_native_frames_decoded": 205,
+    "actual_old_R6_named_key_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+    "actual_requested_original_key_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "source_scope": "Exact actual separate current R8L stock source data-addressed payloads, verified original unchanged names from actual earlier R6 stock."
+  },
+  "actual_earlier_R7_original_petiole_full_disjoint_source_proof_sha256": "df1d3ddc72335dad1258a6cb918b512518c6a15f69dd465f65ef162cd17eaefb",
+  "actual_exact_original_accepted_leaf_pose_source_records": [
+    {
+      "actor": 0,
+      "rows": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "actor": 1,
+      "rows": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "actor": 2,
+      "rows": 0,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "actor": 3,
+      "rows": 5478,
+      "sha256": "e48a7962008f44227a00179360e347eb8830965e875f6379d2f2aeb3e5bc7511"
+    }
+  ],
+  "actual_old_R7_native_source": {
+    "actual_R7_native_master_sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e",
+    "actual_R7_native_readback_sha256": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a",
+    "actual_exact_R7_key_sha256": [
+      "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778"
+    ],
+    "actual_native_frames_decoded": 205,
+    "actual_old_R6_named_key_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+    "actual_requested_original_key_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "source_scope": "Exact actual separate current R7 stock source data-addressed payloads, verified original unchanged names from actual earlier R6 stock."
+  },
+  "actual_original_accepted_live_rows": 5478,
+  "actual_original_row_cache_sha256": "3e87e6b607e6df528a61dadc1bdaf30943fde704ddff4dbaabfc993ca8993d41",
+  "all_39_actual_saved_and_midpoint_source_rows": [
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.007689852366935382,
+          0.008230632736127744
+        ],
+        [
+          -0.008114922425489793,
+          0.008300318947773347
+        ],
+        [
+          -4.3078588873868284e-07,
+          0.007899369113147259
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "44963a919e46ac9abd786909240befd9067c5d2b10f8c2476804c5e36acc8ca3",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "actual_original_root_only_changed_prefix_vertices": 1176,
+      "actual_possible_foreign_root_source_vertices": 2644,
+      "age": 0.0,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.007706577892321412,
+          0.008248531262296502
+        ],
+        [
+          -0.008132569494563405,
+          0.008318368348199193
+        ],
+        [
+          -4.326589930769842e-07,
+          0.0081324502825737
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "d02c6e88663de761f2e468134689459b2cb29e325cf7e313fc6f4baff18ce570",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "22a5aaa748a2ffd5a1b21e54bf4b56be40aef9e7ab11484ce3ac73f3a910f196",
+      "actual_original_root_only_changed_prefix_vertices": 1176,
+      "actual_possible_foreign_root_source_vertices": 2644,
+      "age": 0.019,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.00772330389170539,
+          0.008266430728124496
+        ],
+        [
+          -0.008150218434618828,
+          0.008336418688284275
+        ],
+        [
+          -4.3453209741528553e-07,
+          0.008365530520677567
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "55fa4a277fea4ce808b585332c2bb7e504204de5264dd709fe3fd8e851313600",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "actual_original_root_only_changed_prefix_vertices": 1176,
+      "actual_possible_foreign_root_source_vertices": 2644,
+      "age": 0.038,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.010079391553849683,
+          0.014163890175373063
+        ],
+        [
+          -0.008870759300739274,
+          0.012929349459559427
+        ],
+        [
+          -0.001027804333716631,
+          0.016146685928106308
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "a7dda74eeefa082affd6b2cc738f1f679a8ba6b39e4edb8c1a6673d3139a5664",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "124758819d5d159517b4b19ae22bfde10173e16941aecee6c6bd6c669446bf6a",
+      "actual_original_root_only_changed_prefix_vertices": 1344,
+      "actual_possible_foreign_root_source_vertices": 2976,
+      "age": 0.0605,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.012937607911165671,
+          0.017497395832773165
+        ],
+        [
+          -0.009589805935259776,
+          0.01752078506791206
+        ],
+        [
+          -0.0011251210235059261,
+          0.017776427790522575
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "5d1a8c4f6ea6fd1af0b5ac4f5f0204a4d50ea5a8610a8c186bd426cfb10a3a71",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "actual_original_root_only_changed_prefix_vertices": 1190,
+      "actual_possible_foreign_root_source_vertices": 2714,
+      "age": 0.083,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.03448330300099547,
+          0.03401780190117056
+        ],
+        [
+          -0.023499860113331626,
+          0.044508845230409454
+        ],
+        [
+          -0.003632275853306055,
+          0.02105053886771202
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "6b27e37da8afa6f3fd5a9c0119325e1da11cdcf1f16264c9e0eb916e87a31f17",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "4b41493bf4ed6e2dbcad9b0a5b4a31718be7fbc8d7d943c5e9d8a1e4d4846abd",
+      "actual_original_root_only_changed_prefix_vertices": 1190,
+      "actual_possible_foreign_root_source_vertices": 2714,
+      "age": 0.10650000000000001,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.017899535863467195,
+          0.026157016201683023
+        ],
+        [
+          -0.0264228883076391,
+          0.025169618694849946
+        ],
+        [
+          -0.0062367841601371765,
+          0.024324649944901466
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "49dec2d24555e9561392d0124b38bfdf9782b63620e52b7ee7446f23b2b2d6cc",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "actual_original_root_only_changed_prefix_vertices": 476,
+      "actual_possible_foreign_root_source_vertices": 1292,
+      "age": 0.13,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.024362715459761475,
+          0.04031175238579259
+        ],
+        [
+          -0.04195137558072553,
+          0.04047257316797719
+        ],
+        [
+          -0.006633506156504154,
+          0.029925379902124405
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "573dc9b951bcc93cd64a8e4e7e7e6efc4ba6443636e6d4af7bded97c998bb87d",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "d48375b3db3baae8962b871dcf157c36ffd7b58b341d842aa9fda97ceea05c6b",
+      "actual_original_root_only_changed_prefix_vertices": 476,
+      "actual_possible_foreign_root_source_vertices": 1292,
+      "age": 0.155,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.030826253765754333,
+          0.044473513910107246
+        ],
+        [
+          -0.04995901505046331,
+          0.04103003809743368
+        ],
+        [
+          -0.006694205570966005,
+          0.0354933999478817
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "a2737e30bfda9d58ddf0d7b97fe392a50d21a188754a537b1812dbbcbbd8f7d7",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "actual_original_root_only_changed_prefix_vertices": 182,
+      "actual_possible_foreign_root_source_vertices": 596,
+      "age": 0.18,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.040783471124799096,
+          0.0633870462650369
+        ],
+        [
+          -0.070804017292888,
+          0.054147119330794656
+        ],
+        [
+          -0.010371132753789425,
+          0.04411155730485916
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "b9f17ca3c3fcdca1719c8adfc3f7d77f5f51d8654fbf834c1cc86c46c60ed970",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "ae57ad72a4addb32563c7e80b9f49fad5ac74d3649d5f3ffc02986362d173a7d",
+      "actual_original_root_only_changed_prefix_vertices": 182,
+      "actual_possible_foreign_root_source_vertices": 596,
+      "age": 0.208,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.05074148782948398,
+          0.066782301007308
+        ],
+        [
+          -0.055396066694058416,
+          0.06726500177244091
+        ],
+        [
+          -0.0103024672716856,
+          0.052729710936546326
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "362213719d8d3570b62600efe1851fe99eadd38d4f4441ef4dc2cdae1188822d",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "actual_original_root_only_changed_prefix_vertices": 84,
+      "actual_possible_foreign_root_source_vertices": 400,
+      "age": 0.236,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.06378045234858401,
+          0.08308007124840625
+        ],
+        [
+          -0.06871815327584155,
+          0.08409940008103259
+        ],
+        [
+          -0.014150876551866531,
+          0.06336282193660736
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "8c373ed450ab772ffbb66eefd31d644240283da3978477bbaace08f1e424a2d2",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "7d103585ea3005535e99fee00019290a3864e49ae8d40349e3667ffb4ba5415c",
+      "actual_original_root_only_changed_prefix_vertices": 84,
+      "actual_possible_foreign_root_source_vertices": 400,
+      "age": 0.263,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.07682051486113965,
+          0.0993789357576698
+        ],
+        [
+          -0.08204134530166089,
+          0.10093489265778958
+        ],
+        [
+          -0.017999285832047462,
+          0.07399594038724899
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "c723fff6d444be7a7ad08df7c1023592eac9fb9fc36ff45189b215c33c6abd34",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "actual_original_root_only_changed_prefix_vertices": 84,
+      "actual_possible_foreign_root_source_vertices": 400,
+      "age": 0.29,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.0935702121562926,
+          0.11999173674058597
+        ],
+        [
+          -0.0983312076635329,
+          0.1222366562790839
+        ],
+        [
+          -0.021903587505221367,
+          0.08721597492694855
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "48d4d806f7bdbb735a455dcad2c6d1a5f24123ddae831d7d610698a26e75c825",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "526411b9635ef3176e30db48ed5f028bc33c6abf0cf1b9eb9299a542761c5d7b",
+      "actual_original_root_only_changed_prefix_vertices": 84,
+      "actual_possible_foreign_root_source_vertices": 400,
+      "age": 0.3175,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.11024704675406205,
+          -0.03089544263452304
+        ],
+        [
+          -0.09964531014889466,
+          0.1434655572029947
+        ],
+        [
+          -0.017478670924901962,
+          0.004401410464197397
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "a03ad8f698d45b99fc2101115391dda57fed6c16529f30f6bd07c69a136bf1f4",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.345,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.13117405449046116,
+          -0.03740605662570971
+        ],
+        [
+          -0.12737512265337925,
+          0.1706406739820383
+        ],
+        [
+          -0.021219469606876373,
+          0.005907909478992224
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 0,
+      "actual_current_R8L_shape_sha256": "b228a9a5be81ab020ea4fc532b5ae4b5d668ed0988988ffde4dad2b285e34cc6",
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "8a161e9700413c3f36b21680c836b182cb4e55556e903980c6c6e01b2969d170",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.3745,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.15210111269898757,
+          -0.04388182407073631
+        ],
+        [
+          -0.15510496327824935,
+          0.19781583378262863
+        ],
+        [
+          -0.024960266426205635,
+          0.00741440849378705
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 2,
+      "actual_current_R8L_shape_sha256": "e85671b1291c9c716336995bdbd553e3275f35a196c634ea29cd212a0041ab21",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 1.07953475571748,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.404,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.17448717350084178,
+          -0.04996170109193927
+        ],
+        [
+          -0.19594381743986003,
+          0.22510281199533336
+        ],
+        [
+          -0.029192833229899406,
+          0.008208154700696468
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 8,
+      "actual_current_R8L_shape_sha256": "d52699e9680c0a442c1f5073d75284469ab7457b750a1a1b2b249f24b0a1da3a",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 1.1812430137721912,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "4475158e80c0b05002cbf9b82653cf1fbaa04c14c1fe81f4341513753519e92e",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.43200000000000005,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.1968732451765978,
+          -0.056041567239240433
+        ],
+        [
+          -0.2367826824753725,
+          0.2528693651526415
+        ],
+        [
+          -0.033460408449172974,
+          0.0090019004419446
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 17,
+      "actual_current_R8L_shape_sha256": "805e8dd01c21cc790d81a16236239e303401b2b5c48fb8b3039aca1ac3b8df0a",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 1.2963825250664023,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.46,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.22040797313246863,
+          -0.06118871728386745
+        ],
+        [
+          -0.2875767453530802,
+          0.2817267580846323
+        ],
+        [
+          -0.03717725723981857,
+          0.009614823386073112
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 39,
+      "actual_current_R8L_shape_sha256": "51a312f45200c49cb206c9678473f61ac122df43aa229fb0c538d99ebcfce885",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 1.4235212803808028,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "22f917050f9b39d2fcf0660652e253b9cc89a1808c6c2bfaac42bb1e8cf7cb25",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.488,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.2441091681620697,
+          -0.06633585740117035
+        ],
+        [
+          -0.3383708293339829,
+          0.31058412741633457
+        ],
+        [
+          -0.04089410603046417,
+          0.010227746330201626
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 82,
+      "actual_current_R8L_shape_sha256": "47fbba45c0aab3dc336746a2a95adf7055c9585a4bc9f3a644cf0cbd3d204e24",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 1.55275746179699,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.516,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.26940037765999136,
+          -0.07161720386247342
+        ],
+        [
+          -0.39389975824852286,
+          0.343391795544818
+        ],
+        [
+          -0.043626632541418076,
+          0.01081930287182331
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 184,
+      "actual_current_R8L_shape_sha256": "2bc6957d16944c1cb3f9e29c88a9427187559a43bd368341ac9acfb0f8224b37",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 1.7153172886553316,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "e8b14136cdc9695a6e25f035c5ebeda01ab91da84893e136052e6cbe849620fa",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.546,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.2946915778457074,
+          -0.07689854473482088
+        ],
+        [
+          -0.4494286927520184,
+          0.37619943945993467
+        ],
+        [
+          -0.04635915905237198,
+          0.011410858482122421
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 350,
+      "actual_current_R8L_shape_sha256": "869d978f945ebaae76c45faea1f8a3478f70d84598be61e81c8fa35be9417c91",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 1.8011984985023863,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "e6df000aafa7fadc3fafa07357b957ffb23d32b33a5c2233a928a46b2c15e698",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.576,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.31956016006922283,
+          -0.08181023118043385
+        ],
+        [
+          -0.49583451929544964,
+          0.40935735884165325
+        ],
+        [
+          -0.04869183897972107,
+          0.011899478733539581
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 670,
+      "actual_current_R8L_shape_sha256": "ea878dd5a287c661b9a665fbfd41119e543dff62922e929185c2cb6f535f3699",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 1.912733182599564,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "26e1272d8829c6811b849fbf9cc1a155d61062061e63adcfb152246fa25d7990",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.6054999999999999,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.35090452243931014,
+          -0.08672190646283905
+        ],
+        [
+          -0.5422403793538304,
+          0.4425152521336766
+        ],
+        [
+          -0.05102451890707016,
+          0.012388098053634167
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 1039,
+      "actual_current_R8L_shape_sha256": "8f26b742d9b53980880cb9d63a14cbd2b59b6132632f7897e862c635976a8679",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.0534461527988057,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "647a2b9726791a7477d8a73dc888503bee7b35fb1d16ed41fda51e71ead9cda9",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.635,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.3732375050215369,
+          -0.09108485334829033
+        ],
+        [
+          -0.5744967604307777,
+          0.4736653113989478
+        ],
+        [
+          -0.0528268963098526,
+          0.012892759405076504
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 1305,
+      "actual_current_R8L_shape_sha256": "94cd625ab7e69f1cc2d44e5cf28ebd65c20edf321cebbf9c6dba2d24bbdd7d0a",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.1721832470983498,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "3034a92d8800a6b7ce05473ed74d42567623f1262a35efc70c83f508d8aeb43d",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.663,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.39557052127880793,
+          -0.09541312880950231
+        ],
+        [
+          -0.6067532049850916,
+          0.5048153745369409
+        ],
+        [
+          -0.05462927371263504,
+          0.01339742075651884
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 1573,
+      "actual_current_R8L_shape_sha256": "46c7275b0db8a83e734d82b6dc9b09fefb5dd491f121d42eff957356eef91665",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.2910747954637043,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "2413b5dab490a319f86b370cf430e91f440af182e02a6c7893f67ac7f1e3195e",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.691,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.4107255098477646,
+          -0.09877758649432217
+        ],
+        [
+          -0.6309385654584214,
+          0.5362936613217637
+        ],
+        [
+          -0.054908473044633865,
+          0.015421776100993156
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 1838,
+      "actual_current_R8L_shape_sha256": "d4ee5f005e320c76b3bf7940c47de0f191f7db1bfa71b5318ec435a56e959d2f",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.3975273173317544,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "1f86612782e9a163a27887e34fd29a0315c4ef7acd89f3038bb57b0633c902d7",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.7195,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.43079412620747926,
+          -0.10097402442013381
+        ],
+        [
+          -0.6551240448304498,
+          0.5677720074006403
+        ],
+        [
+          -0.05518767237663269,
+          0.017446130514144897
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 2077,
+      "actual_current_R8L_shape_sha256": "151f4c09bac807a892c15ae9c38faf6870a3cc87d66547de8727c7dc0166fb7c",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.503979601712548,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "a17daf1b674b446b8ce5c1c89afc5328a0c18c16e9e449d62f7e1664676505f0",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.748,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.44783450862911983,
+          -0.10120075741263584
+        ],
+        [
+          -0.6667696406557921,
+          0.5967006852343444
+        ],
+        [
+          -0.05503576248884201,
+          0.020851558074355125
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 2376,
+      "actual_current_R8L_shape_sha256": "734d826d5d59eca521ba4867c6bb03e59fb5d9b71da9dfd68d5221007c5c43bf",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.5982382607026167,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "ecdad14b1aee8f09f5469498745c1efbad685ffa0870db6114d3afae4d8fe442",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.7775000000000001,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.4651809959426303,
+          -0.10142733615490006
+        ],
+        [
+          -0.6784153907313724,
+          0.6256295173182864
+        ],
+        [
+          -0.05488384887576103,
+          0.024256985634565353
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 2730,
+      "actual_current_R8L_shape_sha256": "4aeb4b7b6811d5cf00a6195cbe12e896f431a478cb6ee4b34cf7192b667d4cb6",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.6924521282626457,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "eec7414dcad38fd9a6e4eb685c675bb2d00f6e8f3c880f2f242db59a5824dd4e",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.807,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.477495810816773,
+          -0.10016598658751621
+        ],
+        [
+          -0.6845355842809759,
+          0.6446263406972967
+        ],
+        [
+          -0.05336105078458786,
+          0.025324663147330284
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 3009,
+      "actual_current_R8L_shape_sha256": "7e9680a6c127ba60d47196c3dd89589c8f45f7a599c2bebb87d0bfc6e6b9361f",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.7625926893515653,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "cd5c46c2d8ea1d90b61ccea459eac81ff03d29cd61a03767d714d59e58b1a25e",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.8335,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.48981064003933983,
+          -0.0989046226717083
+        ],
+        [
+          -0.6906558517836483,
+          0.6636231784247311
+        ],
+        [
+          -0.05187007412314415,
+          0.026392340660095215
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 3740,
+      "actual_current_R8L_shape_sha256": "8a363d0a0afb68b2a4e843b0947feedbc0f59dadbf479f65f24b0b2f7d582d48",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.832733012021906,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "bf7fe0bee7d5e2cb4f3a633f8d9b66397546ba4f3fcd0e5bf4211c298db7a9ab",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.86,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.49839890298014217,
+          -0.09732104543084567
+        ],
+        [
+          -0.6987631946480805,
+          0.6748096376336151
+        ],
+        [
+          -0.049875278025865555,
+          0.023908179253339767
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 4907,
+      "actual_current_R8L_shape_sha256": "17f9f3ee396bbe2e7c516463773bf8dfb74033a091598215c09fcd65e9bea808",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.8816072300387687,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "6dc983c9e0ccba97d6ba5770824939e01c00b044bd2fcce51bb4ac96cb3f709e",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.883,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.5069872150766237,
+          -0.09573738178140086
+        ],
+        [
+          -0.7068706164705141,
+          0.6859961758005007
+        ],
+        [
+          -0.049771275371313095,
+          0.02142401598393917
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 5478,
+      "actual_current_R8L_shape_sha256": "8ff1d1be91183be2c65174b9202eb48d3ebd84609ea15a03c124aacaf2b75ffc",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.930481688336856,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "2afa116fe6c682d5c5e9f64c5ad0097d757183aa759a7c5fbe89ad38b336dd43",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.906,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.5125879309552209,
+          -0.09528671582765408
+        ],
+        [
+          -0.708708193101217,
+          0.6909185908215539
+        ],
+        [
+          -0.05175022780895233,
+          0.01928393356502056
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 5478,
+      "actual_current_R8L_shape_sha256": "c113296058e733d3dc21c3af862eef12c1da2b873d1e2e32390af21650f742db",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.9636884268684454,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "7e17d03e99423f79763370dafd4b763493ef792cf5cb00e1f9ce4304416ca806",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.9305,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.5182554066698931,
+          -0.0948359950859167
+        ],
+        [
+          -0.7105530441325091,
+          0.6958410680811785
+        ],
+        [
+          -0.05372918024659157,
+          0.01714385114610195
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 5478,
+      "actual_current_R8L_shape_sha256": "3af321894675aedc27e1139440dec2caf35ac123826452f85d8c82adee622331",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 2.996895165400035,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "a4033bf0c1a4d910f0b1268b2b787c8aa396c95e438ef328e649b0d2878a27ef",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.955,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.5197443281320715,
+          -0.0949718738885736
+        ],
+        [
+          -0.7114192162660742,
+          0.6974961672929907
+        ],
+        [
+          -0.05374249443411827,
+          0.01713617891073227
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 5478,
+      "actual_current_R8L_shape_sha256": "f265c60b81e28459d8fe035973c0d77e0457bc388fb8259c926dbb87514364e0",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 3.006526126743681,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "5c58a64f223175f398b7518b024e0344227f92bc5952438a04326c8ab41b30c0",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 0.9775,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "midpoint"
+    },
+    {
+      "actual_affected_native_root_live_wind_box_m": [
+        [
+          -0.5212332495950764,
+          -0.0951077452398234
+        ],
+        [
+          -0.7122854480051106,
+          0.6991513261102742
+        ],
+        [
+          -0.053755808621644974,
+          0.017128506675362587
+        ]
+      ],
+      "actual_all_selected_active_live_rows": 5478,
+      "actual_current_R8L_shape_sha256": "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1",
+      "actual_minimum_conservative_live_donor_root_axis_gap_m": 3.016157326505906,
+      "actual_new_lateral_native_vertices": 96,
+      "actual_old_R7_shape_sha256": "c8385faf74907c0bff0bf87d290214c7aec42ccd1132c291dcff1f95b470f778",
+      "actual_original_root_only_changed_prefix_vertices": 0,
+      "actual_possible_foreign_root_source_vertices": 120,
+      "age": 1.0,
+      "all_live_current_donors_foreign_root_disjoint": true,
+      "kind": "saved"
+    }
+  ],
+  "held": [],
+  "schema": "anuxeve.rare-tree.r8L-current-living-original-petiole-disjoint-native-source-rebind.v1",
+  "scope": "Both exact native key banks independently read from real stock-reopened R7/R8L. Prior whole-crown source seat proof remains applicable: every original live donor host unchanged and all changed original roots plus new native lateral faces conservatively disjoint from all actual corrected live donor wind/radius envelopes at all 39 source ages. Not native live-petiole output, blanket falling/visual proof or merged source claim.",
+  "species": "ginkgo"
+}

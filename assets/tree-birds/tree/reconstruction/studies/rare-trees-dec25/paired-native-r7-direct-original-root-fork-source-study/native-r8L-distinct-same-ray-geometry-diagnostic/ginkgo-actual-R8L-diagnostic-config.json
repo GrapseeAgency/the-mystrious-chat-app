@@ -1,0 +1,102 @@
+{
+  "input_files": {
+    "author": {
+      "path": "autumn-gold-ginkgo-v52r8L-direct-lateral-root-native-author-first/Autumn-Gold-Ginkgo-Living-Lateral-Root-Forks-v5.2r8L.author.json",
+      "pin": {
+        "bytes": 14911,
+        "sha256": "062a416ed3dac23a279211e2a9e816e9040c83e5e4d8f26e2ef146a7d8405177"
+      }
+    },
+    "author_guard": {
+      "path": "autumn-gold-ginkgo-v52r8L-direct-lateral-root-native-author-first-state/Direct-Lateral-Root-Native-Guard-Receipt.json",
+      "pin": {
+        "bytes": 1550,
+        "sha256": "d621c75614a79120b83d24c875af87038133214318d1a32f76dd8d7e331e6227"
+      }
+    },
+    "geometry_proof": {
+      "path": "paired-native-r7-direct-original-root-fork-source-study/ginkgo-Actual-Current-R7-Direct-Physical-Visible-Lateral-Root-Full-Source-Pilot.json",
+      "pin": {
+        "bytes": 145431,
+        "sha256": "e000e4ed0fb57ead669a32d71848f9ac9460fa2d53ff25233b6bfffd7dc2f6f3"
+      }
+    },
+    "master": {
+      "path": "autumn-gold-ginkgo-v52r8L-direct-lateral-root-native-author-first/Autumn-Gold-Ginkgo-Living-Lateral-Root-Forks-v5.2r8L.blend",
+      "pin": {
+        "bytes": 72158953,
+        "sha256": "c82332c9ab8ee96a05aa7be236293733b4f26b55a84c10e6e4bc0bd26ab80307"
+      }
+    },
+    "old_helper": {
+      "path": "paired-native-r7-broad-root-foot-matched-optical-source/ginkgo/r7_broad_foot_optical_renderer.py",
+      "pin": {
+        "bytes": 12550,
+        "sha256": "907fb767363f16e60b84cbdff498af412f458849dda32df7d3f1c211e12a9082"
+      }
+    },
+    "plan": {
+      "path": "paired-r6-side-root-mantle-matched-optical-source/ginkgo_cambial_close_review_plan_v51.json",
+      "pin": {
+        "bytes": 15409,
+        "sha256": "f82a1f69406fba75f15ce83f3275755296903f7060d74a4e8263c9e0a63d09cd"
+      }
+    },
+    "previous_png": {
+      "path": "ginkgo-v52r6-native-root-crop-f0506-first/Cambial-ginkgo-adult-root-front-cropped-f0506.png",
+      "pin": {
+        "bytes": 281715,
+        "sha256": "f56f98ba279c867a0972680597e39ba5f609bad9dd6a2eca9601fdf70f68c36f"
+      }
+    },
+    "previous_receipt": {
+      "path": "ginkgo-v52r6-native-root-crop-f0506-first/Native-Cambial-Review-Receipt.json",
+      "pin": {
+        "bytes": 4967,
+        "sha256": "9b55ecca9ef1946cf0c86a0aaf2f4db8a118a21bdbf76bc2e7a3858272836f04"
+      }
+    },
+    "prior_failure": {
+      "path": "paired-native-r7-broad-root-foot-matched-optical-source/ginkgo-tighter-original-ray-crop/Actual-R7-Prior-Matched-Crop-Wall-Failure-Safe.json",
+      "pin": {
+        "bytes": 915,
+        "sha256": "6c1cc0a9281446cb3bd4e227814d91a4f22def6a9318a7c1bc12d171d450bafb"
+      }
+    },
+    "projection": {
+      "path": "paired-native-r7-direct-original-root-fork-source-study/ginkgo-Actual-R8L-Direct-Lateral-Root-Same-Ray-Diagnostic-Source-Plan.json",
+      "pin": {
+        "bytes": 4005,
+        "sha256": "9bb59ef079a29f5f340f94651276f2804c6bca1efca221e62c3ccb6ea8a6b238"
+      }
+    },
+    "source_manifest": {
+      "path": "paired-native-r7-direct-original-root-fork-source-study/source-manifest.json",
+      "pin": {
+        "bytes": 35726,
+        "sha256": "02e5395ea8e31a03656febaba2554598c64f5e754ed22dfe0cf45fbad25d6288"
+      }
+    },
+    "stock": {
+      "path": "autumn-gold-ginkgo-v52r8L-direct-lateral-root-native-reopen-first/Native-Lifecycle-Readback.json",
+      "pin": {
+        "bytes": 34988,
+        "sha256": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6"
+      }
+    },
+    "stock_guard": {
+      "path": "autumn-gold-ginkgo-v52r8L-direct-lateral-root-native-reopen-first-state/Direct-Lateral-Root-Native-Guard-Receipt.json",
+      "pin": {
+        "bytes": 1333,
+        "sha256": "2401cb5e19ec6f0c57129986627951745c6bb60e81e9674756726aeb28bdb63e"
+      }
+    }
+  },
+  "renderer": {
+    "bytes": 8847,
+    "sha256": "4fe1ae3a534e574a6f18a338ddc6114545e606414f1f1aa0aa5da6c16ce6f7ff"
+  },
+  "schema": "anuxeve.rare-tree.r8L-distinct-root-geometry-optical-bound-inputs.v1",
+  "scope": "Actual post-R8L distinct eight native sample root geometry only. Earlier failed R7 not rerun. Same exact physical rays and held author/stock native evidence; lower OIDN stochastic quality and border context explicit.",
+  "species": "ginkgo"
+}

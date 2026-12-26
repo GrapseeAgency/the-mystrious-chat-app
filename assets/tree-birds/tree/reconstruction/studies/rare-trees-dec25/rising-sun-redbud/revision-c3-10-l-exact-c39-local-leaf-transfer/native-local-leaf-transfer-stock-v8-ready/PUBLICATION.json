@@ -1,0 +1,18 @@
+{
+  "files": {
+    "native-local-leaf-transfer-stock-v8-ready/prepare_local_actual_leaf_flight.py": {
+      "bytes": 14894,
+      "sha256": "531726ee5eff13943e36101c73be3c728bffa3d884d25b8d576b9194a99293b2"
+    },
+    "native-local-leaf-transfer-stock-v8-ready/probe_actual_leaf_flight_stock.py": {
+      "bytes": 17280,
+      "sha256": "d9dfb438749d1e9105fc82ae65518e088a57589219b9a4fe425db35372db52a7"
+    },
+    "native-local-leaf-transfer-stock-v8-ready/run_actual_leaf_flight_stock.py": {
+      "bytes": 6678,
+      "sha256": "9adc1e26a2eaee803fbe09048e1fb58529f7e987f857dd30ba74a299b09b2b39"
+    }
+  },
+  "kind": "Separate stock readiness for exact C3.10-L local native composable direct leaf source, no native run",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-10-l-exact-c39-local-leaf-transfer/"
+}

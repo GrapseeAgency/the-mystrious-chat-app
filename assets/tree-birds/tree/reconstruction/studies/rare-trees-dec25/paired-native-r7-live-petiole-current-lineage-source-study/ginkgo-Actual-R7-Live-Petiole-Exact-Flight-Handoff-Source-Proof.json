@@ -1,0 +1,20 @@
+{
+  "actual_current_R7_live_root_disjoint_rebind_sha256": "df1d3ddc72335dad1258a6cb918b512518c6a15f69dd465f65ef162cd17eaefb",
+  "actual_earlier_native_source_record_actor_witnesses": [
+    {
+      "actor": 3,
+      "actual_exact_old_rotation_matrix_component_equivalence_after_f64_max": 0.0,
+      "actual_original_corrected_stable_rows": 5478,
+      "exact_new_held_attached_pose": true,
+      "exact_original_actor_rest_angle_record_sha256": "e48a7962008f44227a00179360e347eb8830965e875f6379d2f2aeb3e5bc7511",
+      "max_actual_shortest_component_turn_radians": 3.1261558532714844,
+      "max_normalized_fall_component_rate_radians": 7.325639751414201,
+      "smooth_zero_derivative_at_original_release_and_return": true
+    }
+  ],
+  "actual_original_selected_rows": 5478,
+  "actual_return_to_exact_original_flight_at_normalized_fall_fraction": 0.64,
+  "schema": "anuxeve.rare-tree.r7-live-native-petiole-smooth-exact-flight-handoff-source.v1",
+  "scope": "Pure exact source accepted prior original physically seated rest angles, corrected attached pose; smooth shortest component rotation to exact old flight orientation at 64% biological fall. Original rest angles, translation, flight timing, landing/scale untouched. Actual native shader, falling blade collision and optics separately not claimed.",
+  "species": "ginkgo"
+}

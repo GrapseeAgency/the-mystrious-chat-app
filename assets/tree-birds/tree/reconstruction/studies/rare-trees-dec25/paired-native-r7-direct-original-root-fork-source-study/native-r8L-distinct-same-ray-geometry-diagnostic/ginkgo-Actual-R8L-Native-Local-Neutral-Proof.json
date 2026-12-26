@@ -1,0 +1,26 @@
+{
+  "actual_full_decoded_sha256": "894424cf2039f29fca14cddb46217280630bf71d0dfad154e1c7e4f4bdd917b6",
+  "actual_independent_stock_source_sha256": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6",
+  "actual_master": {
+    "decoded_bytes": 230712106,
+    "encoded_bytes": 72158953,
+    "encoded_sha": "c82332c9ab8ee96a05aa7be236293733b4f26b55a84c10e6e4bc0bd26ab80307",
+    "frames": 293,
+    "readback_sha": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6",
+    "vertices": 530060
+  },
+  "exact_factory_ui_relative_neutral": [
+    {
+      "bytes": 1090,
+      "exact_relative_neutral": true,
+      "field": "dir[1090]",
+      "field_offset": 171624,
+      "sha256": "69863f92c97b81c25611418b62f7acf019f2624aa06189ffa6f12b54591f7850",
+      "structure": "FileSelectParams"
+    }
+  ],
+  "host_prefix_hits": 0,
+  "schema": "anuxeve.rare-tree.r8L-direct-lateral-root-actual-native-neutral-identity.v1",
+  "scope": "Exact full decoded actual local native R8L source, neutral metadata, independent native root geometry stock readback. No rewrite, transfer or optics.",
+  "species": "ginkgo"
+}

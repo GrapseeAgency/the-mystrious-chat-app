@@ -1,0 +1,142 @@
+{
+  "actual_native_guard": {
+    "guards": {
+      "address_space_bytes": 6442450944,
+      "cpus": [
+        0,
+        1
+      ],
+      "mode": "proof",
+      "network_seccomp_deny_rules": 21,
+      "no_new_privileges": true,
+      "per_file_bytes": 4000000,
+      "socket_eperm_proofs": 3
+    },
+    "native_author_guard_sha256": "ef86c1356f5cbf025f19ec5eb75e11a1c72a01f79de926b48943f71d0aab69a6",
+    "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "native_master_sha256": "46d0b9c66021b3422f35726df83eb720ea9fc4a9ca2b8db4dacf960933746821",
+    "native_readback_sha256": "0387e13656f9e1dcf2e03f63700df214edf96e92f0858803fa85f8940ce5a4c4",
+    "native_renderer_sha256": "4fe1ae3a534e574a6f18a338ddc6114545e606414f1f1aa0aa5da6c16ce6f7ff",
+    "native_reopen_guard_sha256": "46e4a9d2277dda533cd142ffb1b75487793736d1c1bebae2e95d72316f39101f",
+    "peak_sampled_descendant_rss_kib": 1125476,
+    "private_witness_sha256": "279fa75548d5ac8da658073b2ec741cb6d988fa3f811c5ff736222aab502cf88",
+    "runtime_guard_sha256": "ac7442c6c2bf32f0c1d5740eca2581da638942125d8854afd74686e8c24d2643",
+    "wall_seconds": 134.514
+  },
+  "actual_new_native_topology_sha256": {
+    "indices": "1bed50c02297737bfd4c43d9c69afdeab786312a945fb9d76eac6b13737dc886",
+    "offset": "5efb86335f90d87f39b7acb60aef3310d85776762c865b75b0d220fde1876977",
+    "roles": "4ff04bc5ebdb095ea653970377cc6475f60bde4de20eec25c5c1068f6350dee8"
+  },
+  "camera": {
+    "lens_mm": 40.0,
+    "location": [
+      3.144078493118286,
+      -1.1564041376113892,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1698741912841797,
+      -2.2422696588364488e-08,
+      1.2183494567871094
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "crop": {
+    "actual_native_target_margin_pixels": [
+      18.463051532326375,
+      18.99873973425524,
+      18.042805612819734,
+      18.65490215572669
+    ],
+    "arc_scope": "Same actual physical camera and integer primary ray density, changed border denoiser context.",
+    "integer_bottom_origin_exclusive": [
+      174,
+      109,
+      579,
+      426
+    ],
+    "original_full_ray_lattice": [
+      768,
+      512
+    ]
+  },
+  "current_native_author_sha256": "0a1358fef0785c8e2d9297a8bb2c7961964c9d2b1361f36a8ebf8642f0a87048",
+  "current_native_stock_sha256": "0387e13656f9e1dcf2e03f63700df214edf96e92f0858803fa85f8940ce5a4c4",
+  "denoiser": "OPENIMAGEDENOISE",
+  "edition": "native-v4.1r8L-direct-lateral-root-forks",
+  "frame": 506,
+  "growth_age": 1.0,
+  "height": 317,
+  "new_lateral_root_actual_visible_source": [
+    {
+      "source_lateral_branch_index": 0,
+      "visible_native_vertices": 4
+    },
+    {
+      "source_lateral_branch_index": 1,
+      "visible_native_vertices": 5
+    }
+  ],
+  "original_idat_chunks_crc_sha256": "655be0a936a334f5b871f1072a676d22a81b92789fca70d9cd1dbb7acb31e884",
+  "original_root_counts": {
+    "1": 27,
+    "2": 36,
+    "3": 40,
+    "4": 25,
+    "5": 39,
+    "6": 41,
+    "7": 35
+  },
+  "previous_original_actual_pixels_sha256": "f4b8e391239dd04aae47b0d2e01e80e9d594b9544bce0ee94896f6febf562faa",
+  "previous_reference_samples": 16,
+  "prior_failed_R7_safe_receipt_sha256": "c71edf070fd80b0bf1f5536949b20a8255ac0bbd9da93e558c0c9f1a482bce1c",
+  "projection": {
+    "inside_fraction": 1.0,
+    "samples": 374,
+    "uv_max": [
+      0.7304130135249743,
+      0.7955958942270963
+    ],
+    "uv_min": [
+      0.25060293168271663,
+      0.24999753854346726
+    ]
+  },
+  "raw_png": {
+    "bytes": 165724,
+    "file": "Cambial-sweetgum-R8L-root-geometry-diagnostic-f0506.png",
+    "sha256": "ccc825eb0990f60e5ea01b16bf1ed3b1be3bc20a51ef9c56800b739f1d9de350"
+  },
+  "removed_private_ancillary_chunk_types": [
+    "eXIf",
+    "oFFs",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "same_filtered_scanline_sha256": "8490b310bdd1d45ae9a302ed94cfa07c82b2eb2eb0208809201fe97be3d2c05b",
+  "samples": 8,
+  "sanitized_png": {
+    "bytes": 165035,
+    "file": "Cambial-sweetgum-R8L-root-geometry-diagnostic-f0506.png",
+    "sha256": "5c75aeb7dd488ac5c2421808a5b430247f345b0d847e67a10dd05c995dcdfb04"
+  },
+  "schema": "anuxeve.rare-tree.r8L-distinct-root-geometry-only-native-optical.v1",
+  "scope": "New R8L wood geometry only. Eight samples instead of 16, same physical rays in smaller crop. Lower stochastic quality and different OIDN context: not comparable bark/noise/material fine detail, no beauty/production or film acceptance.",
+  "season_clock": 2.5300071239471436,
+  "shot": "R8L-root-geometry-diagnostic",
+  "source_config_sha256": "65a7257ae5b41f93a6f9e67d3bfa398d1f68bb83bbcd0a82c570fdb02a89f70b",
+  "source_sha256": "46d0b9c66021b3422f35726df83eb720ea9fc4a9ca2b8db4dacf960933746821",
+  "source_unchanged": true,
+  "species": "sweetgum",
+  "width": 405
+}

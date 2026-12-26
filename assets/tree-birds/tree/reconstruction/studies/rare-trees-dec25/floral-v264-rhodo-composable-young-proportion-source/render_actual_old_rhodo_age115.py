@@ -1,0 +1,11 @@
+"""Exact original root V24731 native optical source main/quality/custody,
+new distinct old biological source age115 actual full fit function only.
+Read-only native root shot, not actual V263 revised master claim.
+"""
+import ast,hashlib,sys
+from pathlib import Path
+D=Path(__file__).resolve().parent;ROOT=D.parent;P=ROOT/'floral-v24731-rhododendron-future-optical-prep/render_rhododendron_v24731_true_f180_current_fit.py';Q=D/'actual_old_age115_whole_young.py';need=lambda x,m:None if x else (_ for _ in ()).throw(RuntimeError(m));need(hashlib.sha256(P.read_bytes()).hexdigest()=='6efc583fe736a31f13e44ca9c39e567fd4ce7d10aa4cba2a0c553327581316be','exact old native optical source changed');t=ast.parse(P.read_text());new=ast.parse(Q.read_text());need(len(new.body)==2 and isinstance(new.body[1],ast.FunctionDef)and new.body[1].name=='whole_young','exact new genuine biological-young fit source AST');ix=[i for i,x in enumerate(t.body)if isinstance(x,ast.FunctionDef)and x.name=='whole_young'];need(len(ix)==1,'original native optical main structure differs');t.body[ix[0]]=new.body[1];f=[x for x in t.body if isinstance(x,ast.Assign)and any(isinstance(q,ast.Name)and q.id=='F'for q in x.targets)];need(len(f)==1 and f[0].value.value==180,'original fixed source frame differs');f[0].value.value=115
+changes={'native-v24731-living-cambium-owner-clean-reopen/native-reopen-receipt.json':'native-v24731-living-cambium-owner-clean-dual-dialect-composed-reopen/native-reopen-receipt.json','frame-0180.png':'frame-0115.png','One genuine local native V24731 Rhododendron f180 actual current complete fit, prior V244.1 false-bud view is contextual only; direct visual review still required. No binary transfer, remote source readback, full film, app integration or photoreal claim.':'One genuine local native existing V24731 Rhododendron real earlier source age115, context for future planned V263 display f180. No revised author/native claim, no remote transfer, film, app or art acceptance.'};m=next(x for x in t.body if isinstance(x,ast.FunctionDef)and x.name=='main')
+for a,b in changes.items():
+ q=[x for x in ast.walk(m)if isinstance(x,ast.Constant)and x.value==a];need(len(q)==1,'old optical main exact source path/label changed');q[0].value=b
+ns={'__file__':str(P),'__name__':'__main__'};exec(compile(ast.fix_missing_locations(t),str(P),'exec'),ns)

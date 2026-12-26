@@ -1,0 +1,34 @@
+{
+  "edition": "native-v5.2r8L-direct-lateral-root-forks",
+  "guards": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "reopen",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 46.752,
+  "outputs": {
+    "Native-Lifecycle-Readback.json": {
+      "bytes": 34988,
+      "sha256": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 929496,
+  "prior_native_readback_sha256": "310806af940d71b8c4c8d92bfaa07a51eda9c662c758414eb5725c7010a4388a",
+  "prior_native_sha256": "c91c4270d5a0e12b6aa83246f3059fb8facd12cf289636510354fd47b578521e",
+  "result": "success",
+  "runtime_guard_sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40",
+  "schema": "anuxeve.rare-tree.direct-native-lateral-root-slot.v1",
+  "scope": "Actual one root-coordinated author or independent native stock; same bounded no-network guard. No visual acceptance.",
+  "source_manifest_sha256": "02e5395ea8e31a03656febaba2554598c64f5e754ed22dfe0cf45fbad25d6288",
+  "species": "ginkgo"
+}

@@ -1,0 +1,34 @@
+{
+  "actual_author_output_directory_exists": false,
+  "actual_author_stage_marker_seen": false,
+  "approved_future_native_launch": false,
+  "exact_last_log_bytes": 136,
+  "exact_last_log_sha256": "57715c258e9c76cdecd5c88997cc7fdf1b3b86fae97bfe7b8cefdffafc4257ee",
+  "first_stage_not_reached": "Prior exact custody, file open, all 56 raw body keys, and original full-scene mature and young poses occur before the first source author stage print; exact time spent by step not measured and unknown.",
+  "guard": {
+    "bytes": 9508,
+    "path": "floral-v263-rhododendron-living-juvenile-proportions-source/guard_actual_v2633_rhodo_young_author_only.py",
+    "sha256": "5a8533f24d26bfa779edb3a61c217e245e99ab1214568aa7d948168dd7804dc9"
+  },
+  "native_observed_guard_marker": {
+    "as_bytes": 6442450944,
+    "blocked_syscalls": 21,
+    "cpus": [
+      0,
+      1
+    ],
+    "file_bytes": 100663296,
+    "socket_eperm_proofs": 3
+  },
+  "prior_accepted_clean_native_sha256": "8915716d147a68f3860437f54f823e1d7f5904ecb45470811eb5743293695f4d",
+  "raw_failure_log_preserved_local_only": true,
+  "root_reported_guard_limit_seconds": 240,
+  "root_reported_outcome": "guard wall cap, no pass",
+  "scope": "V263.3 integrated full original candidate author attempted once by root and stopped at established 240s wall cap. No retry, no completed native author, no derivative scene and no numerical runtime metrics available.",
+  "source": {
+    "bytes": 16436,
+    "path": "floral-v263-rhododendron-living-juvenile-proportions-source/author_actual_v2633_rhodo_young.py",
+    "sha256": "bfce1e140fbc07c95f09fd625bd2c42c3f8bd7438099cad1b0cbcc18e5122ae2"
+  },
+  "species": "Rhododendron arboreum"
+}

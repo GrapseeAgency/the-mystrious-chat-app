@@ -1,0 +1,50 @@
+{
+  "actual_current_R7_live_root_disjoint_rebind_sha256": "15623ff2be9c5fa585a41e8e9c8f0b880b1df6e51bcc6de3740f324fbbc31f4d",
+  "actual_earlier_native_source_record_actor_witnesses": [
+    {
+      "actor": 0,
+      "actual_exact_old_rotation_matrix_component_equivalence_after_f64_max": 0.0,
+      "actual_original_corrected_stable_rows": 5639,
+      "exact_new_held_attached_pose": true,
+      "exact_original_actor_rest_angle_record_sha256": "070dc8613d189ec58d12a111c90a5419647059f41077784bec8c50d05cf5002c",
+      "max_actual_shortest_component_turn_radians": 3.1363258361816406,
+      "max_normalized_fall_component_rate_radians": 7.349471458653171,
+      "smooth_zero_derivative_at_original_release_and_return": true
+    },
+    {
+      "actor": 1,
+      "actual_exact_old_rotation_matrix_component_equivalence_after_f64_max": 0.0,
+      "actual_original_corrected_stable_rows": 5625,
+      "exact_new_held_attached_pose": true,
+      "exact_original_actor_rest_angle_record_sha256": "96f6814850f1bb5684688886f420a33fafca3e33806b48a1497986a8ad3349fc",
+      "max_actual_shortest_component_turn_radians": 3.136073350906372,
+      "max_normalized_fall_component_rate_radians": 7.3488798003174045,
+      "smooth_zero_derivative_at_original_release_and_return": true
+    },
+    {
+      "actor": 2,
+      "actual_exact_old_rotation_matrix_component_equivalence_after_f64_max": 0.0,
+      "actual_original_corrected_stable_rows": 5707,
+      "exact_new_held_attached_pose": true,
+      "exact_original_actor_rest_angle_record_sha256": "e8aae25fe28d5b931e97121997350c74fa37287c07ec6034a52f9f3ba70dc55f",
+      "max_actual_shortest_component_turn_radians": 3.125851631164551,
+      "max_normalized_fall_component_rate_radians": 7.324926856195816,
+      "smooth_zero_derivative_at_original_release_and_return": true
+    },
+    {
+      "actor": 3,
+      "actual_exact_old_rotation_matrix_component_equivalence_after_f64_max": 0.0,
+      "actual_original_corrected_stable_rows": 4416,
+      "exact_new_held_attached_pose": true,
+      "exact_original_actor_rest_angle_record_sha256": "4752459e2d99bf748955e137455102d79247dc3ac5eb700c7f782d8cf8b68c39",
+      "max_actual_shortest_component_turn_radians": 3.1291704177856445,
+      "max_normalized_fall_component_rate_radians": 7.332703894942143,
+      "smooth_zero_derivative_at_original_release_and_return": true
+    }
+  ],
+  "actual_original_selected_rows": 21387,
+  "actual_return_to_exact_original_flight_at_normalized_fall_fraction": 0.64,
+  "schema": "anuxeve.rare-tree.r7-live-native-petiole-smooth-exact-flight-handoff-source.v1",
+  "scope": "Pure exact source accepted prior original physically seated rest angles, corrected attached pose; smooth shortest component rotation to exact old flight orientation at 64% biological fall. Original rest angles, translation, flight timing, landing/scale untouched. Actual native shader, falling blade collision and optics separately not claimed.",
+  "species": "sweetgum"
+}

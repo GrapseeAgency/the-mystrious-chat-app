@@ -1,0 +1,31 @@
+{
+  "exact_dependency_count": 131,
+  "files": {
+    "native_r8L_bark_age_driver.py": {
+      "bytes": 3611,
+      "sha256": "a06f6382e5e6cd60e89638635dac47f793c5442a1774e86c54b6873c715aab58"
+    },
+    "r8L_stratified_living_bark_native_author_reopen.py": {
+      "bytes": 11670,
+      "sha256": "fbef6af03936ae399e00362194856a667b4e1caa6910b7270320b5b8fd88e627"
+    },
+    "r8L_stratified_living_bark_native_guard.py": {
+      "bytes": 12479,
+      "sha256": "81a9be8a8ddf7b2c762cf4a4ae8a3b043a49e3012ae1efea81e8ec2933d506b7"
+    },
+    "root-run-r8L-stratified-living-bark-author-local.sh": {
+      "bytes": 771,
+      "sha256": "4b41021a79003f9e8f3b938bb76e87ae408ce94bb8c4472bc3dffb68c99f4a8a"
+    },
+    "source-manifest.json": {
+      "bytes": 34098,
+      "sha256": "66b7dc9cfafeef734e2521759284f89e8a884c5546190246cd5f81ac083d0bf4"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r8L-actual-native-stratified-living-bark-source-handoff.v1",
+  "scope": "Exact current R8L two real native lateral roots retained. Source-only physical atlas for existing adult rooted shaft/branch material roles0/1, 134/157 asymmetric weathered lamellae, not new arbitrary cell cracks. Explicit correct original scene target for both native bark age drivers, actual f506 author and original f1/506/640 independent stock numeric ages required. Native optical/production acceptance pending. No original overwrite or binary transfer.",
+  "source_manifest": {
+    "bytes": 34098,
+    "sha256": "66b7dc9cfafeef734e2521759284f89e8a884c5546190246cd5f81ac083d0bf4"
+  }
+}
