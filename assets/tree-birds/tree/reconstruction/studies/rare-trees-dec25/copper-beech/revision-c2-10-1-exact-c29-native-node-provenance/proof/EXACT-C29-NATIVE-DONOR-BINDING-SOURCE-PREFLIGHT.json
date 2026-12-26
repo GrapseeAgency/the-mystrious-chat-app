@@ -1,0 +1,15 @@
+{
+  "actualAllClosureHashesAndPythonASTVerified": true,
+  "actualNativeGuardImplementationSameExceptEditionAndExactSourcePin": true,
+  "actualNewExactNativeC29ProofSHA256": "fb7aebb8572c75c4141ab8b999b81ff33d01643865e987ba05d3457feebb4483",
+  "actualNewExecutionClosureSHA256": "3ab6417f12f1f121b9497474212ca1ce1fdbac30c0e92837d096d28bb7c07b33",
+  "actualNewNativeGuardSHA256": "14c138a5867cf3039770413ed4e3563f8b7d8e0530eb981068d463475feaf7c7",
+  "actualOnlyChangedExecutionMembers": [
+    "src/ACTUAL-DETACHED-TRANSFER-EXPECTATIONS.json",
+    "src/build_species.py",
+    "src/probe_species.py"
+  ],
+  "actualPreviousC210SourceSHA256": "25b5305db58ac9d8b8e48a49557f371432589354512c43a0f58c96dc09577512",
+  "kind": "Pure independent source closure and exact native-parent rebinding preflight, no native launch",
+  "nativeStarted": false
+}

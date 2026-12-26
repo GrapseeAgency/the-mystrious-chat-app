@@ -1,0 +1,46 @@
+{
+  "files": {
+    "actual_first_autumn_mature_cohort_source_census.py": {
+      "bytes": 5699,
+      "sha256": "8c5f4189b8f05f4d3e7567b2ed752456a6f792ddcb1a0382c62557351ba83668"
+    },
+    "first_autumn_actual_native_release_fields.py": {
+      "bytes": 5710,
+      "sha256": "974e16928db0c091adb17cc82f80ebc047433576301e4fa69fd2aa944b423d2d"
+    },
+    "first_autumn_native_mature_identity_author_reopen.py": {
+      "bytes": 18079,
+      "sha256": "4a41ba4ba02360e92a160dd0b4afe5e490d55ef7ab3935612e991af42ed474be"
+    },
+    "first_autumn_native_mature_identity_clear_ground_v2_guard.py": {
+      "bytes": 12267,
+      "sha256": "1ee77672c4d2ed1ec6783cdd60be2f94ed3157e6368bc8959ebab971ebad2ae8"
+    },
+    "first_autumn_native_mature_identity_operation.py": {
+      "bytes": 15385,
+      "sha256": "7dadc21395313e16ec1bcd64ecaa7c1e5df05505367e9dc32cd1b66f97ad0903"
+    },
+    "ginkgo-Actual-R6-First-Autumn-Mature-Cohort-Source-Census.json": {
+      "bytes": 7343,
+      "sha256": "a514bcdf27f2ac32167b3599a588f2d2add6a907ad9a6c789808bf75068fe757"
+    },
+    "native_ground_clear_wood_deflection.py": {
+      "bytes": 2443,
+      "sha256": "7b9cffe1c058c827ab5cfd69ef09865b3bc44e3f8c4f171a7f85cf8e04039653"
+    },
+    "root-run-r6-actual-first-autumn-clear-ground-v2-author-local.sh": {
+      "bytes": 838,
+      "sha256": "0116a6faf71ce9b085a83182830699c0a2d6700d20cde8220e1d1fbe93e6ec17"
+    },
+    "source-manifest.json": {
+      "bytes": 31127,
+      "sha256": "1759263483c59f074d986eaee60ca52ef0f94014429c6233265421e3c58bba00"
+    },
+    "sweetgum-Actual-R6-First-Autumn-Mature-Cohort-Source-Census.json": {
+      "bytes": 7345,
+      "sha256": "8975ecf309f6b46794932536ee7dfc9f800f93ea39e737dc9b0f9053c04e8116"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r6-actual-first-autumn-clear-ground-v2-readable-handoff.v1",
+  "scope": "Same exact actual first-autumn mature cohort source; every released real leaf now deflects to truly clear adjacent native soil, never elevated trunk bbox fallback. Earlier exact source preserved, no native launch by worker."
+}

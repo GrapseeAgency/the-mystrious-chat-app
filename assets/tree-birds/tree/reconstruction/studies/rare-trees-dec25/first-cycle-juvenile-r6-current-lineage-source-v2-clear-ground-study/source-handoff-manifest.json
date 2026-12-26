@@ -1,0 +1,66 @@
+{
+  "files": {
+    "actual_r6_first_cycle_juvenile_plan_rebind.py": {
+      "bytes": 3974,
+      "sha256": "383561d04e59589569d2e1e4d00d772ad03ae2b85b2795dc3a345e6c42d1de41"
+    },
+    "first_cycle_native_true_ground_contact.py": {
+      "bytes": 4815,
+      "sha256": "1cf43eccc0b5ed3c71f658ba987952b2438412aafde4fff19d19dd743471ef64"
+    },
+    "first_cycle_native_true_ground_contact_clear.py": {
+      "bytes": 4613,
+      "sha256": "e5fa07b95df139fd5ab0f53de59ce355b4d917e2acbfea35315236becdb3c033"
+    },
+    "first_cycle_single_identity_continuity_source.py": {
+      "bytes": 3896,
+      "sha256": "9bf0f93ee24db55409776abc59370e23bce086fa750ebe2d7df0a191b9532f34"
+    },
+    "ginkgo-Actual-First-Cycle-Single-Identity-Continuity-Source-Proof.json": {
+      "bytes": 19263,
+      "sha256": "fa263ed5dc80877c9ce7e9f085bfbd2cb19deabbc7f9213e3cd6f12b2ce9e46a"
+    },
+    "ginkgo-Actual-R6-First-Cycle-Juvenile-Source-Rebind.json": {
+      "bytes": 31909,
+      "sha256": "57d172b0fda348c7ad2cb4b01ae62742af2c8ae73c34f0fb82fcabde4542c8fc"
+    },
+    "juvenile_native_single_identity_r6_author_reopen_v2.py": {
+      "bytes": 16126,
+      "sha256": "e5dc440319bff04f61e93ac105f2e2d7033d77d408968e20a16a0ac74e784217"
+    },
+    "juvenile_native_single_identity_r6_clear_ground_v2_guard.py": {
+      "bytes": 12263,
+      "sha256": "5a323996ae80aabe4cfd6f090a81afb88c195f5918c472db53a4f479071fd85e"
+    },
+    "juvenile_native_single_identity_r6_operation_v2.py": {
+      "bytes": 18624,
+      "sha256": "94e0f931c0ca4ed428c863b013b6a391d0d79eba32ac5a807297d723466a2d22"
+    },
+    "juvenile_organ_plan.py": {
+      "bytes": 8988,
+      "sha256": "bcb2099af5bcade2fd76d7c42630e6d1360ea072f7981459e65f09a44b30b4a2"
+    },
+    "native_ground_clear_wood_deflection.py": {
+      "bytes": 2443,
+      "sha256": "7b9cffe1c058c827ab5cfd69ef09865b3bc44e3f8c4f171a7f85cf8e04039653"
+    },
+    "root-run-r6-single-identity-first-cycle-clear-ground-v2-author-local.sh": {
+      "bytes": 844,
+      "sha256": "88d6e0eeaa20c4abb0622b8b25954f1b36d55a5d9b8dd626fb4bc412c2703498"
+    },
+    "source-manifest.json": {
+      "bytes": 31665,
+      "sha256": "d1865ccd48a432e4e5fbf1ebbb943df60a18d77636418d8eb3eb3189d1764f7e"
+    },
+    "sweetgum-Actual-First-Cycle-Single-Identity-Continuity-Source-Proof.json": {
+      "bytes": 22278,
+      "sha256": "a9a9567c687ef83051023f380bb44d995d596370cad61c7323d2e8920546fc44"
+    },
+    "sweetgum-Actual-R6-First-Cycle-Juvenile-Source-Rebind.json": {
+      "bytes": 35736,
+      "sha256": "aa5083c9b39f9ddaed19c179f881a7f0ef8e9d4c9a012c69659305d18caeaf84"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r6-single-identity-first-cycle-clear-ground-v2-readable-handoff.v1",
+  "scope": "Same exact first-cycle original source seats/one living leaf, now all actual physical landing rows must find truly clear native original soil, never elevated false root/trunk rest. Previous source immutable; no native by worker."
+}

@@ -1,0 +1,411 @@
+{
+  "scope": "Separate exact readable source and actual source-only evidence, not native author, visual, or production acceptance. Native masters/stock logs external and not copied. All original source remains untouched. No raw metadata logs or images.",
+  "members": [
+    {
+      "path": "README-shared-native-anthesis.md",
+      "bytes": 6587,
+      "sha256": "a67db023953e1214419f08394ef7c88707870e77962bee9b2c13e36362c55cd9"
+    },
+    {
+      "path": "actual-independent-shared-flower-field-replay-attempt1/jac.json",
+      "bytes": 23744,
+      "sha256": "07529969d260a5dc6151fc0fc9a30fbbe871744fe2336bacf626ef02634c2003"
+    },
+    {
+      "path": "actual-independent-shared-flower-field-replay-attempt1/silk.json",
+      "bytes": 350935,
+      "sha256": "b9def5a28e983da95a1721ff15e67d75dc3e4c8c7d47112afceecfd20b1df90f"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/actual-native-flower-donor-and-actor-inputs-receipt.json",
+      "bytes": 3411,
+      "sha256": "a894fc6e783e4eb3f7b7f5ce7b4e12337c170a9fc31503022947dfaebc359767"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/actual-owner-visibility-scale-source.json",
+      "bytes": 1381296,
+      "sha256": "3e800b4d924c57be2a8fce2435534ccaa59f2ba56965f1f8d3643e493eb2171a"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/donor-00.json",
+      "bytes": 312327,
+      "sha256": "caf813068a270ca7ccd6300bb9a8f266f855bad552a785aa59cdab585b75071f"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/donor-01.json",
+      "bytes": 334873,
+      "sha256": "67aa052b3d51784dce89d1f1de1a4903ed16841f052f4252db9f69b7de400be4"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/donor-02.json",
+      "bytes": 358518,
+      "sha256": "af758c98f597075e32650a8a3efa4d2b1fa9faaaac069de33d2690fd6dc5d409"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/donor-03.json",
+      "bytes": 380614,
+      "sha256": "441896812141da8ac0103df0c880b8a6250b1bba7b63378edc5ea0c848118a6c"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/donor-04.json",
+      "bytes": 312281,
+      "sha256": "f4890a794c4f813ff1eada6bab9df3c3c75ff082ff02dc157ff59c6c092110ad"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/donor-05.json",
+      "bytes": 335448,
+      "sha256": "8f3912e14e766e1d2a6ca3e35e8e382a8637de3020406e76c1d6dad068fe0e19"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/flower-actors-0000-0511.json",
+      "bytes": 1601437,
+      "sha256": "68e725a984186ac00f76cb4d46949928a6212d3371a79389630ccd9cebabe832"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/flower-actors-0512-1023.json",
+      "bytes": 1611065,
+      "sha256": "75cd96f70d2a3b1ea9fe6afdaac0cf3cf40a3d9f5d6c7a6993449bba83c8e24a"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/flower-actors-1024-1535.json",
+      "bytes": 1613099,
+      "sha256": "09e9a8e0351683306160181330aae0a38272ebbf242d143c8dea09946f0a9006"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/flower-actors-1536-2047.json",
+      "bytes": 1615064,
+      "sha256": "19d2ff6ddc656a0f7b6d0530b2cbfef892751c1b2d70917e40ca75e56bdd124a"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/flower-actors-2048-2559.json",
+      "bytes": 1615590,
+      "sha256": "56e5aee46cf8dd6351b8c74ad598661100d252854ee912c3e92125663fdb022f"
+    },
+    {
+      "path": "actual-jac-native-flower-inputs-v3-attempt1/flower-actors-2560-2643.json",
+      "bytes": 265140,
+      "sha256": "4d094fea014ff9e3763be449ba3314984471d7d85572207f743399fc1f8006a9"
+    },
+    {
+      "path": "actual-jac-native-shared-flowers-fields-v2-attempt1/actual-native-shared-flower-fields-receipt.json",
+      "bytes": 116243,
+      "sha256": "9dbeffe5cf55c16d5dfb50a87484e1f4117969d02b535c7f6594b1012355ccd2"
+    },
+    {
+      "path": "actual-jac-native-shared-flowers-fields-v2-attempt1/variant-00-shared-field.json",
+      "bytes": 59190,
+      "sha256": "79ddd19a4bf29dacfcde54836c954deb2a9cbf56623a3fdba545b5d85c861e88"
+    },
+    {
+      "path": "actual-jac-native-shared-flowers-fields-v2-attempt1/variant-01-shared-field.json",
+      "bytes": 66050,
+      "sha256": "326e8886682cef05d254726fdb540d029c9dcc1ac9e9f94594efb55eb756cf11"
+    },
+    {
+      "path": "actual-jac-native-shared-flowers-fields-v2-attempt1/variant-02-shared-field.json",
+      "bytes": 67961,
+      "sha256": "85562b494499a3fdbdbddd8999c2bca8317d891b749bbd29df1486551d2adcdb"
+    },
+    {
+      "path": "actual-jac-native-shared-flowers-fields-v2-attempt1/variant-03-shared-field.json",
+      "bytes": 76624,
+      "sha256": "4a4582d5c39626f72d12f10fc3dd44d50dc2a565bfce72e6fd6a0fc69fa9401e"
+    },
+    {
+      "path": "actual-jac-native-shared-flowers-fields-v2-attempt1/variant-04-shared-field.json",
+      "bytes": 61242,
+      "sha256": "4a5accce2bc04fc545ab9fe02ac78cc0ed0741dd651b53307e18b35d85f1cbab"
+    },
+    {
+      "path": "actual-jac-native-shared-flowers-fields-v2-attempt1/variant-05-shared-field.json",
+      "bytes": 63106,
+      "sha256": "aa92c8d4fb3cd7d33346f55f4004867e5e0cc1d87dc1cdb95cb4c943533f7c09"
+    },
+    {
+      "path": "actual-native-shared-anthesis-modifier-gates-attempt1/jac.json",
+      "bytes": 1875442,
+      "sha256": "abb941aa99c7a2af121aa18eb0b82aeac260c333b1c61ba05040b5fe85b297e5"
+    },
+    {
+      "path": "actual-native-shared-anthesis-modifier-gates-attempt1/silk.json",
+      "bytes": 911420,
+      "sha256": "71dd3033dc8df7721ebdeb69788f049c3204fe6293514b9020016836e83fd721"
+    },
+    {
+      "path": "actual-shared-anthesis-cohort-plan-attempt1/jac.json",
+      "bytes": 1822767,
+      "sha256": "070c80d6dc5962012024ecb823941bb52d14b6131b15408c4d1c538cac1dbc63"
+    },
+    {
+      "path": "actual-shared-anthesis-cohort-plan-attempt1/silk.json",
+      "bytes": 1046272,
+      "sha256": "d1df56c8553609806a535f178bf4cba6181395b2262d93fd9d1776ee3ec6ade4"
+    },
+    {
+      "path": "actual-shared-anthesis-source-phase-attempt1/jac.json",
+      "bytes": 5321202,
+      "sha256": "d6ea7d4e6ede2e2562cdec4a909e0ff94bbc84d6e87582ebe7e1efa13c9fe387"
+    },
+    {
+      "path": "actual-shared-anthesis-source-phase-attempt1/silk.json",
+      "bytes": 2595235,
+      "sha256": "ee3f5b042d51b7f8a6529ee186f1093e62c166746c5782a9a2a10e071a01bc47"
+    },
+    {
+      "path": "actual-silk-native-flower-inputs-v3-attempt1/actual-native-flower-donor-and-actor-inputs-receipt.json",
+      "bytes": 2956,
+      "sha256": "42c647b02b9801fc10167818309188c5e75f26cfd9c0fde6bc09735d272de31b"
+    },
+    {
+      "path": "actual-silk-native-flower-inputs-v3-attempt1/actual-owner-visibility-scale-source.json",
+      "bytes": 847145,
+      "sha256": "1fbc47303aa484cd73456bdd7fef2e3365aa70ac25253d02dddf3d5ecd5571b0"
+    },
+    {
+      "path": "actual-silk-native-flower-inputs-v3-attempt1/donor-00.json",
+      "bytes": 645949,
+      "sha256": "6367e1ab2f1e4f4a4723cf552ce6bc20757762b8fabab9924773d5d8539cc386"
+    },
+    {
+      "path": "actual-silk-native-flower-inputs-v3-attempt1/donor-01.json",
+      "bytes": 709171,
+      "sha256": "aa83392384daca7fffc061123f77a963a41828ac4491ed396be608c516e63975"
+    },
+    {
+      "path": "actual-silk-native-flower-inputs-v3-attempt1/donor-02.json",
+      "bytes": 778326,
+      "sha256": "9bfe453f048cf787fbe6a32023b5d7d60da7c3875ee75047845824a0dd8cc3c8"
+    },
+    {
+      "path": "actual-silk-native-flower-inputs-v3-attempt1/donor-03.json",
+      "bytes": 672378,
+      "sha256": "feae0cb2d0e352b1e631d650307533ea63d96b441eb77e5a9e54a31eb68ca110"
+    },
+    {
+      "path": "actual-silk-native-flower-inputs-v3-attempt1/donor-04.json",
+      "bytes": 741234,
+      "sha256": "78fb1ee6a0b558a2a20d47d9e53506e33ca86db6171ecd0de82e9e25c640ea02"
+    },
+    {
+      "path": "actual-silk-native-flower-inputs-v3-attempt1/donor-05.json",
+      "bytes": 779059,
+      "sha256": "4d56bf453259812c0c507d0f4b75a7c2658e17353ca1381da971d3a683837c42"
+    },
+    {
+      "path": "actual-silk-native-flower-inputs-v3-attempt1/flower-actors-0000-0511.json",
+      "bytes": 1558917,
+      "sha256": "af6e459eb43ef5d1fbdec62e97f7e6dd242a1fbb78477c8ee673c320e62e5091"
+    },
+    {
+      "path": "actual-silk-native-flower-inputs-v3-attempt1/flower-actors-0512-1023.json",
+      "bytes": 1564243,
+      "sha256": "e00496cc227d5824e582ab3f9535e8b4c6bcac427be7baadd1c88ef67d761985"
+    },
+    {
+      "path": "actual-silk-native-flower-inputs-v3-attempt1/flower-actors-1024-1289.json",
+      "bytes": 812945,
+      "sha256": "01aa33500ff42a3fb99d732b89f92b1cbbf4edaee3f76284b7d7e495401209e7"
+    },
+    {
+      "path": "actual-silk-native-shared-flower-field-v3-remaining5-attempt1/actual-native-shared-flower-fields-receipt.json",
+      "bytes": 148138,
+      "sha256": "5f4237118a38c16aff3d8710182f2416e0a3b1ad6ae9a3baaaf490ab75ea3a95"
+    },
+    {
+      "path": "actual-silk-native-shared-flower-field-v3-remaining5-attempt1/variant-05-shared-field.json",
+      "bytes": 245849,
+      "sha256": "41dab07e5b7d2c38a3bf51deaa22d6bec92de2e0ea365bc6909f47ef1caa8869"
+    },
+    {
+      "path": "actual-silk-native-shared-flowers-fields-v2-attempt1/variant-00-shared-field.json",
+      "bytes": 3467,
+      "sha256": "9a0e4a75e2c29086f12535b2c8dd9d2061245d6eb51fe1d91bcadc12d4d2bac3"
+    },
+    {
+      "path": "actual-silk-native-shared-flowers-fields-v2-attempt1/variant-01-shared-field.json",
+      "bytes": 3479,
+      "sha256": "914ee7b07c2512ea4df90ec25f0609cb4afeb9f248743f8706834ccde8ec0dfd"
+    },
+    {
+      "path": "actual-silk-native-shared-flowers-fields-v2-attempt1/variant-02-shared-field.json",
+      "bytes": 3492,
+      "sha256": "f597bbeabb276b46d90d00a38bc765705f3cf694b698f380d232a8d7f50d090a"
+    },
+    {
+      "path": "actual-silk-native-shared-flowers-fields-v2-attempt1/variant-03-shared-field.json",
+      "bytes": 3468,
+      "sha256": "a789aa7888ed2edbcb37c2d26cf27e0194cb1198855c3c0b03be323f08b45a3e"
+    },
+    {
+      "path": "actual-silk-native-shared-flowers-fields-v3-attempt1/variant-00-shared-field.json",
+      "bytes": 204288,
+      "sha256": "b8eae4a0d48f13cf3c919dc022ce809bcf7ced12173147aebd0208106a210caa"
+    },
+    {
+      "path": "actual-silk-native-shared-flowers-fields-v3-attempt1/variant-01-shared-field.json",
+      "bytes": 224138,
+      "sha256": "b677aa5676b2bda8d80645258b422863b27591ce99230c08febbc4f720e56ef7"
+    },
+    {
+      "path": "actual-silk-native-shared-flowers-fields-v3-attempt1/variant-02-shared-field.json",
+      "bytes": 246080,
+      "sha256": "0d58cdd68bac669a462f7afe2a43a388bf1371e8ef67d8925eda5c35da6b55e7"
+    },
+    {
+      "path": "actual-silk-native-shared-flowers-fields-v3-attempt1/variant-03-shared-field.json",
+      "bytes": 213160,
+      "sha256": "a63bf212a2b63cf1d3dee62a839720d3fe6c1b6ddf4700f5cd4c7fbb3af757e5"
+    },
+    {
+      "path": "actual-silk-native-shared-flowers-fields-v3-attempt1/variant-04-shared-field.json",
+      "bytes": 235103,
+      "sha256": "3096270539eff8d47f0c50a22604eb138020f9ce7d2623bb0e8c5feded1270eb"
+    },
+    {
+      "path": "bind_actual_anthesis_inactive_modifier_gate_v1.py",
+      "bytes": 6115,
+      "sha256": "ecd8f1bde6d90794c734b2d0b8da048b3f32f9ec956f994f5a6cd46194dae60f"
+    },
+    {
+      "path": "bind_actual_shared_anthesis_cohorts_v1.py",
+      "bytes": 10091,
+      "sha256": "185b83e67ba36c653c67bb8e12dd9f21c6b48083b6c82f130f2c71b888061363"
+    },
+    {
+      "path": "derive_actual_actor_anthesis_phase_schedule_v1.py",
+      "bytes": 9477,
+      "sha256": "3ae58d6895c9eddefb9dae312c91989d3e3ef7dbb165ef094cd472b5cdbdb951"
+    },
+    {
+      "path": "extract_actual_native_flower_donor_and_opening_inputs.py",
+      "bytes": 10484,
+      "sha256": "8cd204f0e7e9e402578792c4483d57b6d4ede8487503a39c2ab0e15718617ce2"
+    },
+    {
+      "path": "extract_actual_native_flower_donor_and_opening_inputs_v2.py",
+      "bytes": 10489,
+      "sha256": "f0b7bb67bef8f3e15722bcdd9bd0e506324e5aaca347fa655c75f07dcb303974"
+    },
+    {
+      "path": "extract_actual_native_flower_donor_and_opening_inputs_v3.py",
+      "bytes": 10492,
+      "sha256": "651710f6311f6488a1c8a2e7377c3ddde09134cbdecbe19f49255e45dc4b6211"
+    },
+    {
+      "path": "independently_replay_shared_flower_native_donor_fields_v1.py",
+      "bytes": 9607,
+      "sha256": "5c33f77fb26bcf21f62b4406a55f2272a42db3c5a05b8e777aaea010f21be618"
+    },
+    {
+      "path": "native_shared_anthesis_node_group_v1.py",
+      "bytes": 7340,
+      "sha256": "cf08c9e1d06e566ca76ce9c980a07b7691990bd4a1533ca5c49da9f104730aa9"
+    },
+    {
+      "path": "prepare_actual_shared_flower_anthesis_fields_v1.py",
+      "bytes": 5872,
+      "sha256": "e2e16d7b8d20203a1f6c2a63e50065774719c300ccf9ce54fe38b3704d746612"
+    },
+    {
+      "path": "prepare_actual_shared_flower_anthesis_fields_v2.py",
+      "bytes": 5872,
+      "sha256": "555f61a88b7f5012f4703ca5264aec8240da7b1c0bba75b9d1055dc39768c4d9"
+    },
+    {
+      "path": "prepare_actual_shared_flower_anthesis_fields_v3.py",
+      "bytes": 5872,
+      "sha256": "8e73c4f1f950066bae8fa8b073bce2afbdbb01539d4e971d041abfbb9bd9cf1d"
+    },
+    {
+      "path": "prepare_actual_single_remaining_silk_field_v1.py",
+      "bytes": 5977,
+      "sha256": "a29e134e2ac799f0d540a468277f593a5d5a7d31ff6c41e31c07b749b2d8ea59"
+    },
+    {
+      "path": "prepare_native_shared_anthesis_source_v1.py",
+      "bytes": 21044,
+      "sha256": "69248bcc4200afd1d17caf9ddc0f5f2676591c2b39a48492b53bf499642f3681"
+    },
+    {
+      "path": "shared_flower_anthesis_fields_v1.py",
+      "bytes": 12830,
+      "sha256": "691cc9de24a770ae2ba89d4d32096ded8497b409acfd8856d66b89eae1afd308"
+    },
+    {
+      "path": "shared_flower_anthesis_fields_v2.py",
+      "bytes": 14339,
+      "sha256": "b8485ccb26a1835af48a43d046c55f1ce98c9889fe56f1af1f6b72862ddad7c2"
+    },
+    {
+      "path": "shared_flower_anthesis_fields_v3.py",
+      "bytes": 14063,
+      "sha256": "a6cf3279c0b54bafac29efc3986771d2ec5980c4e11b2c4b191380f28812bb55"
+    }
+  ],
+  "actual_readable_member_count": 68,
+  "actual_readable_total_bytes": 37007132,
+  "actual_no_private_absolute_path_match": true,
+  "actual_syntax_and_readable_json_check_pass": true,
+  "exact_external_preexisting_readable_source_dependencies": [
+    {
+      "path": "../../neutral_factory_ui.py",
+      "bytes": 7561,
+      "sha256": "61a3504c9c7993f60575acdd2b97cc4e53561f817b9f33888d6d112e3e1c478d"
+    },
+    {
+      "path": "../actual-mature-organ-wood-seat-study/actual-mature-terminal-donor-support-attempt1/jac-actual-mature-terminal-donor-support.json",
+      "bytes": 711229,
+      "sha256": "06e88f39bb830304204b28778dec1de08453fbe81107af5e4150bc7c574439b5"
+    },
+    {
+      "path": "../actual-mature-organ-wood-seat-study/actual-mature-terminal-donor-support-attempt1/silk-actual-mature-terminal-donor-support.json",
+      "bytes": 525441,
+      "sha256": "4a8ec2ae027e58acad26c3f85a34dd024f7e57ddb077d7d35ba78745a1bcbf60"
+    },
+    {
+      "path": "../persian-v42-local-silk-extension-study/local_silk_filament_extension_kernel.py",
+      "bytes": 6291,
+      "sha256": "bb8387404ad74bd488ea8f307021ee209803df10c3e7e57210e91ca6b65c2027"
+    },
+    {
+      "path": "../persian-v42-local-silk-extension-study/actual-local-silk-extension-pure-witness.json",
+      "bytes": 28108,
+      "sha256": "ffeaedcbf0d132ff7675161a0f17ae6c279b0fc7d2f22eb6c632b2364b2cf817"
+    }
+  ],
+  "exact_expected_original_and_native_parent_inputs": [
+    {
+      "species_slug": "jac",
+      "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+      "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+      "expected_native_parent_sha256": "8a8dc71a0e8999d63f51508cf417ec36f250c323698573eb4fc7f27aac34751f",
+      "expected_native_parent_author_sha256": "132d021ae664bb39743e3af04f2f40513d792909c2b1ffc23df7a330a9f857cf",
+      "expected_exact_stock_sha256": "1e7e8e4ddd3062a7d451666eb21a68de6df217c9bc1b225835a78ee4bb0a8c60",
+      "plan": {
+        "path": "actual-shared-anthesis-cohort-plan-attempt1/jac.json",
+        "bytes": 1822767,
+        "sha256": "070c80d6dc5962012024ecb823941bb52d14b6131b15408c4d1c538cac1dbc63"
+      }
+    },
+    {
+      "species_slug": "silk",
+      "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+      "source_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+      "expected_native_parent_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+      "expected_native_parent_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+      "expected_exact_stock_sha256": "a799dfe6d175b167106d7f2945f525d5205bf1c91abd9cf2b84cb6d47d5766d4",
+      "plan": {
+        "path": "actual-shared-anthesis-cohort-plan-attempt1/silk.json",
+        "bytes": 1046272,
+        "sha256": "d1df56c8553609806a535f178bf4cba6181395b2262d93fd9d1776ee3ec6ade4"
+      }
+    }
+  ],
+  "held_negative_source": [
+    "shared_flower_anthesis_fields_v1.py",
+    "shared_flower_anthesis_fields_v2.py (Silk broad contraction partial evidence only)",
+    "actual-silk-native-shared-flowers-fields-v2-attempt1 (first four partial outputs; no complete receipt)",
+    "actual-silk-native-shared-flowers-fields-v3-attempt1 (five actual completed donor outputs; original full run time capped; independent complete all six source replay includes separately unattempted donor 5)"
+  ],
+  "actual_native_author_source_not_yet_run": true
+}

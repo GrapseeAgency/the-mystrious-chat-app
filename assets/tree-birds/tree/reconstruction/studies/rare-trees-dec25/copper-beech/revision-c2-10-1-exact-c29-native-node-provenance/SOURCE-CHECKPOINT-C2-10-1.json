@@ -1,0 +1,150 @@
+{
+  "actualExactC29ParentRawSourceSHA256": "204532b3be4069be6f7569d42686c31b4733b4867b58c7ef5ba271ac1a2a9cac",
+  "actualExactSourceNewBladeReleaseProofSHA256": "fb7aebb8572c75c4141ab8b999b81ff33d01643865e987ba05d3457feebb4483",
+  "actualFailedC210AuthorReceiptSHA256": "1e571406cfa8207bd0a265bda5e0ee13f7825b8e9cec158a9e93b8fb004f988e",
+  "actualNativeC29IndependentParentStockSHA256": "560229e51ff90b3cdf544a1d9501a94a82b1ea0844501233351c8dbec60dac7c",
+  "actualPreviousFailedC210SourceSHA256": "25b5305db58ac9d8b8e48a49557f371432589354512c43a0f58c96dc09577512",
+  "edition": "revision-c2-10-1-exact-c29-native-node-provenance",
+  "executionClosureSHA256": "3ab6417f12f1f121b9497474212ca1ce1fdbac30c0e92837d096d28bb7c07b33",
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 2416,
+      "sha256": "3ab6417f12f1f121b9497474212ca1ce1fdbac30c0e92837d096d28bb7c07b33"
+    },
+    "README-C2-10-1-NATIVE-DONOR-PROVENANCE.md": {
+      "bytes": 2783,
+      "sha256": "16c0f6dd92e1d1498551081fae84066827576edf9aa748802c6454fe8dabb312"
+    },
+    "proof/ACTUAL-C210-FAILED-NATIVE-SOURCE-BINDING-RECEIPT.json": {
+      "bytes": 936,
+      "sha256": "1e571406cfa8207bd0a265bda5e0ee13f7825b8e9cec158a9e93b8fb004f988e"
+    },
+    "proof/ACTUAL-C210-PARENT-DONOR-EXACT-BINDING-FAILURE.json": {
+      "bytes": 9842,
+      "sha256": "0d95079605a3592a10406d823f5669d2de051184cc2116dd15deac85e299853f"
+    },
+    "proof/EXACT-C29-NATIVE-DONOR-BINDING-SOURCE-PREFLIGHT.json": {
+      "bytes": 839,
+      "sha256": "5defb470ef0ef9a950c2b47bf2c7c038c021301f03cb12404637fbf6e868bcf9"
+    },
+    "proof/audit_actual_c29_mismatched_source.py": {
+      "bytes": 2721,
+      "sha256": "c4660ea806b95125bbc8dea4207d2eb820aed711a0c2228015af2230260f2712"
+    },
+    "proof/prove_actual_c29_rebound_detached_transfer.py": {
+      "bytes": 11852,
+      "sha256": "92dd846cbf9be0ca7974f6f5ee04a415f2e588ea540b71b8bb4d36d390272f79"
+    },
+    "proof/read_actual_c29_all_source_fields.py": {
+      "bytes": 6271,
+      "sha256": "525c9775359e0eb5d6ed5d389c1ee886aa5ca5be36f02d74a5fa7bfeafe8627c"
+    },
+    "proof/read_actual_c29_single_donors.py": {
+      "bytes": 4755,
+      "sha256": "fd06a40ade0cd62d6e465f894844594629e9de3b26ecf4f7c35523c34af60bf4"
+    },
+    "src/ACTUAL-DETACHED-TRANSFER-EXPECTATIONS.json": {
+      "bytes": 469477,
+      "sha256": "fb7aebb8572c75c4141ab8b999b81ff33d01643865e987ba05d3457feebb4483"
+    },
+    "src/DISTAL-HOST-SEAT-POLICY.json": {
+      "bytes": 17251,
+      "sha256": "5c4786b4ecc33d7546e1a9f1980656e48f7a6c23b323cc9fac78780da9c32911"
+    },
+    "src/DISTAL-HOST-STATION-EXPECTATIONS.json": {
+      "bytes": 36071,
+      "sha256": "d20dcbe25f14dfa054846e399ea844e5f36460d253a963410e9c9dd20ff662ac"
+    },
+    "src/PERSISTENT-ANNUAL-SPRAY-EXPECTATIONS.json": {
+      "bytes": 86104,
+      "sha256": "4edf538a988769b04c262354229cf0e379ea8ee3f96c7a7f131d8febe2f8a5a5"
+    },
+    "src/TRUE-HOST-WIND-MOTION-POLICY.json": {
+      "bytes": 4280,
+      "sha256": "bbfed18e6e76fdc151b7e16bf0ef23478012ace999e5c588d7faff85d9e5ea19"
+    },
+    "src/apical_growth.py": {
+      "bytes": 6442,
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    "src/bark_age_fields.py": {
+      "bytes": 2732,
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 8094,
+      "sha256": "14c138a5867cf3039770413ed4e3563f8b7d8e0530eb981068d463475feaf7c7"
+    },
+    "src/build_species.py": {
+      "bytes": 71061,
+      "sha256": "d807f488af03230259654b66c49ef4c94d96bcbaebd1861b3cfedf2fc46643aa"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 28655,
+      "sha256": "dbfef2c55b099894153bebb5cfe76841e896520ecd16c6bb5749ec11d3970a2d"
+    },
+    "src/detached_petiole_transfer.py": {
+      "bytes": 17829,
+      "sha256": "263bc9ba5541989aacb380140718a5f5b10ad4e5483653dae443c4895abc0f6a"
+    },
+    "src/fast_exact_author.py": {
+      "bytes": 4374,
+      "sha256": "5f0d148240031a78e368cd3b92cbf2c0d937bb2cc9cf5edbc7d6935d11a20479"
+    },
+    "src/host_wind_routes.py": {
+      "bytes": 3225,
+      "sha256": "4de2e753a335e5804a0357a76f676a181a20392b282872af394b0ffceae27e26"
+    },
+    "src/juvenile_node_coverage.py": {
+      "bytes": 3855,
+      "sha256": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f"
+    },
+    "src/leader_sync.py": {
+      "bytes": 1795,
+      "sha256": "deafbc865690984d62140b7aa04f306a7e8b040f8dfe37aae53534583a660528"
+    },
+    "src/leaf_fold_clock.py": {
+      "bytes": 1075,
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/persistent_spray_wood.py": {
+      "bytes": 10093,
+      "sha256": "d781f69e5ecdd1c0f6f8a1e4e97497d5ca15e3548c3f0b41fc4d93b0bedd23c3"
+    },
+    "src/plant_model.py": {
+      "bytes": 24096,
+      "sha256": "cd436c7d069fe4904f4cbf76b64166db2062315f079d1ac4af9ad71f636d6c69"
+    },
+    "src/probe_species.py": {
+      "bytes": 4052,
+      "sha256": "6fac5c9fab507f42485a77239f72ee400579c31332293445fd01f260a233a6c9"
+    },
+    "src/season_handoff.py": {
+      "bytes": 3668,
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 26351,
+      "sha256": "94585e800745fd2baf2a07361d44dc8b1a7d68a6e8eef0475aad3045642c032f"
+    },
+    "src/spray_shedding.py": {
+      "bytes": 950,
+      "sha256": "09758ee9b86e682f82cc611f058ff2b937e01ec10ac4d19d1df74b265aea76ff"
+    },
+    "src/true_host_seats.py": {
+      "bytes": 9915,
+      "sha256": "c2f85d52278eedb79a8b92da676ea0ca9d94e2840be598bc9868cc9164b2902a"
+    }
+  },
+  "kind": "Exact readable source-only additive correction after actual previous failed native source binding",
+  "nativeGuardSHA256": "14c138a5867cf3039770413ed4e3563f8b7d8e0530eb981068d463475feaf7c7",
+  "nativeStarted": false
+}

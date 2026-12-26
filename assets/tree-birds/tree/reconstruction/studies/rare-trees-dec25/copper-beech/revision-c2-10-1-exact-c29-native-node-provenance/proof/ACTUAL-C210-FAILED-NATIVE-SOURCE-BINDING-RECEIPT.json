@@ -1,0 +1,16 @@
+{
+  "actualElapsedWallSeconds": 161.146,
+  "actualExitCode": 19,
+  "actualFailureClass": "AssertionError at exact original native donor local geometry/attitude source binding",
+  "actualFailureSourceLine": 476,
+  "actualIndependentRootCauseDiagnosisSHA256": "0d95079605a3592a10406d823f5669d2de051184cc2116dd15deac85e299853f",
+  "actualNativeOutputCreated": false,
+  "actualNewAuthorNotStarted": true,
+  "actualOriginalC29MasterAndNativeStockPreserved": true,
+  "executionClosureSHA256": "b40a8ca4b7da3a809fb10e3ac505669b116d74b00440c6b2b9fb5617379726b4",
+  "kind": "Actual failed C2.10 native author exact root-safe receipt; private raw guard log preserved but not published",
+  "privateGuardLogBytes": 2683,
+  "privateGuardLogSHA256": "5ad4964da8d47c21c42bc286e48886e22a56f74b98146f42de7f2ba6645416d7",
+  "rawPrivateLogNotPublished": true,
+  "sourceManifestSHA256": "25b5305db58ac9d8b8e48a49557f371432589354512c43a0f58c96dc09577512"
+}

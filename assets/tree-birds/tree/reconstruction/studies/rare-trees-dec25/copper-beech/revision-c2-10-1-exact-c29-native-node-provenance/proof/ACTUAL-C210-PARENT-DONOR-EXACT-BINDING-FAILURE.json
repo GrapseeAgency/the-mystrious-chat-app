@@ -1,0 +1,175 @@
+{
+  "actualAllNativeParentDonorAndAttitudeDifferences": [
+    {
+      "actualBadOldDonorPins": [
+        {
+          "actualStoredNativeAlternateSHA256": "f46a2c6dabbd21bb1641a2b061c064e7d656bebf7b28cee05005c61f3232d71c",
+          "actualStoredNativeBasisSHA256": "f96aab67eee8e806dadec2d50b428c0133241cff3759f7e6169dc3da0dc66161",
+          "oldPureMinusActualNativePivotM": [
+            -1.4551915228366852e-10,
+            1.1175870895385742e-08,
+            1.1641532182693481e-09
+          ],
+          "originalOneBasedBlade": 1,
+          "previousIncorrectExpectedAlternateSHA256": "85a66c2d6d37282d802ec99e1ad12e2d990c7c24992c9375ff0c7e2dfcfdf728",
+          "previousIncorrectExpectedBasisSHA256": "1420b8757e2b596fbd101a8aa01d546ae66de64f2d0795d1a0a00e4b3a69a135"
+        },
+        {
+          "actualStoredNativeAlternateSHA256": "2996cea669b74429ccfe0c99a8467c1702c8e27a1bb061c1ed1089e91b9f7f9f",
+          "actualStoredNativeBasisSHA256": "e3b21796bc91cf9f3976a16d8cdab8f08d1a1d9d6967f6594b4ac457b20c822c",
+          "oldPureMinusActualNativePivotM": [
+            -1.1641532182693481e-10,
+            1.4901161193847656e-08,
+            9.313225746154785e-10
+          ],
+          "originalOneBasedBlade": 3,
+          "previousIncorrectExpectedAlternateSHA256": "5430124346561b43c36457bec10357a8c77f1f8915e23395dcf54ba17dc225c7",
+          "previousIncorrectExpectedBasisSHA256": "b513976f24c660fe9e8dffc07901ff0f58996c5f5d3d6377f45afb390fbe434e"
+        }
+      ],
+      "actualC29GraphPivotBindingsIndependentlyStockVerified": true,
+      "actualC29StationAttitudeSHA256": "0464fb8a6ad64fde16b51baa4642939f2333d557a2af6171895d5da32791abf8",
+      "actualOriginalNativeAttitudeExactlyMatchesPreviousExpectation": true,
+      "group": "young spray",
+      "oldC210ExpectedStationAttitudeSHA256": "0464fb8a6ad64fde16b51baa4642939f2333d557a2af6171895d5da32791abf8"
+    },
+    {
+      "actualBadOldDonorPins": [
+        {
+          "actualStoredNativeAlternateSHA256": "303d72db97563322943cd74f66cfcec564a3db89387ddac8fe1b345e18451a9c",
+          "actualStoredNativeBasisSHA256": "a227e3fa7519cf92d13089f15025eb2b405c42ff91322acd435d79033e598610",
+          "oldPureMinusActualNativePivotM": [
+            2.9103830456733704e-10,
+            1.30385160446167e-08,
+            3.4924596548080444e-10
+          ],
+          "originalOneBasedBlade": 1,
+          "previousIncorrectExpectedAlternateSHA256": "a61cc8794fb6e019f30e99bf79fd254258a2863bb2ba99621a7e3b710f1900b1",
+          "previousIncorrectExpectedBasisSHA256": "d2944c0803733b3756d79d9ee692be3e5ada6f6ce2480305285c1ec739f3a308"
+        },
+        {
+          "actualStoredNativeAlternateSHA256": "c76ffaa2587078b0bef1815427969fde520057ba2a54d9103528258a7d62c686",
+          "actualStoredNativeBasisSHA256": "0f77f076847ed35269a491d4d21a44ba5f99cbe5987b7ca86536f27d50212f00",
+          "oldPureMinusActualNativePivotM": [
+            2.3283064365386963e-10,
+            1.4901161193847656e-08,
+            4.656612873077393e-10
+          ],
+          "originalOneBasedBlade": 3,
+          "previousIncorrectExpectedAlternateSHA256": "3e8587990df3dc2a2c340f323905d298d52d215ef9742d43b849ca185d4a1ba7",
+          "previousIncorrectExpectedBasisSHA256": "3fe51f590cf0b8c489950d11c9c61c8e11c27a1020ceef2baa043a9d52f06708"
+        }
+      ],
+      "actualC29GraphPivotBindingsIndependentlyStockVerified": true,
+      "actualC29StationAttitudeSHA256": "6b54d79afa7948e91f22295ecb4d3defe9279a1d77c2609178157eb48d692354",
+      "actualOriginalNativeAttitudeExactlyMatchesPreviousExpectation": true,
+      "group": "adult spray 0",
+      "oldC210ExpectedStationAttitudeSHA256": "6b54d79afa7948e91f22295ecb4d3defe9279a1d77c2609178157eb48d692354"
+    },
+    {
+      "actualBadOldDonorPins": [
+        {
+          "actualStoredNativeAlternateSHA256": "f46a2c6dabbd21bb1641a2b061c064e7d656bebf7b28cee05005c61f3232d71c",
+          "actualStoredNativeBasisSHA256": "f96aab67eee8e806dadec2d50b428c0133241cff3759f7e6169dc3da0dc66161",
+          "oldPureMinusActualNativePivotM": [
+            -1.4551915228366852e-10,
+            1.1175870895385742e-08,
+            1.1641532182693481e-09
+          ],
+          "originalOneBasedBlade": 1,
+          "previousIncorrectExpectedAlternateSHA256": "85a66c2d6d37282d802ec99e1ad12e2d990c7c24992c9375ff0c7e2dfcfdf728",
+          "previousIncorrectExpectedBasisSHA256": "1420b8757e2b596fbd101a8aa01d546ae66de64f2d0795d1a0a00e4b3a69a135"
+        },
+        {
+          "actualStoredNativeAlternateSHA256": "2996cea669b74429ccfe0c99a8467c1702c8e27a1bb061c1ed1089e91b9f7f9f",
+          "actualStoredNativeBasisSHA256": "e3b21796bc91cf9f3976a16d8cdab8f08d1a1d9d6967f6594b4ac457b20c822c",
+          "oldPureMinusActualNativePivotM": [
+            -1.1641532182693481e-10,
+            1.4901161193847656e-08,
+            9.313225746154785e-10
+          ],
+          "originalOneBasedBlade": 3,
+          "previousIncorrectExpectedAlternateSHA256": "5430124346561b43c36457bec10357a8c77f1f8915e23395dcf54ba17dc225c7",
+          "previousIncorrectExpectedBasisSHA256": "b513976f24c660fe9e8dffc07901ff0f58996c5f5d3d6377f45afb390fbe434e"
+        }
+      ],
+      "actualC29GraphPivotBindingsIndependentlyStockVerified": true,
+      "actualC29StationAttitudeSHA256": "55dc8c5205afcf420a896118c851e257b008ca7bf54a1e042d2c6453ef78cceb",
+      "actualOriginalNativeAttitudeExactlyMatchesPreviousExpectation": true,
+      "group": "adult spray 1",
+      "oldC210ExpectedStationAttitudeSHA256": "55dc8c5205afcf420a896118c851e257b008ca7bf54a1e042d2c6453ef78cceb"
+    },
+    {
+      "actualBadOldDonorPins": [
+        {
+          "actualStoredNativeAlternateSHA256": "c72f6f132fc8e1f03b262942737f3fe667bc8fdd698f7353ef84e25bc0143d90",
+          "actualStoredNativeBasisSHA256": "28bbd7cad77a682e199ed27e613ad80d7ea7c9e6b2016abc3f3c616b2c4be9c5",
+          "oldPureMinusActualNativePivotM": [
+            -1.0477378964424133e-09,
+            1.0244548320770264e-08,
+            8.149072527885437e-10
+          ],
+          "originalOneBasedBlade": 1,
+          "previousIncorrectExpectedAlternateSHA256": "9134a2e146bded2fcb37ac3a15db32deb97d2d1b8d49d92bde8f7a089cae4e19",
+          "previousIncorrectExpectedBasisSHA256": "9e5adb72234541709c9a2944b6437a014cc257a450545df73bf5f4b3068a54d2"
+        },
+        {
+          "actualStoredNativeAlternateSHA256": "154a0274f79b9b9dbe5640d7c8c9bbc158c4f64ba81a61e1083130d9c6960e70",
+          "actualStoredNativeBasisSHA256": "cc91fc2a309f046b9559a2eb836fbeda88f31e7753a5ea63fce42379ad4984f9",
+          "oldPureMinusActualNativePivotM": [
+            -1.862645149230957e-09,
+            1.4901161193847656e-08,
+            9.313225746154785e-10
+          ],
+          "originalOneBasedBlade": 3,
+          "previousIncorrectExpectedAlternateSHA256": "c9c7e72aea7f08a2ce6e32015e53b931fb0e4af6b16bd48ee8603ab1e80a659e",
+          "previousIncorrectExpectedBasisSHA256": "91939808ff88e4f0ba8eacef1405c349634b915d7da0480512161e02cb429a69"
+        }
+      ],
+      "actualC29GraphPivotBindingsIndependentlyStockVerified": true,
+      "actualC29StationAttitudeSHA256": "64810cda06329d7bfbbec1ced3c663d36654d652e1bb5000e05c589d20c358ff",
+      "actualOriginalNativeAttitudeExactlyMatchesPreviousExpectation": true,
+      "group": "adult spray 2",
+      "oldC210ExpectedStationAttitudeSHA256": "64810cda06329d7bfbbec1ced3c663d36654d652e1bb5000e05c589d20c358ff"
+    },
+    {
+      "actualBadOldDonorPins": [
+        {
+          "actualStoredNativeAlternateSHA256": "5588e8f6a0a7366316a86436d528521e72f912dc6bbab8cc45fb8e57d1bf968a",
+          "actualStoredNativeBasisSHA256": "e646c12578ddbc31483f0a672a398a7722a753f2673a31d508886bbd388fb677",
+          "oldPureMinusActualNativePivotM": [
+            8.149072527885437e-10,
+            1.30385160446167e-08,
+            1.6298145055770874e-09
+          ],
+          "originalOneBasedBlade": 1,
+          "previousIncorrectExpectedAlternateSHA256": "d3545f4733feaa10f47f9ce7567ec34c3148b41b2f10b8dc6318deb1e6fcb6ca",
+          "previousIncorrectExpectedBasisSHA256": "39c1cbe9a8bc063e270744e0394d8840f8ab39408e75d54b27148bc6b30ee396"
+        },
+        {
+          "actualStoredNativeAlternateSHA256": "76d579231f06dd90afe804f0b77262f9637784a44c753b75130dc83ab2917c44",
+          "actualStoredNativeBasisSHA256": "f5feb68bba74bbaa077085142e685f1cc1cb6c9b3ab4302c07f5a4052400c4fe",
+          "oldPureMinusActualNativePivotM": [
+            9.313225746154785e-10,
+            1.4901161193847656e-08,
+            1.862645149230957e-09
+          ],
+          "originalOneBasedBlade": 3,
+          "previousIncorrectExpectedAlternateSHA256": "5d180fd48992daba4b88f73643f83a5f31d0257d059539f6f21ee542dce07c10",
+          "previousIncorrectExpectedBasisSHA256": "9edd65b6319401795fec5f9dc82b18161414cee5ec1a600c4e0a3bd44e00235d"
+        }
+      ],
+      "actualC29GraphPivotBindingsIndependentlyStockVerified": true,
+      "actualC29StationAttitudeSHA256": "fe335cca55902c7bf716160f26032684e90b0e41a1e74a5d1800fa2da8da6957",
+      "actualOriginalNativeAttitudeExactlyMatchesPreviousExpectation": true,
+      "group": "adult spray 3",
+      "oldC210ExpectedStationAttitudeSHA256": "fe335cca55902c7bf716160f26032684e90b0e41a1e74a5d1800fa2da8da6957"
+    }
+  ],
+  "actualC210PreviousFailedGuardLogSHA256": "5ad4964da8d47c21c42bc286e48886e22a56f74b98146f42de7f2ba6645416d7",
+  "actualC29AuthorReceiptSHA256": "343f235ac1c8b068b7be8fa839c99ca57cb109f38fef43ba2128ef3d7b30cd50",
+  "actualC29IndependentNativeStockSHA256": "560229e51ff90b3cdf544a1d9501a94a82b1ea0844501233351c8dbec60dac7c",
+  "actualNativeRawParentSHA256": "204532b3be4069be6f7569d42686c31b4733b4867b58c7ef5ba271ac1a2a9cac",
+  "kind": "Actual C2.10 failed author line476 cause narrowed to actual C2.9 independent native single donor and pivot source, not attitude approximation or new geometry",
+  "nativeStarted": false
+}
