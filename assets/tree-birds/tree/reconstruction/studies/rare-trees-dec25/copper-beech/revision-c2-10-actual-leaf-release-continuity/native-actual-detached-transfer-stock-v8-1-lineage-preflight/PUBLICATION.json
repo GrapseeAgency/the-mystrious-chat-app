@@ -1,0 +1,26 @@
+{
+  "files": {
+    "ACTUAL-V8-SOURCE-PREFLIGHT-FAILURE-AND-LINEAGE-FIX.json": {
+      "bytes": 576,
+      "sha256": "653904d8574bc18d0e790e289f092306f195f211f0f7b44d994f24bdb6836c0a"
+    },
+    "prepare_local_actual_detached_transfer.py": {
+      "bytes": 14684,
+      "sha256": "324e00f6cea2189213e71eee2ce08fd39c1c399497c69d60e021a1283fe32103"
+    },
+    "probe_actual_detached_transfer_stock.py": {
+      "bytes": 21102,
+      "sha256": "1b40bb9737d30e2980020824b0a4cb75f9f0418b9798fe8e550c9cbde169b420"
+    },
+    "run_actual_detached_transfer_stock.py": {
+      "bytes": 7201,
+      "sha256": "9a2b0167e1b65161da85fb8cdc69223b4a470d9ff1bd4f771e88ebd21e0f52bc"
+    }
+  },
+  "kind": "Exact C2.10 native local stock source-lineage preflight correction only; previous no-native preflight failure kept",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-10-actual-leaf-release-continuity/native-actual-detached-transfer-stock-v8-1-lineage-preflight/",
+  "sourceManifestSHA256": "25b5305db58ac9d8b8e48a49557f371432589354512c43a0f58c96dc09577512",
+  "totalBytes": 43563,
+  "totalFiles": 4
+}

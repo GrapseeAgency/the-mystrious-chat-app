@@ -1,0 +1,106 @@
+{
+  "scope": "Derived directly from exact native owner gates/scales, actual archived wood ring coordinates and donor support census. Mature woody terminal axes persist visible and at identity across these actual sampled seasons; arc variation measures existing source movement, not biological growth/weather or full native acceptance. Distal near-tip donor support disproportion independently observed.",
+  "actual_species_seasonal_wood_persistence": {
+    "jac": {
+      "actual_source_census_sha256": "06e88f39bb830304204b28778dec1de08453fbe81107af5e4150bc7c574439b5",
+      "actual_mature_native_handoff": 474,
+      "actual_visible_native_persistent_terminal_axes": 463,
+      "actual_sampled_later_native_dates": [
+        474,
+        510,
+        534,
+        558,
+        594,
+        630,
+        666,
+        702,
+        738,
+        774,
+        810,
+        840
+      ],
+      "actual_terminal_source_arc_min_max_m": [
+        0.11293950913351429,
+        0.6782970066022063
+      ],
+      "actual_relative_terminal_arc_variation_quantiles": [
+        0.001180684467309438,
+        0.005975759491071774,
+        0.008986766116699395,
+        0.07600640889597562,
+        0.22199708824395367
+      ],
+      "actual_later_mature_terminal_axis_vis_identity_unchanged": true,
+      "actual_near_tip_organ_support_ratio_over2_axes": 358,
+      "actual_observed_donor_to_wood_radius_ratio_quantiles": {
+        "leaf": [
+          0.04946269263627949,
+          0.5722709512256404,
+          3.200196272789725,
+          121.39074454503995,
+          193.55729124533093,
+          245.26488715245833
+        ],
+        "flower": [
+          0.041148357672871214,
+          0.24917787489766954,
+          1.4772650497869089,
+          6.729076659468602,
+          124.86788632176378,
+          147.8244372350844
+        ]
+      }
+    },
+    "silk": {
+      "actual_source_census_sha256": "4a8ec2ae027e58acad26c3f85a34dd024f7e57ddb077d7d35ba78745a1bcbf60",
+      "actual_mature_native_handoff": 451,
+      "actual_visible_native_persistent_terminal_axes": 334,
+      "actual_sampled_later_native_dates": [
+        451,
+        474,
+        510,
+        534,
+        558,
+        594,
+        630,
+        666,
+        702,
+        738,
+        774,
+        810,
+        840
+      ],
+      "actual_terminal_source_arc_min_max_m": [
+        0.016834556260710745,
+        0.5990167934491055
+      ],
+      "actual_relative_terminal_arc_variation_quantiles": [
+        0.002147223490507271,
+        0.006199353638872042,
+        0.04715716228514712,
+        5.7330990795167756,
+        5.740312420280015
+      ],
+      "actual_later_mature_terminal_axis_vis_identity_unchanged": true,
+      "actual_near_tip_organ_support_ratio_over2_axes": 274,
+      "actual_observed_donor_to_wood_radius_ratio_quantiles": {
+        "leaf": [
+          0.04592041285645172,
+          1.0918542167763667,
+          3.7242866314350165,
+          117.58757385456315,
+          184.40149340406867,
+          273.2034893907192
+        ],
+        "flower": [
+          0.02640840659030642,
+          0.37668335568750694,
+          1.3589718856594781,
+          18.429018873593527,
+          110.92546395123121,
+          137.46572121066845
+        ]
+      }
+    }
+  }
+}

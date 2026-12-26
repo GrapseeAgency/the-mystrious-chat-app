@@ -1,0 +1,9 @@
+{
+  "correctedExactNewSourceManifestBasename": "SOURCE-CHECKPOINT-C2-10.json",
+  "failure": "FileNotFoundError: stale prior source manifest basename SOURCE-CHECKPOINT-C2-9.json in new C2.10 materializer",
+  "kind": "Actual first pure local source preflight failure, no native launch or materialization",
+  "nativeStarted": false,
+  "newOriginalSourceOrCapsChanged": false,
+  "priorPureLocalHelperSHA256": "b7cfe4701a50bf45cec3b3c095fb4d5839baf0cc0446c0d14711ba262a4f2cf6",
+  "priorSourcePublicationSHA256": "6723ff54c8cc144f4b56768b01661a213b1beb5ef4726235ed37787fb39cbb47"
+}

@@ -1,0 +1,34 @@
+{
+  "actual_r5_parent_sha256": "543a057960a4078ffee219d9c6519d8b7e45383f19030f349b004380f896c8aa",
+  "actual_r5_parent_stock_guard_sha256": "865d50b12d11ad6fb53634e2156eac1467ce24acf1e1818a870b93f91384ec5d",
+  "actual_r5_parent_stock_readback_sha256": "6ab8e1534d87da86c432dc933cb741b4f2699b1aaed53d133b956680401dd13b",
+  "edition": "native-v5.2r6-rounded-side-crests-and-fissures",
+  "guards": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "reopen",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 26.114,
+  "outputs": {
+    "Native-Lifecycle-Readback.json": {
+      "bytes": 23797,
+      "sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 869156,
+  "result": "success",
+  "schema": "anuxeve.rare-tree.r6-rounded-side-root-mantle-native-slot.v1",
+  "scope": "Original exact isolated stock subprocess; one distinct additive actual native author or independent source readback. No native render or old source replacement.",
+  "source_manifest_sha256": "212d348e4106bee5e1b3954a2c9151636245fc97b61d4253ad498df78847b7d2",
+  "species": "ginkgo"
+}

@@ -1,0 +1,58 @@
+{
+  "files": {
+    "Paired-R6-Actual-Native-Local-Neutral-Proof.json": {
+      "bytes": 2326,
+      "sha256": "638c38b219f7e06560efad94cccd4a75108154272396d3218b373bf6d3ea4062"
+    },
+    "R6-Actual-Scene-ID-Readback.json": {
+      "bytes": 2023,
+      "sha256": "c517ce9415a8df12b0170a61c22047a8c530d19657b037c99a438561c8aa4013"
+    },
+    "cambial_close_review_plan_v2.json": {
+      "bytes": 18809,
+      "sha256": "77fac29fc899614d66c0ace2cd4b4396197dc9640886787787680a81571f4755"
+    },
+    "ginkgo-R6-Exact-Root-Saved-Source-Same-Lens-Projection.json": {
+      "bytes": 1795,
+      "sha256": "b6c27c0a025c2f92147e60a4b2f3ce78f871a720b447a4ef32e59b2b49eab895"
+    },
+    "ginkgo_cambial_close_review_plan_v51.json": {
+      "bytes": 15409,
+      "sha256": "f82a1f69406fba75f15ce83f3275755296903f7060d74a4e8263c9e0a63d09cd"
+    },
+    "paired_root_r6_matched_guard.py": {
+      "bytes": 16170,
+      "sha256": "79666dc037fc53b090d59e4a38bdc7d189ccca9a5f7ae13beae823c9426e828e"
+    },
+    "paired_root_r6_matched_native.py": {
+      "bytes": 12840,
+      "sha256": "648439a5499320818d1923b39c1f86ce2ef27affda2bf98f7d839d22f53ea607"
+    },
+    "prepare_r6_exact_same_lens_native_source.py": {
+      "bytes": 10811,
+      "sha256": "f1951c12475fdfaf29fb89e64a056582f7290d554643accd312bd5bf3b4f4620"
+    },
+    "r6_actual_native_local_neutral_read.py": {
+      "bytes": 3657,
+      "sha256": "d68744e3edf5d87b67496c4ac1d22de53ebe66845e05a7e3466631ae817b8deb"
+    },
+    "r6_actual_scene_name_native_read.py": {
+      "bytes": 3352,
+      "sha256": "4ce5c04a361688c1080079e6abe15c5c4e4a84c80b181806493f20b07bb5c59f"
+    },
+    "r6_exact_saved_root_same_lens_projection.py": {
+      "bytes": 4115,
+      "sha256": "b98dc327edc1ca13ade67294e608e87db9b12229bb29596a006ba393a5748480"
+    },
+    "root-run-r6-matched-optical-local.sh": {
+      "bytes": 2005,
+      "sha256": "1043c9649b82cda44110ba93f03a1fe966bb2b3d2f53a0a3f59431f56d2322fa"
+    },
+    "sweetgum-R6-Exact-Root-Saved-Source-Same-Lens-Projection.json": {
+      "bytes": 1805,
+      "sha256": "8b542163af9df6b8f343277be45556b5d61f73325330b6b8586b2446bc715655"
+    }
+  },
+  "schema": "anuxeve.rare-tree.paired-r6-actual-native-stock-and-matched-optical-source.v1",
+  "scope": "Actual R6 guarded author and independent stock passed both species. Full exact decoded native local metadata neutral identity. Same actual prior R5 native camera, crop, original official optical guard. No new optics or art acceptance yet."
+}

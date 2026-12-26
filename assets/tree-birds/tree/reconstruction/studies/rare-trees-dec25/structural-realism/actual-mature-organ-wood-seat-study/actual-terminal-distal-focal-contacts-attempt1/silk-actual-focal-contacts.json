@@ -1,0 +1,1017 @@
+{
+  "scope": "Actual exact source distal wood candidate focal mature flowering/late-rest pose contacts from all stock-verified native woody arrays and actual organ material stations. No source write, native author, full all-age contact or complete donor-blade proof. Any new possible triangle contact is held, not treated as solved.",
+  "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "source_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+  "actual_source_candidate_plan_sha256": "3eae30f58016cd6a1dc576053a1df2de38bbfc53ad96038b642c973cb034f172",
+  "exact_native_topology_sha256": "9eb04381698ae9d77e3b241c13f561ec4a3150abf37616cb672593e6ee857b4b",
+  "actual_focal_source_pose_rows": [
+    {
+      "frame": 534,
+      "actual_source_old_new_wood_axis_count": 576,
+      "actual_changed_terminal_axes": 52,
+      "actual_dual_fan_changed_region_axis_pair_checks": 166,
+      "actual_touched_possible_existing_or_new_triangle_pairs": 212,
+      "actual_other_source_organ_station_checks": 157
+    },
+    {
+      "frame": 738,
+      "actual_source_old_new_wood_axis_count": 576,
+      "actual_changed_terminal_axes": 52,
+      "actual_dual_fan_changed_region_axis_pair_checks": 166,
+      "actual_touched_possible_existing_or_new_triangle_pairs": 211,
+      "actual_other_source_organ_station_checks": 157
+    }
+  ],
+  "actual_failure_rows": [
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        14,
+        14
+      ],
+      "actual_native_triangle_pair": [
+        104,
+        121
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        14,
+        14
+      ],
+      "actual_native_triangle_pair": [
+        107,
+        108
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        107
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        118
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        119
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        120
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        107
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        109,
+        110
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        86,
+        86
+      ],
+      "actual_native_triangle_pair": [
+        104,
+        109
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        102,
+        102
+      ],
+      "actual_native_triangle_pair": [
+        107,
+        108
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        123,
+        117
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        123,
+        118
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        124,
+        101
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        214,
+        214
+      ],
+      "actual_native_triangle_pair": [
+        100,
+        105
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        234,
+        234
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        107
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        234,
+        234
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        118
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        234,
+        234
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        119
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        234,
+        234
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        120
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        234,
+        234
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        106
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        234,
+        234
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        107
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 0,
+      "axis_pair": [
+        234,
+        234
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        109
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        14,
+        14
+      ],
+      "actual_native_triangle_pair": [
+        101,
+        102
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        66,
+        66
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        117
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        66,
+        66
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        118
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        66,
+        66
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        119
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        66,
+        66
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        120
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        66,
+        66
+      ],
+      "actual_native_triangle_pair": [
+        105,
+        109
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        106
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        119
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        120
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        106,
+        110
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        109,
+        110
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        86,
+        86
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        102
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        86,
+        86
+      ],
+      "actual_native_triangle_pair": [
+        104,
+        110
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        102,
+        102
+      ],
+      "actual_native_triangle_pair": [
+        101,
+        102
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        234,
+        234
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        108
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 534,
+      "fan": 1,
+      "axis_pair": [
+        234,
+        234
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        120
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        14,
+        14
+      ],
+      "actual_native_triangle_pair": [
+        104,
+        121
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        14,
+        14
+      ],
+      "actual_native_triangle_pair": [
+        107,
+        108
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        107
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        118
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        119
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        120
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        107
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        109,
+        110
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        86,
+        86
+      ],
+      "actual_native_triangle_pair": [
+        104,
+        109
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        102,
+        102
+      ],
+      "actual_native_triangle_pair": [
+        107,
+        108
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        113,
+        100
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        113,
+        102
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        113,
+        103
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        113,
+        104
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        113,
+        105
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        123,
+        117
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        123,
+        118
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        125,
+        99
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 0,
+      "axis_pair": [
+        234,
+        234
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        118
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        14,
+        14
+      ],
+      "actual_native_triangle_pair": [
+        101,
+        102
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        66,
+        66
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        117
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        66,
+        66
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        118
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        66,
+        66
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        119
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        66,
+        66
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        120
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        106
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        119
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        120
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        106,
+        110
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        75,
+        75
+      ],
+      "actual_native_triangle_pair": [
+        109,
+        110
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        86,
+        86
+      ],
+      "actual_native_triangle_pair": [
+        98,
+        102
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        86,
+        86
+      ],
+      "actual_native_triangle_pair": [
+        104,
+        110
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        102,
+        102
+      ],
+      "actual_native_triangle_pair": [
+        101,
+        102
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        102,
+        102
+      ],
+      "actual_native_triangle_pair": [
+        106,
+        110
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        102,
+        102
+      ],
+      "actual_native_triangle_pair": [
+        107,
+        110
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        113,
+        100
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        113,
+        102
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        113,
+        103
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        201,
+        204
+      ],
+      "actual_native_triangle_pair": [
+        113,
+        105
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    },
+    {
+      "frame": 738,
+      "fan": 1,
+      "axis_pair": [
+        234,
+        234
+      ],
+      "actual_native_triangle_pair": [
+        99,
+        120
+      ],
+      "reason": "new possible terminal self or other existing wood contact"
+    }
+  ],
+  "actual_failure_count": 76,
+  "actual_focal_contacts_passed": false
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "Two bounded managed read-only donor main-tube profile source attempts produced zero-byte outputs and no diagnostic under voluntarily short 12s cap. First source used repeated graph/mash scans; separate selective sparse V2 source produced no actual output either. No inferred morphology, no native or source ancestor change; defer donor profile proof. Actual first basal donor ring/root-support census already passed separately.",
+  "actual_v1_source_sha256": "4377ce7a10190f8ebaa21cb76b50a3235ae5730dd1a43cd7c66a39a0b582b9cb",
+  "actual_v2_source_sha256": "efc956acd566520bc42a2fedc08b366bdea02ab560f02fb3a521dca9dbb0f949",
+  "actual_v1_jac_output_bytes": 0,
+  "actual_v2_jac_output_bytes": 0,
+  "actual_both_wrapper_exit_nonzero": true,
+  "actual_full_main_tube_profile_not_verified": true,
+  "actual_native_execution": false
+}

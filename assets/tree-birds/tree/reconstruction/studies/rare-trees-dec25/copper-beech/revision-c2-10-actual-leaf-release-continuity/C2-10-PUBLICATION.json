@@ -1,0 +1,138 @@
+{
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 2416,
+      "sha256": "b40a8ca4b7da3a809fb10e3ac505669b116d74b00440c6b2b9fb5617379726b4"
+    },
+    "README-C2-10-ACTUAL-LEAF-TRANSFER.md": {
+      "bytes": 6117,
+      "sha256": "0fd389a53f3edfd17ad079cdd21df41fbba38aa9157fdea0901440fc2c896fa5"
+    },
+    "SOURCE-CHECKPOINT-C2-10.json": {
+      "bytes": 5879,
+      "sha256": "25b5305db58ac9d8b8e48a49557f371432589354512c43a0f58c96dc09577512"
+    },
+    "proof/ACTUAL-DETACHED-TRANSFER-ANALYTIC-GRADE-PILOT.json": {
+      "bytes": 49410,
+      "sha256": "fc05cb4ace1411b368be7d7f9fe53b0f26dd49b7e4e6f3e169f5bc99d16522ab"
+    },
+    "proof/ACTUAL-NATIVE-SOIL-INITIAL-ENVELOPE-DEFECT.json": {
+      "bytes": 951,
+      "sha256": "5c760c54925828e105fe8c241f0fd41636a3f62a2b1faa765f7af2e670e8721c"
+    },
+    "proof/actual_native_source_fields.py": {
+      "bytes": 6276,
+      "sha256": "7d634757c18dbcd2464e4af60fedb5a7be9f5a5300d5baa5078e69cd66f11c3d"
+    },
+    "proof/prove_actual_native_detached_transfer.py": {
+      "bytes": 10447,
+      "sha256": "a688d4bf85abd06b5fe6fc4e127937eac93d64625d2368fa6718c29c14c6f0be"
+    },
+    "src/ACTUAL-DETACHED-TRANSFER-EXPECTATIONS.json": {
+      "bytes": 460626,
+      "sha256": "c850d48a7fab0cb9fb4cf425af3abe9344c5b7b8a630581cae1f93693d1b3053"
+    },
+    "src/DISTAL-HOST-SEAT-POLICY.json": {
+      "bytes": 17251,
+      "sha256": "5c4786b4ecc33d7546e1a9f1980656e48f7a6c23b323cc9fac78780da9c32911"
+    },
+    "src/DISTAL-HOST-STATION-EXPECTATIONS.json": {
+      "bytes": 36071,
+      "sha256": "d20dcbe25f14dfa054846e399ea844e5f36460d253a963410e9c9dd20ff662ac"
+    },
+    "src/PERSISTENT-ANNUAL-SPRAY-EXPECTATIONS.json": {
+      "bytes": 86104,
+      "sha256": "4edf538a988769b04c262354229cf0e379ea8ee3f96c7a7f131d8febe2f8a5a5"
+    },
+    "src/TRUE-HOST-WIND-MOTION-POLICY.json": {
+      "bytes": 4280,
+      "sha256": "bbfed18e6e76fdc151b7e16bf0ef23478012ace999e5c588d7faff85d9e5ea19"
+    },
+    "src/apical_growth.py": {
+      "bytes": 6442,
+      "sha256": "acef106c6b35e322754a8da2d14c2747bb9ef17792c1db36548dbb841bbeb08c"
+    },
+    "src/bark_age_fields.py": {
+      "bytes": 2732,
+      "sha256": "5020e0f34f335609c20f131694937b03452b460a7cc1d39760d22c1b5c2ff3b9"
+    },
+    "src/botanical_primitives.py": {
+      "bytes": 6544,
+      "sha256": "aa90b63b0c5043659802658f07b4a1944a42bce4daabec548bbc709c244232b6"
+    },
+    "src/bounded_native_entry.py": {
+      "bytes": 8086,
+      "sha256": "315657b841f228886bb97ac4b01cd2a3d0805f68ae4db5962b0ee9cda3988f3d"
+    },
+    "src/build_species.py": {
+      "bytes": 69430,
+      "sha256": "60724eb224f61a0f755a48544bcacc2169654f3727dad484e13ebfb453637f47"
+    },
+    "src/cambial_wood.py": {
+      "bytes": 28655,
+      "sha256": "dbfef2c55b099894153bebb5cfe76841e896520ecd16c6bb5749ec11d3970a2d"
+    },
+    "src/detached_petiole_transfer.py": {
+      "bytes": 17829,
+      "sha256": "263bc9ba5541989aacb380140718a5f5b10ad4e5483653dae443c4895abc0f6a"
+    },
+    "src/fast_exact_author.py": {
+      "bytes": 4374,
+      "sha256": "5f0d148240031a78e368cd3b92cbf2c0d937bb2cc9cf5edbc7d6935d11a20479"
+    },
+    "src/host_wind_routes.py": {
+      "bytes": 3225,
+      "sha256": "4de2e753a335e5804a0357a76f676a181a20392b282872af394b0ffceae27e26"
+    },
+    "src/juvenile_node_coverage.py": {
+      "bytes": 3855,
+      "sha256": "484ddf3450f9f168099e371d2418e3fa247c5704df6b0c6dc15ab63e1b74c54f"
+    },
+    "src/leader_sync.py": {
+      "bytes": 1795,
+      "sha256": "deafbc865690984d62140b7aa04f306a7e8b040f8dfe37aae53534583a660528"
+    },
+    "src/leaf_fold_clock.py": {
+      "bytes": 1075,
+      "sha256": "f72674321fe666e1505562555d8dd0bd0277d2e6fdb135ccec6ba03be39fc6ad"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/persistent_spray_wood.py": {
+      "bytes": 10093,
+      "sha256": "d781f69e5ecdd1c0f6f8a1e4e97497d5ca15e3548c3f0b41fc4d93b0bedd23c3"
+    },
+    "src/plant_model.py": {
+      "bytes": 24096,
+      "sha256": "cd436c7d069fe4904f4cbf76b64166db2062315f079d1ac4af9ad71f636d6c69"
+    },
+    "src/probe_species.py": {
+      "bytes": 4048,
+      "sha256": "83624b922f9d3b60c24dc1a3981b89a91e176df773e0d327d72b9874f22f489b"
+    },
+    "src/season_handoff.py": {
+      "bytes": 3668,
+      "sha256": "98ef93a1fba0f090b97e29ef96bf9dd7913213443679a641af859204b0d900f5"
+    },
+    "src/species_anatomy.py": {
+      "bytes": 26351,
+      "sha256": "94585e800745fd2baf2a07361d44dc8b1a7d68a6e8eef0475aad3045642c032f"
+    },
+    "src/spray_shedding.py": {
+      "bytes": 950,
+      "sha256": "09758ee9b86e682f82cc611f058ff2b937e01ec10ac4d19d1df74b265aea76ff"
+    },
+    "src/true_host_seats.py": {
+      "bytes": 9915,
+      "sha256": "c2f85d52278eedb79a8b92da676ea0ca9d94e2840be598bc9868cc9164b2902a"
+    }
+  },
+  "kind": "Exact additive actual original blade to earth transfer source, immutable parent and source physical mesh evidence; no new native scene yet",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-10-actual-leaf-release-continuity/",
+  "sourceManifestSHA256": "25b5305db58ac9d8b8e48a49557f371432589354512c43a0f58c96dc09577512",
+  "totalBytes": 923891,
+  "totalFiles": 32
+}

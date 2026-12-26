@@ -1,0 +1,34 @@
+{
+  "actual_r5_parent_sha256": "625a90e9f5204d446470f1beeaa9828cdb56123c033b730a6e5c0e1d67b46cdd",
+  "actual_r5_parent_stock_guard_sha256": "b1401ade741a8e6aa4758817778a478b31c684339be3c3df80aa4284923b85d7",
+  "actual_r5_parent_stock_readback_sha256": "89975edb0235bc876e11646a2492457de9e36e97e4160b24c1ff98193766ee8e",
+  "edition": "native-v4.1r6-rounded-side-crests-and-fissures",
+  "guards": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "reopen",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 14.698,
+  "outputs": {
+    "Native-Lifecycle-Readback.json": {
+      "bytes": 29510,
+      "sha256": "6ab037fdd1edf648247c374b281b74039f0c71715fe6623e0cb309b303e961fa"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 621136,
+  "result": "success",
+  "schema": "anuxeve.rare-tree.r6-rounded-side-root-mantle-native-slot.v1",
+  "scope": "Original exact isolated stock subprocess; one distinct additive actual native author or independent source readback. No native render or old source replacement.",
+  "source_manifest_sha256": "212d348e4106bee5e1b3954a2c9151636245fc97b61d4253ad498df78847b7d2",
+  "species": "sweetgum"
+}

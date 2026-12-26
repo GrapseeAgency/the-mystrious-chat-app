@@ -1,0 +1,228 @@
+{
+  "actual_grass": {
+    "actual_clock_drivers_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+    "actual_node_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+    "face_sizes_sha256": "f1a9fab3a00d4957a68337b6cd2674520d46ed8a1d53214c7319dfd67362f1d5",
+    "faces": 111166,
+    "faces_flat_sha256": "4372a9a621ae1f2513e07a3c39895c331ea6dbf353f530edd20888b1e0139bf0",
+    "fade_sha256": "a848350e03c500bad7bb5520c3e913dbc24823d034557b3b7584d1653e5bba2e",
+    "near_sha256": "f71b4b5250ab3a258e1232a77ec2a63f7b23f1c5d1c7f8ee2723228ac7f02dd3",
+    "origin_sha256": "c662d32d1ddaa76850d16fba242371e40f2167f9a652386eb9a27d1f36498497",
+    "roles_sha256": "9413206ae8e946a4fbfa6fb18cec27020955ce520745d62c8be50d42d3eb42cf",
+    "smooth_sha256": "644f6a692e6510eeb8220285c816b8a920e1760faa3aa0647bb41418383fbe4e",
+    "vertices": 192271,
+    "vertices_sha256": "2e7f3d4822df571a405ded227c52d374a00051360a16fb3ed82aaf986819a8c8"
+  },
+  "actual_native_keys": [
+    {
+      "key": "Basis | living nursery stem",
+      "sha256": "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033"
+    },
+    {
+      "key": "Age 01 | 0.038 structural envelope",
+      "sha256": "01b353ede7cb1ccf8fc80d8bb9030bc949003f82e2faa177edeedfd8dd7fa2f8"
+    },
+    {
+      "key": "Age 02 | 0.083 structural envelope",
+      "sha256": "bac1802b844a95cc1d80016baee00ea04c86ab4d413a38fa208568c8f3d31d90"
+    },
+    {
+      "key": "Age 03 | 0.130 structural envelope",
+      "sha256": "311e15d00d7725282eb9421fbd04e1feadc0fca22919c34a203239de5e7899bd"
+    },
+    {
+      "key": "Age 04 | 0.180 structural envelope",
+      "sha256": "57a3d7dcbe886399f4cece2d96e0f5eb1d240d238e1eafe5038ec41ac722ff91"
+    },
+    {
+      "key": "Age 05 | 0.236 structural envelope",
+      "sha256": "e89fa3f17df6585313b12247888399baa022af8b3b3a20fc063a881755c64da9"
+    },
+    {
+      "key": "Age 06 | 0.290 structural envelope",
+      "sha256": "4bcb4209d1383ab5e295fe1c55dd3d8e432185b0adfb132eeb74c0661835f867"
+    },
+    {
+      "key": "Age 07 | 0.345 structural envelope",
+      "sha256": "8f02affefa8bcaa550ae7e938c2654527c6a70cd221d6364fdf15215d4c7cfac"
+    },
+    {
+      "key": "Age 08 | 0.404 structural envelope",
+      "sha256": "35c1278b47f92c799eaa6a3302eec523a2509a900a73c54001853072fc0fe21b"
+    },
+    {
+      "key": "Age 09 | 0.460 structural envelope",
+      "sha256": "28e7b38799412ca855c990385c53f8328f342f559e535351dad4703b5379fa93"
+    },
+    {
+      "key": "Age 10 | 0.516 structural envelope",
+      "sha256": "7d16d7e86f211c0770aced96b789785b8e88b2610277e9a5a1c0b14a5bb4b0f9"
+    },
+    {
+      "key": "Age 11 | 0.576 structural envelope",
+      "sha256": "e88471dffe58992de9dd7007383a7a58309d361a655b102280b08fd93bd4fbcf"
+    },
+    {
+      "key": "Age 12 | 0.635 structural envelope",
+      "sha256": "4e8a68757f0c660cc2a8d5d5a0051cf44e8ea23b033da83dd4a16fe3458417cb"
+    },
+    {
+      "key": "Age 13 | 0.691 structural envelope",
+      "sha256": "ef2024f2eba75be8255c7424a58ac5aac31f84f6d18c48f57f3e8f562147e245"
+    },
+    {
+      "key": "Age 14 | 0.748 structural envelope",
+      "sha256": "f263b33f65df8d093f5bdeff660586f2dd175bc87f2e784b4c0ad388773a000a"
+    },
+    {
+      "key": "Age 15 | 0.807 structural envelope",
+      "sha256": "6e9313a430a2a4e5b107f3d280bb373f19cfc73cc5a11e5f2c6caade3e06c5ba"
+    },
+    {
+      "key": "Age 16 | 0.860 structural envelope",
+      "sha256": "5be05bc2f88224afcabaf9b9bfaf9fac8b215d8d095a54ebdca96486d4cb5833"
+    },
+    {
+      "key": "Age 17 | 0.906 structural envelope",
+      "sha256": "5e76f503194f96ddbee2f20bb2974281aba7be3b8f4bd6ba0ebd45c774b53b54"
+    },
+    {
+      "key": "Age 18 | 0.955 structural envelope",
+      "sha256": "b6dc4ca46497cdc7978522bad44dbf26454041c91f68f751b940875ab7befde7"
+    },
+    {
+      "key": "Age 19 | 1.000 structural envelope",
+      "sha256": "f900fdd2b5e389d5ab3628a8c288e98210af15e6a62c1243aae1c93c7293a539"
+    }
+  ],
+  "actual_r5_parent_sha256": "625a90e9f5204d446470f1beeaa9828cdb56123c033b730a6e5c0e1d67b46cdd",
+  "actual_r5_stock_readback_sha256": "89975edb0235bc876e11646a2492457de9e36e97e4160b24c1ff98193766ee8e",
+  "bark_fields": {
+    "birth": {
+      "bytes": 1161788,
+      "sha256": "a0c894b62f279707ecfa436d9c35c1b4a3ca8cff707721623e0a3aaa3782955a"
+    },
+    "flow": {
+      "bytes": 3485364,
+      "sha256": "23b5719865e75abc945b40d8ee4c9fa3a078030a8e8d2d98bc609f1708a73001"
+    },
+    "rest": {
+      "bytes": 3485364,
+      "sha256": "f900fdd2b5e389d5ab3628a8c288e98210af15e6a62c1243aae1c93c7293a539"
+    }
+  },
+  "bark_graphs": {
+    "0": "0c830d9b2091a5934f5db57353cd6d1fa65d4487f2779d08162520aced2fd9ad",
+    "1": "819632a1af351679205ed6803935a25454d9a81e3a7d00c506c7e38e0f51d252",
+    "2": "9a62f70f407afb530694a36b35bd7246baf3d2822eff54e4b7a0fd5a1011f62d"
+  },
+  "bark_source_proof_sha256": "da31698575e78b6bd1dae66f44bf04e85cadd7fd50656c75e591c77b41472b12",
+  "curvilinear_chart": {
+    "axial": {
+      "bytes": 1161788,
+      "sha256": "06c03c9bcd3ad77af0308d00f441c9f123f6e77020e251b0f67010338ce60418"
+    },
+    "radial": {
+      "bytes": 3485364,
+      "sha256": "5fe52be760364dc49c56f10272d937f372f861fd00696485defdaed1c58d984d"
+    }
+  },
+  "earlier_r5_native_note_sha256": "057a920802d536bb3b8a6da2d61e892f321fee796b669126d5e44361677b486d",
+  "edition": "native-v4.1r6-rounded-side-crests-and-fissures",
+  "fixed_original_grass_actor": {
+    "driver_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+    "hide_render": false,
+    "material_slots": [
+      "Young meadow blade 0",
+      "Young meadow blade 1",
+      "Young meadow blade 2",
+      "Young meadow blade 3",
+      "Young meadow blade 4"
+    ],
+    "modifier_ids": [
+      [
+        "Rooted fine meadow | curved true blade tufts",
+        "NODES",
+        "Rooted fine meadow | curved true blade tufts"
+      ]
+    ],
+    "native_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+    "parent": null,
+    "transform": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        1.0
+      ]
+    ]
+  },
+  "geometry_source_proof_sha256": "e4c61e628612640ee8da23e8e0785d324d982a5110b4fd78fb80b1df8802584c",
+  "new_master": {
+    "bytes": 47826659,
+    "name": "American-Sweetgum-Living-Crests-and-Fissures-v4.1r6.blend",
+    "sha256": "52f6203dbdf174651d756acb8946e7a0d5a1878ac6bb0e7e67caa8b243c65064"
+  },
+  "physical_fracture_graph": {
+    "0": {
+      "actual_bump_distance_m": 0.006099999882280827,
+      "physical_fracture_nodes": [
+        {
+          "actual_distance_output_links": 2,
+          "dimensions": "4D",
+          "feature": "DISTANCE_TO_EDGE"
+        },
+        {
+          "actual_distance_output_links": 1,
+          "dimensions": "4D",
+          "feature": "DISTANCE_TO_EDGE"
+        }
+      ]
+    },
+    "1": {
+      "actual_bump_distance_m": 0.00419999985024333,
+      "physical_fracture_nodes": [
+        {
+          "actual_distance_output_links": 2,
+          "dimensions": "4D",
+          "feature": "DISTANCE_TO_EDGE"
+        },
+        {
+          "actual_distance_output_links": 1,
+          "dimensions": "4D",
+          "feature": "DISTANCE_TO_EDGE"
+        }
+      ]
+    }
+  },
+  "previous_unmodified_small_bark_graphs": {
+    "2": "9a62f70f407afb530694a36b35bd7246baf3d2822eff54e4b7a0fd5a1011f62d"
+  },
+  "protected_scene_sha256": "2ca5b7beee94d5fefd070b2202a08a757eafc1995232b5bc13cd3c008348d732",
+  "retained_actual_r3_mesh": {
+    "face_sizes_sha256": "971b96528e8d480a35e340e02eee41bd95cf045b3f551d2a476ba227d50b9d1e",
+    "faces": 55264,
+    "faces_flat_sha256": "d6a616981708c5286b41e9bc5125745144ac009cda53e82b98fa1ca28d0a4d01",
+    "fade_sha256": "0ea83e1a1c5e414e2c2a84c3871c77ce8c31391bc71141baf2707b280e852b58",
+    "name": "Fine rooted meadow | curved existing tufts and basal blades",
+    "near_sha256": "0b8616b5be9fe4afe218958907d7fbb9817d489ebc8f2367a94da3fa815cf59c",
+    "origin_sha256": "2607b83bf36962182b54c5078e4215d82a9ddaa91471bd9e7cf97d0b9cfbe570",
+    "roles_sha256": "2d8623f5bdde559dca7a35e0b4704d6903103dbcdd118327025dfe952d9c5605",
+    "smooth_sha256": "c335c28e4d4895aa69824e6cabeeb1ac7e699d6e77c26625751f7962f66c04f3",
+    "vertices": 104425,
+    "vertices_sha256": "1d56c4fd4ef1a14fd0d57918778c57376e87a2d619345521fbf820d837b84dd6"
+  },
+  "schema": "anuxeve.rare-tree.r6-rounded-side-root-mantle-native-author.v1",
+  "scope": "Actual additive original R5 rounded side root body real near basal cambial geometry and physical narrow age-tied fracture edges. Same original grass and contact. Independent stock and shaded same-lens review required.",
+  "species": "sweetgum",
+  "turf_source_proof_sha256": "71758b3a0a9f84085aec4bdd21bd9c083fc8c13b9265376f2a36d21f89089401"
+}

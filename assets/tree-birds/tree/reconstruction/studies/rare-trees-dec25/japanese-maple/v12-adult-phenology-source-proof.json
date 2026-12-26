@@ -1,0 +1,2224 @@
+{
+  "actual_133_true_existing_terminal_twig_bud_supports": 133,
+  "actual_3304_adult_source_leaf_mounts": 3304,
+  "actual_40_true_original_terminal_flower_sites": 40,
+  "actual_existing_leaf_mount_count": 3306,
+  "actual_existing_leaf_prototype": "Original Slot01 3D surface \u2192 bounded spatial LOD",
+  "actual_native_leaf_geometry_graph_linkage": {
+    "actual_original_graph_scene_time_links": [
+      [
+        "Scene Time",
+        "Frame",
+        "Math.003",
+        "Value"
+      ],
+      [
+        "Scene Time",
+        "Frame",
+        "Math.008",
+        "Value"
+      ],
+      [
+        "Scene Time",
+        "Frame",
+        "Map Range",
+        "Value"
+      ],
+      [
+        "Scene Time",
+        "Frame",
+        "Map Range.001",
+        "Value"
+      ],
+      [
+        "Scene Time",
+        "Frame",
+        "Map Range.002",
+        "Value"
+      ],
+      [
+        "Scene Time",
+        "Frame",
+        "Map Range.003",
+        "Value"
+      ],
+      [
+        "Scene Time",
+        "Frame",
+        "Map Range.004",
+        "Value"
+      ],
+      [
+        "Scene Time",
+        "Frame",
+        "Math.031",
+        "Value"
+      ],
+      [
+        "Scene Time",
+        "Frame",
+        "Map Range.005",
+        "Value"
+      ]
+    ],
+    "new_separate_copy_annual_scene_frame_shift": 365,
+    "preserve_exact_true_elapsed_wind_and_wood_age_sockets": [
+      "Math.003",
+      "Math.008",
+      "Math.031",
+      "Map Range.005"
+    ],
+    "redirect_only_actual_geometry_phase_value_sockets": [
+      "Map Range",
+      "Map Range.001",
+      "Map Range.002",
+      "Map Range.003",
+      "Map Range.004"
+    ]
+  },
+  "actual_new_adult_leaf_pose_records": [
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": null,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Basis",
+      "source_frame": 1,
+      "source_original_exact_shape_sha256": "07f020d7d0f6b33f66328ad929508e1fbb0227c354c1552f15a5028a49f2d030"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 385,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 020",
+      "source_frame": 20,
+      "source_original_exact_shape_sha256": "0bafcb17ab33b99719693d7dda941008386eef67d812a80b4f6328ff5efc0c81"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 405,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 040",
+      "source_frame": 40,
+      "source_original_exact_shape_sha256": "5830ce8aa6d3b15e7d0ad93e0e5e173e7cb5ead8ae16daeeb4255b28d32279aa"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 429,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 064",
+      "source_frame": 64,
+      "source_original_exact_shape_sha256": "6052203576628c2775564941dd0c8c6ba6608ad700d98dad15c95bcd48c3a00d"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 453,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 088",
+      "source_frame": 88,
+      "source_original_exact_shape_sha256": "ab4bd44959528fb956140d7c1cd10211ecaa79be942bf673abbbf2ab0357f506"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 477,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 112",
+      "source_frame": 112,
+      "source_original_exact_shape_sha256": "2497829595f98784ab85ddbe9b7c81a5b3223e5e3c0b316212275e24c2dd6bbe"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 505,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 140",
+      "source_frame": 140,
+      "source_original_exact_shape_sha256": "cd3e606be527c3795395c633640955c00a683791565f4f468c804459a08b536e"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 533,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 168",
+      "source_frame": 168,
+      "source_original_exact_shape_sha256": "254708dbe5891bcb206176dfb52b713af2699a4c24d54ec7a8e1c0c27f291434"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 561,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 196",
+      "source_frame": 196,
+      "source_original_exact_shape_sha256": "78330bab7300d3783fb19fc2f28c7adbeb3fd936b50d586201588222cec5a685"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 589,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 224",
+      "source_frame": 224,
+      "source_original_exact_shape_sha256": "50ec3bf558ee214ee7ce86f7392edbfcd666dba6b1a3d3588e2e37f5c549f071"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 615,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 250",
+      "source_frame": 250,
+      "source_original_exact_shape_sha256": "2bd3f78babd8359d6f436adeac13c9bca22785dccaf9199aee4bf8a5a526ccff"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 645,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 280",
+      "source_frame": 280,
+      "source_original_exact_shape_sha256": "5f439c905f6a8ed6e172ff60b059efddcf09fb40db50863019f8cf6802dc34f2"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 677,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 312",
+      "source_frame": 312,
+      "source_original_exact_shape_sha256": "70426d1c96343f76d93bb5ab068be9206fd71d3ffc2824680a700bf6ee9a5355"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 705,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 340",
+      "source_frame": 340,
+      "source_original_exact_shape_sha256": "492ef79188d0bf82559e84599627d99bf445b11f983834ad6b2120e7ec900df6"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 731,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 366",
+      "source_frame": 366,
+      "source_original_exact_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 785,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 420",
+      "source_frame": 420,
+      "source_original_exact_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 845,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 480",
+      "source_frame": 480,
+      "source_original_exact_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 875,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 510",
+      "source_frame": 510,
+      "source_original_exact_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a"
+    },
+    {
+      "attached_exact_mature_station_count": 3306,
+      "new_adult_year_timeline_frame": 895,
+      "new_source_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a",
+      "shape_key": "Authored pose 530",
+      "source_frame": 530,
+      "source_original_exact_shape_sha256": "7521675752754d2e0193c54d554827ef0e0ed5c22b31acb3c5e894614125212a"
+    },
+    {
+      "attached_exact_mature_station_count": 2775,
+      "new_adult_year_timeline_frame": 915,
+      "new_source_shape_sha256": "eb2544e18cd4f1a0360f371a0899cbeb2e61ad4470a5a53ac7249e5fb8163052",
+      "shape_key": "Authored pose 550",
+      "source_frame": 550,
+      "source_original_exact_shape_sha256": "c9d84dc0a5c207559e959b6c1126938324ce9b82e1deb67eb0f1297f2f2e8dd2"
+    },
+    {
+      "attached_exact_mature_station_count": 1707,
+      "new_adult_year_timeline_frame": 933,
+      "new_source_shape_sha256": "85cbed4b570957ac4f2918941ee20feef55c02e452fe6200abcee7c20166d9b1",
+      "shape_key": "Authored pose 568",
+      "source_frame": 568,
+      "source_original_exact_shape_sha256": "c5def0a2b82df9050caef8779d4840b0ccb750bd46e12415e8531d034a388ef7"
+    },
+    {
+      "attached_exact_mature_station_count": 508,
+      "new_adult_year_timeline_frame": 953,
+      "new_source_shape_sha256": "b08509c5cf944db380b1ea117fdabd1c4b48bf0135806336b925ff60170468ac",
+      "shape_key": "Authored pose 588",
+      "source_frame": 588,
+      "source_original_exact_shape_sha256": "e648b175925489a4787ccb7dc6345289398d5f0fd1fbca9b150f215b285bac67"
+    },
+    {
+      "attached_exact_mature_station_count": 0,
+      "new_adult_year_timeline_frame": 972,
+      "new_source_shape_sha256": "2958b437fc24f4c6e7d421a45a92e0e8282e8bc80d371c144db619000b497daf",
+      "shape_key": "Authored pose 607",
+      "source_frame": 607,
+      "source_original_exact_shape_sha256": "25ebb091b592b0db16bfba6c3e7aa2b0da3323c44c18443ac184e54d79ad6e4a"
+    },
+    {
+      "attached_exact_mature_station_count": 0,
+      "new_adult_year_timeline_frame": 989,
+      "new_source_shape_sha256": "41e755440854e7801e11015579aad3d0070c32850b3db0160ac452b82b87f634",
+      "shape_key": "Authored pose 624",
+      "source_frame": 624,
+      "source_original_exact_shape_sha256": "5a1b6f105a6a9e1d1f07486c9eb4a3b42622ca763257fe6fd50a5cbbb426f122"
+    },
+    {
+      "attached_exact_mature_station_count": 0,
+      "new_adult_year_timeline_frame": 1010,
+      "new_source_shape_sha256": "e896d32a1a9b26ad260dc9bb07216e4bd04c66988c519bf23dc5e894dc39d822",
+      "shape_key": "Authored pose 645",
+      "source_frame": 645,
+      "source_original_exact_shape_sha256": "915d780bdd3af205bdfaa4d3014e3bd7338063e3652aecdf02edc4beca5f446d"
+    },
+    {
+      "attached_exact_mature_station_count": 0,
+      "new_adult_year_timeline_frame": 1045,
+      "new_source_shape_sha256": "e896d32a1a9b26ad260dc9bb07216e4bd04c66988c519bf23dc5e894dc39d822",
+      "shape_key": "Authored pose 680",
+      "source_frame": 680,
+      "source_original_exact_shape_sha256": "915d780bdd3af205bdfaa4d3014e3bd7338063e3652aecdf02edc4beca5f446d"
+    },
+    {
+      "attached_exact_mature_station_count": 0,
+      "new_adult_year_timeline_frame": 1085,
+      "new_source_shape_sha256": "e896d32a1a9b26ad260dc9bb07216e4bd04c66988c519bf23dc5e894dc39d822",
+      "shape_key": "Authored pose 720",
+      "source_frame": 720,
+      "source_original_exact_shape_sha256": "915d780bdd3af205bdfaa4d3014e3bd7338063e3652aecdf02edc4beca5f446d"
+    }
+  ],
+  "actual_new_leaf_material_copies_with_exact_shifted_bezier_time_handles": [
+    {
+      "actual_shifted_all_bezier_time_handles": [
+        [
+          331.3333320617676,
+          0.3799999952316284,
+          0.0,
+          366.0,
+          0.3799999952316284,
+          0.0,
+          400.6666679382324,
+          0.3799999952316284,
+          0.0
+        ],
+        [
+          435.3333282470703,
+          0.28999999165534973,
+          0.0,
+          470.0,
+          0.28999999165534973,
+          0.0,
+          498.3333282470703,
+          0.28999999165534973,
+          0.0
+        ],
+        [
+          526.6666717529297,
+          0.3199999928474426,
+          0.0,
+          555.0,
+          0.3199999928474426,
+          0.0,
+          617.6666717529297,
+          0.3199999928474426,
+          0.0
+        ],
+        [
+          680.3333435058594,
+          0.07999999821186066,
+          0.0,
+          743.0,
+          0.07999999821186066,
+          0.0,
+          758.0,
+          0.07999999821186066,
+          0.0
+        ],
+        [
+          773.0,
+          0.2631034255027771,
+          0.0,
+          788.0,
+          0.3199999928474426,
+          0.0,
+          817.0,
+          0.4300000071525574,
+          0.0
+        ],
+        [
+          846.0,
+          0.3628464937210083,
+          0.0,
+          875.0,
+          0.4300000071525574,
+          0.0,
+          889.0,
+          0.46241894364356995,
+          0.0
+        ],
+        [
+          903.0,
+          0.5261389017105103,
+          0.0,
+          917.0,
+          0.6200000047683716,
+          0.0,
+          934.3333129882812,
+          0.736208975315094,
+          0.0
+        ],
+        [
+          951.6666870117188,
+          0.8986207246780396,
+          0.0,
+          969.0,
+          0.9300000071525574,
+          0.0,
+          1007.6666870117188,
+          1.0,
+          0.0
+        ],
+        [
+          1046.3333129882812,
+          1.0,
+          0.0,
+          1085.0,
+          1.0,
+          0.0,
+          1123.6666870117188,
+          1.0,
+          0.0
+        ]
+      ],
+      "material": "Olive copper petiole",
+      "original_action": {
+        "curves": [
+          {
+            "actual_all_bezier_handle_bytes_sha256": "3bc78970711f5b74f0dbe0e2834a667bbb6ca590cc2a211aa0bd14f7fd862237",
+            "actual_control_samples": [
+              [
+                -33.66666793823242,
+                0.3799999952316284,
+                0.0,
+                1.0,
+                0.3799999952316284,
+                0.0,
+                35.66666793823242,
+                0.3799999952316284,
+                0.0
+              ],
+              [
+                70.33332824707031,
+                0.28999999165534973,
+                0.0,
+                105.0,
+                0.28999999165534973,
+                0.0,
+                133.3333282470703,
+                0.28999999165534973,
+                0.0
+              ],
+              [
+                161.6666717529297,
+                0.3199999928474426,
+                0.0,
+                190.0,
+                0.3199999928474426,
+                0.0,
+                252.6666717529297,
+                0.3199999928474426,
+                0.0
+              ],
+              [
+                315.3333435058594,
+                0.07999999821186066,
+                0.0,
+                378.0,
+                0.07999999821186066,
+                0.0,
+                393.0,
+                0.07999999821186066,
+                0.0
+              ],
+              [
+                408.0,
+                0.2631034255027771,
+                0.0,
+                423.0,
+                0.3199999928474426,
+                0.0,
+                452.0,
+                0.4300000071525574,
+                0.0
+              ],
+              [
+                481.0,
+                0.3628464937210083,
+                0.0,
+                510.0,
+                0.4300000071525574,
+                0.0,
+                524.0,
+                0.46241894364356995,
+                0.0
+              ],
+              [
+                538.0,
+                0.5261389017105103,
+                0.0,
+                552.0,
+                0.6200000047683716,
+                0.0,
+                569.3333129882812,
+                0.736208975315094,
+                0.0
+              ],
+              [
+                586.6666870117188,
+                0.8986207246780396,
+                0.0,
+                604.0,
+                0.9300000071525574,
+                0.0,
+                642.6666870117188,
+                1.0,
+                0.0
+              ],
+              [
+                681.3333129882812,
+                1.0,
+                0.0,
+                720.0,
+                1.0,
+                0.0,
+                758.6666870117188,
+                1.0,
+                0.0
+              ]
+            ],
+            "data_path": "nodes[\"Value\"].outputs[0].default_value",
+            "index": 0
+          }
+        ],
+        "name": "ACShader NodetreeAction"
+      }
+    },
+    {
+      "actual_shifted_all_bezier_time_handles": [
+        [
+          331.3333320617676,
+          0.3799999952316284,
+          0.0,
+          366.0,
+          0.3799999952316284,
+          0.0,
+          400.6666679382324,
+          0.3799999952316284,
+          0.0
+        ],
+        [
+          435.3333282470703,
+          0.28999999165534973,
+          0.0,
+          470.0,
+          0.28999999165534973,
+          0.0,
+          498.3333282470703,
+          0.28999999165534973,
+          0.0
+        ],
+        [
+          526.6666717529297,
+          0.3199999928474426,
+          0.0,
+          555.0,
+          0.3199999928474426,
+          0.0,
+          617.6666717529297,
+          0.3199999928474426,
+          0.0
+        ],
+        [
+          680.3333435058594,
+          0.07999999821186066,
+          0.0,
+          743.0,
+          0.07999999821186066,
+          0.0,
+          758.0,
+          0.07999999821186066,
+          0.0
+        ],
+        [
+          773.0,
+          0.2631034255027771,
+          0.0,
+          788.0,
+          0.3199999928474426,
+          0.0,
+          817.0,
+          0.4300000071525574,
+          0.0
+        ],
+        [
+          846.0,
+          0.3628464937210083,
+          0.0,
+          875.0,
+          0.4300000071525574,
+          0.0,
+          889.0,
+          0.46241894364356995,
+          0.0
+        ],
+        [
+          903.0,
+          0.5261389017105103,
+          0.0,
+          917.0,
+          0.6200000047683716,
+          0.0,
+          934.3333129882812,
+          0.736208975315094,
+          0.0
+        ],
+        [
+          951.6666870117188,
+          0.8986207246780396,
+          0.0,
+          969.0,
+          0.9300000071525574,
+          0.0,
+          1007.6666870117188,
+          1.0,
+          0.0
+        ],
+        [
+          1046.3333129882812,
+          1.0,
+          0.0,
+          1085.0,
+          1.0,
+          0.0,
+          1123.6666870117188,
+          1.0,
+          0.0
+        ]
+      ],
+      "material": "Maple blade \u00b7 seasonal pigments",
+      "original_action": {
+        "curves": [
+          {
+            "actual_all_bezier_handle_bytes_sha256": "3bc78970711f5b74f0dbe0e2834a667bbb6ca590cc2a211aa0bd14f7fd862237",
+            "actual_control_samples": [
+              [
+                -33.66666793823242,
+                0.3799999952316284,
+                0.0,
+                1.0,
+                0.3799999952316284,
+                0.0,
+                35.66666793823242,
+                0.3799999952316284,
+                0.0
+              ],
+              [
+                70.33332824707031,
+                0.28999999165534973,
+                0.0,
+                105.0,
+                0.28999999165534973,
+                0.0,
+                133.3333282470703,
+                0.28999999165534973,
+                0.0
+              ],
+              [
+                161.6666717529297,
+                0.3199999928474426,
+                0.0,
+                190.0,
+                0.3199999928474426,
+                0.0,
+                252.6666717529297,
+                0.3199999928474426,
+                0.0
+              ],
+              [
+                315.3333435058594,
+                0.07999999821186066,
+                0.0,
+                378.0,
+                0.07999999821186066,
+                0.0,
+                393.0,
+                0.07999999821186066,
+                0.0
+              ],
+              [
+                408.0,
+                0.2631034255027771,
+                0.0,
+                423.0,
+                0.3199999928474426,
+                0.0,
+                452.0,
+                0.4300000071525574,
+                0.0
+              ],
+              [
+                481.0,
+                0.3628464937210083,
+                0.0,
+                510.0,
+                0.4300000071525574,
+                0.0,
+                524.0,
+                0.46241894364356995,
+                0.0
+              ],
+              [
+                538.0,
+                0.5261389017105103,
+                0.0,
+                552.0,
+                0.6200000047683716,
+                0.0,
+                569.3333129882812,
+                0.736208975315094,
+                0.0
+              ],
+              [
+                586.6666870117188,
+                0.8986207246780396,
+                0.0,
+                604.0,
+                0.9300000071525574,
+                0.0,
+                642.6666870117188,
+                1.0,
+                0.0
+              ],
+              [
+                681.3333129882812,
+                1.0,
+                0.0,
+                720.0,
+                1.0,
+                0.0,
+                758.6666870117188,
+                1.0,
+                0.0
+              ]
+            ],
+            "data_path": "nodes[\"Value\"].outputs[0].default_value",
+            "index": 0
+          }
+        ],
+        "name": "ACShader NodetreeAction.001"
+      }
+    },
+    {
+      "actual_shifted_all_bezier_time_handles": [
+        [
+          331.3333320617676,
+          0.3799999952316284,
+          0.0,
+          366.0,
+          0.3799999952316284,
+          0.0,
+          400.6666679382324,
+          0.3799999952316284,
+          0.0
+        ],
+        [
+          435.3333282470703,
+          0.28999999165534973,
+          0.0,
+          470.0,
+          0.28999999165534973,
+          0.0,
+          498.3333282470703,
+          0.28999999165534973,
+          0.0
+        ],
+        [
+          526.6666717529297,
+          0.3199999928474426,
+          0.0,
+          555.0,
+          0.3199999928474426,
+          0.0,
+          617.6666717529297,
+          0.3199999928474426,
+          0.0
+        ],
+        [
+          680.3333435058594,
+          0.07999999821186066,
+          0.0,
+          743.0,
+          0.07999999821186066,
+          0.0,
+          758.0,
+          0.07999999821186066,
+          0.0
+        ],
+        [
+          773.0,
+          0.2631034255027771,
+          0.0,
+          788.0,
+          0.3199999928474426,
+          0.0,
+          817.0,
+          0.4300000071525574,
+          0.0
+        ],
+        [
+          846.0,
+          0.3628464937210083,
+          0.0,
+          875.0,
+          0.4300000071525574,
+          0.0,
+          889.0,
+          0.46241894364356995,
+          0.0
+        ],
+        [
+          903.0,
+          0.5261389017105103,
+          0.0,
+          917.0,
+          0.6200000047683716,
+          0.0,
+          934.3333129882812,
+          0.736208975315094,
+          0.0
+        ],
+        [
+          951.6666870117188,
+          0.8986207246780396,
+          0.0,
+          969.0,
+          0.9300000071525574,
+          0.0,
+          1007.6666870117188,
+          1.0,
+          0.0
+        ],
+        [
+          1046.3333129882812,
+          1.0,
+          0.0,
+          1085.0,
+          1.0,
+          0.0,
+          1123.6666870117188,
+          1.0,
+          0.0
+        ]
+      ],
+      "material": "Maple minute underside structure",
+      "original_action": {
+        "curves": [
+          {
+            "actual_all_bezier_handle_bytes_sha256": "3bc78970711f5b74f0dbe0e2834a667bbb6ca590cc2a211aa0bd14f7fd862237",
+            "actual_control_samples": [
+              [
+                -33.66666793823242,
+                0.3799999952316284,
+                0.0,
+                1.0,
+                0.3799999952316284,
+                0.0,
+                35.66666793823242,
+                0.3799999952316284,
+                0.0
+              ],
+              [
+                70.33332824707031,
+                0.28999999165534973,
+                0.0,
+                105.0,
+                0.28999999165534973,
+                0.0,
+                133.3333282470703,
+                0.28999999165534973,
+                0.0
+              ],
+              [
+                161.6666717529297,
+                0.3199999928474426,
+                0.0,
+                190.0,
+                0.3199999928474426,
+                0.0,
+                252.6666717529297,
+                0.3199999928474426,
+                0.0
+              ],
+              [
+                315.3333435058594,
+                0.07999999821186066,
+                0.0,
+                378.0,
+                0.07999999821186066,
+                0.0,
+                393.0,
+                0.07999999821186066,
+                0.0
+              ],
+              [
+                408.0,
+                0.2631034255027771,
+                0.0,
+                423.0,
+                0.3199999928474426,
+                0.0,
+                452.0,
+                0.4300000071525574,
+                0.0
+              ],
+              [
+                481.0,
+                0.3628464937210083,
+                0.0,
+                510.0,
+                0.4300000071525574,
+                0.0,
+                524.0,
+                0.46241894364356995,
+                0.0
+              ],
+              [
+                538.0,
+                0.5261389017105103,
+                0.0,
+                552.0,
+                0.6200000047683716,
+                0.0,
+                569.3333129882812,
+                0.736208975315094,
+                0.0
+              ],
+              [
+                586.6666870117188,
+                0.8986207246780396,
+                0.0,
+                604.0,
+                0.9300000071525574,
+                0.0,
+                642.6666870117188,
+                1.0,
+                0.0
+              ],
+              [
+                681.3333129882812,
+                1.0,
+                0.0,
+                720.0,
+                1.0,
+                0.0,
+                758.6666870117188,
+                1.0,
+                0.0
+              ]
+            ],
+            "data_path": "nodes[\"Value\"].outputs[0].default_value",
+            "index": 0
+          }
+        ],
+        "name": "ACShader NodetreeAction.002"
+      }
+    }
+  ],
+  "actual_new_leaf_year_frame_span": [
+    721,
+    1085
+  ],
+  "actual_opposite_lateral_buds": 266,
+  "actual_organ_meshes": [
+    {
+      "bounds_m": [
+        [
+          -0.0010787644133583736,
+          -0.0009484332338667332,
+          0.0
+        ],
+        [
+          0.0010787644133583736,
+          0.0009484332338667332,
+          0.00335
+        ]
+      ],
+      "faces": 432,
+      "kind": "opposite lateral winter bud",
+      "minimum_face_area_m2": 2.8799999999999776e-10,
+      "vertices": 480
+    },
+    {
+      "bounds_m": [
+        [
+          -0.010656717512687965,
+          -0.013380196682468516,
+          -5.713827250581654e-05
+        ],
+        [
+          0.016234434582013166,
+          0.013489167206550079,
+          0.022113648679775912
+        ]
+      ],
+      "faces": 7684,
+      "kind": "half-pendulous real flower corymb variant 0",
+      "minimum_face_area_m2": 1.6199999999998716e-09,
+      "vertices": 7789
+    },
+    {
+      "bounds_m": [
+        [
+          -0.012291082480522084,
+          -0.011761705209311111,
+          -5.713827250581654e-05
+        ],
+        [
+          0.014242202159178952,
+          0.015110677552072198,
+          0.022404755309187934
+        ]
+      ],
+      "faces": 9593,
+      "kind": "half-pendulous real flower corymb variant 1",
+      "minimum_face_area_m2": 1.6199999999998956e-09,
+      "vertices": 9719
+    },
+    {
+      "bounds_m": [
+        [
+          -0.014087156368245413,
+          -0.014185228902447715,
+          -5.713827250581654e-05
+        ],
+        [
+          0.010640376734761847,
+          0.01175654686407942,
+          0.02276251757078458
+        ]
+      ],
+      "faces": 10887,
+      "kind": "half-pendulous real flower corymb variant 2",
+      "minimum_face_area_m2": 1.619999999999908e-09,
+      "vertices": 11027
+    },
+    {
+      "bounds_m": [
+        [
+          -0.01345759101673861,
+          -0.011524880643123361,
+          -5.713827250581654e-05
+        ],
+        [
+          0.018517217922864572,
+          0.024462315763972547,
+          0.02537945971528536
+        ]
+      ],
+      "faces": 1512,
+      "kind": "exact fertile flower pedicels, attached paired samaras variant 0",
+      "minimum_face_area_m2": 5.119999999999099e-10,
+      "vertices": 1601
+    },
+    {
+      "bounds_m": [
+        [
+          -0.014107425338293433,
+          -0.021986224810176685,
+          -5.713827250581654e-05
+        ],
+        [
+          0.02403754710768783,
+          0.019880193628491964,
+          0.024327092351543643
+        ]
+      ],
+      "faces": 1888,
+      "kind": "exact fertile flower pedicels, attached paired samaras variant 1",
+      "minimum_face_area_m2": 5.119999999999394e-10,
+      "vertices": 1999
+    },
+    {
+      "bounds_m": [
+        [
+          -0.023783315588983726,
+          -0.02503850915320631,
+          -5.713827250581654e-05
+        ],
+        [
+          0.01274954036373972,
+          0.020402905016417967,
+          0.02589328638896445
+        ]
+      ],
+      "faces": 2256,
+      "kind": "exact fertile flower pedicels, attached paired samaras variant 2",
+      "minimum_face_area_m2": 5.119999999999491e-10,
+      "vertices": 2385
+    },
+    {
+      "bounds_m": [
+        [
+          -0.00225,
+          -0.001112832760903795,
+          9.999999999999983e-05
+        ],
+        [
+          0.0023179158045737495,
+          0.001177191608867277,
+          0.013962187859726364
+        ]
+      ],
+      "faces": 177,
+      "kind": "separated one actual samara mericarp",
+      "minimum_face_area_m2": 5.119999999999752e-10,
+      "vertices": 183
+    }
+  ],
+  "actual_original_f1_through720_preserved_in_existing_source": true,
+  "actual_original_f366_f420_f480_f510_all3306_mature_mounts_bitexact": true,
+  "actual_original_f720_all_3306_leaves_are_ground_points": true,
+  "actual_original_leaf_group_links_sha256": "7ca652859b336b43e0b6b8d6237c745886983c735d44794a8efd819f24b7ba83",
+  "actual_original_leaf_key_action": {
+    "curves": [
+      {
+        "actual_all_bezier_handle_bytes_sha256": "e9b5f14de4deb4498c0ad71bc59e15a9162d0814a6d3771860447d067dbee0c4",
+        "actual_control_samples": [
+          [
+            -5.333333492279053,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            7.333333492279053,
+            0.0,
+            0.0
+          ],
+          [
+            13.666666030883789,
+            1.0,
+            0.0,
+            20.0,
+            1.0,
+            0.0,
+            26.66666603088379,
+            1.0,
+            0.0
+          ],
+          [
+            33.33333206176758,
+            0.0,
+            0.0,
+            40.0,
+            0.0,
+            0.0,
+            46.66666793823242,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 020\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "8b4607ee13223e588f9d3acd6923c7d652a63de4843cfbbbac88926d6f3e9811",
+        "actual_control_samples": [
+          [
+            13.333333969116211,
+            0.0,
+            0.0,
+            20.0,
+            0.0,
+            0.0,
+            26.66666603088379,
+            0.0,
+            0.0
+          ],
+          [
+            33.33333206176758,
+            1.0,
+            0.0,
+            40.0,
+            1.0,
+            0.0,
+            48.0,
+            1.0,
+            0.0
+          ],
+          [
+            56.0,
+            0.0,
+            0.0,
+            64.0,
+            0.0,
+            0.0,
+            72.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 040\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "49f8e295dc8315e3bd2aa85c2d84ce925abbab7259a36e9388a867153742100e",
+        "actual_control_samples": [
+          [
+            32.0,
+            0.0,
+            0.0,
+            40.0,
+            0.0,
+            0.0,
+            48.0,
+            0.0,
+            0.0
+          ],
+          [
+            56.0,
+            1.0,
+            0.0,
+            64.0,
+            1.0,
+            0.0,
+            72.0,
+            1.0,
+            0.0
+          ],
+          [
+            80.0,
+            0.0,
+            0.0,
+            88.0,
+            0.0,
+            0.0,
+            96.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 064\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "ea41db401ea624bd87a1b5dfb3887990d3c73423458e9a954b31ed1ef1efcfbc",
+        "actual_control_samples": [
+          [
+            56.0,
+            0.0,
+            0.0,
+            64.0,
+            0.0,
+            0.0,
+            72.0,
+            0.0,
+            0.0
+          ],
+          [
+            80.0,
+            1.0,
+            0.0,
+            88.0,
+            1.0,
+            0.0,
+            96.0,
+            1.0,
+            0.0
+          ],
+          [
+            104.0,
+            0.0,
+            0.0,
+            112.0,
+            0.0,
+            0.0,
+            120.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 088\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "e15899b5ad56f1c5d3fb120178f22b8db55625feed7157bc021f66b81931260f",
+        "actual_control_samples": [
+          [
+            80.0,
+            0.0,
+            0.0,
+            88.0,
+            0.0,
+            0.0,
+            96.0,
+            0.0,
+            0.0
+          ],
+          [
+            104.0,
+            1.0,
+            0.0,
+            112.0,
+            1.0,
+            0.0,
+            121.33333587646484,
+            1.0,
+            0.0
+          ],
+          [
+            130.6666717529297,
+            0.0,
+            0.0,
+            140.0,
+            0.0,
+            0.0,
+            149.3333282470703,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 112\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "4bb725b9338a2fddf296761fb0bae8659f26e71d2056a94b717257af9f97aef6",
+        "actual_control_samples": [
+          [
+            102.66666412353516,
+            0.0,
+            0.0,
+            112.0,
+            0.0,
+            0.0,
+            121.33333587646484,
+            0.0,
+            0.0
+          ],
+          [
+            130.6666717529297,
+            1.0,
+            0.0,
+            140.0,
+            1.0,
+            0.0,
+            149.3333282470703,
+            1.0,
+            0.0
+          ],
+          [
+            158.6666717529297,
+            0.0,
+            0.0,
+            168.0,
+            0.0,
+            0.0,
+            177.3333282470703,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 140\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "379107616487251762bd16c2baf9b85beae5c3fee6070396acc0bc2e9d258fb8",
+        "actual_control_samples": [
+          [
+            130.6666717529297,
+            0.0,
+            0.0,
+            140.0,
+            0.0,
+            0.0,
+            149.3333282470703,
+            0.0,
+            0.0
+          ],
+          [
+            158.6666717529297,
+            1.0,
+            0.0,
+            168.0,
+            1.0,
+            0.0,
+            177.3333282470703,
+            1.0,
+            0.0
+          ],
+          [
+            186.6666717529297,
+            0.0,
+            0.0,
+            196.0,
+            0.0,
+            0.0,
+            205.3333282470703,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 168\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "856b6f8d4c6dd4dd0eb3a6bd93e596d3c3fca77fdbc345543e4999dc85aa74cb",
+        "actual_control_samples": [
+          [
+            158.6666717529297,
+            0.0,
+            0.0,
+            168.0,
+            0.0,
+            0.0,
+            177.3333282470703,
+            0.0,
+            0.0
+          ],
+          [
+            186.6666717529297,
+            1.0,
+            0.0,
+            196.0,
+            1.0,
+            0.0,
+            205.3333282470703,
+            1.0,
+            0.0
+          ],
+          [
+            214.6666717529297,
+            0.0,
+            0.0,
+            224.0,
+            0.0,
+            0.0,
+            233.3333282470703,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 196\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "16daa3b76d7dd965a9115c9ca31d52427d4d55893cf51b75897e63e18ea35249",
+        "actual_control_samples": [
+          [
+            186.6666717529297,
+            0.0,
+            0.0,
+            196.0,
+            0.0,
+            0.0,
+            205.3333282470703,
+            0.0,
+            0.0
+          ],
+          [
+            214.6666717529297,
+            1.0,
+            0.0,
+            224.0,
+            1.0,
+            0.0,
+            232.6666717529297,
+            1.0,
+            0.0
+          ],
+          [
+            241.3333282470703,
+            0.0,
+            0.0,
+            250.0,
+            0.0,
+            0.0,
+            258.6666564941406,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 224\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "1f26ba0e90fa67159f741e19bd6ffbd96fa29045be00a70aa709ff763c527d22",
+        "actual_control_samples": [
+          [
+            215.3333282470703,
+            0.0,
+            0.0,
+            224.0,
+            0.0,
+            0.0,
+            232.6666717529297,
+            0.0,
+            0.0
+          ],
+          [
+            241.3333282470703,
+            1.0,
+            0.0,
+            250.0,
+            1.0,
+            0.0,
+            260.0,
+            1.0,
+            0.0
+          ],
+          [
+            270.0,
+            0.0,
+            0.0,
+            280.0,
+            0.0,
+            0.0,
+            290.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 250\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "de577735d9f76701dd288a3aa59ca7688acc2b491efe6614e1823691653e2499",
+        "actual_control_samples": [
+          [
+            240.0,
+            0.0,
+            0.0,
+            250.0,
+            0.0,
+            0.0,
+            260.0,
+            0.0,
+            0.0
+          ],
+          [
+            270.0,
+            1.0,
+            0.0,
+            280.0,
+            1.0,
+            0.0,
+            290.6666564941406,
+            1.0,
+            0.0
+          ],
+          [
+            301.3333435058594,
+            0.0,
+            0.0,
+            312.0,
+            0.0,
+            0.0,
+            322.6666564941406,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 280\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "c289af7536f167ef67e0917d6c5f7b7ce8a84a75195f1b966d555fbddf222812",
+        "actual_control_samples": [
+          [
+            269.3333435058594,
+            0.0,
+            0.0,
+            280.0,
+            0.0,
+            0.0,
+            290.6666564941406,
+            0.0,
+            0.0
+          ],
+          [
+            301.3333435058594,
+            1.0,
+            0.0,
+            312.0,
+            1.0,
+            0.0,
+            321.3333435058594,
+            1.0,
+            0.0
+          ],
+          [
+            330.6666564941406,
+            0.0,
+            0.0,
+            340.0,
+            0.0,
+            0.0,
+            349.3333435058594,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 312\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "f26760a326a655144ab8a4931894bf8350a53bf0b6d3b0e3a6bcaaf21f55483b",
+        "actual_control_samples": [
+          [
+            302.6666564941406,
+            0.0,
+            0.0,
+            312.0,
+            0.0,
+            0.0,
+            321.3333435058594,
+            0.0,
+            0.0
+          ],
+          [
+            330.6666564941406,
+            1.0,
+            0.0,
+            340.0,
+            1.0,
+            0.0,
+            348.6666564941406,
+            1.0,
+            0.0
+          ],
+          [
+            357.3333435058594,
+            0.0,
+            0.0,
+            366.0,
+            0.0,
+            0.0,
+            374.6666564941406,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 340\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "976399cd72ae95fbdd2bed114eb98530b635ce0b8df14286fca213d065781b7f",
+        "actual_control_samples": [
+          [
+            331.3333435058594,
+            0.0,
+            0.0,
+            340.0,
+            0.0,
+            0.0,
+            348.6666564941406,
+            0.0,
+            0.0
+          ],
+          [
+            357.3333435058594,
+            1.0,
+            0.0,
+            366.0,
+            1.0,
+            0.0,
+            384.0,
+            1.0,
+            0.0
+          ],
+          [
+            402.0,
+            0.0,
+            0.0,
+            420.0,
+            0.0,
+            0.0,
+            438.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 366\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "0fe0d97deaecf6755702490db41d356aa73ab384f17bbadeda53ab727c6549f9",
+        "actual_control_samples": [
+          [
+            348.0,
+            0.0,
+            0.0,
+            366.0,
+            0.0,
+            0.0,
+            384.0,
+            0.0,
+            0.0
+          ],
+          [
+            402.0,
+            1.0,
+            0.0,
+            420.0,
+            1.0,
+            0.0,
+            440.0,
+            1.0,
+            0.0
+          ],
+          [
+            460.0,
+            0.0,
+            0.0,
+            480.0,
+            0.0,
+            0.0,
+            500.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 420\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "237922e829a76fc8163feb662c2340f193d4d88d0dc4261db21c6d4d8a35b013",
+        "actual_control_samples": [
+          [
+            400.0,
+            0.0,
+            0.0,
+            420.0,
+            0.0,
+            0.0,
+            440.0,
+            0.0,
+            0.0
+          ],
+          [
+            460.0,
+            1.0,
+            0.0,
+            480.0,
+            1.0,
+            0.0,
+            490.0,
+            1.0,
+            0.0
+          ],
+          [
+            500.0,
+            0.0,
+            0.0,
+            510.0,
+            0.0,
+            0.0,
+            520.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 480\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "5be7628d1f20dcbad49ecb55ba0118726f9047ff75c5f60be88f40b51585f19a",
+        "actual_control_samples": [
+          [
+            470.0,
+            0.0,
+            0.0,
+            480.0,
+            0.0,
+            0.0,
+            490.0,
+            0.0,
+            0.0
+          ],
+          [
+            500.0,
+            1.0,
+            0.0,
+            510.0,
+            1.0,
+            0.0,
+            516.6666870117188,
+            1.0,
+            0.0
+          ],
+          [
+            523.3333129882812,
+            0.0,
+            0.0,
+            530.0,
+            0.0,
+            0.0,
+            536.6666870117188,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 510\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "3ad471e742ed4f4ded09d83b7a0b23da9c20689d22efa72da862792139ab4e04",
+        "actual_control_samples": [
+          [
+            503.3333435058594,
+            0.0,
+            0.0,
+            510.0,
+            0.0,
+            0.0,
+            516.6666870117188,
+            0.0,
+            0.0
+          ],
+          [
+            523.3333129882812,
+            1.0,
+            0.0,
+            530.0,
+            1.0,
+            0.0,
+            536.6666870117188,
+            1.0,
+            0.0
+          ],
+          [
+            543.3333129882812,
+            0.0,
+            0.0,
+            550.0,
+            0.0,
+            0.0,
+            556.6666870117188,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 530\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "92d08bb860b45e9e84299f6c6bed90e321fdcfdfc3908a8845a8d02846689583",
+        "actual_control_samples": [
+          [
+            523.3333129882812,
+            0.0,
+            0.0,
+            530.0,
+            0.0,
+            0.0,
+            536.6666870117188,
+            0.0,
+            0.0
+          ],
+          [
+            543.3333129882812,
+            1.0,
+            0.0,
+            550.0,
+            1.0,
+            0.0,
+            556.0,
+            1.0,
+            0.0
+          ],
+          [
+            562.0,
+            0.0,
+            0.0,
+            568.0,
+            0.0,
+            0.0,
+            574.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 550\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "57b3a04519d461f473a5a0e98f275b483fad0290518b963a5fc63962900fab6c",
+        "actual_control_samples": [
+          [
+            544.0,
+            0.0,
+            0.0,
+            550.0,
+            0.0,
+            0.0,
+            556.0,
+            0.0,
+            0.0
+          ],
+          [
+            562.0,
+            1.0,
+            0.0,
+            568.0,
+            1.0,
+            0.0,
+            574.6666870117188,
+            1.0,
+            0.0
+          ],
+          [
+            581.3333129882812,
+            0.0,
+            0.0,
+            588.0,
+            0.0,
+            0.0,
+            594.6666870117188,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 568\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "940d12f8495ae029c4a57d2c1a30b32bb827d19d0e333890bf1baa7fae97f0fe",
+        "actual_control_samples": [
+          [
+            561.3333129882812,
+            0.0,
+            0.0,
+            568.0,
+            0.0,
+            0.0,
+            574.6666870117188,
+            0.0,
+            0.0
+          ],
+          [
+            581.3333129882812,
+            1.0,
+            0.0,
+            588.0,
+            1.0,
+            0.0,
+            594.3333129882812,
+            1.0,
+            0.0
+          ],
+          [
+            600.6666870117188,
+            0.0,
+            0.0,
+            607.0,
+            0.0,
+            0.0,
+            613.3333129882812,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 588\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "b8844addf410dd45d33f4414e0f3a42c5a37cf5b44299e19060fd6393cad70bc",
+        "actual_control_samples": [
+          [
+            581.6666870117188,
+            0.0,
+            0.0,
+            588.0,
+            0.0,
+            0.0,
+            594.3333129882812,
+            0.0,
+            0.0
+          ],
+          [
+            600.6666870117188,
+            1.0,
+            0.0,
+            607.0,
+            1.0,
+            0.0,
+            612.6666870117188,
+            1.0,
+            0.0
+          ],
+          [
+            618.3333129882812,
+            0.0,
+            0.0,
+            624.0,
+            0.0,
+            0.0,
+            629.6666870117188,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 607\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "bb3f6654a5b689cbf3adfa9a54af05a65705a1019f2d4401e6ba6179d8cbe978",
+        "actual_control_samples": [
+          [
+            601.3333129882812,
+            0.0,
+            0.0,
+            607.0,
+            0.0,
+            0.0,
+            612.6666870117188,
+            0.0,
+            0.0
+          ],
+          [
+            618.3333129882812,
+            1.0,
+            0.0,
+            624.0,
+            1.0,
+            0.0,
+            631.0,
+            1.0,
+            0.0
+          ],
+          [
+            638.0,
+            0.0,
+            0.0,
+            645.0,
+            0.0,
+            0.0,
+            652.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 624\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "f4a573c472704fe28722f02274d45d8ea7479773ece56d3f08acc627107334bf",
+        "actual_control_samples": [
+          [
+            617.0,
+            0.0,
+            0.0,
+            624.0,
+            0.0,
+            0.0,
+            631.0,
+            0.0,
+            0.0
+          ],
+          [
+            638.0,
+            1.0,
+            0.0,
+            645.0,
+            1.0,
+            0.0,
+            656.6666870117188,
+            1.0,
+            0.0
+          ],
+          [
+            668.3333129882812,
+            0.0,
+            0.0,
+            680.0,
+            0.0,
+            0.0,
+            691.6666870117188,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 645\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "e810ba8137f4825f2195090d299d2d9b829714494f7e007efbb4b14ec84c3691",
+        "actual_control_samples": [
+          [
+            633.3333129882812,
+            0.0,
+            0.0,
+            645.0,
+            0.0,
+            0.0,
+            656.6666870117188,
+            0.0,
+            0.0
+          ],
+          [
+            668.3333129882812,
+            1.0,
+            0.0,
+            680.0,
+            1.0,
+            0.0,
+            693.3333129882812,
+            1.0,
+            0.0
+          ],
+          [
+            706.6666870117188,
+            0.0,
+            0.0,
+            720.0,
+            0.0,
+            0.0,
+            733.3333129882812,
+            0.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 680\"].value",
+        "index": 0
+      },
+      {
+        "actual_all_bezier_handle_bytes_sha256": "5e667ed3f0df70b9fd450b8786ebff03e821d477e971aac0c61eb30cca0f3fef",
+        "actual_control_samples": [
+          [
+            666.6666870117188,
+            0.0,
+            0.0,
+            680.0,
+            0.0,
+            0.0,
+            693.3333129882812,
+            0.0,
+            0.0
+          ],
+          [
+            706.6666870117188,
+            1.0,
+            0.0,
+            720.0,
+            1.0,
+            0.0,
+            733.3333129882812,
+            1.0,
+            0.0
+          ]
+        ],
+        "data_path": "key_blocks[\"Authored pose 720\"].value",
+        "index": 0
+      }
+    ],
+    "name": "ACKey.001Action"
+  },
+  "actual_original_leaf_pose_count": 27,
+  "actual_original_leaf_prototype_dims": [
+    564,
+    1559,
+    998,
+    2994
+  ],
+  "actual_original_leaf_scalar_fields": {
+    "finish_mature_blade_weight": {
+      "count": 3306,
+      "max": 0.38999998569488525,
+      "min": 0.0,
+      "sha256": "d7d673fdde0930294859043555a2020409f60c32c63b2f88d1f0ca190addc00d"
+    },
+    "leaf_azimuth": {
+      "count": 3306,
+      "max": 9.609658241271973,
+      "min": -4.262766361236572,
+      "sha256": "ba0b8a868b6b8e5fd97eb644c8715be73c55054451afb21125dde6c1048f8463"
+    },
+    "leaf_early": {
+      "count": 3306,
+      "max": 1.0,
+      "min": 0.0,
+      "sha256": "ce98dd97b909b754ebe5abc406e8ad4f1d493a2ecf2b273618c77fb91b73dbab"
+    },
+    "leaf_open": {
+      "count": 3306,
+      "max": 344.0,
+      "min": 46.0,
+      "sha256": "d68f54a2a1166ca153814d85080c8d67a74cc309557f54548d00712db9644c93"
+    },
+    "leaf_phase": {
+      "count": 3306,
+      "max": 0.9997434020042419,
+      "min": 0.0,
+      "sha256": "2670e5e1a7bd06cebc81d0bad3fb50e7d12d3a31f4c2727564c6ecf628589bdd"
+    },
+    "leaf_release": {
+      "count": 3306,
+      "max": 596.0,
+      "min": 540.0,
+      "sha256": "02bd05c5fc73e4a0389bab4cc77b3fbd1e79cf0a47a7a458ba96ebdb8a2efa0f"
+    },
+    "leaf_size": {
+      "count": 3306,
+      "max": 0.1509999930858612,
+      "min": 0.09004999697208405,
+      "sha256": "f3c3de56b31aa8553304a0c51078f6ed1e0d55d3a61ee643360b7ca71a5191d3"
+    }
+  },
+  "actual_previous_original_fall_never_reused_as_new_mounted_positions": true,
+  "actual_separate_wing_flight_plans": 398,
+  "actual_true_paired_samara_count": 199,
+  "actual_true_species_sized_flower_count": 584,
+  "actual_two_early_only_leaf_mounts": 2,
+  "local_source_files": [
+    {
+      "bytes": 1071144,
+      "name": "adult-leaf-poses.f32",
+      "sha256": "804b8ab68cae85468725bcebb4d138fb26877bd2556cd6fe250150dce9d66f65"
+    },
+    {
+      "bytes": 3387756,
+      "name": "adult-organ-prototypes.json",
+      "sha256": "3ffef7c50952f3f6d4899401bfcb130bf172491d4ebc5eb0a4296d9e4d173c6c"
+    },
+    {
+      "bytes": 492980,
+      "name": "adult-real-source-sites.json",
+      "sha256": "b0c1edaf4ef57e063c6817ee086b6093b8ea81c0c99b0b9e3b5796d00b61b1a8"
+    }
+  ],
+  "original_V11_author_sha256": "2b30c23e417a2071992e873be0720af569b0f9190e6bed851aaefa9717092c8c",
+  "original_V11_master_sha256": "e80fac8c82ca68e5a26c05452dd0ce3ab4ff1e6881b419b1c66c23a8264deb54",
+  "original_V11_stock_sha256": "b8cbaca95a32075f175aeda15a3da69cf49b31cd80e9d9ed91801a64f84c6f20",
+  "scope": "V12 source-only authentic separate adult-year leaf return and reproductive/vegetative anatomy, preserving V11 exact. No native author, evaluator, render, final realism or app acceptance.",
+  "source_D9_like_native_support_sampling_required": true,
+  "source_biological_evidence": [
+    {
+      "application": "Opposite conical small purplish winter buds, five scale pairs; small half-pendulous 10\u201320-flowered clusters, flowers with leaves; five modest pale petals and red sepals, 8 stamens, paired small wings obtuse.",
+      "authority": "Flora of China, Acer palmatum",
+      "url": "https://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200013064"
+    },
+    {
+      "application": "Semi-pendent terminal inflorescences, pedicel3\u20136mm, sepals~3mm, 8 stamens, nutlet~4mm and wing member up to1.5cm; genuine species size rather than exaggerated bloom.",
+      "authority": "Royal Botanic Gardens Victoria, VicFlora",
+      "url": "https://vicflora.rbg.vic.gov.au/flora/taxon/283b2e3a-db31-4db1-a845-d732610df06e"
+    }
+  ],
+  "source_original_leaf_and_camera_digest": "39cd8504e5523a629972ba21eed8f2e5938ed8f0545bbb77225187f094dee722"
+}

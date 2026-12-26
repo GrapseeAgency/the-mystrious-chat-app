@@ -1,0 +1,28 @@
+{
+  "scope": "Actual exact source distal wood candidate focal mature flowering/late-rest pose contacts from all stock-verified native woody arrays and actual organ material stations. No source write, native author, full all-age contact or complete donor-blade proof. Any new possible triangle contact is held, not treated as solved.",
+  "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+  "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+  "actual_source_candidate_plan_sha256": "7d5cbcee7205911fe82daa5a6521be316fc98ec02655eab1444cf8be4340ece6",
+  "exact_native_topology_sha256": "7114b3ff5f75fc2ac8e777d45c41264d2b7d64fbc5a2a96cc7e29ce9167e53c7",
+  "actual_focal_source_pose_rows": [
+    {
+      "frame": 474,
+      "actual_source_old_new_wood_axis_count": 802,
+      "actual_changed_terminal_axes": 60,
+      "actual_dual_fan_changed_region_axis_pair_checks": 216,
+      "actual_touched_possible_existing_or_new_triangle_pairs": 0,
+      "actual_other_source_organ_station_checks": 372
+    },
+    {
+      "frame": 738,
+      "actual_source_old_new_wood_axis_count": 802,
+      "actual_changed_terminal_axes": 60,
+      "actual_dual_fan_changed_region_axis_pair_checks": 216,
+      "actual_touched_possible_existing_or_new_triangle_pairs": 0,
+      "actual_other_source_organ_station_checks": 367
+    }
+  ],
+  "actual_failure_rows": [],
+  "actual_failure_count": 0,
+  "actual_focal_contacts_passed": true
+}

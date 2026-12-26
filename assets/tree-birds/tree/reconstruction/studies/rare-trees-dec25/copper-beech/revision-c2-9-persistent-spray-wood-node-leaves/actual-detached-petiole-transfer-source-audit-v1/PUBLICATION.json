@@ -1,0 +1,17 @@
+{
+  "files": {
+    "ACTUAL-DETACHED-PETIOLE-TRANSFER-SOURCE-AUDIT.json": {
+      "bytes": 10603,
+      "sha256": "650bb79b2296b2bce1c28a5ab414a2ebe74bc522bd62615f419f24328d6f67bb"
+    },
+    "audit_actual_detached_petioles.py": {
+      "bytes": 9396,
+      "sha256": "3a2fb8fb2b40c5935463bf87fcf9c90e15db726f220ac65ac78054451e4f0f09"
+    }
+  },
+  "kind": "Actual stored detached vs actual attached physical leaf identity/mask defect source; no native launch",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/actual-detached-petiole-transfer-source-audit-v1/",
+  "totalBytes": 19999,
+  "totalFiles": 2
+}

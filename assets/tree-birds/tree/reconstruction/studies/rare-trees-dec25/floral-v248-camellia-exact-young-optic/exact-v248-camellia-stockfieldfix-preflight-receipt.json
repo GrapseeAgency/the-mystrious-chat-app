@@ -1,0 +1,21 @@
+{
+  "scope": "Successful read-only exact actual prior/local native source provenance preflight of separate corrected guard; no Blender, render or native job was launched. All original native resource and optical guards unchanged.",
+  "species": "camellia-japonica",
+  "corrected_source_sha256": "396daf2945feae4ab37073690b8872e77fb32b76c2f509957b783b98f7e2137a",
+  "prior_failed_source_sha256": "5a9454503bb62af9e95e46242b7780678fda4ffab595b8aec8c594abec8e441c",
+  "render_source_sha256": "5b9b79011e082332d4b49dc22d64b409cffb0a1426df0f147195d47e4dc48b6c",
+  "prior_source_sha256": "39c27e4a53e2aa0879774c47078cc479b0ef89c277501bd84560a12cb663bccb",
+  "prior_stock_receipt_sha256": "d9604607b4fe861531dc47be9b57b23d380c455b67f85f471f49c0820d606f23",
+  "prior_stock_guard_receipt_sha256": "a4d335ea0833b5331fa7ef293fcb3c514ffe069c19ab5c754dc4e2503bc307eb",
+  "actual_current_source_sha256": "41e311496bd821c4c3242a96f7fdef67cf10d58d40f708b47c80360544dc0128",
+  "actual_current_stock_sha256": "0a5f8b8918eb4de4fc619838e05c45f25d545ceefc44eeac672ca395150f7981",
+  "current_stock_guard_sha256": "33d597af897cfe49f77c5facc2f13f48fb17db5dd96e50df6b2c9cf08b49747f",
+  "independent_actual_custody_raw_proof": {
+    "local_independent_raw_byte_equality_outside_exact_ui_value": true,
+    "raw_bytes": 127481537,
+    "cleared_value_bytes": 106,
+    "original_raw_sha256": "e8c4dca36451ef30cb258bbe5b7665da6d3d3a7ff2067283728f1eae8fc6f977",
+    "neutral_raw_sha256": "368d9f357c4f879ab3ee0e201e500427cde183924904561341bea6408114e915",
+    "remote_readback_verified": false
+  }
+}

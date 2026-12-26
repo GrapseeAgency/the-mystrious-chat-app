@@ -1,0 +1,61 @@
+{
+  "actual_R6_geometry_proof_sha256": "e4c61e628612640ee8da23e8e0785d324d982a5110b4fd78fb80b1df8802584c",
+  "actual_previous_R5_native_master": "625a90e9f5204d446470f1beeaa9828cdb56123c033b730a6e5c0e1d67b46cdd",
+  "actual_previous_R5_optical_receipt": "4be96835621a7926f8071260c5825ec4962aa600967db25d644900eccc417c6e",
+  "actual_prior_same_camera": {
+    "lens_mm": 40.0,
+    "location": [
+      3.144078493118286,
+      -1.1564041376113892,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1698741912841797,
+      -2.2422696588364488e-08,
+      1.2183494567871094
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "before_saved_r5": {
+    "actual_visible_root_source_counts": {
+      "1": 24,
+      "2": 32,
+      "3": 32,
+      "4": 23,
+      "5": 37,
+      "6": 26,
+      "7": 35
+    },
+    "inside_fraction": 1.0,
+    "original_same_crop_margins_pixels": [
+      197.90090139881352,
+      128.9054546842399,
+      215.92291783070903,
+      104.63589690570006
+    ],
+    "sampled_native_source_points": 331
+  },
+  "candidate_r6_exact_adult_key_sha256": "f900fdd2b5e389d5ab3628a8c288e98210af15e6a62c1243aae1c93c7293a539",
+  "candidate_saved_r6": {
+    "actual_visible_root_source_counts": {
+      "1": 27,
+      "2": 36,
+      "3": 40,
+      "4": 25,
+      "5": 39,
+      "6": 41,
+      "7": 35
+    },
+    "inside_fraction": 1.0,
+    "original_same_crop_margins_pixels": [
+      197.68202325773692,
+      129.79293237208893,
+      215.50938316900601,
+      104.60606855238018
+    ],
+    "sampled_native_source_points": 365
+  },
+  "schema": "anuxeve.rare-tree.r6-saved-source-same-root-lens-crop-projection.v1",
+  "scope": "Actual exact prior native source and R6 source-proved candidate body at prior genuine physical lens. Native evaluated wind/image not claimed.",
+  "species": "sweetgum"
+}

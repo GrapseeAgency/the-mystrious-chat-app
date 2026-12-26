@@ -1,0 +1,38 @@
+{
+  "ginkgo": {
+    "actual_master_filename": "Autumn-Gold-Ginkgo-Living-Crests-and-Fissures-v5.2r6.blend",
+    "actual_saved_scene_id": {
+      "actual_name": "Autumn Gold Ginkgo | Living Crests and Fissures V5.2r6",
+      "actual_name_bytes": 54,
+      "decoded_field_offset": 230968,
+      "exact_null_terminated": true,
+      "field_sha256": "e27f43a6f2b97b8c78b15f960ec5f664f115d4ddc70254aa85ddd47f117033f9",
+      "sdna_type": "Scene.ID.name[66]"
+    },
+    "decoded_native_frames": 65,
+    "exact_author_receipt_sha256": "2f03d425b7347a5bc8ae9f8f984d6b6513d590a71d1c26179ca17b7723919131",
+    "master_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+    "requested_scene_title": "Autumn Gold Ginkgo | Living Crests and Fissures V5.2r6",
+    "requested_title_bytes": 54,
+    "scope": "Direct exact native Scene and actual author source, no Blender or geometry claim. Actual new requested short native Scene name stored exactly without truncation.",
+    "species": "ginkgo"
+  },
+  "sweetgum": {
+    "actual_master_filename": "American-Sweetgum-Living-Crests-and-Fissures-v4.1r6.blend",
+    "actual_saved_scene_id": {
+      "actual_name": "American Sweetgum | Living Crests and Fissures V4.1r6",
+      "actual_name_bytes": 53,
+      "decoded_field_offset": 230968,
+      "exact_null_terminated": true,
+      "field_sha256": "b30bc6f123d1eab9828726592cbf97b3acdc2c7862068c20cf1df1b3df3fed5d",
+      "sdna_type": "Scene.ID.name[66]"
+    },
+    "decoded_native_frames": 63,
+    "exact_author_receipt_sha256": "7097433fa80ec06fe4e02fc4f1d5c9813de8db05bb997cf04e455c9f9146dd44",
+    "master_sha256": "52f6203dbdf174651d756acb8946e7a0d5a1878ac6bb0e7e67caa8b243c65064",
+    "requested_scene_title": "American Sweetgum | Living Crests and Fissures V4.1r6",
+    "requested_title_bytes": 53,
+    "scope": "Direct exact native Scene and actual author source, no Blender or geometry claim. Actual new requested short native Scene name stored exactly without truncation.",
+    "species": "sweetgum"
+  }
+}

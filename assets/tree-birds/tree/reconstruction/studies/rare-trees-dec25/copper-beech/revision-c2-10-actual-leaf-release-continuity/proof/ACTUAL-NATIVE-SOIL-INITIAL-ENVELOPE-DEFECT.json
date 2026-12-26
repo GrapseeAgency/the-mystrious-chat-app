@@ -1,0 +1,13 @@
+{
+  "actualFirstTwoCohortsPassedSourcePriorTolerance": true,
+  "actualMeasuredSourceMaximumMinVertexHoverM": 0.0005680498610901757,
+  "actualMeasuredSourceMinimumVertexGradeClearanceM": -0.00035216695671815907,
+  "actualSourceNativeStarted": false,
+  "actualSourceProofExit": 1,
+  "actualThirdCohort": "falling leaf 1",
+  "correction": "No threshold relaxation or geometry substitution. Measure each actual original leaf against true mesh across folded/decay states, use only the required row-specific micrometric contact clearance, independently verify all sample states again and preserve all actual native soil/leaf geometry.",
+  "initialActualMeshContactEnvelopeFixedClearanceM": 0.0001,
+  "kind": "Actual independent source-gate failure before new native work, exact old native terrain mesh",
+  "oldSourceBoundedPenetrationM": 0.00035,
+  "priorAnalyticGradeSourcePilotSHA256": "fc05cb4ace1411b368be7d7f9fe53b0f26dd49b7e4e6f3e169f5bc99d16522ab"
+}

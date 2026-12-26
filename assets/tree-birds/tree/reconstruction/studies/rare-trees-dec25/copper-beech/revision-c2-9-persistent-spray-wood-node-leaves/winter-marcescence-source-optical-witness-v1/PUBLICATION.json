@@ -1,0 +1,21 @@
+{
+  "files": {
+    "ACTUAL-WINTER-MARCESCENCE-LOCALIZATION.json": {
+      "bytes": 31270,
+      "sha256": "0fd6f2dc45ca11b01eae1f4365f96d113dcb24b7812101b54b96b36c32da9290"
+    },
+    "REFERENCE-AND-NATIVE-OPTICAL-CRITERIA.md": {
+      "bytes": 2164,
+      "sha256": "b90dc36c21616cb5d893ece4654605288dad3af4880eb4a7d38cdc33c0592ad1"
+    },
+    "audit_actual_winter_marcescence.py": {
+      "bytes": 5120,
+      "sha256": "49bab148071bfacc27d904f894c1105ba95c46bcad368045d6d4b524d381b527"
+    }
+  },
+  "kind": "Actual stored native source localization and botanical criteria; no native launch",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/winter-marcescence-source-optical-witness-v1/",
+  "totalBytes": 38554,
+  "totalFiles": 3
+}

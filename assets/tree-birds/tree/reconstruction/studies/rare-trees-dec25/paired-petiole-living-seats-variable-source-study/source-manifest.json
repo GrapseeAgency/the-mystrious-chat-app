@@ -1,0 +1,279 @@
+{
+  "actual_parents": {
+    "ginkgo": {
+      "accepted_original_leaf_pose_rows": 5478,
+      "author": {
+        "bytes": 8191,
+        "sha256": "a5ed38417dfcc02cee7b24705b41d5bc4b754b4e19c978a8faf1251eb4ba22bd"
+      },
+      "author_guard": {
+        "bytes": 1609,
+        "sha256": "3fd516a4fd618b14bb0f982ffe2b21694c9b40dcedd64c83105c921beb785717"
+      },
+      "future_edition": "native-v5.2r5p1-living-seated-petioles",
+      "future_name": "Autumn-Gold-Ginkgo-Living-Seated-Petioles-v5.2r5p1.blend",
+      "future_title": "Autumn Gold Ginkgo | Living Seated Petioles V5.2r5p1",
+      "local_proof": "ginkgo-Actual-Petiole-Strict-Local-Centerline-Proof.json",
+      "local_proof_sha256": "b7e180da03e1b745e0d328325f7997a59cbe9529b798fcfd90ea48a6eb4a16ed",
+      "macro_source_plan": "ginkgo-Actual-Physically-Seated-Petiole-Macro-Plan.json",
+      "master": {
+        "bytes": 72115862,
+        "sha256": "543a057960a4078ffee219d9c6519d8b7e45383f19030f349b004380f896c8aa"
+      },
+      "name": "Autumn-Gold-Ginkgo-Rounded-Root-Bodies-v5.2r5.blend",
+      "old_source_proof_sha256": "f8e6dd4c1e1bc5a174e7ea9da2ea577bbaebac71449e9b472e88e2b726dc6109",
+      "original_organ_records": {
+        "bytes": 20109147,
+        "sha256": "3e87e6b607e6df528a61dadc1bdaf30943fde704ddff4dbaabfc993ca8993d41"
+      },
+      "peak": 572,
+      "reopen": {
+        "bytes": 23018,
+        "sha256": "6ab8e1534d87da86c432dc933cb741b4f2699b1aaed53d133b956680401dd13b"
+      },
+      "reopen_guard": {
+        "bytes": 1723,
+        "sha256": "865d50b12d11ad6fb53634e2156eac1467ce24acf1e1818a870b93f91384ec5d"
+      },
+      "stored_title": "Autumn Gold Ginkgo | Rounded Root Bodies and Living Fissures V5",
+      "welded_sockets": 19091,
+      "whole_proof": "ginkgo-Final-Actual-Petiole-Whole-Wood-Source-Gate.json",
+      "whole_proof_sha256": "4cf63c2d482afd2f427ae6cee0ae8116f629d748fae4d8c3b089efcb976a8435",
+      "wood_faces": 572794,
+      "wood_vertices": 529964
+    },
+    "sweetgum": {
+      "accepted_original_leaf_pose_rows": 21387,
+      "author": {
+        "bytes": 8038,
+        "sha256": "696f525d61f66b6a6cb2c9baa41b3600b552493e19cc6be62251b0ccb9c224cf"
+      },
+      "author_guard": {
+        "bytes": 1609,
+        "sha256": "ded22fd7b75f9ad83230a2b66d58a52c89a6eca97f22e17725b1fb009a306ddc"
+      },
+      "future_edition": "native-v4.1r5p1-living-seated-petioles",
+      "future_name": "American-Sweetgum-Living-Seated-Petioles-v4.1r5p1.blend",
+      "future_title": "American Sweetgum | Living Seated Petioles V4.1r5p1",
+      "local_proof": "sweetgum-Actual-Petiole-Strict-Local-Centerline-Proof.json",
+      "local_proof_sha256": "833d3e38b3e18933028038e181a3cde8289080f705671dc832acd3c8495c3b67",
+      "macro_source_plan": "sweetgum-Actual-Physically-Seated-Petiole-Macro-Plan.json",
+      "master": {
+        "bytes": 47818500,
+        "sha256": "625a90e9f5204d446470f1beeaa9828cdb56123c033b730a6e5c0e1d67b46cdd"
+      },
+      "name": "American-Sweetgum-Rounded-Root-Bodies-v4.1r5.blend",
+      "old_source_proof_sha256": "31a3d104c512862d3a5398eec1b8059736b3e3985903ebdb72a2d791907b92ca",
+      "original_organ_records": {
+        "bytes": 11813822,
+        "sha256": "60d923a1f78842a9836c2ac5b2e674d5fbfa324860c72443c0e8183d158bbd0d"
+      },
+      "peak": 566,
+      "reopen": {
+        "bytes": 28726,
+        "sha256": "89975edb0235bc876e11646a2492457de9e36e97e4160b24c1ff98193766ee8e"
+      },
+      "reopen_guard": {
+        "bytes": 1724,
+        "sha256": "b1401ade741a8e6aa4758817778a478b31c684339be3c3df80aa4284923b85d7"
+      },
+      "stored_title": "American Sweetgum | Rounded Root Bodies and Living Fissures V4.",
+      "welded_sockets": 5864,
+      "whole_proof": "sweetgum-Final-Actual-Petiole-Whole-Wood-Source-Gate.json",
+      "whole_proof_sha256": "326d0c2b4c671b99664a112fab55fdbf68d672822f1f2655297640ae663d7a47",
+      "wood_faces": 308379,
+      "wood_vertices": 290447
+    }
+  },
+  "exact_prior_source_closures": {
+    "asymmetric_roots": {
+      "bytes": 4266,
+      "sha256": "f2fd9a8decbb491c838cbadcd6b500d5cf923c86ffa1100c653583a7994ea1e8"
+    },
+    "ginkgo_original_v51": {
+      "bytes": 3301,
+      "sha256": "ffe48e8464b57645251ad246c9a33cc7aa6c69b4d747c2e0c2e42da0c32aa71d"
+    },
+    "guard_runtime": {
+      "bytes": 21833,
+      "sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40"
+    },
+    "primary_c1_stock_source": {
+      "bytes": 6450,
+      "sha256": "2747abfe15b74198e332269e3be1d43539de642af438f8eee189ae0df2f5bda0"
+    },
+    "root_garden_r3": {
+      "bytes": 7297,
+      "sha256": "ebb872f8338d42bf8556d08e63968b38d136fe6859ea8059939fe3c017721e8e"
+    },
+    "root_r4": {
+      "bytes": 7891,
+      "sha256": "a895b94165e82a22a53639844a392d14ae746642068184ced065cf7b4616e1b1"
+    },
+    "root_r5": {
+      "bytes": 12090,
+      "sha256": "78a30579702b1cfab14cb0d644932ec25f7814949229d637bf80aff6148813bf"
+    },
+    "root_r5_actual_review": {
+      "bytes": 2972,
+      "sha256": "07aba94a3919b33c8b486d1efecd19baed321f8fe624bf625901a5050745dce1"
+    },
+    "sweetgum_original_v4": {
+      "bytes": 3051,
+      "sha256": "c0b080f1e27f3cd13c918ee83d364c0c0ef6d1ff0257d2155270210d615f3555"
+    }
+  },
+  "exact_stock_runtime_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "files": {
+    "actual_petiole_lifetime_frame_source.py": {
+      "bytes": 10458,
+      "sha256": "359006015d26b43bde6f7517e66879ecca62fa7c5e0f0befa9b4ecd821b2dcc4"
+    },
+    "actual_petiole_same_lens_macro_source_plan.py": {
+      "bytes": 5675,
+      "sha256": "9a51c44282696a4c4223456b2635b36b13825675a9bc066d6b15bf07fc944ee9"
+    },
+    "actual_petiole_strict_local_centerline.py": {
+      "bytes": 8032,
+      "sha256": "15b65e84d881648533cbc29c503717e4eba991374dcc11cc709dd805dd73de67"
+    },
+    "actual_petiole_whole_original_wood_foreign_source_gate.py": {
+      "bytes": 6385,
+      "sha256": "686a6319cfe1a990efa0c3ef209687d84e62156b2b3a1e2c8707bba39c98b9e4"
+    },
+    "ginkgo-Actual-Petiole-Lifetime-Candidate-Direction.json": {
+      "bytes": 3477,
+      "sha256": "ca70c14198975fdd90f4a45586b1b8c569d9da6f5aee25ace480c64df7d0b3f7"
+    },
+    "ginkgo-Actual-Petiole-Strict-Local-Centerline-Proof.json": {
+      "bytes": 13484,
+      "sha256": "b7e180da03e1b745e0d328325f7997a59cbe9529b798fcfd90ea48a6eb4a16ed"
+    },
+    "ginkgo-Actual-Physically-Seated-Petiole-Macro-Plan.json": {
+      "bytes": 2042,
+      "sha256": "f5dc2d8c060ca4bb80a6b7fa99f97a8caa61747786d7dea446aa65b58ac2ab44"
+    },
+    "ginkgo-Final-Actual-Petiole-Whole-Wood-Source-Gate.json": {
+      "bytes": 4934,
+      "sha256": "4cf63c2d482afd2f427ae6cee0ae8116f629d748fae4d8c3b089efcb976a8435"
+    },
+    "ginkgo-Final-Native-Cohort-0-Living-Seated-Rest-Angles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "ginkgo-Final-Native-Cohort-1-Living-Seated-Rest-Angles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "ginkgo-Final-Native-Cohort-2-Living-Seated-Rest-Angles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "ginkgo-Final-Native-Cohort-3-Living-Seated-Rest-Angles.json": {
+      "bytes": 913614,
+      "sha256": "e48a7962008f44227a00179360e347eb8830965e875f6379d2f2aeb3e5bc7511"
+    },
+    "ginkgo-Native-Cohort-0-Physically-Seated-Rest-Angles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "ginkgo-Native-Cohort-1-Physically-Seated-Rest-Angles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "ginkgo-Native-Cohort-2-Physically-Seated-Rest-Angles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "ginkgo-Native-Cohort-3-Physically-Seated-Rest-Angles.json": {
+      "bytes": 990415,
+      "sha256": "2162467d6f2f34f0fc2dcfc676fb79d0bad4604f334d0827177dfd44374143e4"
+    },
+    "ginkgo-candidate-native-leaf-cohort-0-rest-angle-records.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "ginkgo-candidate-native-leaf-cohort-1-rest-angle-records.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "ginkgo-candidate-native-leaf-cohort-2-rest-angle-records.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "ginkgo-candidate-native-leaf-cohort-3-rest-angle-records.json": {
+      "bytes": 991083,
+      "sha256": "220876111c0bb983d537676ff1adc44f57f2871d700c133eb5f6f9c508deb9cd"
+    },
+    "native_physically_seated_petiole_author_reopen.py": {
+      "bytes": 14677,
+      "sha256": "9cbbe4d4c82689f3c6e44b4571f253862eeeba25350e2163e23e5436db2cc031"
+    },
+    "sweetgum-Actual-Petiole-Lifetime-Candidate-Direction.json": {
+      "bytes": 3483,
+      "sha256": "4b1d23cfa2b72481f208444a12287b9ac72dff42e0c7a3675b84569b80f03efe"
+    },
+    "sweetgum-Actual-Petiole-Strict-Local-Centerline-Proof.json": {
+      "bytes": 13618,
+      "sha256": "833d3e38b3e18933028038e181a3cde8289080f705671dc832acd3c8495c3b67"
+    },
+    "sweetgum-Actual-Physically-Seated-Petiole-Macro-Plan.json": {
+      "bytes": 2020,
+      "sha256": "35c40d228d34ea7c6fee3efe4246ff556ddbba9dc635c60f2dce1ba0daf04745"
+    },
+    "sweetgum-Final-Actual-Petiole-Whole-Wood-Source-Gate.json": {
+      "bytes": 4987,
+      "sha256": "326d0c2b4c671b99664a112fab55fdbf68d672822f1f2655297640ae663d7a47"
+    },
+    "sweetgum-Final-Native-Cohort-0-Living-Seated-Rest-Angles.json": {
+      "bytes": 940586,
+      "sha256": "070dc8613d189ec58d12a111c90a5419647059f41077784bec8c50d05cf5002c"
+    },
+    "sweetgum-Final-Native-Cohort-1-Living-Seated-Rest-Angles.json": {
+      "bytes": 938478,
+      "sha256": "96f6814850f1bb5684688886f420a33fafca3e33806b48a1497986a8ad3349fc"
+    },
+    "sweetgum-Final-Native-Cohort-2-Living-Seated-Rest-Angles.json": {
+      "bytes": 952104,
+      "sha256": "e8aae25fe28d5b931e97121997350c74fa37287c07ec6034a52f9f3ba70dc55f"
+    },
+    "sweetgum-Final-Native-Cohort-3-Living-Seated-Rest-Angles.json": {
+      "bytes": 737582,
+      "sha256": "4752459e2d99bf748955e137455102d79247dc3ac5eb700c7f782d8cf8b68c39"
+    },
+    "sweetgum-Native-Cohort-0-Physically-Seated-Rest-Angles.json": {
+      "bytes": 982374,
+      "sha256": "eae66c0e40609079acc0af5afd7ccfd3ad3a503660b7682ca3fb528dd5486168"
+    },
+    "sweetgum-Native-Cohort-1-Physically-Seated-Rest-Angles.json": {
+      "bytes": 988385,
+      "sha256": "c37e95c3e9d789583f0270368c8f4b0793eb1c359ea6b8bb5bbbf4b98a105ea8"
+    },
+    "sweetgum-Native-Cohort-2-Physically-Seated-Rest-Angles.json": {
+      "bytes": 997016,
+      "sha256": "ba911611df1332afc276fe14fbb4c08efdb9780626e11bcec9c01149542eb773"
+    },
+    "sweetgum-Native-Cohort-3-Physically-Seated-Rest-Angles.json": {
+      "bytes": 777645,
+      "sha256": "72529410b3468b2fdfa992855cd34d00a85e1f9b1397cbb5e23da6dcfeb801aa"
+    },
+    "sweetgum-candidate-native-leaf-cohort-0-rest-angle-records.json": {
+      "bytes": 986549,
+      "sha256": "1c10e7c410fafd096d932f7d9950982deae71cf89fc5c31fa158b81750fafe25"
+    },
+    "sweetgum-candidate-native-leaf-cohort-1-rest-angle-records.json": {
+      "bytes": 991902,
+      "sha256": "72b3621628373b00d92d53ee03766458646c408403cedad5b3d0099e689d61f0"
+    },
+    "sweetgum-candidate-native-leaf-cohort-2-rest-angle-records.json": {
+      "bytes": 999701,
+      "sha256": "fca140aa6dd40f208e3cc56cf136177bc8961bdd61a82903de7fae17a8045731"
+    },
+    "sweetgum-candidate-native-leaf-cohort-3-rest-angle-records.json": {
+      "bytes": 781144,
+      "sha256": "8f92dcbb0b8c7541af536134476d84bb5b2469a9720d0ebab59aba3667bf92aa"
+    }
+  },
+  "schema": "anuxeve.rare-tree.paired-actual-original-living-petiole-source-closure.v1",
+  "scope": "Separate additive original R5 native source selected leaves; real native existing host/IDs and donor sizes preserved, new physical rest angle after exact native old key, local strict all source key/midpoint & sampled mature wind plus conservative whole-original woody face sampled cross gate. No actual fresh native author/render or production claim. Individual readable candidate records grouped by the actual native donor actor, not opaque binary slices."
+}
