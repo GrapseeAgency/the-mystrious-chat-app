@@ -1,0 +1,74 @@
+{
+  "scope": "Actual source-coordinate rounding on five original root lateral candidates, both upstream cases, based on exact GitHub source. Existing 143 parent vertices remain unknown and untouched; all 56 archived appended positions/old collar, same dates and switch retained. Native full-root/terrain/other-organ proof and art held. Additive, not binary reconstruction.",
+  "source_commit": "feec6fed69040ee585a6f072eb1e638821e55fb1",
+  "source_members": [
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/recovered_exact_lateral_curved_sections_v1.py",
+      "bytes": 8289,
+      "sha256": "989cbfc9b17faa6f0e1c3a557030a4c2f361c292fa0061de6ca8ac43c33e4bb2"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/verify_recovered_curved_sections_stock_v1.py",
+      "bytes": 3663,
+      "sha256": "a7ee4cb24d1a3b045aee9f7d7fc3ac7f0e09ba827371cc59b033aeaa81947a0c"
+    },
+    {
+      "path": "structural-realism/actual-recovered-lateral-roundness-source-study/ACTUAL-STORED-KEY-ROUNDNESS-RECEIPT-v1.json",
+      "bytes": 26442,
+      "sha256": "eaf35c0cdfb73e8e5006352a50daa0674516f3b34f010f8579752bfd49fb9634"
+    }
+  ],
+  "exact_input_members": [
+    {
+      "path": "structural-realism/actual-welded-lateral-root-emergence-source-study/jac-focal-root-lateral-editable-native-key-source-attempt1/root-01-original-focal-native-source-keys.json",
+      "sha256": "c58680f5228ade9e017226260fe51ba16697a2bc75d85de7841968f81247d3f6"
+    },
+    {
+      "path": "structural-realism/actual-welded-lateral-root-emergence-source-study/jac-focal-root-lateral-editable-native-key-source-attempt1/root-01-separate_crest_and_cap_source-focal-native-source-keys.json",
+      "sha256": "dcff01b8a1c3f716c5799bcf56c41de760956f52467df519e9ac25d4f00c64ed"
+    },
+    {
+      "path": "structural-realism/actual-welded-lateral-root-emergence-source-study/jac-focal-root-lateral-editable-native-key-source-attempt1/root-02-original-focal-native-source-keys.json",
+      "sha256": "0f86312a3cc1a678ac69cf06ee8d4d66ec3121c5bef5e8880865f30ec1c6e018"
+    },
+    {
+      "path": "structural-realism/actual-welded-lateral-root-emergence-source-study/jac-focal-root-lateral-editable-native-key-source-attempt1/root-02-separate_crest_and_cap_source-focal-native-source-keys.json",
+      "sha256": "979d2b8865f112a0a78c0201bbbc0f9efcc016aab61dc2d4550eae495100a5cc"
+    },
+    {
+      "path": "structural-realism/actual-welded-lateral-root-emergence-source-study/jac-focal-root-lateral-editable-native-key-source-attempt1/root-05-original-focal-native-source-keys.json",
+      "sha256": "ce8a1f3591e1e8aec8030956e011a1b9bd34d030fdcf787a5a61a84d06df0b55"
+    },
+    {
+      "path": "structural-realism/actual-welded-lateral-root-emergence-source-study/jac-focal-root-lateral-editable-native-key-source-attempt1/root-05-separate_crest_and_cap_source-focal-native-source-keys.json",
+      "sha256": "36b7c9e5090ee346f4206d2f354bba99138ddd4115aaa5d0e6696694563f9e33"
+    },
+    {
+      "path": "structural-realism/actual-welded-lateral-root-emergence-source-study/jac-focal-root-lateral-editable-native-key-source-attempt1/root-06-original-focal-native-source-keys.json",
+      "sha256": "21a503a3158276bda9732e3ea30a70b2bc6e187fae771ac1d41e1f8de51981f8"
+    },
+    {
+      "path": "structural-realism/actual-welded-lateral-root-emergence-source-study/jac-focal-root-lateral-editable-native-key-source-attempt1/root-06-separate_crest_and_cap_source-focal-native-source-keys.json",
+      "sha256": "0326004fef21e49d431222d923529813b40f874d8d035768eb3a7c52467c13c9"
+    },
+    {
+      "path": "structural-realism/actual-welded-lateral-root-emergence-source-study/silk-focal-root-lateral-editable-native-key-source-attempt1/root-03-original-focal-native-source-keys.json",
+      "sha256": "f08c39cdc73175dcdc55160706384c4ee2c9381d7cecbd6c443928f77a077328"
+    },
+    {
+      "path": "structural-realism/actual-welded-lateral-root-emergence-source-study/silk-focal-root-lateral-editable-native-key-source-attempt1/root-03-separate_crest_and_cap_source-focal-native-source-keys.json",
+      "sha256": "b5c0af82b5bc3a2187e663714336b481aea93287413a243fe18036d7b46e7bcf"
+    }
+  ],
+  "verified_mature_p90_range_before_after_degrees": [
+    [
+      46.718580075281466,
+      48.73009796764703
+    ],
+    [
+      25.308181780740245,
+      26.069165084699883
+    ]
+  ],
+  "native_author_held": true
+}
