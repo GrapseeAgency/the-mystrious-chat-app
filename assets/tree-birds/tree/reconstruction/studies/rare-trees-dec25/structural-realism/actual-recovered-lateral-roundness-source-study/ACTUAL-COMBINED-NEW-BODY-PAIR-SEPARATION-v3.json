@@ -1,0 +1,127 @@
+{
+  "scope": "True source all new-body pairs continuous convex key interval separation incorporating actual root6 distal correction. Exact old parent/collar axes, organ and native optics held. Silk only one selected actual source lateral, no pair.",
+  "root6_actual_bend_source_sha256": "ebccaa1dd1c8db6e18932efbb6825c77c7cadb7f7dc7b54ee930a9efcf05a7ef",
+  "source_all_new_body_pair_cases_pass": true,
+  "rows": [
+    {
+      "case": "original",
+      "pair": [
+        1,
+        2
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.18222835659980774,
+      "actual_every_interval_strictly_separated": true
+    },
+    {
+      "case": "original",
+      "pair": [
+        1,
+        5
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.556594505906105,
+      "actual_every_interval_strictly_separated": true
+    },
+    {
+      "case": "original",
+      "pair": [
+        1,
+        6
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.40466929599642754,
+      "actual_every_interval_strictly_separated": true
+    },
+    {
+      "case": "original",
+      "pair": [
+        2,
+        5
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.70152947306633,
+      "actual_every_interval_strictly_separated": true
+    },
+    {
+      "case": "original",
+      "pair": [
+        2,
+        6
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.6842092275619507,
+      "actual_every_interval_strictly_separated": true
+    },
+    {
+      "case": "original",
+      "pair": [
+        5,
+        6
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.4433510899543762,
+      "actual_every_interval_strictly_separated": true
+    },
+    {
+      "case": "separate_crest_and_cap_source",
+      "pair": [
+        1,
+        2
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.1705360859632492,
+      "actual_every_interval_strictly_separated": true
+    },
+    {
+      "case": "separate_crest_and_cap_source",
+      "pair": [
+        1,
+        5
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.5513592660427094,
+      "actual_every_interval_strictly_separated": true
+    },
+    {
+      "case": "separate_crest_and_cap_source",
+      "pair": [
+        1,
+        6
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.4043601490557194,
+      "actual_every_interval_strictly_separated": true
+    },
+    {
+      "case": "separate_crest_and_cap_source",
+      "pair": [
+        2,
+        5
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.70152947306633,
+      "actual_every_interval_strictly_separated": true
+    },
+    {
+      "case": "separate_crest_and_cap_source",
+      "pair": [
+        2,
+        6
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.6838484406471252,
+      "actual_every_interval_strictly_separated": true
+    },
+    {
+      "case": "separate_crest_and_cap_source",
+      "pair": [
+        5,
+        6
+      ],
+      "all_continuous_intervals": 43,
+      "exact_minimum_conservative_separating_axis_gap_m": 0.4398147761821747,
+      "actual_every_interval_strictly_separated": true
+    }
+  ]
+}

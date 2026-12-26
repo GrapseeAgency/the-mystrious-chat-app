@@ -1,0 +1,16 @@
+[
+  {
+    "species": "jac",
+    "actual_archived_source_owner_count": 802,
+    "actual_source_pure_owner_block_bytes": 5719,
+    "actual_source_pure_owner_block_sha256": "a0d6251d4203a6eb90fa04ddd689a78ee7fc3086f3f1c1869b50396f9accc3fb",
+    "source_preflight_pass": true
+  },
+  {
+    "species": "silk",
+    "actual_archived_source_owner_count": 576,
+    "actual_source_pure_owner_block_bytes": 5422,
+    "actual_source_pure_owner_block_sha256": "2b21bb722b8fe0a083a9f3420f026803ff44717018aa1f6da5b0c43a8903ce49",
+    "source_preflight_pass": true
+  }
+]

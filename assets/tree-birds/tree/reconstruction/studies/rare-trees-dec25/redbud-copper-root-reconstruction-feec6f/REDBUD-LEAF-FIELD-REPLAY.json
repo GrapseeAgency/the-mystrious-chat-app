@@ -1,0 +1,3068 @@
+{
+  "actualCurrentNativeStockSHA256": "339520e3a21862636b2a3900d6dae5364e05f1ed8b6cdf419caba34bc4a6aff0",
+  "actualDecodedLocalNativeRawBytes": 85026538,
+  "actualDecodedLocalNativeRawSHA256": "327c33f9a0e39716960292734c82d58b949526cffd400d5a43ae6feaed46ac84",
+  "actualFreshNativeLeafGraphPatchAndReopenStillPending": true,
+  "actualFreshNativeSHA256": "7c219d2734a7ee12db892e7da5e504f1c64f3a27c88ec85a4b101119eb6849c7",
+  "actualLocalNumericTables": {
+    "adult leaf 0": {
+      "actualColumns": [
+        {
+          "columnCount": 3,
+          "firstColumn": 0,
+          "name": "Actual detached frozen living Euler",
+          "nativeFloat32BytesSHA256": "6d5f7c0ec6cdc6a3c3b4ea768e66a5e65827a17b797f8f35dfa4ff650523b3be",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 3,
+          "name": "Actual detached frozen living leaf root",
+          "nativeFloat32BytesSHA256": "66864d90b7ea9f63c13dad5dd3472255a4e569aea394199eb359eb039c5f3f4d",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 6,
+          "name": "Actual drift XY and real terrain center",
+          "nativeFloat32BytesSHA256": "803e19f38a7e048ab513ec6db986d98eb3b96f27acffea63ef100c24b600c9e2",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual first soil contact phase end",
+          "nativeFloat32BytesSHA256": "f09c68d93396729808fab57a0b65791765c4bd3cca28c49e0b49e43607104ed6",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual ground leaf profile sample 0",
+          "nativeFloat32BytesSHA256": "70cba97ec9dc94450b5bce21fcf607d84a5ccfa7e63c940abf2b24d6e4e71730",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 11,
+          "name": "Actual ground leaf profile sample 1",
+          "nativeFloat32BytesSHA256": "b8a8482624413af84dc2554f9f6e6c1816a085067a9970bc3d016e9a4a4aaf91",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 12,
+          "name": "Actual ground leaf profile sample 10",
+          "nativeFloat32BytesSHA256": "5f9466583dc23a08f68654ab8d0f8b7bcb55611ffb293d1a6fb31101a2ba0779",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 13,
+          "name": "Actual ground leaf profile sample 11",
+          "nativeFloat32BytesSHA256": "9528059228017009e77cf98b689c773179f442cd0d5953eeff9bf9cd5aa3ea14",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual ground leaf profile sample 12",
+          "nativeFloat32BytesSHA256": "9528059228017009e77cf98b689c773179f442cd0d5953eeff9bf9cd5aa3ea14",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual ground leaf profile sample 13",
+          "nativeFloat32BytesSHA256": "6b2a3b49f7b46d1ed26c8a33cba6df91162e1991bd055ff6d52e630bffb6bffb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual ground leaf profile sample 14",
+          "nativeFloat32BytesSHA256": "41df903b12e6ba1fa50b8fc3e1573be394b47ea830e99cff7f072aed3af30b81",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual ground leaf profile sample 15",
+          "nativeFloat32BytesSHA256": "bbc6ef3a1fb0670ddc3ed3bee61dc39e3901c4faae4460230d770c00218158ae",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual ground leaf profile sample 16",
+          "nativeFloat32BytesSHA256": "8d7256440b632b24b72c571bdb184c7209474cb58cac0a22ecea5e89c0f2ecaf",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual ground leaf profile sample 17",
+          "nativeFloat32BytesSHA256": "2d3dd2426c257a1c51d7fc0434f6e9fb267bf334fd0b0d2c5ee6be8c77e53d88",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual ground leaf profile sample 18",
+          "nativeFloat32BytesSHA256": "143b58716a784ef23d87c0c5f89e5571de2c955094fee5da0800fe6cdb88a08f",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual ground leaf profile sample 19",
+          "nativeFloat32BytesSHA256": "56aa33e2d1b027e44b15f430e3e0e2a13333eb9c715e0260ba2fd031dd311819",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual ground leaf profile sample 2",
+          "nativeFloat32BytesSHA256": "de2b87f8ad9b693252d35f331167052c45911f4b65fa02d4b55723ce4351bcf4",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual ground leaf profile sample 20",
+          "nativeFloat32BytesSHA256": "39e738f7a19d8c56087bc0d6cc6f981c4cd1e68e66895e20163b7fedc84ed4b7",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual ground leaf profile sample 3",
+          "nativeFloat32BytesSHA256": "bc329ddb741cf54a4fb40e2931aabdb4861c2dbe13dcc620aa2534a890672159",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual ground leaf profile sample 4",
+          "nativeFloat32BytesSHA256": "d863052d7bdcca1268f2d585bdbd8be047e940ad7db0f0f84542fae3edb21deb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual ground leaf profile sample 5",
+          "nativeFloat32BytesSHA256": "736c29f6707b38f6ab87cb0a9d3c1ab4d7bb4ecabb57f73b691323861be01487",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual ground leaf profile sample 6",
+          "nativeFloat32BytesSHA256": "8ca361f2ca22525959e019c7bec5a8c68c7586d4800db064ba115d6b0883e70d",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 28,
+          "name": "Actual ground leaf profile sample 7",
+          "nativeFloat32BytesSHA256": "a524f9c83a9f2e6893301b39ade9f4936162491fd2e14c2b36cc2fa117bd33b3",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 29,
+          "name": "Actual ground leaf profile sample 8",
+          "nativeFloat32BytesSHA256": "9b7bf274115d01355e4e64718e5c8760540913244920d75866b9e226334534ea",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 30,
+          "name": "Actual ground leaf profile sample 9",
+          "nativeFloat32BytesSHA256": "28028b4a28d7b6b6adda61d90efffbeba0b18a0f58f601a5c7dae0593c6e80d1",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 31,
+          "name": "Actual leaf grounded decay end",
+          "nativeFloat32BytesSHA256": "de37880e40dd0e628fa6e504d27e29edf123bf95a9198a87342b27e811161c26",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 32,
+          "name": "Actual leaf settled decay start",
+          "nativeFloat32BytesSHA256": "cae6393d555f236175c4518462a8c907316646b18c4ac44f182518091567e164",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 33,
+          "name": "Actual measured local leaf soil clearance",
+          "nativeFloat32BytesSHA256": "20bfd53c9a69273481c754403389593e12bb3b17f9b916996460564342c336de",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 34,
+          "name": "Actual second soil contact phase end",
+          "nativeFloat32BytesSHA256": "6951738c6771ea0ff1aa43b0f4313c16c6f371b3ec1c339dbdb9b6df6cb3dbc2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 35,
+          "name": "Actual visible leaf size at release",
+          "nativeFloat32BytesSHA256": "cc33a72075f6800d780f3d668664e61b69de0284ff343a25de2e9d2d73e1a5d9",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactNewSourceFieldsSHA256": {
+        "Actual detached frozen living Euler": "6d5f7c0ec6cdc6a3c3b4ea768e66a5e65827a17b797f8f35dfa4ff650523b3be",
+        "Actual detached frozen living leaf root": "66864d90b7ea9f63c13dad5dd3472255a4e569aea394199eb359eb039c5f3f4d",
+        "Actual drift XY and real terrain center": "803e19f38a7e048ab513ec6db986d98eb3b96f27acffea63ef100c24b600c9e2",
+        "Actual first soil contact phase end": "f09c68d93396729808fab57a0b65791765c4bd3cca28c49e0b49e43607104ed6",
+        "Actual ground leaf profile sample 0": "70cba97ec9dc94450b5bce21fcf607d84a5ccfa7e63c940abf2b24d6e4e71730",
+        "Actual ground leaf profile sample 1": "b8a8482624413af84dc2554f9f6e6c1816a085067a9970bc3d016e9a4a4aaf91",
+        "Actual ground leaf profile sample 10": "5f9466583dc23a08f68654ab8d0f8b7bcb55611ffb293d1a6fb31101a2ba0779",
+        "Actual ground leaf profile sample 11": "9528059228017009e77cf98b689c773179f442cd0d5953eeff9bf9cd5aa3ea14",
+        "Actual ground leaf profile sample 12": "9528059228017009e77cf98b689c773179f442cd0d5953eeff9bf9cd5aa3ea14",
+        "Actual ground leaf profile sample 13": "6b2a3b49f7b46d1ed26c8a33cba6df91162e1991bd055ff6d52e630bffb6bffb",
+        "Actual ground leaf profile sample 14": "41df903b12e6ba1fa50b8fc3e1573be394b47ea830e99cff7f072aed3af30b81",
+        "Actual ground leaf profile sample 15": "bbc6ef3a1fb0670ddc3ed3bee61dc39e3901c4faae4460230d770c00218158ae",
+        "Actual ground leaf profile sample 16": "8d7256440b632b24b72c571bdb184c7209474cb58cac0a22ecea5e89c0f2ecaf",
+        "Actual ground leaf profile sample 17": "2d3dd2426c257a1c51d7fc0434f6e9fb267bf334fd0b0d2c5ee6be8c77e53d88",
+        "Actual ground leaf profile sample 18": "143b58716a784ef23d87c0c5f89e5571de2c955094fee5da0800fe6cdb88a08f",
+        "Actual ground leaf profile sample 19": "56aa33e2d1b027e44b15f430e3e0e2a13333eb9c715e0260ba2fd031dd311819",
+        "Actual ground leaf profile sample 2": "de2b87f8ad9b693252d35f331167052c45911f4b65fa02d4b55723ce4351bcf4",
+        "Actual ground leaf profile sample 20": "39e738f7a19d8c56087bc0d6cc6f981c4cd1e68e66895e20163b7fedc84ed4b7",
+        "Actual ground leaf profile sample 3": "bc329ddb741cf54a4fb40e2931aabdb4861c2dbe13dcc620aa2534a890672159",
+        "Actual ground leaf profile sample 4": "d863052d7bdcca1268f2d585bdbd8be047e940ad7db0f0f84542fae3edb21deb",
+        "Actual ground leaf profile sample 5": "736c29f6707b38f6ab87cb0a9d3c1ab4d7bb4ecabb57f73b691323861be01487",
+        "Actual ground leaf profile sample 6": "8ca361f2ca22525959e019c7bec5a8c68c7586d4800db064ba115d6b0883e70d",
+        "Actual ground leaf profile sample 7": "a524f9c83a9f2e6893301b39ade9f4936162491fd2e14c2b36cc2fa117bd33b3",
+        "Actual ground leaf profile sample 8": "9b7bf274115d01355e4e64718e5c8760540913244920d75866b9e226334534ea",
+        "Actual ground leaf profile sample 9": "28028b4a28d7b6b6adda61d90efffbeba0b18a0f58f601a5c7dae0593c6e80d1",
+        "Actual leaf grounded decay end": "de37880e40dd0e628fa6e504d27e29edf123bf95a9198a87342b27e811161c26",
+        "Actual leaf settled decay start": "cae6393d555f236175c4518462a8c907316646b18c4ac44f182518091567e164",
+        "Actual measured local leaf soil clearance": "20bfd53c9a69273481c754403389593e12bb3b17f9b916996460564342c336de",
+        "Actual second soil contact phase end": "6951738c6771ea0ff1aa43b0f4313c16c6f371b3ec1c339dbdb9b6df6cb3dbc2",
+        "Actual visible leaf size at release": "cc33a72075f6800d780f3d668664e61b69de0284ff343a25de2e9d2d73e1a5d9"
+      },
+      "actualExactOriginalNativeDonorBasisSHA256": "0d6bb8e248d176bc34a8ccda278446beb7ecb604f17b2f3e92e6bf8e6e3c5af1",
+      "actualExactOriginalNativeDonorFoldedSHA256": "c32331f858c4e94d39fb32ecd17bbd6037eab1be187da289f1b361da76b121c4",
+      "actualFixtureSourceBytes": 1106618,
+      "actualFixtureSourcePath": "field-fixtures/adult-leaf-0.csv",
+      "actualFixtureSourceSHA256": "c077bdee344287cf7c4813fca59323fea3c26225ed63314297c608044248a5d0",
+      "actualFullFloat32TableSHA256": "fba97b5b8096d329c143433b4a542c5dd111672fa1c1a1533c28d90a4c5847f7",
+      "actualOriginalDirectLeafRows": 2654,
+      "actualOriginalNativeHistoricalFrozenAnchorSHA256": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+      "actualOriginalNativeHistoricalGradeSHA256": "42601c58592395e54ef6b7e51caf5a1f6dc6614635e47d9edd8f852419945aad",
+      "actualOriginalNativePointPoseHashesByDate": {
+        "1": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "106": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "119": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "125": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "132": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "135": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "143": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "152": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "161": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "173": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "18": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "183": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "192": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "193": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "205": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "216": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "225": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "226": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "233": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "240": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "248": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "254": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "263": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "270": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "275": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "28": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "282": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "37": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "38": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "48": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "58": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "70": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "82": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "9": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57",
+        "90": "74c6838e68d22306002290ea35f523bd8a3c265ed19e1ef734bf2613bb7bbf57"
+      },
+      "actualOriginalNativeRestEulerSHA256": "c680a68639c0909328ebf352e0a563a10c60c049264194085b9feceb15774f56",
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "de37880e40dd0e628fa6e504d27e29edf123bf95a9198a87342b27e811161c26",
+        "Flight length": "6aaba22b851a9e319246137f10164b3211e576417095458db39450414ee1ef1d",
+        "Open span": "7c4fd7cf664251b0cd6e04cd2c6ddb184aace666555baa09bfec6df88b480161",
+        "Release frame": "18790fd9119bca1c3e2cc619c53c49e0b8457b6271aaadf60cd7477e191edaf4",
+        "Senescence span": "d4a01cb9d4385eb47c869afd4b95ba986f8baa30b9873108e4df57e364abfb3b",
+        "Specimen scale": "cc33a72075f6800d780f3d668664e61b69de0284ff343a25de2e9d2d73e1a5d9",
+        "Start frame": "b24d43547949a9e4cc28e2380ffe82115875822c95d5fc851bc1b2c2d67b745a",
+        "Support axis ordinal": "eda77f28f99bccb6f85e476be342cb4522973f8c42dab859993c0538c7824ecd",
+        "Wind and phyllotaxis phase": "af4973865208390fb7323b69bce3eb05e627b1cf64c02676edf68b07fcfc5f93"
+      },
+      "actualOriginalNativeStationEulerSHA256": "32227f8a4e49ba249693d5b0b1c9d3cab87b9418559a27f055534e8a1d481346"
+    },
+    "adult leaf 1": {
+      "actualColumns": [
+        {
+          "columnCount": 3,
+          "firstColumn": 0,
+          "name": "Actual detached frozen living Euler",
+          "nativeFloat32BytesSHA256": "e0fdfb89c6b3091c1a7f202a7c307c81a8744f9af5bbbb7d189ecf4eed7fb659",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 3,
+          "name": "Actual detached frozen living leaf root",
+          "nativeFloat32BytesSHA256": "db871461f6b22bf4372e19f1f91e0c84dbe084aa595c648c72f6b8675f801724",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 6,
+          "name": "Actual drift XY and real terrain center",
+          "nativeFloat32BytesSHA256": "bccf9f4a0422b47594ed2bf61bd347bbeff876716171bdd27c5612166563849d",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual first soil contact phase end",
+          "nativeFloat32BytesSHA256": "31338019188510f112bbbdd350c9a3c16b56502dad2b390490d447a026f11d64",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual ground leaf profile sample 0",
+          "nativeFloat32BytesSHA256": "b9843218574744d2b7f198c6efe699842913c0cdb244f11712025b9f50de66be",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 11,
+          "name": "Actual ground leaf profile sample 1",
+          "nativeFloat32BytesSHA256": "7369135e361b74cd029e7fc85c91e1868fb9f0ebbfe3c2492b0910aec7d4bad3",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 12,
+          "name": "Actual ground leaf profile sample 10",
+          "nativeFloat32BytesSHA256": "f52a20a40c51acb90232d37306abeb08c3221edc980ed97f1c25841c20dce45c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 13,
+          "name": "Actual ground leaf profile sample 11",
+          "nativeFloat32BytesSHA256": "709fd9ad5e98e2273263e178e895789a37dbc674778294a19c9bf3afe7cb0183",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual ground leaf profile sample 12",
+          "nativeFloat32BytesSHA256": "709fd9ad5e98e2273263e178e895789a37dbc674778294a19c9bf3afe7cb0183",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual ground leaf profile sample 13",
+          "nativeFloat32BytesSHA256": "e34d632b0fa35dbde3cb47500259156045a07924957cb96b27399001c8b7b5d9",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual ground leaf profile sample 14",
+          "nativeFloat32BytesSHA256": "f6831b2eedb41796eb70a0a4728f2707e7d7a2d45ed7e0546eed136a4f8d7d2b",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual ground leaf profile sample 15",
+          "nativeFloat32BytesSHA256": "a35f1760532cd6334993c6f7d468d048c2dad34ad332fd1127aa9044e3d8c018",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual ground leaf profile sample 16",
+          "nativeFloat32BytesSHA256": "eb84f7ffbdafbbbd84f5a2f6a0dad6f306c7c2350527c170256b5052837b6ba6",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual ground leaf profile sample 17",
+          "nativeFloat32BytesSHA256": "ede52d39c39bbd722e1f49fb66e54db50ced8ce334156d7452830430a96a8fb9",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual ground leaf profile sample 18",
+          "nativeFloat32BytesSHA256": "e29731961128b561263500eb271e08c3b63dd8befede9a1dbd69c005b368cade",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual ground leaf profile sample 19",
+          "nativeFloat32BytesSHA256": "36c1a064f324787bed5cb7f452fc9a5fbe5f51c743dbebc1ab9fd2cb4be1104b",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual ground leaf profile sample 2",
+          "nativeFloat32BytesSHA256": "c3ed04db3092dcb774e93f9a909536ad1f6135752c1a4db883010757e412a328",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual ground leaf profile sample 20",
+          "nativeFloat32BytesSHA256": "b80d980e5b1be2192f4a412f4e571da91d8edc23c35a8e3ddb6ec9ae9d5a3ce2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual ground leaf profile sample 3",
+          "nativeFloat32BytesSHA256": "f608b5642fe33d47611b5a9e169a2d9ae5eb560f489c18faf2f635da45248b1f",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual ground leaf profile sample 4",
+          "nativeFloat32BytesSHA256": "4b6a66784cc116d66721a4ef0a23f8e52a0328d69a07e59ae05231d7fe48e51d",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual ground leaf profile sample 5",
+          "nativeFloat32BytesSHA256": "7b447fe8a4c51c7b462ed3ca8a334915b6cbccdfafefa7a206eee0d0858a799d",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual ground leaf profile sample 6",
+          "nativeFloat32BytesSHA256": "145753b4fed49009244a2831a4c854f51563f5a08c442e1daf11e33a6d932652",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 28,
+          "name": "Actual ground leaf profile sample 7",
+          "nativeFloat32BytesSHA256": "28ee4dafc780d455dd5711d5666c6f0c1e27048f328a97e3352657326448186f",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 29,
+          "name": "Actual ground leaf profile sample 8",
+          "nativeFloat32BytesSHA256": "23be43ba123e63ff13292226cf9c0b63d7d9b22fefc03346a1aba93524a97162",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 30,
+          "name": "Actual ground leaf profile sample 9",
+          "nativeFloat32BytesSHA256": "2e71eb4e496813c1a1c7bf8e93f94e8d628242d620ce0ff749540c45f8707cb5",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 31,
+          "name": "Actual leaf grounded decay end",
+          "nativeFloat32BytesSHA256": "9185971f1f3fc79c96c2b81d29d7004ac7c11325b02507f40fec89011b8da456",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 32,
+          "name": "Actual leaf settled decay start",
+          "nativeFloat32BytesSHA256": "0de8362bde6e56ffe4fed3a32a4565ae28d78ead0c8bb6fde75744adb6328028",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 33,
+          "name": "Actual measured local leaf soil clearance",
+          "nativeFloat32BytesSHA256": "e2d25e84aa6b8466e46726d026887dc4459cb71f7902ac5f54e168cf0aea0e36",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 34,
+          "name": "Actual second soil contact phase end",
+          "nativeFloat32BytesSHA256": "0e9df63dca608c1dbbcf99e92e4f4cabef365607549da796eb8e120331dafc3e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 35,
+          "name": "Actual visible leaf size at release",
+          "nativeFloat32BytesSHA256": "37da0bd546a5e3acec9ecad78989e2520235238f610debb5e53b6c45ba3f2d90",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactNewSourceFieldsSHA256": {
+        "Actual detached frozen living Euler": "e0fdfb89c6b3091c1a7f202a7c307c81a8744f9af5bbbb7d189ecf4eed7fb659",
+        "Actual detached frozen living leaf root": "db871461f6b22bf4372e19f1f91e0c84dbe084aa595c648c72f6b8675f801724",
+        "Actual drift XY and real terrain center": "bccf9f4a0422b47594ed2bf61bd347bbeff876716171bdd27c5612166563849d",
+        "Actual first soil contact phase end": "31338019188510f112bbbdd350c9a3c16b56502dad2b390490d447a026f11d64",
+        "Actual ground leaf profile sample 0": "b9843218574744d2b7f198c6efe699842913c0cdb244f11712025b9f50de66be",
+        "Actual ground leaf profile sample 1": "7369135e361b74cd029e7fc85c91e1868fb9f0ebbfe3c2492b0910aec7d4bad3",
+        "Actual ground leaf profile sample 10": "f52a20a40c51acb90232d37306abeb08c3221edc980ed97f1c25841c20dce45c",
+        "Actual ground leaf profile sample 11": "709fd9ad5e98e2273263e178e895789a37dbc674778294a19c9bf3afe7cb0183",
+        "Actual ground leaf profile sample 12": "709fd9ad5e98e2273263e178e895789a37dbc674778294a19c9bf3afe7cb0183",
+        "Actual ground leaf profile sample 13": "e34d632b0fa35dbde3cb47500259156045a07924957cb96b27399001c8b7b5d9",
+        "Actual ground leaf profile sample 14": "f6831b2eedb41796eb70a0a4728f2707e7d7a2d45ed7e0546eed136a4f8d7d2b",
+        "Actual ground leaf profile sample 15": "a35f1760532cd6334993c6f7d468d048c2dad34ad332fd1127aa9044e3d8c018",
+        "Actual ground leaf profile sample 16": "eb84f7ffbdafbbbd84f5a2f6a0dad6f306c7c2350527c170256b5052837b6ba6",
+        "Actual ground leaf profile sample 17": "ede52d39c39bbd722e1f49fb66e54db50ced8ce334156d7452830430a96a8fb9",
+        "Actual ground leaf profile sample 18": "e29731961128b561263500eb271e08c3b63dd8befede9a1dbd69c005b368cade",
+        "Actual ground leaf profile sample 19": "36c1a064f324787bed5cb7f452fc9a5fbe5f51c743dbebc1ab9fd2cb4be1104b",
+        "Actual ground leaf profile sample 2": "c3ed04db3092dcb774e93f9a909536ad1f6135752c1a4db883010757e412a328",
+        "Actual ground leaf profile sample 20": "b80d980e5b1be2192f4a412f4e571da91d8edc23c35a8e3ddb6ec9ae9d5a3ce2",
+        "Actual ground leaf profile sample 3": "f608b5642fe33d47611b5a9e169a2d9ae5eb560f489c18faf2f635da45248b1f",
+        "Actual ground leaf profile sample 4": "4b6a66784cc116d66721a4ef0a23f8e52a0328d69a07e59ae05231d7fe48e51d",
+        "Actual ground leaf profile sample 5": "7b447fe8a4c51c7b462ed3ca8a334915b6cbccdfafefa7a206eee0d0858a799d",
+        "Actual ground leaf profile sample 6": "145753b4fed49009244a2831a4c854f51563f5a08c442e1daf11e33a6d932652",
+        "Actual ground leaf profile sample 7": "28ee4dafc780d455dd5711d5666c6f0c1e27048f328a97e3352657326448186f",
+        "Actual ground leaf profile sample 8": "23be43ba123e63ff13292226cf9c0b63d7d9b22fefc03346a1aba93524a97162",
+        "Actual ground leaf profile sample 9": "2e71eb4e496813c1a1c7bf8e93f94e8d628242d620ce0ff749540c45f8707cb5",
+        "Actual leaf grounded decay end": "9185971f1f3fc79c96c2b81d29d7004ac7c11325b02507f40fec89011b8da456",
+        "Actual leaf settled decay start": "0de8362bde6e56ffe4fed3a32a4565ae28d78ead0c8bb6fde75744adb6328028",
+        "Actual measured local leaf soil clearance": "e2d25e84aa6b8466e46726d026887dc4459cb71f7902ac5f54e168cf0aea0e36",
+        "Actual second soil contact phase end": "0e9df63dca608c1dbbcf99e92e4f4cabef365607549da796eb8e120331dafc3e",
+        "Actual visible leaf size at release": "37da0bd546a5e3acec9ecad78989e2520235238f610debb5e53b6c45ba3f2d90"
+      },
+      "actualExactOriginalNativeDonorBasisSHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "actualExactOriginalNativeDonorFoldedSHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+      "actualFixtureSourceBytes": 988059,
+      "actualFixtureSourcePath": "field-fixtures/adult-leaf-1.csv",
+      "actualFixtureSourceSHA256": "f990376c10d2d70b8d6a11d75cd3f0a03cbe380ee09b0569336b04208262a199",
+      "actualFullFloat32TableSHA256": "4ac3e46ff02386a704e98d43fd96f5ccb9343fc1a8f15bf3396ba661db26ec5b",
+      "actualOriginalDirectLeafRows": 2375,
+      "actualOriginalNativeHistoricalFrozenAnchorSHA256": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+      "actualOriginalNativeHistoricalGradeSHA256": "48c89ae6a79a5001fa61da50e9b36c1abdfdc8c152b718abba977a6c3ee1da81",
+      "actualOriginalNativePointPoseHashesByDate": {
+        "1": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "106": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "119": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "125": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "132": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "135": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "143": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "152": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "161": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "173": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "18": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "183": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "192": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "193": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "205": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "216": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "225": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "226": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "233": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "240": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "248": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "254": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "263": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "270": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "275": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "28": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "282": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "37": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "38": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "48": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "58": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "70": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "82": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "9": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea",
+        "90": "23e78be5c0b2589261949b1c0a7198443145f19723597630c341f534152d80ea"
+      },
+      "actualOriginalNativeRestEulerSHA256": "4c9a61f85cbc55338d63bee22197e617c097911d5455a7e6544e53fbfe7b1a12",
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "9185971f1f3fc79c96c2b81d29d7004ac7c11325b02507f40fec89011b8da456",
+        "Flight length": "af2c65966650e5db786f0f14d9f153aa65267682fc4f06b3d8e6dde82a55c92c",
+        "Open span": "401e29ced52b751ceceef561d740fbfceec70508dbf37a8de14d50a700f532e4",
+        "Release frame": "d666de7dda08d379f9d51c0390918a4a2966c8b442b7318235a80a13bbc5c53e",
+        "Senescence span": "8af9d78b0e3d8cc7dec594a007ed0c6ca60ea99d087624efbde3b3124bfd1f3e",
+        "Specimen scale": "37da0bd546a5e3acec9ecad78989e2520235238f610debb5e53b6c45ba3f2d90",
+        "Start frame": "f61e2faa038e9a6e7ba547f2fe512a56ad96f1614bf9ee40bd8c0a68a952ad69",
+        "Support axis ordinal": "6fd4446fa87a039694a86ce27e6cd46b46244fb571ee3375d960cfdacde61a48",
+        "Wind and phyllotaxis phase": "a49267a4cce41413208017b6428709746fd95dd4d82157099dce3ffbad23b087"
+      },
+      "actualOriginalNativeStationEulerSHA256": "e4a83acc79683adfe08b39ec0d70ac6dc5087411fa9fa3d9d021bc1c841da3dc"
+    },
+    "adult leaf 2": {
+      "actualColumns": [
+        {
+          "columnCount": 3,
+          "firstColumn": 0,
+          "name": "Actual detached frozen living Euler",
+          "nativeFloat32BytesSHA256": "915668bc5a9dbbe246c770bde007dd096d8f5154864a0ae92a344d26121b6663",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 3,
+          "name": "Actual detached frozen living leaf root",
+          "nativeFloat32BytesSHA256": "da0f8b0306a3b4085f9b2843a0c5b49efc0e2403ca751fad8f04e21e028a926e",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 6,
+          "name": "Actual drift XY and real terrain center",
+          "nativeFloat32BytesSHA256": "a7945de45e8401c7df5b2bb32091519ae74a2aec7d9d7a01e72ad33e5f72416f",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual first soil contact phase end",
+          "nativeFloat32BytesSHA256": "162e8a98426b4c14735b9488f6dbabea5a5145061c12b85af7d758fba04e18fc",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual ground leaf profile sample 0",
+          "nativeFloat32BytesSHA256": "9d682731126abdb8ad07dec27f20fc63d2aefffee42e4c9c81e1ab33e98c3b9d",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 11,
+          "name": "Actual ground leaf profile sample 1",
+          "nativeFloat32BytesSHA256": "e13b3b15883226364ff58d074940b90924afe990ea9ba8da85de8dd54076b32e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 12,
+          "name": "Actual ground leaf profile sample 10",
+          "nativeFloat32BytesSHA256": "df6e66ac5fa821895c01670827bb634a209b3f2c9cc46c77223233ef99078992",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 13,
+          "name": "Actual ground leaf profile sample 11",
+          "nativeFloat32BytesSHA256": "7c039495f0f50a7c3dd790ba7276919abb9e8160533a062b77d77249a1ce00fc",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual ground leaf profile sample 12",
+          "nativeFloat32BytesSHA256": "7c039495f0f50a7c3dd790ba7276919abb9e8160533a062b77d77249a1ce00fc",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual ground leaf profile sample 13",
+          "nativeFloat32BytesSHA256": "14083eb6ea6ccec81d90b1abebca4b4b101a5f9d1e56a26dc0e64115429d3cf2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual ground leaf profile sample 14",
+          "nativeFloat32BytesSHA256": "4dc4839865604939073177c55b4548591288bf4cb5106d8200dde58632ba28cf",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual ground leaf profile sample 15",
+          "nativeFloat32BytesSHA256": "8ba3dcb09e9d0db6be1cd937eaefdce439cbc767d2e4388d19a3bf9c9a068fe3",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual ground leaf profile sample 16",
+          "nativeFloat32BytesSHA256": "3137d9d9fe577a58b56e6e87936a19aeec7913048461cd1aa4a358c3e9de3e79",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual ground leaf profile sample 17",
+          "nativeFloat32BytesSHA256": "c6f149776d5b11b128c3c9bd7525a682c359fda9dc2147f25460581a6afed8f0",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual ground leaf profile sample 18",
+          "nativeFloat32BytesSHA256": "4c78a166f782474f3e89ee863a5556fed94c4fba1abd7618c4520a71bc94d51f",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual ground leaf profile sample 19",
+          "nativeFloat32BytesSHA256": "8996184570b92b07102032ced5c5790f018e1905e0ee0e6f5908e3e4fbb2f126",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual ground leaf profile sample 2",
+          "nativeFloat32BytesSHA256": "50f26fb545a47118bccf94ff32f46d7366dcc05078c2965d8c02ed4462340b75",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual ground leaf profile sample 20",
+          "nativeFloat32BytesSHA256": "bd4926bd218847fdfde4d7c885309c508950b962680e33a285f8dcc493471124",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual ground leaf profile sample 3",
+          "nativeFloat32BytesSHA256": "202b41ac1a18857b39f3b87360f46224d3b7e614e462bf25e23bd70cbf57bb41",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual ground leaf profile sample 4",
+          "nativeFloat32BytesSHA256": "62f6c01d51804049a87de3b8d7018c8764d2a6bb483ee9ea0dcdb5110ec024af",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual ground leaf profile sample 5",
+          "nativeFloat32BytesSHA256": "50f14ca89561ed3ad09b6034e976d100dd7fff584d9c676dc74a3a3338ff676a",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual ground leaf profile sample 6",
+          "nativeFloat32BytesSHA256": "aa8a9be31ffe7a89ba7d6c1024b49d22f97b31aec2a8c9dcfdbd29e8bcff07a3",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 28,
+          "name": "Actual ground leaf profile sample 7",
+          "nativeFloat32BytesSHA256": "3f591f9a8f8be2b8488c989240f48b42a3ffcf6824c89508a281e7550db6cca9",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 29,
+          "name": "Actual ground leaf profile sample 8",
+          "nativeFloat32BytesSHA256": "adb2eced2102fc956c7548d729b9c36542ad6acf2705a8d956402ce6b5deef29",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 30,
+          "name": "Actual ground leaf profile sample 9",
+          "nativeFloat32BytesSHA256": "931c182360988917b6dc6a98a87a6b55f4509f7ffad350692839ccc0342c7842",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 31,
+          "name": "Actual leaf grounded decay end",
+          "nativeFloat32BytesSHA256": "cec49b79a35b79052db33d613c01cd36424755d216e924f54393be49e8b15955",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 32,
+          "name": "Actual leaf settled decay start",
+          "nativeFloat32BytesSHA256": "5886eeb8333e615300ccefa5624d08c98428b668c9fbca332c9730aab4789de6",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 33,
+          "name": "Actual measured local leaf soil clearance",
+          "nativeFloat32BytesSHA256": "c2bff7d36827da6059c833a584ed6dd320f9ec5c1eb3d5c00aea14dfbeb7bce3",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 34,
+          "name": "Actual second soil contact phase end",
+          "nativeFloat32BytesSHA256": "739a3d1a6ce67dc6de8a76bbe306003902dda765b3bbbe672810d4b3e19dd967",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 35,
+          "name": "Actual visible leaf size at release",
+          "nativeFloat32BytesSHA256": "499d78a1f89c71e0bf0150357396771abb6100fef17c5a5ae10aa791aa8e8c36",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactNewSourceFieldsSHA256": {
+        "Actual detached frozen living Euler": "915668bc5a9dbbe246c770bde007dd096d8f5154864a0ae92a344d26121b6663",
+        "Actual detached frozen living leaf root": "da0f8b0306a3b4085f9b2843a0c5b49efc0e2403ca751fad8f04e21e028a926e",
+        "Actual drift XY and real terrain center": "a7945de45e8401c7df5b2bb32091519ae74a2aec7d9d7a01e72ad33e5f72416f",
+        "Actual first soil contact phase end": "162e8a98426b4c14735b9488f6dbabea5a5145061c12b85af7d758fba04e18fc",
+        "Actual ground leaf profile sample 0": "9d682731126abdb8ad07dec27f20fc63d2aefffee42e4c9c81e1ab33e98c3b9d",
+        "Actual ground leaf profile sample 1": "e13b3b15883226364ff58d074940b90924afe990ea9ba8da85de8dd54076b32e",
+        "Actual ground leaf profile sample 10": "df6e66ac5fa821895c01670827bb634a209b3f2c9cc46c77223233ef99078992",
+        "Actual ground leaf profile sample 11": "7c039495f0f50a7c3dd790ba7276919abb9e8160533a062b77d77249a1ce00fc",
+        "Actual ground leaf profile sample 12": "7c039495f0f50a7c3dd790ba7276919abb9e8160533a062b77d77249a1ce00fc",
+        "Actual ground leaf profile sample 13": "14083eb6ea6ccec81d90b1abebca4b4b101a5f9d1e56a26dc0e64115429d3cf2",
+        "Actual ground leaf profile sample 14": "4dc4839865604939073177c55b4548591288bf4cb5106d8200dde58632ba28cf",
+        "Actual ground leaf profile sample 15": "8ba3dcb09e9d0db6be1cd937eaefdce439cbc767d2e4388d19a3bf9c9a068fe3",
+        "Actual ground leaf profile sample 16": "3137d9d9fe577a58b56e6e87936a19aeec7913048461cd1aa4a358c3e9de3e79",
+        "Actual ground leaf profile sample 17": "c6f149776d5b11b128c3c9bd7525a682c359fda9dc2147f25460581a6afed8f0",
+        "Actual ground leaf profile sample 18": "4c78a166f782474f3e89ee863a5556fed94c4fba1abd7618c4520a71bc94d51f",
+        "Actual ground leaf profile sample 19": "8996184570b92b07102032ced5c5790f018e1905e0ee0e6f5908e3e4fbb2f126",
+        "Actual ground leaf profile sample 2": "50f26fb545a47118bccf94ff32f46d7366dcc05078c2965d8c02ed4462340b75",
+        "Actual ground leaf profile sample 20": "bd4926bd218847fdfde4d7c885309c508950b962680e33a285f8dcc493471124",
+        "Actual ground leaf profile sample 3": "202b41ac1a18857b39f3b87360f46224d3b7e614e462bf25e23bd70cbf57bb41",
+        "Actual ground leaf profile sample 4": "62f6c01d51804049a87de3b8d7018c8764d2a6bb483ee9ea0dcdb5110ec024af",
+        "Actual ground leaf profile sample 5": "50f14ca89561ed3ad09b6034e976d100dd7fff584d9c676dc74a3a3338ff676a",
+        "Actual ground leaf profile sample 6": "aa8a9be31ffe7a89ba7d6c1024b49d22f97b31aec2a8c9dcfdbd29e8bcff07a3",
+        "Actual ground leaf profile sample 7": "3f591f9a8f8be2b8488c989240f48b42a3ffcf6824c89508a281e7550db6cca9",
+        "Actual ground leaf profile sample 8": "adb2eced2102fc956c7548d729b9c36542ad6acf2705a8d956402ce6b5deef29",
+        "Actual ground leaf profile sample 9": "931c182360988917b6dc6a98a87a6b55f4509f7ffad350692839ccc0342c7842",
+        "Actual leaf grounded decay end": "cec49b79a35b79052db33d613c01cd36424755d216e924f54393be49e8b15955",
+        "Actual leaf settled decay start": "5886eeb8333e615300ccefa5624d08c98428b668c9fbca332c9730aab4789de6",
+        "Actual measured local leaf soil clearance": "c2bff7d36827da6059c833a584ed6dd320f9ec5c1eb3d5c00aea14dfbeb7bce3",
+        "Actual second soil contact phase end": "739a3d1a6ce67dc6de8a76bbe306003902dda765b3bbbe672810d4b3e19dd967",
+        "Actual visible leaf size at release": "499d78a1f89c71e0bf0150357396771abb6100fef17c5a5ae10aa791aa8e8c36"
+      },
+      "actualExactOriginalNativeDonorBasisSHA256": "e9da26343345bde6d74d4bb46613b9a1e3a2eddb84507f616dc726fbe1567882",
+      "actualExactOriginalNativeDonorFoldedSHA256": "25fb4f29039795c8cf33c1b2733f6ec4825195afd50fc41f10eafa48c58073fd",
+      "actualFixtureSourceBytes": 1052559,
+      "actualFixtureSourcePath": "field-fixtures/adult-leaf-2.csv",
+      "actualFixtureSourceSHA256": "df06607440090d0d3ecf948b98a98dea23fec0cbc03a970072f734c4e48b9dd8",
+      "actualFullFloat32TableSHA256": "f912a21ae4a6d97aee75ed4288874206a487c31a6d7f88791fe68697f7ff2df7",
+      "actualOriginalDirectLeafRows": 2521,
+      "actualOriginalNativeHistoricalFrozenAnchorSHA256": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+      "actualOriginalNativeHistoricalGradeSHA256": "f576fce4e1efb9efac3a88f1bc45bfca09b6f4ed6e7482ca91f5eeb39b4b7c79",
+      "actualOriginalNativePointPoseHashesByDate": {
+        "1": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "106": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "119": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "125": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "132": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "135": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "143": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "152": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "161": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "173": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "18": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "183": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "192": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "193": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "205": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "216": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "225": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "226": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "233": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "240": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "248": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "254": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "263": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "270": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "275": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "28": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "282": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "37": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "38": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "48": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "58": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "70": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "82": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "9": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63",
+        "90": "0ba75f7125b3d4268f006642d94d27fb82ed4b4de52de6715979c4b2d9824a63"
+      },
+      "actualOriginalNativeRestEulerSHA256": "8886f80f572ab55956e269a42771da0cbabe5027b24569b48ece0c851a256b4d",
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "cec49b79a35b79052db33d613c01cd36424755d216e924f54393be49e8b15955",
+        "Flight length": "c928db2ddb1958a7ee453583f77ba1d3bc6f2d3abaee988f9cd6201ec70f42f5",
+        "Open span": "0eeb18bb558514932235b7c5b2fc092807dce73a49e364448233461a77389924",
+        "Release frame": "71b9889e051b8e642db39cd4cc007846e83bbca8355ff3af229885618a57721d",
+        "Senescence span": "50a6db360b63a1641395d59acf74d64956b6aca43a30631159fcb500535f669d",
+        "Specimen scale": "499d78a1f89c71e0bf0150357396771abb6100fef17c5a5ae10aa791aa8e8c36",
+        "Start frame": "3a146ce253145041a7cf6722b2db2cfcb92a5aaad0e620ac6a197383a17e166c",
+        "Support axis ordinal": "a73c21ae05e269496b05ae99d4990841bb18a86e4beb622e0099881c46d61aac",
+        "Wind and phyllotaxis phase": "5862e355271d313438e72c115149e057ecf3a074262e17236390b7630acd65f6"
+      },
+      "actualOriginalNativeStationEulerSHA256": "a07d6095274488b76a686bf116168a41540bd20868057cf57d4b7934a8868e72"
+    },
+    "adult leaf 3": {
+      "actualColumns": [
+        {
+          "columnCount": 3,
+          "firstColumn": 0,
+          "name": "Actual detached frozen living Euler",
+          "nativeFloat32BytesSHA256": "e7f60bae911623e4744f9197570a4093e22e261e515f69752b08389fc2f62b6f",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 3,
+          "name": "Actual detached frozen living leaf root",
+          "nativeFloat32BytesSHA256": "394696c2d0f4d5e249b4fd67afe304726137d462d155a2ee251e4e8c814b92b5",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 6,
+          "name": "Actual drift XY and real terrain center",
+          "nativeFloat32BytesSHA256": "9626e002ac4344aab73baf2a7bc47613cdb8cb3f0941c6b869e35f0515bc9cc9",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual first soil contact phase end",
+          "nativeFloat32BytesSHA256": "9ce674f489863e8c784e71c8c081d959b87d375444a40a00b6cd910ce600cbd5",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual ground leaf profile sample 0",
+          "nativeFloat32BytesSHA256": "11662f4222f993dc5ba6a8a990b48934aba4e5ef98beb34f5fe656a7baac161a",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 11,
+          "name": "Actual ground leaf profile sample 1",
+          "nativeFloat32BytesSHA256": "06cadf937a2bc1fe61166051d1a949ba69e99a51e301ec5049d6febe73d5d7d7",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 12,
+          "name": "Actual ground leaf profile sample 10",
+          "nativeFloat32BytesSHA256": "4f6c7f3964d83e16690cad9a57e38d7fc230567f8703377f60b766fe06806776",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 13,
+          "name": "Actual ground leaf profile sample 11",
+          "nativeFloat32BytesSHA256": "ea539b1d673cf118aebac9caef9f352917136b309fa89e8079608f08a4f9385c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual ground leaf profile sample 12",
+          "nativeFloat32BytesSHA256": "ea539b1d673cf118aebac9caef9f352917136b309fa89e8079608f08a4f9385c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual ground leaf profile sample 13",
+          "nativeFloat32BytesSHA256": "e1906731d91840a7f8eddb338478bbf1ef80f9a9e619b64ffef998047aa11b0f",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual ground leaf profile sample 14",
+          "nativeFloat32BytesSHA256": "a82a9494a2ebd303149fc0cc2fb70b514b5c93c7d37c22066bf07e7e613b54fc",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual ground leaf profile sample 15",
+          "nativeFloat32BytesSHA256": "fca682c71a6acaf769e177e1bd2d6a0fb0bc25f8831b45f82fab9e33a7282c07",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual ground leaf profile sample 16",
+          "nativeFloat32BytesSHA256": "c1e1700bb12072f947dbbf479141db95201e6dedbd80be6edc18cdceb878a915",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual ground leaf profile sample 17",
+          "nativeFloat32BytesSHA256": "59735aee6a320bf7d0ad066214e57fef2ee04fca8fc7f26fba40a1e5e654481c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual ground leaf profile sample 18",
+          "nativeFloat32BytesSHA256": "6a89e8253f41f26810e32a0e47c780e4e03ac63b219e7eacb242cbd8be4ec297",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual ground leaf profile sample 19",
+          "nativeFloat32BytesSHA256": "788f2a2fcbac5cb048949b99130011c2a8280fc176a84634170b92df6277ed30",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual ground leaf profile sample 2",
+          "nativeFloat32BytesSHA256": "14183b3d24187be1123562a129ac179a68d4ea46def6601f2a2222db4f475bc2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual ground leaf profile sample 20",
+          "nativeFloat32BytesSHA256": "fdb824b0031cfe73ab9bba7f8ab82cf0939f3509272fcc5c297835949b7a0351",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual ground leaf profile sample 3",
+          "nativeFloat32BytesSHA256": "e1f56a1a74d165bd341440d054688a5e077e3a2dce5fb6d4fd78fe113e6d78a2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual ground leaf profile sample 4",
+          "nativeFloat32BytesSHA256": "a45cabcfecf7d7d620c9d754ad94dd719775fcaa19e634f8fddc69b69d2bd53c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual ground leaf profile sample 5",
+          "nativeFloat32BytesSHA256": "e5b3b689ae75022d0d029f0ab5ed8c0e8cdd7d9d8ff10bb2db0798ebd475d1eb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual ground leaf profile sample 6",
+          "nativeFloat32BytesSHA256": "8378fa6148ba57bf73206cd8d2b3214f214e75fb650893e09a567e632c361acf",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 28,
+          "name": "Actual ground leaf profile sample 7",
+          "nativeFloat32BytesSHA256": "c4299168d626f6993cab9c2b0330d7da08e57f293d592a71cc0384f48e272148",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 29,
+          "name": "Actual ground leaf profile sample 8",
+          "nativeFloat32BytesSHA256": "fad73bdc0e68d51e2cccc67b3391704ad72f43219817666880d73f0e791d528f",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 30,
+          "name": "Actual ground leaf profile sample 9",
+          "nativeFloat32BytesSHA256": "db7541c23522c57e6b8c674d373e632711a598fec0984a2a75127622d392e701",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 31,
+          "name": "Actual leaf grounded decay end",
+          "nativeFloat32BytesSHA256": "c4686ffc1b02e4780cdbb41632a8e42011a5b64ab1597a9499e56f2e0fe1cb15",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 32,
+          "name": "Actual leaf settled decay start",
+          "nativeFloat32BytesSHA256": "b45cb74ad01c5a4e3b877af86e6022404eb207de63ffefe71ffb66792b6ddf15",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 33,
+          "name": "Actual measured local leaf soil clearance",
+          "nativeFloat32BytesSHA256": "e416e0ac037cf905e9e0b1024da6ddbd9c8ca00df8d9ad79d7518521a36fe881",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 34,
+          "name": "Actual second soil contact phase end",
+          "nativeFloat32BytesSHA256": "acdbfe29d1a2435b141425e989334bf303ab7f77deffc6cea50daa7cfb3e836e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 35,
+          "name": "Actual visible leaf size at release",
+          "nativeFloat32BytesSHA256": "b9ada94099c991af8768962ffefeca6de1270d97dc387861ded62ca64f3bb734",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactNewSourceFieldsSHA256": {
+        "Actual detached frozen living Euler": "e7f60bae911623e4744f9197570a4093e22e261e515f69752b08389fc2f62b6f",
+        "Actual detached frozen living leaf root": "394696c2d0f4d5e249b4fd67afe304726137d462d155a2ee251e4e8c814b92b5",
+        "Actual drift XY and real terrain center": "9626e002ac4344aab73baf2a7bc47613cdb8cb3f0941c6b869e35f0515bc9cc9",
+        "Actual first soil contact phase end": "9ce674f489863e8c784e71c8c081d959b87d375444a40a00b6cd910ce600cbd5",
+        "Actual ground leaf profile sample 0": "11662f4222f993dc5ba6a8a990b48934aba4e5ef98beb34f5fe656a7baac161a",
+        "Actual ground leaf profile sample 1": "06cadf937a2bc1fe61166051d1a949ba69e99a51e301ec5049d6febe73d5d7d7",
+        "Actual ground leaf profile sample 10": "4f6c7f3964d83e16690cad9a57e38d7fc230567f8703377f60b766fe06806776",
+        "Actual ground leaf profile sample 11": "ea539b1d673cf118aebac9caef9f352917136b309fa89e8079608f08a4f9385c",
+        "Actual ground leaf profile sample 12": "ea539b1d673cf118aebac9caef9f352917136b309fa89e8079608f08a4f9385c",
+        "Actual ground leaf profile sample 13": "e1906731d91840a7f8eddb338478bbf1ef80f9a9e619b64ffef998047aa11b0f",
+        "Actual ground leaf profile sample 14": "a82a9494a2ebd303149fc0cc2fb70b514b5c93c7d37c22066bf07e7e613b54fc",
+        "Actual ground leaf profile sample 15": "fca682c71a6acaf769e177e1bd2d6a0fb0bc25f8831b45f82fab9e33a7282c07",
+        "Actual ground leaf profile sample 16": "c1e1700bb12072f947dbbf479141db95201e6dedbd80be6edc18cdceb878a915",
+        "Actual ground leaf profile sample 17": "59735aee6a320bf7d0ad066214e57fef2ee04fca8fc7f26fba40a1e5e654481c",
+        "Actual ground leaf profile sample 18": "6a89e8253f41f26810e32a0e47c780e4e03ac63b219e7eacb242cbd8be4ec297",
+        "Actual ground leaf profile sample 19": "788f2a2fcbac5cb048949b99130011c2a8280fc176a84634170b92df6277ed30",
+        "Actual ground leaf profile sample 2": "14183b3d24187be1123562a129ac179a68d4ea46def6601f2a2222db4f475bc2",
+        "Actual ground leaf profile sample 20": "fdb824b0031cfe73ab9bba7f8ab82cf0939f3509272fcc5c297835949b7a0351",
+        "Actual ground leaf profile sample 3": "e1f56a1a74d165bd341440d054688a5e077e3a2dce5fb6d4fd78fe113e6d78a2",
+        "Actual ground leaf profile sample 4": "a45cabcfecf7d7d620c9d754ad94dd719775fcaa19e634f8fddc69b69d2bd53c",
+        "Actual ground leaf profile sample 5": "e5b3b689ae75022d0d029f0ab5ed8c0e8cdd7d9d8ff10bb2db0798ebd475d1eb",
+        "Actual ground leaf profile sample 6": "8378fa6148ba57bf73206cd8d2b3214f214e75fb650893e09a567e632c361acf",
+        "Actual ground leaf profile sample 7": "c4299168d626f6993cab9c2b0330d7da08e57f293d592a71cc0384f48e272148",
+        "Actual ground leaf profile sample 8": "fad73bdc0e68d51e2cccc67b3391704ad72f43219817666880d73f0e791d528f",
+        "Actual ground leaf profile sample 9": "db7541c23522c57e6b8c674d373e632711a598fec0984a2a75127622d392e701",
+        "Actual leaf grounded decay end": "c4686ffc1b02e4780cdbb41632a8e42011a5b64ab1597a9499e56f2e0fe1cb15",
+        "Actual leaf settled decay start": "b45cb74ad01c5a4e3b877af86e6022404eb207de63ffefe71ffb66792b6ddf15",
+        "Actual measured local leaf soil clearance": "e416e0ac037cf905e9e0b1024da6ddbd9c8ca00df8d9ad79d7518521a36fe881",
+        "Actual second soil contact phase end": "acdbfe29d1a2435b141425e989334bf303ab7f77deffc6cea50daa7cfb3e836e",
+        "Actual visible leaf size at release": "b9ada94099c991af8768962ffefeca6de1270d97dc387861ded62ca64f3bb734"
+      },
+      "actualExactOriginalNativeDonorBasisSHA256": "10fe403d043b0bd4985383a37a480c9c677a30de8beffbdec2d33045a463697a",
+      "actualExactOriginalNativeDonorFoldedSHA256": "aa24f90f3f5b83cd9cb936700b0ad9964391a5cde679863f4b761b9f2fd8372f",
+      "actualFixtureSourceBytes": 335729,
+      "actualFixtureSourcePath": "field-fixtures/adult-leaf-3.csv",
+      "actualFixtureSourceSHA256": "d9cc1be850eb1030dadae112b12f328b2ec57d21ace3970a66f97baf391b754d",
+      "actualFullFloat32TableSHA256": "954ab5e2ef016866ff41ead3e07f5784230c2573c61a548c658c4ad43aa2aac1",
+      "actualOriginalDirectLeafRows": 806,
+      "actualOriginalNativeHistoricalFrozenAnchorSHA256": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+      "actualOriginalNativeHistoricalGradeSHA256": "f2f2583af4ad317aa1342818be12d56e589a12706058de1eb3fd308af6ec7872",
+      "actualOriginalNativePointPoseHashesByDate": {
+        "1": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "106": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "119": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "125": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "132": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "135": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "143": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "152": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "161": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "173": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "18": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "183": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "192": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "193": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "205": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "216": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "225": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "226": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "233": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "240": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "248": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "254": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "263": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "270": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "275": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "28": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "282": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "37": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "38": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "48": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "58": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "70": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "82": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "9": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83",
+        "90": "12a039c321a96d23cde05e5e561d867e929497500860e020bcd9d650d8d02a83"
+      },
+      "actualOriginalNativeRestEulerSHA256": "f316e159c8a165afa1580a60c8233e175b8bf72e23bc2cd531887cc36bc6c13d",
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "c4686ffc1b02e4780cdbb41632a8e42011a5b64ab1597a9499e56f2e0fe1cb15",
+        "Flight length": "f42068d1edaf331240cdfaa3ae4b033e3ee1fa9e3fa34981a87b444d7c67c23d",
+        "Open span": "40f054e17c2abdfe2afc7ffd3dcedf16512dff7fad4719648d115632916d78cf",
+        "Release frame": "3fc860e98dbb7ad5fab0f3dadc438de9ea59cb7968d6aab58f14f1da1e009941",
+        "Senescence span": "5ba5cad4095f864ca40bfeb77bd827ec4c034107d7a92ca55b451998079dd8cc",
+        "Specimen scale": "b9ada94099c991af8768962ffefeca6de1270d97dc387861ded62ca64f3bb734",
+        "Start frame": "11044cbe50eafff58d197af366d2e1fb57873d858461cd1b41663c29b5da4cc3",
+        "Support axis ordinal": "0e21914887d3d79eedee138f86efdb76f8a301542e83236d69efa0cf6b8d0fe7",
+        "Wind and phyllotaxis phase": "24470bc5a99d291aa6f16b39b95933689e0fda7609ddf09baa3cfe4d4d39f587"
+      },
+      "actualOriginalNativeStationEulerSHA256": "918813dbaa67864032c133e718e4fc1aed09d7a633205bfaa7b2035c0a6ad5c6"
+    },
+    "age-fill leaf": {
+      "actualColumns": [
+        {
+          "columnCount": 3,
+          "firstColumn": 0,
+          "name": "Actual detached frozen living Euler",
+          "nativeFloat32BytesSHA256": "118a12f39143d2b570c3c8a6e8369967760986015becc32903001ae419000541",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 3,
+          "name": "Actual detached frozen living leaf root",
+          "nativeFloat32BytesSHA256": "792b4c171d3a64709a25220aae426c9698e19ca371d3f562c950225bd72edc5f",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 6,
+          "name": "Actual drift XY and real terrain center",
+          "nativeFloat32BytesSHA256": "56bb10b4b986a9e32da7605a3b586b63a84bcf18b2807c6fb43db09d9ece59aa",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual first soil contact phase end",
+          "nativeFloat32BytesSHA256": "758ee5f7e1458d8807b453ffad4e8d77a7888c1d794db2939bb6a12bfaf8f2b3",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual ground leaf profile sample 0",
+          "nativeFloat32BytesSHA256": "0a9fc33095d6be11a893127b7357ead476d38e3c515dc20f39bfa3b575e88d63",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 11,
+          "name": "Actual ground leaf profile sample 1",
+          "nativeFloat32BytesSHA256": "a7a841777e0bfe180a7b4542a7d8da506a4743143e6e73c1ebf3b5163e67c0f9",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 12,
+          "name": "Actual ground leaf profile sample 10",
+          "nativeFloat32BytesSHA256": "8a71d5a85c4d605c005392f9f92da4cfe1293da957f1062bd3fb7f0887de7ad2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 13,
+          "name": "Actual ground leaf profile sample 11",
+          "nativeFloat32BytesSHA256": "8a71d5a85c4d605c005392f9f92da4cfe1293da957f1062bd3fb7f0887de7ad2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual ground leaf profile sample 12",
+          "nativeFloat32BytesSHA256": "8a71d5a85c4d605c005392f9f92da4cfe1293da957f1062bd3fb7f0887de7ad2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual ground leaf profile sample 13",
+          "nativeFloat32BytesSHA256": "4395c44ea5760b4f98f03d3912bb14216ec29cc3dcf9fd44a26e65ef7e10bd5e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual ground leaf profile sample 14",
+          "nativeFloat32BytesSHA256": "71400fab764e2a195762f418dd03839b3889ac59a0b0eeac2a1ca9a062692765",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual ground leaf profile sample 15",
+          "nativeFloat32BytesSHA256": "61be3da8387c04446ffe8c6802afbdab1e28063d17eb285fcd369406a100ef60",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual ground leaf profile sample 16",
+          "nativeFloat32BytesSHA256": "291159a808e134d6e7eda6bce885c4450229d8bf64b800e690a1f07addd5c9f5",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual ground leaf profile sample 17",
+          "nativeFloat32BytesSHA256": "d58bef45da93bffa25a2ba6e69ea6e9770cefcb25f50bfdafdd1b9bd26ba38e0",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual ground leaf profile sample 18",
+          "nativeFloat32BytesSHA256": "ce8c19de1af1b2a99069e636823c137b2d3e658485f590da2fa53dd02f22a630",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual ground leaf profile sample 19",
+          "nativeFloat32BytesSHA256": "2ac1b7fbe5c94eedbba70068d665a90955e1ac140894cbfca36c4a891cbc1ff0",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual ground leaf profile sample 2",
+          "nativeFloat32BytesSHA256": "9a435d118f69416fc74001ce09191b791d1703159ea57bf4ce466702144c4c33",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual ground leaf profile sample 20",
+          "nativeFloat32BytesSHA256": "6bfaa80c4c1bf69f623a080f2d7ae383451a471979ce3869e2bcc40f7f9c1953",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual ground leaf profile sample 3",
+          "nativeFloat32BytesSHA256": "5d49c23c62312851dc7f05ea36dab3d306607e9e06b69b95e84968b12a7ffeaf",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual ground leaf profile sample 4",
+          "nativeFloat32BytesSHA256": "434c033556dc06ac88c17b19cceb57a31474c80455990b5e71fe96b81051c628",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual ground leaf profile sample 5",
+          "nativeFloat32BytesSHA256": "4eb41e972101645d2f0c4d910e8055b79e3b38a7bd7d2dfed9b298f714f75950",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual ground leaf profile sample 6",
+          "nativeFloat32BytesSHA256": "4706a6f2ddcfd2b46647f08586067d90da3bc12630309733a343d6037e9c2837",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 28,
+          "name": "Actual ground leaf profile sample 7",
+          "nativeFloat32BytesSHA256": "f32e11ef04d26b93aa3263473c1b6e7bdfb53548357497751d661e9a6290b574",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 29,
+          "name": "Actual ground leaf profile sample 8",
+          "nativeFloat32BytesSHA256": "8a71d5a85c4d605c005392f9f92da4cfe1293da957f1062bd3fb7f0887de7ad2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 30,
+          "name": "Actual ground leaf profile sample 9",
+          "nativeFloat32BytesSHA256": "8a71d5a85c4d605c005392f9f92da4cfe1293da957f1062bd3fb7f0887de7ad2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 31,
+          "name": "Actual leaf grounded decay end",
+          "nativeFloat32BytesSHA256": "ae3f1a42fabb5957400cb61ee87ce44883c88a4a472b37976925191b69b61193",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 32,
+          "name": "Actual leaf settled decay start",
+          "nativeFloat32BytesSHA256": "0591b0a8bc232e6470b25b089c1cc6ad849e6836665afc706dcb9ec63318d4ff",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 33,
+          "name": "Actual measured local leaf soil clearance",
+          "nativeFloat32BytesSHA256": "73a997fc8f975bb6d4da8a5607889c2060e4673ca0bdf4897b4b28d40803c907",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 34,
+          "name": "Actual second soil contact phase end",
+          "nativeFloat32BytesSHA256": "758ee5f7e1458d8807b453ffad4e8d77a7888c1d794db2939bb6a12bfaf8f2b3",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 35,
+          "name": "Actual visible leaf size at release",
+          "nativeFloat32BytesSHA256": "e52dc0e35672bdd96788117856e10bccd6f9ea515329054b0b00cddf48918cde",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactNewSourceFieldsSHA256": {
+        "Actual detached frozen living Euler": "118a12f39143d2b570c3c8a6e8369967760986015becc32903001ae419000541",
+        "Actual detached frozen living leaf root": "792b4c171d3a64709a25220aae426c9698e19ca371d3f562c950225bd72edc5f",
+        "Actual drift XY and real terrain center": "56bb10b4b986a9e32da7605a3b586b63a84bcf18b2807c6fb43db09d9ece59aa",
+        "Actual first soil contact phase end": "758ee5f7e1458d8807b453ffad4e8d77a7888c1d794db2939bb6a12bfaf8f2b3",
+        "Actual ground leaf profile sample 0": "0a9fc33095d6be11a893127b7357ead476d38e3c515dc20f39bfa3b575e88d63",
+        "Actual ground leaf profile sample 1": "a7a841777e0bfe180a7b4542a7d8da506a4743143e6e73c1ebf3b5163e67c0f9",
+        "Actual ground leaf profile sample 10": "8a71d5a85c4d605c005392f9f92da4cfe1293da957f1062bd3fb7f0887de7ad2",
+        "Actual ground leaf profile sample 11": "8a71d5a85c4d605c005392f9f92da4cfe1293da957f1062bd3fb7f0887de7ad2",
+        "Actual ground leaf profile sample 12": "8a71d5a85c4d605c005392f9f92da4cfe1293da957f1062bd3fb7f0887de7ad2",
+        "Actual ground leaf profile sample 13": "4395c44ea5760b4f98f03d3912bb14216ec29cc3dcf9fd44a26e65ef7e10bd5e",
+        "Actual ground leaf profile sample 14": "71400fab764e2a195762f418dd03839b3889ac59a0b0eeac2a1ca9a062692765",
+        "Actual ground leaf profile sample 15": "61be3da8387c04446ffe8c6802afbdab1e28063d17eb285fcd369406a100ef60",
+        "Actual ground leaf profile sample 16": "291159a808e134d6e7eda6bce885c4450229d8bf64b800e690a1f07addd5c9f5",
+        "Actual ground leaf profile sample 17": "d58bef45da93bffa25a2ba6e69ea6e9770cefcb25f50bfdafdd1b9bd26ba38e0",
+        "Actual ground leaf profile sample 18": "ce8c19de1af1b2a99069e636823c137b2d3e658485f590da2fa53dd02f22a630",
+        "Actual ground leaf profile sample 19": "2ac1b7fbe5c94eedbba70068d665a90955e1ac140894cbfca36c4a891cbc1ff0",
+        "Actual ground leaf profile sample 2": "9a435d118f69416fc74001ce09191b791d1703159ea57bf4ce466702144c4c33",
+        "Actual ground leaf profile sample 20": "6bfaa80c4c1bf69f623a080f2d7ae383451a471979ce3869e2bcc40f7f9c1953",
+        "Actual ground leaf profile sample 3": "5d49c23c62312851dc7f05ea36dab3d306607e9e06b69b95e84968b12a7ffeaf",
+        "Actual ground leaf profile sample 4": "434c033556dc06ac88c17b19cceb57a31474c80455990b5e71fe96b81051c628",
+        "Actual ground leaf profile sample 5": "4eb41e972101645d2f0c4d910e8055b79e3b38a7bd7d2dfed9b298f714f75950",
+        "Actual ground leaf profile sample 6": "4706a6f2ddcfd2b46647f08586067d90da3bc12630309733a343d6037e9c2837",
+        "Actual ground leaf profile sample 7": "f32e11ef04d26b93aa3263473c1b6e7bdfb53548357497751d661e9a6290b574",
+        "Actual ground leaf profile sample 8": "8a71d5a85c4d605c005392f9f92da4cfe1293da957f1062bd3fb7f0887de7ad2",
+        "Actual ground leaf profile sample 9": "8a71d5a85c4d605c005392f9f92da4cfe1293da957f1062bd3fb7f0887de7ad2",
+        "Actual leaf grounded decay end": "ae3f1a42fabb5957400cb61ee87ce44883c88a4a472b37976925191b69b61193",
+        "Actual leaf settled decay start": "0591b0a8bc232e6470b25b089c1cc6ad849e6836665afc706dcb9ec63318d4ff",
+        "Actual measured local leaf soil clearance": "73a997fc8f975bb6d4da8a5607889c2060e4673ca0bdf4897b4b28d40803c907",
+        "Actual second soil contact phase end": "758ee5f7e1458d8807b453ffad4e8d77a7888c1d794db2939bb6a12bfaf8f2b3",
+        "Actual visible leaf size at release": "e52dc0e35672bdd96788117856e10bccd6f9ea515329054b0b00cddf48918cde"
+      },
+      "actualExactOriginalNativeDonorBasisSHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "actualExactOriginalNativeDonorFoldedSHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+      "actualFixtureSourceBytes": 585145,
+      "actualFixtureSourcePath": "field-fixtures/age-fill-leaf.csv",
+      "actualFixtureSourceSHA256": "56509c8b836f413860fb7170fd6afa3d7fa52b2cab731ca927bc12ccf1943ec8",
+      "actualFullFloat32TableSHA256": "e5d1e108d1a3a1a93732f2c05824512b9df0d10ee9cb95a915185a3ccd7114b0",
+      "actualOriginalDirectLeafRows": 1431,
+      "actualOriginalNativeHistoricalFrozenAnchorSHA256": "2afe252e6f04f468559686c8cdc208c94631bf846d26200a944a0ae47bae4445",
+      "actualOriginalNativeHistoricalGradeSHA256": "b802ead296e5812c0d0cdd20a862bd6040af14a1df79a39aaf25ed9811203734",
+      "actualOriginalNativePointPoseHashesByDate": {
+        "1": "8c504bcbc80b8b7ddf7faaae08e32874b68639a9962c7e9b94a79c7783f1d350",
+        "106": "a9819262c1ed0a6b643e5e6a9b1dbb4c745036238eebfa8df21ead11b870d847",
+        "119": "c028dcb409cdead4ea8465cfb06d5a6da7c2c63a36390e224d63265c36f8476f",
+        "125": "ee02af8efb0f9361d13f588e18129820b73ec9d1eb819dfd80bf0a51e50dee68",
+        "132": "09695fb450b8863d354b0336f5af4fbb6dc996833679c81a4cc520fefa749eb9",
+        "135": "84a45d0ce57b04cce3119a9d1d42416b416a6a7dd26f3bc368e4d77713a8e6dc",
+        "143": "313a0ec8ecf97637e6541ce6b32959231415bd4e5137508bf054f128b0cdf178",
+        "152": "ca75bee69bbf8d9906664c989b7b3d34473c4ae524bc2985c6255e645e5b8048",
+        "161": "c34957adf93303afa118022b1e750d6ccc8477a35b885c3ed8345dcdbe232efa",
+        "173": "4d3f9fbd40bb1926a25241b4b37b007ce0860876a14eb1f38b7d4898e59c2cdc",
+        "18": "796e4e10bedeabb0464665dcc10d08769ef1966967a2c1be735b6427e7c2b5c0",
+        "183": "67c4e77ea8f264471f5fb0e88cec618314c522ce1c5162772129bfa555526709",
+        "192": "c3439489bcc80604ede93ef286f39dc502fbc90278c30ce4cf96da53a67bf6c0",
+        "193": "2f88bbcfb332752db0e7db5f3ae424affa0a197f45f600a74e70041f90137c83",
+        "205": "993ced44e5615d1c40d02b594dcea1c6da03c0b00a396d9a82cde7ce86302bb2",
+        "216": "450f5f989bf38350ee7681fd248ae2ef227d729885c0308815a5f55c4e2550d9",
+        "225": "c218c1c5009e1be0fe457fd32ce7e55ff4356e91b9a3c49dd8adef3483a5178d",
+        "226": "1683ad19147ed75c67207b56f0bec20a8e6e54b6f62b1b4ca70370bb42437eaf",
+        "233": "b83198a6382d2ddc44a324a31e8d281541a92270672179ed8ee6e9f75341dd6f",
+        "240": "3cc6595f1e2d2105546ea023cbc23d85b02c8e478ffa7ee62b27fb3ab1ccc8fa",
+        "248": "bf66882873c6e73cbb63bc78acf9e17f399b101dc1d6a78409fabb8d441c5ebd",
+        "254": "90ef46383c066a7c7827cdb84b65fed4548d32b164f2952bee4ad31aac36de4a",
+        "263": "188048ef5b11976e09a1611dd29140938969cd40e789b15f8cd65225d85e94c0",
+        "270": "c7537b212b82f99054ed3c415036db5901e827498f47169c7ea36b31cd8f9df1",
+        "275": "80f2a312a8a8f9edb538547bcf86f5fec5f035897f04de6c0ed8a747aeea435f",
+        "28": "520e29b5732665b7d4c5118f19fb1b8703de1572f4b9aa463d311c1727f4df1b",
+        "282": "50e0e44bbaf1393e5f90a62b2c8a3f011665c84ec796db7006f2c3e1bb8e8503",
+        "37": "9f1d8e83dc5d204ba8dd3e73b7675c43ac742faf0043516865bf51f8aa659677",
+        "38": "9d950882889a59dab5153a2145e84f1b4f6fefaa928dbcac22a73d66ae0cbeed",
+        "48": "67955bdf6cc86ac7cebaa4875d909819efd5ccef2f768e2297c2fb436a255f08",
+        "58": "ccf7189531a54942b64d403adf52ff8ae90d897805ba628118237089e7ce3dc8",
+        "70": "72c3a606062e20cdbed89e681681611a2427cd06b0f31ed3bd905a9b12490af5",
+        "82": "b9bad021d24f5f53bb0ca074df6fd28f0c5448355eaf528d0e6f704d8d64b1a8",
+        "9": "f527bf5fe066a84acac5e21bae1303acee4f2619bc64c40e5a8c66a4f038aeeb",
+        "90": "cbd1394937fe895c2eb7f9a99a2daeddfcbfe2dbac49172efc79badc9b635438"
+      },
+      "actualOriginalNativeRestEulerSHA256": "e775a825036dd1efd8665f4b90a842d0d096638d2b7fa4a4c335e5e8ee46ab5e",
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "ae3f1a42fabb5957400cb61ee87ce44883c88a4a472b37976925191b69b61193",
+        "Flight length": "0c5cba9d69219d9a6645344a929536a1734c434e285f8231cc85282a13ec5039",
+        "Open span": "612384e9cd586563de07d29a00e742038949ebadc5ff823b0b4df1d88f34ce58",
+        "Release frame": "e35f8c0fff8b91071590d89b189f0434ac866bd853e9d12f3a86543adcc5c3a1",
+        "Senescence span": "2f464be170eeac011945c69fc01907c6113d62bdc7505d4228fae9be9b85c05b",
+        "Specimen scale": "e52dc0e35672bdd96788117856e10bccd6f9ea515329054b0b00cddf48918cde",
+        "Start frame": "d2c13e0bc68ac4ab7f35c28822a29e22001bb9eaf4ed233c90a6dda6c5b39be0",
+        "Support axis ordinal": "19fec6bd4481c39830e7ab9bf22ea6207ebe1864805360baf0ea15f59533a83c",
+        "Wind and phyllotaxis phase": "5b64a01a23bdd4a7e9b3d2138b14675f5bd9d518e9ffcb5ec0ea8cee890d7e60"
+      },
+      "actualOriginalNativeStationEulerSHA256": "57f55b0ff8676b1aaef99eea1b0636d05b185639bd1f546f61d31e68674676ef"
+    },
+    "juvenile leaf": {
+      "actualColumns": [
+        {
+          "columnCount": 3,
+          "firstColumn": 0,
+          "name": "Actual detached frozen living Euler",
+          "nativeFloat32BytesSHA256": "e049f085c6cc58cb79637589298c14fe6edccddc63a04b1d7da5bbdc14af7c83",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 3,
+          "name": "Actual detached frozen living leaf root",
+          "nativeFloat32BytesSHA256": "761833aec4d81ebb2006a8c80b434d060fe6a9608c531bf2679009afb6d4de31",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 6,
+          "name": "Actual drift XY and real terrain center",
+          "nativeFloat32BytesSHA256": "6c145e319a1d776e440c688c3808967885a9e00773f01ad07d4d79f009be842f",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual first soil contact phase end",
+          "nativeFloat32BytesSHA256": "a2c342a6ca1e65630da4814ef777d50c536d55b85ae41b2af5c3048df2bfd071",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual ground leaf profile sample 0",
+          "nativeFloat32BytesSHA256": "c5a61fe319fbea7337cdeb0324ab77c4e7d3c97ba22a99349934584c4889ec09",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 11,
+          "name": "Actual ground leaf profile sample 1",
+          "nativeFloat32BytesSHA256": "1d294e3680dae93e057739e441ee0edec61c943e74566a78d269be17e2bee7ee",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 12,
+          "name": "Actual ground leaf profile sample 10",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 13,
+          "name": "Actual ground leaf profile sample 11",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual ground leaf profile sample 12",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual ground leaf profile sample 13",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual ground leaf profile sample 14",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual ground leaf profile sample 15",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual ground leaf profile sample 16",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual ground leaf profile sample 17",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual ground leaf profile sample 18",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual ground leaf profile sample 19",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual ground leaf profile sample 2",
+          "nativeFloat32BytesSHA256": "b575dc7b6d4da4f7b233ffa75262aecf9554b13b9de1d7480fb33a09678d6c89",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual ground leaf profile sample 20",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual ground leaf profile sample 3",
+          "nativeFloat32BytesSHA256": "f85da3c1610ef26c9ee94f4851d760ab201febfe7e442f0a70ffaab774c8b4f1",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual ground leaf profile sample 4",
+          "nativeFloat32BytesSHA256": "31026457ccce505ef0b6402b86876515ca24db5fa4dd14724b5a1a63f6b20aac",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual ground leaf profile sample 5",
+          "nativeFloat32BytesSHA256": "4a421097f2ca3a63ba1064f7d46e4090583acc3b694f2696e6ef8008e1afaf6e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual ground leaf profile sample 6",
+          "nativeFloat32BytesSHA256": "23a6af57ce793c0d4951c66523e6276196c21df67b800b83b4cf25ff92506c7a",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 28,
+          "name": "Actual ground leaf profile sample 7",
+          "nativeFloat32BytesSHA256": "6ba7fde2108f376f9be4c06886e1651915d68a7c909adaecf05f26a3770421a2",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 29,
+          "name": "Actual ground leaf profile sample 8",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 30,
+          "name": "Actual ground leaf profile sample 9",
+          "nativeFloat32BytesSHA256": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 31,
+          "name": "Actual leaf grounded decay end",
+          "nativeFloat32BytesSHA256": "a2c342a6ca1e65630da4814ef777d50c536d55b85ae41b2af5c3048df2bfd071",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 32,
+          "name": "Actual leaf settled decay start",
+          "nativeFloat32BytesSHA256": "e6b9e5027e168daa1ff3576b5857bf2e6e4915c954e0976c858b055c7fca4c4c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 33,
+          "name": "Actual measured local leaf soil clearance",
+          "nativeFloat32BytesSHA256": "dc1a04c96eb1095a34e3e43620abffba9e2f2f363680bb0ade03873b5e066cf9",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 34,
+          "name": "Actual second soil contact phase end",
+          "nativeFloat32BytesSHA256": "a2c342a6ca1e65630da4814ef777d50c536d55b85ae41b2af5c3048df2bfd071",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 35,
+          "name": "Actual visible leaf size at release",
+          "nativeFloat32BytesSHA256": "cc640f2045ecdf478cf0947a2ce01e2b31a52528b189b7ce222857ea8e93190a",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactNewSourceFieldsSHA256": {
+        "Actual detached frozen living Euler": "e049f085c6cc58cb79637589298c14fe6edccddc63a04b1d7da5bbdc14af7c83",
+        "Actual detached frozen living leaf root": "761833aec4d81ebb2006a8c80b434d060fe6a9608c531bf2679009afb6d4de31",
+        "Actual drift XY and real terrain center": "6c145e319a1d776e440c688c3808967885a9e00773f01ad07d4d79f009be842f",
+        "Actual first soil contact phase end": "a2c342a6ca1e65630da4814ef777d50c536d55b85ae41b2af5c3048df2bfd071",
+        "Actual ground leaf profile sample 0": "c5a61fe319fbea7337cdeb0324ab77c4e7d3c97ba22a99349934584c4889ec09",
+        "Actual ground leaf profile sample 1": "1d294e3680dae93e057739e441ee0edec61c943e74566a78d269be17e2bee7ee",
+        "Actual ground leaf profile sample 10": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 11": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 12": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 13": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 14": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 15": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 16": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 17": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 18": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 19": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 2": "b575dc7b6d4da4f7b233ffa75262aecf9554b13b9de1d7480fb33a09678d6c89",
+        "Actual ground leaf profile sample 20": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 3": "f85da3c1610ef26c9ee94f4851d760ab201febfe7e442f0a70ffaab774c8b4f1",
+        "Actual ground leaf profile sample 4": "31026457ccce505ef0b6402b86876515ca24db5fa4dd14724b5a1a63f6b20aac",
+        "Actual ground leaf profile sample 5": "4a421097f2ca3a63ba1064f7d46e4090583acc3b694f2696e6ef8008e1afaf6e",
+        "Actual ground leaf profile sample 6": "23a6af57ce793c0d4951c66523e6276196c21df67b800b83b4cf25ff92506c7a",
+        "Actual ground leaf profile sample 7": "6ba7fde2108f376f9be4c06886e1651915d68a7c909adaecf05f26a3770421a2",
+        "Actual ground leaf profile sample 8": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual ground leaf profile sample 9": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Actual leaf grounded decay end": "a2c342a6ca1e65630da4814ef777d50c536d55b85ae41b2af5c3048df2bfd071",
+        "Actual leaf settled decay start": "e6b9e5027e168daa1ff3576b5857bf2e6e4915c954e0976c858b055c7fca4c4c",
+        "Actual measured local leaf soil clearance": "dc1a04c96eb1095a34e3e43620abffba9e2f2f363680bb0ade03873b5e066cf9",
+        "Actual second soil contact phase end": "a2c342a6ca1e65630da4814ef777d50c536d55b85ae41b2af5c3048df2bfd071",
+        "Actual visible leaf size at release": "cc640f2045ecdf478cf0947a2ce01e2b31a52528b189b7ce222857ea8e93190a"
+      },
+      "actualExactOriginalNativeDonorBasisSHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "actualExactOriginalNativeDonorFoldedSHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+      "actualFixtureSourceBytes": 2138,
+      "actualFixtureSourcePath": "field-fixtures/juvenile-leaf.csv",
+      "actualFixtureSourceSHA256": "03605b804522fdd59a6bdb089a02ce540c7ad0b49e93128f2d106c1cfaf6aac0",
+      "actualFullFloat32TableSHA256": "a8080e555b8571b97fa026d1df69665d16a8871f126a9486b0117be602df505f",
+      "actualOriginalDirectLeafRows": 7,
+      "actualOriginalNativeHistoricalFrozenAnchorSHA256": "28df4cec90bb5e6f46ad46462c3f802a4ff4f68dec6e980aec45a367412a19e6",
+      "actualOriginalNativeHistoricalGradeSHA256": "e4b1ce255294d3958bda10c90d0da777e26b023b0ac24924f47da42651f2a1f7",
+      "actualOriginalNativePointPoseHashesByDate": {
+        "1": "bd6018f853d5b45b915a34b7e3550442097c25badf749c4074e0395d2d558d1b",
+        "106": "fbf632a51067439c82db60dd16bce736426386ba98f5d21be68414e88424f9b7",
+        "119": "d763e34d099bf7502ad85feafcb73dbbfdd08e80b5755c501582d4f59be06ca1",
+        "125": "9b9fb46a45d0c7f28528b846c7a8a568bf9ad5279bfb3be718c78e88b18cea41",
+        "132": "585717b66937edb49f55b1b97c7c10ee1725ddc2f0f507e25ea38ab0b8f4de24",
+        "135": "cb94015027f5941e158a3bd8e6aa2f7a90351bd82b15214a0a0192498daf3b74",
+        "143": "f1d704edeb6d100426d14470d0e92882432280366ab48789adad0bcc23251db9",
+        "152": "05e499cbcc08c381ce221ef99cdda65362f1c404a9f18cb684f9f0243a28a38a",
+        "161": "605156389c7ab94c875607bb0bf74b47e794d7a55340db3c560865e88b9c4976",
+        "173": "d20671378f46e685bcacf9746c5a967e8a9473298109ff0925aba5b73d6155da",
+        "18": "0edcef3d42048301334b4967d6923f5bcb914aca09560a298f5744bbc05a73a7",
+        "183": "a355a487c4fa97a85767b882e30f07104a097cc3477a6d59d3b7d1cb73ebc2aa",
+        "192": "d48512265dc01d2f56ad6aedee53060d907cec59b5ffbd665a3615142a244734",
+        "193": "71cc703c85bbf82f42581426e0b3b2118348e96a528fb4fb8472dbb14069ac5b",
+        "205": "161408838206c54b02d087752f565becead040fdf6f357fe6874f84019891f7a",
+        "216": "5843eea9b98049217d805ea8f23ecc1742d0512dde078c929772635603f5e159",
+        "225": "5b6f29efa6b3dad5f67259477d69c56c7d7342993388d1dbeca24a0a980c370f",
+        "226": "b15dbbeb2e13ef42426c411fd3ef09b57231e9835aa9b776137cababcf969021",
+        "233": "e7d4028c0f7241d06b8292546f23f80cc295857929e6d095776c05fa165951bb",
+        "240": "8e3b200daf152d9f7f1cb41ae2a93e7f3c5ba96368d964043ad22de78d9ddee4",
+        "248": "6113e05f90da2917146c23284c0d3cc9a1d46d2e31100c30e288ceb22f105165",
+        "254": "36af22e4e5eb71ec8c5deea8ac83e5a1365a3d1580d5c4fac5be43f8cd70b3e2",
+        "263": "90c85f57d9e8d6781a863625a8429897d7eaf96d11cbe0f054e30ea0935ecbd7",
+        "270": "e32e223f39071422d8a3fe54763fa329ec83fcec15086a3bf246d8197e1fe617",
+        "275": "d63f50b2ba730a4a7744279d3f8905bb41d9c65194de27418459c76d089c3c51",
+        "28": "7b19c9f4b15e866171259a6cd1003b38761f5c7c6979c2af56d8a0b305640469",
+        "282": "bf282acff06b649251d1b74e98d76cab9ace4ebe640c2d158eefba031a076fe8",
+        "37": "7fe48cababcb3429e691a2b40fe3b0a7ed7d088715331ac61cac0c263c0f43a0",
+        "38": "66d0dd55db185ba48049d1d0b9c09f25a30106a630c1f4ddead6ef66fc21bd14",
+        "48": "e0bc061962533ef2752cd722cefe3c1ce1a6be4c897a0616f3853fddd7355ce0",
+        "58": "6322bac237a3fd6245682d66f2fe25e28963c5b7c30b2460d79eae45108e8c0e",
+        "70": "03baf6cb6d4746fd5223aa96310b73cad7da1e28e9c3ed7efd9bda314194362d",
+        "82": "3f1dd7582386ef856897028410fd9650d1501df047bb3c1aa4ec272693486f45",
+        "9": "0f07051fa3f69294fe5cf17622a18552e718dbf00f5fe2520822bfd7609b08b3",
+        "90": "88413b16cfd669d29fa48c5c7ec42310a626e9a6127508a8d0d604ec3fcf75d4"
+      },
+      "actualOriginalNativeRestEulerSHA256": "d2f4ab267d7b2db87cd2826b06af2967b5f91513ee0bc31db2cd6e4673fc6041",
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "a2c342a6ca1e65630da4814ef777d50c536d55b85ae41b2af5c3048df2bfd071",
+        "Flight length": "965b406d71212bd6a2dd5a4cae22c63a669a0d0f287f2b655fae4cf47cdb60a9",
+        "Open span": "880ac2ea71cc7537a81e49de9a10437e9daca2cba8d96b7262d98cd469cea8cb",
+        "Release frame": "b96c69f79c3a41f3ef78f8f02072481e44730eed36ff039c8d9f918713390c9b",
+        "Senescence span": "c6299066fe5e6900dde5fa36a35cf5d9d700843bf3f7eda37b8c3a78c03de7d8",
+        "Specimen scale": "cc640f2045ecdf478cf0947a2ce01e2b31a52528b189b7ce222857ea8e93190a",
+        "Start frame": "9344fb7852f11598f8f33cff4285e00693ddcada44e1e05d76baa59117e08635",
+        "Support axis ordinal": "3addfb141cd7c9c4c6543a82191a3707ac29c7a041217782e61d4d91c691aee8",
+        "Wind and phyllotaxis phase": "cbee7184a3383c5e8bdff8230c42d13371f33db85eab1d5976ffe0fa86c9061e"
+      },
+      "actualOriginalNativeStationEulerSHA256": "a99de9ea22d7c2dfec01652264bc0b6eeea224c26953c8722167e32617c71ca8"
+    },
+    "juvenile node leaf": {
+      "actualColumns": [
+        {
+          "columnCount": 3,
+          "firstColumn": 0,
+          "name": "Actual detached frozen living Euler",
+          "nativeFloat32BytesSHA256": "e68fe675c1e7f00fa2574c19d8e7a417c8502eeebc655d4852857e024f0551f4",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 3,
+          "name": "Actual detached frozen living leaf root",
+          "nativeFloat32BytesSHA256": "c779ec1bbdcc013fa6250537f2f194045e7ac539a61037b8f0188368f9f190b2",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 6,
+          "name": "Actual drift XY and real terrain center",
+          "nativeFloat32BytesSHA256": "4b609decf8b9dd11cc391b27af597170bcf581d022d6b1d4eddc9d73dd9c4f22",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual first soil contact phase end",
+          "nativeFloat32BytesSHA256": "dfacca64c3c623511edab611160fd1e745c2ddc73ad303e4cd22e3bf68c8f28d",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual ground leaf profile sample 0",
+          "nativeFloat32BytesSHA256": "a71b7c2e26f16442361dd7849b68e076d122305bce9a21242c2de6c78e503b76",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 11,
+          "name": "Actual ground leaf profile sample 1",
+          "nativeFloat32BytesSHA256": "d099a5e4c532798b0214a0be9f02dad99fa1ed36b9c49d8723e3a08a4cc9f97a",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 12,
+          "name": "Actual ground leaf profile sample 10",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 13,
+          "name": "Actual ground leaf profile sample 11",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual ground leaf profile sample 12",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual ground leaf profile sample 13",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual ground leaf profile sample 14",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual ground leaf profile sample 15",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual ground leaf profile sample 16",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual ground leaf profile sample 17",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual ground leaf profile sample 18",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual ground leaf profile sample 19",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual ground leaf profile sample 2",
+          "nativeFloat32BytesSHA256": "2bc86ccb422dee9a64b57d06b3a844df8d496c072618cd9511c638a2bd1cad87",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual ground leaf profile sample 20",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual ground leaf profile sample 3",
+          "nativeFloat32BytesSHA256": "24011561d608991a1277071a569c22c13f84edbd67b36b928268916894e5a594",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual ground leaf profile sample 4",
+          "nativeFloat32BytesSHA256": "6c37f0b77b69414e84c31a7031b3905fc8c25e58237e6733332f020bb6b7a204",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual ground leaf profile sample 5",
+          "nativeFloat32BytesSHA256": "50301fcf26b11ceb18798462dd49f094b75a16b4c83895f569482d07645bc928",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual ground leaf profile sample 6",
+          "nativeFloat32BytesSHA256": "491bcf6cff891e4d13ca4c2eab7b8ea624e432780685dc1475b870e99f28cf05",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 28,
+          "name": "Actual ground leaf profile sample 7",
+          "nativeFloat32BytesSHA256": "5f4c0258f70d3b998f2be6a798225957140db96a9b0a3bbbf552076fc17c19f9",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 29,
+          "name": "Actual ground leaf profile sample 8",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 30,
+          "name": "Actual ground leaf profile sample 9",
+          "nativeFloat32BytesSHA256": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 31,
+          "name": "Actual leaf grounded decay end",
+          "nativeFloat32BytesSHA256": "dfacca64c3c623511edab611160fd1e745c2ddc73ad303e4cd22e3bf68c8f28d",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 32,
+          "name": "Actual leaf settled decay start",
+          "nativeFloat32BytesSHA256": "2f8879ab002fa17981029a56d73bd2f874fe1192006d5b22a57c1978b5601c02",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 33,
+          "name": "Actual measured local leaf soil clearance",
+          "nativeFloat32BytesSHA256": "380ddd0149c2b3588ea6fcb8a9053925a44596a2719638dae313ce135e929607",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 34,
+          "name": "Actual second soil contact phase end",
+          "nativeFloat32BytesSHA256": "dfacca64c3c623511edab611160fd1e745c2ddc73ad303e4cd22e3bf68c8f28d",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 35,
+          "name": "Actual visible leaf size at release",
+          "nativeFloat32BytesSHA256": "94f47d774378898be83d7a80e5cd6bc2d98a435259a865f8b8eb0c643ed5ad29",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactNewSourceFieldsSHA256": {
+        "Actual detached frozen living Euler": "e68fe675c1e7f00fa2574c19d8e7a417c8502eeebc655d4852857e024f0551f4",
+        "Actual detached frozen living leaf root": "c779ec1bbdcc013fa6250537f2f194045e7ac539a61037b8f0188368f9f190b2",
+        "Actual drift XY and real terrain center": "4b609decf8b9dd11cc391b27af597170bcf581d022d6b1d4eddc9d73dd9c4f22",
+        "Actual first soil contact phase end": "dfacca64c3c623511edab611160fd1e745c2ddc73ad303e4cd22e3bf68c8f28d",
+        "Actual ground leaf profile sample 0": "a71b7c2e26f16442361dd7849b68e076d122305bce9a21242c2de6c78e503b76",
+        "Actual ground leaf profile sample 1": "d099a5e4c532798b0214a0be9f02dad99fa1ed36b9c49d8723e3a08a4cc9f97a",
+        "Actual ground leaf profile sample 10": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 11": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 12": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 13": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 14": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 15": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 16": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 17": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 18": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 19": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 2": "2bc86ccb422dee9a64b57d06b3a844df8d496c072618cd9511c638a2bd1cad87",
+        "Actual ground leaf profile sample 20": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 3": "24011561d608991a1277071a569c22c13f84edbd67b36b928268916894e5a594",
+        "Actual ground leaf profile sample 4": "6c37f0b77b69414e84c31a7031b3905fc8c25e58237e6733332f020bb6b7a204",
+        "Actual ground leaf profile sample 5": "50301fcf26b11ceb18798462dd49f094b75a16b4c83895f569482d07645bc928",
+        "Actual ground leaf profile sample 6": "491bcf6cff891e4d13ca4c2eab7b8ea624e432780685dc1475b870e99f28cf05",
+        "Actual ground leaf profile sample 7": "5f4c0258f70d3b998f2be6a798225957140db96a9b0a3bbbf552076fc17c19f9",
+        "Actual ground leaf profile sample 8": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual ground leaf profile sample 9": "c0601bc1bac97e69da3ef3e2898aafe64aec5ae4f3ccbdb7649471f76da4ca0e",
+        "Actual leaf grounded decay end": "dfacca64c3c623511edab611160fd1e745c2ddc73ad303e4cd22e3bf68c8f28d",
+        "Actual leaf settled decay start": "2f8879ab002fa17981029a56d73bd2f874fe1192006d5b22a57c1978b5601c02",
+        "Actual measured local leaf soil clearance": "380ddd0149c2b3588ea6fcb8a9053925a44596a2719638dae313ce135e929607",
+        "Actual second soil contact phase end": "dfacca64c3c623511edab611160fd1e745c2ddc73ad303e4cd22e3bf68c8f28d",
+        "Actual visible leaf size at release": "94f47d774378898be83d7a80e5cd6bc2d98a435259a865f8b8eb0c643ed5ad29"
+      },
+      "actualExactOriginalNativeDonorBasisSHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "actualExactOriginalNativeDonorFoldedSHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+      "actualFixtureSourceBytes": 144168,
+      "actualFixtureSourcePath": "field-fixtures/juvenile-node-leaf.csv",
+      "actualFixtureSourceSHA256": "fbc82f862a61540102c07f9c6e15f23ce914f71cd7ba4bafd98aa20dc08c86a6",
+      "actualFullFloat32TableSHA256": "46a0733b54155a0f48e14b1498d70a319a8a413608e82d1ee62bd79b6f8bee1c",
+      "actualOriginalDirectLeafRows": 439,
+      "actualOriginalNativeHistoricalFrozenAnchorSHA256": "69689ef59fa2b7c263b7e3cb3ca3aebdbc9ab45cd8fb5a3f57f8a6e6b66ca906",
+      "actualOriginalNativeHistoricalGradeSHA256": "565e2dc2ad69709c174dda39c550cda4d1a145732b2a86076b45732a83c3e63d",
+      "actualOriginalNativePointPoseHashesByDate": {
+        "1": "8a277535694e06b9d98e945b4f581d3fc6a03735276787f67d0b3c6108c18131",
+        "106": "6019111fc0b84d7c774e789e6deaa1335e375aad330faf49cb08deb6812f674e",
+        "119": "8a2daa3c523be5d0bdb78e78670d787aa37f7a2cdacd547b9c741a6ba6e620de",
+        "125": "64551e93dd0e0f7b2d8a4e091af02ad5115c8186631cd76fb0f3228266dd8eea",
+        "132": "75cbb75d784cf0d969aa9b850070f6611d77eaba4b80d8546812bebf3de476d4",
+        "135": "743d7254c8373352c0dde5b64e09779563ab0c78b046d06dec91ff0e2d674edf",
+        "143": "36dfeb08fa5bf6e62def9b720eeaf85d85a2df2033f0e9c991117cacfaf6539e",
+        "152": "9bb00f43948b141bfd91ae4a560dfddc3cd2801ec6bdbefc528f8ab7004b6a07",
+        "161": "4b352441a0158970bd09152f1952d54739c425a8f69b94ba8af8a73a5c62f98c",
+        "173": "f17ba253da93f29e3137fe001d22edd683f11a4b285a7f1680f8920adf78ebcf",
+        "18": "4777e3a1896e5478508dfee380bb060cfc93ef87fa0b11cc4de3345ee0eeb18c",
+        "183": "f7fae67fc51a58d5f66763910e05a8257f11febe9e90cbc49fb5ef959ab7cc97",
+        "192": "f1e8158b2478f5f72f99327f54c62da9a07a0022d74107702f2a07184c5ef4bf",
+        "193": "8f383f1d1de0b4b7cd254a14ed69ce627378c9f265488165dbc72159e4bfc829",
+        "205": "da6aa9466e55b562c8022b59954c709c094de0a749c730473779f4705461d46e",
+        "216": "e50fb105ec5a5dc7e76b56ed6cbb1e734a9ff47e0ae300db64b6bf252a656261",
+        "225": "fcb5c0389e54056d2225b950021cf5ed54e54343d6b19619cf094e693ec1f510",
+        "226": "edf0a1c98f955f3b22f39c7d39df84e69068f947c5f8d5ed197fafd3638363a0",
+        "233": "05d7e50e11e5c6e326a536b714727d44467893c84833bb691ee2e250e29ac408",
+        "240": "91f1c9a360acf026cb5b9f4cf8c65ef40b56f971670fbef7c1f478b1a0a5bfc0",
+        "248": "1206a542596de5f4ee7601c84789610c1ae02dda7966943251af09c06e2ed198",
+        "254": "3796b3a4434aa3d999b07c5aaeb43b5b773dc7da4e441a5f0b30467558b871cf",
+        "263": "96a9a4659fd5db3d0d4ae8edb89ff99b131a40ab67cf8f25c033cf2b2a037d26",
+        "270": "92adb62962eac6623253c50c0fb55df02dbb2ee6f8626c41ae7dc6c9704cb65f",
+        "275": "5c532b4b2e6b9de6169b2988826effe89e1a4a40d0e27125f98d72ca19e38b29",
+        "28": "4d5fd8a97ee66e8176b80b596111378dce5a77370d360ee5205022a2aa712e6f",
+        "282": "60b36f95d194c186ad29f23d8cd380c7abe85b871b1ddb8b933ab9cd2d0cb28a",
+        "37": "a7b5dba8cb5f67ac70b3df25df18e8875441dafcaece6517e169c6b914481ee9",
+        "38": "6f8f877d0c300e4b8308174d37d002078f8ba7930115bc2bcb6d3baef6141602",
+        "48": "55c39c7c689149c5f98337232c8e6efb75c87024995a53d3591417925156f6f7",
+        "58": "0d59e4dc5f2088735816bd647c04217547f50a7e51689e14bf76323015479343",
+        "70": "eb4b211cfdef6cc8901d9cd39e37df07f221d04569bfc812fae4e0b02c827446",
+        "82": "1e4cc0c74342f42fe3bee6741361686c59fe57c81e454d2b0b5920fd0113eee1",
+        "9": "0388eaf427830bcc0adaec30c0e5320aa957c22f16196d9d8955c4b0e1406ef0",
+        "90": "67d81651ab833ed9d8556920cfd59388913174107e674ebd8e8c66cb63dd03d4"
+      },
+      "actualOriginalNativeRestEulerSHA256": "137ecf4717d8cc1b10a40748a2aadd60fd86f6faa038e884f7c2b74946138686",
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "dfacca64c3c623511edab611160fd1e745c2ddc73ad303e4cd22e3bf68c8f28d",
+        "Flight length": "1b821aea6e026deb92601728c08e83950544b21592236f96fa6431fe7a6c3339",
+        "Open span": "0c3448d3155944e302ab1bd840f7bb565718ffb8fba19605686742487aac7842",
+        "Release frame": "37b84510c09110f346b63a1bc901c113be078147ace84324fa9bddd6cd7e01d4",
+        "Senescence span": "89e9fcd34f9f4d79f9b5c506eb752a06ff680081e3af6844d1d589e9c8e169dc",
+        "Specimen scale": "94f47d774378898be83d7a80e5cd6bc2d98a435259a865f8b8eb0c643ed5ad29",
+        "Start frame": "0df9d7718a5163bc0e2c147002c502fb5535b702c20e8690bd972902917f39ec",
+        "Support axis ordinal": "93971a37e994cd925c2b4ee0308f3c6b7beb649122accc56442e1355ebd261f5",
+        "Wind and phyllotaxis phase": "3f740e97a5d225e6e0f414622646d477e941495782b8b4ec4a385ecdf363f4ea"
+      },
+      "actualOriginalNativeStationEulerSHA256": "6bf213cef847618417b705ddb16aeba9b1f837ac6aae1529dd60fc7a5acabec1"
+    },
+    "leader juvenile leaf": {
+      "actualColumns": [
+        {
+          "columnCount": 3,
+          "firstColumn": 0,
+          "name": "Actual detached frozen living Euler",
+          "nativeFloat32BytesSHA256": "ce395bc6a2a96e3b85ded46567ac847a998adafd16d3331d1033d2ab36c0ef6b",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 3,
+          "name": "Actual detached frozen living leaf root",
+          "nativeFloat32BytesSHA256": "9977a53f08c85b18200812fa6436d9b402be28f4fadcdc06a3fd683af5e30f20",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 6,
+          "name": "Actual drift XY and real terrain center",
+          "nativeFloat32BytesSHA256": "f760f93db8898a53b53a2b586ca4ce3a5d82c2dc8d09ca1cbecd2d9e7fd8b2b9",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual first soil contact phase end",
+          "nativeFloat32BytesSHA256": "a9f27ef825d002383d0a260b3db4d3b6aab5e92a60c4f84a6516312118e70880",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual ground leaf profile sample 0",
+          "nativeFloat32BytesSHA256": "3d41ef3fd8ba013aad61b3c0144d7e361a9420092b7812ccf970a79bced96765",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 11,
+          "name": "Actual ground leaf profile sample 1",
+          "nativeFloat32BytesSHA256": "953485318219d5cb4a0c401bab0fefb69677bbcef2fa1ea3577d02cc5545a481",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 12,
+          "name": "Actual ground leaf profile sample 10",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 13,
+          "name": "Actual ground leaf profile sample 11",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual ground leaf profile sample 12",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual ground leaf profile sample 13",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual ground leaf profile sample 14",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual ground leaf profile sample 15",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual ground leaf profile sample 16",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual ground leaf profile sample 17",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual ground leaf profile sample 18",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual ground leaf profile sample 19",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual ground leaf profile sample 2",
+          "nativeFloat32BytesSHA256": "56c3505a9edcc661f4b36e9045ad9fe105fa2618626725ab56677c86320330e8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual ground leaf profile sample 20",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual ground leaf profile sample 3",
+          "nativeFloat32BytesSHA256": "661accee62c961393174087085eed79bb1a3c52448a12800426002fa8882565c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual ground leaf profile sample 4",
+          "nativeFloat32BytesSHA256": "61f96ec193e8ef08c734038f138cdd2c2e2472f34f3d5f11ef067774e746243b",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual ground leaf profile sample 5",
+          "nativeFloat32BytesSHA256": "8167f2e3aade1ed6eda7810ceff8b1afaa60e2b5316c1d99c105a4140271a518",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual ground leaf profile sample 6",
+          "nativeFloat32BytesSHA256": "1660bb1f3d15ac39cd7f7aca621d883edb618babfd01178414f6fceb581b4dd1",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 28,
+          "name": "Actual ground leaf profile sample 7",
+          "nativeFloat32BytesSHA256": "61118e5431a8c546f8e1ffc15da089ad304af44186104515c1bab4a5aece17bc",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 29,
+          "name": "Actual ground leaf profile sample 8",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 30,
+          "name": "Actual ground leaf profile sample 9",
+          "nativeFloat32BytesSHA256": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 31,
+          "name": "Actual leaf grounded decay end",
+          "nativeFloat32BytesSHA256": "a9f27ef825d002383d0a260b3db4d3b6aab5e92a60c4f84a6516312118e70880",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 32,
+          "name": "Actual leaf settled decay start",
+          "nativeFloat32BytesSHA256": "5863e7e9b073ab2fda2e29960efbaf02c00e31494f951e8d7e24c13e08789e0c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 33,
+          "name": "Actual measured local leaf soil clearance",
+          "nativeFloat32BytesSHA256": "75e17509841e3bcc6cd24009ec5989f8d3d6eb54d980b7b128bc8b375f5e971b",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 34,
+          "name": "Actual second soil contact phase end",
+          "nativeFloat32BytesSHA256": "a9f27ef825d002383d0a260b3db4d3b6aab5e92a60c4f84a6516312118e70880",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 35,
+          "name": "Actual visible leaf size at release",
+          "nativeFloat32BytesSHA256": "a5e4123932518dc0861805b8597f7b57209d78ba38c1c98dcc0f42094acf5a32",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactNewSourceFieldsSHA256": {
+        "Actual detached frozen living Euler": "ce395bc6a2a96e3b85ded46567ac847a998adafd16d3331d1033d2ab36c0ef6b",
+        "Actual detached frozen living leaf root": "9977a53f08c85b18200812fa6436d9b402be28f4fadcdc06a3fd683af5e30f20",
+        "Actual drift XY and real terrain center": "f760f93db8898a53b53a2b586ca4ce3a5d82c2dc8d09ca1cbecd2d9e7fd8b2b9",
+        "Actual first soil contact phase end": "a9f27ef825d002383d0a260b3db4d3b6aab5e92a60c4f84a6516312118e70880",
+        "Actual ground leaf profile sample 0": "3d41ef3fd8ba013aad61b3c0144d7e361a9420092b7812ccf970a79bced96765",
+        "Actual ground leaf profile sample 1": "953485318219d5cb4a0c401bab0fefb69677bbcef2fa1ea3577d02cc5545a481",
+        "Actual ground leaf profile sample 10": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 11": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 12": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 13": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 14": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 15": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 16": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 17": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 18": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 19": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 2": "56c3505a9edcc661f4b36e9045ad9fe105fa2618626725ab56677c86320330e8",
+        "Actual ground leaf profile sample 20": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 3": "661accee62c961393174087085eed79bb1a3c52448a12800426002fa8882565c",
+        "Actual ground leaf profile sample 4": "61f96ec193e8ef08c734038f138cdd2c2e2472f34f3d5f11ef067774e746243b",
+        "Actual ground leaf profile sample 5": "8167f2e3aade1ed6eda7810ceff8b1afaa60e2b5316c1d99c105a4140271a518",
+        "Actual ground leaf profile sample 6": "1660bb1f3d15ac39cd7f7aca621d883edb618babfd01178414f6fceb581b4dd1",
+        "Actual ground leaf profile sample 7": "61118e5431a8c546f8e1ffc15da089ad304af44186104515c1bab4a5aece17bc",
+        "Actual ground leaf profile sample 8": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual ground leaf profile sample 9": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Actual leaf grounded decay end": "a9f27ef825d002383d0a260b3db4d3b6aab5e92a60c4f84a6516312118e70880",
+        "Actual leaf settled decay start": "5863e7e9b073ab2fda2e29960efbaf02c00e31494f951e8d7e24c13e08789e0c",
+        "Actual measured local leaf soil clearance": "75e17509841e3bcc6cd24009ec5989f8d3d6eb54d980b7b128bc8b375f5e971b",
+        "Actual second soil contact phase end": "a9f27ef825d002383d0a260b3db4d3b6aab5e92a60c4f84a6516312118e70880",
+        "Actual visible leaf size at release": "a5e4123932518dc0861805b8597f7b57209d78ba38c1c98dcc0f42094acf5a32"
+      },
+      "actualExactOriginalNativeDonorBasisSHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "actualExactOriginalNativeDonorFoldedSHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+      "actualFixtureSourceBytes": 6238,
+      "actualFixtureSourcePath": "field-fixtures/leader-juvenile-leaf.csv",
+      "actualFixtureSourceSHA256": "3e06c6aa2dd183892ea3bb5d8a7284f8bc28c7e91c234cf871b1e47e893880e8",
+      "actualFullFloat32TableSHA256": "297db2b1b2734ca92751eb3b481747e2cb651db8b2c7a52cc6fed71bd5024268",
+      "actualOriginalDirectLeafRows": 19,
+      "actualOriginalNativeHistoricalFrozenAnchorSHA256": "e35568e8ecad88d32055bce5bb5aa3fd059007930dce84d3f27fc1d135e38b27",
+      "actualOriginalNativeHistoricalGradeSHA256": "e3219d220da1a722589f762bf9608b813c3402eff6a39cfed8de1460a1acedfe",
+      "actualOriginalNativePointPoseHashesByDate": {
+        "1": "3bb63ce6a12354768cca23258ca7702843d7508e3211545e242f74a9e005f9d9",
+        "106": "bf1dbf0e490b00c62846a8f19d72f508c7e7634502b666493c739e5b52595c57",
+        "119": "7b0f3bb8fbce347c2d35bded2ba522e6b133de7d1a02672c4dd1f177ff864302",
+        "125": "fc1b1c61543910d484f769da104678c9339ae47bfbf6c699f43b73a9b689ab7a",
+        "132": "646abaab0c4583a53e0f5efe78574d502f4da38769d5dd708690d4f30e9cb784",
+        "135": "4cd2ea2d89e7ca76abf4ef96a8adef3a6a66c4bba511e7f6a9266dfdbd4b5cc1",
+        "143": "acfc0956d3f872c216d0148658a7a9723acc0dc0c29b295db8af204e059a2710",
+        "152": "96db1a901b074ff7df8ede3cdfaf61add58cb22989c57ed926db97f58097ffdc",
+        "161": "aa69a0d07937136641a9f4af719badbb2294d36e4c15d5a0909d0beb9abfdd17",
+        "173": "1ca99bd1320c20a214a25a89914b59f407656f4452fed458916c94d95669cec4",
+        "18": "3c37bbb4ac619986042fb184cdb437d7aedc1d5d320b0d3a2dde5893e5b9dc39",
+        "183": "b009049d0c2341d062f4642d510c63bcb3b60f2f586c9fdf080e01692cbb3aa8",
+        "192": "2f6885a0276c70df7b0f6dc7da48b0016e09bf87718539dcad77a9c1196b6313",
+        "193": "e0f162c430fce836efddb04eab64b29226ba217ef38f9f0dc9283b3149c07df0",
+        "205": "edb3ab08fd146ff30b5a9a3b3294f16d992eff37bfc7e8f3fab7fc39fce2e3cd",
+        "216": "bafdb75a650d472ec4a48bc58487a95bdedfb20253bc79deffa16e53c929e4d3",
+        "225": "eec2df94b8a366144c5f6c042a12e6d9252b9377389d4a32edca3faaa2bfe6dc",
+        "226": "5492245a06cf2afbd456528d34a9271aa69fdc72a27c29def269057a346002cf",
+        "233": "2167e30cb8cbe05be34fa3257c22e01437a87ac119697e77e7a9737bd15b91da",
+        "240": "32af40b856a2e8c36161c09a13ce49effa5ebe9838d3443325b80f3d09bb6dce",
+        "248": "fab54d67b3fc41fa9ed89c885e99971757ccf29bd80fe502f22f2090ca19b23e",
+        "254": "46509684487ded54593f8fcd40463a2b1b9595e31105300815e133fab0dd434c",
+        "263": "26bc022f77a809d9e2091ae25ff0be2846bd9c6a4ac96cd87e28d599923179af",
+        "270": "616b290e8caf7ab92255df9b4ecea6a25704bee12edd8b61fc1b192fe6f49815",
+        "275": "969a30648fca383854872bc07e25b5086405a30c4a7f4e8e1164cedfa9e04e34",
+        "28": "0e62e0b6e409e8c28ae5022e274d4311328370d1f025499c5c035f959e6dff4d",
+        "282": "b920d08c3ba23c39b0c38d77fcea9580c98e153bda1dba57bac6dd9ad92dfc66",
+        "37": "b225a99ebff49f10d2c1beb4a9ce68f5d01895c2e1f33f5c5d291dcde213f726",
+        "38": "b1880edbdab16c5ec8d654fbb543ca84ab168553291106bb5cc55ff425f9bf9e",
+        "48": "629febbf2181926bf2868388d9fa1e9ac96d595993a90652c8f30c67c3563d38",
+        "58": "35ba5dae4fa4cbce4b883008fc100bf68bf5c2cbf0dd11a9bcd14eb9846b359a",
+        "70": "ed3ad96942e449ba1ebfe3b332a07c51d482b4d53b275df66a87729b9c5e1152",
+        "82": "ade8a7883e5cd7a521dbde1c6ff587112f5e4dd22815b5f6c359fc2acadf8264",
+        "9": "9681bebaba92951379580c3fb923aaa89dc5fc3d18adf8f4021edace78505fad",
+        "90": "c041b7029bb831fe7b76f3e2140544e3d5354f72b09523f38c893d38ed2b18d9"
+      },
+      "actualOriginalNativeRestEulerSHA256": "8f56db6e15d45e7ab1eba3a0ccb60fc44611c717c8f28dad6ddfa7eaccd9f6c1",
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "ccd9bf2fac4cdf1ad4e2bff78ac071a38374018cc6e9791e5c6fdfb143686685",
+        "Flight length": "4d0896ca3fdc7664b45fa394c3c5bcc626c2e0816337fb8e24c2c9ed4d05fbb8",
+        "Open span": "c3ac1c139308692bb456b847e2834779ea06f824ceaf9fb0b2c909ffae4573c9",
+        "Release frame": "7402b5085b6f113cafbbf79e3417d2294b2f2506f45a9cc774868a13b548f0a2",
+        "Senescence span": "37b8859aee06367b01280d227f09199f4fca34fece10485af836e3ead96f954f",
+        "Specimen scale": "44b674bf9beccb64cf919052a7a1e250df7b361370dcaba8688716b509a4f08a",
+        "Start frame": "a03f73d727697a69412f08bd834bb6e516c2dc474bd1fca149d445888dc4909c",
+        "Support axis ordinal": "f2c0d5456a983ecd12e314fcfa19879179fc8424343baeb1325457472ae85601",
+        "Wind and phyllotaxis phase": "803a415cf5b32117628cd57c8252db55fcb10a607ba16e9a60b4c45a89f33398"
+      },
+      "actualOriginalNativeStationEulerSHA256": "bc7c31fb3ed0c08cbef25262b563016978eb921be0745598ada6c7a06b63e5ce"
+    },
+    "nursery leaf": {
+      "actualColumns": [
+        {
+          "columnCount": 3,
+          "firstColumn": 0,
+          "name": "Actual detached frozen living Euler",
+          "nativeFloat32BytesSHA256": "ee32ffbc85f9673a9f92ccaf10d6d8ba7fe9f423c27daab55ce25d71b3a3260c",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 3,
+          "name": "Actual detached frozen living leaf root",
+          "nativeFloat32BytesSHA256": "31822e64f348883a99a50e9c458319f36b9d98a2f92ae719d3dfc08c28c87ee2",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 6,
+          "name": "Actual drift XY and real terrain center",
+          "nativeFloat32BytesSHA256": "c900e14c0c29b8cba5d8d477ed2ea89e283c10fa530518fafca1bfcd25fcadd3",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual first soil contact phase end",
+          "nativeFloat32BytesSHA256": "23f1ba7cd3119426c1d428f02a1a6b24dadea2d5928da763d6f281f5989a09df",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual ground leaf profile sample 0",
+          "nativeFloat32BytesSHA256": "44c575b8d889954489b99625e70b940297b86be957ca4b3da892aad731df7523",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 11,
+          "name": "Actual ground leaf profile sample 1",
+          "nativeFloat32BytesSHA256": "bf9aa2ef89472953752ddfdb3f4060a31d500bf0b0cfcadde3a57326729de368",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 12,
+          "name": "Actual ground leaf profile sample 10",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 13,
+          "name": "Actual ground leaf profile sample 11",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual ground leaf profile sample 12",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual ground leaf profile sample 13",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual ground leaf profile sample 14",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual ground leaf profile sample 15",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual ground leaf profile sample 16",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual ground leaf profile sample 17",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual ground leaf profile sample 18",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual ground leaf profile sample 19",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual ground leaf profile sample 2",
+          "nativeFloat32BytesSHA256": "cad21767d1f0525a8f93e7d72c03d92312c60752ae56f70769e3c951b331763a",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual ground leaf profile sample 20",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual ground leaf profile sample 3",
+          "nativeFloat32BytesSHA256": "8df2a8fb5bb3d5a1cf75c3738249f49a54aa70cc1b6e1578f6e1670f543a5f21",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual ground leaf profile sample 4",
+          "nativeFloat32BytesSHA256": "1434766870fde692d6a6ecfa6296c5b08c92bf3b772f02852baea5a8f25246ab",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual ground leaf profile sample 5",
+          "nativeFloat32BytesSHA256": "f6bfbbdd1ad3f56ef0523f9c53f2cbb5e3e9653c7dfff53baed754617efc32ad",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual ground leaf profile sample 6",
+          "nativeFloat32BytesSHA256": "73c1b7f8a3d3f69fbcdf4a4c4128f0e824217bdc1c7d24a5bf88ac3703266455",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 28,
+          "name": "Actual ground leaf profile sample 7",
+          "nativeFloat32BytesSHA256": "b7b3f3fce899e6d24d2efc58723f4d2e5b702023ab339fe55e5fe2f19fe7898c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 29,
+          "name": "Actual ground leaf profile sample 8",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 30,
+          "name": "Actual ground leaf profile sample 9",
+          "nativeFloat32BytesSHA256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 31,
+          "name": "Actual leaf grounded decay end",
+          "nativeFloat32BytesSHA256": "23f1ba7cd3119426c1d428f02a1a6b24dadea2d5928da763d6f281f5989a09df",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 32,
+          "name": "Actual leaf settled decay start",
+          "nativeFloat32BytesSHA256": "9a8613d684bb903b5063d9f8cee415c982e11dc5a12eb69dc94931fefdbe8935",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 33,
+          "name": "Actual measured local leaf soil clearance",
+          "nativeFloat32BytesSHA256": "168fa442b7acb9cc48f6148e1fc1d7c5f9ae8012a5f41ba116319e0885906810",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 34,
+          "name": "Actual second soil contact phase end",
+          "nativeFloat32BytesSHA256": "23f1ba7cd3119426c1d428f02a1a6b24dadea2d5928da763d6f281f5989a09df",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 35,
+          "name": "Actual visible leaf size at release",
+          "nativeFloat32BytesSHA256": "bc2bc6fc93077e3c778464f250ffd5100b9896030ef6bd50d5b9e67f2d747981",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactNewSourceFieldsSHA256": {
+        "Actual detached frozen living Euler": "ee32ffbc85f9673a9f92ccaf10d6d8ba7fe9f423c27daab55ce25d71b3a3260c",
+        "Actual detached frozen living leaf root": "31822e64f348883a99a50e9c458319f36b9d98a2f92ae719d3dfc08c28c87ee2",
+        "Actual drift XY and real terrain center": "c900e14c0c29b8cba5d8d477ed2ea89e283c10fa530518fafca1bfcd25fcadd3",
+        "Actual first soil contact phase end": "23f1ba7cd3119426c1d428f02a1a6b24dadea2d5928da763d6f281f5989a09df",
+        "Actual ground leaf profile sample 0": "44c575b8d889954489b99625e70b940297b86be957ca4b3da892aad731df7523",
+        "Actual ground leaf profile sample 1": "bf9aa2ef89472953752ddfdb3f4060a31d500bf0b0cfcadde3a57326729de368",
+        "Actual ground leaf profile sample 10": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 11": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 12": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 13": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 14": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 15": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 16": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 17": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 18": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 19": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 2": "cad21767d1f0525a8f93e7d72c03d92312c60752ae56f70769e3c951b331763a",
+        "Actual ground leaf profile sample 20": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 3": "8df2a8fb5bb3d5a1cf75c3738249f49a54aa70cc1b6e1578f6e1670f543a5f21",
+        "Actual ground leaf profile sample 4": "1434766870fde692d6a6ecfa6296c5b08c92bf3b772f02852baea5a8f25246ab",
+        "Actual ground leaf profile sample 5": "f6bfbbdd1ad3f56ef0523f9c53f2cbb5e3e9653c7dfff53baed754617efc32ad",
+        "Actual ground leaf profile sample 6": "73c1b7f8a3d3f69fbcdf4a4c4128f0e824217bdc1c7d24a5bf88ac3703266455",
+        "Actual ground leaf profile sample 7": "b7b3f3fce899e6d24d2efc58723f4d2e5b702023ab339fe55e5fe2f19fe7898c",
+        "Actual ground leaf profile sample 8": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual ground leaf profile sample 9": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Actual leaf grounded decay end": "23f1ba7cd3119426c1d428f02a1a6b24dadea2d5928da763d6f281f5989a09df",
+        "Actual leaf settled decay start": "9a8613d684bb903b5063d9f8cee415c982e11dc5a12eb69dc94931fefdbe8935",
+        "Actual measured local leaf soil clearance": "168fa442b7acb9cc48f6148e1fc1d7c5f9ae8012a5f41ba116319e0885906810",
+        "Actual second soil contact phase end": "23f1ba7cd3119426c1d428f02a1a6b24dadea2d5928da763d6f281f5989a09df",
+        "Actual visible leaf size at release": "bc2bc6fc93077e3c778464f250ffd5100b9896030ef6bd50d5b9e67f2d747981"
+      },
+      "actualExactOriginalNativeDonorBasisSHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "actualExactOriginalNativeDonorFoldedSHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+      "actualFixtureSourceBytes": 1232,
+      "actualFixtureSourcePath": "field-fixtures/nursery-leaf.csv",
+      "actualFixtureSourceSHA256": "4ec6bee8f3dd28277ab7c82bb7a980908588618d79ffe3dbc6b194ab78941081",
+      "actualFullFloat32TableSHA256": "cc9c80a4ebecda083053344ea9a390088e3c293966113b7bba7b8c7688b04004",
+      "actualOriginalDirectLeafRows": 4,
+      "actualOriginalNativeHistoricalFrozenAnchorSHA256": "e45f45279f1640f8352b3f8767a672b23ce8f0c25bec6bbd2578f1d6b8697a4d",
+      "actualOriginalNativeHistoricalGradeSHA256": "bf6d1908c2af5bd19aa93e02043149db0cb8ff83e99ddb6e2a340ff81490fbb0",
+      "actualOriginalNativePointPoseHashesByDate": {
+        "1": "b4a2113748df8fdac4a2ac1cc04b8a75c9d160401cb5531c9ec7b4208fc609fa",
+        "106": "e65085efdb68e6d6cf783e42d945530c3ade1661b391388be9df0d052e81b3fb",
+        "119": "e3a37368a9030bf287a830f0531751f983982c2755423eee6e68e4847b619136",
+        "125": "67f0b853b2d0c0c596a52d3d1766fdcfd3f3ae244c4455ef01b00afb7950a801",
+        "132": "cac522de441a46cdc9bbb147322a4f980894122408d6bf53af04f145e4eba6f8",
+        "135": "058349cd06a172f87de8f0d8b668270198cfaecaf95fc72006ebbb9a46e35971",
+        "143": "f816427e8656b0fd8ca22cd3f188ca451b3ede49e56e99316ac7fe6c5c1da530",
+        "152": "69cb7681b37723fdb8b6d7b6e8b5ca84a9239b0e9eb811b62b61c3ae383fb5da",
+        "161": "e0b4778bc89d7f376b617c27846253a7ea7abffdce79aaa32a1abc12d50839f1",
+        "173": "ab2621ff79dcb1c63023937122dd0d5249073566052b35de23e402198fa118f3",
+        "18": "8406d522042bf0931587650927eaadd6568c8e73b0540c259fa4bc6b1dc25afc",
+        "183": "bfe39a5651f8d0d65acc7a727e9365183c44b7fbf8ff47f85a978ba466f99b87",
+        "192": "12b0e12ebb783c97d501e3de240f493a6816c2bc70af9ef923ad510a2376c2af",
+        "193": "745d64be4cbd6f156c5d4749a969023a12b6896fe046881e09f776a95e63c919",
+        "205": "a11cb0e058e2490e4d769c98db81fa13d4ca33cad582eff0ad1feba128ac4c9d",
+        "216": "059630fedfd2fc78340b426213cdaa8f85f2f4bd12941548090d36cf1a12e14f",
+        "225": "4c1fa29d71754429f2c5181ee9197d152ee501eccc39c2713c6d05a2253474a6",
+        "226": "a5aea2e43595a18683603a077efaee0f88f0f641025309504d5a7c8a8405cfd5",
+        "233": "c4849efefb20419707d3eee192b52c092ebe0d8971fc6bafbd159f7045cb2b79",
+        "240": "9cdfe5694704b6d8900af4cf2e9914743389478118cca9bc08cc689904796a15",
+        "248": "f85d6c2d3430e7ea1ec07ea8985309df0a18890c8869a6e04ff00accfa0405a1",
+        "254": "7d57ac35fc6888f63755bbe97e437f54aa8d870dd923645bf6df9c0d8777e089",
+        "263": "3e290a6b9225fc7ccc030c8ba81dc261e137e69b08c71b1ea6289615bdef961f",
+        "270": "d7f1ff9f36f97e290ffd9692feb13f8affe0bfb699aa2dd03666f2d48be746d6",
+        "275": "e6e5fb1a4ba63ee551a638d0393781c3f7a49e7323e03e3ba41ae28124c28808",
+        "28": "d49225994f46bb3c5425e7d9d18bf9d0fd5064df29d81b287188260945f9f4ae",
+        "282": "ccf1e6f26297ca057476e495b1d4b861607680bf11e0b2d055991a5076376614",
+        "37": "236b9a325cded97c78ecd14f131b4e243c14eb16dc55ff0b1066369b380b8955",
+        "38": "91907035b703a5a7626a1b70b5a7c4c5ae54b033095529b1e745afc46935f906",
+        "48": "8aba3a25f78e6d7a99b3328dd8784b48b4cb9a42583973ae4e1fd4607a395518",
+        "58": "1fae365b299925ffdbdc3bc4eb873a9fd65f98c24041a729dd886335e5c23db1",
+        "70": "d8a92ca15febef6adf3166cc2ccf262d20fc4a90c9674b5ec2c994a1191c9a16",
+        "82": "142491d74c3b324e6165451684e4b54b6aa5c2306147634c55ec09f188f1d5e6",
+        "9": "efd2687bb3cfad767806e88b19aceb2e3e89927df4f8fb2998867e5e6eb3a173",
+        "90": "e0b0036c01b2739396c38f59a3e0e908fbba9b37f9d839552436d1a6cf0158d3"
+      },
+      "actualOriginalNativeRestEulerSHA256": "bfc8d36ea2b41cdbcd69abac80df34f0778554d59fa58c86851706ff8c77aadc",
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "23f1ba7cd3119426c1d428f02a1a6b24dadea2d5928da763d6f281f5989a09df",
+        "Flight length": "1b5b842e677f969b0db0f976fbd3c61c24cc61af4e17553977114c4d09602958",
+        "Open span": "be09359ed0fa4aa379e574233b65f9dc2a472fa3ee03ecd6dda5e601be4916ce",
+        "Release frame": "44664a0a33f3b54a9b6eb77758f1ccd72e7ddbe7a29aaf22b425d821bbc0b8a1",
+        "Senescence span": "f4fc67605cc4189556d0bda26774416504a186b39d30eed86f45af1b1ae989cd",
+        "Specimen scale": "37478c943b6172e6aa0cab72dc43f6919d2aaceb4a7ed32f4d65f63e59095b34",
+        "Start frame": "68372b5c54a71cabc58114f9a8f91973013b059fc0ec365019877f2e429863be",
+        "Support axis ordinal": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "Wind and phyllotaxis phase": "c9745fa7c90002bb1ebd3116d0dce653b3951f39e6d595b626fbf01c08137ace"
+      },
+      "actualOriginalNativeStationEulerSHA256": "9a33590314d8f796ac8c908187ffbed253145aa78235a10036ea9976b534cf40"
+    },
+    "young heart": {
+      "actualColumns": [
+        {
+          "columnCount": 3,
+          "firstColumn": 0,
+          "name": "Actual detached frozen living Euler",
+          "nativeFloat32BytesSHA256": "bafc89b6507cd6dc9d69e5eb24c5bcb532e5b847d3d8b386ae1299e451ac4103",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 3,
+          "name": "Actual detached frozen living leaf root",
+          "nativeFloat32BytesSHA256": "6b029ab59e9ecf74ab76c8b94e40fe06ce111fb35b90d60d46d38edb45ee6d0a",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 3,
+          "firstColumn": 6,
+          "name": "Actual drift XY and real terrain center",
+          "nativeFloat32BytesSHA256": "cc998da234311da6b6c93403f3f9d78ece2b0df1785291f58e7fc9d3d4a0b76d",
+          "type": "FLOAT_VECTOR"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 9,
+          "name": "Actual first soil contact phase end",
+          "nativeFloat32BytesSHA256": "3b21c80be178970771277dceb291584e34c2f00e5170f5f7c85a3d0a5d915ddb",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 10,
+          "name": "Actual ground leaf profile sample 0",
+          "nativeFloat32BytesSHA256": "d76a2b8e91ba2fdc2f98ae62f34e9de67ee9b3bac631d918e46755b395a11e70",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 11,
+          "name": "Actual ground leaf profile sample 1",
+          "nativeFloat32BytesSHA256": "45048d6ed6e30af4d127f1beb84bfb4ab2aae3b664da56cf88b9eca304f7ce05",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 12,
+          "name": "Actual ground leaf profile sample 10",
+          "nativeFloat32BytesSHA256": "0cf07785a87e6dcfca4bc79d59d2b70facefd8e453bad874a28cea8bbfb86ec0",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 13,
+          "name": "Actual ground leaf profile sample 11",
+          "nativeFloat32BytesSHA256": "7b1f167571d7c81896dc94f8e8d8eef4f6cab26a84516940339d032260f1c227",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 14,
+          "name": "Actual ground leaf profile sample 12",
+          "nativeFloat32BytesSHA256": "0daaa537c68c9d0f675ad05a78517e419da1cc1f403b393580dc2ac34c7b4788",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 15,
+          "name": "Actual ground leaf profile sample 13",
+          "nativeFloat32BytesSHA256": "714d93b6e71f261079b1e317da87c47f96f2f256a155ea0c9946bfec23ae4ffa",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 16,
+          "name": "Actual ground leaf profile sample 14",
+          "nativeFloat32BytesSHA256": "3979f5fe1ae0232524ef4d1bd06c73101668797e456d626308c70979764ff8f8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 17,
+          "name": "Actual ground leaf profile sample 15",
+          "nativeFloat32BytesSHA256": "84d76891d84f2ba230565285df2af4e876605edc8e87b8cea3557112b4699cd6",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 18,
+          "name": "Actual ground leaf profile sample 16",
+          "nativeFloat32BytesSHA256": "1efda113c125be526dfcb981789936b9060c33ff1c455b4905fd2c4bacdb0d00",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 19,
+          "name": "Actual ground leaf profile sample 17",
+          "nativeFloat32BytesSHA256": "d767813f377e78b85391de798c08183d9bb7900314a7fa3e0afe91e7e8584ee8",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 20,
+          "name": "Actual ground leaf profile sample 18",
+          "nativeFloat32BytesSHA256": "c37263258a25ea5b0bd2ed9186259496eca2efb210d8bb75254e03b3ed347f38",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 21,
+          "name": "Actual ground leaf profile sample 19",
+          "nativeFloat32BytesSHA256": "0b8f1eaa0e7b005e3dd9126d28f93990211de6e816f1dd8d175ace6671772ee0",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 22,
+          "name": "Actual ground leaf profile sample 2",
+          "nativeFloat32BytesSHA256": "c6b769e00c04763f24cc77c4f358a0ad1120ff4578ab5363a000b44b552a94ca",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 23,
+          "name": "Actual ground leaf profile sample 20",
+          "nativeFloat32BytesSHA256": "1e039567cafb546c00adcd32f711be4e42f87d08102b30a70b228c656315a067",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 24,
+          "name": "Actual ground leaf profile sample 3",
+          "nativeFloat32BytesSHA256": "66f557d2fdd831f59ae5b876262132de441a13717606c18f67c2aeeea1728d35",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 25,
+          "name": "Actual ground leaf profile sample 4",
+          "nativeFloat32BytesSHA256": "2ead69fb010cc4f8e382a2212724f7db1ac07d396150973dbd0e1f2767a9943b",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 26,
+          "name": "Actual ground leaf profile sample 5",
+          "nativeFloat32BytesSHA256": "0be7cc28fc56d059ef1fb218691a8f2d70639a02f62aad30ba9a05353d58486c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 27,
+          "name": "Actual ground leaf profile sample 6",
+          "nativeFloat32BytesSHA256": "95b8c62d1ffdcb1ea7e7157a3d7bf1fa8d24291776bddde3b43fbdf7e3b1f396",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 28,
+          "name": "Actual ground leaf profile sample 7",
+          "nativeFloat32BytesSHA256": "469f4ef0056b9ca8a8eda1477f4db3709fda53d25c9bca23115a3caf8832beca",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 29,
+          "name": "Actual ground leaf profile sample 8",
+          "nativeFloat32BytesSHA256": "667aec6360fe2b30281eb7ef43cf252a5491a7c9b8a3240a2dec471c47a01f18",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 30,
+          "name": "Actual ground leaf profile sample 9",
+          "nativeFloat32BytesSHA256": "faa2697348d9a4a67f1a1fdfc4dfa783e778573eac056d742779edf8e3e37c8c",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 31,
+          "name": "Actual leaf grounded decay end",
+          "nativeFloat32BytesSHA256": "3292b2ec7709d0405aa7367de8e63fa67a97f2dbaa5fb6af0798ba837a7560e6",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 32,
+          "name": "Actual leaf settled decay start",
+          "nativeFloat32BytesSHA256": "565ffa37ab8f15b63b5e2ddcbf4611cf635d702572037cf4781bd217900a700b",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 33,
+          "name": "Actual measured local leaf soil clearance",
+          "nativeFloat32BytesSHA256": "13af54182f9bc9655b54d33bd58797cf94f5592282a1d2ecda2e64d9000fcfed",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 34,
+          "name": "Actual second soil contact phase end",
+          "nativeFloat32BytesSHA256": "9821623de4c01c1c35a7893a3a9f7ecbc584f3d0b4a9f9b77e683b1db071da46",
+          "type": "FLOAT"
+        },
+        {
+          "columnCount": 1,
+          "firstColumn": 35,
+          "name": "Actual visible leaf size at release",
+          "nativeFloat32BytesSHA256": "113f22b75fb75ac6b4e9337e8b27a567a3d3d428aa5b298144a1e7612c7fe9b0",
+          "type": "FLOAT"
+        }
+      ],
+      "actualExactNewSourceFieldsSHA256": {
+        "Actual detached frozen living Euler": "bafc89b6507cd6dc9d69e5eb24c5bcb532e5b847d3d8b386ae1299e451ac4103",
+        "Actual detached frozen living leaf root": "6b029ab59e9ecf74ab76c8b94e40fe06ce111fb35b90d60d46d38edb45ee6d0a",
+        "Actual drift XY and real terrain center": "cc998da234311da6b6c93403f3f9d78ece2b0df1785291f58e7fc9d3d4a0b76d",
+        "Actual first soil contact phase end": "3b21c80be178970771277dceb291584e34c2f00e5170f5f7c85a3d0a5d915ddb",
+        "Actual ground leaf profile sample 0": "d76a2b8e91ba2fdc2f98ae62f34e9de67ee9b3bac631d918e46755b395a11e70",
+        "Actual ground leaf profile sample 1": "45048d6ed6e30af4d127f1beb84bfb4ab2aae3b664da56cf88b9eca304f7ce05",
+        "Actual ground leaf profile sample 10": "0cf07785a87e6dcfca4bc79d59d2b70facefd8e453bad874a28cea8bbfb86ec0",
+        "Actual ground leaf profile sample 11": "7b1f167571d7c81896dc94f8e8d8eef4f6cab26a84516940339d032260f1c227",
+        "Actual ground leaf profile sample 12": "0daaa537c68c9d0f675ad05a78517e419da1cc1f403b393580dc2ac34c7b4788",
+        "Actual ground leaf profile sample 13": "714d93b6e71f261079b1e317da87c47f96f2f256a155ea0c9946bfec23ae4ffa",
+        "Actual ground leaf profile sample 14": "3979f5fe1ae0232524ef4d1bd06c73101668797e456d626308c70979764ff8f8",
+        "Actual ground leaf profile sample 15": "84d76891d84f2ba230565285df2af4e876605edc8e87b8cea3557112b4699cd6",
+        "Actual ground leaf profile sample 16": "1efda113c125be526dfcb981789936b9060c33ff1c455b4905fd2c4bacdb0d00",
+        "Actual ground leaf profile sample 17": "d767813f377e78b85391de798c08183d9bb7900314a7fa3e0afe91e7e8584ee8",
+        "Actual ground leaf profile sample 18": "c37263258a25ea5b0bd2ed9186259496eca2efb210d8bb75254e03b3ed347f38",
+        "Actual ground leaf profile sample 19": "0b8f1eaa0e7b005e3dd9126d28f93990211de6e816f1dd8d175ace6671772ee0",
+        "Actual ground leaf profile sample 2": "c6b769e00c04763f24cc77c4f358a0ad1120ff4578ab5363a000b44b552a94ca",
+        "Actual ground leaf profile sample 20": "1e039567cafb546c00adcd32f711be4e42f87d08102b30a70b228c656315a067",
+        "Actual ground leaf profile sample 3": "66f557d2fdd831f59ae5b876262132de441a13717606c18f67c2aeeea1728d35",
+        "Actual ground leaf profile sample 4": "2ead69fb010cc4f8e382a2212724f7db1ac07d396150973dbd0e1f2767a9943b",
+        "Actual ground leaf profile sample 5": "0be7cc28fc56d059ef1fb218691a8f2d70639a02f62aad30ba9a05353d58486c",
+        "Actual ground leaf profile sample 6": "95b8c62d1ffdcb1ea7e7157a3d7bf1fa8d24291776bddde3b43fbdf7e3b1f396",
+        "Actual ground leaf profile sample 7": "469f4ef0056b9ca8a8eda1477f4db3709fda53d25c9bca23115a3caf8832beca",
+        "Actual ground leaf profile sample 8": "667aec6360fe2b30281eb7ef43cf252a5491a7c9b8a3240a2dec471c47a01f18",
+        "Actual ground leaf profile sample 9": "faa2697348d9a4a67f1a1fdfc4dfa783e778573eac056d742779edf8e3e37c8c",
+        "Actual leaf grounded decay end": "3292b2ec7709d0405aa7367de8e63fa67a97f2dbaa5fb6af0798ba837a7560e6",
+        "Actual leaf settled decay start": "565ffa37ab8f15b63b5e2ddcbf4611cf635d702572037cf4781bd217900a700b",
+        "Actual measured local leaf soil clearance": "13af54182f9bc9655b54d33bd58797cf94f5592282a1d2ecda2e64d9000fcfed",
+        "Actual second soil contact phase end": "9821623de4c01c1c35a7893a3a9f7ecbc584f3d0b4a9f9b77e683b1db071da46",
+        "Actual visible leaf size at release": "113f22b75fb75ac6b4e9337e8b27a567a3d3d428aa5b298144a1e7612c7fe9b0"
+      },
+      "actualExactOriginalNativeDonorBasisSHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "actualExactOriginalNativeDonorFoldedSHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+      "actualFixtureSourceBytes": 2057040,
+      "actualFixtureSourcePath": "field-fixtures/young-heart.csv",
+      "actualFixtureSourceSHA256": "49207a664e03c50295615406a099b6a1c126a251b7c2a16c0acb71d490399eb2",
+      "actualFullFloat32TableSHA256": "06a404037fe27928c35f2659777e69f0a7162b4788c51b153598835d44e2f083",
+      "actualOriginalDirectLeafRows": 4614,
+      "actualOriginalNativeHistoricalFrozenAnchorSHA256": "e3279f957a55015c5d99c7ad462604992c83399885cfaf196d18c2a0fbcee8cd",
+      "actualOriginalNativeHistoricalGradeSHA256": "5d82b5a202825d2d01c4fa26e2dab7dcadb1de30e1799bc2ada3f6ed1ab869aa",
+      "actualOriginalNativePointPoseHashesByDate": {
+        "1": "e0a7778882d37ae17e74b0d28f819e63abb633ffc3a6705ce6fc063d68b28c53",
+        "106": "89481e1efa2614c4183581993c2abd2040b168aee93f48941a29fc6ad7568a4c",
+        "119": "605364019b3a007983fbbab153c22f9ebee630608c18b283f8dba41c93c2fea1",
+        "125": "ad973be67ea19321ee98797dc7beb0eee8f0a1733b237edd3d82f7aedd9f9b5d",
+        "132": "0711187bb1d711649b1c0c91d9b687202f48be9e4eb35b74205b45e39bf8b108",
+        "135": "d691b5598eb957616ab02dbf9d596bcb47a2c5fb808350d1f7da280c71bf868f",
+        "143": "0367e851a5d53e8e4800be95863227bb8f8d29009b4b5c2f03ebb8d6a0fbe289",
+        "152": "33d1b9728d428fbc53f3c22bc1b174b679ce43d969e3767182944ac46165ff9b",
+        "161": "b83b29d0b0e7be387b9d23183e10139b3726f1e5a8665c63ef3d6636a664a8d0",
+        "173": "09a3bb4c12364504b9dd281b06ad7b192f4a1d41da2c891908801fa880c5ad5f",
+        "18": "4eb22ef44f1edebc77c9553d037c7d0e89d7fadf070aac41194580651c602c68",
+        "183": "7a3190051cc1e6f561372266734d9e5d664d33b4ca1e464d4aaf884a09d517be",
+        "192": "c0659ec12ee7ec3fd382608b3fcaf6d01eb17b32c02b146d56b4938b30b721b1",
+        "193": "16a7f478a4977b6f34aade35a3d48633ca47e9ffa458c7a164cf04ef11c7e188",
+        "205": "47ee7b5b9ba8d3b5ce35af0ec58c3d3e069984e8f53736b2c4729d39cb154042",
+        "216": "794d50460e5daca50d6be16d74a6d651ff529eb67d59a9ec75b17942f897a8c0",
+        "225": "41e641fa85f1ca742b2a237d8e79f1158fb45091dee358913eab351dfff22899",
+        "226": "9a857a581246f5c6757540a54177cf22f7055edb2042f749fad5e2918cf41a18",
+        "233": "f4273329acd6256518d421944dbdc6bec8c369b1fb18948dccde3790b1fd8903",
+        "240": "48271ed2e52c83a48765c87f6fd9dffdccaca6db6fae97fe733a720d008fb444",
+        "248": "a2fe4f97134a048bc0d7b08def817f4818cf0a101a5a47ad73043f0696ed7cef",
+        "254": "468256cc3303568a9892d00d98c393e5b4f30fa2d2b17176a5167633ab68df5b",
+        "263": "ddc8cc58340a8fec751f1fcbfdfe1e75c3d48df55bfbee1df12413d304f668bd",
+        "270": "ee4daa7af5c189f35c5166fd074ef59954ddccb196c6e5e4ce52682bdbbe6ecc",
+        "275": "57581d745e247dd936b90265d3d272f5bd7f9c52affe76b9359e9dd996c12d4d",
+        "28": "b1d945ece11ee34f863d2c119092d17734fbe515d72d32205f1559ca606dcafa",
+        "282": "53c0c00dc006a9bf49820ab0aad609ef48b12831eb1317f3783f156c2d18ef20",
+        "37": "780f8960105d96de80484dbdbb3633c8e78a3b7be58fba4b9c49b1af814fcd63",
+        "38": "70e4ae8a0f35ab1ad09adcbee3b8c14a91be5a042a31c69844beb6f9a15a549e",
+        "48": "a6f15d84436a1d4d649742082f2ae7247e8f90d8743f3f6f7711124ac15a9f81",
+        "58": "c7e7adf3e96379999f5ead16a743ad14d3605997029e917983ee8b7210065da0",
+        "70": "a967f6d80f36a37105fb11d557484ddac03dd30632594b0687ff74f17790f945",
+        "82": "98f45a76f0c970798c980d3c3d5cf2ec0071f1995326cda4ae4abcfd74f82d2b",
+        "9": "025e9a3ecd37194a47cdf9d741581dc00e640c01378645f2decb4856022c94fb",
+        "90": "0b7759c474c3934a5a31d38120bd648b3a147b8f1438f7559c401595b687824d"
+      },
+      "actualOriginalNativeRestEulerSHA256": "f746ad9d3505979980a017481da89db2a60edfb0d954b4b5718a8b957bf3bc85",
+      "actualOriginalNativeScalarFieldHashes": {
+        "Exit frame": "058994d115a1debf464959194cf12d2043ff17d5cd975f71a6cbf8447db2d1f2",
+        "Flight length": "f5ab87dc40caaec8655b870ab99c620fc1167dcc9d37bbb52be59e5f7cf0b309",
+        "Open span": "7540617d9c3dacee35f4397a0777f44893d8819c83d88f8cd9979c1bf70e5092",
+        "Release frame": "d1d8da7ee111a827df9b2dc9b65cadc6f2d6dffe50de01f292e1d75a81921d0c",
+        "Senescence span": "398b0676cf62b60fc56d856ebf865b9421233e83ef3de61a81d449ce67dc1d7a",
+        "Specimen scale": "c720ef57fda0859471d5bd940fc5875f155cfc06aec21a92de6f6766d2b9c28c",
+        "Start frame": "685b7ff84c1704d82fb93523328106f9fd2e3e877f103f37a82c54d6570076fe",
+        "Support axis ordinal": "e70855cd95b6f7b918b120842c952217246442e9d4741a04f56f559c3b81a843",
+        "Wind and phyllotaxis phase": "41353facf5098b60695b8fff01b91e9fd638b971ecc8a85db3cb3377d5132393"
+      },
+      "actualOriginalNativeStationEulerSHA256": "09c5791a76c195964ca69da1f1848966400593640c7b3d6cbe48d8dc3f747d1e"
+    }
+  },
+  "actualOriginalDenseContactProofSourceSHA256": "4c166646a1bf778df4f02f2f69bb4391949a5f2d9f597ea842302f893b3814b3",
+  "actualOriginalSourceDonorAndClockFieldsAllExact": true,
+  "all14870OriginalDirectLeafActorFieldsRecreated": true,
+  "historicalDensePhysicalProofReusedOnlyOnExactFieldHashes": true,
+  "historicalNativeBytesRecovered": false,
+  "kind": "Fresh root-refined native actual original source graph leaf release/true terrain field replay; no historical native binary restored",
+  "nativeStarted": false,
+  "numpy": "1.24.3",
+  "wallSeconds": 60.094
+}

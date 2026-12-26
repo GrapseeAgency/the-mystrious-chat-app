@@ -1,0 +1,83 @@
+{
+  "scope": "Distinct actual distal geometry candidate from original root6 stored coordinate keys, following unchanged exact soil gate. Whole half-date V3 independent source/body+terrain checks pending. No original source actors or native file mutated.",
+  "exact_prior_root6_v2_failure_sha256": "67a088bbb07c2a7df8ebb354f5604f31cef1fb2614df63775261abed5e1119e1",
+  "common_actual_f245_terminal_ring_down_m": 0.0007649400354658775,
+  "preceding_ring_down_m": 0.00029067721347703345,
+  "source_f245_requirements": [
+    {
+      "case": "original",
+      "strict_actual_worst_uncorrected_full_cap_grade_m": -0.003623137003060658,
+      "actual_half_dates_below_new_design_margin": 30,
+      "exact_required_f245_tip_centerline_lowering_m": 0.0006268629969393424
+    },
+    {
+      "case": "separate_crest_and_cap_source",
+      "strict_actual_worst_uncorrected_full_cap_grade_m": -0.003535059964534123,
+      "actual_half_dates_below_new_design_margin": 39,
+      "exact_required_f245_tip_centerline_lowering_m": 0.0007149400354658775
+    }
+  ],
+  "source_rows": [
+    {
+      "source_case": "original",
+      "source_file_sha256": "21a503a3158276bda9732e3ea30a70b2bc6e187fae771ac1d41e1f8de51981f8",
+      "old_appended_coordinates_sha256": "7ce248ba7e8611b1eeef227013f88a9d7eb2eb04d2e9cebc778af822c97d48a8",
+      "corrected_appended_coordinates_sha256": "944cbf22693f249a9d168cf423394eb3568b44191c111ac1374d2b99233fa823",
+      "rounded_corrected_appended_coordinates_sha256": "6b33500371de608e37b2b8032e4d49beb4dd3c19ee84320d3b906e37f1d291c1",
+      "actual_changed_existing_root_new_only_stored_key_index": 12,
+      "actual_changed_frame": 245,
+      "original_40_proximal_new_vertices_all_dates_exact": true,
+      "all_original_xy_exact": true,
+      "all_other_source_keys_exact": true,
+      "actual_target_terminal_two_ring_vertex_z_m": [
+        -0.013479630462825298,
+        -0.01345047727227211,
+        -0.013435114175081253,
+        -0.013442539609968662,
+        -0.013468404300510883,
+        -0.013497556559741497,
+        -0.013512919656932354,
+        -0.013505494222044945,
+        -0.014214768074452877,
+        -0.014208536595106125,
+        -0.014205205254256725,
+        -0.014206724241375923,
+        -0.01421220414340496,
+        -0.014218434691429138,
+        -0.014221766032278538,
+        -0.01422024704515934
+      ]
+    },
+    {
+      "source_case": "separate_crest_and_cap_source",
+      "source_file_sha256": "0326004fef21e49d431222d923529813b40f874d8d035768eb3a7c52467c13c9",
+      "old_appended_coordinates_sha256": "eaa90a22d948123eb9a7a40c0baefefea1111a454bba3994f9edd0c8b52ad6d3",
+      "corrected_appended_coordinates_sha256": "8327f3548c4f75d4f433a4655b8c15a2777e2bd1d05a5dce75b70158d58e0761",
+      "rounded_corrected_appended_coordinates_sha256": "c9959e35856c9ee9ec2667dabd007438b6eba8ae79f42d25c033168c15ff48c7",
+      "actual_changed_existing_root_new_only_stored_key_index": 12,
+      "actual_changed_frame": 245,
+      "original_40_proximal_new_vertices_all_dates_exact": true,
+      "all_original_xy_exact": true,
+      "all_other_source_keys_exact": true,
+      "actual_target_terminal_two_ring_vertex_z_m": [
+        -0.013390623033046722,
+        -0.013361339457333088,
+        -0.013345863670110703,
+        -0.013353260233998299,
+        -0.01337919756770134,
+        -0.013408481143414974,
+        -0.013423957861959934,
+        -0.013416560366749763,
+        -0.014126741327345371,
+        -0.01412048377096653,
+        -0.01411712821573019,
+        -0.014118640683591366,
+        -0.014124136418104172,
+        -0.014130394905805588,
+        -0.014133750461041927,
+        -0.014132237061858177
+      ]
+    }
+  ],
+  "actual_native_author_held": true
+}

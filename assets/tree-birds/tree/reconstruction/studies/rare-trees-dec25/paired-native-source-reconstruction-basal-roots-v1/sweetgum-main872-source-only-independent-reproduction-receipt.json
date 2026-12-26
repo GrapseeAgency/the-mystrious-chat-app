@@ -1,0 +1,44 @@
+{
+  "fresh_output": true,
+  "immutable_github_main": "8721864e861a9e173d32070923907d47bc84eecf",
+  "manifest_and_payload_readbacks": [
+    {
+      "all_payload_members_exact": true,
+      "byte_exact_published_manifest": true,
+      "member_bytes": 137631,
+      "members": 10,
+      "relative_manifest": "stage/source-stage-manifest.json",
+      "sha256": "90be7489da8dcb5c5b2dd5763491ea86b28f24059553744da936e503ddde91bb"
+    },
+    {
+      "all_payload_members_exact": true,
+      "byte_exact_published_manifest": true,
+      "member_bytes": 100609467,
+      "members": 34,
+      "relative_manifest": "geometry/Reconstructed-Cambial-Source-Cache.json",
+      "sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb"
+    },
+    {
+      "all_payload_members_exact": true,
+      "byte_exact_published_manifest": true,
+      "member_bytes": 12243872,
+      "members": 5,
+      "relative_manifest": "bark/Reconstructed-Living-Bark-Source.json",
+      "sha256": "608278db77b4e19b77473f2577f994232822e31ecf044a4c2229ae3256fa7240"
+    }
+  ],
+  "native_blender_launched": false,
+  "numpy_version": "2.3.5",
+  "preexisting_bark_cache_used": false,
+  "preexisting_geometry_cache_used": false,
+  "python_version": "3.12.16",
+  "regeneration_wall_times": {
+    "source_bark_s": 22.22,
+    "source_geometry_s": 47.983,
+    "source_stage_s": 0.805
+  },
+  "repository_rare_root": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25",
+  "scope": "Source-only independent full regeneration from exact 17 ordinary UTF-8 GitHub files. Native/optical acceptance and historical R10C/R11 binary restoration are not proved.",
+  "source_input_count": 17,
+  "source_input_total_bytes": 376232
+}

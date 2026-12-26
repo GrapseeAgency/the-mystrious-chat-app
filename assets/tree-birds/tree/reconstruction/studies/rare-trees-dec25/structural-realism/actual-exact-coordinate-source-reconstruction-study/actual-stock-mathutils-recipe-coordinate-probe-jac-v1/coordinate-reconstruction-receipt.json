@@ -1,0 +1,161 @@
+{
+  "scope": "Coordinate archive reconstruction from exact published pure native source recipe using stock mathutils. Does not restore original native file or app scene. No bpy scene or render execution.",
+  "species": "jac",
+  "mode": "probe",
+  "original_key_count": 31427,
+  "expected_total_axes": 802,
+  "actual_source_owner_history_all_identity_checks": 802,
+  "max_source_owner_tip_error_m": 0.0,
+  "requested_coordinate_axes": 18,
+  "exact_coordinate_axes_matched": 18,
+  "all_requested_coordinate_axes_exact": true,
+  "full_original_input_coordinate_archive_reconstructed": false,
+  "exact_native_parent_binary_recovered": false,
+  "raw_original_coordinate_axis_results": [
+    {
+      "axis": 0,
+      "source_actor": "000 • seed-origin leader",
+      "actual_source_frames": 55,
+      "expected_original_raw_float32_sha256": "2d4f3ffe1220a9a22d07f3c9d003b682087b22bef61be46c3075ab8bb2880b8f",
+      "reconstructed_raw_float32_sha256": "2d4f3ffe1220a9a22d07f3c9d003b682087b22bef61be46c3075ab8bb2880b8f",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 1,
+      "source_actor": "001 • root toe",
+      "actual_source_frames": 55,
+      "expected_original_raw_float32_sha256": "67b6b348f2405d07d20a5be846902ef9303149b6c5faf739360bbe5212f51533",
+      "reconstructed_raw_float32_sha256": "67b6b348f2405d07d20a5be846902ef9303149b6c5faf739360bbe5212f51533",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 2,
+      "source_actor": "002 • root toe",
+      "actual_source_frames": 55,
+      "expected_original_raw_float32_sha256": "e8e521f4ab0c7d507318fbb74a3af260e719b0bce02fdc9e5ff2ae73c661d973",
+      "reconstructed_raw_float32_sha256": "e8e521f4ab0c7d507318fbb74a3af260e719b0bce02fdc9e5ff2ae73c661d973",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 3,
+      "source_actor": "003 • root toe",
+      "actual_source_frames": 55,
+      "expected_original_raw_float32_sha256": "0869841865bfd9317d9f705effc9d0b4d489cbb576dd5b5b5f71044043121ddf",
+      "reconstructed_raw_float32_sha256": "0869841865bfd9317d9f705effc9d0b4d489cbb576dd5b5b5f71044043121ddf",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 4,
+      "source_actor": "004 • root toe",
+      "actual_source_frames": 55,
+      "expected_original_raw_float32_sha256": "414906a7789f61a17ed12ae85ca8d9bcad77fc578bb1d32d814a3ebd39b7c7f6",
+      "reconstructed_raw_float32_sha256": "414906a7789f61a17ed12ae85ca8d9bcad77fc578bb1d32d814a3ebd39b7c7f6",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 5,
+      "source_actor": "005 • root toe",
+      "actual_source_frames": 55,
+      "expected_original_raw_float32_sha256": "5996c748492cfc367f6f669616ef876ae9eff67ae58f6fb55d60cf8309ef4761",
+      "reconstructed_raw_float32_sha256": "5996c748492cfc367f6f669616ef876ae9eff67ae58f6fb55d60cf8309ef4761",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 6,
+      "source_actor": "006 • root toe",
+      "actual_source_frames": 55,
+      "expected_original_raw_float32_sha256": "1ef3556056e67de961f099b1f254660c65f125b7124cbe05230af26a4cd8099b",
+      "reconstructed_raw_float32_sha256": "1ef3556056e67de961f099b1f254660c65f125b7124cbe05230af26a4cd8099b",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 7,
+      "source_actor": "007 • living axis depth 1",
+      "actual_source_frames": 45,
+      "expected_original_raw_float32_sha256": "2997882492669b34a4ae3ba8d8039aa6325f478b31553d8a2c2b9167133e9439",
+      "reconstructed_raw_float32_sha256": "2997882492669b34a4ae3ba8d8039aa6325f478b31553d8a2c2b9167133e9439",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 75,
+      "source_actor": "075 • living axis depth 1",
+      "actual_source_frames": 45,
+      "expected_original_raw_float32_sha256": "178e23011a862262f082d3111fbfdc28664a02adf3f634d7fad00f2d8a2ad80c",
+      "reconstructed_raw_float32_sha256": "178e23011a862262f082d3111fbfdc28664a02adf3f634d7fad00f2d8a2ad80c",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 137,
+      "source_actor": "137 • living axis depth 1",
+      "actual_source_frames": 46,
+      "expected_original_raw_float32_sha256": "b7c51c35a61a02666aa0ccd36bad912c9c347283771cc58c78c6324ecf8ab8db",
+      "reconstructed_raw_float32_sha256": "b7c51c35a61a02666aa0ccd36bad912c9c347283771cc58c78c6324ecf8ab8db",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 219,
+      "source_actor": "219 • living axis depth 1",
+      "actual_source_frames": 46,
+      "expected_original_raw_float32_sha256": "30309df2ca4facca9b1426c356286dcfe4484c15682ede9a587262bfefd4ca42",
+      "reconstructed_raw_float32_sha256": "30309df2ca4facca9b1426c356286dcfe4484c15682ede9a587262bfefd4ca42",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 307,
+      "source_actor": "307 • living axis depth 1",
+      "actual_source_frames": 46,
+      "expected_original_raw_float32_sha256": "6948454e713a14f8ad9b5be4f607cef759a88fd71715a91a7ed09c7b6e216cad",
+      "reconstructed_raw_float32_sha256": "6948454e713a14f8ad9b5be4f607cef759a88fd71715a91a7ed09c7b6e216cad",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 593,
+      "source_actor": "Jacaranda V2 • native subordinate branch 593",
+      "actual_source_frames": 39,
+      "expected_original_raw_float32_sha256": "e26a5646a9b4dc9866bb4cb65a594bdde250f53ea35ed682fc7175865a3811ea",
+      "reconstructed_raw_float32_sha256": "e26a5646a9b4dc9866bb4cb65a594bdde250f53ea35ed682fc7175865a3811ea",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 594,
+      "source_actor": "Jacaranda V2 • native subordinate branch 594",
+      "actual_source_frames": 38,
+      "expected_original_raw_float32_sha256": "91fdfa2bd38b2839bca41a71d9f3886f4e19c63edd401d585420ebf1491c72ec",
+      "reconstructed_raw_float32_sha256": "91fdfa2bd38b2839bca41a71d9f3886f4e19c63edd401d585420ebf1491c72ec",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 595,
+      "source_actor": "Jacaranda V2 • native subordinate branch 595",
+      "actual_source_frames": 36,
+      "expected_original_raw_float32_sha256": "82ed634f2c3869850b3e976fa65ba0d23c5ad6fcd375176710f84d355f19f89a",
+      "reconstructed_raw_float32_sha256": "82ed634f2c3869850b3e976fa65ba0d23c5ad6fcd375176710f84d355f19f89a",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 596,
+      "source_actor": "Jacaranda V2 • native subordinate branch 596",
+      "actual_source_frames": 38,
+      "expected_original_raw_float32_sha256": "b16c67145ec227a64fdeee76e97222516dc20e8a13a1882ce37cbb1cca4925e7",
+      "reconstructed_raw_float32_sha256": "b16c67145ec227a64fdeee76e97222516dc20e8a13a1882ce37cbb1cca4925e7",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 597,
+      "source_actor": "Jacaranda V2 • native subordinate branch 597",
+      "actual_source_frames": 36,
+      "expected_original_raw_float32_sha256": "5d10d8cf8b5010d73d99ce7f8ae108c312c50b96a1af48cb3c7c24914e1dc5ff",
+      "reconstructed_raw_float32_sha256": "5d10d8cf8b5010d73d99ce7f8ae108c312c50b96a1af48cb3c7c24914e1dc5ff",
+      "exact_coordinate_hash_match": true
+    },
+    {
+      "axis": 598,
+      "source_actor": "Jacaranda V2 • native subordinate branch 598",
+      "actual_source_frames": 36,
+      "expected_original_raw_float32_sha256": "53c3d45db7c3c5b7806b407178aed7ba48bc37773d7bb4041b62c5840e4f280b",
+      "reconstructed_raw_float32_sha256": "53c3d45db7c3c5b7806b407178aed7ba48bc37773d7bb4041b62c5840e4f280b",
+      "exact_coordinate_hash_match": true
+    }
+  ],
+  "elapsed_seconds": 1.707
+}
