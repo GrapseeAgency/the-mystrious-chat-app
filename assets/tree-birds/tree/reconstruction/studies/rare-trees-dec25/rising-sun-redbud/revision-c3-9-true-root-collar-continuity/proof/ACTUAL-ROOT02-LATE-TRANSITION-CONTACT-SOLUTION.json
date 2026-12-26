@@ -1,0 +1,1587 @@
+{
+  "acceptedTargetedMappedRoot02Candidate": {
+    "actualMappedLoftOptions": [
+      0.8,
+      "linear",
+      0.0,
+      0.0,
+      1.0
+    ],
+    "actualTargetedSourceDateContacts": [
+      {
+        "actualNewNonAdjacentSourceContacts": 0,
+        "actualNewUnintendedSourceContacts": 0,
+        "actualOriginalNonAdjacentSourceContacts": 20,
+        "frame": 216
+      },
+      {
+        "actualNewNonAdjacentSourceContacts": 0,
+        "actualNewUnintendedSourceContacts": 0,
+        "actualOriginalNonAdjacentSourceContacts": 20,
+        "frame": 225
+      },
+      {
+        "actualNewNonAdjacentSourceContacts": 0,
+        "actualNewUnintendedSourceContacts": 0,
+        "actualOriginalNonAdjacentSourceContacts": 20,
+        "frame": 226
+      },
+      {
+        "actualNewNonAdjacentSourceContacts": 0,
+        "actualNewUnintendedSourceContacts": 0,
+        "actualOriginalNonAdjacentSourceContacts": 24,
+        "frame": 233
+      },
+      {
+        "actualNewNonAdjacentSourceContacts": 0,
+        "actualNewUnintendedSourceContacts": 0,
+        "actualOriginalNonAdjacentSourceContacts": 27,
+        "frame": 240
+      },
+      {
+        "actualNewNonAdjacentSourceContacts": 0,
+        "actualNewUnintendedSourceContacts": 0,
+        "actualOriginalNonAdjacentSourceContacts": 27,
+        "frame": 248
+      },
+      {
+        "actualNewNonAdjacentSourceContacts": 0,
+        "actualNewUnintendedSourceContacts": 0,
+        "actualOriginalNonAdjacentSourceContacts": 30,
+        "frame": 282
+      }
+    ],
+    "matureActualSourceSurface": {
+      "allLocalSharedEdgeDihedralDegrees": {
+        "max": 108.85284409775662,
+        "mean": 14.676303519852132,
+        "median": 8.13414915076176,
+        "n": 610,
+        "over120": 0,
+        "over90": 9
+      },
+      "minimumRealLocalFaceAreaM2": 1.0534859873165301e-06,
+      "shaftBoundaryDihedralDegrees": {
+        "max": 43.227393073584444,
+        "mean": 14.824730669533615,
+        "median": 7.066327310128397,
+        "n": 24,
+        "over120": 0,
+        "over90": 0
+      },
+      "sharedHostBoundaryDihedralDegrees": {
+        "max": 90.88593939511374,
+        "mean": 51.12801553923457,
+        "median": 48.0940330553405,
+        "n": 22,
+        "over120": 0,
+        "over90": 1
+      },
+      "zeroLocalFaces": 0
+    }
+  },
+  "actualAllTargetedCrossingPairsClearedCandidateCount": 52,
+  "actualFullNeighborCollisionTests": [
+    {
+      "actualMappedLoftOptions": [
+        0.18,
+        "two-ring",
+        0.18,
+        0.13,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 12,
+          "actualNewUnintendedSourceContacts": 12,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 173.22205188615885,
+          "mean": 17.322989288501503,
+          "median": 7.176528317678575,
+          "n": 610,
+          "over120": 12,
+          "over90": 19
+        },
+        "minimumRealLocalFaceAreaM2": 6.693783216189203e-08,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 1.8723483865402646,
+          "mean": 0.9109094743865955,
+          "median": 1.0303920155515884,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 81.59116284035963,
+          "mean": 15.861926968415986,
+          "median": 4.418450904137277,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.18,
+        "two-ring",
+        0.18,
+        0.13,
+        0.75
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 10,
+          "actualNewUnintendedSourceContacts": 10,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 147.7042705498614,
+          "mean": 15.740750833964585,
+          "median": 6.396336263438666,
+          "n": 610,
+          "over120": 7,
+          "over90": 11
+        },
+        "minimumRealLocalFaceAreaM2": 5.2833131829647075e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 1.7841635724026284,
+          "mean": 0.7268719952351091,
+          "median": 0.7137746111849153,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 81.74917217964376,
+          "mean": 16.182088108220192,
+          "median": 4.386446082360194,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.18,
+        "two-ring",
+        0.18,
+        0.13,
+        0.5
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 13,
+          "actualNewUnintendedSourceContacts": 13,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 153.49189505256123,
+          "mean": 15.774135648082444,
+          "median": 6.4654333526590255,
+          "n": 610,
+          "over120": 8,
+          "over90": 15
+        },
+        "minimumRealLocalFaceAreaM2": 7.680695162386477e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 1.8728914213328713,
+          "mean": 0.6618901090292609,
+          "median": 0.4973694249959744,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 85.63427910542727,
+          "mean": 17.06896379774384,
+          "median": 4.357218430629145,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.28,
+        "two-ring",
+        0.18,
+        0.13,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 21,
+          "actualNewUnintendedSourceContacts": 21,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 167.2331421570154,
+          "mean": 17.25873374046309,
+          "median": 7.134053825340215,
+          "n": 610,
+          "over120": 12,
+          "over90": 21
+        },
+        "minimumRealLocalFaceAreaM2": 3.757608749528609e-08,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 1.9769736794237718,
+          "mean": 0.9487194141549619,
+          "median": 1.03504320960819,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 88.63013756080457,
+          "mean": 17.100896368631854,
+          "median": 4.398314867210628,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.28,
+        "two-ring",
+        0.18,
+        0.13,
+        0.75
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 20,
+          "actualNewUnintendedSourceContacts": 20,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 144.76858425324346,
+          "mean": 15.648661582022926,
+          "median": 6.464665231886332,
+          "n": 610,
+          "over120": 6,
+          "over90": 13
+        },
+        "minimumRealLocalFaceAreaM2": 6.100226009457697e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 2.0041298210879592,
+          "mean": 0.750409801104326,
+          "median": 0.7440967902134916,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 88.66622456554535,
+          "mean": 17.348768814344766,
+          "median": 4.376034762273358,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.28,
+        "two-ring",
+        0.18,
+        0.13,
+        0.5
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 20,
+          "actualNewUnintendedSourceContacts": 20,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 149.60422261641006,
+          "mean": 15.532457951163845,
+          "median": 6.274231647999366,
+          "n": 610,
+          "over120": 8,
+          "over90": 15
+        },
+        "minimumRealLocalFaceAreaM2": 8.670206812882124e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 1.9819968836062434,
+          "mean": 0.6740874789479027,
+          "median": 0.5090626583444072,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 95.0790750310401,
+          "mean": 17.68600477467576,
+          "median": 4.354917149717313,
+          "n": 22,
+          "over120": 0,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.18,
+        "two-ring",
+        0.18,
+        0.13,
+        0.25
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 18,
+          "actualNewUnintendedSourceContacts": 18,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 156.8995009725633,
+          "mean": 15.884992267611647,
+          "median": 6.178892758660275,
+          "n": 610,
+          "over120": 11,
+          "over90": 18
+        },
+        "minimumRealLocalFaceAreaM2": 8.174788215923112e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 2.586486543885424,
+          "mean": 0.6736068490503714,
+          "median": 0.40191236932530305,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 99.69898698368101,
+          "mean": 17.664890323691704,
+          "median": 4.3606603657678535,
+          "n": 22,
+          "over120": 0,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.28,
+        "two-ring",
+        0.18,
+        0.13,
+        0.25
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 22,
+          "actualNewUnintendedSourceContacts": 22,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 150.6996085165528,
+          "mean": 15.650667181636223,
+          "median": 6.2127987747218825,
+          "n": 610,
+          "over120": 11,
+          "over90": 18
+        },
+        "minimumRealLocalFaceAreaM2": 9.079537016684243e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 2.602281597418389,
+          "mean": 0.6745214116895694,
+          "median": 0.39926787062642166,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 105.3860321056608,
+          "mean": 18.185700007033912,
+          "median": 4.359584755498806,
+          "n": 22,
+          "over120": 0,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.18,
+        "cubic",
+        0.85,
+        0.46,
+        0.75
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 12,
+          "actualNewUnintendedSourceContacts": 12,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 167.40053923978797,
+          "mean": 17.636103713357954,
+          "median": 8.831104291194002,
+          "n": 610,
+          "over120": 7,
+          "over90": 15
+        },
+        "minimumRealLocalFaceAreaM2": 7.917611051399857e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 75.2830641178775,
+          "mean": 23.603984170284402,
+          "median": 8.331315593103046,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 73.58823781724433,
+          "mean": 37.411078968703606,
+          "median": 34.52883074175306,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.18,
+        "cubic",
+        0.85,
+        0.46,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 19,
+          "actualNewUnintendedSourceContacts": 19,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 160.0877269155244,
+          "mean": 20.351348683893086,
+          "median": 9.689629272458953,
+          "n": 610,
+          "over120": 10,
+          "over90": 29
+        },
+        "minimumRealLocalFaceAreaM2": 5.005464441254716e-07,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 110.03780424704546,
+          "mean": 26.728097387079004,
+          "median": 7.561998668911795,
+          "n": 24,
+          "over120": 0,
+          "over90": 1
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 85.35813542400501,
+          "mean": 35.179845238962514,
+          "median": 31.29950240788645,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.28,
+        "cubic",
+        0.85,
+        0.46,
+        0.75
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 16,
+          "actualNewUnintendedSourceContacts": 15,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 168.61443320547147,
+          "mean": 17.735814589537153,
+          "median": 9.433998938414947,
+          "n": 610,
+          "over120": 7,
+          "over90": 12
+        },
+        "minimumRealLocalFaceAreaM2": 7.93112261062088e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 65.29455557905925,
+          "mean": 20.708331967482376,
+          "median": 8.264018433076874,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 75.67916675143948,
+          "mean": 38.20124605189628,
+          "median": 39.648796078047916,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.28,
+        "cubic",
+        0.85,
+        0.46,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 27,
+          "actualNewUnintendedSourceContacts": 27,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 166.12526458378173,
+          "mean": 20.60568527923241,
+          "median": 9.68557264751191,
+          "n": 610,
+          "over120": 12,
+          "over90": 26
+        },
+        "minimumRealLocalFaceAreaM2": 6.309847251466025e-07,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 113.62895104731783,
+          "mean": 24.36364821790541,
+          "median": 7.8166563755637135,
+          "n": 24,
+          "over120": 0,
+          "over90": 1
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 86.74942427024415,
+          "mean": 37.394921711644606,
+          "median": 31.532271732055953,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.18,
+        "cubic",
+        0.55,
+        0.3,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 20,
+          "actualNewUnintendedSourceContacts": 20,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 165.84393316184867,
+          "mean": 19.25686546994939,
+          "median": 9.482661602093003,
+          "n": 610,
+          "over120": 7,
+          "over90": 19
+        },
+        "minimumRealLocalFaceAreaM2": 4.1899834809461524e-07,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 98.05559161969323,
+          "mean": 26.868618994568653,
+          "median": 6.407723095108119,
+          "n": 24,
+          "over120": 0,
+          "over90": 1
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 84.0427687812201,
+          "mean": 39.918162784403215,
+          "median": 36.869353991670366,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.28,
+        "cubic",
+        0.55,
+        0.3,
+        0.75
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 17,
+          "actualNewUnintendedSourceContacts": 16,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 164.06786745898285,
+          "mean": 17.031532548114452,
+          "median": 9.16801953127711,
+          "n": 610,
+          "over120": 6,
+          "over90": 7
+        },
+        "minimumRealLocalFaceAreaM2": 1.2390553327815379e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 69.39941494546258,
+          "mean": 21.75745004267631,
+          "median": 9.870502302422487,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 74.12132339289091,
+          "mean": 42.254005686569435,
+          "median": 45.356829338354416,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.28,
+        "cubic",
+        0.55,
+        0.3,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 22,
+          "actualNewUnintendedSourceContacts": 22,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 171.28070452614193,
+          "mean": 19.46981269803769,
+          "median": 9.54446966647765,
+          "n": 610,
+          "over120": 9,
+          "over90": 20
+        },
+        "minimumRealLocalFaceAreaM2": 5.244935694834035e-07,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 107.80430737669275,
+          "mean": 25.131663196841853,
+          "median": 7.6645033794918085,
+          "n": 24,
+          "over120": 0,
+          "over90": 1
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 85.61291848629827,
+          "mean": 40.6547212018308,
+          "median": 37.472757320596415,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.18,
+        "cubic",
+        0.55,
+        0.3,
+        0.75
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 12,
+          "actualNewUnintendedSourceContacts": 12,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 167.5594869482282,
+          "mean": 16.809428987978333,
+          "median": 9.062441640288014,
+          "n": 610,
+          "over120": 6,
+          "over90": 7
+        },
+        "minimumRealLocalFaceAreaM2": 9.634322228323613e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 75.8529990269896,
+          "mean": 23.9763642743731,
+          "median": 9.299503073133979,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 72.46513964507085,
+          "mean": 43.3751315078698,
+          "median": 50.55523707891531,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.45,
+        "two-ring",
+        0.18,
+        0.13,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 23,
+          "actualNewUnintendedSourceContacts": 23,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.73504625503736,
+          "mean": 18.703021302852818,
+          "median": 7.57811132422108,
+          "n": 610,
+          "over120": 16,
+          "over90": 28
+        },
+        "minimumRealLocalFaceAreaM2": 8.050382503111416e-08,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 2.7902405498989022,
+          "mean": 1.0292944460197702,
+          "median": 1.0540155023091016,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 161.83417474560633,
+          "mean": 25.230638424142555,
+          "median": 4.390037518364002,
+          "n": 22,
+          "over120": 1,
+          "over90": 3
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.45,
+        "two-ring",
+        0.18,
+        0.13,
+        0.75
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 21,
+          "actualNewUnintendedSourceContacts": 21,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 170.32840035893977,
+          "mean": 16.419424674860807,
+          "median": 6.588032178359281,
+          "n": 610,
+          "over120": 10,
+          "over90": 20
+        },
+        "minimumRealLocalFaceAreaM2": 7.666974308318954e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 2.458341140533705,
+          "mean": 0.7969060618584033,
+          "median": 0.805261268170117,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 161.98544629156666,
+          "mean": 25.21723305379974,
+          "median": 4.374785248467228,
+          "n": 22,
+          "over120": 1,
+          "over90": 3
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.45,
+        "two-ring",
+        0.18,
+        0.13,
+        0.5
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 21,
+          "actualNewUnintendedSourceContacts": 21,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 170.79426466241674,
+          "mean": 16.19803475521543,
+          "median": 6.606704790627957,
+          "n": 610,
+          "over120": 12,
+          "over90": 21
+        },
+        "minimumRealLocalFaceAreaM2": 1.0454548115703614e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 2.175906725137039,
+          "mean": 0.6964286535352305,
+          "median": 0.5466685071065249,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 162.4209014472769,
+          "mean": 25.402714164631814,
+          "median": 4.360862027483529,
+          "n": 22,
+          "over120": 1,
+          "over90": 3
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.45,
+        "two-ring",
+        0.18,
+        0.13,
+        0.25
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 33,
+          "actualNewUnintendedSourceContacts": 33,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 171.54969103156117,
+          "mean": 16.27422999427591,
+          "median": 6.194130720274009,
+          "n": 610,
+          "over120": 13,
+          "over90": 22
+        },
+        "minimumRealLocalFaceAreaM2": 1.0750072464898218e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 2.708352341399868,
+          "mean": 0.6818799252538145,
+          "median": 0.4056432797138887,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 163.12615192358027,
+          "mean": 25.89327025885399,
+          "median": 4.364826900261228,
+          "n": 22,
+          "over120": 1,
+          "over90": 3
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.65,
+        "two-ring",
+        0.18,
+        0.13,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 83,
+          "actualNewUnintendedSourceContacts": 83,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 178.36610220120895,
+          "mean": 19.268626749415365,
+          "median": 8.044650490704052,
+          "n": 610,
+          "over120": 16,
+          "over90": 32
+        },
+        "minimumRealLocalFaceAreaM2": 7.542222706353746e-08,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 4.519543967590387,
+          "mean": 1.1600420690021516,
+          "median": 1.1061174964391889,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 166.586094234719,
+          "mean": 26.137634115666444,
+          "median": 4.397828463264266,
+          "n": 22,
+          "over120": 1,
+          "over90": 3
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.65,
+        "two-ring",
+        0.18,
+        0.13,
+        0.75
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 67,
+          "actualNewUnintendedSourceContacts": 67,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.65718646326292,
+          "mean": 16.58253416540407,
+          "median": 6.866100409404822,
+          "n": 610,
+          "over120": 8,
+          "over90": 20
+        },
+        "minimumRealLocalFaceAreaM2": 9.639102712922965e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 3.1714275369949574,
+          "mean": 0.8766539666792345,
+          "median": 0.8560936695264998,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 166.65783825163302,
+          "mean": 26.154626768316316,
+          "median": 4.386251237681859,
+          "n": 22,
+          "over120": 1,
+          "over90": 3
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.65,
+        "two-ring",
+        0.18,
+        0.13,
+        0.5
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 69,
+          "actualNewUnintendedSourceContacts": 69,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.77140769352047,
+          "mean": 16.125519057787614,
+          "median": 6.687108496609645,
+          "n": 610,
+          "over120": 7,
+          "over90": 20
+        },
+        "minimumRealLocalFaceAreaM2": 1.2654778533286295e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 2.41164986865765,
+          "mean": 0.7336847086522674,
+          "median": 0.5863109111775971,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 166.77285342140686,
+          "mean": 26.369773218833533,
+          "median": 4.3764657289988795,
+          "n": 22,
+          "over120": 1,
+          "over90": 3
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.65,
+        "two-ring",
+        0.18,
+        0.13,
+        0.25
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 77,
+          "actualNewUnintendedSourceContacts": 77,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.92954898674336,
+          "mean": 16.132048448321544,
+          "median": 6.385284144553804,
+          "n": 610,
+          "over120": 11,
+          "over90": 23
+        },
+        "minimumRealLocalFaceAreaM2": 1.2853007373753206e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 2.8996169087620474,
+          "mean": 0.6954104579409276,
+          "median": 0.4254500743185379,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 166.9340816373541,
+          "mean": 26.936268583453646,
+          "median": 4.378833985564603,
+          "n": 22,
+          "over120": 2,
+          "over90": 4
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.28,
+        "cubic",
+        0.35,
+        0.16,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 22,
+          "actualNewUnintendedSourceContacts": 21,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 174.98114580554648,
+          "mean": 19.01673202485881,
+          "median": 9.469067329826665,
+          "n": 610,
+          "over120": 10,
+          "over90": 19
+        },
+        "minimumRealLocalFaceAreaM2": 4.3761098867641536e-07,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 102.37133321150577,
+          "mean": 27.22440027809428,
+          "median": 9.52558025208798,
+          "n": 24,
+          "over120": 0,
+          "over90": 1
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 87.40093941947006,
+          "mean": 45.7068520654922,
+          "median": 39.99893436551199,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.8,
+        "two-ring",
+        0.18,
+        0.13,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 115,
+          "actualNewUnintendedSourceContacts": 115,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 178.81071275316424,
+          "mean": 19.95967860303814,
+          "median": 8.13414915076176,
+          "n": 610,
+          "over120": 20,
+          "over90": 35
+        },
+        "minimumRealLocalFaceAreaM2": 9.513789958767063e-08,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 6.44278248777492,
+          "mean": 1.296796426392307,
+          "median": 1.1507000083486076,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 169.67090061999443,
+          "mean": 27.320724696319175,
+          "median": 4.408660421978685,
+          "n": 22,
+          "over120": 2,
+          "over90": 3
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.8,
+        "two-ring",
+        0.18,
+        0.13,
+        0.75
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 109,
+          "actualNewUnintendedSourceContacts": 109,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 177.76340399617027,
+          "mean": 16.884378214535936,
+          "median": 7.33703892049295,
+          "n": 610,
+          "over120": 10,
+          "over90": 20
+        },
+        "minimumRealLocalFaceAreaM2": 1.1137820616156628e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 3.889980431772125,
+          "mean": 0.9526648423932976,
+          "median": 0.8820552634630334,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 169.69674728488306,
+          "mean": 27.3267927782373,
+          "median": 4.398663258858477,
+          "n": 22,
+          "over120": 2,
+          "over90": 4
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.8,
+        "two-ring",
+        0.18,
+        0.13,
+        0.5
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 111,
+          "actualNewUnintendedSourceContacts": 111,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 177.75703300325614,
+          "mean": 16.252227099401864,
+          "median": 6.8765591383063,
+          "n": 610,
+          "over120": 9,
+          "over90": 22
+        },
+        "minimumRealLocalFaceAreaM2": 1.434869155282577e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 2.591486964126914,
+          "mean": 0.7670923820530383,
+          "median": 0.6228542758086881,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 169.73348628342268,
+          "mean": 27.57131410169906,
+          "median": 4.390810407334959,
+          "n": 22,
+          "over120": 2,
+          "over90": 4
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.18,
+        "cubic",
+        0.35,
+        0.16,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 20,
+          "actualNewUnintendedSourceContacts": 20,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 169.4362530786291,
+          "mean": 18.88323054583024,
+          "median": 9.482661602093003,
+          "n": 610,
+          "over120": 8,
+          "over90": 18
+        },
+        "minimumRealLocalFaceAreaM2": 3.5542485660456445e-07,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 78.71059179619584,
+          "mean": 27.947533016120474,
+          "median": 9.077770954043425,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 92.06311002659167,
+          "mean": 45.83564765634781,
+          "median": 40.083600715787924,
+          "n": 22,
+          "over120": 0,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.8,
+        "two-ring",
+        0.18,
+        0.13,
+        0.25
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 107,
+          "actualNewUnintendedSourceContacts": 107,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 177.7459988833498,
+          "mean": 16.165492467678515,
+          "median": 6.86954147665522,
+          "n": 610,
+          "over120": 12,
+          "over90": 23
+        },
+        "minimumRealLocalFaceAreaM2": 1.449204383211025e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 3.0666122917040712,
+          "mean": 0.7070368934227501,
+          "median": 0.4353634791131962,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 169.78250464219408,
+          "mean": 27.936031832397962,
+          "median": 4.392352053647722,
+          "n": 22,
+          "over120": 2,
+          "over90": 4
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.28,
+        "cubic",
+        0.35,
+        0.16,
+        0.75
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 17,
+          "actualNewUnintendedSourceContacts": 16,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 166.6099088197588,
+          "mean": 16.588903988447868,
+          "median": 9.001868238433296,
+          "n": 610,
+          "over120": 6,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.0736882973271657e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 73.03079449710562,
+          "mean": 23.950948338832088,
+          "median": 11.911982402363076,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 88.56671082976352,
+          "mean": 48.07133500172326,
+          "median": 46.804319239898504,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      }
+    },
+    {
+      "actualMappedLoftOptions": [
+        0.8,
+        "linear",
+        0.0,
+        0.0,
+        1.0
+      ],
+      "actualTargetedSourceDateContacts": [
+        {
+          "actualNewNonAdjacentSourceContacts": 0,
+          "actualNewUnintendedSourceContacts": 0,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 216
+        },
+        {
+          "actualNewNonAdjacentSourceContacts": 0,
+          "actualNewUnintendedSourceContacts": 0,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 225
+        },
+        {
+          "actualNewNonAdjacentSourceContacts": 0,
+          "actualNewUnintendedSourceContacts": 0,
+          "actualOriginalNonAdjacentSourceContacts": 20,
+          "frame": 226
+        },
+        {
+          "actualNewNonAdjacentSourceContacts": 0,
+          "actualNewUnintendedSourceContacts": 0,
+          "actualOriginalNonAdjacentSourceContacts": 24,
+          "frame": 233
+        },
+        {
+          "actualNewNonAdjacentSourceContacts": 0,
+          "actualNewUnintendedSourceContacts": 0,
+          "actualOriginalNonAdjacentSourceContacts": 27,
+          "frame": 240
+        },
+        {
+          "actualNewNonAdjacentSourceContacts": 0,
+          "actualNewUnintendedSourceContacts": 0,
+          "actualOriginalNonAdjacentSourceContacts": 27,
+          "frame": 248
+        },
+        {
+          "actualNewNonAdjacentSourceContacts": 0,
+          "actualNewUnintendedSourceContacts": 0,
+          "actualOriginalNonAdjacentSourceContacts": 30,
+          "frame": 282
+        }
+      ],
+      "matureActualSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 108.85284409775662,
+          "mean": 14.676303519852132,
+          "median": 8.13414915076176,
+          "n": 610,
+          "over120": 0,
+          "over90": 9
+        },
+        "minimumRealLocalFaceAreaM2": 1.0534859873165301e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 43.227393073584444,
+          "mean": 14.824730669533615,
+          "median": 7.066327310128397,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 90.88593939511374,
+          "mean": 51.12801553923457,
+          "median": 48.0940330553405,
+          "n": 22,
+          "over120": 0,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      }
+    }
+  ],
+  "actualKnownOldPairSourceIndices": [
+    [
+      239,
+      94426,
+      94425
+    ],
+    [
+      240,
+      299,
+      94424
+    ]
+  ],
+  "actualOriginalC38SourceManifestSHA256": "1759d247ccf5961745aae1cd584bbe7a8a9ca93462fd60aae03d9692f79d6dc4",
+  "actualTargetedSourceDates": [
+    216,
+    225,
+    226,
+    233,
+    240,
+    248,
+    282
+  ],
+  "heldSpecificCrossingOrGeometricCandidates": 45,
+  "kind": "Actual root02 earlier single known shared transition triangle conflict resolved by physically measured angular correspondence candidate, source only",
+  "nativeStarted": false
+}

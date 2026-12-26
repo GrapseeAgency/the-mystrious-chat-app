@@ -1,0 +1,2010 @@
+{
+  "actualBasisNativeBlock": {
+    "actualBytes": 2655264,
+    "actualDataSHA256": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+    "actualNativeDataBlockOffset": 30375712,
+    "actualStoredSourceFloat32DeckHashMatched": true,
+    "allByteIdenticalNativeDataOffsets": [
+      30375712,
+      47658280
+    ]
+  },
+  "actualExactNativeCompactSHA256": "2397e43b4fbaf2918e9f6bbc3b1248204a8c9d04c5ccc47de7c14cf879633b67",
+  "actualFailedGuardExit": 19,
+  "actualFailedPrivateLogSHA256": "fd91805028319fa67468b98dbc946f1782c363796f3dae4c03ef2f18ccfb9172",
+  "actualNativeReceiptAbsent": true,
+  "actualNeutralNativeRawSHA256": "596bd700ce428ae65d8ecbabd96e6225d8d088a6bf7010716322f64885eadc45",
+  "actualOriginalHeightM": 21.6,
+  "actualOriginalSourceFPS": 24,
+  "actualSourceFailureWallSec": 45.246,
+  "allFrameDiagnostics": [
+    {
+      "actualExactBinaryStoredSourceNativeBlock": {
+        "actualBytes": 2655264,
+        "actualDataSHA256": "e2d5d6436552d23d4e1474ac228f7d9e0b616ee2d28316e2e21aed79128942c2",
+        "actualNativeDataBlockOffset": 98112704,
+        "actualStoredSourceFloat32DeckHashMatched": true,
+        "allByteIdenticalNativeDataOffsets": [
+          98112704
+        ]
+      },
+      "actualNativeStoredSelectedContactRows": 17,
+      "allAlternativeMinimumSignedMarginsM": {
+        "actualStoredNativeSourceFloat32": 0.00034314546962452443,
+        "relativePlusExactNodeOrderFloat32Wind": 0.0003435900026264111,
+        "relativePlusIndependentFloat64WindThenFloat32": 0.0003435900026264111,
+        "relativeShapeFloat32BeforeWind": 0.00034314546962452443,
+        "storedPlusExactNodeOrderFloat32Wind": 0.0003435900026264111,
+        "storedPlusIndependentFloat64WindThenFloat32": 0.0003435900026264111
+      },
+      "allAlternativeOutsideBeyondSameThresholdCounts": {
+        "actualStoredNativeSourceFloat32": 0,
+        "relativePlusExactNodeOrderFloat32Wind": 0,
+        "relativePlusIndependentFloat64WindThenFloat32": 0,
+        "relativeShapeFloat32BeforeWind": 0,
+        "storedPlusExactNodeOrderFloat32Wind": 0,
+        "storedPlusIndependentFloat64WindThenFloat32": 0
+      },
+      "closestAlternativeWitnesses": [
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -5.319249868392944,
+                -2.8433494170506797,
+                8.673458258310953
+              ],
+              "actualParentSectionCentreM": [
+                -5.319276531176329,
+                -2.8432286395198347,
+                8.673222429206643
+              ],
+              "inside": true,
+              "planeDeviationM": 1.3145505261124305e-09,
+              "signedProjectedMarginM": 0.00034314546962452443
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -5.2760725021362305,
+                -2.8282340367635093,
+                8.675445715586344
+              ],
+              "actualParentSectionCentreM": [
+                -5.276118174201515,
+                -2.828120009482721,
+                8.67520938197241
+              ],
+              "inside": true,
+              "planeDeviationM": 1.988557558141014e-05,
+              "signedProjectedMarginM": 0.0003435900026264111
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -5.2760725021362305,
+                -2.8282340367635093,
+                8.675445715586344
+              ],
+              "actualParentSectionCentreM": [
+                -5.276118174201515,
+                -2.828120009482721,
+                8.67520938197241
+              ],
+              "inside": true,
+              "planeDeviationM": 1.988557558141014e-05,
+              "signedProjectedMarginM": 0.0003435900026264111
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -5.319249868392944,
+                -2.8433494170506797,
+                8.673458258310953
+              ],
+              "actualParentSectionCentreM": [
+                -5.319276531176329,
+                -2.8432286395198347,
+                8.673222429206643
+              ],
+              "inside": true,
+              "planeDeviationM": 1.3145505261124305e-09,
+              "signedProjectedMarginM": 0.00034314546962452443
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -5.2760725021362305,
+                -2.8282340367635093,
+                8.675445715586344
+              ],
+              "actualParentSectionCentreM": [
+                -5.276118174201515,
+                -2.828120009482721,
+                8.67520938197241
+              ],
+              "inside": true,
+              "planeDeviationM": 1.988557558141014e-05,
+              "signedProjectedMarginM": 0.0003435900026264111
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -5.2760725021362305,
+                -2.8282340367635093,
+                8.675445715586344
+              ],
+              "actualParentSectionCentreM": [
+                -5.276118174201515,
+                -2.828120009482721,
+                8.67520938197241
+              ],
+              "inside": true,
+              "planeDeviationM": 1.988557558141014e-05,
+              "signedProjectedMarginM": 0.0003435900026264111
+            }
+          },
+          "axis": "arm/00/05/03/01/00",
+          "parent": "arm/00/05/03/01",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/00/05/03/01/00",
+            "childBase": 117246,
+            "childSide": 6,
+            "parent": "arm/00/05/03/01",
+            "parentBase": 69108,
+            "parentSectionFraction": 0.6198487207413779,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -6.719882647196452,
+                -3.451595147450765,
+                8.751431941986084
+              ],
+              "actualParentSectionCentreM": [
+                -6.719908869916371,
+                -3.4513485608316725,
+                8.751420230058054
+              ],
+              "inside": true,
+              "planeDeviationM": 9.096877394708593e-08,
+              "signedProjectedMarginM": 0.00053883846259453
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -6.714632670084636,
+                -3.450370987256368,
+                8.753133614857992
+              ],
+              "actualParentSectionCentreM": [
+                -6.714667412649431,
+                -3.450127425577323,
+                8.753121683847565
+              ],
+              "inside": true,
+              "planeDeviationM": 8.55834767713501e-06,
+              "signedProjectedMarginM": 0.0005386403938971303
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -6.714632749557495,
+                -3.450370987256368,
+                8.753133614857992
+              ],
+              "actualParentSectionCentreM": [
+                -6.714667412649431,
+                -3.450127425577323,
+                8.753121683847565
+              ],
+              "inside": true,
+              "planeDeviationM": 8.487430975270652e-06,
+              "signedProjectedMarginM": 0.000538661426257449
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -6.719882647196452,
+                -3.451595147450765,
+                8.751431941986084
+              ],
+              "actualParentSectionCentreM": [
+                -6.719908869916371,
+                -3.4513485608316725,
+                8.751420230058054
+              ],
+              "inside": true,
+              "planeDeviationM": 9.096877394708593e-08,
+              "signedProjectedMarginM": 0.00053883846259453
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -6.714632670084636,
+                -3.450370987256368,
+                8.753133614857992
+              ],
+              "actualParentSectionCentreM": [
+                -6.714667412649431,
+                -3.450127425577323,
+                8.753121683847565
+              ],
+              "inside": true,
+              "planeDeviationM": 8.55834767713501e-06,
+              "signedProjectedMarginM": 0.0005386403938971303
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -6.714632749557495,
+                -3.450370987256368,
+                8.753133614857992
+              ],
+              "actualParentSectionCentreM": [
+                -6.714667412649431,
+                -3.450127425577323,
+                8.753121683847565
+              ],
+              "inside": true,
+              "planeDeviationM": 8.487430975270652e-06,
+              "signedProjectedMarginM": 0.000538661426257449
+            }
+          },
+          "axis": "arm/00/05/04/00/00",
+          "parent": "arm/00/05/04/00",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/00/05/04/00/00",
+            "childBase": 117306,
+            "childSide": 6,
+            "parent": "arm/00/05/04/00",
+            "parentBase": 69162,
+            "parentSectionFraction": 0.8182492993587149,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -4.810914754867554,
+                -2.4247427781422934,
+                6.727939605712891
+              ],
+              "actualParentSectionCentreM": [
+                -4.81051271574409,
+                -2.429034786753492,
+                6.729270715846539
+              ],
+              "inside": true,
+              "planeDeviationM": 1.904958168757933e-08,
+              "signedProjectedMarginM": 0.0006118664439907045
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -4.780473868052165,
+                -2.413976033528646,
+                6.729078928629558
+              ],
+              "actualParentSectionCentreM": [
+                -4.780327994945794,
+                -2.4183643314736245,
+                6.730413868165794
+              ],
+              "inside": true,
+              "planeDeviationM": 0.0002548071160512512,
+              "signedProjectedMarginM": 0.0005757038411006928
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -4.780473868052165,
+                -2.413976033528646,
+                6.729078928629558
+              ],
+              "actualParentSectionCentreM": [
+                -4.780327994945794,
+                -2.4183643314736245,
+                6.730413868165794
+              ],
+              "inside": true,
+              "planeDeviationM": 0.0002548071160512512,
+              "signedProjectedMarginM": 0.0005757038411006928
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -4.810914754867554,
+                -2.4247427781422934,
+                6.727939605712891
+              ],
+              "actualParentSectionCentreM": [
+                -4.81051271574409,
+                -2.429034786753492,
+                6.729270715846539
+              ],
+              "inside": true,
+              "planeDeviationM": 1.904958168757933e-08,
+              "signedProjectedMarginM": 0.0006118664439907045
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -4.780473868052165,
+                -2.413976033528646,
+                6.729078928629558
+              ],
+              "actualParentSectionCentreM": [
+                -4.780327994945794,
+                -2.4183643314736245,
+                6.730413868165794
+              ],
+              "inside": true,
+              "planeDeviationM": 0.0002548071160512512,
+              "signedProjectedMarginM": 0.0005757038411006928
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -4.780473868052165,
+                -2.413976033528646,
+                6.729078928629558
+              ],
+              "actualParentSectionCentreM": [
+                -4.780327994945794,
+                -2.4183643314736245,
+                6.730413868165794
+              ],
+              "inside": true,
+              "planeDeviationM": 0.0002548071160512512,
+              "signedProjectedMarginM": 0.0005757038411006928
+            }
+          },
+          "axis": "interior-b2/0151/00",
+          "parent": "arm/00/01/04",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "interior-b2/0151/00",
+            "childBase": 187608,
+            "childSide": 6,
+            "parent": "arm/00/01/04",
+            "parentBase": 42408,
+            "parentSectionFraction": 0.2969538824098958,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -2.1280893882115683,
+                3.7209354639053345,
+                7.5023917357126875
+              ],
+              "actualParentSectionCentreM": [
+                -2.1279259414146163,
+                3.7194162225495386,
+                7.501477997174597
+              ],
+              "inside": true,
+              "planeDeviationM": 3.5942027284908886e-08,
+              "signedProjectedMarginM": 0.0008645706180063956
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -2.1413251558939614,
+                3.7157866954803467,
+                7.503008127212524
+              ],
+              "actualParentSectionCentreM": [
+                -2.141064323995455,
+                3.7143024422992013,
+                7.502096726570776
+              ],
+              "inside": true,
+              "planeDeviationM": 9.454723416434677e-05,
+              "signedProjectedMarginM": 0.0008731254835115509
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -2.1413251161575317,
+                3.7157866954803467,
+                7.503008127212524
+              ],
+              "actualParentSectionCentreM": [
+                -2.141064323995455,
+                3.7143024422992013,
+                7.502096726570776
+              ],
+              "inside": true,
+              "planeDeviationM": 9.450771341901751e-05,
+              "signedProjectedMarginM": 0.0008731296166790155
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -2.1280893882115683,
+                3.7209354639053345,
+                7.5023917357126875
+              ],
+              "actualParentSectionCentreM": [
+                -2.1279259414146163,
+                3.7194162225495386,
+                7.501477997174597
+              ],
+              "inside": true,
+              "planeDeviationM": 3.5942027284908886e-08,
+              "signedProjectedMarginM": 0.0008645706180063956
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -2.1413251558939614,
+                3.7157866954803467,
+                7.503008127212524
+              ],
+              "actualParentSectionCentreM": [
+                -2.141064323995455,
+                3.7143024422992013,
+                7.502096726570776
+              ],
+              "inside": true,
+              "planeDeviationM": 9.454723416434677e-05,
+              "signedProjectedMarginM": 0.0008731254835115509
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -2.1413251161575317,
+                3.7157866954803467,
+                7.503008127212524
+              ],
+              "actualParentSectionCentreM": [
+                -2.141064323995455,
+                3.7143024422992013,
+                7.502096726570776
+              ],
+              "inside": true,
+              "planeDeviationM": 9.450771341901751e-05,
+              "signedProjectedMarginM": 0.0008731296166790155
+            }
+          },
+          "axis": "arm/00/02/00/00/01",
+          "parent": "arm/00/02/00/00",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/00/02/00/00/01",
+            "childBase": 115386,
+            "childSide": 6,
+            "parent": "arm/00/02/00/00",
+            "parentBase": 67464,
+            "parentSectionFraction": 0.5642488572788329,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -8.969868501027426,
+                -1.3664068977038066,
+                10.17751375834147
+              ],
+              "actualParentSectionCentreM": [
+                -8.96986111675521,
+                -1.3665780263418146,
+                10.177410332252432
+              ],
+              "inside": true,
+              "planeDeviationM": 4.3199866091187e-07,
+              "signedProjectedMarginM": 0.0009374933052327485
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -9.009871482849121,
+                -1.380982021490733,
+                10.177030563354492
+              ],
+              "actualParentSectionCentreM": [
+                -9.00982488927315,
+                -1.3811387725348225,
+                10.176927794502406
+              ],
+              "inside": true,
+              "planeDeviationM": 3.337446911231175e-05,
+              "signedProjectedMarginM": 0.0009456616285128071
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -9.009871482849121,
+                -1.3809820016225178,
+                10.177030563354492
+              ],
+              "actualParentSectionCentreM": [
+                -9.009824749377241,
+                -1.3811387725348225,
+                10.176927794502406
+              ],
+              "inside": true,
+              "planeDeviationM": 3.341899086577654e-05,
+              "signedProjectedMarginM": 0.0009456309134220327
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -8.969868501027426,
+                -1.3664068977038066,
+                10.17751375834147
+              ],
+              "actualParentSectionCentreM": [
+                -8.96986111675521,
+                -1.3665780263418146,
+                10.177410332252432
+              ],
+              "inside": true,
+              "planeDeviationM": 4.3199866091187e-07,
+              "signedProjectedMarginM": 0.0009374933052327485
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -9.009871482849121,
+                -1.380982021490733,
+                10.177030563354492
+              ],
+              "actualParentSectionCentreM": [
+                -9.00982488927315,
+                -1.3811387725348225,
+                10.176927794502406
+              ],
+              "inside": true,
+              "planeDeviationM": 3.337446911231175e-05,
+              "signedProjectedMarginM": 0.0009456616285128071
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -9.009871482849121,
+                -1.3809820016225178,
+                10.177030563354492
+              ],
+              "actualParentSectionCentreM": [
+                -9.009824749377241,
+                -1.3811387725348225,
+                10.176927794502406
+              ],
+              "inside": true,
+              "planeDeviationM": 3.341899086577654e-05,
+              "signedProjectedMarginM": 0.0009456309134220327
+            }
+          },
+          "axis": "arm/00/07/02/01",
+          "parent": "arm/00/07/02",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/00/07/02/01",
+            "childBase": 69906,
+            "childSide": 6,
+            "parent": "arm/00/07/02",
+            "parentBase": 43596,
+            "parentSectionFraction": 0.11985105587214007,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -4.936343669891357,
+                -2.4233779509862265,
+                6.792791843414307
+              ],
+              "actualParentSectionCentreM": [
+                -4.935792433175875,
+                -2.426414706528131,
+                6.793671096986405
+              ],
+              "inside": true,
+              "planeDeviationM": 1.9447436228341337e-08,
+              "signedProjectedMarginM": 0.0011804095325263272
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -4.90419864654541,
+                -2.4119882583618164,
+                6.793946663538615
+              ],
+              "actualParentSectionCentreM": [
+                -4.903963905270224,
+                -2.415143055561537,
+                6.794828719845907
+              ],
+              "inside": true,
+              "planeDeviationM": 0.0003037179777250042,
+              "signedProjectedMarginM": 0.001170108980746321
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -4.90419864654541,
+                -2.4119882186253867,
+                6.793946743011475
+              ],
+              "actualParentSectionCentreM": [
+                -4.903963905270224,
+                -2.415143055561537,
+                6.794828719845907
+              ],
+              "inside": true,
+              "planeDeviationM": 0.00030368239346575303,
+              "signedProjectedMarginM": 0.0011701131239568346
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -4.936343669891357,
+                -2.4233779509862265,
+                6.792791843414307
+              ],
+              "actualParentSectionCentreM": [
+                -4.935792433175875,
+                -2.426414706528131,
+                6.793671096986405
+              ],
+              "inside": true,
+              "planeDeviationM": 1.9447436228341337e-08,
+              "signedProjectedMarginM": 0.0011804095325263272
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -4.90419864654541,
+                -2.4119882583618164,
+                6.793946663538615
+              ],
+              "actualParentSectionCentreM": [
+                -4.903963905270224,
+                -2.415143055561537,
+                6.794828719845907
+              ],
+              "inside": true,
+              "planeDeviationM": 0.0003037179777250042,
+              "signedProjectedMarginM": 0.001170108980746321
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -4.90419864654541,
+                -2.4119882186253867,
+                6.793946743011475
+              ],
+              "actualParentSectionCentreM": [
+                -4.903963905270224,
+                -2.415143055561537,
+                6.794828719845907
+              ],
+              "inside": true,
+              "planeDeviationM": 0.00030368239346575303,
+              "signedProjectedMarginM": 0.0011701131239568346
+            }
+          },
+          "axis": "arm/00/01/04/00",
+          "parent": "arm/00/01/04",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/00/01/04/00",
+            "childBase": 67356,
+            "childSide": 6,
+            "parent": "arm/00/01/04",
+            "parentBase": 42408,
+            "parentSectionFraction": 0.6203669099575297,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                5.07023811340332,
+                0.03499067512651285,
+                7.7914356390635175
+              ],
+              "actualParentSectionCentreM": [
+                5.07079685352419,
+                0.041892383793181005,
+                7.790969076184443
+              ],
+              "inside": true,
+              "planeDeviationM": 1.932186731106551e-07,
+              "signedProjectedMarginM": 0.001381027732443367
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                5.078503847122192,
+                0.03874537721276283,
+                7.789767901102702
+              ],
+              "actualParentSectionCentreM": [
+                5.078891478364123,
+                0.045582601939294254,
+                7.789304249791395
+              ],
+              "inside": true,
+              "planeDeviationM": 0.00016575982656687386,
+              "signedProjectedMarginM": 0.0014606443719228568
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                5.078503847122192,
+                0.03874538031717142,
+                7.789767901102702
+              ],
+              "actualParentSectionCentreM": [
+                5.078891478364123,
+                0.045582606420759335,
+                7.789304249791395
+              ],
+              "inside": true,
+              "planeDeviationM": 0.0001657595698878937,
+              "signedProjectedMarginM": 0.0014606453768997122
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                5.07023811340332,
+                0.03499067512651285,
+                7.7914356390635175
+              ],
+              "actualParentSectionCentreM": [
+                5.07079685352419,
+                0.041892383793181005,
+                7.790969076184443
+              ],
+              "inside": true,
+              "planeDeviationM": 1.932186731106551e-07,
+              "signedProjectedMarginM": 0.001381027732443367
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                5.078503847122192,
+                0.03874537721276283,
+                7.789767901102702
+              ],
+              "actualParentSectionCentreM": [
+                5.078891478364123,
+                0.045582601939294254,
+                7.789304249791395
+              ],
+              "inside": true,
+              "planeDeviationM": 0.00016575982656687386,
+              "signedProjectedMarginM": 0.0014606443719228568
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                5.078503847122192,
+                0.03874538031717142,
+                7.789767901102702
+              ],
+              "actualParentSectionCentreM": [
+                5.078891478364123,
+                0.045582606420759335,
+                7.789304249791395
+              ],
+              "inside": true,
+              "planeDeviationM": 0.0001657595698878937,
+              "signedProjectedMarginM": 0.0014606453768997122
+            }
+          },
+          "axis": "arm/01/03/00/00",
+          "parent": "arm/01/03/00",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/01/03/00/00",
+            "childBase": 71496,
+            "childSide": 6,
+            "parent": "arm/01/03/00",
+            "parentBase": 44340,
+            "parentSectionFraction": 0.608952365070396,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                5.380239248275757,
+                -0.5676262974739075,
+                6.871347268422444
+              ],
+              "actualParentSectionCentreM": [
+                5.384272788417799,
+                -0.5636068238802161,
+                6.86411154555923
+              ],
+              "inside": true,
+              "planeDeviationM": 1.1725800166321847e-07,
+              "signedProjectedMarginM": 0.0015811857234044938
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                5.372864564259847,
+                -0.5698290665944418,
+                6.87010645866394
+              ],
+              "actualParentSectionCentreM": [
+                5.376897601738084,
+                -0.5658212815185474,
+                6.8628980525583385
+              ],
+              "inside": true,
+              "planeDeviationM": 8.987607557471724e-05,
+              "signedProjectedMarginM": 0.0014991126049592313
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                5.372864564259847,
+                -0.5698290665944418,
+                6.87010645866394
+              ],
+              "actualParentSectionCentreM": [
+                5.376897643402217,
+                -0.56582127158444,
+                6.8628980525583385
+              ],
+              "inside": true,
+              "planeDeviationM": 8.992547298440103e-05,
+              "signedProjectedMarginM": 0.0014990538624884897
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                5.380239248275757,
+                -0.5676262974739075,
+                6.871347268422444
+              ],
+              "actualParentSectionCentreM": [
+                5.384272788417799,
+                -0.5636068238802161,
+                6.86411154555923
+              ],
+              "inside": true,
+              "planeDeviationM": 1.1725800166321847e-07,
+              "signedProjectedMarginM": 0.0015811857234044938
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                5.372864564259847,
+                -0.5698290665944418,
+                6.87010645866394
+              ],
+              "actualParentSectionCentreM": [
+                5.376897601738084,
+                -0.5658212815185474,
+                6.8628980525583385
+              ],
+              "inside": true,
+              "planeDeviationM": 8.987607557471724e-05,
+              "signedProjectedMarginM": 0.0014991126049592313
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                5.372864564259847,
+                -0.5698290665944418,
+                6.87010645866394
+              ],
+              "actualParentSectionCentreM": [
+                5.376897643402217,
+                -0.56582127158444,
+                6.8628980525583385
+              ],
+              "inside": true,
+              "planeDeviationM": 8.992547298440103e-05,
+              "signedProjectedMarginM": 0.0014990538624884897
+            }
+          },
+          "axis": "interior-b2/0187/01",
+          "parent": "arm/01/01/00",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "interior-b2/0187/01",
+            "childBase": 178614,
+            "childSide": 6,
+            "parent": "arm/01/01/00",
+            "parentBase": 43932,
+            "parentSectionFraction": 0.5242561169309065,
+            "parentSide": 6
+          }
+        }
+      ],
+      "possiblyFailedNativeWitnessesEmulationOnly": [],
+      "sourceDate": 193,
+      "thresholdNeverChangedM": 4e-06
+    },
+    {
+      "actualExactBinaryStoredSourceNativeBlock": {
+        "actualBytes": 2655264,
+        "actualDataSHA256": "39e3ba96a1112a4d0a957279e3cc80fed15e91b581876d043ebb804fbb2dbcda",
+        "actualNativeDataBlockOffset": 106079192,
+        "actualStoredSourceFloat32DeckHashMatched": true,
+        "allByteIdenticalNativeDataOffsets": [
+          106079192
+        ]
+      },
+      "actualNativeStoredSelectedContactRows": 490,
+      "allAlternativeMinimumSignedMarginsM": {
+        "actualStoredNativeSourceFloat32": 8.5922411110338e-05,
+        "relativePlusExactNodeOrderFloat32Wind": -0.00010142505737839023,
+        "relativePlusIndependentFloat64WindThenFloat32": -0.00010143231125442318,
+        "relativeShapeFloat32BeforeWind": 8.5922411110338e-05,
+        "storedPlusExactNodeOrderFloat32Wind": -0.00010142505737839023,
+        "storedPlusIndependentFloat64WindThenFloat32": -0.00010143231125442318
+      },
+      "allAlternativeOutsideBeyondSameThresholdCounts": {
+        "actualStoredNativeSourceFloat32": 0,
+        "relativePlusExactNodeOrderFloat32Wind": 2,
+        "relativePlusIndependentFloat64WindThenFloat32": 2,
+        "relativeShapeFloat32BeforeWind": 0,
+        "storedPlusExactNodeOrderFloat32Wind": 2,
+        "storedPlusIndependentFloat64WindThenFloat32": 2
+      },
+      "closestAlternativeWitnesses": [
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                7.332673231760661,
+                -1.212577223777771,
+                16.952785809834797
+              ],
+              "actualParentSectionCentreM": [
+                7.332681416225107,
+                -1.2125161565522504,
+                16.952766257345534
+              ],
+              "inside": true,
+              "planeDeviationM": 1.4947987057752574e-07,
+              "signedProjectedMarginM": 0.00029986674947097224
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                7.396713177363078,
+                -1.1865959564844768,
+                16.94726022084554
+              ],
+              "actualParentSectionCentreM": [
+                7.395982210274357,
+                -1.1868082056159606,
+                16.947239919248428
+              ],
+              "inside": false,
+              "planeDeviationM": 0.0005927118012977848,
+              "signedProjectedMarginM": -0.00010142505737839023
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                7.396713177363078,
+                -1.1865959564844768,
+                16.94726022084554
+              ],
+              "actualParentSectionCentreM": [
+                7.395982248756568,
+                -1.1868081857477455,
+                16.947239919248428
+              ],
+              "inside": false,
+              "planeDeviationM": 0.0005926365502170838,
+              "signedProjectedMarginM": -0.00010143231125442318
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                7.332673231760661,
+                -1.212577223777771,
+                16.952785809834797
+              ],
+              "actualParentSectionCentreM": [
+                7.332681416225107,
+                -1.2125161565522504,
+                16.952766257345534
+              ],
+              "inside": true,
+              "planeDeviationM": 1.4947987057752574e-07,
+              "signedProjectedMarginM": 0.00029986674947097224
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                7.396713177363078,
+                -1.1865959564844768,
+                16.94726022084554
+              ],
+              "actualParentSectionCentreM": [
+                7.395982210274357,
+                -1.1868082056159606,
+                16.947239919248428
+              ],
+              "inside": false,
+              "planeDeviationM": 0.0005927118012977848,
+              "signedProjectedMarginM": -0.00010142505737839023
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                7.396713177363078,
+                -1.1865959564844768,
+                16.94726022084554
+              ],
+              "actualParentSectionCentreM": [
+                7.395982248756568,
+                -1.1868081857477455,
+                16.947239919248428
+              ],
+              "inside": false,
+              "planeDeviationM": 0.0005926365502170838,
+              "signedProjectedMarginM": -0.00010143231125442318
+            }
+          },
+          "axis": "arm/07/07/01/00/01",
+          "parent": "arm/07/07/01/00",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/07/07/01/00/01",
+            "childBase": 146736,
+            "childSide": 6,
+            "parent": "arm/07/07/01/00",
+            "parentBase": 95004,
+            "parentSectionFraction": 0.4842182898542786,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -9.182687282562256,
+                4.605800231297811,
+                15.46006981531779
+              ],
+              "actualParentSectionCentreM": [
+                -9.18259868373711,
+                4.605813646386572,
+                15.460045772508117
+              ],
+              "inside": true,
+              "planeDeviationM": 1.8345476892289878e-07,
+              "signedProjectedMarginM": 0.00044752805674527936
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -9.13184372584025,
+                4.626520872116089,
+                15.455460548400879
+              ],
+              "actualParentSectionCentreM": [
+                -9.1312243408127,
+                4.626691362635696,
+                15.455529008342353
+              ],
+              "inside": false,
+              "planeDeviationM": 6.583197801550249e-05,
+              "signedProjectedMarginM": -7.818816913503148e-05
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -9.13184372584025,
+                4.6265207926432295,
+                15.455460548400879
+              ],
+              "actualParentSectionCentreM": [
+                -9.131224427978756,
+                4.626691362635696,
+                15.455529008342353
+              ],
+              "inside": false,
+              "planeDeviationM": 6.593730095931269e-05,
+              "signedProjectedMarginM": -7.820062433152416e-05
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -9.182687282562256,
+                4.605800231297811,
+                15.46006981531779
+              ],
+              "actualParentSectionCentreM": [
+                -9.18259868373711,
+                4.605813646386572,
+                15.460045772508117
+              ],
+              "inside": true,
+              "planeDeviationM": 1.8345476892289878e-07,
+              "signedProjectedMarginM": 0.00044752805674527936
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -9.13184372584025,
+                4.626520872116089,
+                15.455460548400879
+              ],
+              "actualParentSectionCentreM": [
+                -9.1312243408127,
+                4.626691362635696,
+                15.455529008342353
+              ],
+              "inside": false,
+              "planeDeviationM": 6.583197801550249e-05,
+              "signedProjectedMarginM": -7.818816913503148e-05
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -9.13184372584025,
+                4.6265207926432295,
+                15.455460548400879
+              ],
+              "actualParentSectionCentreM": [
+                -9.131224427978756,
+                4.626691362635696,
+                15.455529008342353
+              ],
+              "inside": false,
+              "planeDeviationM": 6.593730095931269e-05,
+              "signedProjectedMarginM": -7.820062433152416e-05
+            }
+          },
+          "axis": "arm/03/05/04/00/01",
+          "parent": "arm/03/05/04/00",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/03/05/04/00/01",
+            "childBase": 129666,
+            "childSide": 6,
+            "parent": "arm/03/05/04/00",
+            "parentBase": 79974,
+            "parentSectionFraction": 0.4515985995656582,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -7.981987635294597,
+                3.901762843132019,
+                18.130045255025227
+              ],
+              "actualParentSectionCentreM": [
+                -7.981987585702139,
+                3.9017629506788616,
+                18.130044493783647
+              ],
+              "inside": true,
+              "planeDeviationM": 1.442274427215661e-07,
+              "signedProjectedMarginM": 9.656841410938186e-05
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -7.905960241953532,
+                3.9321144421895347,
+                18.12465699513753
+              ],
+              "actualParentSectionCentreM": [
+                -7.905875958764408,
+                3.932138678573805,
+                18.124672736861637
+              ],
+              "inside": true,
+              "planeDeviationM": 4.777083734973207e-05,
+              "signedProjectedMarginM": 2.3866324242363487e-05
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -7.905960400899251,
+                3.9321144024531045,
+                18.12465699513753
+              ],
+              "actualParentSectionCentreM": [
+                -7.905876075225586,
+                3.93213864945851,
+                18.124672736861637
+              ],
+              "inside": true,
+              "planeDeviationM": 4.772943301697607e-05,
+              "signedProjectedMarginM": 2.398031663745271e-05
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -7.981987635294597,
+                3.901762843132019,
+                18.130045255025227
+              ],
+              "actualParentSectionCentreM": [
+                -7.981987585702139,
+                3.9017629506788616,
+                18.130044493783647
+              ],
+              "inside": true,
+              "planeDeviationM": 1.442274427215661e-07,
+              "signedProjectedMarginM": 9.656841410938186e-05
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -7.905960241953532,
+                3.9321144421895347,
+                18.12465699513753
+              ],
+              "actualParentSectionCentreM": [
+                -7.905875958764408,
+                3.932138678573805,
+                18.124672736861637
+              ],
+              "inside": true,
+              "planeDeviationM": 4.777083734973207e-05,
+              "signedProjectedMarginM": 2.3866324242363487e-05
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -7.905960400899251,
+                3.9321144024531045,
+                18.12465699513753
+              ],
+              "actualParentSectionCentreM": [
+                -7.905876075225586,
+                3.93213864945851,
+                18.124672736861637
+              ],
+              "inside": true,
+              "planeDeviationM": 4.772943301697607e-05,
+              "signedProjectedMarginM": 2.398031663745271e-05
+            }
+          },
+          "axis": "arm/06/07/04/02/00",
+          "parent": "arm/06/07/04/02",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/06/07/04/02/00",
+            "childBase": 143106,
+            "childSide": 6,
+            "parent": "arm/06/07/04/02",
+            "parentBase": 91728,
+            "parentSectionFraction": 0.7327103796100563,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -0.5960135658582052,
+                -9.713058312733969,
+                13.64132277170817
+              ],
+              "actualParentSectionCentreM": [
+                -0.5960135944065065,
+                -9.713058121286396,
+                13.641322727710076
+              ],
+              "inside": true,
+              "planeDeviationM": 1.7806480054531956e-07,
+              "signedProjectedMarginM": 0.00016070590848269147
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -0.5500136017799377,
+                -9.697735786437988,
+                13.645298639933268
+              ],
+              "actualParentSectionCentreM": [
+                -0.5501278892271243,
+                -9.697770296880984,
+                13.645280152057474
+              ],
+              "inside": true,
+              "planeDeviationM": 2.0484644148731204e-05,
+              "signedProjectedMarginM": 4.3163945354874284e-05
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -0.5500136315822601,
+                -9.697735786437988,
+                13.645298639933268
+              ],
+              "actualParentSectionCentreM": [
+                -0.5501279488317691,
+                -9.697770312571862,
+                13.645280152057474
+              ],
+              "inside": true,
+              "planeDeviationM": 2.0433515256891277e-05,
+              "signedProjectedMarginM": 4.310727820686521e-05
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -0.5960135658582052,
+                -9.713058312733969,
+                13.64132277170817
+              ],
+              "actualParentSectionCentreM": [
+                -0.5960135944065065,
+                -9.713058121286396,
+                13.641322727710076
+              ],
+              "inside": true,
+              "planeDeviationM": 1.7806480054531956e-07,
+              "signedProjectedMarginM": 0.00016070590848269147
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -0.5500136017799377,
+                -9.697735786437988,
+                13.645298639933268
+              ],
+              "actualParentSectionCentreM": [
+                -0.5501278892271243,
+                -9.697770296880984,
+                13.645280152057474
+              ],
+              "inside": true,
+              "planeDeviationM": 2.0484644148731204e-05,
+              "signedProjectedMarginM": 4.3163945354874284e-05
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -0.5500136315822601,
+                -9.697735786437988,
+                13.645298639933268
+              ],
+              "actualParentSectionCentreM": [
+                -0.5501279488317691,
+                -9.697770312571862,
+                13.645280152057474
+              ],
+              "inside": true,
+              "planeDeviationM": 2.0433515256891277e-05,
+              "signedProjectedMarginM": 4.310727820686521e-05
+            }
+          },
+          "axis": "arm/02/06/04/02/00",
+          "parent": "arm/02/06/04/02",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/02/06/04/02/00",
+            "childBase": 126096,
+            "childSide": 6,
+            "parent": "arm/02/06/04/02",
+            "parentBase": 76884,
+            "parentSectionFraction": 0.09871846006115748,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                4.998265425364177,
+                8.797096093495687,
+                16.386833508809406
+              ],
+              "actualParentSectionCentreM": [
+                4.998302934104229,
+                8.797090006723662,
+                16.386811015905497
+              ],
+              "inside": true,
+              "planeDeviationM": 1.698909405100066e-07,
+              "signedProjectedMarginM": 0.0001857257875288918
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                4.950201034545898,
+                8.779935995737711,
+                16.385414759318035
+              ],
+              "actualParentSectionCentreM": [
+                4.950378780738402,
+                8.779971812902398,
+                16.385416187086616
+              ],
+              "inside": true,
+              "planeDeviationM": 1.8227380900349548e-05,
+              "signedProjectedMarginM": 5.8220693169946296e-05
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                4.950201034545898,
+                8.779935995737711,
+                16.385414759318035
+              ],
+              "actualParentSectionCentreM": [
+                4.950378860211262,
+                8.779971927833872,
+                16.385416187086616
+              ],
+              "inside": true,
+              "planeDeviationM": 1.8287011446464144e-05,
+              "signedProjectedMarginM": 5.821647519906079e-05
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                4.998265425364177,
+                8.797096093495687,
+                16.386833826700848
+              ],
+              "actualParentSectionCentreM": [
+                4.998302934104229,
+                8.797090006723662,
+                16.386811015905497
+              ],
+              "inside": true,
+              "planeDeviationM": 5.726006130159977e-08,
+              "signedProjectedMarginM": 0.00018546055853880833
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                4.950201114018758,
+                8.779936154683432,
+                16.385414441426594
+              ],
+              "actualParentSectionCentreM": [
+                4.950378780738402,
+                8.779971812902398,
+                16.385416187086616
+              ],
+              "inside": true,
+              "planeDeviationM": 1.79761924495612e-05,
+              "signedProjectedMarginM": 5.8300710012137884e-05
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                4.950201034545898,
+                8.779936154683432,
+                16.385414441426594
+              ],
+              "actualParentSectionCentreM": [
+                4.950378860211262,
+                8.779971927833872,
+                16.385416187086616
+              ],
+              "inside": true,
+              "planeDeviationM": 1.802910796313982e-05,
+              "signedProjectedMarginM": 5.821763140268193e-05
+            }
+          },
+          "axis": "arm/05/07/02/01/00",
+          "parent": "arm/05/07/02/01",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 1.9073486328125e-06,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/05/07/02/01/00",
+            "childBase": 138756,
+            "childSide": 6,
+            "parent": "arm/05/07/02/01",
+            "parentBase": 87924,
+            "parentSectionFraction": 0.27691369559044166,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -1.527572512626648,
+                7.471456686655681,
+                17.980262756347656
+              ],
+              "actualParentSectionCentreM": [
+                -1.5275724662262153,
+                7.471456657450168,
+                17.980263640310504
+              ],
+              "inside": true,
+              "planeDeviationM": 9.079530255179511e-08,
+              "signedProjectedMarginM": 0.00011322952972647519
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -1.435403088728587,
+                7.5031241575876875,
+                17.985929489135742
+              ],
+              "actualParentSectionCentreM": [
+                -1.4354710082950703,
+                7.5031027064692815,
+                17.985921562266828
+              ],
+              "inside": true,
+              "planeDeviationM": 4.0774459846876404e-05,
+              "signedProjectedMarginM": 6.0929690342688395e-05
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -1.435403048992157,
+                7.5031241575876875,
+                17.985929489135742
+              ],
+              "actualParentSectionCentreM": [
+                -1.4354709626035833,
+                7.5031027064692815,
+                17.985921562266828
+              ],
+              "inside": true,
+              "planeDeviationM": 4.0741229795129867e-05,
+              "signedProjectedMarginM": 6.0927001353657313e-05
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -1.527572512626648,
+                7.471456686655681,
+                17.980262756347656
+              ],
+              "actualParentSectionCentreM": [
+                -1.5275724662262153,
+                7.471456657450168,
+                17.980263640310504
+              ],
+              "inside": true,
+              "planeDeviationM": 9.079530255179511e-08,
+              "signedProjectedMarginM": 0.00011322952972647519
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -1.435403088728587,
+                7.5031241575876875,
+                17.985929489135742
+              ],
+              "actualParentSectionCentreM": [
+                -1.4354710082950703,
+                7.5031027064692815,
+                17.985921562266828
+              ],
+              "inside": true,
+              "planeDeviationM": 4.0774459846876404e-05,
+              "signedProjectedMarginM": 6.0929690342688395e-05
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -1.435403048992157,
+                7.5031241575876875,
+                17.985929489135742
+              ],
+              "actualParentSectionCentreM": [
+                -1.4354709626035833,
+                7.5031027064692815,
+                17.985921562266828
+              ],
+              "inside": true,
+              "planeDeviationM": 4.0741229795129867e-05,
+              "signedProjectedMarginM": 6.0927001353657313e-05
+            }
+          },
+          "axis": "arm/08/07/03/02/00",
+          "parent": "arm/08/07/03/02",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/08/07/03/02/00",
+            "childBase": 150936,
+            "childSide": 6,
+            "parent": "arm/08/07/03/02",
+            "parentBase": 98838,
+            "parentSectionFraction": 0.8501360749766134,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -0.2610818147659302,
+                8.27981694539388,
+                17.26779333750407
+              ],
+              "actualParentSectionCentreM": [
+                -0.2610818183614139,
+                8.279816551652774,
+                17.26779416214475
+              ],
+              "inside": true,
+              "planeDeviationM": 1.8426690855804773e-07,
+              "signedProjectedMarginM": 8.5922411110338e-05
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -0.14042120426893234,
+                8.323670705159506,
+                17.269508997599285
+              ],
+              "actualParentSectionCentreM": [
+                -0.14044039329737382,
+                8.323663564725864,
+                17.26950997570235
+              ],
+              "inside": true,
+              "planeDeviationM": 1.7551501802066833e-05,
+              "signedProjectedMarginM": 7.49595510945401e-05
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -0.1404212365547816,
+                8.323670705159506,
+                17.269508997599285
+              ],
+              "actualParentSectionCentreM": [
+                -0.1404404055316625,
+                8.323663552991745,
+                17.26950997570235
+              ],
+              "inside": true,
+              "planeDeviationM": 1.753207478102688e-05,
+              "signedProjectedMarginM": 7.492751780575785e-05
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -0.2610818147659302,
+                8.27981694539388,
+                17.26779333750407
+              ],
+              "actualParentSectionCentreM": [
+                -0.2610818183614139,
+                8.279816551652774,
+                17.26779416214475
+              ],
+              "inside": true,
+              "planeDeviationM": 1.8426690855804773e-07,
+              "signedProjectedMarginM": 8.5922411110338e-05
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -0.14042120426893234,
+                8.323670705159506,
+                17.269508997599285
+              ],
+              "actualParentSectionCentreM": [
+                -0.14044039329737382,
+                8.323663564725864,
+                17.26950997570235
+              ],
+              "inside": true,
+              "planeDeviationM": 1.7551501802066833e-05,
+              "signedProjectedMarginM": 7.49595510945401e-05
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -0.1404212365547816,
+                8.323670705159506,
+                17.269508997599285
+              ],
+              "actualParentSectionCentreM": [
+                -0.1404404055316625,
+                8.323663552991745,
+                17.26950997570235
+              ],
+              "inside": true,
+              "planeDeviationM": 1.753207478102688e-05,
+              "signedProjectedMarginM": 7.492751780575785e-05
+            }
+          },
+          "axis": "arm/08/07/04/02/00",
+          "parent": "arm/08/07/04/02",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/08/07/04/02/00",
+            "childBase": 151026,
+            "childSide": 6,
+            "parent": "arm/08/07/04/02",
+            "parentBase": 98928,
+            "parentSectionFraction": 0.9261752955236027,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                4.842367649078369,
+                -1.3502692182858784,
+                20.10752010345459
+              ],
+              "actualParentSectionCentreM": [
+                4.842364881817137,
+                -1.3502714023427302,
+                20.107519152720986
+              ],
+              "inside": true,
+              "planeDeviationM": 8.261141024169721e-08,
+              "signedProjectedMarginM": 0.00017218532837121568
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                4.66824205716451,
+                -1.4115935961405437,
+                20.10037899017334
+              ],
+              "actualParentSectionCentreM": [
+                4.668338350966484,
+                -1.4115637686781672,
+                20.10038791077179
+              ],
+              "inside": true,
+              "planeDeviationM": 3.91635334904479e-05,
+              "signedProjectedMarginM": 8.82841042316901e-05
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                4.66824197769165,
+                -1.4115935762723286,
+                20.10037899017334
+              ],
+              "actualParentSectionCentreM": [
+                4.66833830642764,
+                -1.4115637599446635,
+                20.10038791077179
+              ],
+              "inside": true,
+              "planeDeviationM": 3.921182294118682e-05,
+              "signedProjectedMarginM": 8.825086252125199e-05
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                4.842367649078369,
+                -1.3502692182858784,
+                20.10752010345459
+              ],
+              "actualParentSectionCentreM": [
+                4.842364881817137,
+                -1.3502714023427302,
+                20.107519152720986
+              ],
+              "inside": true,
+              "planeDeviationM": 8.261141024169721e-08,
+              "signedProjectedMarginM": 0.00017218532837121568
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                4.66824205716451,
+                -1.4115935961405437,
+                20.10037899017334
+              ],
+              "actualParentSectionCentreM": [
+                4.668338350966484,
+                -1.4115637686781672,
+                20.10038791077179
+              ],
+              "inside": true,
+              "planeDeviationM": 3.91635334904479e-05,
+              "signedProjectedMarginM": 8.82841042316901e-05
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                4.66824197769165,
+                -1.4115935762723286,
+                20.10037899017334
+              ],
+              "actualParentSectionCentreM": [
+                4.66833830642764,
+                -1.4115637599446635,
+                20.10038791077179
+              ],
+              "inside": true,
+              "planeDeviationM": 3.921182294118682e-05,
+              "signedProjectedMarginM": 8.825086252125199e-05
+            }
+          },
+          "axis": "arm/10/06/04/01/00",
+          "parent": "arm/10/06/04/01",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/10/06/04/01/00",
+            "childBase": 158346,
+            "childSide": 6,
+            "parent": "arm/10/06/04/01",
+            "parentBase": 105648,
+            "parentSectionFraction": 0.5604283594300656,
+            "parentSide": 6
+          }
+        }
+      ],
+      "possiblyFailedNativeWitnessesEmulationOnly": [
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                -9.182687282562256,
+                4.605800231297811,
+                15.46006981531779
+              ],
+              "actualParentSectionCentreM": [
+                -9.18259868373711,
+                4.605813646386572,
+                15.460045772508117
+              ],
+              "inside": true,
+              "planeDeviationM": 1.8345476892289878e-07,
+              "signedProjectedMarginM": 0.00044752805674527936
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -9.13184372584025,
+                4.626520872116089,
+                15.455460548400879
+              ],
+              "actualParentSectionCentreM": [
+                -9.1312243408127,
+                4.626691362635696,
+                15.455529008342353
+              ],
+              "inside": false,
+              "planeDeviationM": 6.583197801550249e-05,
+              "signedProjectedMarginM": -7.818816913503148e-05
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -9.13184372584025,
+                4.6265207926432295,
+                15.455460548400879
+              ],
+              "actualParentSectionCentreM": [
+                -9.131224427978756,
+                4.626691362635696,
+                15.455529008342353
+              ],
+              "inside": false,
+              "planeDeviationM": 6.593730095931269e-05,
+              "signedProjectedMarginM": -7.820062433152416e-05
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                -9.182687282562256,
+                4.605800231297811,
+                15.46006981531779
+              ],
+              "actualParentSectionCentreM": [
+                -9.18259868373711,
+                4.605813646386572,
+                15.460045772508117
+              ],
+              "inside": true,
+              "planeDeviationM": 1.8345476892289878e-07,
+              "signedProjectedMarginM": 0.00044752805674527936
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                -9.13184372584025,
+                4.626520872116089,
+                15.455460548400879
+              ],
+              "actualParentSectionCentreM": [
+                -9.1312243408127,
+                4.626691362635696,
+                15.455529008342353
+              ],
+              "inside": false,
+              "planeDeviationM": 6.583197801550249e-05,
+              "signedProjectedMarginM": -7.818816913503148e-05
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                -9.13184372584025,
+                4.6265207926432295,
+                15.455460548400879
+              ],
+              "actualParentSectionCentreM": [
+                -9.131224427978756,
+                4.626691362635696,
+                15.455529008342353
+              ],
+              "inside": false,
+              "planeDeviationM": 6.593730095931269e-05,
+              "signedProjectedMarginM": -7.820062433152416e-05
+            }
+          },
+          "axis": "arm/03/05/04/00/01",
+          "parent": "arm/03/05/04/00",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/03/05/04/00/01",
+            "childBase": 129666,
+            "childSide": 6,
+            "parent": "arm/03/05/04/00",
+            "parentBase": 79974,
+            "parentSectionFraction": 0.4515985995656582,
+            "parentSide": 6
+          }
+        },
+        {
+          "allAlternativePhysicalMarginChecks": {
+            "actualStoredNativeSourceFloat32": {
+              "actualCapCentreM": [
+                7.332673231760661,
+                -1.212577223777771,
+                16.952785809834797
+              ],
+              "actualParentSectionCentreM": [
+                7.332681416225107,
+                -1.2125161565522504,
+                16.952766257345534
+              ],
+              "inside": true,
+              "planeDeviationM": 1.4947987057752574e-07,
+              "signedProjectedMarginM": 0.00029986674947097224
+            },
+            "relativePlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                7.396713177363078,
+                -1.1865959564844768,
+                16.94726022084554
+              ],
+              "actualParentSectionCentreM": [
+                7.395982210274357,
+                -1.1868082056159606,
+                16.947239919248428
+              ],
+              "inside": false,
+              "planeDeviationM": 0.0005927118012977848,
+              "signedProjectedMarginM": -0.00010142505737839023
+            },
+            "relativePlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                7.396713177363078,
+                -1.1865959564844768,
+                16.94726022084554
+              ],
+              "actualParentSectionCentreM": [
+                7.395982248756568,
+                -1.1868081857477455,
+                16.947239919248428
+              ],
+              "inside": false,
+              "planeDeviationM": 0.0005926365502170838,
+              "signedProjectedMarginM": -0.00010143231125442318
+            },
+            "relativeShapeFloat32BeforeWind": {
+              "actualCapCentreM": [
+                7.332673231760661,
+                -1.212577223777771,
+                16.952785809834797
+              ],
+              "actualParentSectionCentreM": [
+                7.332681416225107,
+                -1.2125161565522504,
+                16.952766257345534
+              ],
+              "inside": true,
+              "planeDeviationM": 1.4947987057752574e-07,
+              "signedProjectedMarginM": 0.00029986674947097224
+            },
+            "storedPlusExactNodeOrderFloat32Wind": {
+              "actualCapCentreM": [
+                7.396713177363078,
+                -1.1865959564844768,
+                16.94726022084554
+              ],
+              "actualParentSectionCentreM": [
+                7.395982210274357,
+                -1.1868082056159606,
+                16.947239919248428
+              ],
+              "inside": false,
+              "planeDeviationM": 0.0005927118012977848,
+              "signedProjectedMarginM": -0.00010142505737839023
+            },
+            "storedPlusIndependentFloat64WindThenFloat32": {
+              "actualCapCentreM": [
+                7.396713177363078,
+                -1.1865959564844768,
+                16.94726022084554
+              ],
+              "actualParentSectionCentreM": [
+                7.395982248756568,
+                -1.1868081857477455,
+                16.947239919248428
+              ],
+              "inside": false,
+              "planeDeviationM": 0.0005926365502170838,
+              "signedProjectedMarginM": -0.00010143231125442318
+            }
+          },
+          "axis": "arm/07/07/01/00/01",
+          "parent": "arm/07/07/01/00",
+          "separateRelativeShapeArithmeticMaxVertexRoundoffM": 0.0,
+          "sourceExactVertexRingWitness": {
+            "axis": "arm/07/07/01/00/01",
+            "childBase": 146736,
+            "childSide": 6,
+            "parent": "arm/07/07/01/00",
+            "parentBase": 95004,
+            "parentSectionFraction": 0.4842182898542786,
+            "parentSide": 6
+          }
+        }
+      ],
+      "sourceDate": 282,
+      "thresholdNeverChangedM": 4e-06
+    }
+  ],
+  "exactFailedPredicateSHA256": "60f222183535c4bde85494beb465901d0084638fcab7d0d9f66c57d0d0392574",
+  "exactNativeWindSourceAuthorCodeSHA256": "4842844a00f0f6c5fd5a9f68c6936a4c2d0c303bc26e57055b40d4b0fd97fa3f",
+  "frame132And161HaveZeroSelectedTargetRows": true,
+  "kind": "Actual exact C2.7 native stock fail and independent binary source-coordinate + arithmetic diagnostic, no native reevaluation",
+  "limitations": "Exact saved native float32 source blocks independently located by actual bytes. Math follows unchanged shape and GN field source with float32 storage and explicit node scalar order, plus independent float64 contrast. These are not actual evaluated native coordinates. Original failed log does not include date or individual target; a unique stable emulated failure is strong localization evidence, not runtime date/axis certification. No new proof or acceptance without actual separately approved distinct readback or corrected source.",
+  "nativeFailLoggedFrameAndAxis": null,
+  "newNativeStarted": false,
+  "possibleNativeFailFramesOnly": [
+    193,
+    282
+  ],
+  "sameThresholdM": 4e-06,
+  "sourceManifestSHA256": "2dffb22e62e87d527199f010fe24453a59987ec9faf552e2889c72e9c67c1e1a"
+}

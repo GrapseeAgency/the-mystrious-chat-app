@@ -1,0 +1,13 @@
+{"kind": "author", "pinManifestSHA256": "464752a6eeafa639d5b633d01a63dc86644561b7b2fdd3593c95acc32ed3f47a", "binarySHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4", "asAndProcessRssUpperBoundBytes": 2684354560, "CPUs": [0, 1], "fileCapBytes": 134217728, "wallBudgetSec": 260, "HostFreeMemoryBefore": 9291878400, "diskBefore": 53264973824, "envKeyCount": 21, "network": "mandatory child unprivileged seccomp; no fallback", "denoising": false}
+MAGNOLIA_OFFLINE_CAPABILITY {"outerFilters":1,"childFilters":2,"seccompMode":2,"noNewPrivileges":1,"twoCPUIds":[0,1],"rawAddressLimitBytes":[2684354560,2684354560],"environmentKeyCount":21,"deniedNativeSyscalls":["socket","socketpair","connect","bind","listen","accept","accept4","sendto","sendmsg","sendmmsg","recvfrom","recvmsg","recvmmsg","shutdown","getsockname","getpeername","setsockopt","getsockopt","io_uring_setup","io_uring_enter","io_uring_register","pidfd_getfd","ptrace","bpf","setns","unshare"],"ordinarySocketProbesErrno":{"IPv4":1,"IPv6":1,"AF_UNIX":1,"socketpair":1},"capabilityRSSKiB":9472,"nativeStarted":false}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/copper-beech/revision-c2-8-true-host-wind-agefill-continuity/src/build_species.py", line 28, in <module>
+    assert dir.name=='revision-c2-7-deformed-host-continuity' and dir.parent.name==a.species and all(x.parent==dir/'deliver' and not x.exists() and not x.is_symlink() for x in (a.out,a.report))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/copper-beech/revision-c2-8-true-host-wind-agefill-continuity/src/build_species.py', exiting.
+
+Blender quit
+{"exit": 19, "wallSeconds": 1.332, "outputExists": false}

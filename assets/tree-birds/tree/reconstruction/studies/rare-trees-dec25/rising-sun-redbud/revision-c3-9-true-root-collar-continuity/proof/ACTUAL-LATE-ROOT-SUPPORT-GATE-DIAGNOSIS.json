@@ -1,0 +1,1086 @@
+{
+  "allDates": [
+    {
+      "actualStemRadialRatio": 0.8231539186001781,
+      "actualStemSourceReach": 0.8535782930230803,
+      "sourceDate": 216,
+      "trials": [
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9994132955988987,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9987055490467186,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [
+                {
+                  "axisA": "stem",
+                  "axisB": "stem",
+                  "triA": [
+                    239,
+                    94426,
+                    94425
+                  ],
+                  "triB": [
+                    240,
+                    299,
+                    94424
+                  ]
+                }
+              ],
+              "actualSourceWeight": 0.998369504526878,
+              "newNonadjacentPairs": 1,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9985637080319905,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "root_radius_only",
+          "newPairsTotal": 1,
+          "sourceRootWeights": {
+            "root/00": 0.9994132955988987,
+            "root/01": 0.9987055490467186,
+            "root/02": 0.998369504526878,
+            "root/03": 0.9985637080319905
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.7563250080952734,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.7563250080952734,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.7563250080952734,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.7563250080952734,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_radial_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 0.7563250080952734,
+            "root/01": 0.7563250080952734,
+            "root/02": 0.7563250080952734,
+            "root/03": 0.7563250080952734
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8251148953771109,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8251148953771109,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8251148953771109,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8251148953771109,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 0.8251148953771109,
+            "root/01": 0.8251148953771109,
+            "root/02": 0.8251148953771109,
+            "root/03": 0.8251148953771109
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.6213896322516109,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.6213896322516109,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.6213896322516109,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.6213896322516109,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 0.6213896322516109,
+            "root/01": 0.6213896322516109,
+            "root/02": 0.6213896322516109,
+            "root/03": 0.6213896322516109
+          },
+          "threshold": 0.65
+        }
+      ]
+    },
+    {
+      "actualStemRadialRatio": 0.8649835953503892,
+      "actualStemSourceReach": 0.8886177221442816,
+      "sourceDate": 225,
+      "trials": [
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9999507598572717,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [
+                {
+                  "axisA": "stem",
+                  "axisB": "stem",
+                  "triA": [
+                    239,
+                    94426,
+                    94425
+                  ],
+                  "triB": [
+                    240,
+                    299,
+                    94424
+                  ]
+                }
+              ],
+              "actualSourceWeight": 0.99987721357418,
+              "newNonadjacentPairs": 1,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9999120567842726,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "root_radius_only",
+          "newPairsTotal": 1,
+          "sourceRootWeights": {
+            "root/00": 1.0,
+            "root/01": 0.9999507598572717,
+            "root/02": 0.99987721357418,
+            "root/03": 0.9999120567842726
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8487993109000006,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8487993109000006,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8487993109000006,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8487993109000006,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_radial_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 0.8487993109000006,
+            "root/01": 0.8487993109000006,
+            "root/02": 0.8487993109000006,
+            "root/03": 0.8487993109000006
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8935759591751424,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8935759591751424,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8935759591751424,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.8935759591751424,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 0.8935759591751424,
+            "root/01": 0.8935759591751424,
+            "root/02": 0.8935759591751424,
+            "root/03": 0.8935759591751424
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.7606369049553684,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.7606369049553684,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.7606369049553684,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.7606369049553684,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 0.7606369049553684,
+            "root/01": 0.7606369049553684,
+            "root/02": 0.7606369049553684,
+            "root/03": 0.7606369049553684
+          },
+          "threshold": 0.65
+        }
+      ]
+    },
+    {
+      "actualStemRadialRatio": 0.9242339489155355,
+      "actualStemSourceReach": 0.9379289476356686,
+      "sourceDate": 240,
+      "trials": [
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9999989787192199,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [
+                {
+                  "axisA": "stem",
+                  "axisB": "stem",
+                  "triA": [
+                    239,
+                    94426,
+                    94425
+                  ],
+                  "triB": [
+                    240,
+                    299,
+                    94424
+                  ]
+                }
+              ],
+              "actualSourceWeight": 0.9999887384877914,
+              "newNonadjacentPairs": 1,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.999993653769251,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "root_radius_only",
+          "newPairsTotal": 1,
+          "sourceRootWeights": {
+            "root/00": 1.0,
+            "root/01": 0.9999989787192199,
+            "root/02": 0.9999887384877914,
+            "root/03": 0.999993653769251
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9482978408935773,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9482978408935773,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [
+                {
+                  "axisA": "stem",
+                  "axisB": "stem",
+                  "triA": [
+                    239,
+                    94426,
+                    94425
+                  ],
+                  "triB": [
+                    240,
+                    299,
+                    94424
+                  ]
+                }
+              ],
+              "actualSourceWeight": 0.9482978408935773,
+              "newNonadjacentPairs": 1,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9482978408935773,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_radial_and_root",
+          "newPairsTotal": 1,
+          "sourceRootWeights": {
+            "root/00": 0.9482978408935773,
+            "root/01": 0.9482978408935773,
+            "root/02": 0.9482978408935773,
+            "root/03": 0.9482978408935773
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9646650697929482,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9646650697929482,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [
+                {
+                  "axisA": "stem",
+                  "axisB": "stem",
+                  "triA": [
+                    239,
+                    94426,
+                    94425
+                  ],
+                  "triB": [
+                    240,
+                    299,
+                    94424
+                  ]
+                }
+              ],
+              "actualSourceWeight": 0.9646650697929482,
+              "newNonadjacentPairs": 1,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9646650697929482,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 1,
+          "sourceRootWeights": {
+            "root/00": 0.9646650697929482,
+            "root/01": 0.9646650697929482,
+            "root/02": 0.9646650697929482,
+            "root/03": 0.9646650697929482
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9168009402162357,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9168009402162357,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [
+                {
+                  "axisA": "stem",
+                  "axisB": "stem",
+                  "triA": [
+                    239,
+                    94426,
+                    94425
+                  ],
+                  "triB": [
+                    240,
+                    299,
+                    94424
+                  ]
+                }
+              ],
+              "actualSourceWeight": 0.9168009402162357,
+              "newNonadjacentPairs": 1,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9168009402162357,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 1,
+          "sourceRootWeights": {
+            "root/00": 0.9168009402162357,
+            "root/01": 0.9168009402162357,
+            "root/02": 0.9168009402162357,
+            "root/03": 0.9168009402162357
+          },
+          "threshold": 0.65
+        }
+      ]
+    },
+    {
+      "actualStemRadialRatio": 0.9483087730522238,
+      "actualStemSourceReach": 0.9577882377445266,
+      "sourceDate": 248,
+      "trials": [
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9999995774745516,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [
+                {
+                  "axisA": "stem",
+                  "axisB": "stem",
+                  "triA": [
+                    239,
+                    94426,
+                    94425
+                  ],
+                  "triB": [
+                    240,
+                    299,
+                    94424
+                  ]
+                }
+              ],
+              "actualSourceWeight": 0.9999951250249345,
+              "newNonadjacentPairs": 1,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9999972547305784,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "root_radius_only",
+          "newPairsTotal": 1,
+          "sourceRootWeights": {
+            "root/00": 1.0,
+            "root/01": 0.9999995774745516,
+            "root/02": 0.9999951250249345,
+            "root/03": 0.9999972547305784
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9751613180880394,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9751613180880394,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [
+                {
+                  "axisA": "stem",
+                  "axisB": "stem",
+                  "triA": [
+                    239,
+                    94426,
+                    94425
+                  ],
+                  "triB": [
+                    240,
+                    299,
+                    94424
+                  ]
+                }
+              ],
+              "actualSourceWeight": 0.9751613180880394,
+              "newNonadjacentPairs": 1,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9751613180880394,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_radial_and_root",
+          "newPairsTotal": 1,
+          "sourceRootWeights": {
+            "root/00": 0.9751613180880394,
+            "root/01": 0.9751613180880394,
+            "root/02": 0.9751613180880394,
+            "root/03": 0.9751613180880394
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9832330841245863,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9832330841245863,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [
+                {
+                  "axisA": "stem",
+                  "axisB": "stem",
+                  "triA": [
+                    239,
+                    94426,
+                    94425
+                  ],
+                  "triB": [
+                    240,
+                    299,
+                    94424
+                  ]
+                }
+              ],
+              "actualSourceWeight": 0.9832330841245863,
+              "newNonadjacentPairs": 1,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9832330841245863,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 1,
+          "sourceRootWeights": {
+            "root/00": 0.9832330841245863,
+            "root/01": 0.9832330841245863,
+            "root/02": 0.9832330841245863,
+            "root/03": 0.9832330841245863
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9598718156234548,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9598718156234548,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [
+                {
+                  "axisA": "stem",
+                  "axisB": "stem",
+                  "triA": [
+                    239,
+                    94426,
+                    94425
+                  ],
+                  "triB": [
+                    240,
+                    299,
+                    94424
+                  ]
+                }
+              ],
+              "actualSourceWeight": 0.9598718156234548,
+              "newNonadjacentPairs": 1,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9598718156234548,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 1,
+          "sourceRootWeights": {
+            "root/00": 0.9598718156234548,
+            "root/01": 0.9598718156234548,
+            "root/02": 0.9598718156234548,
+            "root/03": 0.9598718156234548
+          },
+          "threshold": 0.65
+        }
+      ]
+    },
+    {
+      "actualStemRadialRatio": 0.9619695210208108,
+      "actualStemSourceReach": 0.969,
+      "sourceDate": 254,
+      "trials": [
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9999997857707875,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9999974654453359,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.999998574063551,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "root_radius_only",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 1.0,
+            "root/01": 0.9999997857707875,
+            "root/02": 0.9999974654453359,
+            "root/03": 0.999998574063551
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9863175638464268,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9863175638464268,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9863175638464268,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9863175638464268,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_radial_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 0.9863175638464268,
+            "root/01": 0.9863175638464268,
+            "root/02": 0.9863175638464268,
+            "root/03": 0.9863175638464268
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9908275401953418,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9908275401953418,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9908275401953418,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9908275401953418,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 0.9908275401953418,
+            "root/01": 0.9908275401953418,
+            "root/02": 0.9908275401953418,
+            "root/03": 0.9908275401953418
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9778549737609329,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9778549737609329,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9778549737609329,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 0.9778549737609329,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 0.9778549737609329,
+            "root/01": 0.9778549737609329,
+            "root/02": 0.9778549737609329,
+            "root/03": 0.9778549737609329
+          },
+          "threshold": 0.65
+        }
+      ]
+    },
+    {
+      "actualStemRadialRatio": 1.0,
+      "actualStemSourceReach": 1.0,
+      "sourceDate": 282,
+      "trials": [
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "root_radius_only",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 1.0,
+            "root/01": 1.0,
+            "root/02": 1.0,
+            "root/03": 1.0
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_radial_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 1.0,
+            "root/01": 1.0,
+            "root/02": 1.0,
+            "root/03": 1.0
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 1.0,
+            "root/01": 1.0,
+            "root/02": 1.0,
+            "root/03": 1.0
+          },
+          "threshold": 0.45
+        },
+        {
+          "actualRootCrossings": [
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/00"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/01"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/02"
+            },
+            {
+              "actualNewPairs": [],
+              "actualSourceWeight": 1.0,
+              "newNonadjacentPairs": 0,
+              "root": "root/03"
+            }
+          ],
+          "gate": "actual_stem_reach_and_root",
+          "newPairsTotal": 0,
+          "sourceRootWeights": {
+            "root/00": 1.0,
+            "root/01": 1.0,
+            "root/02": 1.0,
+            "root/03": 1.0
+          },
+          "threshold": 0.65
+        }
+      ]
+    }
+  ],
+  "kind": "Exact original source late growth actual root collision and cambial host support diagnostic",
+  "nativeStarted": false
+}

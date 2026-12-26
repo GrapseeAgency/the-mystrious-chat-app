@@ -1,0 +1,531 @@
+{
+  "actual_native_root_growth_and_season_observations": [
+    {
+      "actual_distal_root_tip_highest_m": 0.005001004785299301,
+      "actual_max_local_shape_reconstruction_error_m": 6.971978574302653e-07,
+      "actual_new_root_keys_zero_when_mature": false,
+      "actual_new_root_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.0072446476237027334,
+          "0.0": 0.0072446476237027334,
+          "0.003": 0.0072446476237027334,
+          "0.01": 0.00010490036607155558
+        },
+        "actual_highest_crest_m": 0.030680149793624878,
+        "points": 1596
+      },
+      "actual_old_source_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.0072446476237027334,
+          "0.0": 0.0072446476237027334,
+          "0.003": 0.0072446476237027334,
+          "0.01": 0.00010490036607518369
+        },
+        "actual_highest_crest_m": 0.030680149793624878,
+        "points": 1596
+      },
+      "actual_original_root_count": 7,
+      "actual_persistent_socket_error_m": 4.657182521424062e-10,
+      "actual_root_rows": [
+        {
+          "actual_local_shape_error_m": 6.817283221048228e-07,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": 0.004999509081244469,
+          "source_axis": 32
+        },
+        {
+          "actual_local_shape_error_m": 6.971978574302653e-07,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": 0.004962354898452759,
+          "source_axis": 33
+        },
+        {
+          "actual_local_shape_error_m": 6.939016490479622e-07,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": 0.00498722679913044,
+          "source_axis": 34
+        },
+        {
+          "actual_local_shape_error_m": 6.84210139808211e-07,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": 0.004967797547578812,
+          "source_axis": 35
+        },
+        {
+          "actual_local_shape_error_m": 6.833708780511745e-07,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": 0.005001004785299301,
+          "source_axis": 36
+        },
+        {
+          "actual_local_shape_error_m": 6.821606532112969e-07,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": 0.004999896511435509,
+          "source_axis": 37
+        },
+        {
+          "actual_local_shape_error_m": 6.494922113588e-07,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": 0.004999713972210884,
+          "source_axis": 38
+        }
+      ],
+      "age_years": 0.8500000238418579,
+      "day": 100.0,
+      "frame": 1
+    },
+    {
+      "actual_distal_root_tip_highest_m": -0.15987956523895264,
+      "actual_max_local_shape_reconstruction_error_m": 6.044947867826038e-08,
+      "actual_new_root_keys_zero_when_mature": false,
+      "actual_new_root_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.0029206264018416805,
+          "0.0": 0.0029206264018416805,
+          "0.003": 0.0029206264018416805,
+          "0.01": 0.0029206264018416805
+        },
+        "actual_highest_crest_m": 0.03275870718061924,
+        "points": 1596
+      },
+      "actual_old_source_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.002920626628435548,
+          "0.0": 0.002920626628435548,
+          "0.003": 0.002920626628435548,
+          "0.01": 0.002920626628435548
+        },
+        "actual_highest_crest_m": 0.03275870718061924,
+        "points": 1596
+      },
+      "actual_original_root_count": 7,
+      "actual_persistent_socket_error_m": 9.32134522293342e-10,
+      "actual_root_rows": [
+        {
+          "actual_local_shape_error_m": 6.013945198864844e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.18310821056365967,
+          "source_axis": 32
+        },
+        {
+          "actual_local_shape_error_m": 3.328517102042157e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.18829384446144104,
+          "source_axis": 33
+        },
+        {
+          "actual_local_shape_error_m": 6.044947867826038e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.18999655544757843,
+          "source_axis": 34
+        },
+        {
+          "actual_local_shape_error_m": 3.2383086393379836e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.1747332513332367,
+          "source_axis": 35
+        },
+        {
+          "actual_local_shape_error_m": 4.1187738567026196e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.15987956523895264,
+          "source_axis": 36
+        },
+        {
+          "actual_local_shape_error_m": 3.172575869194759e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.17066584527492523,
+          "source_axis": 37
+        },
+        {
+          "actual_local_shape_error_m": 3.346350749299784e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.19094569981098175,
+          "source_axis": 38
+        }
+      ],
+      "age_years": 2.799999952316284,
+      "day": 100.0,
+      "frame": 43
+    },
+    {
+      "actual_distal_root_tip_highest_m": -0.17866404354572296,
+      "actual_max_local_shape_reconstruction_error_m": 6.253682159443683e-08,
+      "actual_new_root_keys_zero_when_mature": false,
+      "actual_new_root_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.006857998063868878,
+          "0.0": 0.006857998063868878,
+          "0.003": 0.006857998063868878,
+          "0.01": 0.006857998063868878
+        },
+        "actual_highest_crest_m": 0.03548043128103018,
+        "points": 1596
+      },
+      "actual_old_source_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.006857999451160904,
+          "0.0": 0.006857999451160904,
+          "0.003": 0.006857999451160904,
+          "0.01": 0.006857999451160904
+        },
+        "actual_highest_crest_m": 0.03548043128103018,
+        "points": 1596
+      },
+      "actual_original_root_count": 7,
+      "actual_persistent_socket_error_m": 9.462776642493903e-10,
+      "actual_root_rows": [
+        {
+          "actual_local_shape_error_m": 6.253682159443683e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.1849316954612732,
+          "source_axis": 32
+        },
+        {
+          "actual_local_shape_error_m": 3.433441283098045e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.19904160499572754,
+          "source_axis": 33
+        },
+        {
+          "actual_local_shape_error_m": 5.883278820893622e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.19991667568683624,
+          "source_axis": 34
+        },
+        {
+          "actual_local_shape_error_m": 3.5938757252354144e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.18797068297863007,
+          "source_axis": 35
+        },
+        {
+          "actual_local_shape_error_m": 3.354349653295399e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.17866404354572296,
+          "source_axis": 36
+        },
+        {
+          "actual_local_shape_error_m": 3.377245044769787e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.18064232170581818,
+          "source_axis": 37
+        },
+        {
+          "actual_local_shape_error_m": 3.403192687493038e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.19495607912540436,
+          "source_axis": 38
+        }
+      ],
+      "age_years": 6.199999809265137,
+      "day": 100.0,
+      "frame": 85
+    },
+    {
+      "actual_distal_root_tip_highest_m": -0.10029678791761398,
+      "actual_max_local_shape_reconstruction_error_m": 1.48582908152714e-07,
+      "actual_new_root_keys_zero_when_mature": false,
+      "actual_new_root_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.44903233964261685,
+          "0.0": 0.38498781770959306,
+          "0.003": 0.3560909345844293,
+          "0.01": 0.08525584229624501
+        },
+        "actual_highest_crest_m": 0.04443642683327198,
+        "points": 1596
+      },
+      "actual_old_source_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.44903233964261685,
+          "0.0": 0.38498781770959306,
+          "0.003": 0.3640646573375962,
+          "0.01": 0.24373894305702654
+        },
+        "actual_highest_crest_m": 0.04443642497062683,
+        "points": 1596
+      },
+      "actual_original_root_count": 7,
+      "actual_persistent_socket_error_m": 5.290672742879161e-10,
+      "actual_root_rows": [
+        {
+          "actual_local_shape_error_m": 1.4773766924711388e-07,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.10278607904911041,
+          "source_axis": 32
+        },
+        {
+          "actual_local_shape_error_m": 6.028736791632461e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.1082664504647255,
+          "source_axis": 33
+        },
+        {
+          "actual_local_shape_error_m": 1.48582908152714e-07,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.10842593759298325,
+          "source_axis": 34
+        },
+        {
+          "actual_local_shape_error_m": 7.113568378548881e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.10348667204380035,
+          "source_axis": 35
+        },
+        {
+          "actual_local_shape_error_m": 7.450433053161937e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.10085831582546234,
+          "source_axis": 36
+        },
+        {
+          "actual_local_shape_error_m": 7.345575119959503e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.10029678791761398,
+          "source_axis": 37
+        },
+        {
+          "actual_local_shape_error_m": 8.115141870785137e-08,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.10587497055530548,
+          "source_axis": 38
+        }
+      ],
+      "age_years": 13.199999809265137,
+      "day": 100.0,
+      "frame": 135
+    },
+    {
+      "actual_distal_root_tip_highest_m": -0.054286323487758636,
+      "actual_max_local_shape_reconstruction_error_m": 3.725290298461914e-09,
+      "actual_new_root_keys_zero_when_mature": true,
+      "actual_new_root_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.8356785246510218,
+          "0.0": 0.8356785246510218,
+          "0.003": 0.7724131498270747,
+          "0.01": 0.7706588818144288
+        },
+        "actual_highest_crest_m": 0.08210354298353195,
+        "points": 1596
+      },
+      "actual_old_source_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.8356785246510218,
+          "0.0": 0.8356785246510218,
+          "0.003": 0.7724131498270747,
+          "0.01": 0.7706588818144288
+        },
+        "actual_highest_crest_m": 0.08210354298353195,
+        "points": 1596
+      },
+      "actual_original_root_count": 7,
+      "actual_persistent_socket_error_m": 1.6366020777421794e-09,
+      "actual_root_rows": [
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.054648324847221375,
+          "source_axis": 32
+        },
+        {
+          "actual_local_shape_error_m": 1.862645149230957e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05488153174519539,
+          "source_axis": 33
+        },
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05437453091144562,
+          "source_axis": 34
+        },
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05457456409931183,
+          "source_axis": 35
+        },
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05619353801012039,
+          "source_axis": 36
+        },
+        {
+          "actual_local_shape_error_m": 1.9066896469051948e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.054286323487758636,
+          "source_axis": 37
+        },
+        {
+          "actual_local_shape_error_m": 2.08250058582033e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.054685093462467194,
+          "source_axis": 38
+        }
+      ],
+      "age_years": 34.20000076293945,
+      "day": 100.03807067871094,
+      "frame": 241
+    },
+    {
+      "actual_distal_root_tip_highest_m": -0.05408265441656113,
+      "actual_max_local_shape_reconstruction_error_m": 3.725290298461914e-09,
+      "actual_new_root_keys_zero_when_mature": true,
+      "actual_new_root_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.8356738011236227,
+          "0.0": 0.8349393135817967,
+          "0.003": 0.7724087671524467,
+          "0.01": 0.7706561042958333
+        },
+        "actual_highest_crest_m": 0.08209949359297752,
+        "points": 1596
+      },
+      "actual_old_source_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.8356738011236227,
+          "0.0": 0.8349393135817967,
+          "0.003": 0.7724087671524467,
+          "0.01": 0.7706561042958333
+        },
+        "actual_highest_crest_m": 0.08209949359297752,
+        "points": 1596
+      },
+      "actual_original_root_count": 7,
+      "actual_persistent_socket_error_m": 1.7416950731202453e-09,
+      "actual_root_rows": [
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05460358411073685,
+          "source_axis": 32
+        },
+        {
+          "actual_local_shape_error_m": 1.862645149230957e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05504182353615761,
+          "source_axis": 33
+        },
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05467402935028076,
+          "source_axis": 34
+        },
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05465228110551834,
+          "source_axis": 35
+        },
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.0561356246471405,
+          "source_axis": 36
+        },
+        {
+          "actual_local_shape_error_m": 1.9066896469051948e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05408265441656113,
+          "source_axis": 37
+        },
+        {
+          "actual_local_shape_error_m": 2.08250058582033e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05450086295604706,
+          "source_axis": 38
+        }
+      ],
+      "age_years": 34.20000076293945,
+      "day": 203.0,
+      "frame": 423
+    },
+    {
+      "actual_distal_root_tip_highest_m": -0.05378337204456329,
+      "actual_max_local_shape_reconstruction_error_m": 3.725290298461914e-09,
+      "actual_new_root_keys_zero_when_mature": true,
+      "actual_new_root_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.8356660059669974,
+          "0.0": 0.8349322458359304,
+          "0.003": 0.7724016967564744,
+          "0.01": 0.7706515392332303
+        },
+        "actual_highest_crest_m": 0.08209240064024925,
+        "points": 1596
+      },
+      "actual_old_source_vertex_statistics": {
+        "actual_exposed_radius_by_height_m": {
+          "-0.0015": 0.8356660059669974,
+          "0.0": 0.8349322458359304,
+          "0.003": 0.7724016967564744,
+          "0.01": 0.7706515392332303
+        },
+        "actual_highest_crest_m": 0.08209240064024925,
+        "points": 1596
+      },
+      "actual_original_root_count": 7,
+      "actual_persistent_socket_error_m": 1.537223175618133e-09,
+      "actual_root_rows": [
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05434160679578781,
+          "source_axis": 32
+        },
+        {
+          "actual_local_shape_error_m": 1.862645149230957e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.055205196142196655,
+          "source_axis": 33
+        },
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05515351891517639,
+          "source_axis": 34
+        },
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.054914847016334534,
+          "source_axis": 35
+        },
+        {
+          "actual_local_shape_error_m": 3.725290298461914e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05619719624519348,
+          "source_axis": 36
+        },
+        {
+          "actual_local_shape_error_m": 1.9066896469051948e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.05378337204456329,
+          "source_axis": 37
+        },
+        {
+          "actual_local_shape_error_m": 2.08250058582033e-09,
+          "actual_old_socket_and_distal_exact": true,
+          "actual_root_tip_highest_m": -0.054144710302352905,
+          "source_axis": 38
+        }
+      ],
+      "age_years": 34.20000076293945,
+      "day": 307.0,
+      "frame": 593
+    }
+  ],
+  "actual_old_mature_root_geometry_preserved": true,
+  "author_sha256": "cd91ef1825559b112007bff3e72838a53c4eb4fb206424aad7be59195aaeea8f",
+  "complete": true,
+  "mode": "verify-root-lifecycle",
+  "native_sha256": "6bfd43e2e57769f5be4bb55633551d212bee6adca0fb4843299e9848e86bde60",
+  "previous_source_receipt_sha256": "9fc22ddb5bdd86d11e3eab50f4139be988d41b092f0fa7cc12642de61bd76e7b",
+  "source_D8_sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "source_D9_needle_proof_sha256": "9b92869a9b249594377d40ff341b176625876f98bff3b43e8bf126e0173048da",
+  "source_D9_root_proof_sha256": "f8ddfa94b1cacbb59855c3423eb57202b5b00bbf02dc68981ecfa9f4062af692"
+}

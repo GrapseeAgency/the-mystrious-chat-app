@@ -1,0 +1,164 @@
+{
+  "actual_60_original_native_meshes_still_exact": true,
+  "actual_all_2379_source_sites_retained": true,
+  "actual_all_3110_original_axis_and_camera_timing_exact": true,
+  "actual_all_six_growth_and_mature_season_lifecycle": [
+    {
+      "actual_24_vertex_source_template_reconstruction_error_m": 2.637879743849588e-08,
+      "actual_direct_active": [
+        30,
+        67
+      ],
+      "actual_direct_opened": [
+        30,
+        67
+      ],
+      "actual_largest_world_needle_length_m": 0.026560417810011692,
+      "actual_linked_sprays": 0,
+      "actual_seat_error_m": 7.45444494725604e-09,
+      "actual_terminal_buds": [
+        0
+      ],
+      "actual_visible_needle_bounds_m": [
+        [
+          -0.020958784967660904,
+          -0.021772660315036774,
+          0.006874152924865484
+        ],
+        [
+          0.02442818507552147,
+          0.024702468886971474,
+          0.1294059306383133
+        ]
+      ],
+      "age_years": 0.8500000238418579,
+      "frame": 1,
+      "local_day": 100.0
+    },
+    {
+      "actual_24_vertex_source_template_reconstruction_error_m": 8.954752519027419e-08,
+      "actual_direct_active": [
+        166,
+        367
+      ],
+      "actual_direct_opened": [
+        166,
+        367
+      ],
+      "actual_largest_world_needle_length_m": 0.02656041698696126,
+      "actual_linked_sprays": 2,
+      "actual_seat_error_m": 5.963374150388733e-08,
+      "actual_terminal_buds": [
+        2
+      ],
+      "actual_visible_needle_bounds_m": [
+        [
+          -0.06553550064563751,
+          -0.058450352400541306,
+          0.006894499063491821
+        ],
+        [
+          0.05709809437394142,
+          0.07506152987480164,
+          0.3921445906162262
+        ]
+      ],
+      "age_years": 2.799999952316284,
+      "frame": 43,
+      "local_day": 100.0
+    },
+    {
+      "actual_24_vertex_source_template_reconstruction_error_m": 1.7896908744371404e-07,
+      "actual_direct_active": [
+        630,
+        1388
+      ],
+      "actual_direct_opened": [
+        588,
+        1293
+      ],
+      "actual_largest_world_needle_length_m": 0.026575606298717108,
+      "actual_linked_sprays": 55,
+      "actual_seat_error_m": 1.7886243413295113e-07,
+      "actual_terminal_buds": [],
+      "actual_visible_needle_bounds_m": [
+        [
+          -0.10512608289718628,
+          -0.0649729073047638,
+          0.006912304554134607
+        ],
+        [
+          0.08408910036087036,
+          0.10936903208494186,
+          0.9776667356491089
+        ]
+      ],
+      "age_years": 6.199999809265137,
+      "frame": 85,
+      "local_day": 100.0
+    },
+    {
+      "actual_24_vertex_source_template_reconstruction_error_m": 0.0,
+      "actual_direct_active": [
+        0,
+        0
+      ],
+      "actual_direct_opened": [
+        0,
+        0
+      ],
+      "actual_largest_world_needle_length_m": 0.0,
+      "actual_linked_sprays": 5269,
+      "actual_seat_error_m": 0.0,
+      "actual_terminal_buds": [],
+      "age_years": 34.176395416259766,
+      "frame": 239,
+      "local_day": 100.0
+    },
+    {
+      "actual_24_vertex_source_template_reconstruction_error_m": 0.0,
+      "actual_direct_active": [
+        0,
+        0
+      ],
+      "actual_direct_opened": [
+        0,
+        0
+      ],
+      "actual_largest_world_needle_length_m": 0.0,
+      "actual_linked_sprays": 5274,
+      "actual_seat_error_m": 0.0,
+      "actual_terminal_buds": [],
+      "age_years": 34.20000076293945,
+      "frame": 241,
+      "local_day": 100.03807067871094
+    },
+    {
+      "actual_24_vertex_source_template_reconstruction_error_m": 0.0,
+      "actual_direct_active": [
+        0,
+        0
+      ],
+      "actual_direct_opened": [
+        0,
+        0
+      ],
+      "actual_largest_world_needle_length_m": 0.0,
+      "actual_linked_sprays": 5274,
+      "actual_seat_error_m": 0.0,
+      "actual_terminal_buds": [],
+      "age_years": 34.20000076293945,
+      "frame": 593,
+      "local_day": 307.0
+    }
+  ],
+  "actual_original_needle_prototype_geometry_and_length_exact": true,
+  "author_sha256": "cd91ef1825559b112007bff3e72838a53c4eb4fb206424aad7be59195aaeea8f",
+  "complete": true,
+  "mode": "verify-needle",
+  "native_sha256": "6bfd43e2e57769f5be4bb55633551d212bee6adca0fb4843299e9848e86bde60",
+  "previous_source_receipt_sha256": "9fc22ddb5bdd86d11e3eab50f4139be988d41b092f0fa7cc12642de61bd76e7b",
+  "source_D8_sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "source_D9_needle_proof_sha256": "9b92869a9b249594377d40ff341b176625876f98bff3b43e8bf126e0173048da",
+  "source_D9_root_proof_sha256": "f8ddfa94b1cacbb59855c3423eb57202b5b00bbf02dc68981ecfa9f4062af692"
+}

@@ -1,0 +1,97 @@
+{
+  "files": {
+    "primary-root-collar-combined-continuity-source-v1/ACTUAL-LATE-ROOT-SUPPORT-GATE-DIAGNOSIS.json": {
+      "bytes": 32069,
+      "sha256": "2ad350492f72d19552c05acea204d0b319c43cdf21dd9404838ebf223015519d"
+    },
+    "primary-root-collar-combined-continuity-source-v1/ACTUAL-ROOT02-LATE-TRANSITION-CONTACT-SOLUTION.json": {
+      "bytes": 43475,
+      "sha256": "65d4bb093730e60152cd67235199809dad1e453c923c183312ff34b56feef881"
+    },
+    "primary-root-collar-combined-continuity-source-v1/COMBINED-ACTUAL-ROOT-COLLAR-SOURCE-CONTINUITY-TRIAL.json": {
+      "bytes": 462921,
+      "sha256": "b6bfdad270cb6e96c05f04978a186ed74ef062f9aba6b61e30c34099ae6c7f17"
+    },
+    "primary-root-collar-combined-continuity-source-v1/diagnose_late_root_support_gate.py": {
+      "bytes": 5428,
+      "sha256": "fbbe411458737947df5a2dc6ce3f7c510ee1f5866351924c4e31064885928a18"
+    },
+    "primary-root-collar-combined-continuity-source-v1/solve_root02_late_transition_contact.py": {
+      "bytes": 6669,
+      "sha256": "6a1adbfc018f2485a3963a5f30d9078b62c8646f58a1e1538eea6181e160a64a"
+    },
+    "primary-root-collar-combined-continuity-source-v1/verify_combined_root_continuity.py": {
+      "bytes": 7067,
+      "sha256": "f32504505eb4a030e46fd60d1e4b83f37411f3491fe0794fa27ddf8e3e4fe1dc"
+    },
+    "primary-root-collar-combined-continuity-source-v2/BUNDLED-PYTHON-ROOT-CONTINUITY-AUTHOR-PARITY.json": {
+      "bytes": 6417,
+      "sha256": "2a319d0fd0bd628e934e3ea7d88522f13f71cc07a3081361895e4d32cae43b92"
+    },
+    "primary-root-collar-combined-continuity-source-v2/COMBINED-ACTUAL-ROOT-COLLAR-SOURCE-CONTINUITY-TRIAL-V2.json": {
+      "bytes": 353543,
+      "sha256": "dd1ccb34e4e8ec81f63b45310718b08c096145ca803bd4d07d0a3da39b1f07eb"
+    },
+    "primary-root-collar-combined-continuity-source-v2/root_continuity_author_source.py": {
+      "bytes": 1716,
+      "sha256": "3b760ac5174527a225d7b4e4de5d9e39aaab983e8ff7f60f0086904e548c48c6"
+    },
+    "primary-root-collar-combined-continuity-source-v2/verify_bundled_root_continuity_author.py": {
+      "bytes": 7949,
+      "sha256": "b1ec705abc02be17032ab3d3bd80c4b98e17ce2353e9c1bce2d923b98b26e4cd"
+    },
+    "primary-root-collar-combined-continuity-source-v2/verify_combined_root_continuity_v2.py": {
+      "bytes": 7636,
+      "sha256": "f30e7bc0061649c5fd36b3658893f279816e38dcddef62172827d87ffde5fd2f"
+    },
+    "primary-root-collar-surface-study-v1/ACTUAL-SOURCE-PRIMARY-ROOT-COLLAR-PILOT.json": {
+      "bytes": 78667,
+      "sha256": "32606b3fa4ee191532b353bd339f7d37ca73380f627249a33101740ff60773ff"
+    },
+    "primary-root-collar-surface-study-v1/audit_root_collar_pilot.py": {
+      "bytes": 5224,
+      "sha256": "ba047751e1e297ff1638bbe7720a0178751b67ac6a9a49236e1b513c0caf8f36"
+    },
+    "primary-root-collar-surface-study-v1/root_collar_fairing.py": {
+      "bytes": 7917,
+      "sha256": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4"
+    },
+    "primary-root-collar-surface-study-v2/ACTUAL-PROXIMAL-ROOT-LOFT-PILOT.json": {
+      "bytes": 191992,
+      "sha256": "58c117a2b734b5f9281543b6620d83d0e5f913ae2402f984a7dd2b0e953a94b3"
+    },
+    "primary-root-collar-surface-study-v2/pilot_actual_root_loft.py": {
+      "bytes": 4221,
+      "sha256": "a6e721d3a40c73950b3d2f2c59c9e146b22ceca1b9674dcbc848d3d20a8c4aad"
+    },
+    "primary-root-collar-surface-study-v2/root_loft.py": {
+      "bytes": 4682,
+      "sha256": "85c67f0ed05ef4d16ccb63980bdfbc359161652cf1be50aadb5d20f6baa4ac7d"
+    },
+    "primary-root-collar-surface-study-v3/ACTUAL-TWO-UNRESOLVED-ROOT-SUPPORT-LOFT-PILOT.json": {
+      "bytes": 278878,
+      "sha256": "37f3f3a4e79275f4b30f7e15bbe4c522119f1637dc5e7fdde4e04d4a72eb77f7"
+    },
+    "primary-root-collar-surface-study-v3/pilot_two_unresolved_root_lofts.py": {
+      "bytes": 4543,
+      "sha256": "db9f5c5e199851a01a4f45b6c9bd23d9cdfa420598f2161ee138dbfd77fee0ae"
+    },
+    "primary-root-collar-surface-study-v4/ACTUAL-ROOT01-MEASURED-ANGULAR-CORRESPONDENCE-PILOT.json": {
+      "bytes": 62159,
+      "sha256": "c821d5323fd49cc9564cba196440f6406e50b53ce4058dea0379b6513ecb4c89"
+    },
+    "primary-root-collar-surface-study-v4/pilot_root01_measured_angular.py": {
+      "bytes": 4551,
+      "sha256": "c82925d90b232f37f36793fb6962995fe9b3998773ce34a38c042ac46eb0240c"
+    },
+    "primary-root-collar-surface-study-v4/root_mapped_loft.py": {
+      "bytes": 3131,
+      "sha256": "a85b6ff4554eb6832d850d47560fdff15e77c77be31147e56d262a22111e92a4"
+    }
+  },
+  "nativeStarted": false,
+  "noOpaqueTransfer": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-8-deformed-host-continuity/",
+  "sourceManifestSHA256": "1759d247ccf5961745aae1cd584bbe7a8a9ca93462fd60aae03d9692f79d6dc4",
+  "sourceOnly": true
+}

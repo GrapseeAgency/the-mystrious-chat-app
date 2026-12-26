@@ -1,0 +1,23 @@
+{
+  "actualPriorC28AuthorFailureLogSHA256": "0d2db79968a9b684a6363c97a82256a0c1c8ab45a01d5df4e404b462f6e2aabb",
+  "actualSourceManifestSHA256": "643275ba35936d8e7a15cd81b6fb05d065ce8b7b3c0ef31b468dc00f3a15dfcf",
+  "allPhysicalSourceExpectationValuesOtherThanIdentityExact": true,
+  "exactOldStockAgeFillSourcePreflightSHA256": "28477d89800127f7c6a72a3ee3125e0587e5dd50318e0ffef6e1201d55e02c9c",
+  "expectedNativeStockSHA256": "5096d5fce6cb99441269d18db431e93bb185570ac4b1b9c5e6fc1ec2da0c7041",
+  "kind": "C2.8.1 stock-only identity binding correction after prior source author assertion; physical/native predicates unchanged",
+  "nativeStarted": false,
+  "newLocalHelperSHA256": "2c47fa7b2efa4ef71938b52c6b260a307726b37a2e3f72c8fa37ff96eb946abf",
+  "newNativeStockProbeSHA256": "a1cfc8da508d3758e3c684df7edbdbbc76934f2c9377b07b50829b1b6160992d",
+  "newStockWrapperSHA256": "530fd31fa8e0bb23331ebd118bec1a7113a21f3f61f570a17064307d21442364",
+  "oldExpectedNativeStockSHA256": "7b3bbbe6d67cc7e22d71e41d2dfd2f9a11ff19c1368b55f9c9c06d71c6007425",
+  "oldNativeStockProbeSHA256": "1529f273c56c85d1cd565856386a955dcb7f150008a348331e2f164abd39d79a",
+  "scope": "Identical prior C2.8 independent native source/route, actual unchanged 4\u00b5m native predicate and 165s/2CPU/2.5GiB/no-network guard. Actual author only before materialize and separate native stock.",
+  "sourceOnlyExpectedChangedIdentityKeys": [
+    "actualPriorC28AuthorFailureLogSHA256",
+    "actualPriorC28ReadinessExpectedSHA256",
+    "kind",
+    "nativeFileStem",
+    "sourceManifestName",
+    "sourceManifestSHA256"
+  ]
+}

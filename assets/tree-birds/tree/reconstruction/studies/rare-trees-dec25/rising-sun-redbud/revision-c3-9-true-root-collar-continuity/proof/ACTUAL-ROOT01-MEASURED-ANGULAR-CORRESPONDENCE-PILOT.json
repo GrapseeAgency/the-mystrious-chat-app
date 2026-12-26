@@ -1,0 +1,1611 @@
+{
+  "actualCollisionClearMatureCount": 1,
+  "actualRootCount": 1,
+  "actualSourceF282SHA256": "442f9eb780598cf11e041fa0ac2e2b08df44796a47fd1d364b0bebec0fe5d828",
+  "constraints": "Only root transition and proximal shaft before first original buried-root shared child boundary; original entire stem trunk, outer root and other source geometry untouched. Actual same indexed topology and anatomical outgrowth; no new nonadjacent source crossings accepted. All ages and native source proof separate.",
+  "kind": "Actual exact mature primary-root geometry supporting-plane and proximal curved loft pilot, not native author",
+  "nativeStarted": false,
+  "rootCandidateResults": [
+    {
+      "candidateNoSpaceCount": 0,
+      "coherentMetricCandidates": 43,
+      "collisionClearMaturePilotCandidate": {
+        "actualNewContactAxisPairCounts": {},
+        "actualRootLoftMetrics": {
+          "actualCorrectionAngularWarpFraction": 1.0,
+          "actualFirstBuriedChildSharedRingIndex": 8,
+          "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+          "actualHostProjectedLoopWindingRadians": 6.283185307179585,
+          "actualLocalHostProjectedMinimumTravelM": 0.046695374415089946,
+          "actualMinimumMonotoneRootTravelM": 0.047287432064576196,
+          "actualOriginalRequiredProximalTranslationM": 0.0394660241429293,
+          "actualPhysicalAngularAlignmentRadians": 0.0,
+          "actualProximalFadeArcM": 0.08856178675150465,
+          "actualRootOriginalRadiusM": 0.05270309504776879,
+          "actualRootOutwardSupportClearanceM": 0.04479763079060345,
+          "actualUnchangedOuterSourceRingIndex": 8
+        },
+        "actualSurfaceMetrics": {
+          "allLocalSharedEdgeDihedralDegrees": {
+            "max": 100.47539897394735,
+            "mean": 15.869833464351993,
+            "median": 8.8140221984785,
+            "n": 562,
+            "over120": 0,
+            "over90": 5
+          },
+          "minimumRealLocalFaceAreaM2": 5.5979679385526475e-06,
+          "shaftBoundaryDihedralDegrees": {
+            "max": 38.71484416611496,
+            "mean": 14.922658509727464,
+            "median": 6.998865070246779,
+            "n": 24,
+            "over120": 0,
+            "over90": 0
+          },
+          "sharedHostBoundaryDihedralDegrees": {
+            "max": 100.47539897394735,
+            "mean": 48.85525259396336,
+            "median": 53.244215547954596,
+            "n": 22,
+            "over120": 0,
+            "over90": 2
+          },
+          "zeroLocalFaces": 0
+        },
+        "newNonadjacentSourceTriangleIntersections": 0,
+        "newlyAddedSourceTriangleIntersections": 0,
+        "oldNonadjacentSourceTriangleIntersections": 58,
+        "options": [
+          0.85,
+          "linear",
+          0.0,
+          0.0,
+          1.0
+        ],
+        "removedSourceTriangleIntersections": 58
+      },
+      "oldExactSourceSurface": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 173.10112025716046,
+          "mean": 17.73674707073915,
+          "median": 8.39172926023842,
+          "n": 562,
+          "over120": 10,
+          "over90": 15
+        },
+        "minimumRealLocalFaceAreaM2": 2.863638100852594e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 53.991744878555025,
+          "mean": 25.700927629177567,
+          "median": 21.322288877609438,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 172.7743790040986,
+          "mean": 85.57286098601372,
+          "median": 85.15465339048517,
+          "n": 22,
+          "over120": 6,
+          "over90": 9
+        },
+        "zeroLocalFaces": 0
+      },
+      "root": "root/01",
+      "testedCollisionCandidates": [
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 16,
+            "root/01 | root/01": 7,
+            "root/01 | stem": 11
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 1.0,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179588,
+            "actualLocalHostProjectedMinimumTravelM": 0.015073522216788982,
+            "actualMinimumMonotoneRootTravelM": 0.015665585146239835,
+            "actualOriginalRequiredProximalTranslationM": 0.007820316039375585,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.013175773761942178,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 167.60818147183258,
+              "mean": 17.888180606084852,
+              "median": 7.734880610349338,
+              "n": 562,
+              "over120": 7,
+              "over90": 15
+            },
+            "minimumRealLocalFaceAreaM2": 1.5430078458495879e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.4983099410128236,
+              "mean": 0.8425821347968648,
+              "median": 0.8179087702126677,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 84.05457147718187,
+              "mean": 17.193719051706918,
+              "median": 4.615811440775781,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 34,
+          "newlyAddedSourceTriangleIntersections": 34,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.25,
+            "two-ring",
+            0.16,
+            0.13,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 58
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 24,
+            "root/01 | root/01": 9,
+            "root/01 | stem": 11
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179588,
+            "actualLocalHostProjectedMinimumTravelM": 0.015073522216788982,
+            "actualMinimumMonotoneRootTravelM": 0.015479076747965725,
+            "actualOriginalRequiredProximalTranslationM": 0.007820316039375585,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.013175773761942178,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 147.5886378118789,
+              "mean": 16.604493970733184,
+              "median": 7.12586190979403,
+              "n": 562,
+              "over120": 8,
+              "over90": 12
+            },
+            "minimumRealLocalFaceAreaM2": 7.5653758455684006e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 1.499429152446031,
+              "mean": 0.6748439724038207,
+              "median": 0.6081263913960673,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 84.52376867932772,
+              "mean": 18.11330838833626,
+              "median": 4.601049262856309,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 44,
+          "newlyAddedSourceTriangleIntersections": 44,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.25,
+            "two-ring",
+            0.16,
+            0.13,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 58
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 26,
+            "root/01 | root/01": 13,
+            "root/01 | stem": 31,
+            "stem | stem": 14
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179588,
+            "actualLocalHostProjectedMinimumTravelM": 0.015073522216788982,
+            "actualMinimumMonotoneRootTravelM": 0.015479076747965725,
+            "actualOriginalRequiredProximalTranslationM": 0.007820316039375585,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.013175773761942178,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 165.81218733740778,
+              "mean": 17.88891933064574,
+              "median": 7.112476670825969,
+              "n": 562,
+              "over120": 11,
+              "over90": 19
+            },
+            "minimumRealLocalFaceAreaM2": 7.5653758455684006e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.0813936728011826,
+              "mean": 0.7370316370269556,
+              "median": 0.6292219247369503,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 85.7415968432749,
+              "mean": 18.669387484430214,
+              "median": 3.201029505081485,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 85,
+          "newlyAddedSourceTriangleIntersections": 84,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.25,
+            "two-ring",
+            0.3,
+            0.24,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 57
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 12,
+            "root/01 | root/01": 7,
+            "root/01 | stem": 12
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 1.0,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.025614136111741403,
+            "actualMinimumMonotoneRootTravelM": 0.026206204321156834,
+            "actualOriginalRequiredProximalTranslationM": 0.018368885407226823,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.023716392771495953,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 176.11456981381852,
+              "mean": 18.687686850464523,
+              "median": 7.8774337204286535,
+              "n": 562,
+              "over120": 10,
+              "over90": 20
+            },
+            "minimumRealLocalFaceAreaM2": 2.1351869987520975e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.9931197587949807,
+              "mean": 0.9241283882125234,
+              "median": 0.8270350575929766,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 89.79090512319577,
+              "mean": 21.490260653854907,
+              "median": 4.661811662038362,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 31,
+          "newlyAddedSourceTriangleIntersections": 31,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.45,
+            "two-ring",
+            0.16,
+            0.13,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 58
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 34,
+            "root/01 | root/01": 15,
+            "root/01 | stem": 57,
+            "stem | stem": 24
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.35,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179588,
+            "actualLocalHostProjectedMinimumTravelM": 0.015073522216788982,
+            "actualMinimumMonotoneRootTravelM": 0.015286133920722061,
+            "actualOriginalRequiredProximalTranslationM": 0.007820316039375585,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.013175773761942178,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 177.58579170655625,
+              "mean": 17.76899849973193,
+              "median": 7.008004890861319,
+              "n": 562,
+              "over120": 11,
+              "over90": 24
+            },
+            "minimumRealLocalFaceAreaM2": 8.095108693420109e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.829192766367186,
+              "mean": 0.8720964098263183,
+              "median": 0.6321010519552543,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 109.78086616755346,
+              "mean": 19.821178146446716,
+              "median": 3.21639371137148,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 132,
+          "newlyAddedSourceTriangleIntersections": 130,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.25,
+            "two-ring",
+            0.3,
+            0.24,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 56
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 32,
+            "root/01 | root/01": 10,
+            "root/01 | stem": 11
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.35,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179588,
+            "actualLocalHostProjectedMinimumTravelM": 0.015073522216788982,
+            "actualMinimumMonotoneRootTravelM": 0.015286133920722061,
+            "actualOriginalRequiredProximalTranslationM": 0.007820316039375585,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.013175773761942178,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 166.0981810343101,
+              "mean": 16.86222748416923,
+              "median": 7.008004890861319,
+              "n": 562,
+              "over120": 8,
+              "over90": 18
+            },
+            "minimumRealLocalFaceAreaM2": 8.095108693420109e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.033635419438502,
+              "mean": 0.662866251270455,
+              "median": 0.4796918164453863,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 109.78086616755346,
+              "mean": 20.198456582654106,
+              "median": 4.601005277118588,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 54,
+          "newlyAddedSourceTriangleIntersections": 53,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.25,
+            "two-ring",
+            0.16,
+            0.13,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 57
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 18,
+            "root/01 | root/01": 14,
+            "root/01 | stem": 42,
+            "stem | stem": 27
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.025614136111741403,
+            "actualMinimumMonotoneRootTravelM": 0.026019698289059034,
+            "actualOriginalRequiredProximalTranslationM": 0.018368885407226823,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.023716392771495953,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 165.711742856322,
+              "mean": 17.97270866024503,
+              "median": 7.118164488587612,
+              "n": 562,
+              "over120": 13,
+              "over90": 24
+            },
+            "minimumRealLocalFaceAreaM2": 9.49987644231302e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.440479691776345,
+              "mean": 0.7988397815885335,
+              "median": 0.6865522953010366,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 115.68926637137497,
+              "mean": 21.499782727007627,
+              "median": 3.4320821325215953,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 102,
+          "newlyAddedSourceTriangleIntersections": 101,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.45,
+            "two-ring",
+            0.3,
+            0.24,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 57
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 20,
+            "root/01 | root/01": 9,
+            "root/01 | stem": 10
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.025614136111741403,
+            "actualMinimumMonotoneRootTravelM": 0.026019698289059034,
+            "actualOriginalRequiredProximalTranslationM": 0.018368885407226823,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.023716392771495953,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 151.2248381294618,
+              "mean": 16.720327356960777,
+              "median": 7.189861609719543,
+              "n": 562,
+              "over120": 6,
+              "over90": 15
+            },
+            "minimumRealLocalFaceAreaM2": 9.49987644231302e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 1.70176712031725,
+              "mean": 0.7355686756572513,
+              "median": 0.6865425211155711,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 115.44446702850897,
+              "mean": 22.597827170048387,
+              "median": 4.650886598158609,
+              "n": 22,
+              "over120": 0,
+              "over90": 1
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 40,
+          "newlyAddedSourceTriangleIntersections": 39,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.45,
+            "two-ring",
+            0.16,
+            0.13,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 57
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 20,
+            "root/01 | root/01": 9,
+            "root/01 | stem": 9,
+            "stem | stem": 3
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179588,
+            "actualLocalHostProjectedMinimumTravelM": 0.015073522216788982,
+            "actualMinimumMonotoneRootTravelM": 0.015479076747965725,
+            "actualOriginalRequiredProximalTranslationM": 0.007820316039375585,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.013175773761942178,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 176.93452393095563,
+              "mean": 17.957013989685734,
+              "median": 9.329669377624104,
+              "n": 562,
+              "over120": 7,
+              "over90": 17
+            },
+            "minimumRealLocalFaceAreaM2": 9.480993263582913e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 69.34291990839715,
+              "mean": 20.97205935191895,
+              "median": 5.805482102141381,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 68.59593363646185,
+              "mean": 35.90068301133436,
+              "median": 31.51933504482028,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 43,
+          "newlyAddedSourceTriangleIntersections": 41,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.25,
+            "cubic",
+            0.75,
+            0.42,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 56
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 32,
+            "root/01 | root/01": 15,
+            "root/01 | stem": 43,
+            "stem | stem": 27
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.35,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.025614136111741403,
+            "actualMinimumMonotoneRootTravelM": 0.025826751638744955,
+            "actualOriginalRequiredProximalTranslationM": 0.018368885407226823,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.023716392771495953,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 169.31370795065843,
+              "mean": 17.730142510760743,
+              "median": 6.955035968399455,
+              "n": 562,
+              "over120": 12,
+              "over90": 25
+            },
+            "minimumRealLocalFaceAreaM2": 9.928758708099732e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.7354320781627246,
+              "mean": 0.7420071940246583,
+              "median": 0.5431817509308627,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 125.53304844196789,
+              "mean": 22.283594885247624,
+              "median": 3.441910103413285,
+              "n": 22,
+              "over120": 1,
+              "over90": 2
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 118,
+          "newlyAddedSourceTriangleIntersections": 117,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.45,
+            "two-ring",
+            0.3,
+            0.24,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 57
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 30,
+            "root/01 | root/01": 10,
+            "root/01 | stem": 11
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.35,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.025614136111741403,
+            "actualMinimumMonotoneRootTravelM": 0.025826751638744955,
+            "actualOriginalRequiredProximalTranslationM": 0.018368885407226823,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.023716392771495953,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 153.02643024974552,
+              "mean": 16.60531258349993,
+              "median": 6.880847399914334,
+              "n": 562,
+              "over120": 11,
+              "over90": 17
+            },
+            "minimumRealLocalFaceAreaM2": 9.928758708099732e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.1393268997779793,
+              "mean": 0.6922586361338795,
+              "median": 0.5431695135842958,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 125.53304844196789,
+              "mean": 23.295216195792907,
+              "median": 4.65001367555225,
+              "n": 22,
+              "over120": 1,
+              "over90": 2
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 52,
+          "newlyAddedSourceTriangleIntersections": 51,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.45,
+            "two-ring",
+            0.16,
+            0.13,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 57
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 16,
+            "root/01 | root/01": 7,
+            "root/01 | stem": 13,
+            "stem | stem": 3
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.025614136111741403,
+            "actualMinimumMonotoneRootTravelM": 0.026019698289059034,
+            "actualOriginalRequiredProximalTranslationM": 0.018368885407226823,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.023716392771495953,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 174.05220685278525,
+              "mean": 18.464489731694588,
+              "median": 9.705879716288079,
+              "n": 562,
+              "over120": 7,
+              "over90": 13
+            },
+            "minimumRealLocalFaceAreaM2": 1.1543246066160873e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 53.35898927342204,
+              "mean": 17.10877255744525,
+              "median": 5.991723811554866,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 79.05529644285683,
+              "mean": 38.91056626670119,
+              "median": 36.435297299934035,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 41,
+          "newlyAddedSourceTriangleIntersections": 39,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.45,
+            "cubic",
+            0.75,
+            0.42,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 56
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 12,
+            "root/01 | root/01": 17,
+            "root/01 | stem": 48,
+            "stem | stem": 29
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.038789911342272,
+            "actualMinimumMonotoneRootTravelM": 0.03919546874075158,
+            "actualOriginalRequiredProximalTranslationM": 0.031554597117040874,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.03689216653343813,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 154.79663689978312,
+              "mean": 17.954396572353453,
+              "median": 7.8427665432657445,
+              "n": 562,
+              "over120": 17,
+              "over90": 27
+            },
+            "minimumRealLocalFaceAreaM2": 1.2015666078931956e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.9693967901488882,
+              "mean": 0.9413129333594038,
+              "median": 0.7332647737329592,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 132.94243939630942,
+              "mean": 24.6659779076916,
+              "median": 3.765592813563364,
+              "n": 22,
+              "over120": 2,
+              "over90": 4
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 106,
+          "newlyAddedSourceTriangleIntersections": 106,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.7,
+            "two-ring",
+            0.3,
+            0.24,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 58
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 8,
+            "root/01 | root/01": 11,
+            "root/01 | stem": 20,
+            "stem | stem": 5
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.038789911342272,
+            "actualMinimumMonotoneRootTravelM": 0.03919546874075158,
+            "actualOriginalRequiredProximalTranslationM": 0.031554597117040874,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.03689216653343813,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 154.47894068626658,
+              "mean": 17.03446143358922,
+              "median": 7.773236682043002,
+              "n": 562,
+              "over120": 10,
+              "over90": 21
+            },
+            "minimumRealLocalFaceAreaM2": 1.2015666078931956e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.3100294451282757,
+              "mean": 0.8586429456781358,
+              "median": 0.7332590265530197,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 132.94243939630942,
+              "mean": 25.80662128560239,
+              "median": 4.692501989705403,
+              "n": 22,
+              "over120": 2,
+              "over90": 4
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 44,
+          "newlyAddedSourceTriangleIntersections": 44,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.7,
+            "two-ring",
+            0.16,
+            0.13,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 58
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 26,
+            "root/01 | root/01": 20,
+            "root/01 | stem": 57,
+            "stem | stem": 29
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.35,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.038789911342272,
+            "actualMinimumMonotoneRootTravelM": 0.039002519223134635,
+            "actualOriginalRequiredProximalTranslationM": 0.031554597117040874,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.03689216653343813,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 157.86605354709556,
+              "mean": 17.773468946121966,
+              "median": 7.8391623161449075,
+              "n": 562,
+              "over120": 17,
+              "over90": 28
+            },
+            "minimumRealLocalFaceAreaM2": 1.235836756050703e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 3.162575311021985,
+              "mean": 0.8235362051142987,
+              "median": 0.6272432161662826,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 136.8489024410723,
+              "mean": 25.148639741096236,
+              "median": 3.8062108935391676,
+              "n": 22,
+              "over120": 2,
+              "over90": 4
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 132,
+          "newlyAddedSourceTriangleIntersections": 132,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.7,
+            "two-ring",
+            0.3,
+            0.24,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 58
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 12,
+            "root/01 | root/01": 16,
+            "root/01 | stem": 35,
+            "stem | stem": 11
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.35,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.038789911342272,
+            "actualMinimumMonotoneRootTravelM": 0.039002519223134635,
+            "actualOriginalRequiredProximalTranslationM": 0.031554597117040874,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.03689216653343813,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 154.11008334103053,
+              "mean": 16.689317163026036,
+              "median": 7.800550498389036,
+              "n": 562,
+              "over120": 13,
+              "over90": 19
+            },
+            "minimumRealLocalFaceAreaM2": 1.235836756050703e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.334075723901848,
+              "mean": 0.7528655846896326,
+              "median": 0.627230264363341,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 136.8489024410723,
+              "mean": 26.19797717374257,
+              "median": 4.691887889977092,
+              "n": 22,
+              "over120": 2,
+              "over90": 4
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 74,
+          "newlyAddedSourceTriangleIntersections": 74,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.7,
+            "two-ring",
+            0.16,
+            0.13,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 58
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 28,
+            "root/01 | root/01": 5,
+            "root/01 | stem": 9
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.35,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.025614136111741403,
+            "actualMinimumMonotoneRootTravelM": 0.025826751638744955,
+            "actualOriginalRequiredProximalTranslationM": 0.018368885407226823,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.023716392771495953,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 166.82314372860463,
+              "mean": 17.531900513690108,
+              "median": 9.398834788555213,
+              "n": 562,
+              "over120": 8,
+              "over90": 12
+            },
+            "minimumRealLocalFaceAreaM2": 1.6553364931268085e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 56.95290037927938,
+              "mean": 21.153146733445762,
+              "median": 13.082058336258104,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 80.73114876215902,
+              "mean": 43.78269194929979,
+              "median": 40.90503161229775,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 44,
+          "newlyAddedSourceTriangleIntersections": 42,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.45,
+            "cubic",
+            0.75,
+            0.42,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 56
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 16,
+            "root/01 | root/01": 4,
+            "root/01 | stem": 7,
+            "stem | stem": 3
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.025614136111741403,
+            "actualMinimumMonotoneRootTravelM": 0.026019698289059034,
+            "actualOriginalRequiredProximalTranslationM": 0.018368885407226823,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.023716392771495953,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 174.21220683239065,
+              "mean": 17.80123248989771,
+              "median": 8.949239766892514,
+              "n": 562,
+              "over120": 5,
+              "over90": 12
+            },
+            "minimumRealLocalFaceAreaM2": 1.6816161875499167e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 52.75577477083307,
+              "mean": 19.107408877749762,
+              "median": 7.94825716204201,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 79.66418595918006,
+              "mean": 44.005460632282116,
+              "median": 39.28180486054879,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 32,
+          "newlyAddedSourceTriangleIntersections": 30,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.45,
+            "cubic",
+            0.43,
+            0.25,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 56
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 4,
+            "root/01 | root/01": 17,
+            "root/01 | stem": 54,
+            "stem | stem": 29
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179585,
+            "actualLocalHostProjectedMinimumTravelM": 0.046695374415089946,
+            "actualMinimumMonotoneRootTravelM": 0.04710093659240766,
+            "actualOriginalRequiredProximalTranslationM": 0.0394660241429293,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.04479763079060345,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 154.23494618688187,
+              "mean": 18.24927880739114,
+              "median": 8.97691776543799,
+              "n": 562,
+              "over120": 13,
+              "over90": 27
+            },
+            "minimumRealLocalFaceAreaM2": 1.3556007014720568e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 3.3353106979983473,
+              "mean": 1.0666907354854258,
+              "median": 0.7960962300521259,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 145.08512158747052,
+              "mean": 26.076159052642993,
+              "median": 3.9764343821717425,
+              "n": 22,
+              "over120": 2,
+              "over90": 4
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 104,
+          "newlyAddedSourceTriangleIntersections": 104,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.85,
+            "two-ring",
+            0.3,
+            0.24,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 58
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "root/01 | root/01": 15,
+            "root/01 | stem": 37,
+            "stem | stem": 12
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179585,
+            "actualLocalHostProjectedMinimumTravelM": 0.046695374415089946,
+            "actualMinimumMonotoneRootTravelM": 0.04710093659240766,
+            "actualOriginalRequiredProximalTranslationM": 0.0394660241429293,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.04479763079060345,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 154.5569333207878,
+              "mean": 17.536893136944762,
+              "median": 8.646763333883563,
+              "n": 562,
+              "over120": 9,
+              "over90": 23
+            },
+            "minimumRealLocalFaceAreaM2": 1.3556007014720568e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.8861937586793975,
+              "mean": 0.9702060788019925,
+              "median": 0.7960718520684446,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 145.08512158747052,
+              "mean": 27.007534524246566,
+              "median": 4.708056129819109,
+              "n": 22,
+              "over120": 2,
+              "over90": 4
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 64,
+          "newlyAddedSourceTriangleIntersections": 64,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.85,
+            "two-ring",
+            0.16,
+            0.13,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 58
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 16,
+            "root/01 | root/01": 21,
+            "root/01 | stem": 58,
+            "stem | stem": 31
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.35,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179585,
+            "actualLocalHostProjectedMinimumTravelM": 0.046695374415089946,
+            "actualMinimumMonotoneRootTravelM": 0.0469079899420935,
+            "actualOriginalRequiredProximalTranslationM": 0.0394660241429293,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.04479763079060345,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 154.09052297982424,
+              "mean": 17.909465394003064,
+              "median": 8.780242990123408,
+              "n": 562,
+              "over120": 14,
+              "over90": 26
+            },
+            "minimumRealLocalFaceAreaM2": 1.3860864269906723e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 3.436409943829484,
+              "mean": 0.8880661384594362,
+              "median": 0.6886506333937035,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 146.21904967802865,
+              "mean": 26.64306781013738,
+              "median": 4.0124268796311275,
+              "n": 22,
+              "over120": 2,
+              "over90": 4
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 127,
+          "newlyAddedSourceTriangleIntersections": 126,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.85,
+            "two-ring",
+            0.3,
+            0.24,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 57
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "root/01 | root/01": 21,
+            "root/01 | stem": 56,
+            "stem | stem": 29
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.35,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179585,
+            "actualLocalHostProjectedMinimumTravelM": 0.046695374415089946,
+            "actualMinimumMonotoneRootTravelM": 0.0469079899420935,
+            "actualOriginalRequiredProximalTranslationM": 0.0394660241429293,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.04479763079060345,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 153.6538935150132,
+              "mean": 17.01546949383921,
+              "median": 8.59631248784833,
+              "n": 562,
+              "over120": 12,
+              "over90": 21
+            },
+            "minimumRealLocalFaceAreaM2": 1.3860864269906723e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 2.469861370737678,
+              "mean": 0.804979754086537,
+              "median": 0.6886676899094738,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 146.21904967802865,
+              "mean": 27.486689905094156,
+              "median": 4.708033076116342,
+              "n": 22,
+              "over120": 2,
+              "over90": 4
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 106,
+          "newlyAddedSourceTriangleIntersections": 106,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.85,
+            "two-ring",
+            0.16,
+            0.13,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 58
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 20,
+            "root/01 | root/01": 4,
+            "root/01 | stem": 11
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.65,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179588,
+            "actualLocalHostProjectedMinimumTravelM": 0.015073522216788982,
+            "actualMinimumMonotoneRootTravelM": 0.015479076747965725,
+            "actualOriginalRequiredProximalTranslationM": 0.007820316039375585,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.013175773761942178,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 176.09410787485712,
+              "mean": 17.064770550814917,
+              "median": 9.13990191466246,
+              "n": 562,
+              "over120": 5,
+              "over90": 7
+            },
+            "minimumRealLocalFaceAreaM2": 1.5764793970915923e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 63.975159742467255,
+              "mean": 21.720768775844547,
+              "median": 7.358012977288496,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 88.06737536569496,
+              "mean": 45.25720654015575,
+              "median": 44.128365841917855,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 37,
+          "newlyAddedSourceTriangleIntersections": 35,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.25,
+            "cubic",
+            0.43,
+            0.25,
+            0.65
+          ],
+          "removedSourceTriangleIntersections": 56
+        },
+        {
+          "actualNewContactAxisPairCounts": {
+            "arm/00 | root/01": 28,
+            "root/01 | root/01": 8,
+            "root/01 | stem": 7
+          },
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 0.35,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179587,
+            "actualLocalHostProjectedMinimumTravelM": 0.025614136111741403,
+            "actualMinimumMonotoneRootTravelM": 0.025826751638744955,
+            "actualOriginalRequiredProximalTranslationM": 0.018368885407226823,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.023716392771495953,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 159.39912780359208,
+              "mean": 17.27680625341511,
+              "median": 9.398834788555213,
+              "n": 562,
+              "over120": 6,
+              "over90": 15
+            },
+            "minimumRealLocalFaceAreaM2": 2.1591740384022497e-05,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 57.73612980473063,
+              "mean": 23.632351409417637,
+              "median": 16.814075698967923,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 85.73000900883962,
+              "mean": 46.90567585737258,
+              "median": 40.897151455528146,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 45,
+          "newlyAddedSourceTriangleIntersections": 43,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.45,
+            "cubic",
+            0.43,
+            0.25,
+            0.35
+          ],
+          "removedSourceTriangleIntersections": 56
+        },
+        {
+          "actualNewContactAxisPairCounts": {},
+          "actualRootLoftMetrics": {
+            "actualCorrectionAngularWarpFraction": 1.0,
+            "actualFirstBuriedChildSharedRingIndex": 8,
+            "actualHostAngularStepsWithPhysicalNonmonotonicity": 0,
+            "actualHostProjectedLoopWindingRadians": 6.283185307179585,
+            "actualLocalHostProjectedMinimumTravelM": 0.046695374415089946,
+            "actualMinimumMonotoneRootTravelM": 0.047287432064576196,
+            "actualOriginalRequiredProximalTranslationM": 0.0394660241429293,
+            "actualPhysicalAngularAlignmentRadians": 0.0,
+            "actualProximalFadeArcM": 0.08856178675150465,
+            "actualRootOriginalRadiusM": 0.05270309504776879,
+            "actualRootOutwardSupportClearanceM": 0.04479763079060345,
+            "actualUnchangedOuterSourceRingIndex": 8
+          },
+          "actualSurfaceMetrics": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 100.47539897394735,
+              "mean": 15.869833464351993,
+              "median": 8.8140221984785,
+              "n": 562,
+              "over120": 0,
+              "over90": 5
+            },
+            "minimumRealLocalFaceAreaM2": 5.5979679385526475e-06,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 38.71484416611496,
+              "mean": 14.922658509727464,
+              "median": 6.998865070246779,
+              "n": 24,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 100.47539897394735,
+              "mean": 48.85525259396336,
+              "median": 53.244215547954596,
+              "n": 22,
+              "over120": 0,
+              "over90": 2
+            },
+            "zeroLocalFaces": 0
+          },
+          "newNonadjacentSourceTriangleIntersections": 0,
+          "newlyAddedSourceTriangleIntersections": 0,
+          "oldNonadjacentSourceTriangleIntersections": 58,
+          "options": [
+            0.85,
+            "linear",
+            0.0,
+            0.0,
+            1.0
+          ],
+          "removedSourceTriangleIntersections": 58
+        }
+      ]
+    }
+  ],
+  "sourceManifestSHA256": "1759d247ccf5961745aae1cd584bbe7a8a9ca93462fd60aae03d9692f79d6dc4"
+}

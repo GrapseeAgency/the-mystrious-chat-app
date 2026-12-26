@@ -1,0 +1,29 @@
+{
+  "files": {
+    "native-true-host-wind-stock-v6-1/C2-8-1-STOCK-EXACT-IDENTITY-READINESS.json": {
+      "bytes": 1584,
+      "sha256": "bbb9708a712244e7c3f6e1516fec19c7c0bb7c04e9e9a89c46affb8a157fddc2"
+    },
+    "native-true-host-wind-stock-v6-1/EXPECTED-TRUE-HOST-WIND-NATIVE-STOCK.json": {
+      "bytes": 530465,
+      "sha256": "5096d5fce6cb99441269d18db431e93bb185570ac4b1b9c5e6fc1ec2da0c7041"
+    },
+    "native-true-host-wind-stock-v6-1/prepare_local_true_host_wind.py": {
+      "bytes": 11179,
+      "sha256": "2c47fa7b2efa4ef71938b52c6b260a307726b37a2e3f72c8fa37ff96eb946abf"
+    },
+    "native-true-host-wind-stock-v6-1/probe_true_host_wind_stock.py": {
+      "bytes": 26382,
+      "sha256": "a1cfc8da508d3758e3c684df7edbdbbc76934f2c9377b07b50829b1b6160992d"
+    },
+    "native-true-host-wind-stock-v6-1/run_true_host_wind_stock.py": {
+      "bytes": 11206,
+      "sha256": "530fd31fa8e0bb23331ebd118bec1a7113a21f3f61f570a17064307d21442364"
+    }
+  },
+  "nativeStarted": false,
+  "noOpaqueTransfer": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-8-1-true-host-wind-agefill-lineage-fix/",
+  "sourceManifestSHA256": "643275ba35936d8e7a15cd81b6fb05d065ce8b7b3c0ef31b468dc00f3a15dfcf",
+  "sourceOnly": true
+}

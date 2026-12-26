@@ -1,0 +1,460 @@
+{
+  "actual_all_seven_roots_continuous_face_correction": true,
+  "actual_f43_native_continuous_root": {
+    "actual_distal_root_tip_highest_m": -0.15987956523895264,
+    "actual_max_local_shape_reconstruction_error_m": 6.044947867826038e-08,
+    "actual_new_continuous_triangle_samples": {
+      "actual_exposed_radius_by_height_m": {
+        "-0.0015": 0.0062265043659946616,
+        "0.0": 0.005601018788676627,
+        "0.003": 0.00503414220225491,
+        "0.01": 0.004373357464950978
+      },
+      "actual_highest_crest_m": 0.03275870718061924,
+      "points": 444847
+    },
+    "actual_new_root_keys_zero_when_mature": false,
+    "actual_new_root_vertex_statistics": {
+      "actual_exposed_radius_by_height_m": {
+        "-0.0015": 0.0029206264018416805,
+        "0.0": 0.0029206264018416805,
+        "0.003": 0.0029206264018416805,
+        "0.01": 0.0029206264018416805
+      },
+      "actual_highest_crest_m": 0.03275870718061924,
+      "points": 1596
+    },
+    "actual_old_source_vertex_statistics": {
+      "actual_exposed_radius_by_height_m": {
+        "-0.0015": 0.002920626628435548,
+        "0.0": 0.002920626628435548,
+        "0.003": 0.002920626628435548,
+        "0.01": 0.002920626628435548
+      },
+      "actual_highest_crest_m": 0.03275870718061924,
+      "points": 1596
+    },
+    "actual_old_visible_root_rod_rays_no_longer_hit_exposed_root": 7,
+    "actual_original_matched_camera_rays": [
+      {
+        "actual_old_distal_exposed_root_hit": true,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": -8.940696716308594e-08,
+          "actual_radius_m": 0.06522951026953158,
+          "face_index": 3159,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            -0.04244720935821533,
+            -0.04952901601791382,
+            -0.025371164083480835
+          ]
+        },
+        "pixel": [
+          202,
+          665
+        ],
+        "previous_actual_hit": "Wood seamless proximal support 0032"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": -1.1920928955078125e-07,
+          "actual_radius_m": 0.04739246887037077,
+          "face_index": 3159,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            -0.020076751708984375,
+            -0.04292982816696167,
+            -0.024653077125549316
+          ]
+        },
+        "pixel": [
+          186,
+          675
+        ],
+        "previous_actual_hit": "Uneven continuous terrain under and beyond real roots"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": -5.662441253662109e-07,
+          "actual_radius_m": 0.03575695967605701,
+          "face_index": 3160,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            0.004138827323913574,
+            -0.03551661968231201,
+            -0.023929208517074585
+          ]
+        },
+        "pixel": [
+          169,
+          686
+        ],
+        "previous_actual_hit": "Uneven continuous terrain under and beyond real roots"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": true,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": 5.960464477539062e-07,
+          "actual_radius_m": 0.06416541445206521,
+          "face_index": 3159,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            -0.05470210313796997,
+            -0.03353923559188843,
+            -0.025486350059509277
+          ]
+        },
+        "pixel": [
+          234,
+          666
+        ],
+        "previous_actual_hit": "Wood seamless proximal support 0034"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": true,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": 6.258487701416016e-07,
+          "actual_radius_m": 0.03018461585804067,
+          "face_index": 3239,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            -0.027822256088256836,
+            0.011706113815307617,
+            -0.024528831243515015
+          ]
+        },
+        "pixel": [
+          259,
+          691
+        ],
+        "previous_actual_hit": "Wood seamless proximal support 0034"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": true,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": -4.76837158203125e-07,
+          "actual_radius_m": 0.03719454930729946,
+          "face_index": 3239,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            -0.011996328830718994,
+            0.03520685434341431,
+            -0.024220943450927734
+          ]
+        },
+        "pixel": [
+          270,
+          705
+        ],
+        "previous_actual_hit": "Wood seamless proximal support 0034"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": true,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": -1.7881393432617188e-07,
+          "actual_radius_m": 0.05125388441864296,
+          "face_index": 3239,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            -0.0026653409004211426,
+            0.05118453502655029,
+            -0.024038970470428467
+          ]
+        },
+        "pixel": [
+          279,
+          714
+        ],
+        "previous_actual_hit": "Wood seamless proximal support 0034"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": true,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": 5.960464477539063e-08,
+          "actual_radius_m": 0.017047341397695502,
+          "face_index": 3240,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            0.007894814014434814,
+            0.015109062194824219,
+            -0.02374356985092163
+          ]
+        },
+        "pixel": [
+          225,
+          705
+        ],
+        "previous_actual_hit": "Wood seamless proximal support 0033"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": true,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": 3.5762786865234375e-07,
+          "actual_radius_m": 0.0429543246082312,
+          "face_index": 3240,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            0.02716904878616333,
+            0.03327035903930664,
+            -0.023121953010559082
+          ]
+        },
+        "pixel": [
+          226,
+          718
+        ],
+        "previous_actual_hit": "Wood seamless proximal support 0033"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": 0.025960981845855713,
+          "actual_radius_m": 0.004614383253555186,
+          "face_index": 6,
+          "object": "Wood continuous bole \u00b7 shared annual rings",
+          "world_m": [
+            0.0015503764152526855,
+            0.004346132278442383,
+            0.0020108819007873535
+          ]
+        },
+        "pixel": [
+          219,
+          660
+        ],
+        "previous_actual_hit": "Wood seamless proximal support 0033"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": 0.021110892295837402,
+          "actual_radius_m": 0.004409246600607361,
+          "face_index": 29,
+          "object": "Wood continuous bole \u00b7 shared annual rings",
+          "world_m": [
+            0.003970682621002197,
+            -0.0019170641899108887,
+            -0.0028139352798461914
+          ]
+        },
+        "pixel": [
+          209,
+          666
+        ],
+        "previous_actual_hit": "Wood continuous bole \u00b7 shared annual rings"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": -1.4901161193847656e-07,
+          "actual_radius_m": 0.035652017292911974,
+          "face_index": 3159,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            -0.017889022827148438,
+            -0.030839085578918457,
+            -0.024580150842666626
+          ]
+        },
+        "pixel": [
+          198,
+          680
+        ],
+        "previous_actual_hit": "Uneven continuous terrain under and beyond real roots"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": -2.9802322387695312e-08,
+          "actual_radius_m": 0.026236295426134426,
+          "face_index": 3160,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            0.024823129177093506,
+            -0.008494436740875244,
+            -0.02352765202522278
+          ]
+        },
+        "pixel": [
+          179,
+          703
+        ],
+        "previous_actual_hit": "Uneven continuous terrain under and beyond real roots"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": -5.960464477539063e-08,
+          "actual_radius_m": 0.0438361729782244,
+          "face_index": 3160,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            0.043768107891082764,
+            -0.002441883087158203,
+            -0.023164331912994385
+          ]
+        },
+        "pixel": [
+          166,
+          712
+        ],
+        "previous_actual_hit": "Uneven continuous terrain under and beyond real roots"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": -3.5762786865234375e-07,
+          "actual_radius_m": 0.06715367411298293,
+          "face_index": 3240,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            0.05016183853149414,
+            0.04464757442474365,
+            -0.022454142570495605
+          ]
+        },
+        "pixel": [
+          215,
+          730
+        ],
+        "previous_actual_hit": "Uneven continuous terrain under and beyond real roots"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": 0.035676389932632446,
+          "actual_radius_m": 0.004873423579361949,
+          "face_index": 31,
+          "object": "Wood continuous bole \u00b7 shared annual rings",
+          "world_m": [
+            0.00486600399017334,
+            -0.0002688169479370117,
+            0.011769205331802368
+          ]
+        },
+        "pixel": [
+          210,
+          645
+        ],
+        "previous_actual_hit": "Wood continuous bole \u00b7 shared annual rings"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": -2.384185791015625e-07,
+          "actual_radius_m": 0.041754707481422716,
+          "face_index": 3240,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            0.03915375471115112,
+            0.014506518840789795,
+            -0.023061037063598633
+          ]
+        },
+        "pixel": [
+          191,
+          716
+        ],
+        "previous_actual_hit": "Uneven continuous terrain under and beyond real roots"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": -2.384185791015625e-07,
+          "actual_radius_m": 0.03159070851891991,
+          "face_index": 3240,
+          "object": "Uneven continuous terrain under and beyond real roots",
+          "world_m": [
+            0.010249853134155273,
+            0.029881656169891357,
+            -0.02366471290588379
+          ]
+        },
+        "pixel": [
+          240,
+          711
+        ],
+        "previous_actual_hit": "Uneven continuous terrain under and beyond real roots"
+      },
+      {
+        "actual_old_distal_exposed_root_hit": false,
+        "new_actual_scene_hit": {
+          "actual_height_above_grade_m": 0.01872152090072632,
+          "actual_radius_m": 0.004704513107180031,
+          "face_index": 1,
+          "object": "Wood continuous bole \u00b7 shared annual rings",
+          "world_m": [
+            0.004347801208496094,
+            0.0017969608306884766,
+            -0.005171835422515869
+          ]
+        },
+        "pixel": [
+          213,
+          671
+        ],
+        "previous_actual_hit": "Wood continuous bole \u00b7 shared annual rings"
+      }
+    ],
+    "actual_original_root_count": 7,
+    "actual_persistent_socket_error_m": 9.32134522293342e-10,
+    "actual_root_rows": [
+      {
+        "actual_local_shape_error_m": 6.013945198864844e-08,
+        "actual_old_socket_and_distal_exact": true,
+        "actual_root_tip_highest_m": -0.18310821056365967,
+        "source_axis": 32
+      },
+      {
+        "actual_local_shape_error_m": 3.328517102042157e-08,
+        "actual_old_socket_and_distal_exact": true,
+        "actual_root_tip_highest_m": -0.18829384446144104,
+        "source_axis": 33
+      },
+      {
+        "actual_local_shape_error_m": 6.044947867826038e-08,
+        "actual_old_socket_and_distal_exact": true,
+        "actual_root_tip_highest_m": -0.18999655544757843,
+        "source_axis": 34
+      },
+      {
+        "actual_local_shape_error_m": 3.2383086393379836e-08,
+        "actual_old_socket_and_distal_exact": true,
+        "actual_root_tip_highest_m": -0.1747332513332367,
+        "source_axis": 35
+      },
+      {
+        "actual_local_shape_error_m": 4.1187738567026196e-08,
+        "actual_old_socket_and_distal_exact": true,
+        "actual_root_tip_highest_m": -0.15987956523895264,
+        "source_axis": 36
+      },
+      {
+        "actual_local_shape_error_m": 3.172575869194759e-08,
+        "actual_old_socket_and_distal_exact": true,
+        "actual_root_tip_highest_m": -0.17066584527492523,
+        "source_axis": 37
+      },
+      {
+        "actual_local_shape_error_m": 3.346350749299784e-08,
+        "actual_old_socket_and_distal_exact": true,
+        "actual_root_tip_highest_m": -0.19094569981098175,
+        "source_axis": 38
+      }
+    ],
+    "actual_same_old_camera_and_terrain": true,
+    "age_years": 2.799999952316284,
+    "day": 100.0,
+    "frame": 43
+  },
+  "author_sha256": "cd91ef1825559b112007bff3e72838a53c4eb4fb206424aad7be59195aaeea8f",
+  "complete": true,
+  "mode": "verify-root",
+  "native_sha256": "6bfd43e2e57769f5be4bb55633551d212bee6adca0fb4843299e9848e86bde60",
+  "previous_source_receipt_sha256": "9fc22ddb5bdd86d11e3eab50f4139be988d41b092f0fa7cc12642de61bd76e7b",
+  "source_D8_sha256": "75f98ee20ca77059cf927524cdb1fe6c7e065d4104df4fcb3895260a5b9443af",
+  "source_D9_needle_proof_sha256": "9b92869a9b249594377d40ff341b176625876f98bff3b43e8bf126e0173048da",
+  "source_D9_root_proof_sha256": "f8ddfa94b1cacbb59855c3423eb57202b5b00bbf02dc68981ecfa9f4062af692"
+}
