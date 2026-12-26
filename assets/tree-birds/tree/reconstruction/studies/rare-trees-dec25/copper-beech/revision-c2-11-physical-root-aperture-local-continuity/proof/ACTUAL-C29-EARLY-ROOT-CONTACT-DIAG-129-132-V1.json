@@ -1,0 +1,48 @@
+{
+  "actualConservativePairCount": 3334,
+  "actualRootSourceContactPairDiagnostics": [
+    {
+      "actualMappedRootCandidateVerticesInTrianglePair": [
+        "root/03",
+        "root/04"
+      ],
+      "actualMeasuredOriginalOwners": [
+        [
+          "root/03"
+        ],
+        [
+          "root/04"
+        ]
+      ],
+      "actualNewRestContact": true,
+      "actualNewWindContact": true,
+      "actualOriginalSourceTriangleIDs": [
+        18500,
+        20262
+      ],
+      "actualOriginalSourceTriangleVertexIDs": [
+        [
+          212900,
+          8412,
+          8411
+        ],
+        [
+          212955,
+          212934,
+          9216
+        ]
+      ],
+      "actualRestNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+        "root/04"
+      ],
+      "actualWindNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+        "root/04"
+      ],
+      "frame": 129.5
+    }
+  ],
+  "interval": [
+    129,
+    132
+  ]
+}

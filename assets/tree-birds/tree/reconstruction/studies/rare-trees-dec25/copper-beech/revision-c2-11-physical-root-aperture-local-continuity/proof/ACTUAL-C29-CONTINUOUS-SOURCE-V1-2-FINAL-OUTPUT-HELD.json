@@ -1,0 +1,37 @@
+{
+  "actualEarlyHeldIntervalConsoleWitnesses": [
+    {
+      "candidateWindContactSamples": 376,
+      "interval": [
+        117,
+        129
+      ],
+      "priorWindContactSamples": 381,
+      "unexpectedSampleCount": 5
+    },
+    {
+      "candidateWindContactSamples": 27,
+      "interval": [
+        129,
+        132
+      ],
+      "priorWindContactSamples": 34,
+      "unexpectedSampleCount": 1
+    }
+  ],
+  "actualEmptyPartialOutputSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "actualError": "AttributeError: numpy.ndarray object has no attribute open",
+  "actualMatureConsoleWitness": {
+    "candidateWindContactSamples": 5467,
+    "interval": [
+      282,
+      672
+    ],
+    "priorWindContactSamples": 7029,
+    "unexpectedSampleCount": 0
+  },
+  "actualPureSourceProcessExit": 1,
+  "actualSourceSHA256": "4b62554fc0fdb618a629e6fd087e56c12159af04e3a2c4ddc9d1bd70cbf49bb8",
+  "kind": "Initial actual native-derived full source half-frame root sweep reached all intervals but final JSON serialization failed due source path variable shadowed by local NumPy pair array. Empty output preserved, no proof pass. Source console showed two early intervals held: 117-129 five samples and 129-132 one; all later development through 282 and mature 282-672 showed zero new contact dates. Specific pairs need exact new checkpointed targeted source diagnosis; previous all23 source key proof intact. No native or guard changes.",
+  "nativeStarted": false
+}

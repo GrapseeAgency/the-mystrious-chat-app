@@ -1,0 +1,919 @@
+{
+  "actualAllFiveLegacyGraphsPreservedDisabledAndOnlyOneNewActive": true,
+  "actualAllNewSourceTransferClockFieldsAndExactRealNativeDonorGraphs": true,
+  "actualBindingSHA256": "1aba9d973a3f3a90307f1bc3456386cf6bfa338b64a0ba36a7934515c18864ba",
+  "actualExistingDetachedRepresentativeSourceGroups": {
+    "falling leaf 0": {
+      "actualDetachedGraph": {
+        "actualExactOriginalTenIndividualDonorBindings": true,
+        "actualNoLiveRouteAfterFrozenRelease": true,
+        "actualNoOldIndependentSeparateLeafInstantiated": true,
+        "actualShapeCurlAndSoilEnvelopeCurveHandlesExact": true
+      },
+      "actualNativeAllNewTransferFieldsExact": true,
+      "actualOriginalExistingRows": 2255,
+      "actualOriginalHistoricalFieldsAndSourceDeckExact": true,
+      "actualRealAttachedLeafGeometryAndGraph": {
+        "actualAllOriginalBladeDonorSubsets": [
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | actual node 1 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 2.3283064365386963e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | actual node 2 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | actual node 3 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 4.656612873077393e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | actual node 4 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 1.862645149230957e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | actual node 5 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 1.862645149230957e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | actual node 6 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | actual node 7 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 7.450580596923828e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | actual node 8 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | actual node 9 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 1.862645149230957e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | actual node 10 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | blade-only cohort 10",
+            "faces": 600,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 780
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | blade-only cohort 8",
+            "faces": 480,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 624
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | blade-only cohort 6",
+            "faces": 360,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 468
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | blade-only cohort 4",
+            "faces": 240,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 312
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | blade-only cohort 2",
+            "faces": 120,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 156
+          },
+          {
+            "actualDonor": "Mature lamina donor 1 | distinct anatomy | blade-only cohort 1",
+            "faces": 60,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          }
+        ],
+        "actualMinimumClosedTwigDonorNodeInteriorMarginM": 0.00035000219828661486,
+        "actualNativeNewGraph": {
+          "actualEveryOriginalSingleBladePivotRotationAndScaleLink": true,
+          "actualNative17DistinctDonorInstanceBindings": [
+            "Mature lamina donor 1 | distinct anatomy | permanent annual woo",
+            "Mature lamina donor 1 | distinct anatomy | actual node 1 leaf",
+            "Mature lamina donor 1 | distinct anatomy | actual node 2 leaf",
+            "Mature lamina donor 1 | distinct anatomy | actual node 3 leaf",
+            "Mature lamina donor 1 | distinct anatomy | actual node 4 leaf",
+            "Mature lamina donor 1 | distinct anatomy | actual node 5 leaf",
+            "Mature lamina donor 1 | distinct anatomy | actual node 6 leaf",
+            "Mature lamina donor 1 | distinct anatomy | actual node 7 leaf",
+            "Mature lamina donor 1 | distinct anatomy | actual node 8 leaf",
+            "Mature lamina donor 1 | distinct anatomy | actual node 9 leaf",
+            "Mature lamina donor 1 | distinct anatomy | actual node 10 leaf",
+            "Mature lamina donor 1 | distinct anatomy | blade-only cohort 10",
+            "Mature lamina donor 1 | distinct anatomy | blade-only cohort 8",
+            "Mature lamina donor 1 | distinct anatomy | blade-only cohort 6",
+            "Mature lamina donor 1 | distinct anatomy | blade-only cohort 4",
+            "Mature lamina donor 1 | distinct anatomy | blade-only cohort 2",
+            "Mature lamina donor 1 | distinct anatomy | blade-only cohort 1"
+          ],
+          "noOldCombinedSprayInstanceNode": true
+        },
+        "actualOriginalFullEditableDonorStoredGeometryExact": true,
+        "actualSupport": "Mature lamina donor 1 | distinct anatomy | permanent annual woo"
+      }
+    },
+    "falling leaf 1": {
+      "actualDetachedGraph": {
+        "actualExactOriginalTenIndividualDonorBindings": true,
+        "actualNoLiveRouteAfterFrozenRelease": true,
+        "actualNoOldIndependentSeparateLeafInstantiated": true,
+        "actualShapeCurlAndSoilEnvelopeCurveHandlesExact": true
+      },
+      "actualNativeAllNewTransferFieldsExact": true,
+      "actualOriginalExistingRows": 2214,
+      "actualOriginalHistoricalFieldsAndSourceDeckExact": true,
+      "actualRealAttachedLeafGeometryAndGraph": {
+        "actualAllOriginalBladeDonorSubsets": [
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | actual node 1 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | actual node 2 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 9.313225746154785e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | actual node 3 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 1.862645149230957e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | actual node 4 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 4.656612873077393e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | actual node 5 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 9.313225746154785e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | actual node 6 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 9.313225746154785e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | actual node 7 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | actual node 8 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 9.313225746154785e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | actual node 9 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | actual node 10 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | blade-only cohort 10",
+            "faces": 600,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 780
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | blade-only cohort 8",
+            "faces": 480,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 624
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | blade-only cohort 6",
+            "faces": 360,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 468
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | blade-only cohort 4",
+            "faces": 240,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 312
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | blade-only cohort 2",
+            "faces": 120,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 156
+          },
+          {
+            "actualDonor": "Mature lamina donor 2 | distinct anatomy | blade-only cohort 1",
+            "faces": 60,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          }
+        ],
+        "actualMinimumClosedTwigDonorNodeInteriorMarginM": 0.00035000296995584055,
+        "actualNativeNewGraph": {
+          "actualEveryOriginalSingleBladePivotRotationAndScaleLink": true,
+          "actualNative17DistinctDonorInstanceBindings": [
+            "Mature lamina donor 2 | distinct anatomy | permanent annual woo",
+            "Mature lamina donor 2 | distinct anatomy | actual node 1 leaf",
+            "Mature lamina donor 2 | distinct anatomy | actual node 2 leaf",
+            "Mature lamina donor 2 | distinct anatomy | actual node 3 leaf",
+            "Mature lamina donor 2 | distinct anatomy | actual node 4 leaf",
+            "Mature lamina donor 2 | distinct anatomy | actual node 5 leaf",
+            "Mature lamina donor 2 | distinct anatomy | actual node 6 leaf",
+            "Mature lamina donor 2 | distinct anatomy | actual node 7 leaf",
+            "Mature lamina donor 2 | distinct anatomy | actual node 8 leaf",
+            "Mature lamina donor 2 | distinct anatomy | actual node 9 leaf",
+            "Mature lamina donor 2 | distinct anatomy | actual node 10 leaf",
+            "Mature lamina donor 2 | distinct anatomy | blade-only cohort 10",
+            "Mature lamina donor 2 | distinct anatomy | blade-only cohort 8",
+            "Mature lamina donor 2 | distinct anatomy | blade-only cohort 6",
+            "Mature lamina donor 2 | distinct anatomy | blade-only cohort 4",
+            "Mature lamina donor 2 | distinct anatomy | blade-only cohort 2",
+            "Mature lamina donor 2 | distinct anatomy | blade-only cohort 1"
+          ],
+          "noOldCombinedSprayInstanceNode": true
+        },
+        "actualOriginalFullEditableDonorStoredGeometryExact": true,
+        "actualSupport": "Mature lamina donor 2 | distinct anatomy | permanent annual woo"
+      }
+    },
+    "falling leaf 2": {
+      "actualDetachedGraph": {
+        "actualExactOriginalTenIndividualDonorBindings": true,
+        "actualNoLiveRouteAfterFrozenRelease": true,
+        "actualNoOldIndependentSeparateLeafInstantiated": true,
+        "actualShapeCurlAndSoilEnvelopeCurveHandlesExact": true
+      },
+      "actualNativeAllNewTransferFieldsExact": true,
+      "actualOriginalExistingRows": 2232,
+      "actualOriginalHistoricalFieldsAndSourceDeckExact": true,
+      "actualRealAttachedLeafGeometryAndGraph": {
+        "actualAllOriginalBladeDonorSubsets": [
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | actual node 1 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | actual node 2 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | actual node 3 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | actual node 4 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 1.862645149230957e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | actual node 5 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | actual node 6 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | actual node 7 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | actual node 8 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | actual node 9 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | actual node 10 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 7.450580596923828e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | blade-only cohort 10",
+            "faces": 600,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 780
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | blade-only cohort 8",
+            "faces": 480,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 624
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | blade-only cohort 6",
+            "faces": 360,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 468
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | blade-only cohort 4",
+            "faces": 240,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 312
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | blade-only cohort 2",
+            "faces": 120,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 156
+          },
+          {
+            "actualDonor": "Mature lamina donor 3 | distinct anatomy | blade-only cohort 1",
+            "faces": 60,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          }
+        ],
+        "actualMinimumClosedTwigDonorNodeInteriorMarginM": 0.00035000187135417356,
+        "actualNativeNewGraph": {
+          "actualEveryOriginalSingleBladePivotRotationAndScaleLink": true,
+          "actualNative17DistinctDonorInstanceBindings": [
+            "Mature lamina donor 3 | distinct anatomy | permanent annual woo",
+            "Mature lamina donor 3 | distinct anatomy | actual node 1 leaf",
+            "Mature lamina donor 3 | distinct anatomy | actual node 2 leaf",
+            "Mature lamina donor 3 | distinct anatomy | actual node 3 leaf",
+            "Mature lamina donor 3 | distinct anatomy | actual node 4 leaf",
+            "Mature lamina donor 3 | distinct anatomy | actual node 5 leaf",
+            "Mature lamina donor 3 | distinct anatomy | actual node 6 leaf",
+            "Mature lamina donor 3 | distinct anatomy | actual node 7 leaf",
+            "Mature lamina donor 3 | distinct anatomy | actual node 8 leaf",
+            "Mature lamina donor 3 | distinct anatomy | actual node 9 leaf",
+            "Mature lamina donor 3 | distinct anatomy | actual node 10 leaf",
+            "Mature lamina donor 3 | distinct anatomy | blade-only cohort 10",
+            "Mature lamina donor 3 | distinct anatomy | blade-only cohort 8",
+            "Mature lamina donor 3 | distinct anatomy | blade-only cohort 6",
+            "Mature lamina donor 3 | distinct anatomy | blade-only cohort 4",
+            "Mature lamina donor 3 | distinct anatomy | blade-only cohort 2",
+            "Mature lamina donor 3 | distinct anatomy | blade-only cohort 1"
+          ],
+          "noOldCombinedSprayInstanceNode": true
+        },
+        "actualOriginalFullEditableDonorStoredGeometryExact": true,
+        "actualSupport": "Mature lamina donor 3 | distinct anatomy | permanent annual woo"
+      }
+    },
+    "falling leaf 3": {
+      "actualDetachedGraph": {
+        "actualExactOriginalTenIndividualDonorBindings": true,
+        "actualNoLiveRouteAfterFrozenRelease": true,
+        "actualNoOldIndependentSeparateLeafInstantiated": true,
+        "actualShapeCurlAndSoilEnvelopeCurveHandlesExact": true
+      },
+      "actualNativeAllNewTransferFieldsExact": true,
+      "actualOriginalExistingRows": 2212,
+      "actualOriginalHistoricalFieldsAndSourceDeckExact": true,
+      "actualRealAttachedLeafGeometryAndGraph": {
+        "actualAllOriginalBladeDonorSubsets": [
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | actual node 1 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | actual node 2 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | actual node 3 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 1.862645149230957e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | actual node 4 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | actual node 5 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | actual node 6 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 7.450580596923828e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | actual node 7 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 7.450580596923828e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | actual node 8 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | actual node 9 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 7.450580596923828e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | actual node 10 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | blade-only cohort 10",
+            "faces": 600,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 780
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | blade-only cohort 8",
+            "faces": 480,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 624
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | blade-only cohort 6",
+            "faces": 360,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 468
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | blade-only cohort 4",
+            "faces": 240,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 312
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | blade-only cohort 2",
+            "faces": 120,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 156
+          },
+          {
+            "actualDonor": "Mature lamina donor 4 | distinct anatomy | blade-only cohort 1",
+            "faces": 60,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          }
+        ],
+        "actualMinimumClosedTwigDonorNodeInteriorMarginM": 0.0003500009007479238,
+        "actualNativeNewGraph": {
+          "actualEveryOriginalSingleBladePivotRotationAndScaleLink": true,
+          "actualNative17DistinctDonorInstanceBindings": [
+            "Mature lamina donor 4 | distinct anatomy | permanent annual woo",
+            "Mature lamina donor 4 | distinct anatomy | actual node 1 leaf",
+            "Mature lamina donor 4 | distinct anatomy | actual node 2 leaf",
+            "Mature lamina donor 4 | distinct anatomy | actual node 3 leaf",
+            "Mature lamina donor 4 | distinct anatomy | actual node 4 leaf",
+            "Mature lamina donor 4 | distinct anatomy | actual node 5 leaf",
+            "Mature lamina donor 4 | distinct anatomy | actual node 6 leaf",
+            "Mature lamina donor 4 | distinct anatomy | actual node 7 leaf",
+            "Mature lamina donor 4 | distinct anatomy | actual node 8 leaf",
+            "Mature lamina donor 4 | distinct anatomy | actual node 9 leaf",
+            "Mature lamina donor 4 | distinct anatomy | actual node 10 leaf",
+            "Mature lamina donor 4 | distinct anatomy | blade-only cohort 10",
+            "Mature lamina donor 4 | distinct anatomy | blade-only cohort 8",
+            "Mature lamina donor 4 | distinct anatomy | blade-only cohort 6",
+            "Mature lamina donor 4 | distinct anatomy | blade-only cohort 4",
+            "Mature lamina donor 4 | distinct anatomy | blade-only cohort 2",
+            "Mature lamina donor 4 | distinct anatomy | blade-only cohort 1"
+          ],
+          "noOldCombinedSprayInstanceNode": true
+        },
+        "actualOriginalFullEditableDonorStoredGeometryExact": true,
+        "actualSupport": "Mature lamina donor 4 | distinct anatomy | permanent annual woo"
+      }
+    },
+    "young detached leaf": {
+      "actualDetachedGraph": {
+        "actualExactOriginalTenIndividualDonorBindings": true,
+        "actualNoLiveRouteAfterFrozenRelease": true,
+        "actualNoOldIndependentSeparateLeafInstantiated": true,
+        "actualShapeCurlAndSoilEnvelopeCurveHandlesExact": true
+      },
+      "actualNativeAllNewTransferFieldsExact": true,
+      "actualOriginalExistingRows": 3075,
+      "actualOriginalHistoricalFieldsAndSourceDeckExact": true,
+      "actualRealAttachedLeafGeometryAndGraph": {
+        "actualAllOriginalBladeDonorSubsets": [
+          {
+            "actualDonor": "Young bronze alternate leaf spray | actual node 1 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | actual node 2 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 9.313225746154785e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | actual node 3 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 1.862645149230957e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | actual node 4 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 4.656612873077393e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | actual node 5 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 9.313225746154785e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | actual node 6 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 9.313225746154785e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | actual node 7 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | actual node 8 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 9.313225746154785e-10,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | actual node 9 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | actual node 10 leaf",
+            "faces": 60,
+            "kind": "opening",
+            "maxOriginalBasisAndFoldedPositionErrorM": 3.725290298461914e-09,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | blade-only cohort 10",
+            "faces": 600,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 780
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | blade-only cohort 8",
+            "faces": 480,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 624
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | blade-only cohort 6",
+            "faces": 360,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 468
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | blade-only cohort 4",
+            "faces": 240,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 312
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | blade-only cohort 2",
+            "faces": 120,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 156
+          },
+          {
+            "actualDonor": "Young bronze alternate leaf spray | blade-only cohort 1",
+            "faces": 60,
+            "kind": "full_or_retained",
+            "maxOriginalBasisAndFoldedPositionErrorM": 0.0,
+            "originalFacesTintsMaterialAndFoldClockExact": true,
+            "vertices": 78
+          }
+        ],
+        "actualMinimumClosedTwigDonorNodeInteriorMarginM": 0.00035000296995584055,
+        "actualNativeNewGraph": {
+          "actualEveryOriginalSingleBladePivotRotationAndScaleLink": true,
+          "actualNative17DistinctDonorInstanceBindings": [
+            "Young bronze alternate leaf spray | permanent annual wood",
+            "Young bronze alternate leaf spray | actual node 1 leaf",
+            "Young bronze alternate leaf spray | actual node 2 leaf",
+            "Young bronze alternate leaf spray | actual node 3 leaf",
+            "Young bronze alternate leaf spray | actual node 4 leaf",
+            "Young bronze alternate leaf spray | actual node 5 leaf",
+            "Young bronze alternate leaf spray | actual node 6 leaf",
+            "Young bronze alternate leaf spray | actual node 7 leaf",
+            "Young bronze alternate leaf spray | actual node 8 leaf",
+            "Young bronze alternate leaf spray | actual node 9 leaf",
+            "Young bronze alternate leaf spray | actual node 10 leaf",
+            "Young bronze alternate leaf spray | blade-only cohort 10",
+            "Young bronze alternate leaf spray | blade-only cohort 8",
+            "Young bronze alternate leaf spray | blade-only cohort 6",
+            "Young bronze alternate leaf spray | blade-only cohort 4",
+            "Young bronze alternate leaf spray | blade-only cohort 2",
+            "Young bronze alternate leaf spray | blade-only cohort 1"
+          ],
+          "noOldCombinedSprayInstanceNode": true
+        },
+        "actualOriginalFullEditableDonorStoredGeometryExact": true,
+        "actualSupport": "Young bronze alternate leaf spray | permanent annual wood"
+      }
+    }
+  },
+  "actualLocalSourceInventoryBindingVerified": true,
+  "actualOldOriginalWoodStoredDeck": {
+    "actualNativeLinearShapeClockExact": true,
+    "actualStoredCoordinateHashesExact": true,
+    "object": "Rooted perennial cambium; shared-vertex host collars",
+    "points": 221272,
+    "poseCount": 23
+  },
+  "actualOldPhysicalWindReferenceStoredDeck": {
+    "actualNativeLinearShapeClockExact": true,
+    "actualStoredCoordinateHashesExact": true,
+    "object": "Measured distal wind reference points",
+    "points": 114,
+    "poseCount": 23
+  },
+  "actualOriginalFullNativeTerrainStoredVerticesAndAllLoopTrianglesExact": true,
+  "actualSelectedNativeFractionalReleaseAndGroundedEvidence": [
+    {
+      "actualAllOriginalFlightFramesPreserved": 21.0,
+      "actualBeforeAndAfterNativeFrame": [
+        274.0950012207031,
+        274.0970153808594
+      ],
+      "actualCompleteOriginalLandedNativeWorldVertexRays": 78,
+      "actualCorrespondingOriginalSprayRow": 6691,
+      "actualDetachedNativePoseSourceTranslationErrorM": 2.7419416966934204e-07,
+      "actualLandedFrame": 295.0989990234375,
+      "actualNativeAfterOriginalAttachedLeafAbsent": true,
+      "actualNativeBeforeDetachedLeafAbsent": true,
+      "actualNativeVertexClearanceMaxM": 0.015449668446451348,
+      "actualNearBoundaryWholeBladeVertexWorldMotionMaxM": 1.811849868444139e-05,
+      "actualOriginalBladeOrdinal": 6,
+      "actualOriginalDetachedGroup": "young detached leaf",
+      "actualOriginalDetachedRow": 2238,
+      "actualRealNativeSoilMinimumLeafVertexClearanceM": 0.00010581356016456378,
+      "actualSourceLossFrame": 274.09600830078125,
+      "actualSourceSameOriginalEvaluatedDonorActualWholeBladeVertices": 78
+    },
+    {
+      "actualAllOriginalFlightFramesPreserved": 30.732067108154297,
+      "actualBeforeAndAfterNativeFrame": [
+        586.8221435546875,
+        586.8240966796875
+      ],
+      "actualCompleteOriginalLandedNativeWorldVertexRays": 78,
+      "actualCorrespondingOriginalSprayRow": 1361,
+      "actualDetachedNativePoseSourceTranslationErrorM": 9.514716060583982e-07,
+      "actualLandedFrame": 617.5581665039062,
+      "actualNativeAfterOriginalAttachedLeafAbsent": true,
+      "actualNativeBeforeDetachedLeafAbsent": true,
+      "actualNativeVertexClearanceMaxM": 0.016700039332709166,
+      "actualNearBoundaryWholeBladeVertexWorldMotionMaxM": 9.744148374870211e-05,
+      "actualOriginalBladeOrdinal": 2,
+      "actualOriginalDetachedGroup": "falling leaf 2",
+      "actualOriginalDetachedRow": 457,
+      "actualRealNativeSoilMinimumLeafVertexClearanceM": 0.00010654410894928891,
+      "actualSourceLossFrame": 586.8231201171875,
+      "actualSourceSameOriginalEvaluatedDonorActualWholeBladeVertices": 78
+    }
+  ],
+  "kind": "Actual independently native exact original leaf transfer and true native terrain rays, no optical render",
+  "nativeLoaded": true,
+  "nativeRendered": false,
+  "processRSSPeakKiB": 598976,
+  "sourceSHA256": "b305bafb1d6052acca3a32419475aa42fe94a4e44a7185377c10f7b752feb020",
+  "sourceUnchanged": true,
+  "wallSeconds": 5.605
+}

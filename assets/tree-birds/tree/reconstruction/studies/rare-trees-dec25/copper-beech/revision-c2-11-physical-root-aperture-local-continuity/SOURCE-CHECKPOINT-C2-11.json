@@ -1,0 +1,221 @@
+{
+  "actualCompleteNativeDerivedContinuousSourceProofSHA256": "11bf714ff31e3f1cbc4cbfdd873281e95eb262c933fd2f446f41692d995e72d8",
+  "actualExactParentIndependentNativeStockSHA256": "25742cfb6192134716fa708be34856aa12cdf16d93313878f533c18a76a87e4b",
+  "actualExactParentSourceManifestSHA256": "9088ede9235e960a7db3213023223ea2ccdc4fcadc360c85cd712b4b60384618",
+  "actualExactSparseSourceFixtureSHA256": "db2a3f62ca76164662ba2e41cb4cf2435053a647ae3be6252960c797ca99ac6f",
+  "edition": "revision-c2-11-physical-root-aperture-local-continuity",
+  "executionClosureSHA256": "7040fbf6e9c573da76326b8aaa796993c2e3bf8aa4610a0072846b8c68eb7ed6",
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 571,
+      "sha256": "7040fbf6e9c573da76326b8aaa796993c2e3bf8aa4610a0072846b8c68eb7ed6"
+    },
+    "README-C2-11-PHYSICAL-ROOT-APERTURE-LOCAL-CONTINUITY.md": {
+      "bytes": 2693,
+      "sha256": "467ab726a8fede8c1d50b8c81c729955443c4b31f70a59746aa0c87eb0527fa7"
+    },
+    "proof/ACTUAL-C29-CONTINUOUS-SOURCE-V1-2-FINAL-OUTPUT-HELD.json": {
+      "bytes": 1486,
+      "sha256": "2aee5f49eec8432f809c9f7e0fc0a12ed9f444b1a89c73398a88802d99128ab2"
+    },
+    "proof/ACTUAL-C29-EARLY-ROOT-CONTACT-CAUSE-V1.json": {
+      "bytes": 9731,
+      "sha256": "82f0658f7a40f5434668ba64243b42c87a21f9fd01e338b0d0baf0631bd6b37f"
+    },
+    "proof/ACTUAL-C29-EARLY-ROOT-CONTACT-DIAG-117-129-V1.json": {
+      "bytes": 6875,
+      "sha256": "f2db65bb4036b460d7886114ef98a17f9fc8eff9a74bcb9fba76d66b4cd1881f"
+    },
+    "proof/ACTUAL-C29-EARLY-ROOT-CONTACT-DIAG-129-132-V1.json": {
+      "bytes": 963,
+      "sha256": "050b4dc61e65af77c2468300b7b1dab8e771a8d787119b7cdd03950426366c93"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-106-111-V2.json": {
+      "bytes": 654,
+      "sha256": "fc02a689fe2451c92bf9e40d356dae52ef34fc03b938bf6c85eb9a2f4bc43a1d"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-111-117-V2.json": {
+      "bytes": 655,
+      "sha256": "4ad1c5a13f8f2b92e3284bd9a09768634a2a7783c72a8e871addc2226d2d0ca4"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-117-129-V2.json": {
+      "bytes": 657,
+      "sha256": "225423c0a60287f6b03aec5b4d20feab11092cb0f38cbbe2119224de0430815e"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-129-132-V2.json": {
+      "bytes": 647,
+      "sha256": "eb481008b39afd2fc6c013a3e73a393caa3799fd24248e90ff4546095f97a389"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-132-138-V2.json": {
+      "bytes": 647,
+      "sha256": "e6f88fb11d6a41df7ec1f106049f081a26dc6d057c790238463d76772dd3eb7d"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-138-148-V2.json": {
+      "bytes": 647,
+      "sha256": "e0776716d07cddb08a4df9fccb2baff4581c70285e02ff0bb3cd08bbb7c78f04"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-148-161-V2.json": {
+      "bytes": 649,
+      "sha256": "9989920ba66f30dc28fdf8c85461e4b06dcd56b76e24c261a76db9c985641fe1"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-161-169-V2.json": {
+      "bytes": 649,
+      "sha256": "8a8447138d0d23f76afeb32458306d230bbb0966deee94aadc5750ff953f89ec"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-169-193-V2.json": {
+      "bytes": 647,
+      "sha256": "43d43038cd89629debb4c55761f4b2d20de67885a382b7340db7ab6744b53507"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-193-226-V2.json": {
+      "bytes": 651,
+      "sha256": "ab5c22e4b3e0325b027c38de87c5edffd6f2ee9bc9002f204a5ff505875bc341"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-226-254-V2.json": {
+      "bytes": 655,
+      "sha256": "281faa960f21a9146f4f25ccccefb27ca4ee5a85a7585beb1883551a0d9fa324"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-254-282-V2.json": {
+      "bytes": 657,
+      "sha256": "6d14f3248ba14d618dc701f69586ba6ca323b01c43ac5c05e3b3ccb7a284df98"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-282-672-V2.json": {
+      "bytes": 662,
+      "sha256": "5fa8058bc35e3ed903c4bf06104049e446c2a26db60f7074a6860ce9dfdcfa5d"
+    },
+    "proof/ACTUAL-C29-FINAL-ROOT-SOURCE-INTERVAL-96-106-V2.json": {
+      "bytes": 655,
+      "sha256": "0ebd9c1d983d93a8c4fda53318bd713246c33d5745386a6b9ba02cebd7693a59"
+    },
+    "proof/ACTUAL-C29-MAPPED-PRIMARY-ROOT-APERTURE-CONTINUOUS-SOURCE-V2.json": {
+      "bytes": 13097,
+      "sha256": "11bf714ff31e3f1cbc4cbfdd873281e95eb262c933fd2f446f41692d995e72d8"
+    },
+    "proof/ACTUAL-C29-MAPPED-PRIMARY-ROOT-APERTURE-GATED-ALL23-KEYS-V1-1.json": {
+      "bytes": 192755,
+      "sha256": "dab83de556b813c7a66a26c79bb639e035206c7eef1869005f1c1d38673a7442"
+    },
+    "proof/ACTUAL-C29-NATIVE-PRIMARY-ROOT-APERTURE-MAPPED-MATURE-PILOT-V1.json": {
+      "bytes": 122835,
+      "sha256": "1c986e80c3d5203b875d50f741048ad2363e54c9ae3a1514fe5a6601d12d1f1b"
+    },
+    "proof/ACTUAL-C29-ROOT-AGE-KEY-PURE-SETUP-COORDINATION-RECEIPT.json": {
+      "bytes": 438,
+      "sha256": "c9fd62bdc7997df30281c6b6a65130a4e0c1fc90f7077e2b9011a4aaf349b1e1"
+    },
+    "proof/ACTUAL-C29-ROOT-FIXED-CAMERA-LOCAL-CROP-SOURCE-WITNESS-V2.json": {
+      "bytes": 1163,
+      "sha256": "e390c22035a3689d0cc06cee368c941d378b0cb73132fdc69ce266842e6e589e"
+    },
+    "proof/ACTUAL-C29-ROOT-RADIUS-DELAY-INTERVAL-117-129-V1.json": {
+      "bytes": 187,
+      "sha256": "dd19d7de5833b01dd8ffd2cc194e1e8e15acb176708d678fa80231d30e5b6a79"
+    },
+    "proof/ACTUAL-C29-ROOT-RADIUS-DELAY-INTERVAL-129-132-V1.json": {
+      "bytes": 185,
+      "sha256": "4434c4a7e0ad565580b3dcfec3124d6c54b536f4811818b3aedadbef921dd1af"
+    },
+    "proof/ACTUAL-C29-ROOT-RADIUS-DELAY-INTERVAL-132-138-V1.json": {
+      "bytes": 186,
+      "sha256": "7c30feb564b82f075dc345cea5304f8b5fe65a56d97e6bdcb7229c6dc39bc72b"
+    },
+    "proof/ACTUAL-C29-ROOT-RADIUS-DELAY-INTERVAL-138-148-V1.json": {
+      "bytes": 187,
+      "sha256": "118e9cf22d12f5a720ad655a7f6aa1b9a659d32329a9fb45cdf8000b3f8cca05"
+    },
+    "proof/ACTUAL-C29-ROOT-RADIUS-DELAY-TARGETED-PASS-V1.json": {
+      "bytes": 30677,
+      "sha256": "7a048731d4e207d7b9c5a2132ecd504439b6a78185ec390e1814accd108eed87"
+    },
+    "proof/ACTUAL-C29-ROOT-SOURCE-WIND-CONTROL-READBACK-OPTIMIZATION.json": {
+      "bytes": 625,
+      "sha256": "6a4928e47ae606fc195a2aa8125623f7278726d1296839ccd4bb88d22c2ec169"
+    },
+    "proof/ACTUAL-C29-THREE-ROOT-LOCAL-SOURCE-COORDINATES-V2.csv": {
+      "bytes": 642674,
+      "sha256": "5e72b48cf2941c0cd64cb18f37b205393d3cbf097c6d8d9450fda6b74ba4b749"
+    },
+    "proof/ACTUAL-C29-THREE-ROOT-LOCAL-SOURCE-FIXTURE-V2.json": {
+      "bytes": 21076,
+      "sha256": "db2a3f62ca76164662ba2e41cb4cf2435053a647ae3be6252960c797ca99ac6f"
+    },
+    "proof/PUBLICATION-MATURE-AND-ALL23-KEYS-V1.json": {
+      "bytes": 2710,
+      "sha256": "b39c910a367682c3a391ae562749ac65f4f95f8df223e50d75129d9be900cfe5"
+    },
+    "proof/audit_actual_c29_primary_root_mapped_age_keys_v1.py": {
+      "bytes": 10358,
+      "sha256": "351bc72062bdddaf30a1fa0dfdb1c8ec47f2361a4994a124af741a1da9533f75"
+    },
+    "proof/audit_actual_c29_primary_root_mapped_age_keys_v1_1.py": {
+      "bytes": 10636,
+      "sha256": "c3c2480a897a3d5f79d4d9beac843d65b72da4e2b0ccf5211b2b98fadd592aa5"
+    },
+    "proof/audit_actual_c29_primary_root_mapped_continuous_v1.py": {
+      "bytes": 11305,
+      "sha256": "938a50257ce3f396a47d64b147d4484bf4f2af117a1e919be1a5923a13ffb956"
+    },
+    "proof/audit_actual_c29_primary_root_mapped_continuous_v1_1.py": {
+      "bytes": 11585,
+      "sha256": "53103de0a96d50f8bc6b1fe764b137f213f7bb4c00aa890a57ad06783c151ddb"
+    },
+    "proof/audit_actual_c29_primary_root_mapped_continuous_v1_2.py": {
+      "bytes": 12078,
+      "sha256": "4b62554fc0fdb618a629e6fd087e56c12159af04e3a2c4ddc9d1bd70cbf49bb8"
+    },
+    "proof/audit_actual_c29_primary_root_mapped_mature_v1.py": {
+      "bytes": 5466,
+      "sha256": "f05757bc399669b58d077f2bf6f3926a613b94d41590dea9feebfcbf360a4f1f"
+    },
+    "proof/audit_actual_c29_root_contact_cause_early_v1.py": {
+      "bytes": 12183,
+      "sha256": "40a3774bb9c8dc138d1f2b1f56c4d3e8616a8ef67b5a980e4d8d229e05989d59"
+    },
+    "proof/audit_actual_c29_root_full_continuous_checkpointed_v2.py": {
+      "bytes": 14890,
+      "sha256": "fef4aec8aaadd74f8d839f64bfdebfbe13ab18e2b276db0b5f505884cb50be98"
+    },
+    "proof/audit_actual_c29_root_radius_delay_targeted_v1.py": {
+      "bytes": 14574,
+      "sha256": "1a440d4b5879a8ec15115c8f566be88555126e11def237ac3f7eac1bdc093148"
+    },
+    "proof/root_collar_fairing.py": {
+      "bytes": 7917,
+      "sha256": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4"
+    },
+    "proof/root_loft.py": {
+      "bytes": 4682,
+      "sha256": "85c67f0ed05ef4d16ccb63980bdfbc359161652cf1be50aadb5d20f6baa4ac7d"
+    },
+    "proof/root_mapped_loft.py": {
+      "bytes": 3131,
+      "sha256": "a85b6ff4554eb6832d850d47560fdff15e77c77be31147e56d262a22111e92a4"
+    },
+    "src/PHYSICAL-ROOT-CONTINUITY-EXECUTION-POLICY.json": {
+      "bytes": 22450,
+      "sha256": "65e23145a80e0b91d4b8e0e8d22742eeb458547c1505f6c27d4942ff8ed2dbbf"
+    },
+    "src/ROOT-LOCAL-EXACT-PHYSICAL-COORDINATES.csv": {
+      "bytes": 642674,
+      "sha256": "5e72b48cf2941c0cd64cb18f37b205393d3cbf097c6d8d9450fda6b74ba4b749"
+    },
+    "src/bounded_local_physical_root_entry.py": {
+      "bytes": 8295,
+      "sha256": "e8b45d22e954644cfc80399d787e19dab9893deff3e6a4f4493b06c1036cb5d4"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/parent_scene_source_inventory.py": {
+      "bytes": 8636,
+      "sha256": "4fb6183c7fe59e0df0b807e2cb5a118b403a9003cc41dd0a3c1d81f4a5aa3650"
+    },
+    "src/patch_actual_c2102_root_aperture.py": {
+      "bytes": 9126,
+      "sha256": "4cb40704e18d26ff1914dd8d4e9eb85385271896dc5ee8d743d9a6b2746610ac"
+    }
+  },
+  "kind": "Complete exact local physical root source; actual independent native output pending",
+  "nativeGuardSHA256": "e8b45d22e954644cfc80399d787e19dab9893deff3e6a4f4493b06c1036cb5d4",
+  "nativeStarted": false
+}

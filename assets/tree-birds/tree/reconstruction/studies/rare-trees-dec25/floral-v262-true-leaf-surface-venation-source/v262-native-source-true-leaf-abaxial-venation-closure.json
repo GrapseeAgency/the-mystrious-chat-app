@@ -1,0 +1,25 @@
+{
+  "scope": "Actual exact prior native-source mature/renewal/pioneer donors all8 variants per species. Genuine actual morphological defect Rhodo raised adaxial vein tubes masked already impressed upper midrib and no physical lower vein network. Reuse exact existing old vein topology/IDs reposition only original vascular vertices to measured discrete lower blade contact, true original petiole root and shortened terminal vein inside blade. Cam both-side elevated midrib: keep exact original old blade/upper/petiole/wood geometry and source IDs, add only true lower central midvein overlay from each exact old anatomical ring. Source finite physical contact on actual discrete original mesh; all original leaf dimensions, twig/root/shape clocks held. No new Rhodo vertices, actual native/optics still pending. Earlier root ring test diagnosis retained privately; final both actual source proofs pass.",
+  "files": [
+    {
+      "path": "true_leaf_venation.py",
+      "bytes": 12005,
+      "sha256": "103f525cb57b80675e4a98bf0bdbcc10ec2990ce8785c0934eca45cee588ad4b"
+    },
+    {
+      "path": "audit_actual_leaf_surface_source.py",
+      "bytes": 7264,
+      "sha256": "c01e70a7ae07d3a73cf2111cb319894793ded48327d181b3de53b2e9c000be09"
+    },
+    {
+      "path": "v262-actual-camellia-japonica-true-venation-source-proof.json",
+      "bytes": 180131,
+      "sha256": "e2fb14384b800fc4a97f54519552e0c2936c2dea097004958c3715430de05085"
+    },
+    {
+      "path": "v262-actual-rhododendron-arboreum-true-venation-source-proof.json",
+      "bytes": 478382,
+      "sha256": "991c29a11ba95ddc0dff50120bbabb7dd3789738802da207d72d326bff3020a9"
+    }
+  ]
+}

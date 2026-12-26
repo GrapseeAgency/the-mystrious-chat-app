@@ -1,0 +1,38 @@
+{
+  "actualAll708NewCandidateLocalRootPointProjectionNDC": [
+    0.2781572923288609,
+    0.6824484506127403,
+    0.40744015701449887,
+    0.5217475687716039
+  ],
+  "actualAllNewLocalRootSourceVerticesWithinExistingCrop": true,
+  "actualExactSameCameraCropNormalizedBounds": [
+    0.08888888888888889,
+    0.8444444444444444,
+    0.3125,
+    0.6875
+  ],
+  "actualHeldSparseSourceFixtureSHA256": "db2a3f62ca76164662ba2e41cb4cf2435053a647ae3be6252960c797ca99ac6f",
+  "actualOriginalCameraSourceExpectationSHA256": "5096d5fce6cb99441269d18db431e93bb185570ac4b1b9c5e6fc1ec2da0c7041",
+  "actualPreviousSourceWholeRootWitnessNDC": [
+    0.11369965653913428,
+    0.8038343903050873,
+    0.361602348844946,
+    0.653743766818812
+  ],
+  "actualSourceOriginalCameraLensAndEyeAndAim": {
+    "aim": [
+      0.0,
+      0.0,
+      0.30784
+    ],
+    "eye": [
+      5.79594263818149,
+      -8.251850535716018,
+      6.987909481293921
+    ],
+    "lensMM": 39.0
+  },
+  "kind": "Actual new native-source local root candidate f282 projection at exact original fixed native root camera; source optical crop stays fixed, native and all-life proof separate",
+  "nativeStarted": false
+}

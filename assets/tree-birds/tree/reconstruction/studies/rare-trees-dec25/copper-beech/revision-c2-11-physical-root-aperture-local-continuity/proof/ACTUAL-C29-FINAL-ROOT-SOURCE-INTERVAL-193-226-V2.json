@@ -1,0 +1,27 @@
+{
+  "actualConservativeSourceTrianglePairCount": 64854,
+  "actualCurrentRestTriangleContactSamples": 29,
+  "actualCurrentTriangleContactSamples": 29,
+  "actualNativeSourceHalfFrameSamples": 67,
+  "actualNewUnintendedSourceTriangleContacts": [],
+  "actualPriorRestTriangleContactSamples": 47,
+  "actualPriorTriangleContactSamples": 47,
+  "actualSourceRootTrueGradeExtremaM": {
+    "root/01": [
+      -0.1373430989127421,
+      0.18161907613392922
+    ],
+    "root/03": [
+      -0.14326023389637055,
+      0.19183210201985598
+    ],
+    "root/04": [
+      -0.15316420996608207,
+      0.2162601734735998
+    ]
+  },
+  "interval": [
+    193,
+    226
+  ]
+}

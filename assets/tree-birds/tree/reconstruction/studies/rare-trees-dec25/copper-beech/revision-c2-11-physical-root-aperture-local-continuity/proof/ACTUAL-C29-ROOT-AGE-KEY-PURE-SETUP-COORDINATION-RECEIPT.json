@@ -1,0 +1,6 @@
+{
+  "actualInitialPureProcessExit": 130,
+  "actualNoNativeStarted": true,
+  "actualSourceSHA256": "351bc72062bdddaf30a1fa0dfdb1c8ec47f2361a4994a124af741a1da9533f75",
+  "kind": "Prior pure source root age-key setup voluntarily stopped to protect actual root native lane, before any source output, no native started. Next pure source run on separate CPU8 low priority, native uses first two available CPUs. No prior native job repeated."
+}

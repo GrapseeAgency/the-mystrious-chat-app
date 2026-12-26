@@ -1,0 +1,97 @@
+{
+  "actualCompleteOriginalFieldFixtureManifestSHA256": "5d2428cc70828c651c0ecdc995b563dfd4cc4eb69536c3cf52de81f025f9eac3",
+  "actualExactPriorFullC310SourceManifestSHA256": "b59c0a45708fa12cf0171cc812593fb2eb14c95ac0ca9365f3d0c6758b3bd80a",
+  "actualExactPriorOriginalC39ParentNativeCompactSHA256": "3c2b69396e6f53a52b5124a8f4a31d64fa39fd305e607cab1654a790208de432",
+  "actualParentIndependentNativeStockSHA256": "dce8ca3aa1c476b5b6b09c8357f3de723ab2bbc13cd7e283b42d4b5176c1d0f7",
+  "edition": "revision-c3-10-l-exact-c39-local-leaf-transfer",
+  "executionClosureSHA256": "99a726ed9e71b384001ce13de47fc7f2252659a0b4402f8cdb9dbfc2b56b0206",
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 1901,
+      "sha256": "99a726ed9e71b384001ce13de47fc7f2252659a0b4402f8cdb9dbfc2b56b0206"
+    },
+    "README-C3-10-L-EXACT-C39-LOCAL-LEAF-TRANSFER.md": {
+      "bytes": 1974,
+      "sha256": "3f5f8b163558f4066ce3dd6e584a39fe083fa4269a15589433c11427593b262e"
+    },
+    "proof/recompute_complete_exact_redbud_leaf_transfer_fields.py": {
+      "bytes": 9265,
+      "sha256": "814187458add2723da18b2b4b8320edfbf977c75741c1833da5b4bf9abdbab9c"
+    },
+    "src/ACTUAL-C39-LOCAL-LEAF-TRANSFER-FIXTURES.json": {
+      "bytes": 166797,
+      "sha256": "5d2428cc70828c651c0ecdc995b563dfd4cc4eb69536c3cf52de81f025f9eac3"
+    },
+    "src/ACTUAL-REDBUD-LEAF-FLIGHT-CONTACT-EXPECTATIONS.json": {
+      "bytes": 583696,
+      "sha256": "4c166646a1bf778df4f02f2f69bb4391949a5f2d9f597ea842302f893b3814b3"
+    },
+    "src/bounded_local_leaf_patch_entry.py": {
+      "bytes": 8431,
+      "sha256": "4dd6c18a547b31b9318b27bbca4bd6b5f7dc216c7f4037699b613f400928c323"
+    },
+    "src/exact_preserved_leaf_native_graph.py": {
+      "bytes": 8385,
+      "sha256": "dfb257e85135d04fd71dab01185d0c19fac7e9e6e38f2bca0594d1699f8af5d3"
+    },
+    "src/field-fixtures/adult-leaf-0.csv": {
+      "bytes": 1106618,
+      "sha256": "c077bdee344287cf7c4813fca59323fea3c26225ed63314297c608044248a5d0"
+    },
+    "src/field-fixtures/adult-leaf-1.csv": {
+      "bytes": 988059,
+      "sha256": "f990376c10d2d70b8d6a11d75cd3f0a03cbe380ee09b0569336b04208262a199"
+    },
+    "src/field-fixtures/adult-leaf-2.csv": {
+      "bytes": 1052559,
+      "sha256": "df06607440090d0d3ecf948b98a98dea23fec0cbc03a970072f734c4e48b9dd8"
+    },
+    "src/field-fixtures/adult-leaf-3.csv": {
+      "bytes": 335729,
+      "sha256": "d9cc1be850eb1030dadae112b12f328b2ec57d21ace3970a66f97baf391b754d"
+    },
+    "src/field-fixtures/age-fill-leaf.csv": {
+      "bytes": 585145,
+      "sha256": "56509c8b836f413860fb7170fd6afa3d7fa52b2cab731ca927bc12ccf1943ec8"
+    },
+    "src/field-fixtures/juvenile-leaf.csv": {
+      "bytes": 2138,
+      "sha256": "03605b804522fdd59a6bdb089a02ce540c7ad0b49e93128f2d106c1cfaf6aac0"
+    },
+    "src/field-fixtures/juvenile-node-leaf.csv": {
+      "bytes": 144168,
+      "sha256": "fbc82f862a61540102c07f9c6e15f23ce914f71cd7ba4bafd98aa20dc08c86a6"
+    },
+    "src/field-fixtures/leader-juvenile-leaf.csv": {
+      "bytes": 6238,
+      "sha256": "3e06c6aa2dd183892ea3bb5d8a7284f8bc28c7e91c234cf871b1e47e893880e8"
+    },
+    "src/field-fixtures/nursery-leaf.csv": {
+      "bytes": 1232,
+      "sha256": "4ec6bee8f3dd28277ab7c82bb7a980908588618d79ffe3dbc6b194ab78941081"
+    },
+    "src/field-fixtures/young-heart.csv": {
+      "bytes": 2057040,
+      "sha256": "49207a664e03c50295615406a099b6a1c126a251b7c2a16c0acb71d490399eb2"
+    },
+    "src/leaf_mass_contact.py": {
+      "bytes": 13298,
+      "sha256": "ed3a17e77c81ed09ba1a09b39c64e1cf2197d7e03cc78ac8594af36ef39f770a"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/parent_scene_source_inventory.py": {
+      "bytes": 8680,
+      "sha256": "f6eacf7376d53a4f5ad75788098d00aa57c1f36f6c1ce244ae698fc11debc804"
+    },
+    "src/patch_actual_native_c39_leaf_transfer.py": {
+      "bytes": 11185,
+      "sha256": "234a6de87cb11c17646a83148e98495e7c58720bcbe89ace8580a4f3c1de8d26"
+    }
+  },
+  "kind": "Exact source-only composable full C3.10 native leaf author, no native",
+  "nativeGuardSHA256": "4dd6c18a547b31b9318b27bbca4bd6b5f7dc216c7f4037699b613f400928c323",
+  "nativeStarted": false
+}

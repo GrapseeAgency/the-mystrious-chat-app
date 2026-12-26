@@ -1,0 +1,801 @@
+{
+  "actualAllImpactedSourceIntervalsNoNewContact": true,
+  "actualEarlyCausalSourceProofSHA256": "82f0658f7a40f5434668ba64243b42c87a21f9fd01e338b0d0baf0631bd6b37f",
+  "actualImpactedSourceIntervalWitnesses": [
+    {
+      "actualConservativeCandidatePairCount": 11340,
+      "actualHalfFramesChecked": 25,
+      "actualNativeSourceInterval": [
+        117,
+        129
+      ],
+      "actualNewSourceUnintendedPairSamples": []
+    },
+    {
+      "actualConservativeCandidatePairCount": 3276,
+      "actualHalfFramesChecked": 7,
+      "actualNativeSourceInterval": [
+        129,
+        132
+      ],
+      "actualNewSourceUnintendedPairSamples": []
+    },
+    {
+      "actualConservativeCandidatePairCount": 5947,
+      "actualHalfFramesChecked": 13,
+      "actualNativeSourceInterval": [
+        132,
+        138
+      ],
+      "actualNewSourceUnintendedPairSamples": []
+    },
+    {
+      "actualConservativeCandidatePairCount": 11692,
+      "actualHalfFramesChecked": 21,
+      "actualNativeSourceInterval": [
+        138,
+        148
+      ],
+      "actualNewSourceUnintendedPairSamples": []
+    }
+  ],
+  "actualNewAll23LocalSourceKeyWitnesses": [
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+      "frame": 1
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+      "frame": 9
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+      "frame": 18
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+      "frame": 28
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+      "frame": 38
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+      "frame": 48
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+      "frame": 58
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+      "frame": 70
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+      "frame": 82
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+      "frame": 96
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c",
+      "frame": 106
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+      "frame": 111
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+      "frame": 117
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [
+        {
+          "actualNewRestUnexpected": 0,
+          "actualNewWindUnexpected": 0,
+          "actualRestOldNew": [
+            0,
+            0
+          ],
+          "actualTrueGradeAfter": {
+            "actualLocalAboveGradeVertices": 143,
+            "actualLocalBelowGradeVertices": 117,
+            "actualLocalGradeMaximumM": 0.12013463624095001,
+            "actualLocalGradeMinimumM": -0.07675868806043694,
+            "actualOriginalTerminalMaximumGradeM": -0.08372076841006916,
+            "actualRootRingTopGradeProfileM": [
+              0.12013463624095001,
+              0.11678216139268298,
+              0.11472824859418188,
+              0.11057757657421481,
+              0.10228612975074401,
+              0.09149690680838143,
+              0.07937722528326957,
+              0.06561399728379548,
+              0.05033066242420488
+            ]
+          },
+          "actualTrueGradeBefore": {
+            "actualLocalAboveGradeVertices": 143,
+            "actualLocalBelowGradeVertices": 117,
+            "actualLocalGradeMaximumM": 0.12047400118357829,
+            "actualLocalGradeMinimumM": -0.07919060340813126,
+            "actualOriginalTerminalMaximumGradeM": -0.08372076841006916,
+            "actualRootRingTopGradeProfileM": [
+              0.12047400118357829,
+              0.11714006203486185,
+              0.11507226460851991,
+              0.11087836684595162,
+              0.10252159744380471,
+              0.09167394970062291,
+              0.07948063820413746,
+              0.06564479633054632,
+              0.05033066242420488
+            ]
+          },
+          "actualWindOldNew": [
+            0,
+            0
+          ],
+          "root": "root/01"
+        },
+        {
+          "actualNewRestUnexpected": 0,
+          "actualNewWindUnexpected": 0,
+          "actualRestOldNew": [
+            9,
+            9
+          ],
+          "actualTrueGradeAfter": {
+            "actualLocalAboveGradeVertices": 122,
+            "actualLocalBelowGradeVertices": 138,
+            "actualLocalGradeMaximumM": 0.11555383787872767,
+            "actualLocalGradeMinimumM": -0.09501146755756978,
+            "actualOriginalTerminalMaximumGradeM": -0.04750243427344123,
+            "actualRootRingTopGradeProfileM": [
+              0.11555383787872767,
+              0.09869478557513446,
+              0.07852469640948145,
+              0.06205240872732933,
+              0.05139408625543722,
+              0.04338679420194884,
+              0.035652271810960964,
+              0.027135650242169296,
+              0.01864865041289656
+            ]
+          },
+          "actualTrueGradeBefore": {
+            "actualLocalAboveGradeVertices": 122,
+            "actualLocalBelowGradeVertices": 138,
+            "actualLocalGradeMaximumM": 0.11555383787872767,
+            "actualLocalGradeMinimumM": -0.09501146755756978,
+            "actualOriginalTerminalMaximumGradeM": -0.04750243427344123,
+            "actualRootRingTopGradeProfileM": [
+              0.11555383787872767,
+              0.09869478557513446,
+              0.07852469640948145,
+              0.06205240872732933,
+              0.05139408625543722,
+              0.04338679420194884,
+              0.035652271810960964,
+              0.027135650242169296,
+              0.01864865041289656
+            ]
+          },
+          "actualWindOldNew": [
+            9,
+            9
+          ],
+          "root": "root/03"
+        },
+        {
+          "actualNewRestUnexpected": 0,
+          "actualNewWindUnexpected": 0,
+          "actualRestOldNew": [
+            9,
+            9
+          ],
+          "actualTrueGradeAfter": {
+            "actualLocalAboveGradeVertices": 135,
+            "actualLocalBelowGradeVertices": 125,
+            "actualLocalGradeMaximumM": 0.13427848315212162,
+            "actualLocalGradeMinimumM": -0.08709584389009688,
+            "actualOriginalTerminalMaximumGradeM": -0.08767226087792394,
+            "actualRootRingTopGradeProfileM": [
+              0.13427848315212162,
+              0.1258556367608179,
+              0.11706734889069036,
+              0.1075351158108073,
+              0.09618051515086697,
+              0.08359082212317856,
+              0.07082722642847157,
+              0.05775506631794593,
+              0.044228772642054194
+            ]
+          },
+          "actualTrueGradeBefore": {
+            "actualLocalAboveGradeVertices": 135,
+            "actualLocalBelowGradeVertices": 125,
+            "actualLocalGradeMaximumM": 0.13427848315212162,
+            "actualLocalGradeMinimumM": -0.08709584389009688,
+            "actualOriginalTerminalMaximumGradeM": -0.08767226087792394,
+            "actualRootRingTopGradeProfileM": [
+              0.13427848315212162,
+              0.1258556367608179,
+              0.11706734889069036,
+              0.1075351158108073,
+              0.09618051515086697,
+              0.08359082212317856,
+              0.07082722642847157,
+              0.05775506631794593,
+              0.044228772642054194
+            ]
+          },
+          "actualWindOldNew": [
+            9,
+            9
+          ],
+          "root": "root/04"
+        }
+      ],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": true,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "b053bbef7fcedcac55ea9ebb9aad6a1a30f8c2cd55a14633edddc475dfc09db3",
+      "frame": 129
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [
+        {
+          "actualNewRestUnexpected": 0,
+          "actualNewWindUnexpected": 0,
+          "actualRestOldNew": [
+            0,
+            0
+          ],
+          "actualTrueGradeAfter": {
+            "actualLocalAboveGradeVertices": 144,
+            "actualLocalBelowGradeVertices": 116,
+            "actualLocalGradeMaximumM": 0.1229493575118006,
+            "actualLocalGradeMinimumM": -0.07929398402034075,
+            "actualOriginalTerminalMaximumGradeM": -0.08777787041174627,
+            "actualRootRingTopGradeProfileM": [
+              0.1229493575118006,
+              0.11969310090810827,
+              0.11773411114831725,
+              0.11366921490729016,
+              0.10544184948689436,
+              0.0947099274655905,
+              0.08264672291708573,
+              0.0689313014290371,
+              0.05368037717211024
+            ]
+          },
+          "actualTrueGradeBefore": {
+            "actualLocalAboveGradeVertices": 143,
+            "actualLocalBelowGradeVertices": 117,
+            "actualLocalGradeMaximumM": 0.12338389263583767,
+            "actualLocalGradeMinimumM": -0.082025262439321,
+            "actualOriginalTerminalMaximumGradeM": -0.08777787041174627,
+            "actualRootRingTopGradeProfileM": [
+              0.12338389263583767,
+              0.12015311078030146,
+              0.11817807449888565,
+              0.114057784253386,
+              0.10574194328881577,
+              0.09492996633265532,
+              0.08277611078788129,
+              0.06897028223373676,
+              0.05368037717211024
+            ]
+          },
+          "actualWindOldNew": [
+            0,
+            0
+          ],
+          "root": "root/01"
+        },
+        {
+          "actualNewRestUnexpected": 0,
+          "actualNewWindUnexpected": 0,
+          "actualRestOldNew": [
+            0,
+            0
+          ],
+          "actualTrueGradeAfter": {
+            "actualLocalAboveGradeVertices": 125,
+            "actualLocalBelowGradeVertices": 135,
+            "actualLocalGradeMaximumM": 0.11850887099392629,
+            "actualLocalGradeMinimumM": -0.09723980709070067,
+            "actualOriginalTerminalMaximumGradeM": -0.0529713908653536,
+            "actualRootRingTopGradeProfileM": [
+              0.11850887099392629,
+              0.10173469771418979,
+              0.08162340813597918,
+              0.06515125562543062,
+              0.0544862728369734,
+              0.04647877398927698,
+              0.038742481513882,
+              0.030214544047405797,
+              0.02171831711731757
+            ]
+          },
+          "actualTrueGradeBefore": {
+            "actualLocalAboveGradeVertices": 125,
+            "actualLocalBelowGradeVertices": 135,
+            "actualLocalGradeMaximumM": 0.11850887099392629,
+            "actualLocalGradeMinimumM": -0.09723980709070067,
+            "actualOriginalTerminalMaximumGradeM": -0.0529713908653536,
+            "actualRootRingTopGradeProfileM": [
+              0.11850887099392629,
+              0.10173469771418979,
+              0.08162340813597918,
+              0.06515125562543062,
+              0.0544862728369734,
+              0.04647877398927698,
+              0.038742481513882,
+              0.030214544047405797,
+              0.02171831711731757
+            ]
+          },
+          "actualWindOldNew": [
+            0,
+            0
+          ],
+          "root": "root/03"
+        },
+        {
+          "actualNewRestUnexpected": 0,
+          "actualNewWindUnexpected": 0,
+          "actualRestOldNew": [
+            0,
+            0
+          ],
+          "actualTrueGradeAfter": {
+            "actualLocalAboveGradeVertices": 136,
+            "actualLocalBelowGradeVertices": 124,
+            "actualLocalGradeMaximumM": 0.137637533669319,
+            "actualLocalGradeMinimumM": -0.09012406426383832,
+            "actualOriginalTerminalMaximumGradeM": -0.09527211981020205,
+            "actualRootRingTopGradeProfileM": [
+              0.137637533669319,
+              0.12931085931042127,
+              0.12061609855232927,
+              0.11111951900212909,
+              0.09977386470561171,
+              0.08720751257528328,
+              0.07447778474235024,
+              0.061436937179567545,
+              0.04792917534137843
+            ]
+          },
+          "actualTrueGradeBefore": {
+            "actualLocalAboveGradeVertices": 136,
+            "actualLocalBelowGradeVertices": 124,
+            "actualLocalGradeMaximumM": 0.137637533669319,
+            "actualLocalGradeMinimumM": -0.09012406426383832,
+            "actualOriginalTerminalMaximumGradeM": -0.09527211981020205,
+            "actualRootRingTopGradeProfileM": [
+              0.137637533669319,
+              0.12931085931042127,
+              0.12061609855232927,
+              0.11111951900212909,
+              0.09977386470561171,
+              0.08720751257528328,
+              0.07447778474235024,
+              0.061436937179567545,
+              0.04792917534137843
+            ]
+          },
+          "actualWindOldNew": [
+            0,
+            0
+          ],
+          "root": "root/04"
+        }
+      ],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.0,
+        "root/04": 0.0
+      },
+      "actualEarlierRootShapeChanged": true,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "88067c4e979206133048fa28ed8de319fcddb6e6951b9014560b32237458e8aa",
+      "frame": 132
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [
+        {
+          "actualNewRestUnexpected": 0,
+          "actualNewWindUnexpected": 0,
+          "actualRestOldNew": [
+            0,
+            0
+          ],
+          "actualTrueGradeAfter": {
+            "actualLocalAboveGradeVertices": 144,
+            "actualLocalBelowGradeVertices": 116,
+            "actualLocalGradeMaximumM": 0.12849224092886158,
+            "actualLocalGradeMinimumM": -0.08432137435533049,
+            "actualOriginalTerminalMaximumGradeM": -0.09652876253786642,
+            "actualRootRingTopGradeProfileM": [
+              0.12849224092886158,
+              0.12540089156390657,
+              0.12363709382996887,
+              0.1197339016800435,
+              0.11164655695258922,
+              0.10104163419062712,
+              0.08908665121305373,
+              0.07546841628927273,
+              0.060287494641691156
+            ]
+          },
+          "actualTrueGradeBefore": {
+            "actualLocalAboveGradeVertices": 140,
+            "actualLocalBelowGradeVertices": 120,
+            "actualLocalGradeMaximumM": 0.1291401967033369,
+            "actualLocalGradeMinimumM": -0.08762736341002089,
+            "actualOriginalTerminalMaximumGradeM": -0.09652876253786642,
+            "actualRootRingTopGradeProfileM": [
+              0.1291401967033369,
+              0.1260975847456164,
+              0.12431703608363494,
+              0.12033095846125363,
+              0.11209857015691739,
+              0.1013495972912394,
+              0.0892690124660509,
+              0.0755244593993841,
+              0.060287494641691156
+            ]
+          },
+          "actualWindOldNew": [
+            0,
+            0
+          ],
+          "root": "root/01"
+        },
+        {
+          "actualNewRestUnexpected": 0,
+          "actualNewWindUnexpected": 0,
+          "actualRestOldNew": [
+            0,
+            0
+          ],
+          "actualTrueGradeAfter": {
+            "actualLocalAboveGradeVertices": 126,
+            "actualLocalBelowGradeVertices": 134,
+            "actualLocalGradeMaximumM": 0.12360213649945202,
+            "actualLocalGradeMinimumM": -0.10118226622335948,
+            "actualOriginalTerminalMaximumGradeM": -0.06861470376705414,
+            "actualRootRingTopGradeProfileM": [
+              0.12360213649945202,
+              0.10710120147890687,
+              0.08740123620012646,
+              0.0709720644385303,
+              0.06044947980413832,
+              0.05259017419154171,
+              0.044886507903591194,
+              0.03635360399122965,
+              0.02784590013084924
+            ]
+          },
+          "actualTrueGradeBefore": {
+            "actualLocalAboveGradeVertices": 126,
+            "actualLocalBelowGradeVertices": 134,
+            "actualLocalGradeMaximumM": 0.12442919089086557,
+            "actualLocalGradeMinimumM": -0.10152347586523858,
+            "actualOriginalTerminalMaximumGradeM": -0.06861470376705414,
+            "actualRootRingTopGradeProfileM": [
+              0.12442919089086557,
+              0.1078280286202181,
+              0.08782349262919917,
+              0.07134723029161207,
+              0.06065931119944828,
+              0.052645621493166275,
+              0.04490074134976958,
+              0.036358815350564185,
+              0.02784590013084924
+            ]
+          },
+          "actualWindOldNew": [
+            0,
+            0
+          ],
+          "root": "root/03"
+        },
+        {
+          "actualNewRestUnexpected": 0,
+          "actualNewWindUnexpected": 0,
+          "actualRestOldNew": [
+            0,
+            0
+          ],
+          "actualTrueGradeAfter": {
+            "actualLocalAboveGradeVertices": 136,
+            "actualLocalBelowGradeVertices": 124,
+            "actualLocalGradeMaximumM": 0.1434651737744042,
+            "actualLocalGradeMinimumM": -0.09551378358463357,
+            "actualOriginalTerminalMaximumGradeM": -0.11239229578883182,
+            "actualRootRingTopGradeProfileM": [
+              0.1434651737744042,
+              0.1354120848083242,
+              0.12703032068960612,
+              0.11783491626370479,
+              0.10669604817887798,
+              0.09432447052834357,
+              0.08170943009046318,
+              0.06872998266165024,
+              0.055274408362758785
+            ]
+          },
+          "actualTrueGradeBefore": {
+            "actualLocalAboveGradeVertices": 136,
+            "actualLocalBelowGradeVertices": 124,
+            "actualLocalGradeMaximumM": 0.14430829605233958,
+            "actualLocalGradeMinimumM": -0.09605736335691746,
+            "actualOriginalTerminalMaximumGradeM": -0.11239229578883182,
+            "actualRootRingTopGradeProfileM": [
+              0.14430829605233958,
+              0.13618109028659084,
+              0.12766531126322098,
+              0.11824462495369116,
+              0.10711711542281074,
+              0.09453857918938052,
+              0.08171318074509737,
+              0.06873384954602171,
+              0.055274408362758785
+            ]
+          },
+          "actualWindOldNew": [
+            0,
+            0
+          ],
+          "root": "root/04"
+        }
+      ],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 0.32791618810251744,
+        "root/04": 0.32781309560233224
+      },
+      "actualEarlierRootShapeChanged": true,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "30edb96cff6e7dd3ec31eb9bad715ed95bd1dd4bd5d1cfb5a901aaeb29e5d1fe",
+      "frame": 138
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 1.0,
+        "root/04": 1.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "1cd63d249395ee5c6c08058fef0362ed6ae910e0f4ef742b4b427566cc7f82b4",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "1cd63d249395ee5c6c08058fef0362ed6ae910e0f4ef742b4b427566cc7f82b4",
+      "frame": 148
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 1.0,
+        "root/04": 1.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "453d8e158eecaa164ad0d7268752f2a9caa3a72eecc45cd391c7df33eff4947c",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "453d8e158eecaa164ad0d7268752f2a9caa3a72eecc45cd391c7df33eff4947c",
+      "frame": 161
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 1.0,
+        "root/04": 1.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "a706f1dfcc569f32dd6878ecdc255ea0d1b12aa0c2af9c66fb98b5591215275c",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "a706f1dfcc569f32dd6878ecdc255ea0d1b12aa0c2af9c66fb98b5591215275c",
+      "frame": 169
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 1.0,
+        "root/04": 1.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "a69321f05ddc6ebd99421e133ec7a13cd04e548531bf7a49a352fb5ca742c9f6",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "a69321f05ddc6ebd99421e133ec7a13cd04e548531bf7a49a352fb5ca742c9f6",
+      "frame": 193
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 1.0,
+        "root/04": 1.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "bc0a0395c53b224e09379f5974b7f86e8c787b956f1640445c92c80f3f84de4f",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "bc0a0395c53b224e09379f5974b7f86e8c787b956f1640445c92c80f3f84de4f",
+      "frame": 226
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 1.0,
+        "root/04": 1.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "99d4200d452ec0b1a5566c14ce44d161f48a843e82292d4639e11094c70f4f77",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "99d4200d452ec0b1a5566c14ce44d161f48a843e82292d4639e11094c70f4f77",
+      "frame": 254
+    },
+    {
+      "actualChangedSourceKeyPhysicalChecks": [],
+      "actualContactCorrectionRealRootRadiusWeights": {
+        "root/03": 1.0,
+        "root/04": 1.0
+      },
+      "actualEarlierRootShapeChanged": false,
+      "actualExistingRoot01SourceGeometryUnchanged": true,
+      "actualNewAdjustedSourceWoodSHA256": "c4845e79d6b52723f16cc73efc8a2d06e22eb69e2e29bb6716ca329ef1b4fb35",
+      "actualOtherOriginalSourceGeometryExact": true,
+      "actualPriorCandidateSourceWoodSHA256": "c4845e79d6b52723f16cc73efc8a2d06e22eb69e2e29bb6716ca329ef1b4fb35",
+      "frame": 282
+    }
+  ],
+  "actualOriginalC29NativeRawSHA256": "204532b3be4069be6f7569d42686c31b4733b4867b58c7ef5ba271ac1a2a9cac",
+  "actualPhysicalRootRadiusDelayRanges": {
+    "root/03": [
+      0.6082479749727217,
+      0.6949650114433418
+    ],
+    "root/04": [
+      0.6067639977371191,
+      0.692611704513253
+    ]
+  },
+  "actualPriorAll23KeySourceProofSHA256": "dab83de556b813c7a66a26c79bb639e035206c7eef1869005f1c1d38673a7442",
+  "kind": "Actual source root03/04 causal material age gate adjustment, two measured original source radius ranges, old root01 and exact originally successful mature geometry retained. All original key source hashes and impacted continuous samples; complete full source interval proof pending",
+  "nativeStarted": false
+}

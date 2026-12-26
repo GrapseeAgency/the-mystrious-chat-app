@@ -1,0 +1,67 @@
+{
+  "exact_dependency_count": 134,
+  "files": {
+    "actual_live_petiole_shortest_flight_handoff_source_proof.py": {
+      "bytes": 2835,
+      "sha256": "1eab05b6c8f312f1e3a882a973705d2febb4e5a852a208d43376bf99cfa61ffb"
+    },
+    "actual_r7_corrected_live_petiole_source_disjoint_rebind.py": {
+      "bytes": 6149,
+      "sha256": "264ed54ae294b3f49284833b138b4c8408ae229196d11b123c21397ed1808841"
+    },
+    "ginkgo-Actual-R7-Live-Petiole-Current-Root-Disjoint-Source-Rebind.json": {
+      "bytes": 33145,
+      "sha256": "df1d3ddc72335dad1258a6cb918b512518c6a15f69dd465f65ef162cd17eaefb"
+    },
+    "ginkgo-Actual-R7-Live-Petiole-Exact-Flight-Handoff-Source-Proof.json": {
+      "bytes": 1330,
+      "sha256": "ccc99eb56af02e5ee7b8c5ce63e780c1798d5a7cd03ddc881e70f9f7ab3ab057"
+    },
+    "live_seated_petiole_handoff.py": {
+      "bytes": 6954,
+      "sha256": "71da2fb71dd08d8771a175eadb973c9fc2837694c9ecff020bc2414dabb01e74"
+    },
+    "native_petiole_sample_witness.py": {
+      "bytes": 5126,
+      "sha256": "c1e22ed1323506c42979fa43a497714b6a3eed12978b80a8682a04e89dfeaf04"
+    },
+    "native_r7_live_petiole_handoff_author_reopen.py": {
+      "bytes": 13473,
+      "sha256": "bb259d83790e89ecc3430317cf0fe04dac8ac28159411702ec14b50baafb88fe"
+    },
+    "r7_live_petiole_native_guard.py": {
+      "bytes": 14296,
+      "sha256": "d5ce1c7079dfdcc08820d351b758fbae1bd662175c19fe9d9d0b5b9f3a2ad316"
+    },
+    "root-run-r7-live-petiole-handoff-author-local.sh": {
+      "bytes": 744,
+      "sha256": "fdd210bba7ba8e8df6b38f73ba10aa92a5eef2f5a1503ae9fe424570a22430e8"
+    },
+    "seal_live_petiole_native_source.py": {
+      "bytes": 4007,
+      "sha256": "c7c1cf97b13763ab49a88ff53e0c810c9d3ceaf2c531390ea1edf7a4873a5acf"
+    },
+    "source-manifest.json": {
+      "bytes": 36680,
+      "sha256": "b7aba23c6ed3096de0018082bee036a812c54c24f7724afc0aee8bc963513c14"
+    },
+    "sweetgum-Actual-R7-Live-Petiole-Current-Root-Disjoint-Source-Rebind.json": {
+      "bytes": 33183,
+      "sha256": "15623ff2be9c5fa585a41e8e9c8f0b880b1df6e51bcc6de3740f324fbbc31f4d"
+    },
+    "sweetgum-Actual-R7-Live-Petiole-Exact-Flight-Handoff-Source-Proof.json": {
+      "bytes": 2967,
+      "sha256": "4383b75f248dda9d0b2c7df904a6946a876ab444c69411f71eebea5a2eb65bd4"
+    }
+  },
+  "original_published_readable_accepted_paired_petiole_sources": {
+    "bytes": 12484,
+    "sha256": "1cf7672c5bc3b98a6ed9b9a8f2bde6ae736eedbaf9113fab46e795a4a9ef05d3"
+  },
+  "schema": "anuxeve.rare-tree.r7-live-supported-petiole-and-flight-closure.v1",
+  "scope": "Exact actual current R7 unchanged root/wood line, original prior source-supported real leaf pose; additive same native leaf fields and original flying rotation endpoint. Separate from R8L; not actual native output or art acceptance. Earlier source dependencies exact and retained. Root-only one native bounded author/independent stock.",
+  "source_manifest": {
+    "bytes": 36680,
+    "sha256": "b7aba23c6ed3096de0018082bee036a812c54c24f7724afc0aee8bc963513c14"
+  }
+}

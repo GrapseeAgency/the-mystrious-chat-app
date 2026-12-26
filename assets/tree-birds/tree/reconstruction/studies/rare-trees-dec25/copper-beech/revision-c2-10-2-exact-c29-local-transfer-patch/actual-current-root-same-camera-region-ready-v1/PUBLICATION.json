@@ -1,0 +1,29 @@
+{
+  "bytes": 13347,
+  "fileCount": 5,
+  "files": {
+    "README.md": {
+      "bytes": 1353,
+      "sha256": "ff06efb2eb5b8267f66e7875373c134e207c31cea158999989d89fe8a87bae72"
+    },
+    "ROOT-SAME-CAMERA-REGION-EXECUTION-PINS.json": {
+      "bytes": 360,
+      "sha256": "034ee3f80b810131bb3bd8a064ec10c80551a45307d917cb093a879caef4d84d"
+    },
+    "ROOT-SAME-CAMERA-REGION-POLICY.json": {
+      "bytes": 1798,
+      "sha256": "e889e093391fab25a665f63815b76d9f95eed673e1345c3fcb22a3e9be65fcf9"
+    },
+    "probe_same_camera_root_region.py": {
+      "bytes": 6140,
+      "sha256": "181d3142c2381f8d863a15d37bc20a0f9c4a8405f674bac64ac52fdad9699e2a"
+    },
+    "run_same_camera_root_region.py": {
+      "bytes": 3696,
+      "sha256": "c72d776a76d9766050024236ec44ed9e6bd91a45921e87b7df48de63509cf3c8"
+    }
+  },
+  "kind": "Distinct current native same-camera region optical proposal; source only, no native launch",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-10-2-exact-c29-local-transfer-patch/actual-current-root-same-camera-region-ready-v1/"
+}

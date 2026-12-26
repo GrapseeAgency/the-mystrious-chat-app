@@ -1,0 +1,406 @@
+{
+  "actualAllNewUnintendedSourceContactSamples": 0,
+  "actualCandidateIntervalProofs": [
+    {
+      "actualCheckpointReceiptSHA256": "0ebd9c1d983d93a8c4fda53318bd713246c33d5745386a6b9ba02cebd7693a59",
+      "actualConservativeSourceTrianglePairCount": 11349,
+      "actualCurrentRestTriangleContactSamples": 525,
+      "actualCurrentTriangleContactSamples": 525,
+      "actualNativeSourceHalfFrameSamples": 21,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 525,
+      "actualPriorTriangleContactSamples": 525,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.05684906120019355,
+          0.09803895591728093
+        ],
+        "root/03": [
+          -0.07684058338411924,
+          0.09351058596837335
+        ],
+        "root/04": [
+          -0.06409857206089242,
+          0.1081951547827447
+        ]
+      },
+      "interval": [
+        96,
+        106
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "fc02a689fe2451c92bf9e40d356dae52ef34fc03b938bf6c85eb9a2f4bc43a1d",
+      "actualConservativeSourceTrianglePairCount": 5152,
+      "actualCurrentRestTriangleContactSamples": 275,
+      "actualCurrentTriangleContactSamples": 275,
+      "actualNativeSourceHalfFrameSamples": 11,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 275,
+      "actualPriorTriangleContactSamples": 275,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.06160157791753936,
+          0.10275477538658756
+        ],
+        "root/03": [
+          -0.0809277210447342,
+          0.09819532965245734
+        ],
+        "root/04": [
+          -0.0688958592609504,
+          0.11389254742009987
+        ]
+      },
+      "interval": [
+        106,
+        111
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "4ad1c5a13f8f2b92e3284bd9a09768634a2a7783c72a8e871addc2226d2d0ca4",
+      "actualConservativeSourceTrianglePairCount": 5892,
+      "actualCurrentRestTriangleContactSamples": 269,
+      "actualCurrentTriangleContactSamples": 269,
+      "actualNativeSourceHalfFrameSamples": 13,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 269,
+      "actualPriorTriangleContactSamples": 269,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.06691195763485709,
+          0.10862716931071824
+        ],
+        "root/03": [
+          -0.08574415128823293,
+          0.10385718828597205
+        ],
+        "root/04": [
+          -0.07466546204213188,
+          0.1207178715024309
+        ]
+      },
+      "interval": [
+        111,
+        117
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "225423c0a60287f6b03aec5b4d20feab11092cb0f38cbbe2119224de0430815e",
+      "actualConservativeSourceTrianglePairCount": 11340,
+      "actualCurrentRestTriangleContactSamples": 381,
+      "actualCurrentTriangleContactSamples": 381,
+      "actualNativeSourceHalfFrameSamples": 25,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 381,
+      "actualPriorTriangleContactSamples": 381,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.07675868806043694,
+          0.12013463626348582
+        ],
+        "root/03": [
+          -0.09501146713960203,
+          0.11555383788868845
+        ],
+        "root/04": [
+          -0.08709584389009688,
+          0.13427848315212162
+        ]
+      },
+      "interval": [
+        117,
+        129
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "eb481008b39afd2fc6c013a3e73a393caa3799fd24248e90ff4546095f97a389",
+      "actualConservativeSourceTrianglePairCount": 3276,
+      "actualCurrentRestTriangleContactSamples": 34,
+      "actualCurrentTriangleContactSamples": 34,
+      "actualNativeSourceHalfFrameSamples": 7,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 34,
+      "actualPriorTriangleContactSamples": 34,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.07929398402034075,
+          0.1229493575118006
+        ],
+        "root/03": [
+          -0.0972398066727329,
+          0.11850887099392629
+        ],
+        "root/04": [
+          -0.09012406426383832,
+          0.137637533669319
+        ]
+      },
+      "interval": [
+        129,
+        132
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "e6f88fb11d6a41df7ec1f106049f081a26dc6d057c790238463d76772dd3eb7d",
+      "actualConservativeSourceTrianglePairCount": 5947,
+      "actualCurrentRestTriangleContactSamples": 0,
+      "actualCurrentTriangleContactSamples": 0,
+      "actualNativeSourceHalfFrameSamples": 13,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 0,
+      "actualPriorTriangleContactSamples": 0,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.08432137435533049,
+          0.12849224092886158
+        ],
+        "root/03": [
+          -0.10118226580539151,
+          0.12360213649945202
+        ],
+        "root/04": [
+          -0.09551378358463357,
+          0.1434651737744042
+        ]
+      },
+      "interval": [
+        132,
+        138
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "e0776716d07cddb08a4df9fccb2baff4581c70285e02ff0bb3cd08bbb7c78f04",
+      "actualConservativeSourceTrianglePairCount": 11692,
+      "actualCurrentRestTriangleContactSamples": 0,
+      "actualCurrentTriangleContactSamples": 0,
+      "actualNativeSourceHalfFrameSamples": 21,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 0,
+      "actualPriorTriangleContactSamples": 0,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.09255060666428122,
+          0.13740235953144686
+        ],
+        "root/03": [
+          -0.10625785583004398,
+          0.1332821868511932
+        ],
+        "root/04": [
+          -0.1048644801633764,
+          0.15086018708047222
+        ]
+      },
+      "interval": [
+        138,
+        148
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "9989920ba66f30dc28fdf8c85461e4b06dcd56b76e24c261a76db9c985641fe1",
+      "actualConservativeSourceTrianglePairCount": 20440,
+      "actualCurrentRestTriangleContactSamples": 0,
+      "actualCurrentTriangleContactSamples": 0,
+      "actualNativeSourceHalfFrameSamples": 27,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 0,
+      "actualPriorTriangleContactSamples": 0,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.10261408610416249,
+          0.14795609902910667
+        ],
+        "root/03": [
+          -0.11458742813941503,
+          0.14593088191877024
+        ],
+        "root/04": [
+          -0.11589383093342093,
+          0.16478904912865627
+        ]
+      },
+      "interval": [
+        148,
+        161
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "8a8447138d0d23f76afeb32458306d230bbb0966deee94aadc5750ff953f89ec",
+      "actualConservativeSourceTrianglePairCount": 16294,
+      "actualCurrentRestTriangleContactSamples": 0,
+      "actualCurrentTriangleContactSamples": 0,
+      "actualNativeSourceHalfFrameSamples": 17,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 0,
+      "actualPriorTriangleContactSamples": 0,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.10847923200069753,
+          0.15373139407376724
+        ],
+        "root/03": [
+          -0.11934031808094137,
+          0.15346078520982961
+        ],
+        "root/04": [
+          -0.12207652662490925,
+          0.17324579172505442
+        ]
+      },
+      "interval": [
+        161,
+        169
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "43d43038cd89629debb4c55761f4b2d20de67885a382b7340db7ab6744b53507",
+      "actualConservativeSourceTrianglePairCount": 49315,
+      "actualCurrentRestTriangleContactSamples": 0,
+      "actualCurrentTriangleContactSamples": 0,
+      "actualNativeSourceHalfFrameSamples": 49,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 0,
+      "actualPriorTriangleContactSamples": 0,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.12391940326398898,
+          0.16855043038164383
+        ],
+        "root/03": [
+          -0.1325188975773135,
+          0.1734425830031056
+        ],
+        "root/04": [
+          -0.13876325875862813,
+          0.19578435099398023
+        ]
+      },
+      "interval": [
+        169,
+        193
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "ab5c22e4b3e0325b027c38de87c5edffd6f2ee9bc9002f204a5ff505875bc341",
+      "actualConservativeSourceTrianglePairCount": 64854,
+      "actualCurrentRestTriangleContactSamples": 29,
+      "actualCurrentTriangleContactSamples": 29,
+      "actualNativeSourceHalfFrameSamples": 67,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 47,
+      "actualPriorTriangleContactSamples": 47,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.1373430989127421,
+          0.18161907613392922
+        ],
+        "root/03": [
+          -0.14326023389637055,
+          0.19183210201985598
+        ],
+        "root/04": [
+          -0.15316420996608207,
+          0.2162601734735998
+        ]
+      },
+      "interval": [
+        193,
+        226
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "281faa960f21a9146f4f25ccccefb27ca4ee5a85a7585beb1883551a0d9fa324",
+      "actualConservativeSourceTrianglePairCount": 45902,
+      "actualCurrentRestTriangleContactSamples": 113,
+      "actualCurrentTriangleContactSamples": 113,
+      "actualNativeSourceHalfFrameSamples": 57,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 227,
+      "actualPriorTriangleContactSamples": 227,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.13978656238382398,
+          0.18365624300797576
+        ],
+        "root/03": [
+          -0.14352802417933141,
+          0.1962588876999599
+        ],
+        "root/04": [
+          -0.15465716208572755,
+          0.2213188547111442
+        ]
+      },
+      "interval": [
+        226,
+        254
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "6d14f3248ba14d618dc701f69586ba6ca323b01c43ac5c05e3b3ccb7a284df98",
+      "actualConservativeSourceTrianglePairCount": 30490,
+      "actualCurrentRestTriangleContactSamples": 360,
+      "actualCurrentTriangleContactSamples": 360,
+      "actualNativeSourceHalfFrameSamples": 57,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 474,
+      "actualPriorTriangleContactSamples": 474,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.13978918283198438,
+          0.18365624300797576
+        ],
+        "root/03": [
+          -0.14352802417933141,
+          0.19695578766924982
+        ],
+        "root/04": [
+          -0.15465716208572755,
+          0.22211803973672817
+        ]
+      },
+      "interval": [
+        254,
+        282
+      ]
+    },
+    {
+      "actualCheckpointReceiptSHA256": "5fa8058bc35e3ed903c4bf06104049e446c2a26db60f7074a6860ce9dfdcfa5d",
+      "actualConservativeSourceTrianglePairCount": 18864,
+      "actualCurrentRestTriangleContactSamples": 5467,
+      "actualCurrentTriangleContactSamples": 5467,
+      "actualNativeSourceHalfFrameSamples": 781,
+      "actualNewUnintendedSourceTriangleContacts": [],
+      "actualPriorRestTriangleContactSamples": 7029,
+      "actualPriorTriangleContactSamples": 7029,
+      "actualSourceRootTrueGradeExtremaM": {
+        "root/01": [
+          -0.13978918283198438,
+          0.18337961572806635
+        ],
+        "root/03": [
+          -0.14248145706041118,
+          0.19696649791085197
+        ],
+        "root/04": [
+          -0.15395339965485166,
+          0.22213256055759073
+        ]
+      },
+      "interval": [
+        282,
+        672
+      ]
+    }
+  ],
+  "actualLocalExactSparseRootSourceFixtureSHA256": "db2a3f62ca76164662ba2e41cb4cf2435053a647ae3be6252960c797ca99ac6f",
+  "actualNativeActualTriangleEvalStillRequired": true,
+  "actualNativeOriginalRawSHA256": "204532b3be4069be6f7569d42686c31b4733b4867b58c7ef5ba271ac1a2a9cac",
+  "actualOriginalAllOutsideLocalSourceVertexKeysExact": true,
+  "actualPriorAll23KeySourceProofSHA256": "dab83de556b813c7a66a26c79bb639e035206c7eef1869005f1c1d38673a7442",
+  "actualSameStockNativeWindSourceControlAllKeysExact": true,
+  "actualTargetedEarlyRadiusDelayProofSHA256": "7a048731d4e207d7b9c5a2132ecd504439b6a78185ec390e1814accd108eed87",
+  "kind": "Native-derived actual source root aperture deformation, conservative swept old/new native relative-key and actual source wind candidate pairs, true prior soil; no native or optical",
+  "nativeStarted": false
+}

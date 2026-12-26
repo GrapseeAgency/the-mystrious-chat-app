@@ -1,0 +1,6 @@
+{
+  "actualOptimizedPureSourceSHA256": "c3c2480a897a3d5f79d4d9beac843d65b72da4e2b0ccf5211b2b98fadd592aa5",
+  "actualPriorPureSourceSHA256": "351bc72062bdddaf30a1fa0dfdb1c8ec47f2361a4994a124af741a1da9533f75",
+  "kind": "Distinct pure source proof implementation optimized to read exact actual stored source control mesh from original native C2.9 SDNA instead of regenerating all original root states. Same exact 114 vertex control Float32 hashes as previous native stock and same physics/collision/grade gates. Previous pure setup voluntarily stopped before any result; no native process touched.",
+  "nativeStarted": false
+}

@@ -1,0 +1,55 @@
+{
+  "actualCropNativePixelDimensions": [
+    272,
+    240
+  ],
+  "actualCropOriginalPixelBoundsBottomOrigin": [
+    32,
+    304,
+    200,
+    440
+  ],
+  "actualCropPixels": 65280,
+  "actualCurrentC2102NativeCompactSHA256": "b305bafb1d6052acca3a32419475aa42fe94a4e44a7185377c10f7b752feb020",
+  "actualCurrentIndependentNativeStockSHA256": "25742cfb6192134716fa708be34856aa12cdf16d93313878f533c18a76a87e4b",
+  "actualCurrentNativeSourceManifestSHA256": "9088ede9235e960a7db3213023223ea2ccdc4fcadc360c85cd712b4b60384618",
+  "actualExactCropContainsOriginalFullRootPlateSourceWitness": true,
+  "actualExactOriginalRootCameraSourceExpectationSHA256": "5096d5fce6cb99441269d18db431e93bb185570ac4b1b9c5e6fc1ec2da0c7041",
+  "actualFrame": 282,
+  "actualFullOriginalRasterDimensions": [
+    360,
+    640
+  ],
+  "actualFullRasterPixels": 230400,
+  "actualNoGeometryOrMaterialOrCameraChangesOrImageResizing": true,
+  "actualNormalizedBorder": [
+    0.08888888888888889,
+    0.8444444444444444,
+    0.3125,
+    0.6875
+  ],
+  "actualOOMRetryProhibited": true,
+  "actualOpticalSourceCropNotEquivalentFullRender": true,
+  "actualOriginalCameraName": "C2 root plate close",
+  "actualOriginalNativeRootCameraAimM": [
+    0.0,
+    0.0,
+    0.30784
+  ],
+  "actualOriginalNativeRootCameraEyeM": [
+    5.79594263818149,
+    -8.251850535716018,
+    6.987909481293921
+  ],
+  "actualOriginalNativeRootCameraLensMM": 39.0,
+  "actualPixelWorkFraction": 0.2833333333333333,
+  "actualSourceRootPlateVisibleNDCMinMax": [
+    0.11369965653913428,
+    0.8038343903050873,
+    0.361602348844946,
+    0.653743766818812
+  ],
+  "actualUnchangedCPUOIDNSamples": 16,
+  "kind": "Distinct same original camera native root/ground crop at unchanged source pixel density and OIDN quality, no full optical retry",
+  "nativeStarted": false
+}

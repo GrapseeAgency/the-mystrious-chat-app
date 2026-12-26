@@ -1,0 +1,62 @@
+{
+  "actualContinuousSourceCandidateNotAcceptedYet": true,
+  "bytes": 393811,
+  "fileCount": 13,
+  "files": {
+    "ACTUAL-C29-MAPPED-PRIMARY-ROOT-APERTURE-GATED-ALL23-KEYS-V1-1.json": {
+      "bytes": 192755,
+      "sha256": "dab83de556b813c7a66a26c79bb639e035206c7eef1869005f1c1d38673a7442"
+    },
+    "ACTUAL-C29-NATIVE-PRIMARY-ROOT-APERTURE-MAPPED-MATURE-PILOT-V1.json": {
+      "bytes": 122835,
+      "sha256": "1c986e80c3d5203b875d50f741048ad2363e54c9ae3a1514fe5a6601d12d1f1b"
+    },
+    "ACTUAL-C29-ROOT-AGE-KEY-PURE-SETUP-COORDINATION-RECEIPT.json": {
+      "bytes": 438,
+      "sha256": "c9fd62bdc7997df30281c6b6a65130a4e0c1fc90f7077e2b9011a4aaf349b1e1"
+    },
+    "ACTUAL-C29-ROOT-SOURCE-WIND-CONTROL-READBACK-OPTIMIZATION.json": {
+      "bytes": 625,
+      "sha256": "6a4928e47ae606fc195a2aa8125623f7278726d1296839ccd4bb88d22c2ec169"
+    },
+    "audit_actual_c29_primary_root_mapped_age_keys_v1.py": {
+      "bytes": 10358,
+      "sha256": "351bc72062bdddaf30a1fa0dfdb1c8ec47f2361a4994a124af741a1da9533f75"
+    },
+    "audit_actual_c29_primary_root_mapped_age_keys_v1_1.py": {
+      "bytes": 10636,
+      "sha256": "c3c2480a897a3d5f79d4d9beac843d65b72da4e2b0ccf5211b2b98fadd592aa5"
+    },
+    "audit_actual_c29_primary_root_mapped_continuous_v1.py": {
+      "bytes": 11305,
+      "sha256": "938a50257ce3f396a47d64b147d4484bf4f2af117a1e919be1a5923a13ffb956"
+    },
+    "audit_actual_c29_primary_root_mapped_continuous_v1_1.py": {
+      "bytes": 11585,
+      "sha256": "53103de0a96d50f8bc6b1fe764b137f213f7bb4c00aa890a57ad06783c151ddb"
+    },
+    "audit_actual_c29_primary_root_mapped_continuous_v1_2.py": {
+      "bytes": 12078,
+      "sha256": "4b62554fc0fdb618a629e6fd087e56c12159af04e3a2c4ddc9d1bd70cbf49bb8"
+    },
+    "audit_actual_c29_primary_root_mapped_mature_v1.py": {
+      "bytes": 5466,
+      "sha256": "f05757bc399669b58d077f2bf6f3926a613b94d41590dea9feebfcbf360a4f1f"
+    },
+    "root_collar_fairing.py": {
+      "bytes": 7917,
+      "sha256": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4"
+    },
+    "root_loft.py": {
+      "bytes": 4682,
+      "sha256": "85c67f0ed05ef4d16ccb63980bdfbc359161652cf1be50aadb5d20f6baa4ac7d"
+    },
+    "root_mapped_loft.py": {
+      "bytes": 3131,
+      "sha256": "a85b6ff4554eb6832d850d47560fdff15e77c77be31147e56d262a22111e92a4"
+    }
+  },
+  "kind": "Native-derived actual Copper source anatomy prior mature and all original 23 source key witnesses; continuous source and native actual optical still separate",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-9-persistent-spray-wood-node-leaves/actual-native-primary-root-aperture-study-v1/"
+}

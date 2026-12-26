@@ -1,0 +1,4637 @@
+{
+  "actualAllCombinedOriginalSourceKeyRestAndWindLocalNewContactsClear": true,
+  "actualBetweenKeyAndMatureContinuousNativeSourceGateStillPending": true,
+  "actualC29IndependentNativeStockSHA256": "560229e51ff90b3cdf544a1d9501a94a82b1ea0844501233351c8dbec60dac7c",
+  "actualC29NativeRawSHA256": "204532b3be4069be6f7569d42686c31b4733b4867b58c7ef5ba271ac1a2a9cac",
+  "actualCombined23KeyWitnesses": [
+    {
+      "actualChangedLocalVertexCount": 0,
+      "actualCombinedCandidateSourceSHA256": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+      "actualIndividualRootChecks": [],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221272,
+      "actualOriginalWoodSourceSHA256": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+      "frame": 1
+    },
+    {
+      "actualChangedLocalVertexCount": 0,
+      "actualCombinedCandidateSourceSHA256": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+      "actualIndividualRootChecks": [],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221272,
+      "actualOriginalWoodSourceSHA256": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+      "frame": 9
+    },
+    {
+      "actualChangedLocalVertexCount": 0,
+      "actualCombinedCandidateSourceSHA256": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+      "actualIndividualRootChecks": [],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221272,
+      "actualOriginalWoodSourceSHA256": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+      "frame": 18
+    },
+    {
+      "actualChangedLocalVertexCount": 0,
+      "actualCombinedCandidateSourceSHA256": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+      "actualIndividualRootChecks": [],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221272,
+      "actualOriginalWoodSourceSHA256": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+      "frame": 28
+    },
+    {
+      "actualChangedLocalVertexCount": 0,
+      "actualCombinedCandidateSourceSHA256": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+      "actualIndividualRootChecks": [],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221272,
+      "actualOriginalWoodSourceSHA256": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+      "frame": 38
+    },
+    {
+      "actualChangedLocalVertexCount": 0,
+      "actualCombinedCandidateSourceSHA256": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+      "actualIndividualRootChecks": [],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221272,
+      "actualOriginalWoodSourceSHA256": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+      "frame": 48
+    },
+    {
+      "actualChangedLocalVertexCount": 0,
+      "actualCombinedCandidateSourceSHA256": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+      "actualIndividualRootChecks": [],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221272,
+      "actualOriginalWoodSourceSHA256": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+      "frame": 58
+    },
+    {
+      "actualChangedLocalVertexCount": 0,
+      "actualCombinedCandidateSourceSHA256": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+      "actualIndividualRootChecks": [],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221272,
+      "actualOriginalWoodSourceSHA256": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+      "frame": 70
+    },
+    {
+      "actualChangedLocalVertexCount": 0,
+      "actualCombinedCandidateSourceSHA256": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+      "actualIndividualRootChecks": [],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221272,
+      "actualOriginalWoodSourceSHA256": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+      "frame": 82
+    },
+    {
+      "actualChangedLocalVertexCount": 0,
+      "actualCombinedCandidateSourceSHA256": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+      "actualIndividualRootChecks": [],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221272,
+      "actualOriginalWoodSourceSHA256": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+      "frame": 96
+    },
+    {
+      "actualChangedLocalVertexCount": 236,
+      "actualCombinedCandidateSourceSHA256": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 146,
+            "actualLocalBelowGradeVertices": 114,
+            "actualLocalGradeMaximumM": 0.09803895591728093,
+            "actualLocalGradeMinimumM": -0.05684905747490325,
+            "actualOriginalTerminalMaximumGradeM": -0.05743128293972155,
+            "actualRootRingTopGradeProfileM": [
+              0.09803895591728093,
+              0.09395208841026947,
+              0.09099762921338775,
+              0.08602171197783141,
+              0.07705268822492863,
+              0.06575833103137341,
+              0.05326756253044386,
+              0.03924426592832831,
+              0.02378695755085493
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 146,
+            "actualLocalBelowGradeVertices": 114,
+            "actualLocalGradeMaximumM": 0.09803895620557675,
+            "actualLocalGradeMinimumM": -0.05685325269549795,
+            "actualOriginalTerminalMaximumGradeM": -0.05743128293972155,
+            "actualRootRingTopGradeProfileM": [
+              0.09803895620557675,
+              0.0939520887226231,
+              0.09099763686051462,
+              0.0860217119493113,
+              0.0770526882847739,
+              0.06575860211110546,
+              0.05326770660702278,
+              0.03924430292059657,
+              0.02378695755085493
+            ]
+          },
+          "actualRootAxis": "root/01"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221036,
+      "actualOriginalWoodSourceSHA256": "628166f2f41a58d4864a9c8714557736e85964099a89c50d01f91f22d67d54a4",
+      "frame": 106
+    },
+    {
+      "actualChangedLocalVertexCount": 236,
+      "actualCombinedCandidateSourceSHA256": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 145,
+            "actualLocalBelowGradeVertices": 115,
+            "actualLocalGradeMaximumM": 0.10275477538658756,
+            "actualLocalGradeMinimumM": -0.06160158536811996,
+            "actualOriginalTerminalMaximumGradeM": -0.06267642299917366,
+            "actualRootRingTopGradeProfileM": [
+              0.10275477538658756,
+              0.09888037238976649,
+              0.09617857214445169,
+              0.0913685860919333,
+              0.08259668129584838,
+              0.07148284935688991,
+              0.05905864878409339,
+              0.04507057389397699,
+              0.029638780418242125
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 145,
+            "actualLocalBelowGradeVertices": 115,
+            "actualLocalGradeMaximumM": 0.10277106152828361,
+            "actualLocalGradeMinimumM": -0.06175843276493726,
+            "actualOriginalTerminalMaximumGradeM": -0.06267642299917366,
+            "actualRootRingTopGradeProfileM": [
+              0.10277106152828361,
+              0.09888038303724606,
+              0.09617858877010929,
+              0.09136859395780698,
+              0.082609913298132,
+              0.07149275947079141,
+              0.059064038296299,
+              0.045072050761134255,
+              0.029638780418242125
+            ]
+          },
+          "actualRootAxis": "root/01"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221036,
+      "actualOriginalWoodSourceSHA256": "25d74d88be0051931c2ef7680c096e2cda14a04110c18b42d84b43ddf9864e55",
+      "frame": 111
+    },
+    {
+      "actualChangedLocalVertexCount": 236,
+      "actualCombinedCandidateSourceSHA256": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 145,
+            "actualLocalBelowGradeVertices": 115,
+            "actualLocalGradeMaximumM": 0.10862716931071824,
+            "actualLocalGradeMinimumM": -0.06691196508543769,
+            "actualOriginalTerminalMaximumGradeM": -0.06946315403118922,
+            "actualRootRingTopGradeProfileM": [
+              0.10862716931071824,
+              0.1048383668936493,
+              0.10231162099654381,
+              0.09782915755109549,
+              0.08929003697994387,
+              0.07827527154103758,
+              0.06594246462415795,
+              0.052014856155132516,
+              0.03662133932175181
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 145,
+            "actualLocalBelowGradeVertices": 115,
+            "actualLocalGradeMaximumM": 0.10870203705143769,
+            "actualLocalGradeMinimumM": -0.06762414510127879,
+            "actualOriginalTerminalMaximumGradeM": -0.06946315403118922,
+            "actualRootRingTopGradeProfileM": [
+              0.10870203705143769,
+              0.10491631770884913,
+              0.10238579629479529,
+              0.09789472400189517,
+              0.08934617033683091,
+              0.07831812868231922,
+              0.06596655647797975,
+              0.052021662013363515,
+              0.03662133932175181
+            ]
+          },
+          "actualRootAxis": "root/01"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 221036,
+      "actualOriginalWoodSourceSHA256": "cc75cd32d79056bab6076358aa6ee1aeeb420c7064f68aa114bed0f81b4a8e8c",
+      "frame": 117
+    },
+    {
+      "actualChangedLocalVertexCount": 708,
+      "actualCombinedCandidateSourceSHA256": "b053bbef7fcedcac55ea9ebb9aad6a1a30f8c2cd55a14633edddc475dfc09db3",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 143,
+            "actualLocalBelowGradeVertices": 117,
+            "actualLocalGradeMaximumM": 0.12013463624095001,
+            "actualLocalGradeMinimumM": -0.07675868806043694,
+            "actualOriginalTerminalMaximumGradeM": -0.08372076841006916,
+            "actualRootRingTopGradeProfileM": [
+              0.12013463624095001,
+              0.11678216139268298,
+              0.11472824859418188,
+              0.11057757657421481,
+              0.10228612975074401,
+              0.09149690680838143,
+              0.07937722528326957,
+              0.06561399728379548,
+              0.05033066242420488
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 143,
+            "actualLocalBelowGradeVertices": 117,
+            "actualLocalGradeMaximumM": 0.12047400118357829,
+            "actualLocalGradeMinimumM": -0.07919060340813126,
+            "actualOriginalTerminalMaximumGradeM": -0.08372076841006916,
+            "actualRootRingTopGradeProfileM": [
+              0.12047400118357829,
+              0.11714006203486185,
+              0.11507226460851991,
+              0.11087836684595162,
+              0.10252159744380471,
+              0.09167394970062291,
+              0.07948063820413746,
+              0.06564479633054632,
+              0.05033066242420488
+            ]
+          },
+          "actualRootAxis": "root/01"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 122,
+            "actualLocalBelowGradeVertices": 138,
+            "actualLocalGradeMaximumM": 0.11510967899300974,
+            "actualLocalGradeMinimumM": -0.09481108963508635,
+            "actualOriginalTerminalMaximumGradeM": -0.04750243427344123,
+            "actualRootRingTopGradeProfileM": [
+              0.11510967899300974,
+              0.09830621408616914,
+              0.07824273354345193,
+              0.06183149003172694,
+              0.05126671757844917,
+              0.04335556547630685,
+              0.03563863266769019,
+              0.02713153447072106,
+              0.01864865041289656
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 122,
+            "actualLocalBelowGradeVertices": 138,
+            "actualLocalGradeMaximumM": 0.11555383787872767,
+            "actualLocalGradeMinimumM": -0.09501146755756978,
+            "actualOriginalTerminalMaximumGradeM": -0.04750243427344123,
+            "actualRootRingTopGradeProfileM": [
+              0.11555383787872767,
+              0.09869478557513446,
+              0.07852469640948145,
+              0.06205240872732933,
+              0.05139408625543722,
+              0.04338679420194884,
+              0.035652271810960964,
+              0.027135650242169296,
+              0.01864865041289656
+            ]
+          },
+          "actualRootAxis": "root/03"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 135,
+            "actualLocalBelowGradeVertices": 125,
+            "actualLocalGradeMaximumM": 0.13381648553942457,
+            "actualLocalGradeMinimumM": -0.08666189821038713,
+            "actualOriginalTerminalMaximumGradeM": -0.08767226087792394,
+            "actualRootRingTopGradeProfileM": [
+              0.13381648553942457,
+              0.125439038478863,
+              0.1167291909615643,
+              0.10731248775908653,
+              0.09604721359274918,
+              0.0835579641504786,
+              0.07081682108908048,
+              0.05775096705947468,
+              0.044228772642054194
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 135,
+            "actualLocalBelowGradeVertices": 125,
+            "actualLocalGradeMaximumM": 0.13427848315212162,
+            "actualLocalGradeMinimumM": -0.08709584389009688,
+            "actualOriginalTerminalMaximumGradeM": -0.08767226087792394,
+            "actualRootRingTopGradeProfileM": [
+              0.13427848315212162,
+              0.1258556367608179,
+              0.11706734889069036,
+              0.1075351158108073,
+              0.09618051515086697,
+              0.08359082212317856,
+              0.07082722642847157,
+              0.05775506631794593,
+              0.044228772642054194
+            ]
+          },
+          "actualRootAxis": "root/04"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 220564,
+      "actualOriginalWoodSourceSHA256": "41c8a0454b3212038ae8d48a9acaf1c32b369f254f64dd37cc4162c82bda8474",
+      "frame": 129
+    },
+    {
+      "actualChangedLocalVertexCount": 708,
+      "actualCombinedCandidateSourceSHA256": "88067c4e979206133048fa28ed8de319fcddb6e6951b9014560b32237458e8aa",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 144,
+            "actualLocalBelowGradeVertices": 116,
+            "actualLocalGradeMaximumM": 0.1229493575118006,
+            "actualLocalGradeMinimumM": -0.07929398402034075,
+            "actualOriginalTerminalMaximumGradeM": -0.08777787041174627,
+            "actualRootRingTopGradeProfileM": [
+              0.1229493575118006,
+              0.11969310090810827,
+              0.11773411114831725,
+              0.11366921490729016,
+              0.10544184948689436,
+              0.0947099274655905,
+              0.08264672291708573,
+              0.0689313014290371,
+              0.05368037717211024
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 143,
+            "actualLocalBelowGradeVertices": 117,
+            "actualLocalGradeMaximumM": 0.12338389263583767,
+            "actualLocalGradeMinimumM": -0.082025262439321,
+            "actualOriginalTerminalMaximumGradeM": -0.08777787041174627,
+            "actualRootRingTopGradeProfileM": [
+              0.12338389263583767,
+              0.12015311078030146,
+              0.11817807449888565,
+              0.114057784253386,
+              0.10574194328881577,
+              0.09492996633265532,
+              0.08277611078788129,
+              0.06897028223373676,
+              0.05368037717211024
+            ]
+          },
+          "actualRootAxis": "root/01"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 125,
+            "actualLocalBelowGradeVertices": 135,
+            "actualLocalGradeMaximumM": 0.1178247467818068,
+            "actualLocalGradeMinimumM": -0.09683325306881425,
+            "actualOriginalTerminalMaximumGradeM": -0.0529713908653536,
+            "actualRootRingTopGradeProfileM": [
+              0.1178247467818068,
+              0.10116297227482117,
+              0.08126584830039348,
+              0.06470975639467239,
+              0.05423011298931877,
+              0.04641393080206543,
+              0.03871832699078595,
+              0.030206890113464283,
+              0.02171831711731757
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 125,
+            "actualLocalBelowGradeVertices": 135,
+            "actualLocalGradeMaximumM": 0.11850887099392629,
+            "actualLocalGradeMinimumM": -0.09723980709070067,
+            "actualOriginalTerminalMaximumGradeM": -0.0529713908653536,
+            "actualRootRingTopGradeProfileM": [
+              0.11850887099392629,
+              0.10173469771418979,
+              0.08162340813597918,
+              0.06515125562543062,
+              0.0544862728369734,
+              0.04647877398927698,
+              0.038742481513882,
+              0.030214544047405797,
+              0.02171831711731757
+            ]
+          },
+          "actualRootAxis": "root/03"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 136,
+            "actualLocalBelowGradeVertices": 124,
+            "actualLocalGradeMaximumM": 0.1366721315521528,
+            "actualLocalGradeMinimumM": -0.08954447502730477,
+            "actualOriginalTerminalMaximumGradeM": -0.09527211981020205,
+            "actualRootRingTopGradeProfileM": [
+              0.1366721315521528,
+              0.12843710422516383,
+              0.11990239748191335,
+              0.11067013908726045,
+              0.09950272611657088,
+              0.08713857660986818,
+              0.0744619964668606,
+              0.0614297636696554,
+              0.04792917534137843
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 136,
+            "actualLocalBelowGradeVertices": 124,
+            "actualLocalGradeMaximumM": 0.137637533669319,
+            "actualLocalGradeMinimumM": -0.09012406426383832,
+            "actualOriginalTerminalMaximumGradeM": -0.09527211981020205,
+            "actualRootRingTopGradeProfileM": [
+              0.137637533669319,
+              0.12931085931042127,
+              0.12061609855232927,
+              0.11111951900212909,
+              0.09977386470561171,
+              0.08720751257528328,
+              0.07447778474235024,
+              0.061436937179567545,
+              0.04792917534137843
+            ]
+          },
+          "actualRootAxis": "root/04"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 220564,
+      "actualOriginalWoodSourceSHA256": "ef81db951fc1286ae83441bbeed9e4f29545ed83f0ba8d9ee37262eb01a661d1",
+      "frame": 132
+    },
+    {
+      "actualChangedLocalVertexCount": 708,
+      "actualCombinedCandidateSourceSHA256": "30edb96cff6e7dd3ec31eb9bad715ed95bd1dd4bd5d1cfb5a901aaeb29e5d1fe",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 144,
+            "actualLocalBelowGradeVertices": 116,
+            "actualLocalGradeMaximumM": 0.12849224092886158,
+            "actualLocalGradeMinimumM": -0.08432137435533049,
+            "actualOriginalTerminalMaximumGradeM": -0.09652876253786642,
+            "actualRootRingTopGradeProfileM": [
+              0.12849224092886158,
+              0.12540089156390657,
+              0.12363709382996887,
+              0.1197339016800435,
+              0.11164655695258922,
+              0.10104163419062712,
+              0.08908665121305373,
+              0.07546841628927273,
+              0.060287494641691156
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 140,
+            "actualLocalBelowGradeVertices": 120,
+            "actualLocalGradeMaximumM": 0.1291401967033369,
+            "actualLocalGradeMinimumM": -0.08762736341002089,
+            "actualOriginalTerminalMaximumGradeM": -0.09652876253786642,
+            "actualRootRingTopGradeProfileM": [
+              0.1291401967033369,
+              0.1260975847456164,
+              0.12431703608363494,
+              0.12033095846125363,
+              0.11209857015691739,
+              0.1013495972912394,
+              0.0892690124660509,
+              0.0755244593993841,
+              0.060287494641691156
+            ]
+          },
+          "actualRootAxis": "root/01"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 126,
+            "actualLocalBelowGradeVertices": 134,
+            "actualLocalGradeMaximumM": 0.12347032246114788,
+            "actualLocalGradeMinimumM": -0.10048294690938055,
+            "actualOriginalTerminalMaximumGradeM": -0.06861470376705414,
+            "actualRootRingTopGradeProfileM": [
+              0.12347032246114788,
+              0.10684114293816796,
+              0.08719138086389089,
+              0.07086512618390092,
+              0.06001941521391637,
+              0.05247653406057583,
+              0.044857326187478466,
+              0.036342923328357285,
+              0.02784590013084924
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 126,
+            "actualLocalBelowGradeVertices": 134,
+            "actualLocalGradeMaximumM": 0.12442919089086557,
+            "actualLocalGradeMinimumM": -0.10152347586523858,
+            "actualOriginalTerminalMaximumGradeM": -0.06861470376705414,
+            "actualRootRingTopGradeProfileM": [
+              0.12442919089086557,
+              0.1078280286202181,
+              0.08782349262919917,
+              0.07134723029161207,
+              0.06065931119944828,
+              0.052645621493166275,
+              0.04490074134976958,
+              0.036358815350564185,
+              0.02784590013084924
+            ]
+          },
+          "actualRootAxis": "root/03"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 137,
+            "actualLocalBelowGradeVertices": 123,
+            "actualLocalGradeMaximumM": 0.14173685928579327,
+            "actualLocalGradeMinimumM": -0.09551378358463357,
+            "actualOriginalTerminalMaximumGradeM": -0.11239229578883182,
+            "actualRootRingTopGradeProfileM": [
+              0.14173685928579327,
+              0.13383817373007517,
+              0.12573025682594183,
+              0.11699753457319295,
+              0.10623795081031234,
+              0.09420250415240015,
+              0.0817017430009583,
+              0.06872204957386586,
+              0.055274408362758785
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 136,
+            "actualLocalBelowGradeVertices": 124,
+            "actualLocalGradeMaximumM": 0.14430829605233958,
+            "actualLocalGradeMinimumM": -0.09605736335691746,
+            "actualOriginalTerminalMaximumGradeM": -0.11239229578883182,
+            "actualRootRingTopGradeProfileM": [
+              0.14430829605233958,
+              0.13618109028659084,
+              0.12766531126322098,
+              0.11824462495369116,
+              0.10711711542281074,
+              0.09453857918938052,
+              0.08171318074509737,
+              0.06873384954602171,
+              0.055274408362758785
+            ]
+          },
+          "actualRootAxis": "root/04"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 220564,
+      "actualOriginalWoodSourceSHA256": "99ece0c22075d1a2d7be81b25439ef5b9bfd88f3b3c3d8b75685ce4928a64af4",
+      "frame": 138
+    },
+    {
+      "actualChangedLocalVertexCount": 708,
+      "actualCombinedCandidateSourceSHA256": "1cd63d249395ee5c6c08058fef0362ed6ae910e0f4ef742b4b427566cc7f82b4",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 144,
+            "actualLocalBelowGradeVertices": 116,
+            "actualLocalGradeMaximumM": 0.13740235953144686,
+            "actualLocalGradeMinimumM": -0.09255060666428122,
+            "actualOriginalTerminalMaximumGradeM": -0.11333420293158505,
+            "actualRootRingTopGradeProfileM": [
+              0.13740235953144686,
+              0.1345652131578416,
+              0.13311276840584235,
+              0.1294711680972592,
+              0.12161483103472417,
+              0.11128933881325463,
+              0.09948976006342347,
+              0.0860131796251938,
+              0.07095300151727246
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 139,
+            "actualLocalBelowGradeVertices": 121,
+            "actualLocalGradeMaximumM": 0.13845438139212685,
+            "actualLocalGradeMinimumM": -0.09667220921352715,
+            "actualOriginalTerminalMaximumGradeM": -0.11333420293158505,
+            "actualRootRingTopGradeProfileM": [
+              0.13845438139212685,
+              0.13572782568376693,
+              0.13426569984420686,
+              0.13049614828626507,
+              0.12237508372706545,
+              0.11172207689006276,
+              0.09974118586330173,
+              0.08609208722671356,
+              0.07095300151727246
+            ]
+          },
+          "actualRootAxis": "root/01"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 129,
+            "actualLocalBelowGradeVertices": 131,
+            "actualLocalGradeMaximumM": 0.1332821868511932,
+            "actualLocalGradeMinimumM": -0.10625785575357087,
+            "actualOriginalTerminalMaximumGradeM": -0.10419067269995325,
+            "actualRootRingTopGradeProfileM": [
+              0.1332821868511932,
+              0.11692958412630321,
+              0.09724305615427395,
+              0.08114375930481302,
+              0.07044722198488573,
+              0.062422690615483084,
+              0.05506166101707677,
+              0.046508517197010664,
+              0.03798118157627209
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 128,
+            "actualLocalBelowGradeVertices": 132,
+            "actualLocalGradeMaximumM": 0.13434056788579668,
+            "actualLocalGradeMinimumM": -0.10808174120608792,
+            "actualOriginalTerminalMaximumGradeM": -0.10419067269995325,
+            "actualRootRingTopGradeProfileM": [
+              0.13434056788579668,
+              0.11800560104323933,
+              0.0981757331039413,
+              0.08167269472796572,
+              0.07101980171643346,
+              0.0629585737414755,
+              0.055091428155445085,
+              0.046532660258924184,
+              0.03798118157627209
+            ]
+          },
+          "actualRootAxis": "root/03"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 141,
+            "actualLocalBelowGradeVertices": 119,
+            "actualLocalGradeMaximumM": 0.1508602019816334,
+            "actualLocalGradeMinimumM": -0.1048644801633764,
+            "actualOriginalTerminalMaximumGradeM": -0.14113694884320363,
+            "actualRootRingTopGradeProfileM": [
+              0.1508602019816334,
+              0.14355459316857094,
+              0.1362914025361565,
+              0.1282158431185767,
+              0.11746543734402005,
+              0.10568314046851807,
+              0.09364505344389581,
+              0.08067199708939889,
+              0.06730532103830802
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 140,
+            "actualLocalBelowGradeVertices": 120,
+            "actualLocalGradeMaximumM": 0.15528697632009106,
+            "actualLocalGradeMinimumM": -0.10544845789232292,
+            "actualOriginalTerminalMaximumGradeM": -0.14113694884320363,
+            "actualRootRingTopGradeProfileM": [
+              0.15528697632009106,
+              0.14746825344491618,
+              0.13925091762843494,
+              0.13022011576331502,
+              0.11946898435298048,
+              0.10704337485474584,
+              0.09411396390235909,
+              0.08069395782611459,
+              0.06730532103830802
+            ]
+          },
+          "actualRootAxis": "root/04"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 220564,
+      "actualOriginalWoodSourceSHA256": "e2e3118367fa75786a61349ea90e9fab1658d9dcb483dedee30f3e7d4e25e449",
+      "frame": 148
+    },
+    {
+      "actualChangedLocalVertexCount": 708,
+      "actualCombinedCandidateSourceSHA256": "453d8e158eecaa164ad0d7268752f2a9caa3a72eecc45cd391c7df33eff4947c",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 147,
+            "actualLocalBelowGradeVertices": 113,
+            "actualLocalGradeMaximumM": 0.14795609902910667,
+            "actualLocalGradeMinimumM": -0.10261408610416249,
+            "actualOriginalTerminalMaximumGradeM": -0.13607037057265484,
+            "actualRootRingTopGradeProfileM": [
+              0.14795609902910667,
+              0.14544830007011492,
+              0.1445713165593865,
+              0.14123227570870742,
+              0.13368193968788478,
+              0.12384610371088453,
+              0.11220212729906463,
+              0.09883347839141679,
+              0.08389047848974937
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 140,
+            "actualLocalBelowGradeVertices": 120,
+            "actualLocalGradeMaximumM": 0.14993024677262592,
+            "actualLocalGradeMinimumM": -0.10774026197226817,
+            "actualOriginalTerminalMaximumGradeM": -0.13607037057265484,
+            "actualRootRingTopGradeProfileM": [
+              0.14993024677262592,
+              0.14755385923513514,
+              0.14646237132130027,
+              0.14293935132131877,
+              0.13494040972527005,
+              0.12436051180754906,
+              0.11246882778994315,
+              0.09891518698169573,
+              0.08389047848974937
+            ]
+          },
+          "actualRootAxis": "root/01"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 132,
+            "actualLocalBelowGradeVertices": 128,
+            "actualLocalGradeMaximumM": 0.14593088191877024,
+            "actualLocalGradeMinimumM": -0.11458742813941503,
+            "actualOriginalTerminalMaximumGradeM": -0.1619905223836533,
+            "actualRootRingTopGradeProfileM": [
+              0.14593088191877024,
+              0.12988033099292573,
+              0.11038501027530205,
+              0.09410707308984849,
+              0.0839594321861241,
+              0.07547132667447452,
+              0.06808651336666531,
+              0.0593413878370766,
+              0.050774548451322676
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 131,
+            "actualLocalBelowGradeVertices": 129,
+            "actualLocalGradeMaximumM": 0.14701653376238383,
+            "actualLocalGradeMinimumM": -0.11562007077886986,
+            "actualOriginalTerminalMaximumGradeM": -0.1619905223836533,
+            "actualRootRingTopGradeProfileM": [
+              0.14701653376238383,
+              0.13097637281127655,
+              0.1113444626088592,
+              0.09480327797660339,
+              0.08458438404638276,
+              0.07655592121004806,
+              0.06840895219400098,
+              0.05934445358216298,
+              0.050774548451322676
+            ]
+          },
+          "actualRootAxis": "root/03"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 144,
+            "actualLocalBelowGradeVertices": 116,
+            "actualLocalGradeMaximumM": 0.16478904912865627,
+            "actualLocalGradeMinimumM": -0.11589383093342093,
+            "actualOriginalTerminalMaximumGradeM": -0.17590640653488795,
+            "actualRootRingTopGradeProfileM": [
+              0.16478904912865627,
+              0.15739110154992797,
+              0.1496711846146071,
+              0.1423472382399045,
+              0.13290600431505223,
+              0.12012891298257722,
+              0.10876712740201787,
+              0.09559205932697784,
+              0.08233061625072113
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 142,
+            "actualLocalBelowGradeVertices": 118,
+            "actualLocalGradeMaximumM": 0.16905360714693907,
+            "actualLocalGradeMinimumM": -0.11664978550015247,
+            "actualOriginalTerminalMaximumGradeM": -0.17590640653488795,
+            "actualRootRingTopGradeProfileM": [
+              0.16905360714693907,
+              0.16159042648708002,
+              0.15373741412764644,
+              0.14526815396136847,
+              0.13471312526265,
+              0.12249743480492914,
+              0.10971531006576837,
+              0.09631442329743677,
+              0.08233061625072113
+            ]
+          },
+          "actualRootAxis": "root/04"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 220564,
+      "actualOriginalWoodSourceSHA256": "f54cce137a9e5d2b73761fe36e0566f108b2ae565742012f47ff89a0b99703a5",
+      "frame": 161
+    },
+    {
+      "actualChangedLocalVertexCount": 708,
+      "actualCombinedCandidateSourceSHA256": "a706f1dfcc569f32dd6878ecdc255ea0d1b12aa0c2af9c66fb98b5591215275c",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 147,
+            "actualLocalBelowGradeVertices": 113,
+            "actualLocalGradeMaximumM": 0.15373139407376724,
+            "actualLocalGradeMinimumM": -0.10847923945127813,
+            "actualOriginalTerminalMaximumGradeM": -0.15148888953741563,
+            "actualRootRingTopGradeProfileM": [
+              0.15373139407376724,
+              0.15139612657974566,
+              0.15087164641851766,
+              0.1479201127571769,
+              0.14053514149386995,
+              0.1309758560964864,
+              0.11947625975173275,
+              0.10611280631660383,
+              0.09121520412082457
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 141,
+            "actualLocalBelowGradeVertices": 119,
+            "actualLocalGradeMaximumM": 0.15654033190556516,
+            "actualLocalGradeMinimumM": -0.11408741281333457,
+            "actualOriginalTerminalMaximumGradeM": -0.15148888953741563,
+            "actualRootRingTopGradeProfileM": [
+              0.15654033190556516,
+              0.15433878590913575,
+              0.1534416334275118,
+              0.1500485412599876,
+              0.14210506974539272,
+              0.1315525586079874,
+              0.11969218204249876,
+              0.1061731262423986,
+              0.09121520412082457
+            ]
+          },
+          "actualRootAxis": "root/01"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 136,
+            "actualLocalBelowGradeVertices": 124,
+            "actualLocalGradeMaximumM": 0.15346078520982961,
+            "actualLocalGradeMinimumM": -0.11934031808094137,
+            "actualOriginalTerminalMaximumGradeM": -0.19553974307116725,
+            "actualRootRingTopGradeProfileM": [
+              0.15346078520982961,
+              0.13756347184574574,
+              0.11816343121046484,
+              0.10188346250621921,
+              0.0919422238174906,
+              0.083317060420221,
+              0.07581747818536766,
+              0.06688112441675352,
+              0.05825807610791764
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 132,
+            "actualLocalBelowGradeVertices": 128,
+            "actualLocalGradeMaximumM": 0.15451707327835745,
+            "actualLocalGradeMinimumM": -0.119777694970649,
+            "actualOriginalTerminalMaximumGradeM": -0.19553974307116725,
+            "actualRootRingTopGradeProfileM": [
+              0.15451707327835745,
+              0.13862750295445184,
+              0.11909976179713515,
+              0.10253703655379937,
+              0.09247054659145978,
+              0.08447910889044083,
+              0.07630383881508732,
+              0.06710982662721923,
+              0.05825807610791764
+            ]
+          },
+          "actualRootAxis": "root/03"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 145,
+            "actualLocalBelowGradeVertices": 115,
+            "actualLocalGradeMaximumM": 0.17324579172505442,
+            "actualLocalGradeMinimumM": -0.12207652662490925,
+            "actualOriginalTerminalMaximumGradeM": -0.19462021833017248,
+            "actualRootRingTopGradeProfileM": [
+              0.17324579172505442,
+              0.16601523972599252,
+              0.15842547929382195,
+              0.15046661313020895,
+              0.14185483200673757,
+              0.1291267503677975,
+              0.11768446576964521,
+              0.10438884565529483,
+              0.09135211256248803
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 142,
+            "actualLocalBelowGradeVertices": 118,
+            "actualLocalGradeMaximumM": 0.17710156029287588,
+            "actualLocalGradeMinimumM": -0.12294265439034545,
+            "actualOriginalTerminalMaximumGradeM": -0.19462021833017248,
+            "actualRootRingTopGradeProfileM": [
+              0.17710156029287588,
+              0.1698240005909357,
+              0.1621679167980294,
+              0.15393981621052055,
+              0.14347306332937976,
+              0.13137931432166372,
+              0.11870938277986008,
+              0.10535251955210534,
+              0.09135211256248803
+            ]
+          },
+          "actualRootAxis": "root/04"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 220564,
+      "actualOriginalWoodSourceSHA256": "4a93d1a81bbfd834b894d0770cdc229ccacae96df75b2c642e1b64361774396e",
+      "frame": 169
+    },
+    {
+      "actualChangedLocalVertexCount": 708,
+      "actualCombinedCandidateSourceSHA256": "a69321f05ddc6ebd99421e133ec7a13cd04e548531bf7a49a352fb5ca742c9f6",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 156,
+            "actualLocalBelowGradeVertices": 104,
+            "actualLocalGradeMaximumM": 0.16855043038164383,
+            "actualLocalGradeMinimumM": -0.12391940326398898,
+            "actualOriginalTerminalMaximumGradeM": -0.18391543901239582,
+            "actualRootRingTopGradeProfileM": [
+              0.16855043038164383,
+              0.16655739303298903,
+              0.1667377407213459,
+              0.16498313003375675,
+              0.15809686659763547,
+              0.1491459651526764,
+              0.1381427428546337,
+              0.12463870914340885,
+              0.11025082587490569
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 142,
+            "actualLocalBelowGradeVertices": 118,
+            "actualLocalGradeMaximumM": 0.1736970994088749,
+            "actualLocalGradeMinimumM": -0.1305409867386028,
+            "actualOriginalTerminalMaximumGradeM": -0.18391543901239582,
+            "actualRootRingTopGradeProfileM": [
+              0.1736970994088749,
+              0.17187045102570722,
+              0.171373276151681,
+              0.16824686265430053,
+              0.16039943821452424,
+              0.14986302783219282,
+              0.13823482213425362,
+              0.1250320385228976,
+              0.11025082587490569
+            ]
+          },
+          "actualRootAxis": "root/01"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 149,
+            "actualLocalBelowGradeVertices": 111,
+            "actualLocalGradeMaximumM": 0.1734425830031056,
+            "actualLocalGradeMinimumM": -0.1325188975773135,
+            "actualOriginalTerminalMaximumGradeM": -0.2682343838747461,
+            "actualRootRingTopGradeProfileM": [
+              0.1734425830031056,
+              0.15785574344676812,
+              0.13865565905102376,
+              0.1223494330657744,
+              0.11220211453664107,
+              0.10379083438076164,
+              0.09627580445890857,
+              0.08659136199825927,
+              0.07791833352959679
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 136,
+            "actualLocalBelowGradeVertices": 124,
+            "actualLocalGradeMaximumM": 0.17431096460706696,
+            "actualLocalGradeMinimumM": -0.1325188975773135,
+            "actualOriginalTerminalMaximumGradeM": -0.2682343838747461,
+            "actualRootRingTopGradeProfileM": [
+              0.17431096460706696,
+              0.15872157258116315,
+              0.1394210001290856,
+              0.1227960174859669,
+              0.11282856819171001,
+              0.10496582742100767,
+              0.09680332047266563,
+              0.08744784029282654,
+              0.07791833352959679
+            ]
+          },
+          "actualRootAxis": "root/03"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 146,
+            "actualLocalBelowGradeVertices": 114,
+            "actualLocalGradeMaximumM": 0.19578435099398023,
+            "actualLocalGradeMinimumM": -0.13876325875862813,
+            "actualOriginalTerminalMaximumGradeM": -0.22813559418503937,
+            "actualRootRingTopGradeProfileM": [
+              0.19578435099398023,
+              0.18889809892740658,
+              0.18158514550343943,
+              0.17276698311874797,
+              0.16401974436757366,
+              0.1525793988928978,
+              0.1410804122190033,
+              0.1270216398864359,
+              0.11466283212749546
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 139,
+            "actualLocalBelowGradeVertices": 121,
+            "actualLocalGradeMaximumM": 0.1982110481187835,
+            "actualLocalGradeMinimumM": -0.13903924273576582,
+            "actualOriginalTerminalMaximumGradeM": -0.22813559418503937,
+            "actualRootRingTopGradeProfileM": [
+              0.1982110481187835,
+              0.19131874070254745,
+              0.18423662010111075,
+              0.17622022895866782,
+              0.16592898104799042,
+              0.15410115665320792,
+              0.14174417189626312,
+              0.1286072387460286,
+              0.11466283212749546
+            ]
+          },
+          "actualRootAxis": "root/04"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 220564,
+      "actualOriginalWoodSourceSHA256": "e2d5d6436552d23d4e1474ac228f7d9e0b616ee2d28316e2e21aed79128942c2",
+      "frame": 193
+    },
+    {
+      "actualChangedLocalVertexCount": 708,
+      "actualCombinedCandidateSourceSHA256": "bc0a0395c53b224e09379f5974b7f86e8c787b956f1640445c92c80f3f84de4f",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 160,
+            "actualLocalBelowGradeVertices": 100,
+            "actualLocalGradeMaximumM": 0.18161907613392922,
+            "actualLocalGradeMinimumM": -0.1373430989127421,
+            "actualOriginalTerminalMaximumGradeM": -0.18311696054505125,
+            "actualRootRingTopGradeProfileM": [
+              0.18161907613392922,
+              0.17983100049978637,
+              0.18046470877476775,
+              0.17942372887544641,
+              0.1734979533047051,
+              0.16476292562422407,
+              0.15426759920998473,
+              0.14044012303150805,
+              0.12710548821394332
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 140,
+            "actualLocalBelowGradeVertices": 120,
+            "actualLocalGradeMaximumM": 0.18857564244831146,
+            "actualLocalGradeMinimumM": -0.1450705662329139,
+            "actualOriginalTerminalMaximumGradeM": -0.18311696054505125,
+            "actualRootRingTopGradeProfileM": [
+              0.18857564244831146,
+              0.18703555982233963,
+              0.1868448157038823,
+              0.18390918887771796,
+              0.17609971662741247,
+              0.16559448157488682,
+              0.15455336239297296,
+              0.14163034767136684,
+              0.12710548821394332
+            ]
+          },
+          "actualRootAxis": "root/01"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 158,
+            "actualLocalBelowGradeVertices": 102,
+            "actualLocalGradeMaximumM": 0.19183210201985598,
+            "actualLocalGradeMinimumM": -0.14326023389637055,
+            "actualOriginalTerminalMaximumGradeM": -0.28585482386126887,
+            "actualRootRingTopGradeProfileM": [
+              0.19183210201985598,
+              0.1764520699682256,
+              0.1573473943830794,
+              0.14098618286930498,
+              0.13014031861465702,
+              0.12241383143280259,
+              0.11519656757692562,
+              0.10477035194183722,
+              0.09656683251618262
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 139,
+            "actualLocalBelowGradeVertices": 121,
+            "actualLocalGradeMaximumM": 0.19308136144702231,
+            "actualLocalGradeMinimumM": -0.14326023389637055,
+            "actualOriginalTerminalMaximumGradeM": -0.28585482386126887,
+            "actualRootRingTopGradeProfileM": [
+              0.19308136144702231,
+              0.17770985669525807,
+              0.15855943832354485,
+              0.1418446150075462,
+              0.13156525134940408,
+              0.12380916877225323,
+              0.11572662523353973,
+              0.10630760931334758,
+              0.09656683251618262
+            ]
+          },
+          "actualRootAxis": "root/03"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 155,
+            "actualLocalBelowGradeVertices": 105,
+            "actualLocalGradeMaximumM": 0.2162601734735998,
+            "actualLocalGradeMinimumM": -0.15316420996608207,
+            "actualOriginalTerminalMaximumGradeM": -0.22640620961331023,
+            "actualRootRingTopGradeProfileM": [
+              0.2162601734735998,
+              0.20964271823094516,
+              0.20251785104745806,
+              0.1936121884764131,
+              0.1836963383677558,
+              0.1734479737657604,
+              0.16202269709483955,
+              0.14748029743958382,
+              0.13558112997029956
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 139,
+            "actualLocalBelowGradeVertices": 121,
+            "actualLocalGradeMaximumM": 0.21745667330206198,
+            "actualLocalGradeMinimumM": -0.15316420996608207,
+            "actualOriginalTerminalMaximumGradeM": -0.22640620961331023,
+            "actualRootRingTopGradeProfileM": [
+              0.21745667330206198,
+              0.21087357469206897,
+              0.20410611253308822,
+              0.19611308285803325,
+              0.18587915989507955,
+              0.1742435994745207,
+              0.16219964628631472,
+              0.14936035161908107,
+              0.13558112997029956
+            ]
+          },
+          "actualRootAxis": "root/04"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 220564,
+      "actualOriginalWoodSourceSHA256": "f26a95511278f9ad14049f3329e8715625db5ca2d6d47b95d572e7addf92ae83",
+      "frame": 226
+    },
+    {
+      "actualChangedLocalVertexCount": 708,
+      "actualCombinedCandidateSourceSHA256": "99d4200d452ec0b1a5566c14ce44d161f48a843e82292d4639e11094c70f4f77",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 163,
+            "actualLocalBelowGradeVertices": 97,
+            "actualLocalGradeMaximumM": 0.18365624300797576,
+            "actualLocalGradeMinimumM": -0.13978656238382398,
+            "actualOriginalTerminalMaximumGradeM": -0.18210853157741322,
+            "actualRootRingTopGradeProfileM": [
+              0.18365624300797576,
+              0.18196626741800903,
+              0.18273165300867497,
+              0.1818618453550052,
+              0.17641042529794032,
+              0.16767607716261948,
+              0.157340176028655,
+              0.1433867146332222,
+              0.13038520068732115
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 140,
+            "actualLocalBelowGradeVertices": 120,
+            "actualLocalGradeMaximumM": 0.19104577885441024,
+            "actualLocalGradeMinimumM": -0.14782348123196956,
+            "actualOriginalTerminalMaximumGradeM": -0.18210853157741322,
+            "actualRootRingTopGradeProfileM": [
+              0.19104577885441024,
+              0.18965076741364234,
+              0.18962706932032075,
+              0.18680776176788838,
+              0.17904922114064908,
+              0.16861124327760235,
+              0.15765048879310606,
+              0.14481546178372195,
+              0.13038520068732115
+            ]
+          },
+          "actualRootAxis": "root/01"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 159,
+            "actualLocalBelowGradeVertices": 101,
+            "actualLocalGradeMaximumM": 0.1962588876999599,
+            "actualLocalGradeMinimumM": -0.14352802417933141,
+            "actualOriginalTerminalMaximumGradeM": -0.2856109283850756,
+            "actualRootRingTopGradeProfileM": [
+              0.1962588876999599,
+              0.18092798294906623,
+              0.1618708097426656,
+              0.14554833927372807,
+              0.13483015498865653,
+              0.1273554987113772,
+              0.12034288969532007,
+              0.11009984541417789,
+              0.10193446974910295
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 140,
+            "actualLocalBelowGradeVertices": 120,
+            "actualLocalGradeMaximumM": 0.19882597484089568,
+            "actualLocalGradeMinimumM": -0.14352802417933141,
+            "actualOriginalTerminalMaximumGradeM": -0.2856109283850756,
+            "actualRootRingTopGradeProfileM": [
+              0.19882597484089568,
+              0.1835140566381428,
+              0.16442129408909795,
+              0.1476968301858719,
+              0.13717004980233882,
+              0.12931988071506442,
+              0.12120127777385342,
+              0.11174584296712846,
+              0.10193446974910295
+            ]
+          },
+          "actualRootAxis": "root/03"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 157,
+            "actualLocalBelowGradeVertices": 103,
+            "actualLocalGradeMaximumM": 0.2213188547111442,
+            "actualLocalGradeMinimumM": -0.15465716208572755,
+            "actualOriginalTerminalMaximumGradeM": -0.22453158641700038,
+            "actualRootRingTopGradeProfileM": [
+              0.2213188547111442,
+              0.21479336800113136,
+              0.20773128647356978,
+              0.19877386150831702,
+              0.18861679832669836,
+              0.17860444848139878,
+              0.1670821271871128,
+              0.15261704161664327,
+              0.1406823037190123
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 140,
+            "actualLocalBelowGradeVertices": 120,
+            "actualLocalGradeMaximumM": 0.22222011948880865,
+            "actualLocalGradeMinimumM": -0.15465716208572755,
+            "actualOriginalTerminalMaximumGradeM": -0.22453158641700038,
+            "actualRootRingTopGradeProfileM": [
+              0.22222011948880865,
+              0.21593618738626952,
+              0.20923415259026515,
+              0.20119781856084573,
+              0.19089292067764635,
+              0.17920494900555042,
+              0.16716873177381095,
+              0.15439031093322975,
+              0.1406823037190123
+            ]
+          },
+          "actualRootAxis": "root/04"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 220564,
+      "actualOriginalWoodSourceSHA256": "b720e78e85b7640b5206941ae731fdc9435d61a85439a89703f33de6ea3752f7",
+      "frame": 254
+    },
+    {
+      "actualChangedLocalVertexCount": 708,
+      "actualCombinedCandidateSourceSHA256": "c4845e79d6b52723f16cc73efc8a2d06e22eb69e2e29bb6716ca329ef1b4fb35",
+      "actualIndividualRootChecks": [
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 165,
+            "actualLocalBelowGradeVertices": 95,
+            "actualLocalGradeMaximumM": 0.18337654361921274,
+            "actualLocalGradeMinimumM": -0.13978918283198438,
+            "actualOriginalTerminalMaximumGradeM": -0.1822327884085332,
+            "actualRootRingTopGradeProfileM": [
+              0.18337654361921274,
+              0.18172771425933534,
+              0.18253009640376697,
+              0.1817100347072777,
+              0.17641165891352587,
+              0.1676846996383272,
+              0.15738350333981016,
+              0.14340248939889724,
+              0.1304815907585501
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 139,
+            "actualLocalBelowGradeVertices": 121,
+            "actualLocalGradeMaximumM": 0.1908689494858498,
+            "actualLocalGradeMinimumM": -0.14788427752546854,
+            "actualOriginalTerminalMaximumGradeM": -0.1822327884085332,
+            "actualRootRingTopGradeProfileM": [
+              0.1908689494858498,
+              0.18953118123549365,
+              0.18956254587614488,
+              0.1867915894532883,
+              0.1790538065132671,
+              0.1686484103642451,
+              0.1576935466284593,
+              0.14489668540113493,
+              0.1304815907585501
+            ]
+          },
+          "actualRootAxis": "root/01"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 160,
+            "actualLocalBelowGradeVertices": 100,
+            "actualLocalGradeMaximumM": 0.19695578766924982,
+            "actualLocalGradeMinimumM": -0.14248145706041118,
+            "actualOriginalTerminalMaximumGradeM": -0.2852813289238272,
+            "actualRootRingTopGradeProfileM": [
+              0.19695578766924982,
+              0.18164794456073563,
+              0.16261309512907968,
+              0.14632168882080804,
+              0.13565823765525176,
+              0.12830522865339014,
+              0.1213831382681674,
+              0.11125374497021073,
+              0.10309195991783197
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 140,
+            "actualLocalBelowGradeVertices": 120,
+            "actualLocalGradeMaximumM": 0.20018781133138663,
+            "actualLocalGradeMinimumM": -0.14248145706041118,
+            "actualOriginalTerminalMaximumGradeM": -0.2852813289238272,
+            "actualRootRingTopGradeProfileM": [
+              0.20018781133138663,
+              0.18489397102068114,
+              0.16582071510172613,
+              0.14908985269999503,
+              0.13845745757658368,
+              0.1305510538102229,
+              0.12240622067997378,
+              0.11293004658920447,
+              0.10309195991783197
+            ]
+          },
+          "actualRootAxis": "root/03"
+        },
+        {
+          "actualNewGrade": {
+            "actualLocalAboveGradeVertices": 157,
+            "actualLocalBelowGradeVertices": 103,
+            "actualLocalGradeMaximumM": 0.22211803973672817,
+            "actualLocalGradeMinimumM": -0.15395339965485166,
+            "actualOriginalTerminalMaximumGradeM": -0.224209154822161,
+            "actualRootRingTopGradeProfileM": [
+              0.22211803973672817,
+              0.2156306294697022,
+              0.20859290935094507,
+              0.19961742794764586,
+              0.18939046840587426,
+              0.17941736597018615,
+              0.16782878605890533,
+              0.15341088889830623,
+              0.14143796535993494
+            ]
+          },
+          "actualNewRestUnintendedContacts": 0,
+          "actualNewWindUnintendedContacts": 0,
+          "actualPriorGrade": {
+            "actualLocalAboveGradeVertices": 141,
+            "actualLocalBelowGradeVertices": 119,
+            "actualLocalGradeMaximumM": 0.22303120930762443,
+            "actualLocalGradeMinimumM": -0.15395339965485166,
+            "actualOriginalTerminalMaximumGradeM": -0.224209154822161,
+            "actualRootRingTopGradeProfileM": [
+              0.22303120930762443,
+              0.2167651682462467,
+              0.21007143531113648,
+              0.2020119208251028,
+              0.19167027121435515,
+              0.17995243470840142,
+              0.16789000602462234,
+              0.15512085168437476,
+              0.14143796535993494
+            ]
+          },
+          "actualRootAxis": "root/04"
+        }
+      ],
+      "actualOriginalOutsideAerialAndOtherRootVerticesByteExact": 220564,
+      "actualOriginalWoodSourceSHA256": "39e3ba96a1112a4d0a957279e3cc80fed15e91b581876d043ebb804fbb2dbcda",
+      "frame": 282
+    }
+  ],
+  "actualIndividuallySelectedSourceRootGates": {
+    "root/01": 0.45,
+    "root/03": 0.55,
+    "root/04": 0.55
+  },
+  "actualMaturePilotSHA256": "1c986e80c3d5203b875d50f741048ad2363e54c9ae3a1514fe5a6601d12d1f1b",
+  "actualOriginalExactTerrainSourceSHA256": "3845335b016dd01e0aeef48670ff278ca9a95146629a506d7fc66cee6abadfc2",
+  "actualOriginalExactWindControlSourceAllKeysMatched": true,
+  "actualOriginalRootSourceTrueKeyWitnesses": {
+    "root/01": {
+      "actualChosenSourceOnlyRadiusThreshold": 0.45,
+      "actualExistingOriginalRootSourceRadiusFractions": {
+        "1": 0.015865717987398484,
+        "106": 0.4561503887006946,
+        "111": 0.48456340578849755,
+        "117": 0.5183103809821397,
+        "129": 0.5842865154508088,
+        "132": 0.6003975175822692,
+        "138": 0.6320256233405508,
+        "148": 0.6827079938431951,
+        "161": 0.7507426810941377,
+        "169": 0.7903683232738378,
+        "18": 0.0627550237861049,
+        "193": 0.8929132279514376,
+        "226": 0.9829683103493073,
+        "254": 0.9998252278797026,
+        "28": 0.09132389184462728,
+        "282": 1.0,
+        "38": 0.12184823794088727,
+        "48": 0.16082519546939678,
+        "58": 0.2022828719215495,
+        "70": 0.26154950854534076,
+        "82": 0.32196565428423113,
+        "9": 0.03755840962754444,
+        "96": 0.3988190151402963
+      },
+      "actualMaterialMappedLoftParameters": [
+        0.025,
+        "cubic",
+        0.43,
+        0.25,
+        1.0
+      ],
+      "actualTriedRootRadiusThresholds": [
+        {
+          "actualAllSelectedSourceKeyChecksPassed": true,
+          "actualRootRadiusThreshold": 0.45,
+          "actualSourceKeyRows": [
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 162.40067719068506,
+                  "mean": 16.454108209125433,
+                  "median": 10.277959954308633,
+                  "n": 562,
+                  "over120": 15,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00013812274702575673,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 51.242876309179586,
+                  "mean": 47.92134223971539,
+                  "median": 48.695011791184825,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 162.40067719068506,
+                  "mean": 120.69468734217695,
+                  "median": 138.7077282890162,
+                  "n": 22,
+                  "over120": 15,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.0003723498660527385,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.4561503887006946,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 146,
+                "actualLocalBelowGradeVertices": 114,
+                "actualLocalGradeMaximumM": 0.09803895591728093,
+                "actualLocalGradeMinimumM": -0.05684905747490325,
+                "actualOriginalTerminalMaximumGradeM": -0.05743128293972155,
+                "actualRootRingTopGradeProfileM": [
+                  0.09803895591728093,
+                  0.09395208841026947,
+                  0.09099762921338775,
+                  0.08602171197783141,
+                  0.07705268822492863,
+                  0.06575833103137341,
+                  0.05326756253044386,
+                  0.03924426592832831,
+                  0.02378695755085493
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 146,
+                "actualLocalBelowGradeVertices": 114,
+                "actualLocalGradeMaximumM": 0.09803895620557675,
+                "actualLocalGradeMinimumM": -0.05685325269549795,
+                "actualOriginalTerminalMaximumGradeM": -0.05743128293972155,
+                "actualRootRingTopGradeProfileM": [
+                  0.09803895620557675,
+                  0.0939520887226231,
+                  0.09099763686051462,
+                  0.0860217119493113,
+                  0.0770526882847739,
+                  0.06575860211110546,
+                  0.05326770660702278,
+                  0.03924430292059657,
+                  0.02378695755085493
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 106
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 162.658747489056,
+                  "mean": 16.50903396090463,
+                  "median": 10.330273828696004,
+                  "n": 562,
+                  "over120": 15,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00014733470404845465,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 51.36950372685579,
+                  "mean": 48.21733832509799,
+                  "median": 49.045041365497895,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 162.658747489056,
+                  "mean": 120.35980789678548,
+                  "median": 137.6423465164531,
+                  "n": 22,
+                  "over120": 15,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.011351206535575257,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.48456340578849755,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 145,
+                "actualLocalBelowGradeVertices": 115,
+                "actualLocalGradeMaximumM": 0.10275477538658756,
+                "actualLocalGradeMinimumM": -0.06160158536811996,
+                "actualOriginalTerminalMaximumGradeM": -0.06267642299917366,
+                "actualRootRingTopGradeProfileM": [
+                  0.10275477538658756,
+                  0.09888037238976649,
+                  0.09617857214445169,
+                  0.0913685860919333,
+                  0.08259668129584838,
+                  0.07148284935688991,
+                  0.05905864878409339,
+                  0.04507057389397699,
+                  0.029638780418242125
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 145,
+                "actualLocalBelowGradeVertices": 115,
+                "actualLocalGradeMaximumM": 0.10277106152828361,
+                "actualLocalGradeMinimumM": -0.06175843276493726,
+                "actualOriginalTerminalMaximumGradeM": -0.06267642299917366,
+                "actualRootRingTopGradeProfileM": [
+                  0.10277106152828361,
+                  0.09888038303724606,
+                  0.09617858877010929,
+                  0.09136859395780698,
+                  0.082609913298132,
+                  0.07149275947079141,
+                  0.059064038296299,
+                  0.045072050761134255,
+                  0.029638780418242125
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 111
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 162.6665838190263,
+                  "mean": 16.551265949778188,
+                  "median": 10.438615427966749,
+                  "n": 562,
+                  "over120": 15,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00015568061096134806,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 51.61273228035321,
+                  "mean": 48.59897580452338,
+                  "median": 49.35251599855019,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 162.6665838190263,
+                  "mean": 119.33490656371174,
+                  "median": 135.5831956095085,
+                  "n": 22,
+                  "over120": 15,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.04244564310968276,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.5183103809821397,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 145,
+                "actualLocalBelowGradeVertices": 115,
+                "actualLocalGradeMaximumM": 0.10862716931071824,
+                "actualLocalGradeMinimumM": -0.06691196508543769,
+                "actualOriginalTerminalMaximumGradeM": -0.06946315403118922,
+                "actualRootRingTopGradeProfileM": [
+                  0.10862716931071824,
+                  0.1048383668936493,
+                  0.10231162099654381,
+                  0.09782915755109549,
+                  0.08929003697994387,
+                  0.07827527154103758,
+                  0.06594246462415795,
+                  0.052014856155132516,
+                  0.03662133932175181
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 145,
+                "actualLocalBelowGradeVertices": 115,
+                "actualLocalGradeMaximumM": 0.10870203705143769,
+                "actualLocalGradeMinimumM": -0.06762414510127879,
+                "actualOriginalTerminalMaximumGradeM": -0.06946315403118922,
+                "actualRootRingTopGradeProfileM": [
+                  0.10870203705143769,
+                  0.10491631770884913,
+                  0.10238579629479529,
+                  0.09789472400189517,
+                  0.08934617033683091,
+                  0.07831812868231922,
+                  0.06596655647797975,
+                  0.052021662013363515,
+                  0.03662133932175181
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 117
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 161.7965162445983,
+                  "mean": 16.574614997316733,
+                  "median": 10.311812924775692,
+                  "n": 562,
+                  "over120": 14,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00016179655771144305,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 54.34293971708173,
+                  "mean": 49.29842172546665,
+                  "median": 49.949311398964426,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 161.7965162445983,
+                  "mean": 115.38031609400826,
+                  "median": 128.84356512378469,
+                  "n": 22,
+                  "over120": 14,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.1497285680286832,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.5842865154508088,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 143,
+                "actualLocalBelowGradeVertices": 117,
+                "actualLocalGradeMaximumM": 0.12013463624095001,
+                "actualLocalGradeMinimumM": -0.07675868806043694,
+                "actualOriginalTerminalMaximumGradeM": -0.08372076841006916,
+                "actualRootRingTopGradeProfileM": [
+                  0.12013463624095001,
+                  0.11678216139268298,
+                  0.11472824859418188,
+                  0.11057757657421481,
+                  0.10228612975074401,
+                  0.09149690680838143,
+                  0.07937722528326957,
+                  0.06561399728379548,
+                  0.05033066242420488
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 143,
+                "actualLocalBelowGradeVertices": 117,
+                "actualLocalGradeMaximumM": 0.12047400118357829,
+                "actualLocalGradeMinimumM": -0.07919060340813126,
+                "actualOriginalTerminalMaximumGradeM": -0.08372076841006916,
+                "actualRootRingTopGradeProfileM": [
+                  0.12047400118357829,
+                  0.11714006203486185,
+                  0.11507226460851991,
+                  0.11087836684595162,
+                  0.10252159744380471,
+                  0.09167394970062291,
+                  0.07948063820413746,
+                  0.06564479633054632,
+                  0.05033066242420488
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 129
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 161.39864608031345,
+                  "mean": 16.57449575495988,
+                  "median": 10.307800776157173,
+                  "n": 562,
+                  "over120": 14,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.0001611924603428857,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 55.04080412733435,
+                  "mean": 49.44197252785484,
+                  "median": 50.125558818923594,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 161.39864608031345,
+                  "mean": 114.00727244708219,
+                  "median": 126.81043081827116,
+                  "n": 22,
+                  "over120": 14,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.18343035142994102,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.6003975175822692,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 144,
+                "actualLocalBelowGradeVertices": 116,
+                "actualLocalGradeMaximumM": 0.1229493575118006,
+                "actualLocalGradeMinimumM": -0.07929398402034075,
+                "actualOriginalTerminalMaximumGradeM": -0.08777787041174627,
+                "actualRootRingTopGradeProfileM": [
+                  0.1229493575118006,
+                  0.11969310090810827,
+                  0.11773411114831725,
+                  0.11366921490729016,
+                  0.10544184948689436,
+                  0.0947099274655905,
+                  0.08264672291708573,
+                  0.0689313014290371,
+                  0.05368037717211024
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 143,
+                "actualLocalBelowGradeVertices": 117,
+                "actualLocalGradeMaximumM": 0.12338389263583767,
+                "actualLocalGradeMinimumM": -0.082025262439321,
+                "actualOriginalTerminalMaximumGradeM": -0.08777787041174627,
+                "actualRootRingTopGradeProfileM": [
+                  0.12338389263583767,
+                  0.12015311078030146,
+                  0.11817807449888565,
+                  0.114057784253386,
+                  0.10574194328881577,
+                  0.09492996633265532,
+                  0.08277611078788129,
+                  0.06897028223373676,
+                  0.05368037717211024
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 132
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 160.37117138603236,
+                  "mean": 16.5490019432726,
+                  "median": 10.378964380210325,
+                  "n": 562,
+                  "over120": 13,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.0001576215576512355,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 56.380095794288884,
+                  "mean": 49.63543749618105,
+                  "median": 50.24167952387138,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 160.37117138603236,
+                  "mean": 110.7073673761576,
+                  "median": 122.10181787628234,
+                  "n": 22,
+                  "over120": 13,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.25609473334013366,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "742cb0aca2c8c6f73409632fe7d7c738280ef4ab528caca076e7d8b03397f447",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.6320256233405508,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 144,
+                "actualLocalBelowGradeVertices": 116,
+                "actualLocalGradeMaximumM": 0.12849224092886158,
+                "actualLocalGradeMinimumM": -0.08432137435533049,
+                "actualOriginalTerminalMaximumGradeM": -0.09652876253786642,
+                "actualRootRingTopGradeProfileM": [
+                  0.12849224092886158,
+                  0.12540089156390657,
+                  0.12363709382996887,
+                  0.1197339016800435,
+                  0.11164655695258922,
+                  0.10104163419062712,
+                  0.08908665121305373,
+                  0.07546841628927273,
+                  0.060287494641691156
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 140,
+                "actualLocalBelowGradeVertices": 120,
+                "actualLocalGradeMaximumM": 0.1291401967033369,
+                "actualLocalGradeMinimumM": -0.08762736341002089,
+                "actualOriginalTerminalMaximumGradeM": -0.09652876253786642,
+                "actualRootRingTopGradeProfileM": [
+                  0.1291401967033369,
+                  0.1260975847456164,
+                  0.12431703608363494,
+                  0.12033095846125363,
+                  0.11209857015691739,
+                  0.1013495972912394,
+                  0.0892690124660509,
+                  0.0755244593993841,
+                  0.060287494641691156
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 138
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 157.9199008936988,
+                  "mean": 16.554224788818793,
+                  "median": 10.666724373861992,
+                  "n": 562,
+                  "over120": 6,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00014808394749493383,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 58.418983922354755,
+                  "mean": 49.689217647938314,
+                  "median": 50.20905583537875,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 157.9199008936988,
+                  "mean": 103.60458001169765,
+                  "median": 111.31846856496699,
+                  "n": 22,
+                  "over120": 6,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.38556748511942796,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "08b92c0a5237b82fff0edcf8ea987544f60dd1e89bf903d17ea350d6bd69326d",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.6827079938431951,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 144,
+                "actualLocalBelowGradeVertices": 116,
+                "actualLocalGradeMaximumM": 0.13740235953144686,
+                "actualLocalGradeMinimumM": -0.09255060666428122,
+                "actualOriginalTerminalMaximumGradeM": -0.11333420293158505,
+                "actualRootRingTopGradeProfileM": [
+                  0.13740235953144686,
+                  0.1345652131578416,
+                  0.13311276840584235,
+                  0.1294711680972592,
+                  0.12161483103472417,
+                  0.11128933881325463,
+                  0.09948976006342347,
+                  0.0860131796251938,
+                  0.07095300151727246
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 139,
+                "actualLocalBelowGradeVertices": 121,
+                "actualLocalGradeMaximumM": 0.13845438139212685,
+                "actualLocalGradeMinimumM": -0.09667220921352715,
+                "actualOriginalTerminalMaximumGradeM": -0.11333420293158505,
+                "actualRootRingTopGradeProfileM": [
+                  0.13845438139212685,
+                  0.13572782568376693,
+                  0.13426569984420686,
+                  0.13049614828626507,
+                  0.12237508372706545,
+                  0.11172207689006276,
+                  0.09974118586330173,
+                  0.08609208722671356,
+                  0.07095300151727246
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 148
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 152.4830609922853,
+                  "mean": 16.806114783111294,
+                  "median": 11.133922250366314,
+                  "n": 562,
+                  "over120": 6,
+                  "over90": 13
+                },
+                "minimumRealLocalFaceAreaM2": 0.00013439067673769523,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 60.72667163240631,
+                  "mean": 49.76944063320675,
+                  "median": 48.473139677207456,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 152.4830609922853,
+                  "mean": 91.25919459215085,
+                  "median": 93.9126312911902,
+                  "n": 22,
+                  "over120": 6,
+                  "over90": 13
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.5700022415434521,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "468339ffe233a424965126dad303165db6cb7c6fccb4a38708b9783727fcb340",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.7507426810941377,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 147,
+                "actualLocalBelowGradeVertices": 113,
+                "actualLocalGradeMaximumM": 0.14795609902910667,
+                "actualLocalGradeMinimumM": -0.10261408610416249,
+                "actualOriginalTerminalMaximumGradeM": -0.13607037057265484,
+                "actualRootRingTopGradeProfileM": [
+                  0.14795609902910667,
+                  0.14544830007011492,
+                  0.1445713165593865,
+                  0.14123227570870742,
+                  0.13368193968788478,
+                  0.12384610371088453,
+                  0.11220212729906463,
+                  0.09883347839141679,
+                  0.08389047848974937
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 140,
+                "actualLocalBelowGradeVertices": 120,
+                "actualLocalGradeMaximumM": 0.14993024677262592,
+                "actualLocalGradeMinimumM": -0.10774026197226817,
+                "actualOriginalTerminalMaximumGradeM": -0.13607037057265484,
+                "actualRootRingTopGradeProfileM": [
+                  0.14993024677262592,
+                  0.14755385923513514,
+                  0.14646237132130027,
+                  0.14293935132131877,
+                  0.13494040972527005,
+                  0.12436051180754906,
+                  0.11246882778994315,
+                  0.09891518698169573,
+                  0.08389047848974937
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 161
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 147.67333293169708,
+                  "mean": 17.084839834475286,
+                  "median": 11.479528102231974,
+                  "n": 562,
+                  "over120": 3,
+                  "over90": 10
+                },
+                "minimumRealLocalFaceAreaM2": 0.0001299114072598854,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 61.912772176848634,
+                  "mean": 49.830293620153405,
+                  "median": 47.423103596205834,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 147.67333293169708,
+                  "mean": 83.02951264363806,
+                  "median": 84.94793786334036,
+                  "n": 22,
+                  "over120": 3,
+                  "over90": 9
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.6749195292705265,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "dbff82af91e2ad7691c3dae77f28b5e4fbfdcc370bbc3819d9910224a82b62b9",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.7903683232738378,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 147,
+                "actualLocalBelowGradeVertices": 113,
+                "actualLocalGradeMaximumM": 0.15373139407376724,
+                "actualLocalGradeMinimumM": -0.10847923945127813,
+                "actualOriginalTerminalMaximumGradeM": -0.15148888953741563,
+                "actualRootRingTopGradeProfileM": [
+                  0.15373139407376724,
+                  0.15139612657974566,
+                  0.15087164641851766,
+                  0.1479201127571769,
+                  0.14053514149386995,
+                  0.1309758560964864,
+                  0.11947625975173275,
+                  0.10611280631660383,
+                  0.09121520412082457
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 141,
+                "actualLocalBelowGradeVertices": 119,
+                "actualLocalGradeMaximumM": 0.15654033190556516,
+                "actualLocalGradeMinimumM": -0.11408741281333457,
+                "actualOriginalTerminalMaximumGradeM": -0.15148888953741563,
+                "actualRootRingTopGradeProfileM": [
+                  0.15654033190556516,
+                  0.15433878590913575,
+                  0.1534416334275118,
+                  0.1500485412599876,
+                  0.14210506974539272,
+                  0.1315525586079874,
+                  0.11969218204249876,
+                  0.1061731262423986,
+                  0.09121520412082457
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 169
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 122.4900255311743,
+                  "mean": 17.90704702437889,
+                  "median": 11.35754153422388,
+                  "n": 562,
+                  "over120": 1,
+                  "over90": 9
+                },
+                "minimumRealLocalFaceAreaM2": 0.00010569092117184253,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 67.4964883286499,
+                  "mean": 51.21287999270492,
+                  "median": 49.72771300833353,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 122.4900255311743,
+                  "mean": 62.53565447134081,
+                  "median": 65.39312484406275,
+                  "n": 22,
+                  "over120": 1,
+                  "over90": 3
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.9010341092137623,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "418b3bec38c8a097b5341e3250d1a135e94b6711a59daeb09a1644f4cf91d75f",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.8929132279514376,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 156,
+                "actualLocalBelowGradeVertices": 104,
+                "actualLocalGradeMaximumM": 0.16855043038164383,
+                "actualLocalGradeMinimumM": -0.12391940326398898,
+                "actualOriginalTerminalMaximumGradeM": -0.18391543901239582,
+                "actualRootRingTopGradeProfileM": [
+                  0.16855043038164383,
+                  0.16655739303298903,
+                  0.1667377407213459,
+                  0.16498313003375675,
+                  0.15809686659763547,
+                  0.1491459651526764,
+                  0.1381427428546337,
+                  0.12463870914340885,
+                  0.11025082587490569
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 142,
+                "actualLocalBelowGradeVertices": 118,
+                "actualLocalGradeMaximumM": 0.1736970994088749,
+                "actualLocalGradeMinimumM": -0.1305409867386028,
+                "actualOriginalTerminalMaximumGradeM": -0.18391543901239582,
+                "actualRootRingTopGradeProfileM": [
+                  0.1736970994088749,
+                  0.17187045102570722,
+                  0.171373276151681,
+                  0.16824686265430053,
+                  0.16039943821452424,
+                  0.14986302783219282,
+                  0.13823482213425362,
+                  0.1250320385228976,
+                  0.11025082587490569
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 193
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 165.74042575275143,
+                  "mean": 19.172120166926916,
+                  "median": 12.782242018529464,
+                  "n": 562,
+                  "over120": 1,
+                  "over90": 6
+                },
+                "minimumRealLocalFaceAreaM2": 7.350880065866997e-05,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 71.2570886366906,
+                  "mean": 49.99799851088985,
+                  "median": 46.807548110588655,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 86.1756973648747,
+                  "mean": 50.18959380930696,
+                  "median": 55.88893455675261,
+                  "n": 22,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.9971825791492708,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "b55130690b7bfdfd4a3d5a66ef7b9fdaed1c30d4091519c1fe7ed5e3461f9121",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 1,
+              "actualRestOldContacts": 1,
+              "actualRootRadiusFraction": 0.9829683103493073,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 160,
+                "actualLocalBelowGradeVertices": 100,
+                "actualLocalGradeMaximumM": 0.18161907613392922,
+                "actualLocalGradeMinimumM": -0.1373430989127421,
+                "actualOriginalTerminalMaximumGradeM": -0.18311696054505125,
+                "actualRootRingTopGradeProfileM": [
+                  0.18161907613392922,
+                  0.17983100049978637,
+                  0.18046470877476775,
+                  0.17942372887544641,
+                  0.1734979533047051,
+                  0.16476292562422407,
+                  0.15426759920998473,
+                  0.14044012303150805,
+                  0.12710548821394332
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 140,
+                "actualLocalBelowGradeVertices": 120,
+                "actualLocalGradeMaximumM": 0.18857564244831146,
+                "actualLocalGradeMinimumM": -0.1450705662329139,
+                "actualOriginalTerminalMaximumGradeM": -0.18311696054505125,
+                "actualRootRingTopGradeProfileM": [
+                  0.18857564244831146,
+                  0.18703555982233963,
+                  0.1868448157038823,
+                  0.18390918887771796,
+                  0.17609971662741247,
+                  0.16559448157488682,
+                  0.15455336239297296,
+                  0.14163034767136684,
+                  0.12710548821394332
+                ]
+              },
+              "actualWindNewContacts": 1,
+              "actualWindOldContacts": 1,
+              "frame": 226
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 177.18599670671648,
+                  "mean": 19.38112661995538,
+                  "median": 12.692454659256931,
+                  "n": 562,
+                  "over120": 1,
+                  "over90": 5
+                },
+                "minimumRealLocalFaceAreaM2": 6.006518940702117e-05,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 72.04499949744734,
+                  "mean": 46.38595032370487,
+                  "median": 41.36757318732736,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 75.25403997095259,
+                  "mean": 45.400800157197914,
+                  "median": 49.66993310116159,
+                  "n": 22,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.9999996971356381,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "e84f8ce375ec4c4ef277e106e1c7bafcc4bd486d34cc012af65cf27b3126f1fa",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 6,
+              "actualRestOldContacts": 6,
+              "actualRootRadiusFraction": 0.9998252278797026,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 163,
+                "actualLocalBelowGradeVertices": 97,
+                "actualLocalGradeMaximumM": 0.18365624300797576,
+                "actualLocalGradeMinimumM": -0.13978656238382398,
+                "actualOriginalTerminalMaximumGradeM": -0.18210853157741322,
+                "actualRootRingTopGradeProfileM": [
+                  0.18365624300797576,
+                  0.18196626741800903,
+                  0.18273165300867497,
+                  0.1818618453550052,
+                  0.17641042529794032,
+                  0.16767607716261948,
+                  0.157340176028655,
+                  0.1433867146332222,
+                  0.13038520068732115
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 140,
+                "actualLocalBelowGradeVertices": 120,
+                "actualLocalGradeMaximumM": 0.19104577885441024,
+                "actualLocalGradeMinimumM": -0.14782348123196956,
+                "actualOriginalTerminalMaximumGradeM": -0.18210853157741322,
+                "actualRootRingTopGradeProfileM": [
+                  0.19104577885441024,
+                  0.18965076741364234,
+                  0.18962706932032075,
+                  0.18680776176788838,
+                  0.17904922114064908,
+                  0.16861124327760235,
+                  0.15765048879310606,
+                  0.14481546178372195,
+                  0.13038520068732115
+                ]
+              },
+              "actualWindNewContacts": 6,
+              "actualWindOldContacts": 6,
+              "frame": 254
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 173.95115687732394,
+                  "mean": 19.400731900113602,
+                  "median": 12.779857175044526,
+                  "n": 562,
+                  "over120": 2,
+                  "over90": 5
+                },
+                "minimumRealLocalFaceAreaM2": 5.51217132856854e-05,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 71.6604849813981,
+                  "mean": 44.340693850972,
+                  "median": 39.09105096755693,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 73.81339447780258,
+                  "mean": 43.746373966150394,
+                  "median": 46.227417635816614,
+                  "n": 22,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 1.0,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "7066e883c33cc9a040320b3907ed35b22eddefccbf29a2db6be3ca12dc6869bd",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 7,
+              "actualRestOldContacts": 7,
+              "actualRootRadiusFraction": 1.0,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 165,
+                "actualLocalBelowGradeVertices": 95,
+                "actualLocalGradeMaximumM": 0.18337654361921274,
+                "actualLocalGradeMinimumM": -0.13978918283198438,
+                "actualOriginalTerminalMaximumGradeM": -0.1822327884085332,
+                "actualRootRingTopGradeProfileM": [
+                  0.18337654361921274,
+                  0.18172771425933534,
+                  0.18253009640376697,
+                  0.1817100347072777,
+                  0.17641165891352587,
+                  0.1676846996383272,
+                  0.15738350333981016,
+                  0.14340248939889724,
+                  0.1304815907585501
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 139,
+                "actualLocalBelowGradeVertices": 121,
+                "actualLocalGradeMaximumM": 0.1908689494858498,
+                "actualLocalGradeMinimumM": -0.14788427752546854,
+                "actualOriginalTerminalMaximumGradeM": -0.1822327884085332,
+                "actualRootRingTopGradeProfileM": [
+                  0.1908689494858498,
+                  0.18953118123549365,
+                  0.18956254587614488,
+                  0.1867915894532883,
+                  0.1790538065132671,
+                  0.1686484103642451,
+                  0.1576935466284593,
+                  0.14489668540113493,
+                  0.1304815907585501
+                ]
+              },
+              "actualWindNewContacts": 7,
+              "actualWindOldContacts": 7,
+              "frame": 282
+            }
+          ]
+        }
+      ]
+    },
+    "root/03": {
+      "actualChosenSourceOnlyRadiusThreshold": 0.55,
+      "actualExistingOriginalRootSourceRadiusFractions": {
+        "1": 0.017391822036279973,
+        "106": 0.45812445519188155,
+        "111": 0.4874910841000088,
+        "117": 0.5225198729473497,
+        "129": 0.5913747718468975,
+        "132": 0.6082479749727217,
+        "138": 0.6414736237879827,
+        "148": 0.6949650114433418,
+        "161": 0.760237843004461,
+        "169": 0.7976386681881424,
+        "18": 0.06824251744931983,
+        "193": 0.8946814954140723,
+        "226": 0.9817103015932511,
+        "254": 0.9994551709084933,
+        "28": 0.09207327060078417,
+        "282": 1.0,
+        "38": 0.12385089016967504,
+        "48": 0.16220358473302088,
+        "58": 0.20576426696401953,
+        "70": 0.2633501449694186,
+        "82": 0.32664520704972605,
+        "9": 0.04100782993577437,
+        "96": 0.4014255839750483
+      },
+      "actualMaterialMappedLoftParameters": [
+        0.14,
+        "cubic",
+        0.7,
+        0.35,
+        0.75
+      ],
+      "actualTriedRootRadiusThresholds": [
+        {
+          "actualAllSelectedSourceKeyChecksPassed": false,
+          "actualRootRadiusThreshold": 0.45,
+          "actualSourceKeyRows": [
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 147.2967096898172,
+                  "mean": 15.886983577140535,
+                  "median": 10.0827164778954,
+                  "n": 562,
+                  "over120": 12,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 9.543409088767438e-05,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 57.35142263968513,
+                  "mean": 35.66368360150275,
+                  "median": 37.383496864137186,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 147.2967096898172,
+                  "mean": 115.76377542612369,
+                  "median": 123.41291906562722,
+                  "n": 22,
+                  "over120": 12,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.0006481661063647857,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "1ec87b341b1f9625494e2bef6bb3deb7c18cdc14255ce18dab679e4b5c73afaf",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 25,
+              "actualRestOldContacts": 25,
+              "actualRootRadiusFraction": 0.45812445519188155,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 106,
+                "actualLocalBelowGradeVertices": 154,
+                "actualLocalGradeMaximumM": 0.09350870963208466,
+                "actualLocalGradeMinimumM": -0.07683739539464783,
+                "actualOriginalTerminalMaximumGradeM": -0.04364804310777527,
+                "actualRootRingTopGradeProfileM": [
+                  0.09350870963208466,
+                  0.0755043352596125,
+                  0.054462717537826756,
+                  0.03791464492565987,
+                  0.02725520135536704,
+                  0.019284614207013804,
+                  0.011658501261375749,
+                  0.003281954635824389,
+                  -0.005093107705057193
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 106,
+                "actualLocalBelowGradeVertices": 154,
+                "actualLocalGradeMaximumM": 0.09351058596837335,
+                "actualLocalGradeMinimumM": -0.07684058338411924,
+                "actualOriginalTerminalMaximumGradeM": -0.04364804310777527,
+                "actualRootRingTopGradeProfileM": [
+                  0.09351058596837335,
+                  0.07550575293938336,
+                  0.05446353060380158,
+                  0.03791836687422605,
+                  0.02725711345137278,
+                  0.0192855841476392,
+                  0.01165894257956359,
+                  0.003282065391964039,
+                  -0.005093107705057193
+                ]
+              },
+              "actualWindNewContacts": 25,
+              "actualWindOldContacts": 25,
+              "frame": 106
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 147.9196995041326,
+                  "mean": 15.913113451337326,
+                  "median": 10.1960255656737,
+                  "n": 562,
+                  "over120": 12,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00010076816347892519,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 57.93965946964453,
+                  "mean": 36.01494013373768,
+                  "median": 37.61407269233038,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 147.9196995041326,
+                  "mean": 115.35934292105168,
+                  "median": 122.31523587756129,
+                  "n": 22,
+                  "over120": 12,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.013306180306906648,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "816807459f8979278f37896cac9afc3b3a24ac0fc1b26b7551007a079016be17",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 25,
+              "actualRestOldContacts": 25,
+              "actualRootRadiusFraction": 0.4874910841000088,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 113,
+                "actualLocalBelowGradeVertices": 147,
+                "actualLocalGradeMaximumM": 0.09815198378375242,
+                "actualLocalGradeMinimumM": -0.08085200981873127,
+                "actualOriginalTerminalMaximumGradeM": -0.043711334283361415,
+                "actualRootRingTopGradeProfileM": [
+                  0.09815198378375242,
+                  0.08045294254741696,
+                  0.05963513795867752,
+                  0.043118136399832516,
+                  0.032499452138886366,
+                  0.02453449856763424,
+                  0.016878567338956516,
+                  0.008471663435913171,
+                  7.398326271357974e-05
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 113,
+                "actualLocalBelowGradeVertices": 147,
+                "actualLocalGradeMaximumM": 0.09819532965245734,
+                "actualLocalGradeMinimumM": -0.0809277210447342,
+                "actualOriginalTerminalMaximumGradeM": -0.043711334283361415,
+                "actualRootRingTopGradeProfileM": [
+                  0.09819532965245734,
+                  0.08048581128506734,
+                  0.059723577577943866,
+                  0.04320673856101299,
+                  0.0325469700614489,
+                  0.02455435289260967,
+                  0.016887848057851623,
+                  0.008474053289785788,
+                  7.398326271357974e-05
+                ]
+              },
+              "actualWindNewContacts": 25,
+              "actualWindOldContacts": 25,
+              "frame": 111
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 148.15992768337287,
+                  "mean": 15.904031718753858,
+                  "median": 10.546178172039358,
+                  "n": 562,
+                  "over120": 11,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00010558912568706173,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 58.64909613910155,
+                  "mean": 36.544855310828446,
+                  "median": 37.930209743535045,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 148.15992768337287,
+                  "mean": 114.18935391041265,
+                  "median": 119.92771859781857,
+                  "n": 22,
+                  "over120": 11,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.047571958463744735,
+              "actualNewRestUnexpectedContacts": 1,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "3623486f87ed3b069f1a74e01eb9fabe3bdbf46fd35c5fe843bd90e57f8091dc",
+              "actualNewWindUnexpectedContacts": 1,
+              "actualRestNewContacts": 19,
+              "actualRestOldContacts": 19,
+              "actualRootRadiusFraction": 0.5225198729473497,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 118,
+                "actualLocalBelowGradeVertices": 142,
+                "actualLocalGradeMaximumM": 0.1036849226192317,
+                "actualLocalGradeMinimumM": -0.08542944635630909,
+                "actualOriginalTerminalMaximumGradeM": -0.04386278468641465,
+                "actualRootRingTopGradeProfileM": [
+                  0.1036849226192317,
+                  0.08632928332819266,
+                  0.0658055336651434,
+                  0.04916163513255982,
+                  0.038669420278990924,
+                  0.030801604045238296,
+                  0.02313397585586746,
+                  0.014704819531542415,
+                  0.006279701006544227
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 118,
+                "actualLocalBelowGradeVertices": 142,
+                "actualLocalGradeMaximumM": 0.10385718828597205,
+                "actualLocalGradeMinimumM": -0.08574415169202022,
+                "actualOriginalTerminalMaximumGradeM": -0.04386278468641465,
+                "actualRootRingTopGradeProfileM": [
+                  0.10385718828597205,
+                  0.08645895676860918,
+                  0.06601875765985424,
+                  0.0495257522976678,
+                  0.038871386653841385,
+                  0.03086875611273366,
+                  0.02316666616853001,
+                  0.01471356696828732,
+                  0.006279701006544227
+                ]
+              },
+              "actualWindNewContacts": 19,
+              "actualWindOldContacts": 19,
+              "frame": 117
+            }
+          ]
+        },
+        {
+          "actualAllSelectedSourceKeyChecksPassed": true,
+          "actualRootRadiusThreshold": 0.55,
+          "actualSourceKeyRows": [
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 150.02117377760547,
+                  "mean": 16.02974033254015,
+                  "median": 10.496334768603965,
+                  "n": 562,
+                  "over120": 11,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00012601997129906085,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 59.72497824403385,
+                  "mean": 36.49241603217998,
+                  "median": 37.50880925482316,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 150.02117377760547,
+                  "mean": 114.08852108993729,
+                  "median": 118.73739797254308,
+                  "n": 22,
+                  "over120": 11,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.023806532241142087,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "10caa58972a7d07eb561ce7c328df4020b28775267368ef444fa671690c6b0cb",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 9,
+              "actualRestOldContacts": 9,
+              "actualRootRadiusFraction": 0.5913747718468975,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 122,
+                "actualLocalBelowGradeVertices": 138,
+                "actualLocalGradeMaximumM": 0.11510967899300974,
+                "actualLocalGradeMinimumM": -0.09481108963508635,
+                "actualOriginalTerminalMaximumGradeM": -0.04750243427344123,
+                "actualRootRingTopGradeProfileM": [
+                  0.11510967899300974,
+                  0.09830621408616914,
+                  0.07824273354345193,
+                  0.06183149003172694,
+                  0.05126671757844917,
+                  0.04335556547630685,
+                  0.03563863266769019,
+                  0.02713153447072106,
+                  0.01864865041289656
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 122,
+                "actualLocalBelowGradeVertices": 138,
+                "actualLocalGradeMaximumM": 0.11555383787872767,
+                "actualLocalGradeMinimumM": -0.09501146755756978,
+                "actualOriginalTerminalMaximumGradeM": -0.04750243427344123,
+                "actualRootRingTopGradeProfileM": [
+                  0.11555383787872767,
+                  0.09869478557513446,
+                  0.07852469640948145,
+                  0.06205240872732933,
+                  0.05139408625543722,
+                  0.04338679420194884,
+                  0.035652271810960964,
+                  0.027135650242169296,
+                  0.01864865041289656
+                ]
+              },
+              "actualWindNewContacts": 9,
+              "actualWindOldContacts": 9,
+              "frame": 129
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 149.91618660386084,
+                  "mean": 16.0063797120347,
+                  "median": 10.32960005379499,
+                  "n": 562,
+                  "over120": 9,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.0001282186739155088,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 60.170237349136514,
+                  "mean": 36.69355605003047,
+                  "median": 37.54302025607532,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 149.91618660386084,
+                  "mean": 113.18806537201945,
+                  "median": 116.987104498586,
+                  "n": 22,
+                  "over120": 9,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.045926642940491764,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "13e09a5bba17b33c29c3f2f7f81935da02738a145f55a80eb96569858a292cca",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.6082479749727217,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 125,
+                "actualLocalBelowGradeVertices": 135,
+                "actualLocalGradeMaximumM": 0.1178247467818068,
+                "actualLocalGradeMinimumM": -0.09683325306881425,
+                "actualOriginalTerminalMaximumGradeM": -0.0529713908653536,
+                "actualRootRingTopGradeProfileM": [
+                  0.1178247467818068,
+                  0.10116297227482117,
+                  0.08126584830039348,
+                  0.06470975639467239,
+                  0.05423011298931877,
+                  0.04641393080206543,
+                  0.03871832699078595,
+                  0.030206890113464283,
+                  0.02171831711731757
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 125,
+                "actualLocalBelowGradeVertices": 135,
+                "actualLocalGradeMaximumM": 0.11850887099392629,
+                "actualLocalGradeMinimumM": -0.09723980709070067,
+                "actualOriginalTerminalMaximumGradeM": -0.0529713908653536,
+                "actualRootRingTopGradeProfileM": [
+                  0.11850887099392629,
+                  0.10173469771418979,
+                  0.08162340813597918,
+                  0.06515125562543062,
+                  0.0544862728369734,
+                  0.04647877398927698,
+                  0.038742481513882,
+                  0.030214544047405797,
+                  0.02171831711731757
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 132
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 149.3060118862905,
+                  "mean": 15.930666006209227,
+                  "median": 10.434172571418815,
+                  "n": 562,
+                  "over120": 8,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.000129912168087897,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 61.077105892765005,
+                  "mean": 37.13955605866166,
+                  "median": 37.53716538362478,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 149.3060118862905,
+                  "mean": 110.58610466300398,
+                  "median": 112.36401679121512,
+                  "n": 22,
+                  "over120": 8,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.10716296333128714,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "f7e97ea58459cd4ecc8b3fd7c4cd1d3729e60920955bf606e85556abff61364e",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.6414736237879827,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 126,
+                "actualLocalBelowGradeVertices": 134,
+                "actualLocalGradeMaximumM": 0.12347032246114788,
+                "actualLocalGradeMinimumM": -0.10048294690938055,
+                "actualOriginalTerminalMaximumGradeM": -0.06861470376705414,
+                "actualRootRingTopGradeProfileM": [
+                  0.12347032246114788,
+                  0.10684114293816796,
+                  0.08719138086389089,
+                  0.07086512618390092,
+                  0.06001941521391637,
+                  0.05247653406057583,
+                  0.044857326187478466,
+                  0.036342923328357285,
+                  0.02784590013084924
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 126,
+                "actualLocalBelowGradeVertices": 134,
+                "actualLocalGradeMaximumM": 0.12442919089086557,
+                "actualLocalGradeMinimumM": -0.10152347586523858,
+                "actualOriginalTerminalMaximumGradeM": -0.06861470376705414,
+                "actualRootRingTopGradeProfileM": [
+                  0.12442919089086557,
+                  0.1078280286202181,
+                  0.08782349262919917,
+                  0.07134723029161207,
+                  0.06065931119944828,
+                  0.052645621493166275,
+                  0.04490074134976958,
+                  0.036358815350564185,
+                  0.02784590013084924
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 138
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 147.1378659433717,
+                  "mean": 15.803394546868057,
+                  "median": 10.345784491876055,
+                  "n": 562,
+                  "over120": 7,
+                  "over90": 14
+                },
+                "minimumRealLocalFaceAreaM2": 0.00012731708638632634,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 62.46660254852157,
+                  "mean": 37.854814056564585,
+                  "median": 37.10838276623262,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 147.1378659433717,
+                  "mean": 103.93458502253097,
+                  "median": 100.69483478310887,
+                  "n": 22,
+                  "over120": 7,
+                  "over90": 14
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.2444687667949736,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "adb38c19aec8f78b23c0b09d2850ac8ae6a1d37cc72a00d5bc1050a6403830ca",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.6949650114433418,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 129,
+                "actualLocalBelowGradeVertices": 131,
+                "actualLocalGradeMaximumM": 0.1332821868511932,
+                "actualLocalGradeMinimumM": -0.10625785575357087,
+                "actualOriginalTerminalMaximumGradeM": -0.10419067269995325,
+                "actualRootRingTopGradeProfileM": [
+                  0.1332821868511932,
+                  0.11692958412630321,
+                  0.09724305615427395,
+                  0.08114375930481302,
+                  0.07044722198488573,
+                  0.062422690615483084,
+                  0.05506166101707677,
+                  0.046508517197010664,
+                  0.03798118157627209
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 128,
+                "actualLocalBelowGradeVertices": 132,
+                "actualLocalGradeMaximumM": 0.13434056788579668,
+                "actualLocalGradeMinimumM": -0.10808174120608792,
+                "actualOriginalTerminalMaximumGradeM": -0.10419067269995325,
+                "actualRootRingTopGradeProfileM": [
+                  0.13434056788579668,
+                  0.11800560104323933,
+                  0.0981757331039413,
+                  0.08167269472796572,
+                  0.07101980171643346,
+                  0.0629585737414755,
+                  0.055091428155445085,
+                  0.046532660258924184,
+                  0.03798118157627209
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 148
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 141.54472925197783,
+                  "mean": 15.782079628495572,
+                  "median": 10.793373624630217,
+                  "n": 562,
+                  "over120": 5,
+                  "over90": 8
+                },
+                "minimumRealLocalFaceAreaM2": 0.0001229648198551871,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 65.04385506748011,
+                  "mean": 38.650736712990664,
+                  "median": 35.809201683812475,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 141.54472925197783,
+                  "mean": 92.08434633548846,
+                  "median": 83.39537360264092,
+                  "n": 22,
+                  "over120": 5,
+                  "over90": 8
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.450863416064486,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "4ac44529da97adbebf2591d90ab1c88a8cba210522aa7faad0f4c301cff560dd",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.760237843004461,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 132,
+                "actualLocalBelowGradeVertices": 128,
+                "actualLocalGradeMaximumM": 0.14593088191877024,
+                "actualLocalGradeMinimumM": -0.11458742813941503,
+                "actualOriginalTerminalMaximumGradeM": -0.1619905223836533,
+                "actualRootRingTopGradeProfileM": [
+                  0.14593088191877024,
+                  0.12988033099292573,
+                  0.11038501027530205,
+                  0.09410707308984849,
+                  0.0839594321861241,
+                  0.07547132667447452,
+                  0.06808651336666531,
+                  0.0593413878370766,
+                  0.050774548451322676
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 131,
+                "actualLocalBelowGradeVertices": 129,
+                "actualLocalGradeMaximumM": 0.14701653376238383,
+                "actualLocalGradeMinimumM": -0.11562007077886986,
+                "actualOriginalTerminalMaximumGradeM": -0.1619905223836533,
+                "actualRootRingTopGradeProfileM": [
+                  0.14701653376238383,
+                  0.13097637281127655,
+                  0.1113444626088592,
+                  0.09480327797660339,
+                  0.08458438404638276,
+                  0.07655592121004806,
+                  0.06840895219400098,
+                  0.05934445358216298,
+                  0.050774548451322676
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 161
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 136.34629689823944,
+                  "mean": 15.86439998749137,
+                  "median": 10.952125327054578,
+                  "n": 562,
+                  "over120": 5,
+                  "over90": 8
+                },
+                "minimumRealLocalFaceAreaM2": 0.00012343458414780292,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 67.13191858311698,
+                  "mean": 39.032550816377935,
+                  "median": 35.91503684331309,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 136.34629689823944,
+                  "mean": 84.04411597905204,
+                  "median": 76.80193593816455,
+                  "n": 22,
+                  "over120": 5,
+                  "over90": 7
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.5752075764751381,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "ad1d315457eea9a2917c73c2b4205e0ad63fbbe7094fdc27176fe1bd2f48cd5a",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.7976386681881424,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 136,
+                "actualLocalBelowGradeVertices": 124,
+                "actualLocalGradeMaximumM": 0.15346078520982961,
+                "actualLocalGradeMinimumM": -0.11934031808094137,
+                "actualOriginalTerminalMaximumGradeM": -0.19553974307116725,
+                "actualRootRingTopGradeProfileM": [
+                  0.15346078520982961,
+                  0.13756347184574574,
+                  0.11816343121046484,
+                  0.10188346250621921,
+                  0.0919422238174906,
+                  0.083317060420221,
+                  0.07581747818536766,
+                  0.06688112441675352,
+                  0.05825807610791764
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 132,
+                "actualLocalBelowGradeVertices": 128,
+                "actualLocalGradeMaximumM": 0.15451707327835745,
+                "actualLocalGradeMinimumM": -0.119777694970649,
+                "actualOriginalTerminalMaximumGradeM": -0.19553974307116725,
+                "actualRootRingTopGradeProfileM": [
+                  0.15451707327835745,
+                  0.13862750295445184,
+                  0.11909976179713515,
+                  0.10253703655379937,
+                  0.09247054659145978,
+                  0.08447910889044083,
+                  0.07630383881508732,
+                  0.06710982662721923,
+                  0.05825807610791764
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 169
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 114.7669410860061,
+                  "mean": 16.306242198444277,
+                  "median": 11.296464056736902,
+                  "n": 562,
+                  "over120": 0,
+                  "over90": 6
+                },
+                "minimumRealLocalFaceAreaM2": 0.0001389129655407329,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 73.18364314950868,
+                  "mean": 39.70376099034848,
+                  "median": 34.75812446272542,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 114.7669410860061,
+                  "mean": 63.2686337043049,
+                  "median": 58.75984350908952,
+                  "n": 22,
+                  "over120": 0,
+                  "over90": 5
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.8613135808213641,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "a468a6f389d130a4c32669b981a1140da318ffaf4fc1d6e5a60bcc179b75b5c4",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.8946814954140723,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 149,
+                "actualLocalBelowGradeVertices": 111,
+                "actualLocalGradeMaximumM": 0.1734425830031056,
+                "actualLocalGradeMinimumM": -0.1325188975773135,
+                "actualOriginalTerminalMaximumGradeM": -0.2682343838747461,
+                "actualRootRingTopGradeProfileM": [
+                  0.1734425830031056,
+                  0.15785574344676812,
+                  0.13865565905102376,
+                  0.1223494330657744,
+                  0.11220211453664107,
+                  0.10379083438076164,
+                  0.09627580445890857,
+                  0.08659136199825927,
+                  0.07791833352959679
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 136,
+                "actualLocalBelowGradeVertices": 124,
+                "actualLocalGradeMaximumM": 0.17431096460706696,
+                "actualLocalGradeMinimumM": -0.1325188975773135,
+                "actualOriginalTerminalMaximumGradeM": -0.2682343838747461,
+                "actualRootRingTopGradeProfileM": [
+                  0.17431096460706696,
+                  0.15872157258116315,
+                  0.1394210001290856,
+                  0.1227960174859669,
+                  0.11282856819171001,
+                  0.10496582742100767,
+                  0.09680332047266563,
+                  0.08744784029282654,
+                  0.07791833352959679
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 193
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 115.820145173899,
+                  "mean": 16.72389530258667,
+                  "median": 11.588887809312975,
+                  "n": 562,
+                  "over120": 0,
+                  "over90": 5
+                },
+                "minimumRealLocalFaceAreaM2": 0.0001733682256627721,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 78.75244287134959,
+                  "mean": 37.382506322673166,
+                  "median": 27.83392189494685,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 93.34775272245753,
+                  "mean": 49.05870959596959,
+                  "median": 47.88230255851752,
+                  "n": 22,
+                  "over120": 0,
+                  "over90": 2
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.9951785310804219,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "52e418e8afca1a2385b45fcb00702cfe99403da6dee550d6ac6ebf1718dc5338",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.9817103015932511,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 158,
+                "actualLocalBelowGradeVertices": 102,
+                "actualLocalGradeMaximumM": 0.19183210201985598,
+                "actualLocalGradeMinimumM": -0.14326023389637055,
+                "actualOriginalTerminalMaximumGradeM": -0.28585482386126887,
+                "actualRootRingTopGradeProfileM": [
+                  0.19183210201985598,
+                  0.1764520699682256,
+                  0.1573473943830794,
+                  0.14098618286930498,
+                  0.13014031861465702,
+                  0.12241383143280259,
+                  0.11519656757692562,
+                  0.10477035194183722,
+                  0.09656683251618262
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 139,
+                "actualLocalBelowGradeVertices": 121,
+                "actualLocalGradeMaximumM": 0.19308136144702231,
+                "actualLocalGradeMinimumM": -0.14326023389637055,
+                "actualOriginalTerminalMaximumGradeM": -0.28585482386126887,
+                "actualRootRingTopGradeProfileM": [
+                  0.19308136144702231,
+                  0.17770985669525807,
+                  0.15855943832354485,
+                  0.1418446150075462,
+                  0.13156525134940408,
+                  0.12380916877225323,
+                  0.11572662523353973,
+                  0.10630760931334758,
+                  0.09656683251618262
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 226
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 118.51743977268833,
+                  "mean": 16.72737333057125,
+                  "median": 11.75540649810123,
+                  "n": 562,
+                  "over120": 0,
+                  "over90": 3
+                },
+                "minimumRealLocalFaceAreaM2": 0.00018023920356466998,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 80.46565400808709,
+                  "mean": 33.49365571039693,
+                  "median": 22.99496128948245,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 84.31000696195834,
+                  "mean": 43.48924149774222,
+                  "median": 40.13489510102935,
+                  "n": 22,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.9999956059386027,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "6385233f32ecd362e2fb9ee2072651174807ee465a0bc53475bc2a312eeabcbe",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.9994551709084933,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 159,
+                "actualLocalBelowGradeVertices": 101,
+                "actualLocalGradeMaximumM": 0.1962588876999599,
+                "actualLocalGradeMinimumM": -0.14352802417933141,
+                "actualOriginalTerminalMaximumGradeM": -0.2856109283850756,
+                "actualRootRingTopGradeProfileM": [
+                  0.1962588876999599,
+                  0.18092798294906623,
+                  0.1618708097426656,
+                  0.14554833927372807,
+                  0.13483015498865653,
+                  0.1273554987113772,
+                  0.12034288969532007,
+                  0.11009984541417789,
+                  0.10193446974910295
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 140,
+                "actualLocalBelowGradeVertices": 120,
+                "actualLocalGradeMaximumM": 0.19882597484089568,
+                "actualLocalGradeMinimumM": -0.14352802417933141,
+                "actualOriginalTerminalMaximumGradeM": -0.2856109283850756,
+                "actualRootRingTopGradeProfileM": [
+                  0.19882597484089568,
+                  0.1835140566381428,
+                  0.16442129408909795,
+                  0.1476968301858719,
+                  0.13717004980233882,
+                  0.12931988071506442,
+                  0.12120127777385342,
+                  0.11174584296712846,
+                  0.10193446974910295
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 254
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 119.78626654356523,
+                  "mean": 16.73042248506581,
+                  "median": 11.948015127795937,
+                  "n": 562,
+                  "over120": 0,
+                  "over90": 3
+                },
+                "minimumRealLocalFaceAreaM2": 0.00017484344848269913,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 81.18164744322117,
+                  "mean": 31.598969541384765,
+                  "median": 20.131579931537644,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 80.31115119699744,
+                  "mean": 41.26890649449266,
+                  "median": 36.501400428174776,
+                  "n": 22,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 1.0,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "e267ee7207168ac7276cbc3738572c4cb3e793aa50b5b1c3d4be5c45766ba563",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 1.0,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 160,
+                "actualLocalBelowGradeVertices": 100,
+                "actualLocalGradeMaximumM": 0.19695578766924982,
+                "actualLocalGradeMinimumM": -0.14248145706041118,
+                "actualOriginalTerminalMaximumGradeM": -0.2852813289238272,
+                "actualRootRingTopGradeProfileM": [
+                  0.19695578766924982,
+                  0.18164794456073563,
+                  0.16261309512907968,
+                  0.14632168882080804,
+                  0.13565823765525176,
+                  0.12830522865339014,
+                  0.1213831382681674,
+                  0.11125374497021073,
+                  0.10309195991783197
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 140,
+                "actualLocalBelowGradeVertices": 120,
+                "actualLocalGradeMaximumM": 0.20018781133138663,
+                "actualLocalGradeMinimumM": -0.14248145706041118,
+                "actualOriginalTerminalMaximumGradeM": -0.2852813289238272,
+                "actualRootRingTopGradeProfileM": [
+                  0.20018781133138663,
+                  0.18489397102068114,
+                  0.16582071510172613,
+                  0.14908985269999503,
+                  0.13845745757658368,
+                  0.1305510538102229,
+                  0.12240622067997378,
+                  0.11293004658920447,
+                  0.10309195991783197
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 282
+            }
+          ]
+        }
+      ]
+    },
+    "root/04": {
+      "actualChosenSourceOnlyRadiusThreshold": 0.55,
+      "actualExistingOriginalRootSourceRadiusFractions": {
+        "1": 0.0144967023391083,
+        "106": 0.4583140204011599,
+        "111": 0.48733057040142824,
+        "117": 0.5219555971713,
+        "129": 0.5900641501251626,
+        "132": 0.6067639977371191,
+        "138": 0.6396503214655352,
+        "148": 0.692611704513253,
+        "161": 0.757297279630618,
+        "169": 0.7943909106851255,
+        "18": 0.05758423649234324,
+        "193": 0.8926359141327485,
+        "226": 0.9822830093634767,
+        "254": 0.9996089448403694,
+        "28": 0.08567599027133188,
+        "282": 1.0,
+        "38": 0.11758205182379637,
+        "48": 0.15540306314313798,
+        "58": 0.19729076132182538,
+        "70": 0.2539593872347675,
+        "82": 0.31598584864765117,
+        "9": 0.03424629599995146,
+        "96": 0.3939593394896676
+      },
+      "actualMaterialMappedLoftParameters": [
+        0.025,
+        "cubic",
+        0.43,
+        0.25,
+        0.75
+      ],
+      "actualTriedRootRadiusThresholds": [
+        {
+          "actualAllSelectedSourceKeyChecksPassed": false,
+          "actualRootRadiusThreshold": 0.45,
+          "actualSourceKeyRows": [
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 157.61240740760178,
+                  "mean": 16.179316724116784,
+                  "median": 10.365760327486313,
+                  "n": 562,
+                  "over120": 14,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00016756988290497201,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 57.62086729677327,
+                  "mean": 45.867943362009704,
+                  "median": 47.80597825243433,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 157.61240740760178,
+                  "mean": 116.77052122779975,
+                  "median": 124.48134923931393,
+                  "n": 22,
+                  "over120": 14,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.0006786083494731472,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "251577e2eefafc161ef3aa121649fb57cc2544d458aba8ea2277768df174435f",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 25,
+              "actualRestOldContacts": 25,
+              "actualRootRadiusFraction": 0.4583140204011599,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 133,
+                "actualLocalBelowGradeVertices": 127,
+                "actualLocalGradeMaximumM": 0.10818713784240344,
+                "actualLocalGradeMinimumM": -0.0640978406723803,
+                "actualOriginalTerminalMaximumGradeM": -0.05130842025592884,
+                "actualRootRingTopGradeProfileM": [
+                  0.10818713784240344,
+                  0.09888018271084875,
+                  0.08938299885636658,
+                  0.07957832216346447,
+                  0.0680397986573397,
+                  0.055215583556426695,
+                  0.042213415787780345,
+                  0.02897667295109321,
+                  0.015338747069580695
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 133,
+                "actualLocalBelowGradeVertices": 127,
+                "actualLocalGradeMaximumM": 0.1081951547827447,
+                "actualLocalGradeMinimumM": -0.06409857206089242,
+                "actualOriginalTerminalMaximumGradeM": -0.05130842025592884,
+                "actualRootRingTopGradeProfileM": [
+                  0.1081951547827447,
+                  0.0988873176936632,
+                  0.08938889763995848,
+                  0.0795824932418149,
+                  0.06804198746086808,
+                  0.05521671048775764,
+                  0.042213970708945406,
+                  0.028976820822367168,
+                  0.015338747069580695
+                ]
+              },
+              "actualWindNewContacts": 25,
+              "actualWindOldContacts": 25,
+              "frame": 106
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 157.82001077734338,
+                  "mean": 16.259352143215057,
+                  "median": 10.47838290130519,
+                  "n": 562,
+                  "over120": 14,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00017844806482158148,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 58.882383099097126,
+                  "mean": 46.74175175504197,
+                  "median": 48.21401405070107,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 157.82001077734338,
+                  "mean": 116.45416606469801,
+                  "median": 123.39052776749097,
+                  "n": 22,
+                  "over120": 14,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.013195175451517714,
+              "actualNewRestUnexpectedContacts": 1,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "0d840ea638353293f8d36dce206f73eb7f081b402721fb99be9b524dcd4f82e9",
+              "actualNewWindUnexpectedContacts": 1,
+              "actualRestNewContacts": 23,
+              "actualRestOldContacts": 25,
+              "actualRootRadiusFraction": 0.48733057040142824,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 133,
+                "actualLocalBelowGradeVertices": 127,
+                "actualLocalGradeMaximumM": 0.11371586489800754,
+                "actualLocalGradeMinimumM": -0.06888278056869657,
+                "actualOriginalTerminalMaximumGradeM": -0.055482638618115386,
+                "actualRootRingTopGradeProfileM": [
+                  0.11371586489800754,
+                  0.10461092918331599,
+                  0.0952832106376788,
+                  0.08556286483030544,
+                  0.074112762081192,
+                  0.06137843327181628,
+                  0.0484334493328093,
+                  0.03523146724703931,
+                  0.021620377043696404
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 133,
+                "actualLocalBelowGradeVertices": 127,
+                "actualLocalGradeMaximumM": 0.11389254742009987,
+                "actualLocalGradeMinimumM": -0.0688958592609504,
+                "actualOriginalTerminalMaximumGradeM": -0.055482638618115386,
+                "actualRootRingTopGradeProfileM": [
+                  0.11389254742009987,
+                  0.10476851950300438,
+                  0.09541471703304234,
+                  0.0856578356979466,
+                  0.07416511379122505,
+                  0.06139927515932063,
+                  0.048444211895412446,
+                  0.03523445940850098,
+                  0.021620377043696404
+                ]
+              },
+              "actualWindNewContacts": 23,
+              "actualWindOldContacts": 25,
+              "frame": 111
+            }
+          ]
+        },
+        {
+          "actualAllSelectedSourceKeyChecksPassed": true,
+          "actualRootRadiusThreshold": 0.55,
+          "actualSourceKeyRows": [
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 158.53235473069745,
+                  "mean": 16.455371199895616,
+                  "median": 10.18109385501219,
+                  "n": 562,
+                  "over120": 11,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.0002263319180941717,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 61.0063846164061,
+                  "mean": 47.84766910300675,
+                  "median": 48.003545840052745,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 158.53235473069745,
+                  "mean": 115.83477870523076,
+                  "median": 120.36381867271636,
+                  "n": 22,
+                  "over120": 11,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.02236836147822009,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "676fc7547e7402ead52bb88ddcea8ea6c355424dbefb89f50fda297a3a2a4789",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 9,
+              "actualRestOldContacts": 9,
+              "actualRootRadiusFraction": 0.5900641501251626,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 135,
+                "actualLocalBelowGradeVertices": 125,
+                "actualLocalGradeMaximumM": 0.13381648553942457,
+                "actualLocalGradeMinimumM": -0.08666189821038713,
+                "actualOriginalTerminalMaximumGradeM": -0.08767226087792394,
+                "actualRootRingTopGradeProfileM": [
+                  0.13381648553942457,
+                  0.125439038478863,
+                  0.1167291909615643,
+                  0.10731248775908653,
+                  0.09604721359274918,
+                  0.0835579641504786,
+                  0.07081682108908048,
+                  0.05775096705947468,
+                  0.044228772642054194
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 135,
+                "actualLocalBelowGradeVertices": 125,
+                "actualLocalGradeMaximumM": 0.13427848315212162,
+                "actualLocalGradeMinimumM": -0.08709584389009688,
+                "actualOriginalTerminalMaximumGradeM": -0.08767226087792394,
+                "actualRootRingTopGradeProfileM": [
+                  0.13427848315212162,
+                  0.1258556367608179,
+                  0.11706734889069036,
+                  0.1075351158108073,
+                  0.09618051515086697,
+                  0.08359082212317856,
+                  0.07082722642847157,
+                  0.05775506631794593,
+                  0.044228772642054194
+                ]
+              },
+              "actualWindNewContacts": 9,
+              "actualWindOldContacts": 9,
+              "frame": 129
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 158.3026715525053,
+                  "mean": 16.449195521096318,
+                  "median": 10.145008595370864,
+                  "n": 562,
+                  "over120": 10,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.0002301249616371296,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 61.63978667182354,
+                  "mean": 48.15498409332728,
+                  "median": 48.21122578942902,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 158.3026715525053,
+                  "mean": 115.08040717167468,
+                  "median": 118.98553852659315,
+                  "n": 22,
+                  "over120": 10,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.043721262538152214,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "9e9ff0a5466a9761413a1232f4515cc722ffc8c1c84b7a9f98a84300eec82856",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.6067639977371191,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 136,
+                "actualLocalBelowGradeVertices": 124,
+                "actualLocalGradeMaximumM": 0.1366721315521528,
+                "actualLocalGradeMinimumM": -0.08954447502730477,
+                "actualOriginalTerminalMaximumGradeM": -0.09527211981020205,
+                "actualRootRingTopGradeProfileM": [
+                  0.1366721315521528,
+                  0.12843710422516383,
+                  0.11990239748191335,
+                  0.11067013908726045,
+                  0.09950272611657088,
+                  0.08713857660986818,
+                  0.0744619964668606,
+                  0.0614297636696554,
+                  0.04792917534137843
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 136,
+                "actualLocalBelowGradeVertices": 124,
+                "actualLocalGradeMaximumM": 0.137637533669319,
+                "actualLocalGradeMinimumM": -0.09012406426383832,
+                "actualOriginalTerminalMaximumGradeM": -0.09527211981020205,
+                "actualRootRingTopGradeProfileM": [
+                  0.137637533669319,
+                  0.12931085931042127,
+                  0.12061609855232927,
+                  0.11111951900212909,
+                  0.09977386470561171,
+                  0.08720751257528328,
+                  0.07447778474235024,
+                  0.061436937179567545,
+                  0.04792917534137843
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 132
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 157.44993296714514,
+                  "mean": 16.413600330898134,
+                  "median": 10.41643266488342,
+                  "n": 562,
+                  "over120": 9,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00023217011919073375,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 63.11897336973139,
+                  "mean": 48.835289654324335,
+                  "median": 48.68734324915657,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 157.44993296714514,
+                  "mean": 112.86377666912999,
+                  "median": 115.05122478544418,
+                  "n": 22,
+                  "over120": 9,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.10325510695447715,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "6f587e722f746ef8c2a1d8c284d24846757de863af9bbae99467d21304340fef",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.6396503214655352,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 137,
+                "actualLocalBelowGradeVertices": 123,
+                "actualLocalGradeMaximumM": 0.14173685928579327,
+                "actualLocalGradeMinimumM": -0.09551378358463357,
+                "actualOriginalTerminalMaximumGradeM": -0.11239229578883182,
+                "actualRootRingTopGradeProfileM": [
+                  0.14173685928579327,
+                  0.13383817373007517,
+                  0.12573025682594183,
+                  0.11699753457319295,
+                  0.10623795081031234,
+                  0.09420250415240015,
+                  0.0817017430009583,
+                  0.06872204957386586,
+                  0.055274408362758785
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 136,
+                "actualLocalBelowGradeVertices": 124,
+                "actualLocalGradeMaximumM": 0.14430829605233958,
+                "actualLocalGradeMinimumM": -0.09605736335691746,
+                "actualOriginalTerminalMaximumGradeM": -0.11239229578883182,
+                "actualRootRingTopGradeProfileM": [
+                  0.14430829605233958,
+                  0.13618109028659084,
+                  0.12766531126322098,
+                  0.11824462495369116,
+                  0.10711711542281074,
+                  0.09453857918938052,
+                  0.08171318074509737,
+                  0.06873384954602171,
+                  0.055274408362758785
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 138
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 154.99824837955342,
+                  "mean": 16.296811281399332,
+                  "median": 10.031111439150315,
+                  "n": 562,
+                  "over120": 7,
+                  "over90": 15
+                },
+                "minimumRealLocalFaceAreaM2": 0.00022308014364899603,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 65.95063245755652,
+                  "mean": 50.04086709903913,
+                  "median": 49.313734071566444,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 154.99824837955342,
+                  "mean": 107.19475578928763,
+                  "median": 105.71146524272967,
+                  "n": 22,
+                  "over120": 7,
+                  "over90": 15
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.23764643003141406,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "eb443714cfb05b7374d8ae652f90b0a4b503fb39603517c751413ec2be05f272",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.692611704513253,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 141,
+                "actualLocalBelowGradeVertices": 119,
+                "actualLocalGradeMaximumM": 0.1508602019816334,
+                "actualLocalGradeMinimumM": -0.1048644801633764,
+                "actualOriginalTerminalMaximumGradeM": -0.14113694884320363,
+                "actualRootRingTopGradeProfileM": [
+                  0.1508602019816334,
+                  0.14355459316857094,
+                  0.1362914025361565,
+                  0.1282158431185767,
+                  0.11746543734402005,
+                  0.10568314046851807,
+                  0.09364505344389581,
+                  0.08067199708939889,
+                  0.06730532103830802
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 140,
+                "actualLocalBelowGradeVertices": 120,
+                "actualLocalGradeMaximumM": 0.15528697632009106,
+                "actualLocalGradeMinimumM": -0.10544845789232292,
+                "actualOriginalTerminalMaximumGradeM": -0.14113694884320363,
+                "actualRootRingTopGradeProfileM": [
+                  0.15528697632009106,
+                  0.14746825344491618,
+                  0.13925091762843494,
+                  0.13022011576331502,
+                  0.11946898435298048,
+                  0.10704337485474584,
+                  0.09411396390235909,
+                  0.08069395782611459,
+                  0.06730532103830802
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 148
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 150.2810678232468,
+                  "mean": 16.28194650657118,
+                  "median": 10.225514798157903,
+                  "n": 562,
+                  "over120": 6,
+                  "over90": 11
+                },
+                "minimumRealLocalFaceAreaM2": 0.0002023370149274822,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 69.82639161333674,
+                  "mean": 51.64130652486174,
+                  "median": 50.49622870495901,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 150.2810678232468,
+                  "mean": 97.04469470688413,
+                  "median": 91.18074229201956,
+                  "n": 22,
+                  "over120": 6,
+                  "over90": 11
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.4411126943009417,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "fbb9f3dfa5d7004bfbf6613dd5a4bf48209950d409f264c498ce0e824ef8805d",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.757297279630618,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 144,
+                "actualLocalBelowGradeVertices": 116,
+                "actualLocalGradeMaximumM": 0.16478904912865627,
+                "actualLocalGradeMinimumM": -0.11589383093342093,
+                "actualOriginalTerminalMaximumGradeM": -0.17590640653488795,
+                "actualRootRingTopGradeProfileM": [
+                  0.16478904912865627,
+                  0.15739110154992797,
+                  0.1496711846146071,
+                  0.1423472382399045,
+                  0.13290600431505223,
+                  0.12012891298257722,
+                  0.10876712740201787,
+                  0.09559205932697784,
+                  0.08233061625072113
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 142,
+                "actualLocalBelowGradeVertices": 118,
+                "actualLocalGradeMaximumM": 0.16905360714693907,
+                "actualLocalGradeMinimumM": -0.11664978550015247,
+                "actualOriginalTerminalMaximumGradeM": -0.17590640653488795,
+                "actualRootRingTopGradeProfileM": [
+                  0.16905360714693907,
+                  0.16159042648708002,
+                  0.15373741412764644,
+                  0.14526815396136847,
+                  0.13471312526265,
+                  0.12249743480492914,
+                  0.10971531006576837,
+                  0.09631442329743677,
+                  0.08233061625072113
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 161
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 146.5632890544037,
+                  "mean": 16.379324107515142,
+                  "median": 10.797995541067259,
+                  "n": 562,
+                  "over120": 5,
+                  "over90": 9
+                },
+                "minimumRealLocalFaceAreaM2": 0.00019135645680836978,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 72.12193158741363,
+                  "mean": 52.59497341951795,
+                  "median": 50.872042629722564,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 146.5632890544037,
+                  "mean": 90.08897197392558,
+                  "median": 82.6260648186861,
+                  "n": 22,
+                  "over120": 5,
+                  "over90": 9
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.5644763442317604,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "2e7ccbb48415b05b27a6013f58254cf1a32f8513ca3e2b3d25ff40b0e4769a18",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.7943909106851255,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 145,
+                "actualLocalBelowGradeVertices": 115,
+                "actualLocalGradeMaximumM": 0.17324579172505442,
+                "actualLocalGradeMinimumM": -0.12207652662490925,
+                "actualOriginalTerminalMaximumGradeM": -0.19462021833017248,
+                "actualRootRingTopGradeProfileM": [
+                  0.17324579172505442,
+                  0.16601523972599252,
+                  0.15842547929382195,
+                  0.15046661313020895,
+                  0.14185483200673757,
+                  0.1291267503677975,
+                  0.11768446576964521,
+                  0.10438884565529483,
+                  0.09135211256248803
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 142,
+                "actualLocalBelowGradeVertices": 118,
+                "actualLocalGradeMaximumM": 0.17710156029287588,
+                "actualLocalGradeMinimumM": -0.12294265439034545,
+                "actualOriginalTerminalMaximumGradeM": -0.19462021833017248,
+                "actualRootRingTopGradeProfileM": [
+                  0.17710156029287588,
+                  0.1698240005909357,
+                  0.1621679167980294,
+                  0.15393981621052055,
+                  0.14347306332937976,
+                  0.13137931432166372,
+                  0.11870938277986008,
+                  0.10535251955210534,
+                  0.09135211256248803
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 169
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 130.38273005110136,
+                  "mean": 16.989588585029352,
+                  "median": 11.165084064439952,
+                  "n": 562,
+                  "over120": 2,
+                  "over90": 9
+                },
+                "minimumRealLocalFaceAreaM2": 0.00019657133236368642,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 77.69564296148631,
+                  "mean": 55.33205631580713,
+                  "median": 50.93013516196578,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 130.38273005110136,
+                  "mean": 71.54262267741781,
+                  "median": 66.82705426831066,
+                  "n": 22,
+                  "over120": 2,
+                  "over90": 5
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.8563914222508654,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "28c7df3e69f16d082f33bd4ca314bf48c360eb59ce06afacd427ea50cc34dc2a",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 0,
+              "actualRootRadiusFraction": 0.8926359141327485,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 146,
+                "actualLocalBelowGradeVertices": 114,
+                "actualLocalGradeMaximumM": 0.19578435099398023,
+                "actualLocalGradeMinimumM": -0.13876325875862813,
+                "actualOriginalTerminalMaximumGradeM": -0.22813559418503937,
+                "actualRootRingTopGradeProfileM": [
+                  0.19578435099398023,
+                  0.18889809892740658,
+                  0.18158514550343943,
+                  0.17276698311874797,
+                  0.16401974436757366,
+                  0.1525793988928978,
+                  0.1410804122190033,
+                  0.1270216398864359,
+                  0.11466283212749546
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 139,
+                "actualLocalBelowGradeVertices": 121,
+                "actualLocalGradeMaximumM": 0.1982110481187835,
+                "actualLocalGradeMinimumM": -0.13903924273576582,
+                "actualOriginalTerminalMaximumGradeM": -0.22813559418503937,
+                "actualRootRingTopGradeProfileM": [
+                  0.1982110481187835,
+                  0.19131874070254745,
+                  0.18423662010111075,
+                  0.17622022895866782,
+                  0.16592898104799042,
+                  0.15410115665320792,
+                  0.14174417189626312,
+                  0.1286072387460286,
+                  0.11466283212749546
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 0,
+              "frame": 193
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 123.8090331420964,
+                  "mean": 17.70769433863946,
+                  "median": 12.032856153545096,
+                  "n": 562,
+                  "over120": 1,
+                  "over90": 8
+                },
+                "minimumRealLocalFaceAreaM2": 0.00023417498212688088,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 81.82227697841276,
+                  "mean": 55.1564943136303,
+                  "median": 47.10119789149137,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 109.714646748062,
+                  "mean": 59.35979869855387,
+                  "median": 62.289245781787926,
+                  "n": 22,
+                  "over120": 0,
+                  "over90": 3
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.9954718086409561,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "2823abcbeba97bb41d316817687737ec12c60b72877e96ba9dffa83b4b4d4841",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 2,
+              "actualRootRadiusFraction": 0.9822830093634767,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 155,
+                "actualLocalBelowGradeVertices": 105,
+                "actualLocalGradeMaximumM": 0.2162601734735998,
+                "actualLocalGradeMinimumM": -0.15316420996608207,
+                "actualOriginalTerminalMaximumGradeM": -0.22640620961331023,
+                "actualRootRingTopGradeProfileM": [
+                  0.2162601734735998,
+                  0.20964271823094516,
+                  0.20251785104745806,
+                  0.1936121884764131,
+                  0.1836963383677558,
+                  0.1734479737657604,
+                  0.16202269709483955,
+                  0.14748029743958382,
+                  0.13558112997029956
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 139,
+                "actualLocalBelowGradeVertices": 121,
+                "actualLocalGradeMaximumM": 0.21745667330206198,
+                "actualLocalGradeMinimumM": -0.15316420996608207,
+                "actualOriginalTerminalMaximumGradeM": -0.22640620961331023,
+                "actualRootRingTopGradeProfileM": [
+                  0.21745667330206198,
+                  0.21087357469206897,
+                  0.20410611253308822,
+                  0.19611308285803325,
+                  0.18587915989507955,
+                  0.1742435994745207,
+                  0.16219964628631472,
+                  0.14936035161908107,
+                  0.13558112997029956
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 2,
+              "frame": 226
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 128.92907128147615,
+                  "mean": 17.695803827045992,
+                  "median": 12.275763147731965,
+                  "n": 562,
+                  "over120": 1,
+                  "over90": 6
+                },
+                "minimumRealLocalFaceAreaM2": 0.000216025295880388,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 83.71756712674275,
+                  "mean": 52.603417039716014,
+                  "median": 42.17951472237593,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 101.01022278614124,
+                  "mean": 55.23161204251594,
+                  "median": 57.02546868159375,
+                  "n": 22,
+                  "over120": 0,
+                  "over90": 2
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 0.9999977357697385,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "0014ca9fcc4370608b14ee5afc1bebfc09025ae31451650852a326b609044171",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 2,
+              "actualRootRadiusFraction": 0.9996089448403694,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 157,
+                "actualLocalBelowGradeVertices": 103,
+                "actualLocalGradeMaximumM": 0.2213188547111442,
+                "actualLocalGradeMinimumM": -0.15465716208572755,
+                "actualOriginalTerminalMaximumGradeM": -0.22453158641700038,
+                "actualRootRingTopGradeProfileM": [
+                  0.2213188547111442,
+                  0.21479336800113136,
+                  0.20773128647356978,
+                  0.19877386150831702,
+                  0.18861679832669836,
+                  0.17860444848139878,
+                  0.1670821271871128,
+                  0.15261704161664327,
+                  0.1406823037190123
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 140,
+                "actualLocalBelowGradeVertices": 120,
+                "actualLocalGradeMaximumM": 0.22222011948880865,
+                "actualLocalGradeMinimumM": -0.15465716208572755,
+                "actualOriginalTerminalMaximumGradeM": -0.22453158641700038,
+                "actualRootRingTopGradeProfileM": [
+                  0.22222011948880865,
+                  0.21593618738626952,
+                  0.20923415259026515,
+                  0.20119781856084573,
+                  0.19089292067764635,
+                  0.17920494900555042,
+                  0.16716873177381095,
+                  0.15439031093322975,
+                  0.1406823037190123
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 2,
+              "frame": 254
+            },
+            {
+              "actualGradeContinuityPreserved": true,
+              "actualLocalSurfaceMetrics": {
+                "allLocalSharedEdgeDihedralDegrees": {
+                  "max": 131.03471637596593,
+                  "mean": 17.673885369332684,
+                  "median": 12.19159564704273,
+                  "n": 562,
+                  "over120": 1,
+                  "over90": 6
+                },
+                "minimumRealLocalFaceAreaM2": 0.00020831673874620207,
+                "shaftBoundaryDihedralDegrees": {
+                  "max": 84.50256133402866,
+                  "mean": 51.17405381017482,
+                  "median": 40.06047095674844,
+                  "n": 24,
+                  "over120": 0,
+                  "over90": 0
+                },
+                "sharedHostBoundaryDihedralDegrees": {
+                  "max": 98.62266433218768,
+                  "mean": 53.724538238053896,
+                  "median": 54.19445460898677,
+                  "n": 22,
+                  "over120": 0,
+                  "over90": 2
+                },
+                "zeroLocalFaces": 0
+              },
+              "actualMaterialTransitionWeight": 1.0,
+              "actualNewRestUnexpectedContacts": 0,
+              "actualNewSourceWoodHashIfThisIndividualRootAlone": "ae04db03f1f802ca8b8749165fff8cdd4e1219e51b6d61f84e6a6f0c8f97d866",
+              "actualNewWindUnexpectedContacts": 0,
+              "actualRestNewContacts": 0,
+              "actualRestOldContacts": 2,
+              "actualRootRadiusFraction": 1.0,
+              "actualTrueOriginalSoilAfter": {
+                "actualLocalAboveGradeVertices": 157,
+                "actualLocalBelowGradeVertices": 103,
+                "actualLocalGradeMaximumM": 0.22211803973672817,
+                "actualLocalGradeMinimumM": -0.15395339965485166,
+                "actualOriginalTerminalMaximumGradeM": -0.224209154822161,
+                "actualRootRingTopGradeProfileM": [
+                  0.22211803973672817,
+                  0.2156306294697022,
+                  0.20859290935094507,
+                  0.19961742794764586,
+                  0.18939046840587426,
+                  0.17941736597018615,
+                  0.16782878605890533,
+                  0.15341088889830623,
+                  0.14143796535993494
+                ]
+              },
+              "actualTrueOriginalSoilBefore": {
+                "actualLocalAboveGradeVertices": 141,
+                "actualLocalBelowGradeVertices": 119,
+                "actualLocalGradeMaximumM": 0.22303120930762443,
+                "actualLocalGradeMinimumM": -0.15395339965485166,
+                "actualOriginalTerminalMaximumGradeM": -0.224209154822161,
+                "actualRootRingTopGradeProfileM": [
+                  0.22303120930762443,
+                  0.2167651682462467,
+                  0.21007143531113648,
+                  0.2020119208251028,
+                  0.19167027121435515,
+                  0.17995243470840142,
+                  0.16789000602462234,
+                  0.15512085168437476,
+                  0.14143796535993494
+                ]
+              },
+              "actualWindNewContacts": 0,
+              "actualWindOldContacts": 2,
+              "frame": 282
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "kind": "Actual native Copper source 23 original key locations, physical root radius-gated true original aperture mapped loft, real original terrain and original native wind source geometry; between-key and full season still pending",
+  "nativeStarted": false
+}

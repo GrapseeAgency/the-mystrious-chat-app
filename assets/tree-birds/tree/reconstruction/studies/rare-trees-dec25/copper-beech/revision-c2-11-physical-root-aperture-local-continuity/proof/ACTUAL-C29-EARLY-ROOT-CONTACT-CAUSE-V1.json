@@ -1,0 +1,379 @@
+{
+  "actualExactTargetedIntervalProofs": [
+    {
+      "actualConservativePairCount": 11358,
+      "actualRootSourceContactPairDiagnostics": [
+        {
+          "actualMappedRootCandidateVerticesInTrianglePair": [
+            "root/03",
+            "root/04"
+          ],
+          "actualMeasuredOriginalOwners": [
+            [
+              "root/03"
+            ],
+            [
+              "root/04"
+            ]
+          ],
+          "actualNewRestContact": true,
+          "actualNewWindContact": true,
+          "actualOriginalSourceTriangleIDs": [
+            18499,
+            20214
+          ],
+          "actualOriginalSourceTriangleVertexIDs": [
+            [
+              212900,
+              212901,
+              8412
+            ],
+            [
+              212932,
+              212933,
+              212955
+            ]
+          ],
+          "actualRestNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/04"
+          ],
+          "actualWindNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/04"
+          ],
+          "frame": 123.0
+        },
+        {
+          "actualMappedRootCandidateVerticesInTrianglePair": [
+            "root/03",
+            "root/04"
+          ],
+          "actualMeasuredOriginalOwners": [
+            [
+              "root/03"
+            ],
+            [
+              "root/04"
+            ]
+          ],
+          "actualNewRestContact": true,
+          "actualNewWindContact": true,
+          "actualOriginalSourceTriangleIDs": [
+            18497,
+            20214
+          ],
+          "actualOriginalSourceTriangleVertexIDs": [
+            [
+              212899,
+              212900,
+              8410
+            ],
+            [
+              212932,
+              212933,
+              212955
+            ]
+          ],
+          "actualRestNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/03",
+            "root/04"
+          ],
+          "actualWindNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/03",
+            "root/04"
+          ],
+          "frame": 124.0
+        },
+        {
+          "actualMappedRootCandidateVerticesInTrianglePair": [
+            "root/03",
+            "root/04"
+          ],
+          "actualMeasuredOriginalOwners": [
+            [
+              "root/03"
+            ],
+            [
+              "root/04"
+            ]
+          ],
+          "actualNewRestContact": true,
+          "actualNewWindContact": true,
+          "actualOriginalSourceTriangleIDs": [
+            18497,
+            20214
+          ],
+          "actualOriginalSourceTriangleVertexIDs": [
+            [
+              212899,
+              212900,
+              8410
+            ],
+            [
+              212932,
+              212933,
+              212955
+            ]
+          ],
+          "actualRestNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/04"
+          ],
+          "actualWindNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/04"
+          ],
+          "frame": 124.5
+        },
+        {
+          "actualMappedRootCandidateVerticesInTrianglePair": [
+            "root/03",
+            "root/04"
+          ],
+          "actualMeasuredOriginalOwners": [
+            [
+              "root/03"
+            ],
+            [
+              "root/04"
+            ]
+          ],
+          "actualNewRestContact": true,
+          "actualNewWindContact": true,
+          "actualOriginalSourceTriangleIDs": [
+            18498,
+            20214
+          ],
+          "actualOriginalSourceTriangleVertexIDs": [
+            [
+              212900,
+              8411,
+              8410
+            ],
+            [
+              212932,
+              212933,
+              212955
+            ]
+          ],
+          "actualRestNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/04"
+          ],
+          "actualWindNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/04"
+          ],
+          "frame": 124.5
+        },
+        {
+          "actualMappedRootCandidateVerticesInTrianglePair": [
+            "root/03",
+            "root/04"
+          ],
+          "actualMeasuredOriginalOwners": [
+            [
+              "root/03"
+            ],
+            [
+              "root/04"
+            ]
+          ],
+          "actualNewRestContact": true,
+          "actualNewWindContact": true,
+          "actualOriginalSourceTriangleIDs": [
+            18500,
+            20214
+          ],
+          "actualOriginalSourceTriangleVertexIDs": [
+            [
+              212900,
+              8412,
+              8411
+            ],
+            [
+              212932,
+              212933,
+              212955
+            ]
+          ],
+          "actualRestNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/04"
+          ],
+          "actualWindNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/04"
+          ],
+          "frame": 124.5
+        },
+        {
+          "actualMappedRootCandidateVerticesInTrianglePair": [
+            "root/03",
+            "root/04"
+          ],
+          "actualMeasuredOriginalOwners": [
+            [
+              "root/03"
+            ],
+            [
+              "root/04"
+            ]
+          ],
+          "actualNewRestContact": true,
+          "actualNewWindContact": true,
+          "actualOriginalSourceTriangleIDs": [
+            16807,
+            20261
+          ],
+          "actualOriginalSourceTriangleVertexIDs": [
+            [
+              8411,
+              8436,
+              8435
+            ],
+            [
+              212955,
+              9239,
+              9238
+            ]
+          ],
+          "actualRestNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/03",
+            "root/04"
+          ],
+          "actualWindNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/03",
+            "root/04"
+          ],
+          "frame": 125.0
+        },
+        {
+          "actualMappedRootCandidateVerticesInTrianglePair": [
+            "root/03",
+            "root/04"
+          ],
+          "actualMeasuredOriginalOwners": [
+            [
+              "root/03"
+            ],
+            [
+              "root/04"
+            ]
+          ],
+          "actualNewRestContact": true,
+          "actualNewWindContact": true,
+          "actualOriginalSourceTriangleIDs": [
+            18500,
+            20215
+          ],
+          "actualOriginalSourceTriangleVertexIDs": [
+            [
+              212900,
+              8412,
+              8411
+            ],
+            [
+              212932,
+              212955,
+              212954
+            ]
+          ],
+          "actualRestNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/03",
+            "root/04"
+          ],
+          "actualWindNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/03",
+            "root/04"
+          ],
+          "frame": 125.0
+        },
+        {
+          "actualMappedRootCandidateVerticesInTrianglePair": [
+            "root/03",
+            "root/04"
+          ],
+          "actualMeasuredOriginalOwners": [
+            [
+              "root/03"
+            ],
+            [
+              "root/04"
+            ]
+          ],
+          "actualNewRestContact": true,
+          "actualNewWindContact": true,
+          "actualOriginalSourceTriangleIDs": [
+            18500,
+            20215
+          ],
+          "actualOriginalSourceTriangleVertexIDs": [
+            [
+              212900,
+              8412,
+              8411
+            ],
+            [
+              212932,
+              212955,
+              212954
+            ]
+          ],
+          "actualRestNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [],
+          "actualWindNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [],
+          "frame": 125.5
+        }
+      ],
+      "interval": [
+        117,
+        129
+      ]
+    },
+    {
+      "actualConservativePairCount": 3334,
+      "actualRootSourceContactPairDiagnostics": [
+        {
+          "actualMappedRootCandidateVerticesInTrianglePair": [
+            "root/03",
+            "root/04"
+          ],
+          "actualMeasuredOriginalOwners": [
+            [
+              "root/03"
+            ],
+            [
+              "root/04"
+            ]
+          ],
+          "actualNewRestContact": true,
+          "actualNewWindContact": true,
+          "actualOriginalSourceTriangleIDs": [
+            18500,
+            20262
+          ],
+          "actualOriginalSourceTriangleVertexIDs": [
+            [
+              212900,
+              8412,
+              8411
+            ],
+            [
+              212955,
+              212934,
+              9216
+            ]
+          ],
+          "actualRestNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/04"
+          ],
+          "actualWindNewContactRemovedIfOnlyThisOriginalRootCorrectionRestored": [
+            "root/04"
+          ],
+          "frame": 129.5
+        }
+      ],
+      "interval": [
+        129,
+        132
+      ]
+    }
+  ],
+  "actualOriginalRawSHA256": "204532b3be4069be6f7569d42686c31b4733b4867b58c7ef5ba271ac1a2a9cac",
+  "actualPriorAll23SourceSHA256": "dab83de556b813c7a66a26c79bb639e035206c7eef1869005f1c1d38673a7442",
+  "kind": "Actual root source new-contact causal pair removal by restoring each individual existing local root candidate, no native",
+  "nativeStarted": false
+}
