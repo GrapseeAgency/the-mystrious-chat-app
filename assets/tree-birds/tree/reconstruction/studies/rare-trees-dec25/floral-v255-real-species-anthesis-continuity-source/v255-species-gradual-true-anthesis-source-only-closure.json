@@ -1,0 +1,35 @@
+{
+  "scope": "Actual verified prior Cam current V248 and Rhodo earlier V246 physical floral source clock and donor evidence; V255 gradual same-site corolla emergence, true actual per-petal/per-bell staggered opening and future native author/independent source verify. Existing bud/fruit calendars, actual flower donor endpoints/root/branch/leaf identities unchanged. No native execution/new art/opaque transfer.",
+  "source_files": [
+    {
+      "path": "actual-prior-camellia-japonica-v255-real-anthesis-timing-proof.json",
+      "bytes": 476665,
+      "sha256": "028e1b45495996548ab10bec3d33dfee0e4e0db34b80ba083dd6d1b216001142"
+    },
+    {
+      "path": "actual-prior-rhododendron-arboreum-v255-real-anthesis-timing-proof.json",
+      "bytes": 529692,
+      "sha256": "8b33db5f89d1fa30acb6d6b0514c33c07465abbc2d621866e50d06e28c1a0fe9"
+    },
+    {
+      "path": "audit_exact_prior_floral_handoff_and_v255.py",
+      "bytes": 13197,
+      "sha256": "c796ec059f3adc6eff442ab894934dd7c81b6a81d3865c59bed92460e13abede"
+    },
+    {
+      "path": "native_anthesis_v255.py",
+      "bytes": 11965,
+      "sha256": "8c44897cb713388d196fcc629521fb0ec51ffe2362f1480b3de4b0b3643106e1"
+    },
+    {
+      "path": "real_organ_anthesis.py",
+      "bytes": 5234,
+      "sha256": "0580430a5006b1aa1cf9a8a6d57e078d6afb24a4ddd414447d0f32c2aef2685c"
+    },
+    {
+      "path": "verify_native_anthesis_v255.py",
+      "bytes": 10898,
+      "sha256": "a31b5fec81812e5d886d49b9e7929c02ed1c8d52350799062a31fb0c2e0121f0"
+    }
+  ]
+}

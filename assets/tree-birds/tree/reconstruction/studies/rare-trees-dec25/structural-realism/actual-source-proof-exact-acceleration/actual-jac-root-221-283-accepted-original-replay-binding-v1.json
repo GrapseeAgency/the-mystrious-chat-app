@@ -1,0 +1,24 @@
+{
+  "scope": "Actual accepted independent original full source root crest proof reference, not actual acceleration equivalence receipt; worker no execution. Root may launch exactly one existing guarded replay and must get byte-identical original full receipt before using accelerator for root slices.",
+  "species_slug": "jac",
+  "actual_root_plan_sha256": "e02234e087a05964a55f2719177df4ed0cb17fac7f226b376dcdcd6a349ebe12",
+  "actual_original_root_candidate_source_frames_inclusive": [
+    221,
+    283
+  ],
+  "actual_original_full_ordered_witness_count": 63,
+  "actual_original_failures": 0,
+  "actual_original_proof_relative_path": "../native-root-safe-trunk-cap-study/root-crest-v2-jac-integer-221-283-attempt1/actual-source-proof.json",
+  "actual_original_proof_bytes": 18891,
+  "actual_original_proof_sha256": "db3d260f521ff7a2e03abdff57f2a464cc466f38ef7acb470073321a93db29ff",
+  "exact_existing_replay_guard_sha256": "d7de380e28bf7106f8fcf27c0f88ed78f68ad5329c32f4a798404f5ada95a8ac",
+  "exact_existing_replay_arguments": [
+    "root",
+    "jac",
+    "221",
+    "283",
+    "db3d260f521ff7a2e03abdff57f2a464cc466f38ef7acb470073321a93db29ff"
+  ],
+  "new_output_absent_at_reference_binding": true,
+  "actual_acceleration_not_executed": true
+}

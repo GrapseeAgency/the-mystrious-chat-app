@@ -1,0 +1,84 @@
+{
+  "scope": "Actual source native all-age leaf/flower/fruit census plus independent all-half-date same-site single visible pod/capsule shell ripening correction. Both original green and dry peer identities, same native geometry, station, original completed green rise and original later dry material pose kept. Original actual native geometry and all prior source preserved; no native material author execution or rendered pair. No actual falling/dehiscent fruit or physical complete contact claim.",
+  "actual_read_only_census_failure_original": "V1 actual nonuniform fruit scale source, failed uniform assumption; V2 retained and independently measured all three original components. No original native changes.",
+  "actual_read_only_first_independent_failure": "V1 missing actual preflight Mesh SDNA local binding; V2 includes exact original native type and checks all pairs. No earlier output claimed.",
+  "actual_source_and_candidate_summary": {
+    "jac": {
+      "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+      "source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+      "actual_old_double_visible_site_dates": 5003,
+      "actual_new_exclusive_shell_site_count": 160,
+      "actual_new_native_actor_peer_ids_preserved": 320,
+      "actual_new_single_shell_candidate_half_date_owner_seat_checks": 14584,
+      "actual_independent_max_root_station_centerline_error_m": 2.654226458732272e-07,
+      "actual_independent_max_donor_root_center_error_m": 2.6542264610630324e-07,
+      "actual_existing_local_support_ratio_quantiles": [
+        0.0611144448467845,
+        0.31246271538207676,
+        18.7669239359777,
+        30.343967335088077
+      ],
+      "actual_old_larger_peer_minimum_overlap_scale_median": 0.4883032416303953,
+      "actual_new_minimum_single_shell_scale_median": 0.9357944130897522,
+      "actual_new_handoff_date_set": [
+        714,
+        726
+      ],
+      "actual_new_green_ripe_transition_start_set": [
+        666,
+        678
+      ],
+      "actual_all_previous_dry_release_unchanged": true,
+      "actual_candidate_both_original_peer_positions_topology_and_material_index_identical": true
+    },
+    "silk": {
+      "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+      "source_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+      "actual_old_double_visible_site_dates": 3403,
+      "actual_new_exclusive_shell_site_count": 118,
+      "actual_new_native_actor_peer_ids_preserved": 236,
+      "actual_new_single_shell_candidate_half_date_owner_seat_checks": 10174,
+      "actual_independent_max_root_station_centerline_error_m": 2.984637443877577e-07,
+      "actual_independent_max_donor_root_center_error_m": 2.984637443877577e-07,
+      "actual_existing_local_support_ratio_quantiles": [
+        0.026360049466363587,
+        0.15997723124073182,
+        0.7413616404668097,
+        11.903059673486053
+      ],
+      "actual_old_larger_peer_minimum_overlap_scale_median": 0.4875116149584452,
+      "actual_new_minimum_single_shell_scale_median": 0.9242212474346161,
+      "actual_new_handoff_date_set": [
+        666,
+        678
+      ],
+      "actual_new_green_ripe_transition_start_set": [
+        618,
+        630
+      ],
+      "actual_all_previous_dry_release_unchanged": true,
+      "actual_candidate_both_original_peer_positions_topology_and_material_index_identical": true
+    }
+  },
+  "biology": [
+    {
+      "species": "Albizia julibrissin",
+      "source": "Oregon State University landscape plants",
+      "url": "https://landscapeplants.oregonstate.edu/plants/albizia-julibrissin",
+      "fact": "Thin flat pods naturally change green to brown and persist into winter."
+    },
+    {
+      "species": "Albizia julibrissin",
+      "source": "USDA Forest Service",
+      "url": "https://www.srs.fs.usda.gov/pubs/gtr/gtr_srs062.pdf#page=11",
+      "fact": "Pods persist and can split along edges in winter; this candidate preserves old withdrawal, does not claim dehiscence."
+    },
+    {
+      "species": "provisional Jacaranda cuspidifolia",
+      "source": "Flora of Pernambuco Bignoniaceae treatment",
+      "url": "https://www.scielo.br/j/bn/a/s97KmZMzn3tybqrjc78mX6v/",
+      "fact": "Flattened woody capsule and actual dehiscence; identity remains provisional; no open valve/seed simulation claimed."
+    }
+  ],
+  "actual_native_future_author_scope": "Current exact Jac opaque V33/Silk V42 baseline only. Native author and independent stock source prepared; root must use separate reviewed unchanged bounded slot. Entire new full fruit-neighbor contact and actual visual evidence and transfer to future root/V5 modified source remain pending. No geometry/clock overwrite."
+}

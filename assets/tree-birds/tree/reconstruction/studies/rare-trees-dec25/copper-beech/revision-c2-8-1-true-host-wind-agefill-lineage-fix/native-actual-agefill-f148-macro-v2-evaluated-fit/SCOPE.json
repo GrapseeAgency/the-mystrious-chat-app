@@ -1,0 +1,46 @@
+{
+  "actualCurrentExactAgeFillNativeSourceKeySHA256": "f276cd1e12ded80e662bd73d0ce185b441349f5591ee2a1337aa0c257626206a",
+  "actualCurrentExpectedStockSHA256": "5096d5fce6cb99441269d18db431e93bb185570ac4b1b9c5e6fc1ec2da0c7041",
+  "actualCurrentVerifiedNativeEarlyPhysicalSeat": {
+    "actualNativeInstancePositionErrorM": 0.0,
+    "actualOriginalAgeFillRow": 0,
+    "actualOriginalHost": "arm/00/00",
+    "actualPhysicalParentRingSignedMarginM": 0.00043031628771618365,
+    "actualUniqueNativeInstanceMatch": true,
+    "frame": 148
+  },
+  "actualExactOriginalAgeFillSourceTarget": {
+    "actualOwner": "arm/00/00",
+    "birth": 144.0,
+    "frame": 148,
+    "originalRow": 0,
+    "ownerOrdinal": 22,
+    "parentBase": 20478,
+    "parentSectionFraction": 0.06776683212785356,
+    "parentSide": 12,
+    "release": 261.0
+  },
+  "actualExactStoredSourceBoundsProofSHA256": "cd397e7113094d91e989fe27485eef8fad6c5ced94fe6202440f808eeba19739",
+  "actualLocalBindingSHA256": "33db1258ad7e2cea39d8003fccb1b767786bed1f82b0cc1645788485d2e3c784",
+  "actualNativeCompactSHA256": "f7c92e7c0520b964eb9c95005bc36c584b9a417e744c80e6fc49fde9ad01fac0",
+  "actualNewFitPolicy": "Center actual projected world bounds in native Camera.view_frame. Real original leaf plus full old host witness fit independently. Prefer a genuinely visible full witness if original leaf readable; otherwise center original full leaf and true local surrounding parent ring tissue. Native full scene unchanged, no crop/hide. PNG RGB8 seven-field IHDR.",
+  "actualPreviousFailedFitCauseSHA256": "8fceba974c0d2a82f01d8729d2c87a1999605f2860276e162bf4560123cb6c84",
+  "actualSuccessfulNativePhysicalStockSHA256": "8b407e3bd1cca4df5366183a3e87093efdc8e7b903c3dd1bb4dad2a254070b05",
+  "existingNativeQuality": "360x640 RGB8; stock CPU Cycles OIDN 16spp original scene and lighting; same original 150s/2CPU/2.5GiB/128MiB mandatory no-network guard; no hide, isolation or source save. Early distinct actual target, not held old mature whole/root/bough OIDN retry.",
+  "frame": 148,
+  "kind": "One distinct actual early f148 true physical age-fill leaf and measured host correction macro, not previous mature OIDN scope",
+  "limit": "Actual earlier source 12.03mm conservative gap to assigned host and 596.77mm position error. Actual current native unique real instance matched with zero position error and positive physically measured parent ring margin +430.316um. New macro solely actual native full scene and specific early base/leaf, temporary camera; not matched old pixels or final whole-tree acceptance.",
+  "nativeFileStem": "Copper-Beech-Cambial-Rootplate-C2-8-1-True-Host-Wind-Agefill-Continuity",
+  "oldActualSourceInterkeyFailureSHA256": "5afd6f6424a8237204bf9b32c73fd64f7bbc8b240f875f8ca670c53db04caa0a",
+  "oldMeasuredSourcePhysicalGap": {
+    "actualOriginalHostAxis": "arm/00/00",
+    "newIndependentMeasuredSeatBoxDistanceM": 0.0,
+    "oldActualLinearInterpolatedToPhysicalSeatErrorM": 0.5967749945978583,
+    "oldLinearInterpolatedBaseToAllAssignedTubeBoxLowerBoundM": 0.012030601501464844,
+    "originalGroupRow": 0,
+    "sourceBirthFrame": 144.0,
+    "sourceReleaseFrame": 261.0,
+    "sourceSeat": 0.36
+  },
+  "sourceManifestSHA256": "643275ba35936d8e7a15cd81b6fb05d065ce8b7b3c0ef31b468dc00f3a15dfcf"
+}

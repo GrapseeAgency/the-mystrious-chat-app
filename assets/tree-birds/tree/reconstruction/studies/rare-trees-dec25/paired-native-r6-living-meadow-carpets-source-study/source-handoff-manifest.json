@@ -1,0 +1,50 @@
+{
+  "files": {
+    "actual_r6_native_groundcover_true_floor_contact_v2.py": {
+      "bytes": 7441,
+      "sha256": "547279159014649ae4c1cf0e54b9e2f8e52e53be0265b27bc1d447cb0d717a48"
+    },
+    "ginkgo-Actual-R6-Living-Meadow-Folded-Blades-True-Floor-Contact-v2-Proof.json": {
+      "bytes": 12001,
+      "sha256": "fa3b082846c4a77aad3746c18a4c1f9b6b3d98d7affa6e71e05fc8bdbae38597"
+    },
+    "ginkgo-Actual-R6-New-Meadow-True-Floor-v2-Native-Stock-224-Proof.json": {
+      "bytes": 1211,
+      "sha256": "ec0cc1fed36ab8c65eaa7234ec74837623bf2eed67b81530bf3ac7dc4a5f7fce"
+    },
+    "r6_meadow_native_author_reopen.py": {
+      "bytes": 11048,
+      "sha256": "aa3626a51553e074eaa266ff6f7e464658d9f74f831222bd71f9c18805e855bf"
+    },
+    "r6_meadow_native_guard.py": {
+      "bytes": 10275,
+      "sha256": "4da94a337fa5f655f678fd7e58d2cdac6ab87472263fc54d4949176bfe93ae41"
+    },
+    "r6_meadow_stock_true_floor_v2_replay.py": {
+      "bytes": 3350,
+      "sha256": "c49fd647377a365da1088dfc7e7c15cc968326fae41db32dd3d180475ab58447"
+    },
+    "real_near_meadow_clumped_grass.py": {
+      "bytes": 5272,
+      "sha256": "2420fc2fa9cc2f3c1d5c4dd224943e7cb31f87bc3eb73a72ed2c04a421938da2"
+    },
+    "root-run-r6-established-meadow-author-local.sh": {
+      "bytes": 763,
+      "sha256": "b73bdb371545a5f51841c600f63527519ad337c8b325beee4bad9e0fdba4067a"
+    },
+    "source-manifest.json": {
+      "bytes": 28235,
+      "sha256": "bddfaff5d8593a14c3c6c17cb4ad0fbca98078e4c11f7126cc176cc0a3802c2c"
+    },
+    "sweetgum-Actual-R6-Living-Meadow-Folded-Blades-True-Floor-Contact-v2-Proof.json": {
+      "bytes": 13776,
+      "sha256": "f4d6e1751dac0085866214d5c89d8695ac66e4e2620e83c82dae2ae6f294fe12"
+    },
+    "sweetgum-Actual-R6-New-Meadow-True-Floor-v2-Native-Stock-224-Proof.json": {
+      "bytes": 1213,
+      "sha256": "f220148e26e583334b98600d7d95a4d1ef89190cafda36ff91cbd7c59ce7e2bb"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r6-established-meadow-readable-handoff.v1",
+  "scope": "Exact source-only new rooted true meadow physical field, same existing R6 native root/crown/soil/old grass. Actual native or optical acceptance not asserted."
+}

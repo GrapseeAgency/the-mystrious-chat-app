@@ -1,0 +1,50 @@
+{
+  "files": {
+    "actual_r6_native_groundcover_true_floor_contact_v3.py": {
+      "bytes": 7549,
+      "sha256": "4f8e46e10d8d3992754db243846e22ad0f95462ebab70b92ede4ffcb91a22904"
+    },
+    "ginkgo-Actual-R6-Living-Meadow-Folded-Blades-True-Floor-Contact-v3-Proof.json": {
+      "bytes": 11972,
+      "sha256": "b7768941e0ce58c66263573a02c37c09d2345976e49693ff3232d66bf740db0b"
+    },
+    "ginkgo-Actual-R6-New-Meadow-True-Floor-v3-Native-Stock-224-Proof.json": {
+      "bytes": 1211,
+      "sha256": "51ad6f2c724943efc673885ebaa69ffd7847e766d34efe07baef4f708bef4070"
+    },
+    "r6_meadow_stock_true_floor_v3_replay.py": {
+      "bytes": 3350,
+      "sha256": "4b0af27aa4dedd5839ffb09789d28e1de20b0237982d1286472ebfce7d0c5f67"
+    },
+    "r6_meadow_true_floor_v3_native_author_reopen.py": {
+      "bytes": 11046,
+      "sha256": "791377ee4cd64f8a3b787f1258c0e9c7462c78cf9e9efb5c0de0d14b64274acd"
+    },
+    "r6_meadow_true_floor_v3_native_guard.py": {
+      "bytes": 10317,
+      "sha256": "7770f495674ac014814eaa158a8c2313fcafe549f825478144213958323a5bbc"
+    },
+    "real_near_meadow_clumped_grass.py": {
+      "bytes": 5272,
+      "sha256": "2420fc2fa9cc2f3c1d5c4dd224943e7cb31f87bc3eb73a72ed2c04a421938da2"
+    },
+    "root-run-r6-established-meadow-true-floor-v3-author-local.sh": {
+      "bytes": 802,
+      "sha256": "65e92a59fc6ecc1133a30ce00293cca5255085dcb702f2768519ea393ac7b8ee"
+    },
+    "source-manifest.json": {
+      "bytes": 28354,
+      "sha256": "3192e15c06f75e5d6788109233eb0b3c13430dd54a345b06a86c39b3373727e8"
+    },
+    "sweetgum-Actual-R6-Living-Meadow-Folded-Blades-True-Floor-Contact-v3-Proof.json": {
+      "bytes": 13788,
+      "sha256": "35fdad267bdcc85eb32d0bdf62baef57e042ea48e5a1603ad36fceca85c1fbc4"
+    },
+    "sweetgum-Actual-R6-New-Meadow-True-Floor-v3-Native-Stock-224-Proof.json": {
+      "bytes": 1213,
+      "sha256": "5538a75835412f0f4c3dff51e5a6f79c92a6368506a6a7bc30717775ade05b19"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r6-established-meadow-true-floor-v3-readable-handoff.v1",
+  "scope": "Correctly oriented true actual native floor-grid bound, same source results as V2 held, exact current R6 source/old grass unchanged. Native author and optics not claimed."
+}

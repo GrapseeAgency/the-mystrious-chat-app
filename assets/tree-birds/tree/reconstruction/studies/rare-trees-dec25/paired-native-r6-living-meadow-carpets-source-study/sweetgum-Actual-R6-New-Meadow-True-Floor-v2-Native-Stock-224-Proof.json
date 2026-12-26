@@ -1,0 +1,20 @@
+{
+  "actual_contact_proof_sha256": "f4d6e1751dac0085866214d5c89d8695ac66e4e2620e83c82dae2ae6f294fe12",
+  "actual_new_stock_native_blade_count": 4460,
+  "all_original_r6_grass_reproduced": true,
+  "exact_new_native_mesh_witness": {
+    "face_sizes_sha256": "1b9e624fa3ac119daf3fae64eacdd1d831daf93c6eb140852f0f92ef3e8f1e8f",
+    "faces": 80280,
+    "faces_flat_sha256": "ed941acce3a78deaf462fe991259856d87e541f949c52e071b21e47bfe755bba",
+    "fade_sha256": "01f875a67194e3f94d4ab6c8ea72618d6dad29b2c0733aa34dcad49da1bba547",
+    "near_sha256": "d05f54e31732fe4bc55be1b39cae35dcdaa1194c74e68eb231391c3062ff9b4c",
+    "origin_sha256": "80c2cc9d38d422075165f5e97065a2a37797d954c9ac84c8dbb38bcce5225d83",
+    "roles_sha256": "b06024ef9b9a59ad633dd24fe3061b6c5c28e68a202de90b9a44e6d84b84caa0",
+    "smooth_sha256": "307693db342c9dbcdf2b45d88a92555472e20e38050e01418acbeec4905b60fb",
+    "vertices": 124880,
+    "vertices_sha256": "6d4f76e09ad0c5e177ed603dcb5c000c68515e8a842e0abc726e141b9b0f0c4a"
+  },
+  "numpy": "2.2.4",
+  "scope": "Exact current R6 old native source grass and newly contact-gated physical meadow source replay under stock native NumPy. No native Blender launch or optics.",
+  "species": "sweetgum"
+}

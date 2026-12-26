@@ -1,0 +1,159 @@
+{
+  "actual_all_original_438_direct_upper_leader_biological_sites_preserved": true,
+  "actual_existing_linked_spray_long_cohort_issue_separate_not_solved_here": true,
+  "actual_max_physical_barycentric_peg_seat_numeric_error_m": 4.0440741033709315e-16,
+  "actual_native_original_upper_rows_and_new_physical_spacing": [
+    {
+      "axis": 24,
+      "exact_original_direct_birth_sha256": "77f06c73b61d902e6011891664d504113e728e475cf590a9ac7a0eb9d9100e3c",
+      "exact_original_direct_length_sha256": "db698ef0a094a4a43a3e1cdaf233552a6edb355d57bad9c5bbedb7d8d32c298e",
+      "exact_original_direct_retire_sha256": "b39fd9f35703c5541d314ef9bfab2e18d4756d199812d03ffd01487b891abe94",
+      "exact_original_direct_rotation_sha256": "44c538893bf14d62fe70a917dbc6288b62eb8ae33744426281ba7a4d0974e5b1",
+      "exact_original_direct_source_position_sha256": "4306f697377fdf4f1c9ac8adbb36276c065f7c531a8009eec43d05c7b27fb86e",
+      "new_actual_additional_site_count": 96,
+      "new_actual_source_axial_spacing_m": 0.003082299370049593,
+      "old_actual_site_count": 49,
+      "old_source_axial_spacing_m": 0.009121089972595735
+    },
+    {
+      "axis": 25,
+      "exact_original_direct_birth_sha256": "f26a05f854924b6a8151428dd2cf3bd5e83b435e3755b527c2c2330101e6c70f",
+      "exact_original_direct_length_sha256": "e63594b2f48e80cde8b4bf97b758e5c8f02b04ff3331e2cb1673d848c21aa66d",
+      "exact_original_direct_retire_sha256": "e7cb8f23fe1fcafc78b0642b82f93b43092e5c72180d59410841cff9a884efc1",
+      "exact_original_direct_rotation_sha256": "df3a4b2e35c7e5da9c0b26135898e806e0355eacc94053e247f922ddf5c9125e",
+      "exact_original_direct_source_position_sha256": "00aa9a87cee1078d67b08a7e3a62f345811e8c70a671d6c11c9c0e7798274251",
+      "new_actual_additional_site_count": 110,
+      "new_actual_source_axial_spacing_m": 0.0030762310868690645,
+      "old_actual_site_count": 56,
+      "old_source_axial_spacing_m": 0.009118827864647584
+    },
+    {
+      "axis": 26,
+      "exact_original_direct_birth_sha256": "b8c8987fb056f671f0135629e8155e8a0573e4f36e3f3fe9897631e42344f367",
+      "exact_original_direct_length_sha256": "74e5e075a0671eaca5d6a3d20f875c1ddedfd6aacae99adfbd4c7aee4193d26a",
+      "exact_original_direct_retire_sha256": "1250107325dc842dfb0ce2d060fe4cd54c0d3852b019f4879cc02f069c078725",
+      "exact_original_direct_rotation_sha256": "63f431a5edc64f53254aa93d6fc3eeff88ee0695e04b83b4feef043b6569fcfb",
+      "exact_original_direct_source_position_sha256": "e490b162938c84082db50891f2ff61dd86261c58280bb127706d6c30048b4f8f",
+      "new_actual_additional_site_count": 122,
+      "new_actual_source_axial_spacing_m": 0.0030401232314962953,
+      "old_actual_site_count": 62,
+      "old_source_axial_spacing_m": 0.009022301203150295
+    },
+    {
+      "axis": 27,
+      "exact_original_direct_birth_sha256": "e483c6591fc7d3b0928d41e5b87212b61aff88bc670ebaea665b658637361c5a",
+      "exact_original_direct_length_sha256": "6e34ce9e65d4eb15493bc03e5af5e2c309cc97aa7a8ceb982526176e4289f4e1",
+      "exact_original_direct_retire_sha256": "1f454a40ec460d9461b1d0f792010602643d024b9f3660be94880d6e949e37ea",
+      "exact_original_direct_rotation_sha256": "4ec8b4d27b2fe7285fae55e77965ee507b1ee70b15b758a7eb03b9d0282e247d",
+      "exact_original_direct_source_position_sha256": "0c5131f5a10b968291ceed7a5898f815e26e1363a9d4c75fe48ee6f171e044e2",
+      "new_actual_additional_site_count": 136,
+      "new_actual_source_axial_spacing_m": 0.003066506760598654,
+      "old_actual_site_count": 69,
+      "old_source_axial_spacing_m": 0.009110636027865566
+    },
+    {
+      "axis": 28,
+      "exact_original_direct_birth_sha256": "416a63827a4e5d70a5edbf5da06a9c88e93d24f4d956922dfc318c8943960b6a",
+      "exact_original_direct_length_sha256": "b9e622cdf16138550bcc40337fafa60fdc66a2aa1c4343f55cd5023631dd8cbc",
+      "exact_original_direct_retire_sha256": "5736377ffc153a90940484e9fa11b73765c3e82847c1598ff7f472b0e44a3f5b",
+      "exact_original_direct_rotation_sha256": "8aa87e56ab08b798f0f7904acc2ff8377e4aa1f64c4d46471f9b708f032b437c",
+      "exact_original_direct_source_position_sha256": "00879aa25ba02b2543e547734858eeaa2e06de4111b099f12bc91f45a385ae43",
+      "new_actual_additional_site_count": 98,
+      "new_actual_source_axial_spacing_m": 0.0030770927749843246,
+      "old_actual_site_count": 50,
+      "old_source_axial_spacing_m": 0.009108194613953602
+    },
+    {
+      "axis": 29,
+      "exact_original_direct_birth_sha256": "7f6d4e9390f0aa9f8fcff81fd39baa37558799ae3fdf8eef0ed7e9fe6395dc88",
+      "exact_original_direct_length_sha256": "1248ff29f751c76d75c88c4ec0910825a442588fe8417d8c34ed716208ba6b19",
+      "exact_original_direct_retire_sha256": "95c761b0f7eef852a4764cdbb6abd6deb36d67bf1cc8510be0fdf90a27a12daa",
+      "exact_original_direct_rotation_sha256": "20bce49071e08362883ade3e77a854c2be31597185f5333de9dc5ac0a2d67f27",
+      "exact_original_direct_source_position_sha256": "9e9c43061ee44652bfa02381e6d83287dc178e4419df277178b18e681b14ad0b",
+      "new_actual_additional_site_count": 86,
+      "new_actual_source_axial_spacing_m": 0.0030682189107738003,
+      "old_actual_site_count": 44,
+      "old_source_axial_spacing_m": 0.009065192236377138
+    },
+    {
+      "axis": 30,
+      "exact_original_direct_birth_sha256": "ff80c80bfbf043c78f52e0e297157e30a715e194686b5e64fdc2d2037cf9e4b3",
+      "exact_original_direct_length_sha256": "7e959424646afa8d6f9cd89c4914305606ff936b0ac8154f81995cdda7360c8e",
+      "exact_original_direct_retire_sha256": "a161770d8fbde03ab1213f0f07ab82f3a9eb48e3429c24d2542dac6e5ac6d0a1",
+      "exact_original_direct_rotation_sha256": "3b521e2c626bd94bda4df00edfa3f346c4c39be678ee64a112907662758a17a9",
+      "exact_original_direct_source_position_sha256": "4d750c11d53357c66e332d2fb61b0abcdac1d5de7c649eea2f366ae6e8110afe",
+      "new_actual_additional_site_count": 108,
+      "new_actual_source_axial_spacing_m": 0.0030403642016792517,
+      "old_actual_site_count": 55,
+      "old_source_axial_spacing_m": 0.009010533906794873
+    },
+    {
+      "axis": 31,
+      "exact_original_direct_birth_sha256": "dacb59c94f57c09c9d5c5a09b6fe2c82910e9be25b6059588f105742088aa2ce",
+      "exact_original_direct_length_sha256": "15d7c9cbfbc48c7487774377e55020d020cbc004f731e9cac36133b0062f8dbf",
+      "exact_original_direct_retire_sha256": "c80ca3a4112358854e8c31d06a75ab680da433cad8ed8107abdb97ff7d01d4c4",
+      "exact_original_direct_rotation_sha256": "3c4c5e61eaf3da8ce71c3563a6cf8182742600bd3cbe6c7d940183dc41ea6db5",
+      "exact_original_direct_source_position_sha256": "a3694d471befd38eef66b36fffbd15311d14e338b8650ffdb59c75c35512d4d9",
+      "new_actual_additional_site_count": 104,
+      "new_actual_source_axial_spacing_m": 0.0030570449197298887,
+      "old_actual_site_count": 53,
+      "old_source_axial_spacing_m": 0.009055774573539482
+    }
+  ],
+  "actual_native_source_reference_species_urls": [
+    "https://planttalk.colostate.edu/topics/weeds-cultural-problems/2123-needle-browning-evergreens/",
+    "https://mortonarb.org/plant-and-protect/trees-and-plants/blue-spruce/",
+    "https://mastergardener.osu.edu/sites/mgv/files/imce/FactSheet-Is_It_Pine-Spruce-or-Fir_Branded%20%281%29.pdf#page=2",
+    "https://www.srs.fs.usda.gov/pubs/misc/ag_654/volume_1/picea/pungens.htm"
+  ],
+  "actual_new_additive_real_same_year_needle_sites": 860,
+  "actual_old_source_geometry_and_other_5488_linked_sites_untouched": true,
+  "actual_original_birth_size_and_rotation_retained": true,
+  "actual_original_steady_mature_source_needle_mount_max_move_from_buried_centerline_m": 0.0547805301093195,
+  "actual_own_native_ring_axis_and_adjacent_parent_bound_at_original_socket": true,
+  "actual_source_parent_linked_triangles_count": 4,
+  "actual_source_ray_intersections_on_true_existing_ring_faces": 1298,
+  "actual_true_evergreen_multiyear_needle_age_clearance": [
+    {
+      "age": 23.2,
+      "new_additive_same_year_needle_count": 0,
+      "new_local_physical_needle_count": 0,
+      "new_original_identity_live": 0,
+      "old_original_clock_live": 0,
+      "oldest_new_local_needle_cohort_years": 0.0
+    },
+    {
+      "age": 27.2,
+      "new_additive_same_year_needle_count": 328,
+      "new_local_physical_needle_count": 495,
+      "new_original_identity_live": 167,
+      "old_original_clock_live": 167,
+      "oldest_new_local_needle_cohort_years": 2.8816673278808587
+    },
+    {
+      "age": 31.2,
+      "new_additive_same_year_needle_count": 756,
+      "new_local_physical_needle_count": 1141,
+      "new_original_identity_live": 385,
+      "old_original_clock_live": 385,
+      "oldest_new_local_needle_cohort_years": 6.881667327880859
+    },
+    {
+      "age": 34.20000076293945,
+      "new_additive_same_year_needle_count": 640,
+      "new_local_physical_needle_count": 964,
+      "new_original_identity_live": 324,
+      "old_original_clock_live": 438,
+      "oldest_new_local_needle_cohort_years": 9.75368054707845
+    }
+  ],
+  "local_native_physical_site_rows": {
+    "bytes": 1890653,
+    "name": "upper-leader-physical-needle-rows.json",
+    "sha256": "accc5c425c483faf3bd1d6575e02917cc8e3937e91a115318154d7e811b548ee"
+  },
+  "scope": "Separate D11 pure physical same-source upper-leader needle station candidate. Exact D9 mature stem/old direct IDs, no native creation or optical claim.",
+  "source_D9_exact_mature_needle_defect_sha256": "b1e34c08c31fbd0805e2bb4d6357078113128d441f4d79808a69efe62d88c578",
+  "source_D9_sha256": "6bfd43e2e57769f5be4bb55633551d212bee6adca0fb4843299e9848e86bde60",
+  "source_actual_D9_mature_bole_key_sha256": "a6ce6d018f8acafaa3627fd5740eb17b46ce4b65716de53a853c086c4d70786e"
+}

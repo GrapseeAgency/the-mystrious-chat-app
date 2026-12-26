@@ -1,0 +1,15 @@
+{
+  "actualExit": 19,
+  "actualOldFailure": "exact original leaf and real host section do not fit full portrait",
+  "actualOldOutputExists": false,
+  "actualPreviousGuardLogSHA256": "53eeb2397307e55de4de6f5ab403baa4cf8410b551e8b527e3d60eaedfd474d3",
+  "actualPreviousPNGReadbackNeverReachedAlsoHadSixVersusSevenFieldBug": true,
+  "actualStoredSourceBoundsAnalysisSHA256": "cd397e7113094d91e989fe27485eef8fad6c5ced94fe6202440f808eeba19739",
+  "actualWallSeconds": 4.231,
+  "kind": "Actual previous early native fit failed before render, no native pixels or source mutation",
+  "nativeStartedInCorrection": false,
+  "newFit": "Actual full original leaf, actual evaluated native parent ring interval and centered native Camera.view_frame perspective bounds; physical native direct visibility. Local genuine host strip surrounding measured source ring when necessary for leaf readable size; no source geometry hiding, no rendered crop. Both full and local proof witnesses disclosed.",
+  "previousProbeSHA256": "d24da7cca09d8596945dd5457b363932e4da9f02833712a6b7d6893c06a9c0db",
+  "previousScopeSHA256": "dd40c5bda0b819cb51d5b94fa9e0092a03cd39c06e5d5bcca25b91af16c9a086",
+  "previousWrapperSHA256": "119ee4a9274086586d8068f212d673db52363cde59149d7d9975a44fb2889744"
+}

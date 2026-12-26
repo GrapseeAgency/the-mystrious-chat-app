@@ -1,0 +1,22 @@
+{
+  "files": {
+    "prepare_local_actual_leaf_flight.py": {
+      "bytes": 12960,
+      "sha256": "9c4120ebfb6df1ddb489c214c39183b007f4bf1f4a7fe879ba6a27b90a4a3a18"
+    },
+    "probe_actual_leaf_flight_stock.py": {
+      "bytes": 15081,
+      "sha256": "4ee3c96bdadedff839a77fa2f491a9726a17fd44d5498a2e3ecf74b9c8f23065"
+    },
+    "run_actual_leaf_flight_stock.py": {
+      "bytes": 6489,
+      "sha256": "4206bb3a0898dee8df08d0dccb8d1b4f13ce0d5f5f44ff85854762a0cd853d46"
+    }
+  },
+  "kind": "Complete exact future Redbud original direct leaf native flight/ground independent source, no native launch. Prior local preparation-only folder retained.",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-10-actual-leaf-flight-and-soil/native-actual-leaf-flight-stock-v7-1-ready/",
+  "sourceManifestSHA256": "b59c0a45708fa12cf0171cc812593fb2eb14c95ac0ca9365f3d0c6758b3bd80a",
+  "totalBytes": 34530,
+  "totalFiles": 3
+}

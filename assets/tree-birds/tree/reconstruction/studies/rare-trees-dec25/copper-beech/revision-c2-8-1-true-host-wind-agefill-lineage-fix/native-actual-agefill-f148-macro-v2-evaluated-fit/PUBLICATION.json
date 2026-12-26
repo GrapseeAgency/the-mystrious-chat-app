@@ -1,0 +1,37 @@
+{
+  "files": {
+    "ACTUAL-F148-STORED-SOURCE-FULL-HOST-LEAF-BOUNDS.json": {
+      "bytes": 2580,
+      "sha256": "cd397e7113094d91e989fe27485eef8fad6c5ced94fe6202440f808eeba19739"
+    },
+    "ACTUAL-FAILED-F148-NATIVE-FIT-SOURCE-CORRECTION.json": {
+      "bytes": 1263,
+      "sha256": "8fceba974c0d2a82f01d8729d2c87a1999605f2860276e162bf4560123cb6c84"
+    },
+    "SCOPE.json": {
+      "bytes": 3272,
+      "sha256": "89bf1efcdc6d2ce9de7f75470f743eea174dc75fd1ec9dcd205e3a89d5df9c90"
+    },
+    "audit_actual_f148_bounds.py": {
+      "bytes": 5259,
+      "sha256": "76735fef6a21365afcd99ae154d04bb754da7042d4e68d985329fc7522856085"
+    },
+    "probe_actual_agefill_f148_macro.py": {
+      "bytes": 16278,
+      "sha256": "6d888699c7db7f0d316e67621980c6838fe996642a18a1225b4e87df582f6996"
+    },
+    "read_actual_copper_leaf_host_native_fields.py": {
+      "bytes": 7332,
+      "sha256": "c61330b8e1abac4f15840dd26f4008c1b66ada084a92d38fea5e47b6a9cea8c2"
+    },
+    "run_actual_agefill_f148_macro.py": {
+      "bytes": 6892,
+      "sha256": "636ec4a8df9ca3c9b798dd689c5c67e98eb6842f306d7682e65fdd17dc67359c"
+    }
+  },
+  "kind": "Actual prior native early fit failure and exact independent source bounds, new native evaluated full leaf/host optical source, no native launched",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-8-1-true-host-wind-agefill-lineage-fix/native-actual-agefill-f148-macro-v2-evaluated-fit/",
+  "totalBytes": 42876,
+  "totalFiles": 7
+}

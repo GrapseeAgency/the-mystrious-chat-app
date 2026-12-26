@@ -1,0 +1,256 @@
+{
+  "actualCameraWitness": {
+    "actualApertureFStop": 10.0,
+    "actualCameraWorldMatrix": [
+      [
+        0.8183155655860901,
+        -0.3174230456352234,
+        0.4791682958602905,
+        2.097205638885498
+      ],
+      [
+        0.5747691988945007,
+        0.4519243836402893,
+        -0.6822057366371155,
+        -2.985852003097534
+      ],
+      [
+        -1.252762871217783e-08,
+        0.8336707949638367,
+        0.5522617697715759,
+        2.51183819770813
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "actualClipEnd": 160.0,
+    "actualClipStart": 0.004999999888241291,
+    "actualDOF": true,
+    "actualFocusDistanceM": 4.3767619132995605,
+    "actualLensMM": 39.0,
+    "actualSensorFit": "VERTICAL",
+    "actualSensorHeightMM": 24.0,
+    "actualShiftXY": [
+      0.0,
+      0.0
+    ],
+    "name": "C2 root plate close",
+    "originalSourceRootCameraWitness": {
+      "actualVisibleRootAndBaseWitnessVertices": 3039,
+      "aim": [
+        0.0,
+        0.0,
+        0.09472
+      ],
+      "cameraDistanceM": 4.376761757422869,
+      "eye": [
+        2.097205533076046,
+        -2.985851945396405,
+        2.511838241511376
+      ],
+      "lensMM": 39.0,
+      "rootMetrics": [
+        {
+          "axis": "root/00",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.6272367683205975,
+          "planarLengthM": 0.931432045332556,
+          "terminalTopRelativeGradeM": -0.08777562807807913,
+          "visibleLengthOutsideCollarM": 0.4301231466735274
+        },
+        {
+          "axis": "root/01",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.43346948153204984,
+          "planarLengthM": 0.5631747191015987,
+          "terminalTopRelativeGradeM": -0.06728914833167089,
+          "visibleLengthOutsideCollarM": 0.23828548422910734
+        },
+        {
+          "axis": "root/02",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.5214357379182909,
+          "planarLengthM": 0.6777123336432607,
+          "terminalTopRelativeGradeM": -0.08909627389692792,
+          "visibleLengthOutsideCollarM": 0.32658257273223806
+        },
+        {
+          "axis": "root/03",
+          "class": "primary",
+          "maxVisibleRadialDistanceM": 0.48846427368071926,
+          "planarLengthM": 0.6375757267864971,
+          "terminalTopRelativeGradeM": -0.10801135717086355,
+          "visibleLengthOutsideCollarM": 0.2918536998067601
+        },
+        {
+          "axis": "c1-buried-root/00/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.4217175869559011,
+          "planarLengthM": 0.47725482296581434,
+          "terminalTopRelativeGradeM": -0.11708237680077745,
+          "visibleLengthOutsideCollarM": 0.03256435991976813
+        },
+        {
+          "axis": "c2-buried-feeder/00",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.3631193086293374,
+          "terminalTopRelativeGradeM": -0.11544673617893751,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/00/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.2531267860050336,
+          "terminalTopRelativeGradeM": -0.1384003656749884,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/01/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.30824895068932157,
+          "planarLengthM": 0.5400993469681074,
+          "terminalTopRelativeGradeM": -0.11569906964085637,
+          "visibleLengthOutsideCollarM": 0.08536874054049541
+        },
+        {
+          "axis": "c2-buried-feeder/01",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.36394916852830184,
+          "terminalTopRelativeGradeM": -0.11521305944675365,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/01/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.3375559179328757,
+          "terminalTopRelativeGradeM": -0.19812139803579157,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/02/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.344393908572273,
+          "planarLengthM": 0.2821332962324398,
+          "terminalTopRelativeGradeM": -0.197173369909875,
+          "visibleLengthOutsideCollarM": 0.005275748087545504
+        },
+        {
+          "axis": "c2-buried-feeder/02",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.2433012537227564,
+          "terminalTopRelativeGradeM": -0.20526780317651439,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/02/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.4432176354625182,
+          "terminalTopRelativeGradeM": -0.18201413395333202,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/03/00",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.30815863694118395,
+          "terminalTopRelativeGradeM": -0.16910065228939414,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c2-buried-feeder/03",
+          "class": "feeder",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.21704305973217153,
+          "terminalTopRelativeGradeM": -0.17601730575838936,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-root/03/01",
+          "class": "lateral",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.3002931904590216,
+          "terminalTopRelativeGradeM": -0.14743949932620412,
+          "visibleLengthOutsideCollarM": 0.0
+        },
+        {
+          "axis": "c1-buried-sinker",
+          "class": "sinker",
+          "maxVisibleRadialDistanceM": 0.0,
+          "planarLengthM": 0.17114524966569852,
+          "terminalTopRelativeGradeM": -0.9094563117386546,
+          "visibleLengthOutsideCollarM": 0.0
+        }
+      ],
+      "rootPlateVisibleNDC": [
+        0.18406176283186704,
+        0.9069656988156607,
+        0.3560692444511262,
+        0.6354771298602726
+      ]
+    }
+  },
+  "actualMatchedOpticalQuality": {
+    "actualFullFrameBorderCropping": [
+      false,
+      false
+    ],
+    "actualOutputPNG": [
+      "PNG",
+      "RGB",
+      "8"
+    ],
+    "denoiser": "OPENIMAGEDENOISE",
+    "device": "CPU",
+    "engine": "CYCLES",
+    "exposure": 0.15000000596046448,
+    "gamma": 1.0,
+    "look": "AgX - Medium High Contrast",
+    "pixelAspect": [
+      1.0,
+      1.0
+    ],
+    "resolution": [
+      360,
+      640
+    ],
+    "resolutionPercentage": 100,
+    "samples": 16,
+    "viewTransform": "AgX"
+  },
+  "actualNativePNG_IHDR": [
+    360,
+    640,
+    8,
+    2,
+    0,
+    0,
+    0
+  ],
+  "actualOriginalMatureRootGeometrySourceSHA256": "442f9eb780598cf11e041fa0ac2e2b08df44796a47fd1d364b0bebec0fe5d828",
+  "actualPriorIndependentStockSHA256": "4c95ce4f6cc47bf48aa30d090291a97aa50e0e9ac5811e3c1220b046824ca641",
+  "actualRendered": true,
+  "criticalOnlyPreservedIDATSHA256": "c702341966cbbdaec71836f55971a5815522fb5f13f64860aa8eaa499c520920",
+  "exactInflatedFilteredRasterSHA256": "390161b4f53912bee155ffe5c7dd6e9534c5db651f8596523267bda54408946a",
+  "kind": "Actual original physical root macro matched immediate parent/current native source",
+  "noNewCameraNoSourceSaveNoGeometryHiding": true,
+  "notWholeTreeAcceptance": true,
+  "phase": "before",
+  "pngCriticalOnlyRGB8": true,
+  "pngSHA256": "51dd0d2715cca2745d00c4c5aed1836f09705b1ddbd309005e2a6971c8e9cebf",
+  "processRSSPeakKiB": 938784,
+  "rawNativePNGSHA256": "d5842763cf3f262a9e725884fbde3f39b11b06292c9b3d0bfe3e3c68d2f804c9",
+  "renderedFrame": 282,
+  "sourceSHA256": "edf726892192f9e8039a6aa832547fe41a97ea17edc6af8fe10a291eae740e21",
+  "sourceUnchanged": true,
+  "wallSeconds": 54.744
+}

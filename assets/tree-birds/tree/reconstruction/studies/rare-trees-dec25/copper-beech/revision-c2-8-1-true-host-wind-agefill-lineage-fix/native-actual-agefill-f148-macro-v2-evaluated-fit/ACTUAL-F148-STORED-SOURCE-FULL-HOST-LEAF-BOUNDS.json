@@ -1,0 +1,84 @@
+{
+  "actualOriginalFullSourceLeafBasisDonorSHA256": "272746b312b1b2c3b21a126e90c9912dbab694ff03b21238b6b9b390ce2badda",
+  "actualOriginalLeafSourceWorldExtentM": 0.012188176648470179,
+  "actualOriginalSourcePointAnchorM": [
+    -1.4211868047714233,
+    3.2851271629333496,
+    5.763677597045898
+  ],
+  "actualParentRingCentersM": [
+    [
+      -1.406437377134959,
+      3.27491686741511,
+      5.7492533922195435
+    ],
+    [
+      -1.4314496914545696,
+      3.469929893811544,
+      5.943399906158447
+    ]
+  ],
+  "actualParentRingsSourceDisplacementAndSectionLengthM": 0.27631244128078664,
+  "actualPhysicalHostRingBaseIndex": 20478,
+  "actualSourceLeafScale": 0.10176083369063076,
+  "actualSourceRawSHA256": "0162c2225f0207a3bea4a7bac96f62f80fb9b6666e3dc3e1ab5beca190c2b3d2",
+  "actualSourceViewCandidates": [
+    {
+      "actualFullStoredSourceBoundsNDC": [
+        0.14183397907863182,
+        0.8578134989175088,
+        0.09788584511008863,
+        0.902828452616214
+      ],
+      "actualFullStoredSourceFitDistanceM": 0.8912801280901691,
+      "actualOldLeafBasedMaximumDistanceM": 1.1131757036055605,
+      "actualSourceCenteredCameraAimM": [
+        -1.4193279882737564,
+        3.371055700796562,
+        5.846034296841477
+      ],
+      "oldSourceCandidateAtMaxDistanceNDC": [
+        0.47310711638287334,
+        1.0484625977674775,
+        0.4220623943994646,
+        1.0696443007753271
+      ],
+      "originalFullLeafProjectedPixelsApprox": [
+        14.710198396113384,
+        19.99546575017611
+      ]
+    },
+    {
+      "actualFullStoredSourceBoundsNDC": [
+        0.14174175180167786,
+        0.8579055447125781,
+        0.09739588921221448,
+        0.902828635264413
+      ],
+      "actualFullStoredSourceFitDistanceM": 0.8917828056835081,
+      "actualOldLeafBasedMaximumDistanceM": 1.1131757036055605,
+      "actualSourceCenteredCameraAimM": [
+        -1.4193279882737564,
+        3.371055700796562,
+        5.846034296841477
+      ],
+      "oldSourceCandidateAtMaxDistanceNDC": [
+        -0.04496640481728553,
+        0.526679333140761,
+        0.4225437554417581,
+        1.0653570704898945
+      ],
+      "originalFullLeafProjectedPixelsApprox": [
+        14.386366488859181,
+        20.016308103139373
+      ]
+    }
+  ],
+  "actualStoredSourceLeafAndFullHostRingBoundsExtentM": [
+    0.05100607872009277,
+    0.21364736557006836,
+    0.21300268173217773
+  ],
+  "kind": "Actual exact stored native corrected early host section / leaf geometry and source-only projection analysis; actual optical fit not yet native evaluated",
+  "nativeStarted": false
+}

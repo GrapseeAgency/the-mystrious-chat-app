@@ -1,0 +1,542 @@
+{
+  "actual_contact_key_and_midpoint_samples": [
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.0
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.019
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.038
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.0605
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.083
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.10650000000000001
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.13
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.155
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.18
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.208
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.236
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.263
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.29
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.3175
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.345
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.3745
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.404
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.43200000000000005
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.46
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.488
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.516
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.546
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.576
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 1,
+      "age": 0.6054999999999999
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 6,
+      "age": 0.635
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 14,
+      "age": 0.663
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 18,
+      "age": 0.691
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 20,
+      "age": 0.7195
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 24,
+      "age": 0.748
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 28,
+      "age": 0.7775000000000001
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 30,
+      "age": 0.807
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 30,
+      "age": 0.8335
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 38,
+      "age": 0.86
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 43,
+      "age": 0.883
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 48,
+      "age": 0.906
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 51,
+      "age": 0.9305
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 56,
+      "age": 0.955
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 55,
+      "age": 0.9775
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 57,
+      "age": 1.0
+    }
+  ],
+  "actual_current_native_root_key_source": {
+    "actual_exact_key_sha256s": [
+      "3f6881c7285c01691daceea9cd8521ad3bead4361c02c185c19f31627e05cc4c",
+      "6f3edb95dc7028b8610b3fb1a339a4247ebb74010eb36e0634df44ab4779d5d1",
+      "e295f8a005da5a3201c529493ed02ae3828eff552fbb0e36fb0dafff8ecc8377",
+      "31a2100ea2885baa6ed4787f9c7fb9c7d4ab0e3fb9d58b2d91e6b087c72c1083",
+      "aa3c363b6c521f6ee166f5ee1e696064037721eb23926aa241386c6fd866ce61",
+      "3b856d1ed56fc149a866b55bf20642d775483e3c2f5b63d1ac872f0113b6d2ca",
+      "fd30f574c018c0f69e7e4a8c7d25585957f8df4cc2dbc3324916092aa2b2f62d",
+      "ffc951d0a95bf08e670030c581ff6bef980e7c35445ee555b6c52c22eb05998f",
+      "3348173bf91ced47a3f5a878c39664cc37da4064cae3d968522540e5426023cc",
+      "8d23bb8185f3f916d479f6fb61657e779fe7c2beb4eb321f7bb07f4980d1a954",
+      "260698da4ead0d2a49ed8b0fb1c5aa610f2378cff07830c5c0fa8cf197e55e07",
+      "82c77dfb32ec435dabd0781791f653e0f8ad889027788cc067e13389866d9bf1",
+      "cbdb61797459bfcb330ad0c271b7daaed786ca06aabd6e6e7e47c9c8fcab9079",
+      "aa5ec1abccac64ba2a949678aa63da0613bc72686102d106ab570fcd4567b58e",
+      "3685eb7f8cea8920b9b96cd9a79494e8debe1e4258253bf922e761e7b9e31285",
+      "ee0621e9e39101059413217237681a819da579a9f58f65c9e4940be25416e938",
+      "5a16ce02285f13f07354b97a389a14e2cdf8f72f9d975c6529fec67330502c5f",
+      "e63ac13384e11d163af61c327e4690767f13b20ebced6140ba2319fa1d56d80b",
+      "82784ac8b2a612d077e1116d330662ebbd5428469824411a3c6e838b0f5e067c",
+      "f7db201cb2bcb1322f789bd2a0d6be728e37a979f7e53888a6574878c67f113b"
+    ],
+    "block_header_counts": 34601,
+    "native_frames_decoded": 205,
+    "requested_keys": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+    "source_compressed_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+    "total_native_frames": 293
+  },
+  "actual_current_r6_master_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+  "actual_current_r6_native_stock_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+  "actual_earlier_root_contact_retirement_count": 57,
+  "actual_exact_old_native_grass_source_witness": {
+    "exact_old_far_vertices": 47070,
+    "exact_old_far_vertices_sha256": "badba7187e055685585758a6c43bb7ef9c29e81e4410fd7652be3967e11a3341",
+    "face_sizes_sha256": "745dbbf553a0dd205d09f169e28aca942f44e979885948c740c6a44f5f9a400c",
+    "faces": 111718,
+    "faces_flat_sha256": "a15384a50bb2ffffe0d4ea3e3705a372120ff26114e9cb0df8b4aa086a2f5d9d",
+    "fade_sha256": "46cd2aaab15b0d8faf06ab52c876e062bb7010e81cb8ec37526682fec42f1be3",
+    "near_sha256": "c84e260ff623a1cfa60b7c15e306b7d8a19ee9b2a374e84e1a7cf17ae3afb270",
+    "origin_sha256": "906f229225c3e4892f246daf32a92ec12e6986fd980175944546091c4499b90b",
+    "roles_sha256": "66a1e033bc1b9e79894c371c86c3887732022cc39c3850ca7f75b1d4627c93e3",
+    "smooth_sha256": "5b97d52589a0f8af6731567aa40c019b8786783082f8d2b97abfa1f9d480278d",
+    "vertices": 193040,
+    "vertices_sha256": "91b1a786630842e3d7b33764196fc4c797b70b074a17e41a8fc6188340282604"
+  },
+  "actual_exact_old_r6_turf_proof_sha256": "95ea7755873865540a0c48b29b87f54bbc5d9d568bffea18aedce8cdcdc0d039",
+  "actual_new_adult_density_fraction_added": 0.7370868626474008,
+  "actual_new_adult_visible_root_clear_blades": 4438,
+  "actual_new_contact_records": [
+    [
+      20043,
+      0,
+      0.7195
+    ],
+    [
+      20043,
+      1,
+      0.8335
+    ],
+    [
+      20043,
+      2,
+      0.7195
+    ],
+    [
+      20043,
+      3,
+      0.748
+    ],
+    [
+      20043,
+      4,
+      0.8335
+    ],
+    [
+      20043,
+      5,
+      0.7195
+    ],
+    [
+      20043,
+      6,
+      0.748
+    ],
+    [
+      20156,
+      0,
+      0.6054999999999999
+    ],
+    [
+      20156,
+      1,
+      0.635
+    ],
+    [
+      20156,
+      2,
+      0.576
+    ],
+    [
+      20156,
+      3,
+      0.6054999999999999
+    ],
+    [
+      20156,
+      4,
+      0.663
+    ],
+    [
+      20156,
+      5,
+      0.6054999999999999
+    ],
+    [
+      20156,
+      6,
+      0.635
+    ],
+    [
+      20176,
+      0,
+      0.9305
+    ],
+    [
+      20176,
+      1,
+      0.7775000000000001
+    ],
+    [
+      20176,
+      2,
+      0.7775000000000001
+    ],
+    [
+      20176,
+      4,
+      0.7775000000000001
+    ],
+    [
+      20280,
+      0,
+      0.691
+    ],
+    [
+      20280,
+      1,
+      0.663
+    ],
+    [
+      20280,
+      2,
+      0.7775000000000001
+    ],
+    [
+      20280,
+      3,
+      0.635
+    ],
+    [
+      20280,
+      4,
+      0.691
+    ],
+    [
+      20280,
+      5,
+      0.748
+    ],
+    [
+      20349,
+      0,
+      0.663
+    ],
+    [
+      20349,
+      1,
+      0.635
+    ],
+    [
+      20349,
+      2,
+      0.663
+    ],
+    [
+      20349,
+      3,
+      0.663
+    ],
+    [
+      20349,
+      4,
+      0.635
+    ],
+    [
+      20368,
+      0,
+      0.86
+    ],
+    [
+      20368,
+      1,
+      0.8335
+    ],
+    [
+      20368,
+      2,
+      0.906
+    ],
+    [
+      20368,
+      3,
+      0.748
+    ],
+    [
+      20368,
+      4,
+      0.9775
+    ],
+    [
+      20368,
+      5,
+      0.9305
+    ],
+    [
+      20385,
+      0,
+      0.906
+    ],
+    [
+      20385,
+      1,
+      0.883
+    ],
+    [
+      20385,
+      2,
+      0.883
+    ],
+    [
+      20385,
+      3,
+      0.9305
+    ],
+    [
+      20385,
+      4,
+      0.883
+    ],
+    [
+      20385,
+      5,
+      0.883
+    ],
+    [
+      20385,
+      6,
+      0.9305
+    ],
+    [
+      20443,
+      2,
+      0.9305
+    ],
+    [
+      20488,
+      2,
+      0.883
+    ],
+    [
+      20488,
+      4,
+      0.906
+    ],
+    [
+      20525,
+      1,
+      0.7775000000000001
+    ],
+    [
+      20525,
+      2,
+      0.748
+    ],
+    [
+      20525,
+      4,
+      0.748
+    ],
+    [
+      20569,
+      0,
+      0.6054999999999999
+    ],
+    [
+      20569,
+      1,
+      0.635
+    ],
+    [
+      20569,
+      2,
+      0.635
+    ],
+    [
+      20569,
+      3,
+      0.635
+    ],
+    [
+      20569,
+      4,
+      0.7195
+    ],
+    [
+      20569,
+      5,
+      0.6054999999999999
+    ],
+    [
+      20660,
+      0,
+      0.86
+    ],
+    [
+      20660,
+      3,
+      0.86
+    ],
+    [
+      20660,
+      5,
+      0.86
+    ]
+  ],
+  "actual_new_ecological_clump_centres": 760,
+  "actual_new_exact_footprint_wind_envelope_sha256": "59687b6fdae7ce2b13a6deb247d9961ebdb6f1e974405d45a83906c1e8495f2a",
+  "actual_new_full_contact_ends_sha256": "c98c957af6d89f53c4aae351f3df78caefb72f099387f268cecd60688cb84927",
+  "actual_new_same_annulus_adult_source_blade_area_proxy_m2": 1.6061035828395236,
+  "actual_new_source_native_mesh_witness": {
+    "face_sizes_sha256": "b6f70eedb2d87d42f1c90dec06dbe1feda62da32dc2a7357b456dea0d00045e2",
+    "faces": 80910,
+    "faces_flat_sha256": "9ff38c4b56e5b9943553fb4f6c65faa843ada34bf7d1617f0fab1dc6a01b297f",
+    "fade_sha256": "9eb7cad1ceb4a7925f45c17812a2bbd38c085c40cf1a5c5f3dc58c0e79a114b1",
+    "near_sha256": "94a3371f27e590c258d806919b1e394908d3b412c79b42d01d22409f10e0544c",
+    "origin_sha256": "43b05723a136c13fb7f0bcf1855b3e8c13e99b6570583c542120d98f17dcc471",
+    "roles_sha256": "1cdbe6d0df96f891b9349268e230140753429d6775d47e38a6c6a8cd40c9bb8f",
+    "smooth_sha256": "10ba9d7c239fd9bce7273e251f31a0b8b30924adf7c91246adff88eac176e4dd",
+    "vertices": 125860,
+    "vertices_sha256": "bf1a64f8c39090433eb7035385e0230a55b70614bb660d109e59074e4d046cce"
+  },
+  "actual_new_source_patch_centres_sha256": "c51f1ffcb79af7ece72f06050f7e770703c7f136a9a1bb6051ffed9e824a9c89",
+  "actual_new_source_rows_sha256": "0f8b51aaed4e975351f03bc16a05650a8b25c3fee8967aca34b2f353d1338f17",
+  "actual_new_true_folded_blade_rows": 4495,
+  "actual_old_same_annulus_adult_source_blade_area_proxy_m2": 1.4400608528849712,
+  "actual_old_same_annulus_adult_visible_source_rows": 6021,
+  "schema": "anuxeve.rare-tree.actual-R6-original-ground-meadow-folded-blade-source.v1",
+  "scope": "Actual verified current R6 original root source keys and retained original grass exactly replayed. Genuine new folded curved living turf from fixed irregular ecological clumps outside root collar. Exact native piecewise planar soil cell lower bounds for entire physical triangle footprint and original full wind envelope. Conservative physical root contact 39 dates. No original ground/grass/donor/clock changed, no Blender or optical acceptance.",
+  "species": "ginkgo"
+}

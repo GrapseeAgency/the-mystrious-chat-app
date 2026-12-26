@@ -1,0 +1,113 @@
+{
+  "scope": "Actual source native all-age leaf/flower/fruit census plus independent all-half-date same-site single visible pod/capsule shell ripening correction. Both original green and dry peer identities, same native geometry, station, original completed green rise and original later dry material pose kept. Original actual native geometry and all prior source preserved; no native material author execution or rendered pair. No actual falling/dehiscent fruit or physical complete contact claim.",
+  "publication_path": "structural-realism/actual-seasonal-organ-continuity-study",
+  "exact_readable_new_files": [
+    {
+      "path": "audit_actual_seasonal_organ_continuity.py",
+      "bytes": 11525,
+      "sha256": "196b464a872512b6786a166a3ee5739f89017163f80c87912376948e67d05c8f",
+      "mode": "100644"
+    },
+    {
+      "path": "audit_actual_seasonal_organ_continuity_v2.py",
+      "bytes": 11689,
+      "sha256": "14e9b9dd091cd207c50400ba3993054d4364b24373b4310988262f9928a2a622",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-seasonal-census-v2-attempt1/jac.json",
+      "bytes": 377411,
+      "sha256": "30a36330eeb50364ae39e883975a10b098a766c250b7d623fbeff3651cb8d890",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-seasonal-census-v2-attempt1/silk.json",
+      "bytes": 249786,
+      "sha256": "64d3673b6ed74d02276c97aca97b8d8b6feba7aaad6f5d1f42172019aa5a320d",
+      "mode": "100644"
+    },
+    {
+      "path": "derive_actual_same_site_fruit_single_shell_v1.py",
+      "bytes": 13124,
+      "sha256": "16d96ef28c33a0a8303e4beeefb61fe8b3f1aa65e7d3bd120fdfefa3b56cb77f",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-single-shell-v1-attempt1/jac.json",
+      "bytes": 2912191,
+      "sha256": "e1d27c254b5051f24a52d4d6c8e200d0bcd1be691333184b3cddcd17e1aa1f75",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-single-shell-v1-attempt1/silk.json",
+      "bytes": 2073000,
+      "sha256": "c48afc6dec4c25ac8a3fa974039c00fbfff3ebc7c748cb77e36be84960d629dd",
+      "mode": "100644"
+    },
+    {
+      "path": "verify_actual_single_shell_fruit_source_v1.py",
+      "bytes": 9760,
+      "sha256": "f68ab7481a6780d5651d5eb1ac8fac36f42615102e9843e9401f83b3d0ac02bd",
+      "mode": "100644"
+    },
+    {
+      "path": "verify_actual_single_shell_fruit_source_v2.py",
+      "bytes": 9775,
+      "sha256": "3db997463b7d31313536897be29a660cce9eada9e944dba4da6d7496314d8f77",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-independent-single-shell-v2-attempt1/jac.json",
+      "bytes": 81219,
+      "sha256": "074a79548e7b2e1068858ef31a1f403ab584b079e0be094aa04d408f49b5254c",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-independent-single-shell-v2-attempt1/silk.json",
+      "bytes": 60423,
+      "sha256": "cdd32a47b496875c2c59cdf130bfcd9c1e56bafbee0ff26c21b4a5aa8e0517bc",
+      "mode": "100644"
+    },
+    {
+      "path": "actual_single_shell_fruit_ripening_material.py",
+      "bytes": 8313,
+      "sha256": "9b978166f922920c47dd44d7f4b3b3c4456ddf327bdf3443380c22b9f9689d34",
+      "mode": "100644"
+    },
+    {
+      "path": "author_same_site_fruit_single_shell_native.py",
+      "bytes": 16203,
+      "sha256": "8155db5ab01a0605c11bc116a83698af6a968b4b639258fb77a254ca8d5e6b1f",
+      "mode": "100644"
+    },
+    {
+      "path": "verify_same_site_fruit_single_shell_native_stock.py",
+      "bytes": 7136,
+      "sha256": "289e9c4b48eac5fa6b22d8e527e37cc54aa4e7da24109a95b3316695d7234955",
+      "mode": "100644"
+    },
+    {
+      "path": "actual-seasonal-single-shell-source-summary-v1.json",
+      "bytes": 4802,
+      "sha256": "b683383c6b9545f738f1f67f483f3186500a77a89310bda1b265853990c4ae5d",
+      "mode": "100644"
+    }
+  ],
+  "exact_existing_readable_helper_pins": [
+    {
+      "path": "../actual-temporal-periderm-source-study/audit_actual_wood_periderm_temporal_source_v4.py",
+      "bytes": 14716,
+      "sha256": "aadc1cb612b2c63a357df1a9761de0841f6475b4441fb16bf8ba11caa2e1d937",
+      "mode": "100644"
+    },
+    {
+      "path": "../actual-temporal-periderm-source-study/author_temporal_periderm_material_only.py",
+      "bytes": 17802,
+      "sha256": "0ded996358274b0720dcab44dc5b305d96f6def0b8e195635abc8c811f6de665",
+      "mode": "100644"
+    }
+  ],
+  "actual_278_old_pair_sites_source_single_shell_verified": true,
+  "actual_native_author_and_render_pending": true,
+  "actual_no_existing_source_changed": true
+}
