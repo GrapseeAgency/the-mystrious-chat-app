@@ -1,0 +1,234 @@
+{
+  "actual_all_original_5488_site_id_placement_birth_tone_wind_parent_unchanged": true,
+  "actual_earlier_old_geometry_partition": {
+    "0": {
+      "actual_birth_relative_life_counts": {
+        "7.25": 80,
+        "8.15": 235,
+        "9.35": 156
+      },
+      "actual_needle_geometry_partition_ids_SHA256": "9c53b3d81041d7527b70d7d0068860f607c5d66377142524faeee67fc6a24843",
+      "actual_old_source_needles": 471,
+      "actual_original_exact_woody_stems": 12
+    },
+    "1": {
+      "actual_birth_relative_life_counts": {
+        "7.25": 78,
+        "8.15": 236,
+        "9.35": 149
+      },
+      "actual_needle_geometry_partition_ids_SHA256": "d7e3b1508c6f96434b45d99c45f176ea0c84c57c4bb4e4d29c86c539f8e624a2",
+      "actual_old_source_needles": 463,
+      "actual_original_exact_woody_stems": 12
+    }
+  },
+  "actual_exact_f1_f43_f85_old_live_needle_counts_unchanged": true,
+  "actual_future_native_resource_architecture": {
+    "collection_instances_or_true_geometry_instances": true,
+    "explicit_old_stem_mesh_partition_only": true,
+    "need_independent_actual_instance_count_and_memory_guard_before_full_author": true,
+    "original_site_parent_and_scale_drivers_unchanged": true,
+    "per_site_unique_heavy_GN_geometry_forbidden": true,
+    "preserve_original_meshes_and_objects": true,
+    "share_exact_annual_dynamic_prototype_once_per_group": true,
+    "verify_original_source_tint_age_day_and_wind_physically": true
+  },
+  "actual_native_artist_acceptance": false,
+  "actual_new_V3_unchanged_exact_same_annual_tip_and_needle_clock": true,
+  "actual_new_annual_prototype_group_max_site_count": 18,
+  "actual_offer_for_distinct_conditional_native_resource_probe": true,
+  "actual_old_revised_per_site_living_retention_year_range": [
+    7.717623977661134,
+    10.724046051025397
+  ],
+  "actual_shared_new_true_terminal_prototype_group_count": 485,
+  "actual_shared_old_true_needle_prototype_group_count": 78,
+  "actual_source_date_census": [
+    {
+      "age": 0.85,
+      "all_live_needles": 0,
+      "day": 100,
+      "live_original_woody_module_count": 0,
+      "new_common_prototype_groups_currently_used": 0,
+      "new_distal_live_needles": 0,
+      "new_finite_old_needle_count": 0,
+      "new_more_than_55_percent_open_needles": 0,
+      "old_common_prototype_groups_currently_used": 0,
+      "old_more_than_55_percent_physical_length": 0,
+      "prior_original_source_needle_count": 0
+    },
+    {
+      "age": 2.8,
+      "all_live_needles": 942,
+      "day": 100,
+      "live_original_woody_module_count": 2,
+      "new_common_prototype_groups_currently_used": 0,
+      "new_distal_live_needles": 0,
+      "new_finite_old_needle_count": 942,
+      "new_more_than_55_percent_open_needles": 0,
+      "old_common_prototype_groups_currently_used": 1,
+      "old_more_than_55_percent_physical_length": 942,
+      "prior_original_source_needle_count": 942
+    },
+    {
+      "age": 6.2,
+      "all_live_needles": 25705,
+      "day": 100,
+      "live_original_woody_module_count": 55,
+      "new_common_prototype_groups_currently_used": 13,
+      "new_distal_live_needles": 0,
+      "new_finite_old_needle_count": 25705,
+      "new_more_than_55_percent_open_needles": 0,
+      "old_common_prototype_groups_currently_used": 8,
+      "old_more_than_55_percent_physical_length": 25705,
+      "prior_original_source_needle_count": 25705
+    },
+    {
+      "age": 13.2,
+      "all_live_needles": 277047,
+      "day": 100,
+      "live_original_woody_module_count": 600,
+      "new_common_prototype_groups_currently_used": 94,
+      "new_distal_live_needles": 5033,
+      "new_finite_old_needle_count": 272014,
+      "new_more_than_55_percent_open_needles": 4426,
+      "old_common_prototype_groups_currently_used": 24,
+      "old_more_than_55_percent_physical_length": 272014,
+      "prior_original_source_needle_count": 280168
+    },
+    {
+      "age": 23.2,
+      "all_live_needles": 1140725,
+      "day": 100,
+      "live_original_woody_module_count": 2804,
+      "new_common_prototype_groups_currently_used": 333,
+      "new_distal_live_needles": 161951,
+      "new_finite_old_needle_count": 978774,
+      "new_more_than_55_percent_open_needles": 153834,
+      "old_common_prototype_groups_currently_used": 44,
+      "old_more_than_55_percent_physical_length": 978774,
+      "prior_original_source_needle_count": 1309540
+    },
+    {
+      "age": 34.20000076293945,
+      "all_live_needles": 1699716,
+      "day": 100,
+      "live_original_woody_module_count": 5274,
+      "new_common_prototype_groups_currently_used": 485,
+      "new_distal_live_needles": 752462,
+      "new_finite_old_needle_count": 947254,
+      "new_more_than_55_percent_open_needles": 723149,
+      "old_common_prototype_groups_currently_used": 66,
+      "old_more_than_55_percent_physical_length": 947254,
+      "prior_original_source_needle_count": 2463174
+    },
+    {
+      "age": 34.20000076293945,
+      "all_live_needles": 1706684,
+      "day": 105,
+      "live_original_woody_module_count": 5274,
+      "new_common_prototype_groups_currently_used": 485,
+      "new_distal_live_needles": 759430,
+      "new_finite_old_needle_count": 947254,
+      "new_more_than_55_percent_open_needles": 721692,
+      "old_common_prototype_groups_currently_used": 66,
+      "old_more_than_55_percent_physical_length": 947254,
+      "prior_original_source_needle_count": 2463174
+    },
+    {
+      "age": 34.20000076293945,
+      "all_live_needles": 1765259,
+      "day": 148,
+      "live_original_woody_module_count": 5274,
+      "new_common_prototype_groups_currently_used": 485,
+      "new_distal_live_needles": 818005,
+      "new_finite_old_needle_count": 947254,
+      "new_more_than_55_percent_open_needles": 755393,
+      "old_common_prototype_groups_currently_used": 66,
+      "old_more_than_55_percent_physical_length": 947254,
+      "prior_original_source_needle_count": 2463174
+    },
+    {
+      "age": 34.20000076293945,
+      "all_live_needles": 1750382,
+      "day": 203,
+      "live_original_woody_module_count": 5274,
+      "new_common_prototype_groups_currently_used": 485,
+      "new_distal_live_needles": 803128,
+      "new_finite_old_needle_count": 947254,
+      "new_more_than_55_percent_open_needles": 791307,
+      "old_common_prototype_groups_currently_used": 66,
+      "old_more_than_55_percent_physical_length": 947254,
+      "prior_original_source_needle_count": 2463174
+    },
+    {
+      "age": 34.20000076293945,
+      "all_live_needles": 1739347,
+      "day": 253,
+      "live_original_woody_module_count": 5274,
+      "new_common_prototype_groups_currently_used": 485,
+      "new_distal_live_needles": 792093,
+      "new_finite_old_needle_count": 947254,
+      "new_more_than_55_percent_open_needles": 782659,
+      "old_common_prototype_groups_currently_used": 66,
+      "old_more_than_55_percent_physical_length": 830295,
+      "prior_original_source_needle_count": 2463174
+    },
+    {
+      "age": 34.20000076293945,
+      "all_live_needles": 1613010,
+      "day": 307,
+      "live_original_woody_module_count": 5274,
+      "new_common_prototype_groups_currently_used": 485,
+      "new_distal_live_needles": 782715,
+      "new_finite_old_needle_count": 830295,
+      "new_more_than_55_percent_open_needles": 773757,
+      "old_common_prototype_groups_currently_used": 66,
+      "old_more_than_55_percent_physical_length": 830295,
+      "prior_original_source_needle_count": 2463174
+    },
+    {
+      "age": 34.20000076293945,
+      "all_live_needles": 1604795,
+      "day": 357,
+      "live_original_woody_module_count": 5274,
+      "new_common_prototype_groups_currently_used": 485,
+      "new_distal_live_needles": 774500,
+      "new_finite_old_needle_count": 830295,
+      "new_more_than_55_percent_open_needles": 765029,
+      "old_common_prototype_groups_currently_used": 66,
+      "old_more_than_55_percent_physical_length": 830295,
+      "prior_original_source_needle_count": 2463174
+    },
+    {
+      "age": 34.20000076293945,
+      "all_live_needles": 1603576,
+      "day": 365,
+      "live_original_woody_module_count": 5274,
+      "new_common_prototype_groups_currently_used": 485,
+      "new_distal_live_needles": 773281,
+      "new_finite_old_needle_count": 830295,
+      "new_more_than_55_percent_open_needles": 763457,
+      "old_common_prototype_groups_currently_used": 66,
+      "old_more_than_55_percent_physical_length": 830295,
+      "prior_original_source_needle_count": 2463174
+    }
+  ],
+  "actual_source_f423_projection": {
+    "actual_source_envelope_retention_mean": 1.0,
+    "actual_source_envelope_retention_p10": 1.0,
+    "new_old_projected_occupancy_ratio": 1.0486043227978712,
+    "new_physical_projected_occupied_cells": 19309,
+    "old_physical_projected_occupied_cells": 18414,
+    "old_projected_cells_retained_fraction": 0.9935918323015097
+  },
+  "local_group_membership": {
+    "bytes": 112627,
+    "name": "exact-annual-group-membership.json",
+    "sha256": "05396cf2af224945a009bd1ceffb00334b28bfa3d64f02ce20729ea7b71f9dc7"
+  },
+  "scope": "Distinct explicit autumn mortality schedule for old exact Picea pungens needle groups; confirmed shared clocks, physical gradual needle extension and orderly finite annual cohorts. No native image or resource acceptance.",
+  "source_exact_V2_morphology_sha256": "572d62a43cbd75b98c47110db12986b90cb91e436c7e5f78bd08289cb90d867a",
+  "source_exact_V3_calendar_proof_sha256": "78fa0193eb0ec72ce25ad26de93e4e0f3188138fdafed735e6709b9e10fd02f4",
+  "source_exact_old_f423_camera_sha256": "e159c7da058e5bafc5b9dc8baf93185332615e88eb08d4ed6a8ae3b635870775"
+}

@@ -1,0 +1,30 @@
+{
+  "scope": "Pure source all true original V256 capsule/seed donor mesh, continuous fully opened static local capsule swept ellipsoid clearances; native actual world handoff and collision with independent scene remains outstanding. No native run.",
+  "files": [
+    {
+      "path": "physical_seed_corridor.py",
+      "bytes": 4554,
+      "sha256": "e8fdbc1a522105ce44d00cfec492716e5096bf31a29c99538e61cfbe26bccce2"
+    },
+    {
+      "path": "seed_exit_calendar.py",
+      "bytes": 1974,
+      "sha256": "45dd08b6f1d7c69ca86f31667cdb43e1d438d376959e37b71531e2be9e6aa006"
+    },
+    {
+      "path": "audit_actual_capsule_seed_exit_source.py",
+      "bytes": 7914,
+      "sha256": "cc323b2319dae5d3bf0d416efb472dd31f90442eefa0d99518b6c0aa9d7f5cc3"
+    },
+    {
+      "path": "v2561-source-swept-seed-exit-camellia-japonica.json",
+      "bytes": 62984,
+      "sha256": "626fb4da9c8151aee002e28570e30d1c7052f7ee7abb385f5c9055de4072dbea"
+    },
+    {
+      "path": "v2561-source-swept-seed-exit-rhododendron-arboreum.json",
+      "bytes": 494722,
+      "sha256": "5621e9ee5d960a148ae8f869253585334efc05cd6fac8529f73521ba21fc1b0f"
+    }
+  ]
+}

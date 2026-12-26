@@ -1,0 +1,16 @@
+{
+  "actual_native_root_ray": {
+    "actual_evaluated_native_root_triangle_ground_ray_samples": 11264,
+    "actual_native_far_root_above20mm_projected_m2": 0.007740345463389531,
+    "actual_native_max_root_crest_m": 0.18760346621274948,
+    "actual_native_visible_root_projected_surface_m2": 0.357332372936753,
+    "actual_native_visible_root_reach_m": 0.9643470106814827,
+    "root_source_original_143_material_users_intact": true
+  },
+  "complete": true,
+  "mode": "root-ray-261",
+  "native_sha256": "1e233178ce1561956447e27c445671e06092bb552bbd13473a8fd4087b0975b0",
+  "previous_receipt_sha256": "927f4c76f5bde821c81f04678c78781dfaa3f43364762eb50561e390df97ec85",
+  "source_E61_sha256": "62af37814ede928acc8842643393a4dd380d3d18b8f184b8883071fd015fc262",
+  "source_author_sha256": "db5968f8a77a8407105c9058a91b400b5097a8fafb634027b6d65dbae2bac342"
+}

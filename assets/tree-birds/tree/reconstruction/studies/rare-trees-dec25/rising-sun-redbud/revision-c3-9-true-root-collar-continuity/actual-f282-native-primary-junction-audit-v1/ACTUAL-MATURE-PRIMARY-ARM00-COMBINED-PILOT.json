@@ -1,0 +1,6872 @@
+{
+  "actualCurrentMatureSourceSHA256": "617c920b498cda1f804e010a9a386dac118db75caaf58dab3bc7f2b157511913",
+  "actualNoContactPolicies": [],
+  "actualTrials": [
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 172.677419029396,
+          "mean": 20.26491786914299,
+          "median": 13.05236605390752,
+          "n": 418,
+          "over120": 3,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 6.40242971715511e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 54.159841437179765,
+          "mean": 31.298562631465355,
+          "median": 31.331931693080495,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 131.48853397751046,
+          "mean": 83.25389745812923,
+          "median": 82.84973737879974,
+          "n": 22,
+          "over120": 1,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 2,
+      "actualNewUninheritedContacts": 2,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.18,
+        "actualMinimumBridgeOutwardTravelM": 0.01674199164930587,
+        "actualMinimumHostSupportClearanceM": 0.008206002448054056,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.14790085688467267,
+            0.19510259205844363,
+            0.12051253753918753
+          ],
+          [
+            -0.16351237983279712,
+            0.22830832642091037,
+            0.16213523811956126
+          ],
+          [
+            -0.19022292162664675,
+            0.2816367768733305,
+            0.23420107701363074
+          ],
+          [
+            -0.22508012946217298,
+            0.3417738395318666,
+            0.3244309410761656
+          ],
+          [
+            -0.26317235188250654,
+            0.3939844973462617,
+            0.4115643178237308
+          ],
+          [
+            -0.30438153772808757,
+            0.43731501447917576,
+            0.4902718535233956
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.055482163718327676,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.08292522328760389,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.18,
+        0.075,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 174.1072498280601,
+          "mean": 20.41701130644731,
+          "median": 13.037637927222672,
+          "n": 418,
+          "over120": 3,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 6.391365717749883e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 55.53190069229876,
+          "mean": 32.809632720010995,
+          "median": 32.737532352926266,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 130.8916036405808,
+          "mean": 83.54897080684954,
+          "median": 83.13713071354854,
+          "n": 22,
+          "over120": 1,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 2,
+      "actualNewUninheritedContacts": 2,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.18,
+        "actualMinimumBridgeOutwardTravelM": 0.01674199164930587,
+        "actualMinimumHostSupportClearanceM": 0.008206002448054056,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.14790085688467267,
+            0.19510259205844363,
+            0.12051253753918753
+          ],
+          [
+            -0.15863781898319593,
+            0.21777608300731865,
+            0.14929360097172972
+          ],
+          [
+            -0.18091503985887528,
+            0.26152565723244586,
+            0.20968021370623816
+          ],
+          [
+            -0.21577976197788612,
+            0.3216789556638403,
+            0.2999298735421591
+          ],
+          [
+            -0.2574301928123313,
+            0.38157767365226747,
+            0.3964370631849149
+          ],
+          [
+            -0.3025023860471256,
+            0.4332548163350556,
+            0.4853213800803109
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.038173289132261215,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.08292522328760389,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.18,
+        0.075,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 173.14901816278618,
+          "mean": 20.334467187772475,
+          "median": 13.175270676807823,
+          "n": 418,
+          "over120": 3,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 5.7065611239078026e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 54.49664037306723,
+          "mean": 32.53949061448495,
+          "median": 31.804911099907756,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 129.05132709457115,
+          "mean": 84.01208286683918,
+          "median": 83.28531645084075,
+          "n": 22,
+          "over120": 1,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 2,
+      "actualNewUninheritedContacts": 2,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.18,
+        "actualMinimumBridgeOutwardTravelM": 0.011726931602770024,
+        "actualMinimumHostSupportClearanceM": 0.0031909424015182097,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.14474280145768742,
+            0.19121378997009159,
+            0.1202788168548251
+          ],
+          [
+            -0.16048675706810275,
+            0.2246599431654543,
+            0.1620917029550805
+          ],
+          [
+            -0.1875953798365879,
+            0.2785765872880668,
+            0.2342827866043599
+          ],
+          [
+            -0.2231649310354517,
+            0.33964809661551476,
+            0.3244234245987556
+          ],
+          [
+            -0.2620432996100226,
+            0.3928106716409227,
+            0.41138378407402143
+          ],
+          [
+            -0.3039153167943377,
+            0.4368794189089361,
+            0.4900386006827069
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05580685231372022,
+        "actualPhysicalHostWindingRadians": 6.283185307179588,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.07791017382418071,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.18,
+        0.025,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 174.6309216090029,
+          "mean": 20.48842672621999,
+          "median": 13.264681892182242,
+          "n": 418,
+          "over120": 3,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 5.6975999242462566e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 55.82390178382531,
+          "mean": 34.05235966936104,
+          "median": 33.27410821323576,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 128.43904106779306,
+          "mean": 84.312074893919,
+          "median": 83.57782075764297,
+          "n": 22,
+          "over120": 1,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 2,
+      "actualNewUninheritedContacts": 2,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.18,
+        "actualMinimumBridgeOutwardTravelM": 0.011726931602770024,
+        "actualMinimumHostSupportClearanceM": 0.0031909424015182097,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.14474280145768742,
+            0.19121378997009159,
+            0.1202788168548251
+          ],
+          [
+            -0.15558401582794457,
+            0.21406681165506905,
+            0.14917582684267705
+          ],
+          [
+            -0.17823368814591933,
+            0.2583492029777063,
+            0.20962016539792422
+          ],
+          [
+            -0.21381079706919504,
+            0.3194370419388618,
+            0.29978071360732295
+          ],
+          [
+            -0.2562679444653228,
+            0.38033212268837574,
+            0.3961690770560211
+          ],
+          [
+            -0.3020253015238301,
+            0.4327957482976604,
+            0.4850595079897302
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.038397913155482626,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.07791017382418071,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.18,
+        0.025,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 172.98330164316965,
+          "mean": 20.258768952355098,
+          "median": 13.256849658252314,
+          "n": 418,
+          "over120": 3,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 5.4238418935725335e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 52.42340312643088,
+          "mean": 31.331577606965514,
+          "median": 29.844436112086207,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 128.22935150848315,
+          "mean": 87.37997221044162,
+          "median": 89.10105095960971,
+          "n": 22,
+          "over120": 1,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 2,
+      "actualNewUninheritedContacts": 2,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.32,
+        "actualMinimumBridgeOutwardTravelM": 0.02192454063281829,
+        "actualMinimumHostSupportClearanceM": 0.013388551431566476,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.14550535477390358,
+            0.19215279151618292,
+            0.12033525173605168
+          ],
+          [
+            -0.16500782506576683,
+            0.228485090515631,
+            0.15763430971050144
+          ],
+          [
+            -0.1954677439810355,
+            0.28493742606763633,
+            0.22573172680570372
+          ],
+          [
+            -0.23085952409492883,
+            0.34577881644443276,
+            0.31590090254176995
+          ],
+          [
+            -0.26678123382841307,
+            0.396562445499699,
+            0.40616448177472453
+          ],
+          [
+            -0.3054892782666456,
+            0.4381196945353585,
+            0.4883727371837401
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.055574747599812985,
+        "actualPhysicalHostWindingRadians": 6.283185307179585,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.0791211223612595,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.32,
+        0.13,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 174.55968598453563,
+          "mean": 20.38015180730818,
+          "median": 13.34646047213956,
+          "n": 418,
+          "over120": 3,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 5.4197855960850426e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 53.78299760462045,
+          "mean": 32.94644505851157,
+          "median": 31.21901088875694,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 127.52035008668852,
+          "mean": 87.7350812350272,
+          "median": 89.44113343809954,
+          "n": 22,
+          "over120": 1,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 1,
+      "actualNewUninheritedContacts": 1,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.32,
+        "actualMinimumBridgeOutwardTravelM": 0.02192454063281829,
+        "actualMinimumHostSupportClearanceM": 0.013388551431566476,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.14550535477390358,
+            0.19215279151618292,
+            0.12033525173605168
+          ],
+          [
+            -0.1587153942762306,
+            0.21682195884763536,
+            0.14638243420005576
+          ],
+          [
+            -0.18345246637388862,
+            0.26266689668927456,
+            0.20424648328361691
+          ],
+          [
+            -0.21885394646080897,
+            0.32352626613749425,
+            0.2944330041272586
+          ],
+          [
+            -0.25936884538022265,
+            0.38282345251953986,
+            0.39290994233778764
+          ],
+          [
+            -0.30306353525915786,
+            0.43362353700334455,
+            0.4840351196153475
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.03819004087094713,
+        "actualPhysicalHostWindingRadians": 6.283185307179585,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.0791211223612595,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.32,
+        0.13,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 173.57002796618244,
+          "mean": 20.309351365030007,
+          "median": 13.42263214257519,
+          "n": 418,
+          "over120": 3,
+          "over90": 17
+        },
+        "minimumRealLocalFaceAreaM2": 4.731576927715679e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 52.963329077818166,
+          "mean": 32.681024398533765,
+          "median": 30.466708457406444,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 123.98927987878565,
+          "mean": 88.50443427856473,
+          "median": 90.39328004657794,
+          "n": 22,
+          "over120": 1,
+          "over90": 11
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 2,
+      "actualNewUninheritedContacts": 2,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.32,
+        "actualMinimumBridgeOutwardTravelM": 0.01640798283497999,
+        "actualMinimumHostSupportClearanceM": 0.007871993633728175,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.1420314938042198,
+            0.18787510921899567,
+            0.120078158983253
+          ],
+          [
+            -0.16170422831561912,
+            0.22449169453344214,
+            0.1575592189071777
+          ],
+          [
+            -0.19262404245657438,
+            0.281608823520482,
+            0.22576917424538342
+          ],
+          [
+            -0.2287986227630312,
+            0.3434775546520058,
+            0.31583922404855813
+          ],
+          [
+            -0.2655666253326048,
+            0.3952934555203505,
+            0.4059316245827498
+          ],
+          [
+            -0.3049845134150847,
+            0.43764719740378355,
+            0.4881037424606091
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.0559448952197361,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.07360456795149402,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.32,
+        0.075,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.1902473578021,
+          "mean": 20.432869573755294,
+          "median": 13.420505423436595,
+          "n": 418,
+          "over120": 3,
+          "over90": 17
+        },
+        "minimumRealLocalFaceAreaM2": 4.729695125662242e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 54.30841393012317,
+          "mean": 34.289656605782426,
+          "median": 31.95550241334822,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 123.21601441642657,
+          "mean": 88.85685447068482,
+          "median": 90.75411097082433,
+          "n": 22,
+          "over120": 1,
+          "over90": 11
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 1,
+      "actualNewUninheritedContacts": 1,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.32,
+        "actualMinimumBridgeOutwardTravelM": 0.01640798283497999,
+        "actualMinimumHostSupportClearanceM": 0.007871993633728175,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.1420314938042198,
+            0.18787510921899567,
+            0.120078158983253
+          ],
+          [
+            -0.15537171051540274,
+            0.21275426088273472,
+            0.14623566139197977
+          ],
+          [
+            -0.18053221946055115,
+            0.25919641591113074,
+            0.2041470552906788
+          ],
+          [
+            -0.21671656153537855,
+            0.321083240652839,
+            0.2942345607014147
+          ],
+          [
+            -0.2581070149911864,
+            0.38146693592658987,
+            0.3925926448266833
+          ],
+          [
+            -0.3025433167952965,
+            0.4331223963282752,
+            0.48373849135477986
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.038449436231906955,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.07360456795149402,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.32,
+        0.075,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 174.20768875033528,
+          "mean": 20.354391481459125,
+          "median": 13.571911654487666,
+          "n": 418,
+          "over120": 3,
+          "over90": 17
+        },
+        "minimumRealLocalFaceAreaM2": 4.154025682183477e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 53.49707055106353,
+          "mean": 34.13000347787807,
+          "median": 31.718373958051764,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 121.50933673032102,
+          "mean": 89.57606894166697,
+          "median": 90.95673969585278,
+          "n": 22,
+          "over120": 1,
+          "over90": 11
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 1,
+      "actualNewUninheritedContacts": 1,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.32,
+        "actualMinimumBridgeOutwardTravelM": 0.01139293434319888,
+        "actualMinimumHostSupportClearanceM": 0.002856945141947065,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.13887343837723456,
+            0.18398630713064362,
+            0.11984443829889058
+          ],
+          [
+            -0.1587016425149732,
+            0.22086271021353127,
+            0.15749221606364053
+          ],
+          [
+            -0.19003975106605284,
+            0.278585156769786,
+            0.22580505542421467
+          ],
+          [
+            -0.22692510734558086,
+            0.3413872275942301,
+            0.31578380437176595
+          ],
+          [
+            -0.26446136393507536,
+            0.39414012865149467,
+            0.40571883495360594
+          ],
+          [
+            -0.30452427221638134,
+            0.43721704040937803,
+            0.48785744506810125
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05628338002645389,
+        "actualPhysicalHostWindingRadians": 6.283185307179585,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.06858951848807084,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.32,
+        0.025,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.8297434024725,
+          "mean": 20.476874851120037,
+          "median": 13.45635187462123,
+          "n": 418,
+          "over120": 3,
+          "over90": 17
+        },
+        "minimumRealLocalFaceAreaM2": 4.154194716835554e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 54.82925926397998,
+          "mean": 35.751892401464254,
+          "median": 33.31241904594208,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 122.22299398120367,
+          "mean": 89.91091066622442,
+          "median": 91.34310238401096,
+          "n": 22,
+          "over120": 1,
+          "over90": 11
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 1,
+      "actualNewUninheritedContacts": 1,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.32,
+        "actualMinimumBridgeOutwardTravelM": 0.01139293434319888,
+        "actualMinimumHostSupportClearanceM": 0.002856945141947065,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.13887343837723456,
+            0.18398630713064362,
+            0.11984443829889058
+          ],
+          [
+            -0.15233239542990873,
+            0.20905719818427937,
+            0.14610298069603203
+          ],
+          [
+            -0.17787779419513725,
+            0.2560427547839187,
+            0.20405752585225442
+          ],
+          [
+            -0.2147729688623431,
+            0.31886302416343393,
+            0.29405383165176957
+          ],
+          [
+            -0.2569584870507542,
+            0.380233413755859,
+            0.39230248767919984
+          ],
+          [
+            -0.3020689163934378,
+            0.4326659950006003,
+            0.483466875036
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.038686445493354156,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.06858951848807084,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.32,
+        0.025,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.896977582946,
+          "mean": 20.33369835092843,
+          "median": 13.639369286644339,
+          "n": 418,
+          "over120": 3,
+          "over90": 18
+        },
+        "minimumRealLocalFaceAreaM2": 2.8338415190290275e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 53.379717880843636,
+          "mean": 36.44117948618696,
+          "median": 33.84042460692065,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 134.75993826309963,
+          "mean": 94.31764925349897,
+          "median": 93.89189048488817,
+          "n": 22,
+          "over120": 2,
+          "over90": 13
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 1,
+      "actualNewUninheritedContacts": 1,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.01121414453846567,
+        "actualMinimumHostSupportClearanceM": 0.0026781553372138556,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.13244621107014878,
+            0.17607187511639347,
+            0.11936877344768845
+          ],
+          [
+            -0.1560685708972694,
+            0.2158281519396388,
+            0.1522909611990661
+          ],
+          [
+            -0.19141974076064014,
+            0.2769199731298008,
+            0.21620512599889258
+          ],
+          [
+            -0.22974382807693944,
+            0.3416162030245946,
+            0.30600246674123455
+          ],
+          [
+            -0.2663032924693568,
+            0.3945586596849001,
+            0.39931197178983335
+          ],
+          [
+            -0.3049235984516658,
+            0.4372446561071632,
+            0.48539721754453513
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05670718790344371,
+        "actualPhysicalHostWindingRadians": 6.283185307179585,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.058382964612457094,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.025,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 176.49794112036636,
+          "mean": 20.417949094623896,
+          "median": 13.689225924436062,
+          "n": 418,
+          "over120": 3,
+          "over90": 18
+        },
+        "minimumRealLocalFaceAreaM2": 2.8420318551898075e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 54.90325210870414,
+          "mean": 38.189573530491316,
+          "median": 35.348013964928406,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 135.37853075090925,
+          "mean": 94.6933068612961,
+          "median": 93.94108745347376,
+          "n": 22,
+          "over120": 2,
+          "over90": 13
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 1,
+      "actualNewUninheritedContacts": 1,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.01121414453846567,
+        "actualMinimumHostSupportClearanceM": 0.0026781553372138556,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.13244621107014878,
+            0.17607187511639347,
+            0.11936877344768845
+          ],
+          [
+            -0.14834319874153343,
+            0.2030178245795248,
+            0.1426339351956089
+          ],
+          [
+            -0.1766682887106555,
+            0.2524588952700086,
+            0.1977652174529097
+          ],
+          [
+            -0.21500428492258533,
+            0.31717487267320044,
+            0.287577444793911
+          ],
+          [
+            -0.2572029207306047,
+            0.37946828750320694,
+            0.38793614098833534
+          ],
+          [
+            -0.3019454540566285,
+            0.43230625264166933,
+            0.48167441723341076
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.0389014581163961,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.058382964612457094,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.025,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.02435562085012,
+          "mean": 20.350811454871724,
+          "median": 13.515232398726518,
+          "n": 418,
+          "over120": 3,
+          "over90": 18
+        },
+        "minimumRealLocalFaceAreaM2": 3.284036114829423e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 52.573392232398646,
+          "mean": 34.75980602136911,
+          "median": 32.29553619318946,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 130.03375800739562,
+          "mean": 93.12960515147928,
+          "median": 96.93196679773867,
+          "n": 22,
+          "over120": 2,
+          "over90": 12
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 1,
+      "actualNewUninheritedContacts": 1,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.016229204585001544,
+        "actualMinimumHostSupportClearanceM": 0.00769321538374973,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.13560426649713403,
+            0.1799606772047455,
+            0.11960249413205087
+          ],
+          [
+            -0.15904976593087583,
+            0.21944096719574474,
+            0.15238489460389482
+          ],
+          [
+            -0.19396396845717648,
+            0.2799133148859288,
+            0.21622174524088547
+          ],
+          [
+            -0.23157893455008166,
+            0.3436773702919773,
+            0.30611258016845455
+          ],
+          [
+            -0.2673868985633817,
+            0.3956954305306224,
+            0.39956136713240664
+          ],
+          [
+            -0.30537866477326486,
+            0.4376707393479017,
+            0.4856581290391143
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05635608050740921,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.06339801407588028,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.075,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 176.4455135813982,
+          "mean": 20.434090482720823,
+          "median": 13.705614346039704,
+          "n": 418,
+          "over120": 3,
+          "over90": 18
+        },
+        "minimumRealLocalFaceAreaM2": 3.289477670429064e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 54.107705010425605,
+          "mean": 36.515828889207775,
+          "median": 34.00694212508358,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 130.7254101999111,
+          "mean": 93.4984481420788,
+          "median": 97.43088135425701,
+          "n": 22,
+          "over120": 2,
+          "over90": 12
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 1,
+      "actualNewUninheritedContacts": 1,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.016229204585001544,
+        "actualMinimumHostSupportClearanceM": 0.00769321538374973,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.13560426649713403,
+            0.1799606772047455,
+            0.11960249413205087
+          ],
+          [
+            -0.15136906907510797,
+            0.20670472108452914,
+            0.1427837145227837
+          ],
+          [
+            -0.17929782304770217,
+            0.25559369377008345,
+            0.19788847342761504
+          ],
+          [
+            -0.2169246291679071,
+            0.31937738248603675,
+            0.28779410886565926
+          ],
+          [
+            -0.2583391536533511,
+            0.380692324941432,
+            0.388251321984104
+          ],
+          [
+            -0.3024177427840243,
+            0.43276089433263354,
+            0.4819568574281312
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.03865332004058988,
+        "actualPhysicalHostWindingRadians": 6.283185307179585,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.06339801407588028,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.075,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 173.605041767273,
+          "mean": 20.35582365519659,
+          "median": 12.993599952024834,
+          "n": 418,
+          "over120": 4,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 7.210378889014712e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 55.23790294242565,
+          "mean": 31.60102612381792,
+          "median": 32.19019693110457,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 132.9198295169835,
+          "mean": 82.78451759718541,
+          "median": 82.45046604486753,
+          "n": 22,
+          "over120": 1,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 2,
+      "actualNewUninheritedContacts": 2,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.18,
+        "actualMinimumBridgeOutwardTravelM": 0.022258542584137092,
+        "actualMinimumHostSupportClearanceM": 0.013722553382885277,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.15137471785435644,
+            0.19938027435563088,
+            0.1207696302919862
+          ],
+          [
+            -0.16199733006795114,
+            0.22185714466204515,
+            0.1494241494592807
+          ],
+          [
+            -0.183864681782401,
+            0.2650210742795563,
+            0.20974752208814357
+          ],
+          [
+            -0.21794480154584772,
+            0.32414569030939644,
+            0.3000938577215787
+          ],
+          [
+            -0.25870691908978916,
+            0.38294729690698814,
+            0.39673008322618764
+          ],
+          [
+            -0.3030254562871203,
+            0.43375882386448467,
+            0.48560727569596085
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.03792755984148246,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.08844177769736937,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.18,
+        0.13,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 172.23184081108494,
+          "mean": 20.204539839627387,
+          "median": 12.665624927717245,
+          "n": 418,
+          "over120": 4,
+          "over90": 17
+        },
+        "minimumRealLocalFaceAreaM2": 7.223758099920817e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 53.818937438738246,
+          "mean": 30.105450794019443,
+          "median": 30.86599895755274,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 133.50619419375548,
+          "mean": 82.48798289158073,
+          "median": 82.16795829379097,
+          "n": 22,
+          "over120": 1,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 2,
+      "actualNewUninheritedContacts": 2,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.18,
+        "actualMinimumBridgeOutwardTravelM": 0.022258542584137092,
+        "actualMinimumHostSupportClearanceM": 0.013722553382885277,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.15137471785435644,
+            0.19938027435563088,
+            0.1207696302919862
+          ],
+          [
+            -0.16684114575212172,
+            0.2323229583856407,
+            0.1621847909501307
+          ],
+          [
+            -0.19311385623815236,
+            0.28500534768353236,
+            0.23411372572010125
+          ],
+          [
+            -0.22718650911272004,
+            0.3441138303438972,
+            0.32444039043741363
+          ],
+          [
+            -0.26441286081936927,
+            0.39527586742932047,
+            0.41176192620419316
+          ],
+          [
+            -0.3048927556533645,
+            0.43779341324763665,
+            0.4905265251724846
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05512726270336994,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.08844177769736937,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.18,
+        0.13,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 174.1256443860438,
+          "mean": 20.362853706805623,
+          "median": 13.298563427565613,
+          "n": 418,
+          "over120": 4,
+          "over90": 17
+        },
+        "minimumRealLocalFaceAreaM2": 3.8405527944662484e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 51.76027495016924,
+          "mean": 33.116592314428196,
+          "median": 30.35460351725372,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 125.12181955258256,
+          "mean": 91.91463362432926,
+          "median": 95.34447489538857,
+          "n": 22,
+          "over120": 2,
+          "over90": 12
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 3,
+      "actualNewUninheritedContacts": 3,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.02174575551983271,
+        "actualMinimumHostSupportClearanceM": 0.013209766318580896,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.1390781274668178,
+            0.18423835950193276,
+            0.11985958688484956
+          ],
+          [
+            -0.162329970807735,
+            0.2234166354797006,
+            0.15248932156299044
+          ],
+          [
+            -0.19676387918922114,
+            0.2832086823306708,
+            0.2162415211604695
+          ],
+          [
+            -0.23359789792623414,
+            0.34594670169599306,
+            0.30623394035984164
+          ],
+          [
+            -0.2685779204565985,
+            0.39694632794358864,
+            0.39983425079365986
+          ],
+          [
+            -0.30587785261095674,
+            0.43813882152159783,
+            0.48594317411974935
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05597197598681068,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.06891456848564576,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.13,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.78288801776955,
+          "mean": 20.44772968412712,
+          "median": 13.661362082200654,
+          "n": 418,
+          "over120": 4,
+          "over90": 17
+        },
+        "minimumRealLocalFaceAreaM2": 3.843276207042447e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 53.30708817233582,
+          "mean": 34.877759636380816,
+          "median": 32.19037452680941,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 125.88772657252653,
+          "mean": 92.29760526282725,
+          "median": 95.8567863096362,
+          "n": 22,
+          "over120": 2,
+          "over90": 12
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 1,
+      "actualNewUninheritedContacts": 1,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.02174575551983271,
+        "actualMinimumHostSupportClearanceM": 0.013209766318580896,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.1390781274668178,
+            0.18423835950193276,
+            0.11985958688484956
+          ],
+          [
+            -0.15469805206783205,
+            0.21076127396791175,
+            0.14294911608916183
+          ],
+          [
+            -0.18219087466963077,
+            0.2590435088279595,
+            0.19802467920681774
+          ],
+          [
+            -0.2190366582409976,
+            0.3218010368171218,
+            0.2880318049224575
+          ],
+          [
+            -0.25958763543045926,
+            0.38203850319108607,
+            0.38859603281195965
+          ],
+          [
+            -0.302935734670173,
+            0.4332601576600102,
+            0.48226540832586573
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.0383816411653976,
+        "actualPhysicalHostWindingRadians": 6.283185307179585,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.06891456848564576,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.13,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.8666992474077,
+          "mean": 22.06192421536542,
+          "median": 13.247895454172344,
+          "n": 418,
+          "over120": 6,
+          "over90": 21
+        },
+        "minimumRealLocalFaceAreaM2": 4.5113033362796636e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 52.32152657001553,
+          "mean": 34.63300770972725,
+          "median": 32.20219022499265,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 132.25386991402365,
+          "mean": 90.2436528288111,
+          "median": 88.85503071085476,
+          "n": 22,
+          "over120": 2,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 10,
+      "actualNewUninheritedContacts": 10,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.01681125370833214,
+        "actualMinimumHostSupportClearanceM": 0.008275264507080327,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.13560426649713403,
+            0.1799606772047455,
+            0.11960249413205087
+          ],
+          [
+            -0.15904976593087583,
+            0.21944096719574474,
+            0.15238489460389482
+          ],
+          [
+            -0.19396396845717648,
+            0.2799133148859288,
+            0.21622174524088547
+          ],
+          [
+            -0.23157893455008166,
+            0.3436773702919773,
+            0.30611258016845455
+          ],
+          [
+            -0.2673868985633817,
+            0.3956954305306224,
+            0.39956136713240664
+          ],
+          [
+            -0.30537866477326486,
+            0.4376707393479017,
+            0.4856581290391143
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05635608050740921,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.06339801407588028,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.075,
+        0.38,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.59819555533687,
+          "mean": 22.16257409927589,
+          "median": 13.58700545441797,
+          "n": 418,
+          "over120": 6,
+          "over90": 21
+        },
+        "minimumRealLocalFaceAreaM2": 4.519888036087845e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 53.879796615989086,
+          "mean": 36.40258495854356,
+          "median": 34.19695774918709,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 131.751373840505,
+          "mean": 90.58005695449702,
+          "median": 89.13888549698908,
+          "n": 22,
+          "over120": 2,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 10,
+      "actualNewUninheritedContacts": 10,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.01681125370833214,
+        "actualMinimumHostSupportClearanceM": 0.008275264507080327,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.13560426649713403,
+            0.1799606772047455,
+            0.11960249413205087
+          ],
+          [
+            -0.15136906907510797,
+            0.20670472108452914,
+            0.1427837145227837
+          ],
+          [
+            -0.17929782304770217,
+            0.25559369377008345,
+            0.19788847342761504
+          ],
+          [
+            -0.2169246291679071,
+            0.31937738248603675,
+            0.28779410886565926
+          ],
+          [
+            -0.2583391536533511,
+            0.380692324941432,
+            0.388251321984104
+          ],
+          [
+            -0.3024177427840243,
+            0.43276089433263354,
+            0.4819568574281312
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.03865332004058988,
+        "actualPhysicalHostWindingRadians": 6.283185307179585,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.06339801407588028,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.075,
+        0.24,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 174.19100079290504,
+          "mean": 22.15462709275115,
+          "median": 13.181588687538051,
+          "n": 418,
+          "over120": 6,
+          "over90": 21
+        },
+        "minimumRealLocalFaceAreaM2": 3.9235974947025834e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 53.104548371636035,
+          "mean": 36.257919827536114,
+          "median": 34.68144943794668,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 131.01502749978593,
+          "mean": 91.5402663754361,
+          "median": 89.86591235314518,
+          "n": 22,
+          "over120": 2,
+          "over90": 11
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 10,
+      "actualNewUninheritedContacts": 10,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.011796193661796295,
+        "actualMinimumHostSupportClearanceM": 0.00326020446054448,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.13244621107014878,
+            0.17607187511639347,
+            0.11936877344768845
+          ],
+          [
+            -0.1560685708972694,
+            0.2158281519396388,
+            0.1522909611990661
+          ],
+          [
+            -0.19141974076064014,
+            0.2769199731298008,
+            0.21620512599889258
+          ],
+          [
+            -0.22974382807693944,
+            0.3416162030245946,
+            0.30600246674123455
+          ],
+          [
+            -0.2663032924693568,
+            0.3945586596849001,
+            0.39931197178983335
+          ],
+          [
+            -0.3049235984516658,
+            0.4372446561071632,
+            0.48539721754453513
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05670718790344371,
+        "actualPhysicalHostWindingRadians": 6.283185307179585,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.058382964612457094,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.025,
+        0.38,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 174.1754345672666,
+          "mean": 22.255364700588174,
+          "median": 13.533530219921282,
+          "n": 418,
+          "over120": 6,
+          "over90": 21
+        },
+        "minimumRealLocalFaceAreaM2": 3.931678635645002e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 54.65159623256881,
+          "mean": 38.01903500133878,
+          "median": 36.5140353970693,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 131.51171938050513,
+          "mean": 91.86808623109285,
+          "median": 90.14914624713307,
+          "n": 22,
+          "over120": 2,
+          "over90": 11
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 10,
+      "actualNewUninheritedContacts": 10,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.011796193661796295,
+        "actualMinimumHostSupportClearanceM": 0.00326020446054448,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.13244621107014878,
+            0.17607187511639347,
+            0.11936877344768845
+          ],
+          [
+            -0.14834319874153343,
+            0.2030178245795248,
+            0.1426339351956089
+          ],
+          [
+            -0.1766682887106555,
+            0.2524588952700086,
+            0.1977652174529097
+          ],
+          [
+            -0.21500428492258533,
+            0.31717487267320044,
+            0.287577444793911
+          ],
+          [
+            -0.2572029207306047,
+            0.37946828750320694,
+            0.38793614098833534
+          ],
+          [
+            -0.3019454540566285,
+            0.43230625264166933,
+            0.48167441723341076
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.0389014581163961,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.058382964612457094,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.025,
+        0.24,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 151.92748481196494,
+          "mean": 20.96682016800835,
+          "median": 14.421177942766256,
+          "n": 418,
+          "over120": 7,
+          "over90": 13
+        },
+        "minimumRealLocalFaceAreaM2": 1.2279448565528308e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 59.68966357662919,
+          "mean": 42.89152816341168,
+          "median": 40.45403554058319,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 151.92748481196494,
+          "mean": 104.17658829746642,
+          "median": 108.96027107609777,
+          "n": 22,
+          "over120": 7,
+          "over90": 12
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 28,
+      "actualNewUninheritedContacts": 28,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.82,
+        "actualMinimumBridgeOutwardTravelM": 0.021581274114156918,
+        "actualMinimumHostSupportClearanceM": 0.013045284912905103,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.11855139015691546,
+            0.15896191304196539,
+            0.11834044854079014
+          ],
+          [
+            -0.15064686384436693,
+            0.20307910460172804,
+            0.13500638360142264
+          ],
+          [
+            -0.19491467034279383,
+            0.2697552215585737,
+            0.18391059322886175
+          ],
+          [
+            -0.23633784867864127,
+            0.3385416283013374,
+            0.27331012763725976
+          ],
+          [
+            -0.27058044114993934,
+            0.39324988615709106,
+            0.37831334375489445
+          ],
+          [
+            -0.3058706972924775,
+            0.43657096644078286,
+            0.4777217543779769
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05679098818177922,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.03631773625394377,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.82,
+        0.13,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 144.49355984203387,
+          "mean": 20.71643817679822,
+          "median": 13.954983352603708,
+          "n": 418,
+          "over120": 7,
+          "over90": 15
+        },
+        "minimumRealLocalFaceAreaM2": 1.5925634833664404e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 57.440148235421965,
+          "mean": 40.93019696027016,
+          "median": 37.42350745343667,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 144.29301878459142,
+          "mean": 101.14681790789433,
+          "median": 104.7152399340998,
+          "n": 22,
+          "over120": 6,
+          "over90": 13
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 26,
+      "actualNewUninheritedContacts": 26,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.62,
+        "actualMinimumBridgeOutwardTravelM": 0.011096709105430758,
+        "actualMinimumHostSupportClearanceM": 0.002560719904178943,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.12311096371726757,
+            0.16457653241564077,
+            0.11867789247664393
+          ],
+          [
+            -0.15132374377462837,
+            0.20730357162777707,
+            0.14444962195557212
+          ],
+          [
+            -0.19166385416522036,
+            0.2721849222976642,
+            0.20171033276597503
+          ],
+          [
+            -0.2320733545671148,
+            0.3396301938136128,
+            0.2912367802676459
+          ],
+          [
+            -0.2678819329681106,
+            0.3937299502704177,
+            0.3896513595761798
+          ],
+          [
+            -0.30513799427134347,
+            0.4368099088095244,
+            0.4816984425854845
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05718811781607603,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.04355842200692031,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.62,
+        0.025,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 144.87849982452713,
+          "mean": 20.71445024201292,
+          "median": 14.189702820768918,
+          "n": 418,
+          "over120": 7,
+          "over90": 15
+        },
+        "minimumRealLocalFaceAreaM2": 1.6164037013921343e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 60.933139775463644,
+          "mean": 42.9238043990064,
+          "median": 39.23104787577428,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 144.87849982452713,
+          "mean": 101.60964876096436,
+          "median": 104.98187958418333,
+          "n": 22,
+          "over120": 6,
+          "over90": 13
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 22,
+      "actualNewUninheritedContacts": 22,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.62,
+        "actualMinimumBridgeOutwardTravelM": 0.011096709105430758,
+        "actualMinimumHostSupportClearanceM": 0.002560719904178943,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.12311096371726757,
+            0.16457653241564077,
+            0.11867789247664393
+          ],
+          [
+            -0.14196753408405405,
+            0.19348020634407528,
+            0.13741388182675415
+          ],
+          [
+            -0.1737983486804609,
+            0.24578946767862092,
+            0.18827572003093015
+          ],
+          [
+            -0.21422227196353905,
+            0.31325604833167087,
+            0.27781301333953284
+          ],
+          [
+            -0.2568604592405669,
+            0.3774462347126054,
+            0.38136336395101633
+          ],
+          [
+            -0.30153115917174395,
+            0.43148097746352543,
+            0.4789861525356103
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.039073876824499594,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.04355842200692031,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.62,
+        0.025,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 172.01581277269483,
+          "mean": 20.548359371428113,
+          "median": 14.027630257454234,
+          "n": 418,
+          "over120": 7,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 2.1767536474992634e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 54.43213707679005,
+          "mean": 38.63970900457642,
+          "median": 35.52049876500499,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 136.28922084334783,
+          "mean": 97.49035757524894,
+          "median": 100.34133968675624,
+          "n": 22,
+          "over120": 6,
+          "over90": 13
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 26,
+      "actualNewUninheritedContacts": 26,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.62,
+        "actualMinimumBridgeOutwardTravelM": 0.021628308532043033,
+        "actualMinimumHostSupportClearanceM": 0.013092319330791219,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.1297428801139366,
+            0.17274301680118007,
+            0.11916870591380503
+          ],
+          [
+            -0.14828849375304423,
+            0.2012021343056043,
+            0.13778369308327656
+          ],
+          [
+            -0.17925852013229346,
+            0.2523346069899298,
+            0.18864267348492061
+          ],
+          [
+            -0.21819706550741613,
+            0.31784613399615314,
+            0.2783813713286525
+          ],
+          [
+            -0.25921569485258433,
+            0.379998443918491,
+            0.38210200590343857
+          ],
+          [
+            -0.3025174307404283,
+            0.43243295397444803,
+            0.4796106845106628
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.038527015264593824,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.05409002588010897,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.62,
+        0.13,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 167.46952246696574,
+          "mean": 20.650559413058513,
+          "median": 13.925492855385222,
+          "n": 418,
+          "over120": 7,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 1.8207407350881437e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 53.97159302779691,
+          "mean": 38.70583314590313,
+          "median": 35.29046729079741,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 140.039021018336,
+          "mean": 98.95951072954489,
+          "median": 102.39393162287003,
+          "n": 22,
+          "over120": 6,
+          "over90": 13
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 24,
+      "actualNewUninheritedContacts": 24,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.62,
+        "actualMinimumBridgeOutwardTravelM": 0.016111762288959497,
+        "actualMinimumHostSupportClearanceM": 0.007575773087707682,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.12626901914425284,
+            0.16846533450399281,
+            0.11891161316100636
+          ],
+          [
+            -0.1542791750785358,
+            0.21090005095888495,
+            0.14458473029380314
+          ],
+          [
+            -0.19415997351677342,
+            0.2751478351964351,
+            0.2018070726893564
+          ],
+          [
+            -0.23386264797675277,
+            0.3416625433068101,
+            0.29143005912611303
+          ],
+          [
+            -0.2689401169628762,
+            0.39485094197435633,
+            0.38995604814438733
+          ],
+          [
+            -0.3055874001973951,
+            0.4372326978851552,
+            0.48198111340716465
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05682208046005504,
+        "actualPhysicalHostWindingRadians": 6.283185307179585,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.04857347147034349,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.62,
+        0.075,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 161.93606482983517,
+          "mean": 20.66630852035783,
+          "median": 14.299771022361448,
+          "n": 418,
+          "over120": 7,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 1.840062444796739e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 55.83504589324815,
+          "mean": 40.716465348018666,
+          "median": 37.096446487810056,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 140.74305880803885,
+          "mean": 99.46982569898987,
+          "median": 102.68542973140893,
+          "n": 22,
+          "over120": 6,
+          "over90": 13
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 24,
+      "actualNewUninheritedContacts": 24,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.62,
+        "actualMinimumBridgeOutwardTravelM": 0.016111762288959497,
+        "actualMinimumHostSupportClearanceM": 0.007575773087707682,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.12626901914425284,
+            0.16846533450399281,
+            0.11891161316100636
+          ],
+          [
+            -0.1449772232771836,
+            0.1971568491865884,
+            0.13758979134635346
+          ],
+          [
+            -0.17639807244550482,
+            0.2489054512865841,
+            0.1884503690386125
+          ],
+          [
+            -0.21611508614648495,
+            0.31544134495957477,
+            0.27808413838604157
+          ],
+          [
+            -0.2579825582094888,
+            0.3786616578224318,
+            0.38171611569473785
+          ],
+          [
+            -0.3020014816084071,
+            0.43193466971215094,
+            0.47928455228363254
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.03881288633185256,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.04857347147034349,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.62,
+        0.075,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.09555435513155,
+          "mean": 20.516771769903986,
+          "median": 13.861576421244335,
+          "n": 418,
+          "over120": 7,
+          "over90": 17
+        },
+        "minimumRealLocalFaceAreaM2": 2.1627557396845444e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 52.59846129134476,
+          "mean": 36.608988084057074,
+          "median": 33.34942336219893,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 135.45160983109514,
+          "mean": 96.97985234118218,
+          "median": 100.03232311525086,
+          "n": 22,
+          "over120": 6,
+          "over90": 13
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 29,
+      "actualNewUninheritedContacts": 29,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.62,
+        "actualMinimumBridgeOutwardTravelM": 0.021628308532043033,
+        "actualMinimumHostSupportClearanceM": 0.013092319330791219,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.1297428801139366,
+            0.17274301680118007,
+            0.11916870591380503
+          ],
+          [
+            -0.1575311742718938,
+            0.2148577655107627,
+            0.14473406084703308
+          ],
+          [
+            -0.19690724381040184,
+            0.27840977655772875,
+            0.20191426930321238
+          ],
+          [
+            -0.23583154131300443,
+            0.34390025299402327,
+            0.2916422529441041
+          ],
+          [
+            -0.2701034329302382,
+            0.3960845712647284,
+            0.3902894341717662
+          ],
+          [
+            -0.3060805001469804,
+            0.4376972235415967,
+            0.4822900633654032
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05642145626833246,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.05409002588010897,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.62,
+        0.13,
+        0.38,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.97577347560733,
+          "mean": 21.70496659650239,
+          "median": 13.072299746488492,
+          "n": 418,
+          "over120": 7,
+          "over90": 20
+        },
+        "minimumRealLocalFaceAreaM2": 8.730261252860741e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 53.716124952751976,
+          "mean": 30.088673440007064,
+          "median": 29.445598580165644,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 136.58127264503779,
+          "mean": 79.20111798240787,
+          "median": 75.01333627816192,
+          "n": 22,
+          "over120": 1,
+          "over90": 7
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 11,
+      "actualNewUninheritedContacts": 11,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.18,
+        "actualMinimumBridgeOutwardTravelM": 0.024123105833525615,
+        "actualMinimumHostSupportClearanceM": 0.0155871166322738,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.15137471785435644,
+            0.19938027435563088,
+            0.1207696302919862
+          ],
+          [
+            -0.16684114575212172,
+            0.2323229583856407,
+            0.1621847909501307
+          ],
+          [
+            -0.19311385623815236,
+            0.28500534768353236,
+            0.23411372572010125
+          ],
+          [
+            -0.22718650911272004,
+            0.3441138303438972,
+            0.32444039043741363
+          ],
+          [
+            -0.26441286081936927,
+            0.39527586742932047,
+            0.41176192620419316
+          ],
+          [
+            -0.3048927556533645,
+            0.43779341324763665,
+            0.4905265251724846
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05512726270336994,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.08844177769736937,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.18,
+        0.13,
+        0.38,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 176.92038665708273,
+          "mean": 21.956932707580712,
+          "median": 13.191000694499177,
+          "n": 418,
+          "over120": 7,
+          "over90": 21
+        },
+        "minimumRealLocalFaceAreaM2": 5.210422769471766e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 51.5334767689798,
+          "mean": 33.09923547790927,
+          "median": 30.46953343965009,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 133.45397342569,
+          "mean": 88.8984158536239,
+          "median": 87.8309740040032,
+          "n": 22,
+          "over120": 2,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 10,
+      "actualNewUninheritedContacts": 10,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.022327804643163335,
+        "actualMinimumHostSupportClearanceM": 0.01379181544191152,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.1390781274668178,
+            0.18423835950193276,
+            0.11985958688484956
+          ],
+          [
+            -0.162329970807735,
+            0.2234166354797006,
+            0.15248932156299044
+          ],
+          [
+            -0.19676387918922114,
+            0.2832086823306708,
+            0.2162415211604695
+          ],
+          [
+            -0.23359789792623414,
+            0.34594670169599306,
+            0.30623394035984164
+          ],
+          [
+            -0.2685779204565985,
+            0.39694632794358864,
+            0.39983425079365986
+          ],
+          [
+            -0.30587785261095674,
+            0.43813882152159783,
+            0.48594317411974935
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05597197598681068,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.06891456848564576,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.13,
+        0.38,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 176.82268177231876,
+          "mean": 22.058622211574697,
+          "median": 13.598238523802234,
+          "n": 418,
+          "over120": 7,
+          "over90": 21
+        },
+        "minimumRealLocalFaceAreaM2": 5.2195748290207986e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 53.10472808682395,
+          "mean": 34.883200298495176,
+          "median": 32.481654826062226,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 132.9476115095435,
+          "mean": 89.24379360396917,
+          "median": 88.2294193958632,
+          "n": 22,
+          "over120": 2,
+          "over90": 10
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 10,
+      "actualNewUninheritedContacts": 10,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.45,
+        "actualMinimumBridgeOutwardTravelM": 0.022327804643163335,
+        "actualMinimumHostSupportClearanceM": 0.01379181544191152,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.1390781274668178,
+            0.18423835950193276,
+            0.11985958688484956
+          ],
+          [
+            -0.15469805206783205,
+            0.21076127396791175,
+            0.14294911608916183
+          ],
+          [
+            -0.18219087466963077,
+            0.2590435088279595,
+            0.19802467920681774
+          ],
+          [
+            -0.2190366582409976,
+            0.3218010368171218,
+            0.2880318049224575
+          ],
+          [
+            -0.25958763543045926,
+            0.38203850319108607,
+            0.38859603281195965
+          ],
+          [
+            -0.302935734670173,
+            0.4332601576600102,
+            0.48226540832586573
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.0383816411653976,
+        "actualPhysicalHostWindingRadians": 6.283185307179585,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.06891456848564576,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.45,
+        0.13,
+        0.24,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 152.23965646154477,
+          "mean": 21.006136043282293,
+          "median": 14.43221207754367,
+          "n": 418,
+          "over120": 8,
+          "over90": 13
+        },
+        "minimumRealLocalFaceAreaM2": 1.2558759319510384e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 65.85401729766838,
+          "mean": 45.42630768109008,
+          "median": 42.864279094200526,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 152.23965646154477,
+          "mean": 104.80061935877319,
+          "median": 109.24199891520162,
+          "n": 22,
+          "over120": 8,
+          "over90": 12
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 24,
+      "actualNewUninheritedContacts": 24,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.82,
+        "actualMinimumBridgeOutwardTravelM": 0.021581274114156918,
+        "actualMinimumHostSupportClearanceM": 0.013045284912905103,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.11855139015691546,
+            0.15896191304196539,
+            0.11834044854079014
+          ],
+          [
+            -0.13988957931968068,
+            0.18878329511568487,
+            0.13131888376875828
+          ],
+          [
+            -0.1743738389556445,
+            0.2424576436687495,
+            0.17686938202643618
+          ],
+          [
+            -0.21581359997205274,
+            0.31126608783569043,
+            0.2662746008277358
+          ],
+          [
+            -0.2579085224254175,
+            0.376409638463292,
+            0.373969524636884
+          ],
+          [
+            -0.3017237454088419,
+            0.4310599070335323,
+            0.4763002167825102
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.03852388676359587,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.03631773625394377,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.82,
+        0.13,
+        0.24,
+        0.32,
+        0.55,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 159.7187651094095,
+          "mean": 22.340828900574035,
+          "median": 13.99232137153616,
+          "n": 418,
+          "over120": 8,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 9.169020082257077e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 69.38884065795361,
+          "mean": 49.01834646792099,
+          "median": 46.87930051051285,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 159.7187651094095,
+          "mean": 104.94343908626311,
+          "median": 96.41111174708726,
+          "n": 22,
+          "over120": 7,
+          "over90": 12
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 17,
+      "actualNewUninheritedContacts": 17,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.82,
+        "actualMinimumBridgeOutwardTravelM": 0.011199733025115677,
+        "actualMinimumHostSupportClearanceM": 0.002663743823863862,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.11191947376024644,
+            0.15079542865642612,
+            0.11784963510362903
+          ],
+          [
+            -0.14448999864672535,
+            0.19554671524765677,
+            0.1346125722013202
+          ],
+          [
+            -0.18976522322816436,
+            0.2635701668587404,
+            0.18349421400068952
+          ],
+          [
+            -0.2326681087381408,
+            0.33430752579972967,
+            0.2726849150479247
+          ],
+          [
+            -0.2684066714493384,
+            0.39091262938653193,
+            0.37753012123134233
+          ],
+          [
+            -0.3049374242981238,
+            0.43568484343870684,
+            0.47707383160866784
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05758656364503252,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.02578613238075511,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.82,
+        0.025,
+        0.38,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 160.1790255245181,
+          "mean": 22.372572212490994,
+          "median": 13.868200556643226,
+          "n": 418,
+          "over120": 8,
+          "over90": 16
+        },
+        "minimumRealLocalFaceAreaM2": 9.167748489930297e-06,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 74.9638584740213,
+          "mean": 51.340527517910985,
+          "median": 49.4364204252803,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 160.1790255245181,
+          "mean": 105.40710335253898,
+          "median": 96.84088327762625,
+          "n": 22,
+          "over120": 7,
+          "over90": 12
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 17,
+      "actualNewUninheritedContacts": 17,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.82,
+        "actualMinimumBridgeOutwardTravelM": 0.011199733025115677,
+        "actualMinimumHostSupportClearanceM": 0.002663743823863862,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.11191947376024644,
+            0.15079542865642612,
+            0.11784963510362903
+          ],
+          [
+            -0.13360033779851266,
+            0.18107498527747523,
+            0.1308796949623288
+          ],
+          [
+            -0.16897162175438507,
+            0.23593667213098746,
+            0.1763663554989375
+          ],
+          [
+            -0.21189129400704243,
+            0.3066963396829191,
+            0.2655628108897232
+          ],
+          [
+            -0.25557881541471483,
+            0.37386515001898984,
+            0.3731328482139219
+          ],
+          [
+            -0.3007394411116592,
+            0.43010596637901866,
+            0.47563480094418265
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.039094672065198774,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.02578613238075511,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.82,
+        0.025,
+        0.24,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "root/01"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "root/01"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 168.84139278636752,
+          "mean": 22.244413687605107,
+          "median": 14.348822647124734,
+          "n": 418,
+          "over120": 8,
+          "over90": 17
+        },
+        "minimumRealLocalFaceAreaM2": 1.1681373368634145e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 64.0479290188916,
+          "mean": 45.69825810162313,
+          "median": 42.94464520239984,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 155.89600650410384,
+          "mean": 102.41841041761987,
+          "median": 95.20944720053467,
+          "n": 22,
+          "over120": 6,
+          "over90": 12
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 23,
+      "actualNewUninheritedContacts": 23,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.82,
+        "actualMinimumBridgeOutwardTravelM": 0.01621478082244507,
+        "actualMinimumHostSupportClearanceM": 0.007678791621193254,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.1150775291872317,
+            0.15468423074477816,
+            0.11808335578799146
+          ],
+          [
+            -0.1474213103039785,
+            0.19913283792502406,
+            0.13479996396987148
+          ],
+          [
+            -0.19221651794612435,
+            0.26651416971002134,
+            0.18369248500984378
+          ],
+          [
+            -0.23441516982327193,
+            0.3363227777350851,
+            0.272983165421355
+          ],
+          [
+            -0.2694420244299813,
+            0.392025345538224,
+            0.3779040904178492
+          ],
+          [
+            -0.30538237093289133,
+            0.43610704224565366,
+            0.4773833258650977
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.057206808140834696,
+        "actualPhysicalHostWindingRadians": 6.283185307179586,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.030801181844178294,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.82,
+        0.075,
+        0.38,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.2919389591964,
+          "mean": 21.892139202841694,
+          "median": 13.11346069358909,
+          "n": 418,
+          "over120": 8,
+          "over90": 19
+        },
+        "minimumRealLocalFaceAreaM2": 7.089763135032996e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 54.34899291241672,
+          "mean": 32.37649706625925,
+          "median": 30.533061575746846,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 135.0231579754434,
+          "mean": 79.99383192401717,
+          "median": 77.3793726100291,
+          "n": 22,
+          "over120": 1,
+          "over90": 7
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 11,
+      "actualNewUninheritedContacts": 11,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.18,
+        "actualMinimumBridgeOutwardTravelM": 0.013591494852158575,
+        "actualMinimumHostSupportClearanceM": 0.005055505650906761,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.14474280145768742,
+            0.19121378997009159,
+            0.1202788168548251
+          ],
+          [
+            -0.16048675706810275,
+            0.2246599431654543,
+            0.1620917029550805
+          ],
+          [
+            -0.1875953798365879,
+            0.2785765872880668,
+            0.2342827866043599
+          ],
+          [
+            -0.2231649310354517,
+            0.33964809661551476,
+            0.3244234245987556
+          ],
+          [
+            -0.2620432996100226,
+            0.3928106716409227,
+            0.41138378407402143
+          ],
+          [
+            -0.3039153167943377,
+            0.4368794189089361,
+            0.4900386006827069
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.05580685231372022,
+        "actualPhysicalHostWindingRadians": 6.283185307179588,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.07791017382418071,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.18,
+        0.025,
+        0.38,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.43686669875513,
+          "mean": 22.056149015675288,
+          "median": 12.961745539856288,
+          "n": 418,
+          "over120": 8,
+          "over90": 19
+        },
+        "minimumRealLocalFaceAreaM2": 7.099970049580324e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 55.51991710427464,
+          "mean": 33.89515553713588,
+          "median": 32.265353985364044,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 134.42376749973403,
+          "mean": 80.23031348702189,
+          "median": 77.72443167754449,
+          "n": 22,
+          "over120": 1,
+          "over90": 7
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 11,
+      "actualNewUninheritedContacts": 11,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.18,
+        "actualMinimumBridgeOutwardTravelM": 0.013591494852158575,
+        "actualMinimumHostSupportClearanceM": 0.005055505650906761,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.14474280145768742,
+            0.19121378997009159,
+            0.1202788168548251
+          ],
+          [
+            -0.15558401582794457,
+            0.21406681165506905,
+            0.14917582684267705
+          ],
+          [
+            -0.17823368814591933,
+            0.2583492029777063,
+            0.20962016539792422
+          ],
+          [
+            -0.21381079706919504,
+            0.3194370419388618,
+            0.29978071360732295
+          ],
+          [
+            -0.2562679444653228,
+            0.38033212268837574,
+            0.3961690770560211
+          ],
+          [
+            -0.3020253015238301,
+            0.4327957482976604,
+            0.4850595079897302
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.038397913155482626,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.07791017382418071,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.18,
+        0.025,
+        0.24,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 176.09536461377598,
+          "mean": 21.867877816110312,
+          "median": 13.165224583763019,
+          "n": 418,
+          "over120": 8,
+          "over90": 20
+        },
+        "minimumRealLocalFaceAreaM2": 8.810376522777659e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 54.91766978796074,
+          "mean": 31.600130949346283,
+          "median": 31.238610656887104,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 135.97972474799604,
+          "mean": 79.43337307043913,
+          "median": 75.46662196222937,
+          "n": 22,
+          "over120": 1,
+          "over90": 7
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 11,
+      "actualNewUninheritedContacts": 11,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.18,
+        "actualMinimumBridgeOutwardTravelM": 0.024123105833525615,
+        "actualMinimumHostSupportClearanceM": 0.0155871166322738,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.15137471785435644,
+            0.19938027435563088,
+            0.1207696302919862
+          ],
+          [
+            -0.16199733006795114,
+            0.22185714466204515,
+            0.1494241494592807
+          ],
+          [
+            -0.183864681782401,
+            0.2650210742795563,
+            0.20974752208814357
+          ],
+          [
+            -0.21794480154584772,
+            0.32414569030939644,
+            0.3000938577215787
+          ],
+          [
+            -0.25870691908978916,
+            0.38294729690698814,
+            0.39673008322618764
+          ],
+          [
+            -0.3030254562871203,
+            0.43375882386448467,
+            0.48560727569596085
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.03792755984148246,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.08844177769736937,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.18,
+        0.13,
+        0.24,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    },
+    {
+      "actualNewContactOwnerPairs": [
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00",
+            "stem"
+          ],
+          [
+            "arm/00",
+            "stem"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ],
+        [
+          [
+            "arm/00"
+          ],
+          [
+            "arm/00"
+          ]
+        ]
+      ],
+      "actualNewMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 175.6447299825426,
+          "mean": 21.790304357758867,
+          "median": 13.116237641989756,
+          "n": 418,
+          "over120": 8,
+          "over90": 20
+        },
+        "minimumRealLocalFaceAreaM2": 7.892788530171688e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 54.034038327448776,
+          "mean": 31.212269727049023,
+          "median": 29.98888211184529,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 135.80541283128505,
+          "mean": 79.60322835074174,
+          "median": 76.2023425167092,
+          "n": 22,
+          "over120": 1,
+          "over90": 7
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewNonadjacentContacts": 11,
+      "actualNewUninheritedContacts": 11,
+      "actualOldContacts": 67,
+      "details": {
+        "actualApertureRadialDepartureBlend": 0.18,
+        "actualMinimumBridgeOutwardTravelM": 0.018606542649487967,
+        "actualMinimumHostSupportClearanceM": 0.010070553448236153,
+        "actualNewOriginalProximalCentersM": [
+          [
+            -0.14790085688467267,
+            0.19510259205844363,
+            0.12051253753918753
+          ],
+          [
+            -0.16351237983279712,
+            0.22830832642091037,
+            0.16213523811956126
+          ],
+          [
+            -0.19022292162664675,
+            0.2816367768733305,
+            0.23420107701363074
+          ],
+          [
+            -0.22508012946217298,
+            0.3417738395318666,
+            0.3244309410761656
+          ],
+          [
+            -0.26317235188250654,
+            0.3939844973462617,
+            0.4115643178237308
+          ],
+          [
+            -0.30438153772808757,
+            0.43731501447917576,
+            0.4902718535233956
+          ]
+        ],
+        "actualNewRingProcessionMinimumForwardM": 0.055482163718327676,
+        "actualPhysicalHostWindingRadians": 6.283185307179587,
+        "actualProtectedExactSourceRing": 6,
+        "actualRequiredDepartureTranslationM": 0.08292522328760389,
+        "actualUnclippedAngularNonPositiveSteps": 0
+      },
+      "parameters": [
+        0.18,
+        0.075,
+        0.38,
+        0.32,
+        0.82,
+        0.32,
+        "cubic"
+      ]
+    }
+  ],
+  "kind": "Actual f282 source coupled primary branch 00 candidate; source only",
+  "nativeStarted": false,
+  "priorAcceptedThreeBranchPilotSHA256": "db35763f59750e648353981bfe655c7e25d8b41e844b7a3d53daf7bdf9a8894a"
+}

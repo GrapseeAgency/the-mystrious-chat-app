@@ -1,0 +1,16 @@
+{
+  "scope": "Actual exact original full source proof reproduced under isolated performance substitutions. Original and replay receipt bytes independently compared; this is not a new native or art result.",
+  "variant": "root",
+  "species_slug": "jac",
+  "source_frames_inclusive": [
+    221,
+    283
+  ],
+  "original_proof_sha256": "db3d260f521ff7a2e03abdff57f2a464cc466f38ef7acb470073321a93db29ff",
+  "accelerated_proof_sha256": "db3d260f521ff7a2e03abdff57f2a464cc466f38ef7acb470073321a93db29ff",
+  "exact_original_source_sha256": "f81e35943e8b5ea48c8a3f4dd848ceede235324040425160db70deef3d467fde",
+  "exact_source_plan_sha256": "e02234e087a05964a55f2719177df4ed0cb17fac7f226b376dcdcd6a349ebe12",
+  "accelerator_sha256": "605fa3a96c219adc1ce983877b62ac6f8c652a13690befd65dad9484a2b56e77",
+  "accelerator_executor_sha256": "89c833e02c39efa3764818f2d5919712041d91179a94fff731bf68d9c7db22ac",
+  "actual_independent_full_original_receipt_bytes_exact": true
+}

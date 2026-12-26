@@ -1,0 +1,18 @@
+{
+  "bytes": 29615,
+  "fileCount": 2,
+  "files": {
+    "ACTUAL-C39-NATIVE-FASCICLE-OPENING-AUDIT.json": {
+      "bytes": 19553,
+      "sha256": "f083d33a68ee658ed6c0ad39d0b67b4d0051fc65b787b9ebcf85fb2ce8771fc2"
+    },
+    "audit_native_fascicle_opening.py": {
+      "bytes": 10062,
+      "sha256": "ba28aa9e450dd030234ead34cc6cb3cab242c841ecc9ad8f9bcf89f4d48c6454"
+    }
+  },
+  "kind": "actual saved native donor source audit only",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-native-fascicle-local-opening-audit-v1/",
+  "sourceAndAllPriorNativeUnchanged": true
+}

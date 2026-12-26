@@ -1,0 +1,152 @@
+{
+  "actual_existing_5488_sites_and_physical_wind_hosts_unchanged": true,
+  "actual_independently_evaluated_source_dates": [
+    {
+      "actual_source_day": 100,
+      "actual_source_plant_age": 2.8,
+      "finite_living_original_needle_cohorts": 942,
+      "live_evergreen_total": 942,
+      "new_individual_needles_more_than_55_percent_open": 0,
+      "new_physical_renewal_needle_count": 0,
+      "old_complete_source_needles": 942,
+      "original_live_modules_stems": 2
+    },
+    {
+      "actual_source_day": 100,
+      "actual_source_plant_age": 6.2,
+      "finite_living_original_needle_cohorts": 25705,
+      "live_evergreen_total": 25705,
+      "new_individual_needles_more_than_55_percent_open": 0,
+      "new_physical_renewal_needle_count": 0,
+      "old_complete_source_needles": 25705,
+      "original_live_modules_stems": 55
+    },
+    {
+      "actual_source_day": 100,
+      "actual_source_plant_age": 13.2,
+      "finite_living_original_needle_cohorts": 265001,
+      "live_evergreen_total": 270034,
+      "new_individual_needles_more_than_55_percent_open": 4426,
+      "new_physical_renewal_needle_count": 5033,
+      "old_complete_source_needles": 280168,
+      "original_live_modules_stems": 600
+    },
+    {
+      "actual_source_day": 100,
+      "actual_source_plant_age": 23.2,
+      "finite_living_original_needle_cohorts": 901107,
+      "live_evergreen_total": 1063058,
+      "new_individual_needles_more_than_55_percent_open": 153834,
+      "new_physical_renewal_needle_count": 161951,
+      "old_complete_source_needles": 1309540,
+      "original_live_modules_stems": 2804
+    },
+    {
+      "actual_source_day": 100,
+      "actual_source_plant_age": 34.20000076293945,
+      "finite_living_original_needle_cohorts": 836124,
+      "live_evergreen_total": 1588586,
+      "new_individual_needles_more_than_55_percent_open": 723149,
+      "new_physical_renewal_needle_count": 752462,
+      "old_complete_source_needles": 2463174,
+      "original_live_modules_stems": 5274
+    },
+    {
+      "actual_source_day": 105,
+      "actual_source_plant_age": 34.20000076293945,
+      "finite_living_original_needle_cohorts": 834803,
+      "live_evergreen_total": 1594233,
+      "new_individual_needles_more_than_55_percent_open": 721692,
+      "new_physical_renewal_needle_count": 759430,
+      "old_complete_source_needles": 2463174,
+      "original_live_modules_stems": 5274
+    },
+    {
+      "actual_source_day": 148,
+      "actual_source_plant_age": 34.20000076293945,
+      "finite_living_original_needle_cohorts": 818403,
+      "live_evergreen_total": 1636408,
+      "new_individual_needles_more_than_55_percent_open": 755393,
+      "new_physical_renewal_needle_count": 818005,
+      "old_complete_source_needles": 2463174,
+      "original_live_modules_stems": 5274
+    },
+    {
+      "actual_source_day": 203,
+      "actual_source_plant_age": 34.20000076293945,
+      "finite_living_original_needle_cohorts": 804537,
+      "live_evergreen_total": 1607665,
+      "new_individual_needles_more_than_55_percent_open": 791307,
+      "new_physical_renewal_needle_count": 803128,
+      "old_complete_source_needles": 2463174,
+      "original_live_modules_stems": 5274
+    },
+    {
+      "actual_source_day": 253,
+      "actual_source_plant_age": 34.20000076293945,
+      "finite_living_original_needle_cohorts": 792179,
+      "live_evergreen_total": 1584272,
+      "new_individual_needles_more_than_55_percent_open": 782659,
+      "new_physical_renewal_needle_count": 792093,
+      "old_complete_source_needles": 2463174,
+      "original_live_modules_stems": 5274
+    },
+    {
+      "actual_source_day": 307,
+      "actual_source_plant_age": 34.20000076293945,
+      "finite_living_original_needle_cohorts": 777131,
+      "live_evergreen_total": 1559846,
+      "new_individual_needles_more_than_55_percent_open": 773757,
+      "new_physical_renewal_needle_count": 782715,
+      "old_complete_source_needles": 2463174,
+      "original_live_modules_stems": 5274
+    },
+    {
+      "actual_source_day": 357,
+      "actual_source_plant_age": 34.20000076293945,
+      "finite_living_original_needle_cohorts": 762121,
+      "live_evergreen_total": 1536621,
+      "new_individual_needles_more_than_55_percent_open": 765029,
+      "new_physical_renewal_needle_count": 774500,
+      "old_complete_source_needles": 2463174,
+      "original_live_modules_stems": 5274
+    },
+    {
+      "actual_source_day": 365,
+      "actual_source_plant_age": 34.20000076293945,
+      "finite_living_original_needle_cohorts": 758371,
+      "live_evergreen_total": 1531652,
+      "new_individual_needles_more_than_55_percent_open": 763457,
+      "new_physical_renewal_needle_count": 773281,
+      "old_complete_source_needles": 2463174,
+      "original_live_modules_stems": 5274
+    }
+  ],
+  "actual_mature_new_needle_physical_length_m": [
+    9.504061856612661e-09,
+    0.029303892113135298
+  ],
+  "actual_native_artist_acceptance": false,
+  "actual_no_rounded_age_or_cell_cache": true,
+  "actual_offer_for_conditional_native_visual_review": true,
+  "actual_original_young_live_needles_exact": true,
+  "actual_source_GN_bind_formula_transparent": {
+    "clock": "Years + (Day-100)/365",
+    "needle_growth": "smoothstep((clock-born)/.145)",
+    "needle_senescence": "1-smoothstep((clock-(retire-.28))/.28)",
+    "new_annual_terminal_start": "ceil(site birth) + relative source year + .13 + local phase",
+    "wood_growth": "smoothstep((clock-start)/.24)"
+  },
+  "actual_source_f423_projection": {
+    "actual_source_envelope_retention_mean": 0.9999570925941818,
+    "actual_source_envelope_retention_p10": 1.0,
+    "new_old_projected_occupancy_ratio": 1.043662430759205,
+    "new_physical_projected_occupied_cells": 19218,
+    "old_physical_projected_occupied_cells": 18414,
+    "old_projected_cells_retained_fraction": 0.9886499402628435
+  },
+  "exact_V2_original_coarse_receipt_sha256": "80ea80a903b5e3fa1bb85768a69420bd54c3787f1fb78fc5a46b1fbd085f3172",
+  "exact_V2_unchanged_tree_source_sha256": "572d62a43cbd75b98c47110db12986b90cb91e436c7e5f78bd08289cb90d867a",
+  "exact_previous_f423_camera_sha256": "e159c7da058e5bafc5b9dc8baf93185332615e88eb08d4ed6a8ae3b635870775",
+  "scope": "Exact per-site model year and independent Day annual physical cohort source projection; earlier full-growth/rounded-age study remains distinct. No native pixels or scene mutation."
+}

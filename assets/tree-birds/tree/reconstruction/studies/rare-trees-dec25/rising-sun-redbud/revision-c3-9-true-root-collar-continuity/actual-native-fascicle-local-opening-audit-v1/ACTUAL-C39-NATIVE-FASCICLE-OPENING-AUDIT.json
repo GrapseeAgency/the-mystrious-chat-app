@@ -1,0 +1,616 @@
+{
+  "actualExpectedNativeScalarHashSourceSHA256": "aaa3a02150fe6b404da1862f86c5458c4fd6dbecc6abcdc16242a08ee7618e48",
+  "actualPinnedCurrentNeutralNativeRawSHA256": "4e6c928fae3ebedbfd0aca5444241862cd1de6ddb3037966ad0611a649ee7e73",
+  "actualPriorNativeStockReceiptSHA256": "dce8ca3aa1c476b5b6b09c8357f3de723ab2bbc13cd7e283b42d4b5176c1d0f7",
+  "actualPriorRawSDNAParserSHA256": "c30010132653935db35030ecd8b26462e5fe6490e11f8ef6b3b946cc56eef349",
+  "actualSourceGeometryGraphSHA256": "5684c83e5eecf3a60a11aca3bad18e31cc58cdade40827b829024f0326c35c25",
+  "actualSourceSpeciesAnatomySHA256": "a09ff08034c62ccfa022ec45d1b985fe483f9eb2aa96afecfd78054c418f2334",
+  "actualStoredNativeFascicleSourceTotals": {
+    "nativeExistingFascicleRows": 7365,
+    "nativeRowsAt10PercentLocalNominalSizeAlreadyAtLeast90PercentOpen": 257,
+    "nativeRowsAt10PercentLocalNominalSizeAlreadyAtLeastHalfOpen": 2086,
+    "nativeRowsAt10PercentLocalNominalSizeFullyOpen": 0,
+    "nativeRowsAt25PercentLocalNominalSizeAlreadyAtLeast90PercentOpen": 766,
+    "nativeRowsAt50PercentLocalNominalSizeFullyOpen": 564,
+    "nativeRowsBeginningAlreadyAtLeastHalfOpenAtZeroSize": 1242
+  },
+  "actualStoredSourceGroups": [
+    {
+      "actualDonorAndAnimation": {
+        "actualFcurveBezierTriplesSHA256": "059c2c600b58d58862507eeb998308058c37218cf8519b721f414a925546fd63",
+        "actualFoldedAlternateSHA256": "19685e362efab15db0461cebde57c982f8e7b8fd4e31838944b26e4d68d915f4",
+        "actualKeyFramesAndHandles": [
+          [
+            [
+              -103.66666412353516,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              105.66666412353516,
+              1.0
+            ]
+          ],
+          [
+            [
+              210.33334350585938,
+              1.0
+            ],
+            [
+              315.0,
+              1.0
+            ],
+            [
+              320.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              325.0,
+              0.9374091625213623
+            ],
+            [
+              330.0,
+              0.7099999785423279
+            ],
+            [
+              333.3333435058594,
+              0.5583938360214233
+            ]
+          ],
+          [
+            [
+              336.6666564941406,
+              0.3335350751876831
+            ],
+            [
+              340.0,
+              0.18000000715255737
+            ],
+            [
+              342.3333435058594,
+              0.07252547144889832
+            ]
+          ],
+          [
+            [
+              344.6666564941406,
+              0.0
+            ],
+            [
+              347.0,
+              0.0
+            ],
+            [
+              455.3333435058594,
+              0.0
+            ]
+          ],
+          [
+            [
+              563.6666870117188,
+              0.0
+            ],
+            [
+              672.0,
+              0.0
+            ],
+            [
+              780.3333129882812,
+              0.0
+            ]
+          ]
+        ],
+        "actualOpenBasisSHA256": "acc8663bd13236f4cbfa34fe3aede20d8cc2ea9594c739de0ef9d479a2668581",
+        "actualParentKeyActionChannelVerified": true,
+        "nativeCorners": 5220,
+        "nativeMeshName": "Cercis fascicle 1 | individual 5-part pea flowers",
+        "nativePolygons": 1295,
+        "nativeVertices": 1685
+      },
+      "actualDonorPhysicallyMovingPetalVertices": 1225,
+      "actualDonorUnfoldDisplacementMQuantilesForMovingVertices": [
+        0.00012784813588950783,
+        0.00024098941357806326,
+        0.0004627491580322385,
+        0.0009822591673582792,
+        0.0013495424063876271,
+        0.0023206739686429502,
+        0.0031651374883949757
+      ],
+      "actualDonorUnfoldFractionAt25PercentLocalNominalSizeQuantiles": [
+        0.009860634803771973,
+        0.05825845003128052,
+        0.164750337600708,
+        0.45369285345077515,
+        0.7985438108444214,
+        0.9543600082397462,
+        1.0
+      ],
+      "actualDonorUnfoldFractionAt50PercentLocalNominalSizeQuantiles": [
+        0.02864176034927368,
+        0.12109636068344118,
+        0.2664642930030823,
+        0.6094639301300049,
+        0.9154481589794159,
+        0.9984423160552979,
+        1.0
+      ],
+      "actualDonorUnfoldFractionAt90PercentLocalNominalSizeQuantiles": [
+        0.0909152626991272,
+        0.29659926891326904,
+        0.5126426815986633,
+        0.8546969890594482,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualDonorUnfoldFractionAtBirthQuantiles": [
+        0.0,
+        0.0038878440856933596,
+        0.04380476474761963,
+        0.20814114809036255,
+        0.518684446811676,
+        0.7438546180725097,
+        0.8638073205947876
+      ],
+      "actualDonorUnfoldFractionAtTenPercentLocalNominalSizeQuantiles": [
+        0.002454042434692383,
+        0.028144836425781257,
+        0.10615649819374084,
+        0.34757310152053833,
+        0.6894207000732422,
+        0.8867326140403748,
+        0.9808052182197571
+      ],
+      "actualEverySourceScalarFieldSHA256": {
+        "Exit frame": "dde9d82fd6a6b93ada28be7854398678e7d9d66af814f5098ea4d9ef917e86c5",
+        "Open span": "f7e1921930a627f6e42eb25bd48259ba8b4ffa7083ee2a05c9266bb0c3ba864c",
+        "Senescence span": "d7a25cdec25dd8b59fd7b88ad472b3de9f1bb4b878db76f9523bf41eedef4ac8",
+        "Specimen scale": "da57814345c1608305b3daa851e0c4aa969c114a8384eb6c90fec523a9b1da2d",
+        "Start frame": "496ed919ad49c1f5435dab8d33e8aa1a849ebc1ef0bd6ee2bbcf44f633d98753",
+        "Support axis ordinal": "73808ea629c88637a0029b59c714d54c47dce601d0ec665f2586e4ca3ddb2492",
+        "Wind and phyllotaxis phase": "d404be89b66e4f10244cfb6edfe5f93740d180e02d5ae901d35b80ae1f8a4c5d"
+      },
+      "actualGroup": "flower cluster 0",
+      "actualLocalBirthFrameQuantiles": [
+        314.0003356933594,
+        317.0812133789062,
+        321.5154266357422,
+        328.0150146484375,
+        334.3704833984375,
+        338.4471069335938,
+        340.9999084472656
+      ],
+      "actualLocalOpenSpanQuantiles": [
+        12.004281044006348,
+        12.803952407836913,
+        13.950653553009033,
+        15.896958351135254,
+        18.020708084106445,
+        19.19958839416504,
+        19.985185623168945
+      ],
+      "actualLocalTenPercentSizeFrameQuantiles": [
+        316.6652244799637,
+        320.31687405239074,
+        324.69956769879457,
+        331.2016012652586,
+        337.42030641779036,
+        341.57301712475305,
+        344.86380253775076
+      ],
+      "actualUnfoldDisplacementAtTenPercentNominalSizeMedianM": 0.00010576359636615962,
+      "nativeExistingFascicleRows": 2327,
+      "nativeRowsAt10PercentLocalNominalSizeAlreadyAtLeast90PercentOpen": 197,
+      "nativeRowsAt10PercentLocalNominalSizeAlreadyAtLeastHalfOpen": 886,
+      "nativeRowsAt10PercentLocalNominalSizeFullyOpen": 0,
+      "nativeRowsAt25PercentLocalNominalSizeAlreadyAtLeast90PercentOpen": 391,
+      "nativeRowsAt50PercentLocalNominalSizeFullyOpen": 186,
+      "nativeRowsBeginningAlreadyAtLeastHalfOpenAtZeroSize": 610
+    },
+    {
+      "actualDonorAndAnimation": {
+        "actualFcurveBezierTriplesSHA256": "20c8e59548f2a76be6b9f0e59da0d4a89fe32b2b8ab7e4686f923614488a80e3",
+        "actualFoldedAlternateSHA256": "f110b4317b1ca2357682557805e30de336ae35c12e4c6df27355753a0f759840",
+        "actualKeyFramesAndHandles": [
+          [
+            [
+              -104.33333587646484,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              106.33333587646484,
+              1.0
+            ]
+          ],
+          [
+            [
+              211.66665649414062,
+              1.0
+            ],
+            [
+              317.0,
+              1.0
+            ],
+            [
+              322.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              327.0,
+              0.9234212040901184
+            ],
+            [
+              332.0,
+              0.7099999785423279
+            ],
+            [
+              335.3333435058594,
+              0.5677191615104675
+            ]
+          ],
+          [
+            [
+              338.6666564941406,
+              0.36461949348449707
+            ],
+            [
+              342.0,
+              0.18000000715255737
+            ],
+            [
+              343.6666564941406,
+              0.08769026398658752
+            ]
+          ],
+          [
+            [
+              345.3333435058594,
+              0.0
+            ],
+            [
+              347.0,
+              0.0
+            ],
+            [
+              455.3333435058594,
+              0.0
+            ]
+          ],
+          [
+            [
+              563.6666870117188,
+              0.0
+            ],
+            [
+              672.0,
+              0.0
+            ],
+            [
+              780.3333129882812,
+              0.0
+            ]
+          ]
+        ],
+        "actualOpenBasisSHA256": "f5de1c0a8956fc5d6a91c495781cb44c328ef05dae058e15ab32d8302a8aedda",
+        "actualParentKeyActionChannelVerified": true,
+        "nativeCorners": 7308,
+        "nativeMeshName": "Cercis fascicle 2 | individual 5-part pea flowers",
+        "nativePolygons": 1813,
+        "nativeVertices": 2359
+      },
+      "actualDonorPhysicallyMovingPetalVertices": 1715,
+      "actualDonorUnfoldDisplacementMQuantilesForMovingVertices": [
+        0.00012784793216269463,
+        0.00024098936410155147,
+        0.00046274934720713645,
+        0.0009822584688663483,
+        0.0013495435123331845,
+        0.002320676576346159,
+        0.0031651367899030447
+      ],
+      "actualDonorUnfoldFractionAt25PercentLocalNominalSizeQuantiles": [
+        0.0013936758041381836,
+        0.03146166205406189,
+        0.10075943171977997,
+        0.3305204212665558,
+        0.6786470711231232,
+        0.9002141594886779,
+        1.0
+      ],
+      "actualDonorUnfoldFractionAt50PercentLocalNominalSizeQuantiles": [
+        0.011665403842926025,
+        0.07541953325271607,
+        0.17475347220897675,
+        0.46827176213264465,
+        0.8348814398050308,
+        0.9954135000705719,
+        1.0
+      ],
+      "actualDonorUnfoldFractionAt90PercentLocalNominalSizeQuantiles": [
+        0.056473612785339355,
+        0.20883825421333313,
+        0.373244509100914,
+        0.7447180151939392,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualDonorUnfoldFractionAtBirthQuantiles": [
+        0.0,
+        0.0,
+        0.017833948135375977,
+        0.136662095785141,
+        0.3936704099178314,
+        0.6065708994865417,
+        0.7640018463134766
+      ],
+      "actualDonorUnfoldFractionAtTenPercentLocalNominalSizeQuantiles": [
+        0.0,
+        0.010839122533798217,
+        0.05857665836811066,
+        0.23974713683128357,
+        0.56271892786026,
+        0.7880046844482422,
+        0.9471442103385925
+      ],
+      "actualEverySourceScalarFieldSHA256": {
+        "Exit frame": "a755e96b43eea7bae60323f05a38ff5a43ef55678ac140f18397439ec39657bc",
+        "Open span": "9a2a6331c76da91171986fbfa917774c48573b753c54a269fa85caf104abc02f",
+        "Senescence span": "3c7c6a610527e7591a940e165828f74e45d461ec842a98580459b057f358b0a8",
+        "Specimen scale": "ebec9210ac95350f9dbfd1150a92284c83e1664dee5e5d20a6bc1e91d6402c14",
+        "Start frame": "09bfc790625fa6f8ae9c1541862deb159be8514bebf607c5dd36d2af8f841fd8",
+        "Support axis ordinal": "bd571ca5664a1e6487b11c1484abc57cdac45d6ce6dcebd71c197b0e9fb997b9",
+        "Wind and phyllotaxis phase": "e5afdcff67b546424c158703c5c614df333d96d81a9957539d7863479fb315be"
+      },
+      "actualGroup": "flower cluster 1",
+      "actualLocalBirthFrameQuantiles": [
+        314.0178527832031,
+        316.9276458740234,
+        321.03905487060547,
+        327.6241912841797,
+        334.23585510253906,
+        338.2123077392578,
+        340.99755859375
+      ],
+      "actualLocalOpenSpanQuantiles": [
+        12.010418891906738,
+        12.835655021667481,
+        14.124616146087646,
+        16.057726860046387,
+        17.956595420837402,
+        19.196555137634277,
+        19.997962951660156
+      ],
+      "actualLocalTenPercentSizeFrameQuantiles": [
+        316.5467125344687,
+        320.1714076887686,
+        324.14141424394654,
+        330.7574939746867,
+        337.4271581411379,
+        341.42535206507443,
+        344.5635206046058
+      ],
+      "actualUnfoldDisplacementAtTenPercentNominalSizeMedianM": 7.311798253795132e-05,
+      "nativeExistingFascicleRows": 2560,
+      "nativeRowsAt10PercentLocalNominalSizeAlreadyAtLeast90PercentOpen": 60,
+      "nativeRowsAt10PercentLocalNominalSizeAlreadyAtLeastHalfOpen": 746,
+      "nativeRowsAt10PercentLocalNominalSizeFullyOpen": 0,
+      "nativeRowsAt25PercentLocalNominalSizeAlreadyAtLeast90PercentOpen": 257,
+      "nativeRowsAt50PercentLocalNominalSizeFullyOpen": 191,
+      "nativeRowsBeginningAlreadyAtLeastHalfOpenAtZeroSize": 448
+    },
+    {
+      "actualDonorAndAnimation": {
+        "actualFcurveBezierTriplesSHA256": "a7743289ec8bebc0f306d372c7c51831f503805df9000630870709eb0f19bca4",
+        "actualFoldedAlternateSHA256": "8d104f993604ea62af48eb2d72820cf3f9d5eb0e7369c1e667a14935cc91e965",
+        "actualKeyFramesAndHandles": [
+          [
+            [
+              -105.0,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ],
+            [
+              107.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              213.0,
+              1.0
+            ],
+            [
+              319.0,
+              1.0
+            ],
+            [
+              324.0,
+              1.0
+            ]
+          ],
+          [
+            [
+              329.0,
+              0.8810557126998901
+            ],
+            [
+              334.0,
+              0.7099999785423279
+            ],
+            [
+              337.3333435058594,
+              0.5959628224372864
+            ]
+          ],
+          [
+            [
+              340.6666564941406,
+              0.4587649703025818
+            ],
+            [
+              344.0,
+              0.18000000715255737
+            ],
+            [
+              345.0,
+              0.09637051820755005
+            ]
+          ],
+          [
+            [
+              346.0,
+              0.0
+            ],
+            [
+              347.0,
+              0.0
+            ],
+            [
+              455.3333435058594,
+              0.0
+            ]
+          ],
+          [
+            [
+              563.6666870117188,
+              0.0
+            ],
+            [
+              672.0,
+              0.0
+            ],
+            [
+              780.3333129882812,
+              0.0
+            ]
+          ]
+        ],
+        "actualOpenBasisSHA256": "835271053331b6528bd73420f98d58febc13c69c860af98cb55f6fc05da151e7",
+        "actualParentKeyActionChannelVerified": true,
+        "nativeCorners": 8352,
+        "nativeMeshName": "Cercis fascicle 3 | individual 5-part pea flowers",
+        "nativePolygons": 2072,
+        "nativeVertices": 2696
+      },
+      "actualDonorPhysicallyMovingPetalVertices": 1960,
+      "actualDonorUnfoldDisplacementMQuantilesForMovingVertices": [
+        0.00012784844147972763,
+        0.000240989014855586,
+        0.000462749638245441,
+        0.0009822589345276356,
+        0.0013495433959178627,
+        0.0023206771118566396,
+        0.0031651381868869066
+      ],
+      "actualDonorUnfoldFractionAt25PercentLocalNominalSizeQuantiles": [
+        0.0,
+        0.01491333842277527,
+        0.07203689217567444,
+        0.24910131096839905,
+        0.5059931874275208,
+        0.7852588295936586,
+        1.0
+      ],
+      "actualDonorUnfoldFractionAt50PercentLocalNominalSizeQuantiles": [
+        0.002377748489379883,
+        0.0505994975566864,
+        0.13452884554862976,
+        0.344296932220459,
+        0.6748583018779755,
+        0.9854157328605653,
+        1.0
+      ],
+      "actualDonorUnfoldFractionAt90PercentLocalNominalSizeQuantiles": [
+        0.03605860471725464,
+        0.16280586123466492,
+        0.28279000520706177,
+        0.5599899291992188,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualDonorUnfoldFractionAtBirthQuantiles": [
+        0.0,
+        0.0,
+        0.0051711201667785645,
+        0.10292226076126099,
+        0.28694871068000793,
+        0.4636148571968079,
+        0.603829026222229
+      ],
+      "actualDonorUnfoldFractionAtTenPercentLocalNominalSizeQuantiles": [
+        0.0,
+        0.001981228590011597,
+        0.037289947271347046,
+        0.1834338903427124,
+        0.40775585174560547,
+        0.6349247336387637,
+        0.8709070086479187
+      ],
+      "actualEverySourceScalarFieldSHA256": {
+        "Exit frame": "72e03c8168e31e1934e95cc06041055ac53dd680681e116767ab6281f680b7e1",
+        "Open span": "49460730bb887471655331998191222059c092216ce4a8cb77152800a0280bf7",
+        "Senescence span": "86e090835f9bb5dc114d1e67ccc232144d6ba44bce2c27aab767c1e39e2f6d4f",
+        "Specimen scale": "8a0a6e719ac2ce36b364b994d78cff3b2112e3cd4e43a9bc428ecc1a84988b77",
+        "Start frame": "4329c55115635020d20f6d1a2f9b0a1f2a86ef2a0f2badace4682718994410af",
+        "Support axis ordinal": "e2a673f9653821dfd06312de645edb5568bd141852de64c7985b6389907333d8",
+        "Wind and phyllotaxis phase": "bb6b7ef486ec9d3d0e3bb6f07ddff2ae81af7ca6841c742881f257e6860fc0a3"
+      },
+      "actualGroup": "flower cluster 2",
+      "actualLocalBirthFrameQuantiles": [
+        314.00543212890625,
+        316.9633483886719,
+        320.82667541503906,
+        327.5220489501953,
+        333.91063690185547,
+        338.3904144287109,
+        340.9949645996094
+      ],
+      "actualLocalOpenSpanQuantiles": [
+        12.003437042236328,
+        12.829931640625,
+        14.071650743484497,
+        16.01234722137451,
+        18.004491806030273,
+        19.19092884063721,
+        19.994861602783203
+      ],
+      "actualLocalTenPercentSizeFrameQuantiles": [
+        316.54606500832614,
+        320.12563323828994,
+        324.0081400314608,
+        330.6326524099701,
+        337.1356244758513,
+        341.48922629983855,
+        344.600868880816
+      ],
+      "actualUnfoldDisplacementAtTenPercentNominalSizeMedianM": 5.599433643510565e-05,
+      "nativeExistingFascicleRows": 2478,
+      "nativeRowsAt10PercentLocalNominalSizeAlreadyAtLeast90PercentOpen": 0,
+      "nativeRowsAt10PercentLocalNominalSizeAlreadyAtLeastHalfOpen": 454,
+      "nativeRowsAt10PercentLocalNominalSizeFullyOpen": 0,
+      "nativeRowsAt25PercentLocalNominalSizeAlreadyAtLeast90PercentOpen": 118,
+      "nativeRowsAt50PercentLocalNominalSizeFullyOpen": 187,
+      "nativeRowsBeginningAlreadyAtLeastHalfOpenAtZeroSize": 184
+    }
+  ],
+  "kind": "Actual prior C3.9 native source records and donor-action-linked seasonal opening audit; not optical or new native evaluation",
+  "limitations": "Actual local source scale rises from zero, and flowers may naturally partly open before full size. The separate stored donor action has one global fold value per original donor type, not per actual individual cluster developmental age. The counts measure that distinct fold geometry, not whether flowers cannot biologically open at these sizes. This establishes cohort-independent petal unfolding timing and quantifies the strongest late cohorts; assess whether a small local-clock repair preserves spring composition and actual sources before creating another revision.",
+  "nativeStarted": false
+}

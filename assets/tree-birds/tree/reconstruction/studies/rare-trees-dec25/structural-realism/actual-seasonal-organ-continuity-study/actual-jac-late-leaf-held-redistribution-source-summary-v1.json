@@ -1,0 +1,77 @@
+{
+  "scope": "Separate actual original source Jac V33 later leaf motion progression. Original audited native source and actual earlier V33 matched f474 are unchanged. V1 candidate complete 6,128 source actual half-date proofs improved individual 24.73%→8.30%, thirty nontrivial old gate pops→0, and return 68.76%→54.13%, but collectively worsened dry decline 20.16%→25.65% per12 source frames. Explicitly HELD, not approved candidate. V2 exact new source mass redistribution forecast predicts both aggregate old rates improved; actual full source replay not yet passed. No new native, actual visual or physical detached leaf evidence.",
+  "actual_original_native_current_source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+  "actual_original_native_current_source_author_sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+  "actual_completed_negative_and_positive_combined_v1_source_proof_sha256": "e6a9ee0f1828c525e8e7012d765531164c8b9d941fb5c61a88b821ee2b1d25e8",
+  "actual_completed_v1_source_changed_half_pose_count": 1409440,
+  "actual_v1_old_new_nontrivial_gate_pop_count": [
+    30,
+    0
+  ],
+  "actual_v1_old_new_max_individual_step": [
+    0.24729363692457984,
+    0.08304682793461945
+  ],
+  "actual_v1_old_new_collective_decline_12_frame": [
+    {
+      "end": 751,
+      "relative_to_original_global_peak_squared_scale_mass": 0.2016467802468657,
+      "start": 739
+    },
+    {
+      "end": 743,
+      "relative_to_original_global_peak_squared_scale_mass": 0.25646643512365097,
+      "start": 731
+    }
+  ],
+  "actual_v1_old_new_collective_return_12_frame": [
+    {
+      "end": 834,
+      "relative_to_original_global_peak_squared_scale_mass": 0.6875965107532434,
+      "start": 822
+    },
+    {
+      "end": 828,
+      "relative_to_original_global_peak_squared_scale_mass": 0.5413008670568208,
+      "start": 816
+    }
+  ],
+  "actual_v2_forecast_previous_new_decline_one_frame": [
+    0.016960548231717568,
+    0.01652726904062606
+  ],
+  "actual_v2_forecast_previous_new_collective_decline_12_frame": [
+    0.2016467802468657,
+    0.19584144297256717
+  ],
+  "actual_v2_new_plan_sha256": "69e8330d80eaf09560d6de37366fb25e6c5b7883dbe1984dc7a47981bac3bc2b",
+  "actual_v2_forecast_sha256": "43afe9413140d2c96532a95ff4de1404c94b9c0f7acffa7842e91ddb837cecc9",
+  "actual_v2_complete_source_replay_pending": true,
+  "actual_held_runs": [
+    {
+      "step": "V1 monolithic 35s",
+      "status": "exit124 no output"
+    },
+    {
+      "step": "V2 optimized monolithic 30s",
+      "status": "exit124 no output, actual method reached 3072 source actor replays; subsequently complete independent 6 smaller source chunks passed"
+    },
+    {
+      "step": "First chunk output error",
+      "status": "actual local plan-path name shadow at final serialize; separate V2 exact binding corrected and actual 6 chunks passed"
+    },
+    {
+      "step": "Redistributed V2 actual full chunk 1024",
+      "status": "voluntary 18s cap exit124 no output"
+    },
+    {
+      "step": "Redistributed V2 distinct 512 split first",
+      "status": "voluntary 18s cap exit124 no output"
+    },
+    {
+      "step": "Separate narrow native source curve extraction staging",
+      "status": "voluntary 18s cap exit124 during preflight/decode, no output directory or partial receipt. No repeat while current contention."
+    }
+  ],
+  "next_scope": "Root may schedule exact pure narrow original source extraction once capacity permits; then use 12 cached 512-actor independent actual source checks with exact stage receipt hash and strict prior original source input checks. Aggregate source proof must assert both collective one-frame and 12-frame decline no regression and original return, all 6128, prior dry endpoints, no gate pops. Final native author source requires exact genuine complete corrected proof, current exact Jac opaque baseline only; no launch before root permission and no merge into changed future geometry without rebind. Original geometry, prior artistic source, clocks, user files kept."
+}

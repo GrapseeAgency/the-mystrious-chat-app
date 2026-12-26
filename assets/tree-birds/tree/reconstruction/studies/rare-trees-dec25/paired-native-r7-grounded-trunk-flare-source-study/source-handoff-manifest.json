@@ -1,0 +1,86 @@
+{
+  "files": {
+    "actual_r7_grounded_trunk_foot_all_age_stock.py": {
+      "bytes": 3745,
+      "sha256": "7568631c74989b69176cdbf03462f2cf1a6d84051e80d85959052008e346a591"
+    },
+    "actual_r7_rooted_trunk_foot_native_source_pilot.py": {
+      "bytes": 2392,
+      "sha256": "6fdb64a05aaf8e63d35ba8b605c233defee728ce0c4b4c02fa2217573c123253"
+    },
+    "ginkgo-Actual-R7-Broad-Rooted-Foot-Dependent-Bark-Stock-Proof.json": {
+      "bytes": 5053,
+      "sha256": "50cec199ad549212303a8c7aa6c818a4d575ea027b80857025bcc8d608e7a02c"
+    },
+    "ginkgo-Actual-R7-Broad-Rooted-Foot-Existing-Turf-Contact-Proof.json": {
+      "bytes": 15356,
+      "sha256": "5c37361d06b5653583c41f84b62c682fdf4276d66b30dc680f0d464a325fd8cf"
+    },
+    "ginkgo-Actual-R7-Broad-Rooted-Foot-Turf-Stock-224-Proof.json": {
+      "bytes": 2243,
+      "sha256": "9294327a9e387d74b9d8432335b387ab739a6c61f5942fa0a4ba002c25b1c57e"
+    },
+    "ginkgo-Actual-R7-Broad-Rooted-Trunk-Foot-Adult-Pilot.json": {
+      "bytes": 20310,
+      "sha256": "4017b5efd16fbba93464565202cfb6509d84736bca3a82401b46afcb0139d9d1"
+    },
+    "ginkgo-Actual-R7-Broad-Rooted-Trunk-Foot-All-Age-Stock-Proof.json": {
+      "bytes": 31357,
+      "sha256": "fd536a472ff76413b05cf673db30d536672b50ed7c9ea8a1736736b87c9c6d5c"
+    },
+    "r7_actual_broad_root_foot_old_turf_contact_source.py": {
+      "bytes": 6811,
+      "sha256": "214533bd5f0c37cfabbd8a0e5ea7cbdb2237960747a6af7f0e10f7a18e6fdcdc"
+    },
+    "r7_actual_rooted_foot_dependent_chart_stock.py": {
+      "bytes": 3674,
+      "sha256": "213fef98233ccb369bd41685cccf326099584392f2b73b51ec509dcdfddda315"
+    },
+    "r7_broad_root_foot_native_author_reopen.py": {
+      "bytes": 12979,
+      "sha256": "4b1ced575859fae0da678e87e6a343038c2e61fd9b95b35dc3c41deaf4f596c8"
+    },
+    "r7_broad_root_foot_native_guard.py": {
+      "bytes": 12243,
+      "sha256": "8de7d24cd32dbb9b575576db53d451beed295f20eb6cfacc5206e1f1df63d75f"
+    },
+    "r7_broad_root_foot_stock_turf_replay.py": {
+      "bytes": 2597,
+      "sha256": "5e03cf551b1cda25a9c847710fc6ec8f7d30c7765978e59aca6542bdd8b4be3b"
+    },
+    "r7_rooted_trunk_foot_buttress.py": {
+      "bytes": 4601,
+      "sha256": "bc1dbd9c880177e98d78713c1a44d32c1647c69a87de469dea4a772391366e5f"
+    },
+    "root-run-r7-broad-rooted-foot-author-local.sh": {
+      "bytes": 771,
+      "sha256": "55111ca7e9b289dcb85254cc2d0d03c448d849166b552e8412685d7e4981ef8b"
+    },
+    "source-manifest.json": {
+      "bytes": 31198,
+      "sha256": "37343ff6ec7cfbc991135faa3ad54243bf5bb3f9ff69604846e2be24eb1114b1"
+    },
+    "sweetgum-Actual-R7-Broad-Rooted-Foot-Dependent-Bark-Stock-Proof.json": {
+      "bytes": 5051,
+      "sha256": "436acb577b1239e102b0835badd25bb7afb0cafb033d4abd980b0480d5b5ba17"
+    },
+    "sweetgum-Actual-R7-Broad-Rooted-Foot-Existing-Turf-Contact-Proof.json": {
+      "bytes": 22409,
+      "sha256": "53648af311e26965b29bf499bad4834dfd70c07d1659a86472f1e091584c6b6e"
+    },
+    "sweetgum-Actual-R7-Broad-Rooted-Foot-Turf-Stock-224-Proof.json": {
+      "bytes": 2245,
+      "sha256": "362971e7e4e78b60900b1e5cc3a6c2b8310bd3bb40e7bce5853184573de37d67"
+    },
+    "sweetgum-Actual-R7-Broad-Rooted-Trunk-Foot-Adult-Pilot.json": {
+      "bytes": 20297,
+      "sha256": "04aff05ec4c3ccd0abcd55f278cd416df6750e3cafeb4f8963b780be8785059a"
+    },
+    "sweetgum-Actual-R7-Broad-Rooted-Trunk-Foot-All-Age-Stock-Proof.json": {
+      "bytes": 31345,
+      "sha256": "d9db100ec5e8b7bbfce548de887b692b1c91195c41d1b574aef4a56cff30367b"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r7-broad-rooted-foot-exact-readable-handoff.v1",
+  "scope": "Actual full source zero strict at 39 ages, physically enlarged irregular rooted foot and existing original exact topology/organ lineage and native source charts/ground. No native by worker, optical acceptance separately required."
+}

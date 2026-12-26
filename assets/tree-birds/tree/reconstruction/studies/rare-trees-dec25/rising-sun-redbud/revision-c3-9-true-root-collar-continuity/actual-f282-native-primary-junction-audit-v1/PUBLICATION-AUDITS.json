@@ -1,0 +1,62 @@
+{
+  "bytes": 374828,
+  "fileCount": 13,
+  "files": {
+    "ACTUAL-C39-F282-NATIVE-PRIMARY-JUNCTION-AUDIT.json": {
+      "bytes": 70286,
+      "sha256": "2aa7589dc5d1d5fa68abc9d2226668d5c877fe94b7bd5ba34bdede5f053d1489"
+    },
+    "ACTUAL-MATURE-PRIMARY-AERIAL-LOFT-PILOT-V2.json": {
+      "bytes": 103755,
+      "sha256": "db35763f59750e648353981bfe655c7e25d8b41e844b7a3d53daf7bdf9a8894a"
+    },
+    "ACTUAL-MATURE-PRIMARY-ARM00-COMBINED-LINEAR-PILOT.json": {
+      "bytes": 15013,
+      "sha256": "1e67e12962e8f4d57174d23af9351cbb1144083cda3dab314b3bb73ceb23f9d3"
+    },
+    "ACTUAL-MATURE-PRIMARY-ARM00-COMBINED-PILOT.json": {
+      "bytes": 147509,
+      "sha256": "09e1730fb02309b7d35a8264019adef8b13975d88420f8032c7ed2c22eb7d0e0"
+    },
+    "audit_actual_f282_primary_join.py": {
+      "bytes": 10769,
+      "sha256": "d56413905e250d4b6a022f6ebecf1e5edb8247f047a0d409983d3bebb2381115"
+    },
+    "primary_aerial_candidate.py": {
+      "bytes": 5271,
+      "sha256": "37d9860f7b433272aa4042385d1c730b88ec9a0cb3b481bea52708b82b501e1b"
+    },
+    "primary_aerial_candidate_v2.py": {
+      "bytes": 5880,
+      "sha256": "3e245c271d453cb45f96736ba3580605e406817dec8bf2f06934d2fdc17787cb"
+    },
+    "primary_aerial_geometry.py": {
+      "bytes": 3278,
+      "sha256": "d82e234089956386996d791481b8e77f2a6dffcb4334aca31bec2387555cca2d"
+    },
+    "run_primary_arm00_combined.py": {
+      "bytes": 3034,
+      "sha256": "2a71604614e760d6da010e2593cdf0ece04b9a5c04c28f001cd728d2f4efff8e"
+    },
+    "run_primary_arm00_combined_linear.py": {
+      "bytes": 3041,
+      "sha256": "8642940dc9a213bbe534ef2a32696abfc0cc6c50cd99c31edb986d7f39d3be56"
+    },
+    "run_primary_candidate_pilot.py": {
+      "bytes": 2156,
+      "sha256": "3cdaad7d32fe093e4e61f03c7924c5a907daba0d9a1e2aac15424da57846a993"
+    },
+    "run_primary_candidate_v2.py": {
+      "bytes": 3603,
+      "sha256": "10e42cdbf21499d42df7773dbb4416c64b80ffcc3cc290e2f721a99bc9628ea9"
+    },
+    "run_primary_pilot.py": {
+      "bytes": 1233,
+      "sha256": "fcfdb206add23e822f3952ca96f64b29b6ba01e15ae7c438d67f14bb2d55258f"
+    }
+  },
+  "kind": "actual f282 native optical-linked primary branch source diagnosis and mature pure pilots, not a new accepted source",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/",
+  "sourceAndAllPriorNativeUnchanged": true
+}
