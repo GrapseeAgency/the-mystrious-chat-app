@@ -1,0 +1,441 @@
+{
+  "actualAllTrialWitnesses": [
+    {
+      "actualMatureRadiusFraction": 0.6834170592354377,
+      "actualTrials": [
+        {
+          "actualAllLocalMaxDegrees": 148.66768793111422,
+          "actualHostSeamMedianDegrees": 106.89446462638918,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.0
+        },
+        {
+          "actualAllLocalMaxDegrees": 144.44739685626658,
+          "actualHostSeamMedianDegrees": 102.84633782293857,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.25
+        },
+        {
+          "actualAllLocalMaxDegrees": 136.45080004179877,
+          "actualHostSeamMedianDegrees": 96.49919522855362,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.45
+        },
+        {
+          "actualAllLocalMaxDegrees": 120.97713983407007,
+          "actualHostSeamMedianDegrees": 89.56348228481437,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.6
+        },
+        {
+          "actualAllLocalMaxDegrees": 116.2995312782472,
+          "actualHostSeamMedianDegrees": 65.42985266026334,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.75
+        },
+        {
+          "actualAllLocalMaxDegrees": 115.35875597178531,
+          "actualHostSeamMedianDegrees": 37.35275368581868,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.85
+        },
+        {
+          "actualAllLocalMaxDegrees": 122.86902832403653,
+          "actualHostSeamMedianDegrees": 20.588002321204158,
+          "actualNewContacts": 2,
+          "actualNewUninheritedContacts": 2,
+          "blendApertureSurface": 0.95
+        },
+        {
+          "actualAllLocalMaxDegrees": 128.00633387023527,
+          "actualHostSeamMedianDegrees": 18.558104546865188,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 1.0
+        }
+      ],
+      "frame": 173
+    },
+    {
+      "actualMatureRadiusFraction": 0.750247646452118,
+      "actualTrials": [
+        {
+          "actualAllLocalMaxDegrees": 147.9514902779021,
+          "actualHostSeamMedianDegrees": 106.41025630996498,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.0
+        },
+        {
+          "actualAllLocalMaxDegrees": 144.27815067473094,
+          "actualHostSeamMedianDegrees": 102.3522581460424,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.25
+        },
+        {
+          "actualAllLocalMaxDegrees": 137.56245336729745,
+          "actualHostSeamMedianDegrees": 96.8944456129602,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.45
+        },
+        {
+          "actualAllLocalMaxDegrees": 125.1999553008177,
+          "actualHostSeamMedianDegrees": 92.49740197111592,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.6
+        },
+        {
+          "actualAllLocalMaxDegrees": 116.84886266748114,
+          "actualHostSeamMedianDegrees": 69.24497574995428,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.75
+        },
+        {
+          "actualAllLocalMaxDegrees": 116.01087536024332,
+          "actualHostSeamMedianDegrees": 45.41736990966821,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.85
+        },
+        {
+          "actualAllLocalMaxDegrees": 120.80733266255858,
+          "actualHostSeamMedianDegrees": 22.400608057168284,
+          "actualNewContacts": 2,
+          "actualNewUninheritedContacts": 2,
+          "blendApertureSurface": 0.95
+        },
+        {
+          "actualAllLocalMaxDegrees": 127.61507582220841,
+          "actualHostSeamMedianDegrees": 20.206195051768024,
+          "actualNewContacts": 2,
+          "actualNewUninheritedContacts": 2,
+          "blendApertureSurface": 1.0
+        }
+      ],
+      "frame": 183
+    },
+    {
+      "actualMatureRadiusFraction": 0.8694554597776278,
+      "actualTrials": [
+        {
+          "actualAllLocalMaxDegrees": 146.89063817589783,
+          "actualHostSeamMedianDegrees": 105.56351867836212,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.0
+        },
+        {
+          "actualAllLocalMaxDegrees": 143.99941959733246,
+          "actualHostSeamMedianDegrees": 100.73018705750933,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.25
+        },
+        {
+          "actualAllLocalMaxDegrees": 138.8858185591146,
+          "actualHostSeamMedianDegrees": 97.25781214603217,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.45
+        },
+        {
+          "actualAllLocalMaxDegrees": 129.98823953603323,
+          "actualHostSeamMedianDegrees": 94.2453286765141,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.6
+        },
+        {
+          "actualAllLocalMaxDegrees": 117.41021348703987,
+          "actualHostSeamMedianDegrees": 74.90995399123567,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.75
+        },
+        {
+          "actualAllLocalMaxDegrees": 116.70871683408261,
+          "actualHostSeamMedianDegrees": 56.738974492236956,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.85
+        },
+        {
+          "actualAllLocalMaxDegrees": 116.08940319681825,
+          "actualHostSeamMedianDegrees": 27.749000412095505,
+          "actualNewContacts": 3,
+          "actualNewUninheritedContacts": 3,
+          "blendApertureSurface": 0.95
+        },
+        {
+          "actualAllLocalMaxDegrees": 126.1874192159535,
+          "actualHostSeamMedianDegrees": 24.213793440795836,
+          "actualNewContacts": 2,
+          "actualNewUninheritedContacts": 2,
+          "blendApertureSurface": 1.0
+        }
+      ],
+      "frame": 205
+    },
+    {
+      "actualMatureRadiusFraction": 0.9760298267558345,
+      "actualTrials": [
+        {
+          "actualAllLocalMaxDegrees": 144.57272847222097,
+          "actualHostSeamMedianDegrees": 104.92982852976996,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.0
+        },
+        {
+          "actualAllLocalMaxDegrees": 141.84943562348894,
+          "actualHostSeamMedianDegrees": 99.71127167781786,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.25
+        },
+        {
+          "actualAllLocalMaxDegrees": 137.2158842568237,
+          "actualHostSeamMedianDegrees": 97.47483825580737,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.45
+        },
+        {
+          "actualAllLocalMaxDegrees": 129.53552694340723,
+          "actualHostSeamMedianDegrees": 94.74516360398471,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.6
+        },
+        {
+          "actualAllLocalMaxDegrees": 117.72107573784541,
+          "actualHostSeamMedianDegrees": 78.34674805773942,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.75
+        },
+        {
+          "actualAllLocalMaxDegrees": 116.95892234443421,
+          "actualHostSeamMedianDegrees": 62.76127319095606,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.85
+        },
+        {
+          "actualAllLocalMaxDegrees": 115.61775708588202,
+          "actualHostSeamMedianDegrees": 33.25153885926025,
+          "actualNewContacts": 3,
+          "actualNewUninheritedContacts": 3,
+          "blendApertureSurface": 0.95
+        },
+        {
+          "actualAllLocalMaxDegrees": 121.68061719897146,
+          "actualHostSeamMedianDegrees": 27.777124917189518,
+          "actualNewContacts": 2,
+          "actualNewUninheritedContacts": 2,
+          "blendApertureSurface": 1.0
+        }
+      ],
+      "frame": 226
+    },
+    {
+      "actualMatureRadiusFraction": 0.9977522156604764,
+      "actualTrials": [
+        {
+          "actualAllLocalMaxDegrees": 142.8243454607671,
+          "actualHostSeamMedianDegrees": 102.9643373915734,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.0
+        },
+        {
+          "actualAllLocalMaxDegrees": 139.94629699347212,
+          "actualHostSeamMedianDegrees": 98.31087011950004,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.25
+        },
+        {
+          "actualAllLocalMaxDegrees": 135.12712320877586,
+          "actualHostSeamMedianDegrees": 97.18637881125882,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.45
+        },
+        {
+          "actualAllLocalMaxDegrees": 127.27819286079333,
+          "actualHostSeamMedianDegrees": 93.65228319529808,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.6
+        },
+        {
+          "actualAllLocalMaxDegrees": 117.62391458915707,
+          "actualHostSeamMedianDegrees": 77.7401486189934,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.75
+        },
+        {
+          "actualAllLocalMaxDegrees": 116.8653747507227,
+          "actualHostSeamMedianDegrees": 62.73754283731324,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.85
+        },
+        {
+          "actualAllLocalMaxDegrees": 115.55713439232531,
+          "actualHostSeamMedianDegrees": 34.28582289647902,
+          "actualNewContacts": 2,
+          "actualNewUninheritedContacts": 2,
+          "blendApertureSurface": 0.95
+        },
+        {
+          "actualAllLocalMaxDegrees": 118.87607292379775,
+          "actualHostSeamMedianDegrees": 28.428510942633565,
+          "actualNewContacts": 2,
+          "actualNewUninheritedContacts": 2,
+          "blendApertureSurface": 1.0
+        }
+      ],
+      "frame": 240
+    },
+    {
+      "actualMatureRadiusFraction": 0.9986123885911485,
+      "actualTrials": [
+        {
+          "actualAllLocalMaxDegrees": 141.95181798876627,
+          "actualHostSeamMedianDegrees": 101.99542455784143,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.0
+        },
+        {
+          "actualAllLocalMaxDegrees": 138.9627898659985,
+          "actualHostSeamMedianDegrees": 98.03760512814631,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.25
+        },
+        {
+          "actualAllLocalMaxDegrees": 133.98531698430273,
+          "actualHostSeamMedianDegrees": 96.97716974787828,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.45
+        },
+        {
+          "actualAllLocalMaxDegrees": 125.92767748184633,
+          "actualHostSeamMedianDegrees": 92.58263774291646,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.6
+        },
+        {
+          "actualAllLocalMaxDegrees": 117.50139144752809,
+          "actualHostSeamMedianDegrees": 77.05793552713826,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.75
+        },
+        {
+          "actualAllLocalMaxDegrees": 116.76856006789455,
+          "actualHostSeamMedianDegrees": 62.35521348624286,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.85
+        },
+        {
+          "actualAllLocalMaxDegrees": 115.46188233395382,
+          "actualHostSeamMedianDegrees": 34.315116595979234,
+          "actualNewContacts": 2,
+          "actualNewUninheritedContacts": 2,
+          "blendApertureSurface": 0.95
+        },
+        {
+          "actualAllLocalMaxDegrees": 117.64856484578519,
+          "actualHostSeamMedianDegrees": 28.518541263189004,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 1.0
+        }
+      ],
+      "frame": 248
+    },
+    {
+      "actualMatureRadiusFraction": 1.0,
+      "actualTrials": [
+        {
+          "actualAllLocalMaxDegrees": 140.10216062998825,
+          "actualHostSeamMedianDegrees": 100.43551245846747,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.0
+        },
+        {
+          "actualAllLocalMaxDegrees": 136.8895459935026,
+          "actualHostSeamMedianDegrees": 97.62228615461191,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.25
+        },
+        {
+          "actualAllLocalMaxDegrees": 131.5927771522646,
+          "actualHostSeamMedianDegrees": 96.576702517375,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.45
+        },
+        {
+          "actualAllLocalMaxDegrees": 123.12154881213799,
+          "actualHostSeamMedianDegrees": 90.39957455829679,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.6
+        },
+        {
+          "actualAllLocalMaxDegrees": 117.2661996411471,
+          "actualHostSeamMedianDegrees": 75.68703512736076,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.75
+        },
+        {
+          "actualAllLocalMaxDegrees": 116.58024120556222,
+          "actualHostSeamMedianDegrees": 61.57664802319975,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 0.85
+        },
+        {
+          "actualAllLocalMaxDegrees": 115.27658076971186,
+          "actualHostSeamMedianDegrees": 34.34627837542112,
+          "actualNewContacts": 2,
+          "actualNewUninheritedContacts": 2,
+          "blendApertureSurface": 0.95
+        },
+        {
+          "actualAllLocalMaxDegrees": 115.11368975714343,
+          "actualHostSeamMedianDegrees": 28.675265134003148,
+          "actualNewContacts": 0,
+          "actualNewUninheritedContacts": 0,
+          "blendApertureSurface": 1.0
+        }
+      ],
+      "frame": 282
+    }
+  ],
+  "actualNativeRawSHA256": "4e6c928fae3ebedbfd0aca5444241862cd1de6ddb3037966ad0611a649ee7e73",
+  "kind": "Actual saved source local arm00 aperture transition weight trial, no native",
+  "nativeStarted": false
+}

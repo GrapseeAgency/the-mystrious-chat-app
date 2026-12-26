@@ -1,0 +1,732 @@
+{
+  "actual_contact_key_and_midpoint_samples": [
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.0
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.019
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.038
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.0605
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.083
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.10650000000000001
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.13
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.155
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.18
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.208
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.236
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.263
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.29
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.3175
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.345
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.3745
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.404
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.43200000000000005
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.46
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.488
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 0,
+      "age": 0.516
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 2,
+      "age": 0.546
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 2,
+      "age": 0.576
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 1,
+      "age": 0.6054999999999999
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 1,
+      "age": 0.635
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 8,
+      "age": 0.663
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 15,
+      "age": 0.691
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 28,
+      "age": 0.7195
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 35,
+      "age": 0.748
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 50,
+      "age": 0.7775000000000001
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 52,
+      "age": 0.807
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 70,
+      "age": 0.8335
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 78,
+      "age": 0.86
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 83,
+      "age": 0.883
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 88,
+      "age": 0.906
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 94,
+      "age": 0.9305
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 94,
+      "age": 0.955
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 94,
+      "age": 0.9775
+    },
+    {
+      "actual_new_covered_blade_wind_envelopes": 94,
+      "age": 1.0
+    }
+  ],
+  "actual_current_native_root_key_source": {
+    "actual_exact_key_sha256s": [
+      "71e4caad16cded1e39efa323285481c8c1c46f2b372703a69ea5f8335f1aa033",
+      "01b353ede7cb1ccf8fc80d8bb9030bc949003f82e2faa177edeedfd8dd7fa2f8",
+      "bac1802b844a95cc1d80016baee00ea04c86ab4d413a38fa208568c8f3d31d90",
+      "311e15d00d7725282eb9421fbd04e1feadc0fca22919c34a203239de5e7899bd",
+      "57a3d7dcbe886399f4cece2d96e0f5eb1d240d238e1eafe5038ec41ac722ff91",
+      "e89fa3f17df6585313b12247888399baa022af8b3b3a20fc063a881755c64da9",
+      "4bcb4209d1383ab5e295fe1c55dd3d8e432185b0adfb132eeb74c0661835f867",
+      "8f02affefa8bcaa550ae7e938c2654527c6a70cd221d6364fdf15215d4c7cfac",
+      "35c1278b47f92c799eaa6a3302eec523a2509a900a73c54001853072fc0fe21b",
+      "28e7b38799412ca855c990385c53f8328f342f559e535351dad4703b5379fa93",
+      "7d16d7e86f211c0770aced96b789785b8e88b2610277e9a5a1c0b14a5bb4b0f9",
+      "e88471dffe58992de9dd7007383a7a58309d361a655b102280b08fd93bd4fbcf",
+      "4e8a68757f0c660cc2a8d5d5a0051cf44e8ea23b033da83dd4a16fe3458417cb",
+      "ef2024f2eba75be8255c7424a58ac5aac31f84f6d18c48f57f3e8f562147e245",
+      "f263b33f65df8d093f5bdeff660586f2dd175bc87f2e784b4c0ad388773a000a",
+      "6e9313a430a2a4e5b107f3d280bb373f19cfc73cc5a11e5f2c6caade3e06c5ba",
+      "5be05bc2f88224afcabaf9b9bfaf9fac8b215d8d095a54ebdca96486d4cb5833",
+      "5e76f503194f96ddbee2f20bb2974281aba7be3b8f4bd6ba0ebd45c774b53b54",
+      "b6dc4ca46497cdc7978522bad44dbf26454041c91f68f751b940875ab7befde7",
+      "f900fdd2b5e389d5ab3628a8c288e98210af15e6a62c1243aae1c93c7293a539"
+    ],
+    "block_header_counts": 39615,
+    "native_frames_decoded": 143,
+    "requested_keys": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "scope": "Exact SHA-pinned compressed native master, selective addressed key payloads independently stock hash matched. No full decoded stream claim.",
+    "source_compressed_sha256": "52f6203dbdf174651d756acb8946e7a0d5a1878ac6bb0e7e67caa8b243c65064",
+    "total_native_frames": 201
+  },
+  "actual_current_r6_master_sha256": "52f6203dbdf174651d756acb8946e7a0d5a1878ac6bb0e7e67caa8b243c65064",
+  "actual_current_r6_native_stock_sha256": "6ab037fdd1edf648247c374b281b74039f0c71715fe6623e0cb309b303e961fa",
+  "actual_earlier_root_contact_retirement_count": 95,
+  "actual_exact_old_native_grass_source_witness": {
+    "exact_old_far_vertices": 47335,
+    "exact_old_far_vertices_sha256": "b9358f60f4f944d54ec3a444765acb97b7b15ffee62418c718db245b8440a9f3",
+    "face_sizes_sha256": "f1a9fab3a00d4957a68337b6cd2674520d46ed8a1d53214c7319dfd67362f1d5",
+    "faces": 111166,
+    "faces_flat_sha256": "4372a9a621ae1f2513e07a3c39895c331ea6dbf353f530edd20888b1e0139bf0",
+    "fade_sha256": "a848350e03c500bad7bb5520c3e913dbc24823d034557b3b7584d1653e5bba2e",
+    "near_sha256": "f71b4b5250ab3a258e1232a77ec2a63f7b23f1c5d1c7f8ee2723228ac7f02dd3",
+    "origin_sha256": "c662d32d1ddaa76850d16fba242371e40f2167f9a652386eb9a27d1f36498497",
+    "roles_sha256": "9413206ae8e946a4fbfa6fb18cec27020955ce520745d62c8be50d42d3eb42cf",
+    "smooth_sha256": "644f6a692e6510eeb8220285c816b8a920e1760faa3aa0647bb41418383fbe4e",
+    "vertices": 192271,
+    "vertices_sha256": "2e7f3d4822df571a405ded227c52d374a00051360a16fb3ed82aaf986819a8c8"
+  },
+  "actual_exact_old_r6_turf_proof_sha256": "71758b3a0a9f84085aec4bdd21bd9c083fc8c13b9265376f2a36d21f89089401",
+  "actual_new_adult_density_fraction_added": 0.7380791342576936,
+  "actual_new_adult_visible_root_clear_blades": 4365,
+  "actual_new_contact_records": [
+    [
+      20034,
+      2,
+      0.906
+    ],
+    [
+      20035,
+      0,
+      0.691
+    ],
+    [
+      20035,
+      1,
+      0.691
+    ],
+    [
+      20035,
+      2,
+      0.691
+    ],
+    [
+      20035,
+      3,
+      0.691
+    ],
+    [
+      20035,
+      4,
+      0.635
+    ],
+    [
+      20058,
+      4,
+      0.807
+    ],
+    [
+      20099,
+      0,
+      0.8335
+    ],
+    [
+      20099,
+      1,
+      0.807
+    ],
+    [
+      20099,
+      2,
+      0.883
+    ],
+    [
+      20099,
+      3,
+      0.8335
+    ],
+    [
+      20099,
+      4,
+      0.906
+    ],
+    [
+      20099,
+      5,
+      0.86
+    ],
+    [
+      20151,
+      4,
+      0.86
+    ],
+    [
+      20153,
+      1,
+      0.883
+    ],
+    [
+      20153,
+      4,
+      0.8335
+    ],
+    [
+      20154,
+      0,
+      0.748
+    ],
+    [
+      20154,
+      1,
+      0.7775000000000001
+    ],
+    [
+      20154,
+      2,
+      0.7775000000000001
+    ],
+    [
+      20154,
+      3,
+      0.748
+    ],
+    [
+      20154,
+      4,
+      0.807
+    ],
+    [
+      20162,
+      0,
+      0.7775000000000001
+    ],
+    [
+      20162,
+      1,
+      0.883
+    ],
+    [
+      20162,
+      2,
+      0.748
+    ],
+    [
+      20162,
+      3,
+      0.807
+    ],
+    [
+      20162,
+      4,
+      0.748
+    ],
+    [
+      20197,
+      1,
+      0.7195
+    ],
+    [
+      20197,
+      4,
+      0.691
+    ],
+    [
+      20319,
+      2,
+      0.906
+    ],
+    [
+      20351,
+      0,
+      0.807
+    ],
+    [
+      20351,
+      1,
+      0.8335
+    ],
+    [
+      20351,
+      2,
+      0.883
+    ],
+    [
+      20351,
+      3,
+      0.8335
+    ],
+    [
+      20351,
+      4,
+      0.906
+    ],
+    [
+      20351,
+      5,
+      0.86
+    ],
+    [
+      20380,
+      1,
+      0.8335
+    ],
+    [
+      20380,
+      2,
+      0.807
+    ],
+    [
+      20380,
+      4,
+      0.7775000000000001
+    ],
+    [
+      20380,
+      5,
+      0.807
+    ],
+    [
+      20431,
+      0,
+      0.9305
+    ],
+    [
+      20431,
+      1,
+      0.807
+    ],
+    [
+      20431,
+      3,
+      0.906
+    ],
+    [
+      20431,
+      4,
+      0.7775000000000001
+    ],
+    [
+      20442,
+      0,
+      0.663
+    ],
+    [
+      20442,
+      1,
+      0.807
+    ],
+    [
+      20442,
+      2,
+      0.635
+    ],
+    [
+      20442,
+      3,
+      0.691
+    ],
+    [
+      20442,
+      4,
+      0.748
+    ],
+    [
+      20442,
+      5,
+      0.663
+    ],
+    [
+      20470,
+      0,
+      0.663
+    ],
+    [
+      20470,
+      3,
+      0.691
+    ],
+    [
+      20474,
+      0,
+      0.635
+    ],
+    [
+      20474,
+      1,
+      0.691
+    ],
+    [
+      20474,
+      2,
+      0.748
+    ],
+    [
+      20474,
+      3,
+      0.546
+    ],
+    [
+      20474,
+      4,
+      0.748
+    ],
+    [
+      20480,
+      0,
+      0.748
+    ],
+    [
+      20480,
+      1,
+      0.7775000000000001
+    ],
+    [
+      20480,
+      2,
+      0.748
+    ],
+    [
+      20480,
+      3,
+      0.7775000000000001
+    ],
+    [
+      20480,
+      4,
+      0.7775000000000001
+    ],
+    [
+      20480,
+      5,
+      0.748
+    ],
+    [
+      20480,
+      6,
+      0.7775000000000001
+    ],
+    [
+      20486,
+      0,
+      0.691
+    ],
+    [
+      20486,
+      1,
+      0.516
+    ],
+    [
+      20486,
+      2,
+      0.663
+    ],
+    [
+      20486,
+      3,
+      0.691
+    ],
+    [
+      20486,
+      4,
+      0.516
+    ],
+    [
+      20572,
+      0,
+      0.7195
+    ],
+    [
+      20572,
+      1,
+      0.7195
+    ],
+    [
+      20572,
+      2,
+      0.663
+    ],
+    [
+      20572,
+      3,
+      0.7195
+    ],
+    [
+      20572,
+      4,
+      0.691
+    ],
+    [
+      20572,
+      5,
+      0.691
+    ],
+    [
+      20598,
+      2,
+      0.883
+    ],
+    [
+      20612,
+      0,
+      0.7195
+    ],
+    [
+      20612,
+      1,
+      0.748
+    ],
+    [
+      20612,
+      2,
+      0.7195
+    ],
+    [
+      20612,
+      3,
+      0.7195
+    ],
+    [
+      20612,
+      4,
+      0.748
+    ],
+    [
+      20671,
+      0,
+      0.807
+    ],
+    [
+      20671,
+      1,
+      0.86
+    ],
+    [
+      20671,
+      2,
+      0.86
+    ],
+    [
+      20671,
+      3,
+      0.748
+    ],
+    [
+      20671,
+      4,
+      0.8335
+    ],
+    [
+      20671,
+      5,
+      0.748
+    ],
+    [
+      20710,
+      0,
+      0.8335
+    ],
+    [
+      20710,
+      3,
+      0.906
+    ],
+    [
+      20710,
+      5,
+      0.807
+    ],
+    [
+      20717,
+      0,
+      0.635
+    ],
+    [
+      20717,
+      1,
+      0.691
+    ],
+    [
+      20717,
+      2,
+      0.663
+    ],
+    [
+      20717,
+      3,
+      0.635
+    ],
+    [
+      20717,
+      4,
+      0.748
+    ],
+    [
+      20717,
+      5,
+      0.635
+    ]
+  ],
+  "actual_new_ecological_clump_centres": 760,
+  "actual_new_exact_footprint_wind_envelope_sha256": "069ea4b250c2a5e439140de0f209d6bd57cd833c99944fccd054086cbb18fbca",
+  "actual_new_full_contact_ends_sha256": "3313296db1bbb0318bc3b7a619d89b8d60d75e5d1a288187fa3a7e14e8e86fc2",
+  "actual_new_same_annulus_adult_source_blade_area_proxy_m2": 1.581450537285564,
+  "actual_new_source_native_mesh_witness": {
+    "face_sizes_sha256": "1b9e624fa3ac119daf3fae64eacdd1d831daf93c6eb140852f0f92ef3e8f1e8f",
+    "faces": 80280,
+    "faces_flat_sha256": "ed941acce3a78deaf462fe991259856d87e541f949c52e071b21e47bfe755bba",
+    "fade_sha256": "01f875a67194e3f94d4ab6c8ea72618d6dad29b2c0733aa34dcad49da1bba547",
+    "near_sha256": "d05f54e31732fe4bc55be1b39cae35dcdaa1194c74e68eb231391c3062ff9b4c",
+    "origin_sha256": "80c2cc9d38d422075165f5e97065a2a37797d954c9ac84c8dbb38bcce5225d83",
+    "roles_sha256": "b06024ef9b9a59ad633dd24fe3061b6c5c28e68a202de90b9a44e6d84b84caa0",
+    "smooth_sha256": "307693db342c9dbcdf2b45d88a92555472e20e38050e01418acbeec4905b60fb",
+    "vertices": 124880,
+    "vertices_sha256": "6d4f76e09ad0c5e177ed603dcb5c000c68515e8a842e0abc726e141b9b0f0c4a"
+  },
+  "actual_new_source_patch_centres_sha256": "1d3f5dbd930325d5344581bebc3c38695353b0e17b0bdcda92c709bf683792aa",
+  "actual_new_source_rows_sha256": "df57d26f4277a37d7f1168fb2022e4c3631b3edeef902cc4e04bb291b7a8a9a1",
+  "actual_new_true_folded_blade_rows": 4460,
+  "actual_old_same_annulus_adult_source_blade_area_proxy_m2": 1.4248754283015554,
+  "actual_old_same_annulus_adult_visible_source_rows": 5914,
+  "schema": "anuxeve.rare-tree.actual-R6-original-ground-meadow-folded-blade-source.v1",
+  "scope": "Actual verified current R6 original root source keys and retained original grass exactly replayed. Genuine new folded curved living turf from fixed irregular ecological clumps outside root collar. Exact native piecewise planar XY oriented soil cell lower bounds for entire physical triangle footprint and original full wind envelope. Conservative physical root contact 39 dates. No original ground/grass/donor/clock changed, no Blender or optical acceptance.",
+  "species": "sweetgum"
+}

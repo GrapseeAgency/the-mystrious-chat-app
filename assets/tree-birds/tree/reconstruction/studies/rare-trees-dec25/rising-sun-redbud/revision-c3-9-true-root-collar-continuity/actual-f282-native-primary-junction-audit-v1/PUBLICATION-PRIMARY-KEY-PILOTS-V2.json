@@ -1,0 +1,118 @@
+{
+  "bytes": 1578527,
+  "fileCount": 27,
+  "files": {
+    "ACTUAL-PRIMARY-AERIAL-ALL-KEY-FULL-TRIAL-V1.json": {
+      "bytes": 298454,
+      "sha256": "d3827554acd82170b6f7ee6ba0deae9a49e459d5146c3243f451c1a407adc905"
+    },
+    "ACTUAL-PRIMARY-APERTURE-COMBINED-ALL-KEY-TRIAL-V1.json": {
+      "bytes": 367115,
+      "sha256": "3cdb9435db8d2487db59b0093e77a0dff6f87dfa8da56d04a5603268cffe10ab"
+    },
+    "ACTUAL-PRIMARY-APERTURE-FOLLOWING-SURFACE-PILOT.json": {
+      "bytes": 97401,
+      "sha256": "c93e400af2ea5191628637a43531dc965d849279ad64e8edbdd6c9473823e4ff"
+    },
+    "ACTUAL-PRIMARY-ARM00-APERTURE-BLEND-AGE-PILOT.json": {
+      "bytes": 15446,
+      "sha256": "66e9f775ae84e80bf4f79f37163732b3b1322056c4016a6b023c9eedef4f978a"
+    },
+    "ACTUAL-PRIMARY-DORMANT-COUPLED-ALL-KEY-TRIAL-V1.json": {
+      "bytes": 391068,
+      "sha256": "67574e34b340f27cc08f1144a6b10da204700210346c760d1b90ac15335606fa"
+    },
+    "ACTUAL-ROOT03-EXPOSED-CREST-ALL-KEY-TRIAL.json": {
+      "bytes": 129859,
+      "sha256": "166efc7a34c013bcb37b2028de209a0b380dd7f6c7b740d0b778814c5c7268b6"
+    },
+    "ACTUAL-ROOT03-EXPOSED-CREST-GATED-ALL-LIFE-SOURCE-V2.json": {
+      "bytes": 55165,
+      "sha256": "9fb230f6ec8bb163cbeeed11f343ddc2ecf57c7c8f9930177c283b6de426b939"
+    },
+    "ACTUAL-ROOT03-EXPOSED-CREST-MATURE-PILOT.json": {
+      "bytes": 33071,
+      "sha256": "22abdb4e0ee21ba5c15f940c1ebc1a5ffea52ba54fc7196e1504e64b6dea2a7f"
+    },
+    "ACTUAL-TINY-PRIMARY-ARM00-PHYSICAL-CLEARANCE-PILOT.json": {
+      "bytes": 19049,
+      "sha256": "dd7c615d4efc9f164aad7c031bdb7c098176c2591604c4b9dc9a929ced8790cd"
+    },
+    "ACTUAL-TINY-PRIMARY-BRANCH-DEPARTURE-PILOT-V2.json": {
+      "bytes": 103081,
+      "sha256": "49f2d8806f4549a14f6b106795808a372273a9fd3fd07642820c56e09bf2b548"
+    },
+    "primary_aperture_surface_candidate.py": {
+      "bytes": 2437,
+      "sha256": "787f3eafa0e7266fc9df0b79f4306743fdbb9fa3e9afa35d9c59754293529ca3"
+    },
+    "primary_coupled_candidate_v1.py": {
+      "bytes": 4909,
+      "sha256": "e44b9dc032386b9fb04faeb1481a9c01705c1a5f4754d5a409176d3b7ad65b02"
+    },
+    "primary_tiny_emergence_candidate.py": {
+      "bytes": 4894,
+      "sha256": "069ac885bb89ee5ebce172fe91c3dac8d689a89063a7466473b29856f7a23e3e"
+    },
+    "primary_tiny_emergence_candidate_v2.py": {
+      "bytes": 5287,
+      "sha256": "d48de07c087189864954c26786356da01a8901647ae248d0435b92d8a467f517"
+    },
+    "root_plate_crest_candidate.py": {
+      "bytes": 3298,
+      "sha256": "61388bab54b061d675d8b20c5509a2f11cf09a37f4236f30ad48200c5e449039"
+    },
+    "root_plate_crest_candidate_v2.py": {
+      "bytes": 3658,
+      "sha256": "02b0d49650fe348b9b8f6b6d6244bb7f47ce290cc46ba87034b47e9c8c95cecc"
+    },
+    "run_primary_all_key_trial_v1.py": {
+      "bytes": 3724,
+      "sha256": "a1661785d56e9448fd355492d208e288c8468dc9f49c2d2ea9f39e7500d77cc4"
+    },
+    "run_primary_aperture_all_keys_v1.py": {
+      "bytes": 4583,
+      "sha256": "71f0971be5e3e4953c0259d74d44e35434d464219211ecc201a7e7e6e748c400"
+    },
+    "run_primary_aperture_surface_pilot.py": {
+      "bytes": 3553,
+      "sha256": "db1e1c3e7a09e7a1e9b4a55dd9605850d02ced9ce15edae74cbfed3e40d7a981"
+    },
+    "run_primary_arm00_aperture_blend_pilot.py": {
+      "bytes": 3871,
+      "sha256": "00c3e9142944c3c16f46c3e6def6f4ead0a98b440063c0c7a35c13baf8722b1d"
+    },
+    "run_primary_coupled_all_keys_v1.py": {
+      "bytes": 4668,
+      "sha256": "42039b11baeaaf5148c77e1dd399b7e2e5e8c6bfe78e2598d244a560526d9946"
+    },
+    "run_primary_tiny_arm00_clearance.py": {
+      "bytes": 3379,
+      "sha256": "a123bb7d9721c9917d3213846aa5b8d95d7351eb17834616eb1d37682a8a3484"
+    },
+    "run_primary_tiny_emergence_pilot.py": {
+      "bytes": 3407,
+      "sha256": "52dfe0915393972168e9ac56c67c682a18a8e62553ca1ccfcc7ccf3e845a9524"
+    },
+    "run_primary_tiny_emergence_pilot_v2.py": {
+      "bytes": 3415,
+      "sha256": "44ef9e6b0d36757f51805a135d4d50ee78da59d9cca335e45bf48f304861ef36"
+    },
+    "run_root03_crest_all_keys.py": {
+      "bytes": 3745,
+      "sha256": "95ac1b2476462131a1ed9561152094e73edbfabc65e70a7c4f1b3293ca0c27e5"
+    },
+    "run_root03_crest_gated_v2.py": {
+      "bytes": 7215,
+      "sha256": "0c36479c6b3f212e7f8480c366b00990a994b3efde8f29907f9910f238381c64"
+    },
+    "run_root03_crest_pilot.py": {
+      "bytes": 2775,
+      "sha256": "3c450da88c820d21cd1a4922261f9229ca5642714b37e854e61bf34df6431b8a"
+    }
+  },
+  "kind": "Additive actual primary source key and tiny emergence geometry diagnosis and proof; no primary source author yet",
+  "nativeStarted": false,
+  "preserveAllPriorFiles": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-f282-native-primary-junction-audit-v1/"
+}

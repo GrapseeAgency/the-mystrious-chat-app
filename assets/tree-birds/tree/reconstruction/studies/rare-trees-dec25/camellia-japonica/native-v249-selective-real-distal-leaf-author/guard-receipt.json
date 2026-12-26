@@ -1,0 +1,49 @@
+{
+  "species": "camellia-japonica",
+  "mode": "author",
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 122.113,
+    "peak_rss_kib": 1388120,
+    "min_host_kib": 7446548,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "prior_full_accepted_native_source_sha256": "41e311496bd821c4c3242a96f7fdef67cf10d58d40f708b47c80360544dc0128",
+  "prior_full_native_stock_sha256": "0a5f8b8918eb4de4fc619838e05c45f25d545ceefc44eeac672ca395150f7981",
+  "prior_full_native_stock_guard_sha256": "33d597af897cfe49f77c5facc2f13f48fb17db5dd96e50df6b2c9cf08b49747f",
+  "actual_original_native_whole_scene_inventory_unchanged": true,
+  "actual_new_true_branch_leaf_count": 3,
+  "actual_new_distal_support_sample_count": 546,
+  "source_pins": {
+    "derive_v249_three_distal_leaves.py": "3f071ff0878ead759a8895bde46fbe9182c22a2808176b1c3dcb8c489b5e7b25",
+    "native_distal_leaf_actors_v249.py": "8c05c2f6f18c4548aec28c01d7cfed479c5d7f3cccd4872dbf7b7f2770dfae06",
+    "v249_actual_prior_camellia.py": "183d459c3187412618ab9d15dd3f5aa02e7ebfddaf54ccbe1c93632859eb8acf",
+    "../floral-v249-targeted-young-distal-leaf-source/targeted_distal_live_nodes.py": "dc33d1fad072861f9ff3480f65f5586e9a079da85b8bb8a2ede025b3f8148001",
+    "../floral-v249-targeted-young-distal-leaf-source/targeted-distal-f180-source-node-candidate.json": "1a9ad190f47bca46af7e5caafdc1202ff696c64c625802e3d9a5ac944a134c82",
+    "../floral-v249-targeted-young-distal-leaf-source/actual-cam-v24731-stored-body-distal-candidate-physics.json": "714ec2301ffd85c96156db216298907bf1530e5eda196130ccc3c66db6355694",
+    "../floral-v249-targeted-young-distal-leaf-source/v249-targeted-distal-readable-source-closure.json": "ec2aa4bc0b3102ee9832bae77d1ab5a9373bc676eeb9ddb98b3067b7f069314c"
+  },
+  "output_files": {
+    "Camellia-Japonica-Winter-Rose-v2.4.9-Selective-True-Distal-Leaves.blend": {
+      "bytes": 39206794,
+      "sha256": "76bd6833d55aefa8e8174300a76cce7a5263fad167f7145b8884fa3c65916150"
+    },
+    "native-source-receipt.json": {
+      "bytes": 3178,
+      "sha256": "86f7dfa1a61a330166be7f5ee72b91cda545f861cf8fddacd99915e36966c190"
+    }
+  },
+  "local_only": true,
+  "remote_readback_verified": false,
+  "author_only_not_independent_stock_or_optical": true
+}

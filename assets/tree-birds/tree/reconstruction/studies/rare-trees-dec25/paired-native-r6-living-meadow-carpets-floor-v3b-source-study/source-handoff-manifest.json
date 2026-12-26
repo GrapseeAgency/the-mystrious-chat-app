@@ -1,0 +1,50 @@
+{
+  "files": {
+    "actual_r6_native_groundcover_true_floor_contact_v3.py": {
+      "bytes": 7549,
+      "sha256": "4f8e46e10d8d3992754db243846e22ad0f95462ebab70b92ede4ffcb91a22904"
+    },
+    "ginkgo-Actual-R6-Living-Meadow-Folded-Blades-True-Floor-Contact-v3-Proof.json": {
+      "bytes": 11972,
+      "sha256": "b7768941e0ce58c66263573a02c37c09d2345976e49693ff3232d66bf740db0b"
+    },
+    "ginkgo-Actual-R6-New-Meadow-True-Floor-v3-Native-Stock-224-Proof.json": {
+      "bytes": 1211,
+      "sha256": "51ad6f2c724943efc673885ebaa69ffd7847e766d34efe07baef4f708bef4070"
+    },
+    "r6_meadow_stock_true_floor_v3_replay.py": {
+      "bytes": 3350,
+      "sha256": "4b0af27aa4dedd5839ffb09789d28e1de20b0237982d1286472ebfce7d0c5f67"
+    },
+    "r6_meadow_true_floor_v3b_native_author_reopen.py": {
+      "bytes": 11083,
+      "sha256": "651d2fb051b0030860d0b35555e3f082a79b714927b086868631c9d43e51f7fb"
+    },
+    "r6_meadow_true_floor_v3b_native_guard.py": {
+      "bytes": 10407,
+      "sha256": "76eb69719232bd9cc3509557da02c0b24b5e083aa4346c80142737294efdb427"
+    },
+    "real_near_meadow_clumped_grass.py": {
+      "bytes": 5272,
+      "sha256": "2420fc2fa9cc2f3c1d5c4dd224943e7cb31f87bc3eb73a72ed2c04a421938da2"
+    },
+    "root-run-r6-established-meadow-true-floor-v3b-author-local.sh": {
+      "bytes": 807,
+      "sha256": "c826383bcabf2053d93da6d66b11077dcdaa83a612db6afad9ad3120143f53a9"
+    },
+    "source-manifest.json": {
+      "bytes": 28685,
+      "sha256": "4b854f75ebe321af372ce9f8c4487abda26f2915c703dca49a4d351b51d05005"
+    },
+    "sweetgum-Actual-R6-Living-Meadow-Folded-Blades-True-Floor-Contact-v3-Proof.json": {
+      "bytes": 13788,
+      "sha256": "35fdad267bdcc85eb32d0bdf62baef57e042ea48e5a1603ad36fceca85c1fbc4"
+    },
+    "sweetgum-Actual-R6-New-Meadow-True-Floor-v3-Native-Stock-224-Proof.json": {
+      "bytes": 1213,
+      "sha256": "5538a75835412f0f4c3dff51e5a6f79c92a6368506a6a7bc30717775ade05b19"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r6-established-meadow-true-floor-v3b-readable-handoff.v1",
+  "scope": "Correct same exact V3 original artistic source and actual true floor. Reopen verifier matches all six actual original root-contact motion dates; old V3 preserved. No native author/render by worker."
+}

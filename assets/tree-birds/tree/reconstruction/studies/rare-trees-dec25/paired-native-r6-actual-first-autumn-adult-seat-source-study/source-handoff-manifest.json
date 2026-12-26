@@ -1,0 +1,42 @@
+{
+  "files": {
+    "actual_first_autumn_mature_cohort_source_census.py": {
+      "bytes": 5699,
+      "sha256": "8c5f4189b8f05f4d3e7567b2ed752456a6f792ddcb1a0382c62557351ba83668"
+    },
+    "first_autumn_actual_native_release_fields.py": {
+      "bytes": 5801,
+      "sha256": "f4cdde4a31e66cafe9d55b8e0f6458d14d87dffa244c159757d63f5812234edf"
+    },
+    "first_autumn_native_mature_identity_author_reopen.py": {
+      "bytes": 18079,
+      "sha256": "4a41ba4ba02360e92a160dd0b4afe5e490d55ef7ab3935612e991af42ed474be"
+    },
+    "first_autumn_native_mature_identity_guard.py": {
+      "bytes": 11915,
+      "sha256": "4aae7122ab046ddac8f9130ec02f2a7a4274daea09a3bb15339dfe2b26ad625d"
+    },
+    "first_autumn_native_mature_identity_operation.py": {
+      "bytes": 15385,
+      "sha256": "7dadc21395313e16ec1bcd64ecaa7c1e5df05505367e9dc32cd1b66f97ad0903"
+    },
+    "ginkgo-Actual-R6-First-Autumn-Mature-Cohort-Source-Census.json": {
+      "bytes": 7343,
+      "sha256": "a514bcdf27f2ac32167b3599a588f2d2add6a907ad9a6c789808bf75068fe757"
+    },
+    "root-run-r6-actual-first-autumn-author-local.sh": {
+      "bytes": 798,
+      "sha256": "0f5f918cfeddd01ee3dc674b0fd4792f16e4c66ce4dc165739db01f77d46061f"
+    },
+    "source-manifest.json": {
+      "bytes": 30721,
+      "sha256": "5b3ba6330c2f3d1adeed67a0af426b0647fb8776176ce6f3a3cb71f69592c030"
+    },
+    "sweetgum-Actual-R6-First-Autumn-Mature-Cohort-Source-Census.json": {
+      "bytes": 7345,
+      "sha256": "8975ecf309f6b46794932536ee7dfc9f800f93ea39e737dc9b0f9053c04e8116"
+    }
+  },
+  "schema": "anuxeve.rare-tree.r6-actual-first-autumn-readable-handoff.v1",
+  "scope": "Actual old mature first-autumn source audit and source-only corrected native author/reopen under same exact R6 native predecessor. True FCurve release eligibility/first-year landing and unique winter carry, old full mature native source unchanged. No native launch, final optics or production acceptance."
+}

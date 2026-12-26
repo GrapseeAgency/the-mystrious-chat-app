@@ -1,0 +1,1062 @@
+{
+  "actualCurrentNativeSourceSHA256": "4e6c928fae3ebedbfd0aca5444241862cd1de6ddb3037966ad0611a649ee7e73",
+  "actualExactOldStoredTerrainPositionSHA256": "543f0799fe2ef141b49f39a1a0871ebe2848c7b387d5f40b8c224189a7d9849b",
+  "actualRootSourceMatureWoodPoseSHA256": "617c920b498cda1f804e010a9a386dac118db75caaf58dab3bc7f2b157511913",
+  "actualTrials": [
+    {
+      "actualNewContacts": 0,
+      "actualNewSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 136.76553998519353,
+          "mean": 15.997826985865542,
+          "median": 8.207067703985611,
+          "n": 610,
+          "over120": 4,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.1274248802192816e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 86.40138100579178,
+          "mean": 29.901687875442196,
+          "median": 20.846704263598216,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 102.89215982068839,
+          "mean": 45.238839666877034,
+          "median": 49.7817789803643,
+          "n": 22,
+          "over120": 0,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewUninheritedContacts": 0,
+      "actualOldContacts": 0,
+      "actualOldSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 141.25945743177965,
+          "mean": 16.314659193551122,
+          "median": 8.676702653779502,
+          "n": 610,
+          "over120": 5,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.1308363266202256e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 88.77103272005739,
+          "mean": 31.41420881673818,
+          "median": 18.129204478750783,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 121.33687923881692,
+          "mean": 45.568959111355774,
+          "median": 50.73055359921099,
+          "n": 22,
+          "over120": 1,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "details": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.09888734639462485,
+          0.0967069894606547,
+          0.09390337073016009,
+          0.09045127871638578,
+          0.08315779882145924,
+          0.07862254882453408,
+          0.07386626988392801,
+          0.06918927569759065,
+          0.06509274052816244
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.10420238106444875,
+          0.10162001110057318,
+          0.09831656409775795,
+          0.09475122751633547,
+          0.09087627665667883,
+          0.08632239745892445,
+          0.0811627936696391,
+          0.07574944702547336,
+          0.07074071444084404
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.18,
+        "actualNewRootFlatGradeScaleAtBase": 0.95,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08381165396235299,
+          0.08206758401107173,
+          0.08028169801146182,
+          0.07851434664259985,
+          0.07369352355783329,
+          0.07151484402907879,
+          0.06921527181782709,
+          0.06680057311840343,
+          0.0644045582848746
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045471317998315504,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08833731152298192,
+          0.08626097524388832,
+          0.08408550965239912,
+          0.08227662615933228,
+          0.08053817605924501,
+          0.07852085296094193,
+          0.07605317912219316,
+          0.0731344363770629,
+          0.06999283159754102
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06899613707339029,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "parameters": [
+        0.18,
+        0.05
+      ]
+    },
+    {
+      "actualNewContacts": 0,
+      "actualNewSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 136.84584793623702,
+          "mean": 15.906718940640122,
+          "median": 8.08890188985195,
+          "n": 610,
+          "over120": 4,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.1274248802192816e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 80.90272738769193,
+          "mean": 28.29802796449157,
+          "median": 20.846704263598216,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 85.6594159558374,
+          "mean": 43.14726113260535,
+          "median": 45.10503611780618,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewUninheritedContacts": 0,
+      "actualOldContacts": 0,
+      "actualOldSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 141.25945743177965,
+          "mean": 16.314659193551122,
+          "median": 8.676702653779502,
+          "n": 610,
+          "over120": 5,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.1308363266202256e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 88.77103272005739,
+          "mean": 31.41420881673818,
+          "median": 18.129204478750783,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 121.33687923881692,
+          "mean": 45.568959111355774,
+          "median": 50.73055359921099,
+          "n": 22,
+          "over120": 1,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "details": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.09888734639462485,
+          0.0967069894606547,
+          0.09390337073016009,
+          0.09045127871638578,
+          0.08315779882145924,
+          0.07862254882453408,
+          0.07386626988392801,
+          0.06918927569759065,
+          0.06509274052816244
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.10420238106444875,
+          0.10162001110057318,
+          0.09831656409775795,
+          0.09475122751633547,
+          0.09087627665667883,
+          0.08632239745892445,
+          0.0811627936696391,
+          0.07574944702547336,
+          0.07074071444084404
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.18,
+        "actualNewRootFlatGradeScaleAtBase": 0.85,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08381165396235299,
+          0.08206758401107173,
+          0.08028169801146182,
+          0.07851434664259985,
+          0.07369352355783329,
+          0.07151484402907879,
+          0.06921527181782709,
+          0.06680057311840343,
+          0.0644045582848746
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045471317998315504,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08833731152298192,
+          0.08626097524388832,
+          0.08408550965239912,
+          0.08227662615933228,
+          0.08053817605924501,
+          0.07852085296094193,
+          0.07605317912219316,
+          0.0731344363770629,
+          0.06999283159754102
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06899613707339029,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "parameters": [
+        0.18,
+        0.15
+      ]
+    },
+    {
+      "actualNewContacts": 0,
+      "actualNewSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 136.9184344699689,
+          "mean": 15.8462870851434,
+          "median": 7.683911031000299,
+          "n": 610,
+          "over120": 5,
+          "over90": 9
+        },
+        "minimumRealLocalFaceAreaM2": 1.1274248802192816e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 75.3106000082289,
+          "mean": 26.754141619084397,
+          "median": 20.846704263598216,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 86.2065801722738,
+          "mean": 41.30228531949063,
+          "median": 43.10710629370066,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewUninheritedContacts": 0,
+      "actualOldContacts": 0,
+      "actualOldSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 141.25945743177965,
+          "mean": 16.314659193551122,
+          "median": 8.676702653779502,
+          "n": 610,
+          "over120": 5,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.1308363266202256e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 88.77103272005739,
+          "mean": 31.41420881673818,
+          "median": 18.129204478750783,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 121.33687923881692,
+          "mean": 45.568959111355774,
+          "median": 50.73055359921099,
+          "n": 22,
+          "over120": 1,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "details": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.09888734639462485,
+          0.0967069894606547,
+          0.09390337073016009,
+          0.09045127871638578,
+          0.08315779882145924,
+          0.07862254882453408,
+          0.07386626988392801,
+          0.06918927569759065,
+          0.06509274052816244
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.10420238106444875,
+          0.10162001110057318,
+          0.09831656409775795,
+          0.09475122751633547,
+          0.09087627665667883,
+          0.08632239745892445,
+          0.0811627936696391,
+          0.07574944702547336,
+          0.07074071444084404
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.18,
+        "actualNewRootFlatGradeScaleAtBase": 0.76,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08381165396235299,
+          0.08206758401107173,
+          0.08028169801146182,
+          0.07851434664259985,
+          0.07369352355783329,
+          0.07151484402907879,
+          0.06921527181782709,
+          0.06680057311840343,
+          0.0644045582848746
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045471317998315504,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08833731152298192,
+          0.08626097524388832,
+          0.08408550965239912,
+          0.08227662615933228,
+          0.08053817605924501,
+          0.07852085296094193,
+          0.07605317912219316,
+          0.0731344363770629,
+          0.06999283159754102
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06899613707339029,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "parameters": [
+        0.18,
+        0.24
+      ]
+    },
+    {
+      "actualNewContacts": 0,
+      "actualNewSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 134.43691708716366,
+          "mean": 16.076051488733164,
+          "median": 8.319517068373642,
+          "n": 610,
+          "over120": 1,
+          "over90": 7
+        },
+        "minimumRealLocalFaceAreaM2": 1.2006578349042953e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 86.52083189522622,
+          "mean": 35.687502803324925,
+          "median": 28.747040439096253,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 95.30294299463559,
+          "mean": 46.52576870900088,
+          "median": 50.722833581255856,
+          "n": 22,
+          "over120": 0,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewUninheritedContacts": 0,
+      "actualOldContacts": 0,
+      "actualOldSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 141.25945743177965,
+          "mean": 16.314659193551122,
+          "median": 8.676702653779502,
+          "n": 610,
+          "over120": 5,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.1308363266202256e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 88.77103272005739,
+          "mean": 31.41420881673818,
+          "median": 18.129204478750783,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 121.33687923881692,
+          "mean": 45.568959111355774,
+          "median": 50.73055359921099,
+          "n": 22,
+          "over120": 1,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "details": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.11312550035843719,
+          0.11053309460748306,
+          0.10676828385337514,
+          0.10172504789718355,
+          0.09209628101488375,
+          0.085335381131353,
+          0.07825887916857882,
+          0.0714452725779341,
+          0.06574269042460094
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.11918605785361186,
+          0.11612576718744226,
+          0.11175700440726352,
+          0.10653279546461625,
+          0.10064003833203297,
+          0.09369052281813013,
+          0.08598854074222693,
+          0.07821917930452768,
+          0.07144704823729692
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.35,
+        "actualNewRootFlatGradeScaleAtBase": 0.95,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08381165396235299,
+          0.08206758401107173,
+          0.08028169801146182,
+          0.07851434664259985,
+          0.07369352355783329,
+          0.07151484402907879,
+          0.06921527181782709,
+          0.06680057311840343,
+          0.0644045582848746
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045471317998315504,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08833731152298192,
+          0.08626097524388832,
+          0.08408550965239912,
+          0.08227662615933228,
+          0.08053817605924501,
+          0.07852085296094193,
+          0.07605317912219316,
+          0.0731344363770629,
+          0.06999283159754102
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06899613707339029,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "parameters": [
+        0.35,
+        0.05
+      ]
+    },
+    {
+      "actualNewContacts": 0,
+      "actualNewSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 134.51871798814093,
+          "mean": 15.998134724812681,
+          "median": 8.117496997977202,
+          "n": 610,
+          "over120": 1,
+          "over90": 7
+        },
+        "minimumRealLocalFaceAreaM2": 1.2006578349042953e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 81.01351392034836,
+          "mean": 33.94828271166394,
+          "median": 28.747040439096253,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 84.85544926838965,
+          "mean": 44.527586750593144,
+          "median": 46.34322626465097,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewUninheritedContacts": 0,
+      "actualOldContacts": 0,
+      "actualOldSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 141.25945743177965,
+          "mean": 16.314659193551122,
+          "median": 8.676702653779502,
+          "n": 610,
+          "over120": 5,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.1308363266202256e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 88.77103272005739,
+          "mean": 31.41420881673818,
+          "median": 18.129204478750783,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 121.33687923881692,
+          "mean": 45.568959111355774,
+          "median": 50.73055359921099,
+          "n": 22,
+          "over120": 1,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "details": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.11312550035843719,
+          0.11053309460748306,
+          0.10676828385337514,
+          0.10172504789718355,
+          0.09209628101488375,
+          0.085335381131353,
+          0.07825887916857882,
+          0.0714452725779341,
+          0.06574269042460094
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.11918605785361186,
+          0.11612576718744226,
+          0.11175700440726352,
+          0.10653279546461625,
+          0.10064003833203297,
+          0.09369052281813013,
+          0.08598854074222693,
+          0.07821917930452768,
+          0.07144704823729692
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.35,
+        "actualNewRootFlatGradeScaleAtBase": 0.85,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08381165396235299,
+          0.08206758401107173,
+          0.08028169801146182,
+          0.07851434664259985,
+          0.07369352355783329,
+          0.07151484402907879,
+          0.06921527181782709,
+          0.06680057311840343,
+          0.0644045582848746
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045471317998315504,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08833731152298192,
+          0.08626097524388832,
+          0.08408550965239912,
+          0.08227662615933228,
+          0.08053817605924501,
+          0.07852085296094193,
+          0.07605317912219316,
+          0.0731344363770629,
+          0.06999283159754102
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06899613707339029,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "parameters": [
+        0.35,
+        0.15
+      ]
+    },
+    {
+      "actualNewContacts": 0,
+      "actualNewSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 134.59265728191346,
+          "mean": 15.94759012807793,
+          "median": 7.954261658017682,
+          "n": 610,
+          "over120": 1,
+          "over90": 9
+        },
+        "minimumRealLocalFaceAreaM2": 1.2006578349042953e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 75.41401753441778,
+          "mean": 32.24901512335784,
+          "median": 28.747040439096253,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 86.37889048431967,
+          "mean": 42.82215311066304,
+          "median": 43.52962012890235,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewUninheritedContacts": 0,
+      "actualOldContacts": 0,
+      "actualOldSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 141.25945743177965,
+          "mean": 16.314659193551122,
+          "median": 8.676702653779502,
+          "n": 610,
+          "over120": 5,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.1308363266202256e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 88.77103272005739,
+          "mean": 31.41420881673818,
+          "median": 18.129204478750783,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 121.33687923881692,
+          "mean": 45.568959111355774,
+          "median": 50.73055359921099,
+          "n": 22,
+          "over120": 1,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "details": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.11312550035843719,
+          0.11053309460748306,
+          0.10676828385337514,
+          0.10172504789718355,
+          0.09209628101488375,
+          0.085335381131353,
+          0.07825887916857882,
+          0.0714452725779341,
+          0.06574269042460094
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.11918605785361186,
+          0.11612576718744226,
+          0.11175700440726352,
+          0.10653279546461625,
+          0.10064003833203297,
+          0.09369052281813013,
+          0.08598854074222693,
+          0.07821917930452768,
+          0.07144704823729692
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.35,
+        "actualNewRootFlatGradeScaleAtBase": 0.76,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08381165396235299,
+          0.08206758401107173,
+          0.08028169801146182,
+          0.07851434664259985,
+          0.07369352355783329,
+          0.07151484402907879,
+          0.06921527181782709,
+          0.06680057311840343,
+          0.0644045582848746
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045471317998315504,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08833731152298192,
+          0.08626097524388832,
+          0.08408550965239912,
+          0.08227662615933228,
+          0.08053817605924501,
+          0.07852085296094193,
+          0.07605317912219316,
+          0.0731344363770629,
+          0.06999283159754102
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06899613707339029,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "parameters": [
+        0.35,
+        0.24
+      ]
+    },
+    {
+      "actualNewContacts": 0,
+      "actualNewSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 132.15441872384756,
+          "mean": 16.179980855935757,
+          "median": 8.17670949610832,
+          "n": 610,
+          "over120": 1,
+          "over90": 7
+        },
+        "minimumRealLocalFaceAreaM2": 1.2691482883201958e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 86.61002179257522,
+          "mean": 40.485077697076946,
+          "median": 32.73016898099095,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 90.73562077667424,
+          "mean": 47.91982064777431,
+          "median": 50.876691878885886,
+          "n": 22,
+          "over120": 0,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewUninheritedContacts": 0,
+      "actualOldContacts": 0,
+      "actualOldSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 141.25945743177965,
+          "mean": 16.314659193551122,
+          "median": 8.676702653779502,
+          "n": 610,
+          "over120": 5,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.1308363266202256e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 88.77103272005739,
+          "mean": 31.41420881673818,
+          "median": 18.129204478750783,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 121.33687923881692,
+          "mean": 45.568959111355774,
+          "median": 50.73055359921099,
+          "n": 22,
+          "over120": 1,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "details": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.12460044869254255,
+          0.12167596064369801,
+          0.1171364968806291,
+          0.11081091107924217,
+          0.09930006751807474,
+          0.09074545072970387,
+          0.08179901258203885,
+          0.07326344702032597,
+          0.06626650422099233
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.1312618450271159,
+          0.12781638396732908,
+          0.12258905177317841,
+          0.11602790865449186,
+          0.10850894191714408,
+          0.09962871241988512,
+          0.08987775267743617,
+          0.08020960941037218,
+          0.0720163034821502
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.4870080153477703,
+        "actualNewRootFlatGradeScaleAtBase": 0.95,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08381165396235299,
+          0.08206758401107173,
+          0.08028169801146182,
+          0.07851434664259985,
+          0.07369352355783329,
+          0.07151484402907879,
+          0.06921527181782709,
+          0.06680057311840343,
+          0.0644045582848746
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045471317998315504,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08833731152298192,
+          0.08626097524388832,
+          0.08408550965239912,
+          0.08227662615933228,
+          0.08053817605924501,
+          0.07852085296094193,
+          0.07605317912219316,
+          0.0731344363770629,
+          0.06999283159754102
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06899613707339029,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "parameters": [
+        0.5,
+        0.05
+      ]
+    },
+    {
+      "actualNewContacts": 0,
+      "actualNewSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 132.23740853723757,
+          "mean": 16.114350760483987,
+          "median": 8.033367956061708,
+          "n": 610,
+          "over120": 1,
+          "over90": 6
+        },
+        "minimumRealLocalFaceAreaM2": 1.2691482883201958e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 81.09607092157192,
+          "mean": 38.66399841064763,
+          "median": 32.73016898099095,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 85.20038333844698,
+          "mean": 45.98521126123182,
+          "median": 46.640931954806305,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewUninheritedContacts": 0,
+      "actualOldContacts": 0,
+      "actualOldSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 141.25945743177965,
+          "mean": 16.314659193551122,
+          "median": 8.676702653779502,
+          "n": 610,
+          "over120": 5,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.1308363266202256e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 88.77103272005739,
+          "mean": 31.41420881673818,
+          "median": 18.129204478750783,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 121.33687923881692,
+          "mean": 45.568959111355774,
+          "median": 50.73055359921099,
+          "n": 22,
+          "over120": 1,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "details": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.12460044869254255,
+          0.12167596064369801,
+          0.1171364968806291,
+          0.11081091107924217,
+          0.09930006751807474,
+          0.09074545072970387,
+          0.08179901258203885,
+          0.07326344702032597,
+          0.06626650422099233
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.1312618450271159,
+          0.12781638396732908,
+          0.12258905177317841,
+          0.11602790865449186,
+          0.10850894191714408,
+          0.09962871241988512,
+          0.08987775267743617,
+          0.08020960941037218,
+          0.0720163034821502
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.4870080153477703,
+        "actualNewRootFlatGradeScaleAtBase": 0.85,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08381165396235299,
+          0.08206758401107173,
+          0.08028169801146182,
+          0.07851434664259985,
+          0.07369352355783329,
+          0.07151484402907879,
+          0.06921527181782709,
+          0.06680057311840343,
+          0.0644045582848746
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045471317998315504,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08833731152298192,
+          0.08626097524388832,
+          0.08408550965239912,
+          0.08227662615933228,
+          0.08053817605924501,
+          0.07852085296094193,
+          0.07605317912219316,
+          0.0731344363770629,
+          0.06999283159754102
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06899613707339029,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "parameters": [
+        0.5,
+        0.15
+      ]
+    },
+    {
+      "actualNewContacts": 0,
+      "actualNewSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 132.31242783228453,
+          "mean": 16.07047213991822,
+          "median": 8.064069304945434,
+          "n": 610,
+          "over120": 1,
+          "over90": 9
+        },
+        "minimumRealLocalFaceAreaM2": 1.2691482883201958e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 75.49070589900369,
+          "mean": 36.88476957354783,
+          "median": 32.73016898099095,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 86.50790798115517,
+          "mean": 44.35698387227316,
+          "median": 43.85825334541106,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualNewUninheritedContacts": 0,
+      "actualOldContacts": 0,
+      "actualOldSurfaceMeasures": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 141.25945743177965,
+          "mean": 16.314659193551122,
+          "median": 8.676702653779502,
+          "n": 610,
+          "over120": 5,
+          "over90": 8
+        },
+        "minimumRealLocalFaceAreaM2": 1.1308363266202256e-05,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 88.77103272005739,
+          "mean": 31.41420881673818,
+          "median": 18.129204478750783,
+          "n": 24,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 121.33687923881692,
+          "mean": 45.568959111355774,
+          "median": 50.73055359921099,
+          "n": 22,
+          "over120": 1,
+          "over90": 1
+        },
+        "zeroLocalFaces": 0
+      },
+      "details": {
+        "actualCandidateExposedRootVertexLateralWidthsM": [
+          0.12460044869254255,
+          0.12167596064369801,
+          0.1171364968806291,
+          0.11081091107924217,
+          0.09930006751807474,
+          0.09074545072970387,
+          0.08179901258203885,
+          0.07326344702032597,
+          0.06626650422099233
+        ],
+        "actualCandidateFullRootLateralWidthsM": [
+          0.1312618450271159,
+          0.12781638396732908,
+          0.12258905177317841,
+          0.11602790865449186,
+          0.10850894191714408,
+          0.09962871241988512,
+          0.08987775267743617,
+          0.08020960941037218,
+          0.0720163034821502
+        ],
+        "actualMatureRootLateralRatioAtFirstRing": 1.4870080153477703,
+        "actualNewRootFlatGradeScaleAtBase": 0.76,
+        "actualOriginalExposedRootVertexLateralWidthsM": [
+          0.08381165396235299,
+          0.08206758401107173,
+          0.08028169801146182,
+          0.07851434664259985,
+          0.07369352355783329,
+          0.07151484402907879,
+          0.06921527181782709,
+          0.06680057311840343,
+          0.0644045582848746
+        ],
+        "actualOriginalFirstPhysicalShaftHalfM": 0.045471317998315504,
+        "actualOriginalFullRootLateralWidthsM": [
+          0.08833731152298192,
+          0.08626097524388832,
+          0.08408550965239912,
+          0.08227662615933228,
+          0.08053817605924501,
+          0.07852085296094193,
+          0.07605317912219316,
+          0.0731344363770629,
+          0.06999283159754102
+        ],
+        "actualOriginalStemApertureLateralHalfM": 0.06899613707339029,
+        "actualOuterRingAndAllChildVerticesAreByteExact": true,
+        "actualProtectedOriginalBuriedChildRing": 9
+      },
+      "parameters": [
+        0.5,
+        0.24
+      ]
+    }
+  ],
+  "kind": "Actual original root03 mature source shape/real soil numerical pilot, no native or art claim",
+  "nativeStarted": false
+}

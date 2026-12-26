@@ -1,0 +1,30 @@
+{
+  "scope": "Actual old core native completed source marker rejected later by host serialization digest only. Exact same Blender bundled Python3.11 and host3.12 AST row differences independently measured, source/indices/all original assertions preserved. No original core rerun, no limits altered. Actual guard pass predicates recorded; exact numeric measurements were not retained and are not invented.",
+  "files": [
+    {
+      "path": "actual-bundled-python311-exact-stock-scope-coverage.json",
+      "bytes": 15280,
+      "sha256": "83da245da5f57fcb5bb380a33391d21ac86f326068ad1b3b1d61380c2eed8706"
+    },
+    {
+      "path": "exact_native_dialect_scope_binding.py",
+      "bytes": 3112,
+      "sha256": "eed376c53058b181836c93da33b512d37d75026c6643e0593af808bc565eafe9"
+    },
+    {
+      "path": "root_guard_remaining_scopes.py",
+      "bytes": 3899,
+      "sha256": "8f048efb144889b91c2978a97e9ab96a0fc2963f3ee582759123d24e13139c59"
+    },
+    {
+      "path": "postvalidate_existing_actual_core_only.py",
+      "bytes": 6768,
+      "sha256": "d473077f539d6531da7cbaaba6e63b78842aed08880be56bece2955dd581f704"
+    },
+    {
+      "path": "compose_actual_dual_dialect_scope_receipts.py",
+      "bytes": 8092,
+      "sha256": "6fa48736eeb9bd0fe15d558fb058ef1a14d6f099c628e8ff5e2d94e51bc07100"
+    }
+  ]
+}

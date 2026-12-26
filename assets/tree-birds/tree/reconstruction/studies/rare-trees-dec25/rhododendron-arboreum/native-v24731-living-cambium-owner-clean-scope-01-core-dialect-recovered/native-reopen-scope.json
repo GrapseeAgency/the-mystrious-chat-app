@@ -1,0 +1,276 @@
+{
+  "species": "rhododendron-arboreum",
+  "source_sha256": "8915716d147a68f3860437f54f823e1d7f5904ecb45470811eb5743293695f4d",
+  "scope": "01-core",
+  "partial_only": true,
+  "actual_original_exact_ast_scope_proof_sha256": "d2367aac9d6daefcb188dc780d3449eb3111243461a8e97f1b850f3c00bcf019",
+  "actual_original_scope_fields": {
+    "taxon": "Rhododendron arboreum Sm.",
+    "sha256": "8915716d147a68f3860437f54f823e1d7f5904ecb45470811eb5743293695f4d",
+    "axis_count": 3446,
+    "complete_stored_graph_proof": {
+      "axis_count": 3446,
+      "site_count": 4618,
+      "compact_json_bytes": 4715580,
+      "bounded_json_bytes": 4723650,
+      "bounded_lines": 8070,
+      "max_line_chars": 4080,
+      "canonical_graph_sha256": "5f05186da0e71a9ca8dcce1fd9c88d8900e0519cd5ad6c00075150a125bab396",
+      "decoded_compact_equals_bounded": true,
+      "compact_json_exact_after_removing_inserted_lf": true
+    },
+    "whole_connected_skin": {
+      "integrated_axes": 116,
+      "welded_child_junctions": 115,
+      "integrated_roots": 7,
+      "integrated_primary": 18,
+      "integrated_secondary": 90,
+      "leafy_twig_axes_remaining": 3330,
+      "fallback_overlapping_collars": 0,
+      "vertices": 34265,
+      "faces": 34748,
+      "manifold_edge_count": 69011,
+      "boundary_edges": 0,
+      "orientation_errors": 0,
+      "connected_components": 1,
+      "euler_characteristic": 2
+    },
+    "native_shape_state_evidence": {
+      "1": {
+        "max_native_shape_vertex_error_m": 3.941289052874536e-09,
+        "native_key_value": 0.0,
+        "active_non_basis_shapes": 0,
+        "vertex_count": 34265
+      },
+      "85": {
+        "max_native_shape_vertex_error_m": 6.038742093525018e-08,
+        "native_key_value": 1.0,
+        "active_non_basis_shapes": 1,
+        "vertex_count": 34265
+      },
+      "180": {
+        "max_native_shape_vertex_error_m": 2.4735191014847794e-07,
+        "native_key_value": 1.0,
+        "active_non_basis_shapes": 1,
+        "vertex_count": 34265
+      },
+      "365": {
+        "max_native_shape_vertex_error_m": 2.560914835406832e-07,
+        "native_key_value": 1.0,
+        "active_non_basis_shapes": 1,
+        "vertex_count": 34265
+      },
+      "720": {
+        "max_native_shape_vertex_error_m": 2.604903067066442e-07,
+        "native_key_value": 1.0,
+        "active_non_basis_shapes": 1,
+        "vertex_count": 34265
+      }
+    },
+    "native_evaluated_welded_skin": {
+      "vertices": 138024,
+      "faces": 138022,
+      "edges": 276044,
+      "boundary_edges": 0,
+      "connected_components": 1,
+      "lowest_visible_wood_z_m": -0.24003738164901733
+    },
+    "native_opening_surface_evidence": {
+      "359": {
+        "actual_modifier_open_fraction": 0.1658399999141693,
+        "evaluated_shape_error_m": 0.0,
+        "authored_corolla_vertex_differences": 13300,
+        "actual_geometry_vertex_count": 23826
+      },
+      "389": {
+        "actual_modifier_open_fraction": 1.0,
+        "evaluated_shape_error_m": 0.0,
+        "authored_corolla_vertex_differences": 13300,
+        "actual_geometry_vertex_count": 23826
+      }
+    },
+    "native_flower_count": 524,
+    "native_shoot_count": 4618,
+    "states": {
+      "1": {
+        "trunk_fraction": 0.017,
+        "trunk_radius_factor": 0.026,
+        "evergreen_cohorts": 0,
+        "pioneer_leaves": 0,
+        "open_corolla_instances": 0,
+        "resting_buds": 0,
+        "fruit": 0,
+        "visible_minor_axes": 0
+      },
+      "85": {
+        "trunk_fraction": 0.185,
+        "trunk_radius_factor": 0.15,
+        "evergreen_cohorts": 0,
+        "pioneer_leaves": 0,
+        "open_corolla_instances": 0,
+        "resting_buds": 0,
+        "fruit": 0,
+        "visible_minor_axes": 0
+      },
+      "180": {
+        "trunk_fraction": 0.6861015020482477,
+        "trunk_radius_factor": 0.5243013199817934,
+        "evergreen_cohorts": 10,
+        "pioneer_leaves": 272,
+        "open_corolla_instances": 0,
+        "resting_buds": 0,
+        "fruit": 0,
+        "visible_minor_axes": 344
+      },
+      "365": {
+        "trunk_fraction": 1.0,
+        "trunk_radius_factor": 0.965,
+        "evergreen_cohorts": 2971,
+        "pioneer_leaves": 0,
+        "open_corolla_instances": 106,
+        "resting_buds": 458,
+        "fruit": 0,
+        "visible_minor_axes": 3330
+      },
+      "407": {
+        "trunk_fraction": 1.0,
+        "trunk_radius_factor": 0.9663537877293517,
+        "evergreen_cohorts": 2971,
+        "pioneer_leaves": 0,
+        "open_corolla_instances": 524,
+        "resting_buds": 0,
+        "fruit": 0,
+        "visible_minor_axes": 3330
+      },
+      "533": {
+        "trunk_fraction": 1.0,
+        "trunk_radius_factor": 0.9810964119012827,
+        "evergreen_cohorts": 2971,
+        "pioneer_leaves": 0,
+        "open_corolla_instances": 0,
+        "resting_buds": 0,
+        "fruit": 175,
+        "visible_minor_axes": 3330
+      },
+      "648": {
+        "trunk_fraction": 1.0,
+        "trunk_radius_factor": 0.9962648537764975,
+        "evergreen_cohorts": 2971,
+        "pioneer_leaves": 0,
+        "open_corolla_instances": 0,
+        "resting_buds": 524,
+        "fruit": 0,
+        "visible_minor_axes": 3330
+      },
+      "710": {
+        "trunk_fraction": 1.0,
+        "trunk_radius_factor": 0.9999182478325618,
+        "evergreen_cohorts": 2971,
+        "pioneer_leaves": 0,
+        "open_corolla_instances": 524,
+        "resting_buds": 0,
+        "fruit": 0,
+        "visible_minor_axes": 3330
+      },
+      "720": {
+        "trunk_fraction": 1.0,
+        "trunk_radius_factor": 1.0,
+        "evergreen_cohorts": 2971,
+        "pioneer_leaves": 0,
+        "open_corolla_instances": 524,
+        "resting_buds": 0,
+        "fruit": 0,
+        "visible_minor_axes": 3330
+      }
+    },
+    "camellia_winter_native_cohorts": {},
+    "camellia_winter_native_vertex_witnesses": {},
+    "v22_actual_root_terrain_contact": {
+      "1": {
+        "terminal_ring_clearance_m": -0.23715713620185852,
+        "distal_ring_max_clearance_m": -0.1439610868692398,
+        "above_ground_ring_count": 0,
+        "visible_outer_radius_m": 0.0,
+        "actual_source_root_ring_samples": 288
+      },
+      "2": {
+        "terminal_ring_clearance_m": -0.22482767701148987,
+        "distal_ring_max_clearance_m": -0.12790131568908691,
+        "above_ground_ring_count": 8,
+        "visible_outer_radius_m": 0.5134990615021362,
+        "actual_source_root_ring_samples": 288
+      },
+      "3": {
+        "terminal_ring_clearance_m": -0.19734720885753632,
+        "distal_ring_max_clearance_m": -0.14017975330352783,
+        "above_ground_ring_count": 5,
+        "visible_outer_radius_m": 0.326623362581185,
+        "actual_source_root_ring_samples": 288
+      },
+      "4": {
+        "terminal_ring_clearance_m": -0.2056787759065628,
+        "distal_ring_max_clearance_m": -0.1287287324666977,
+        "above_ground_ring_count": 0,
+        "visible_outer_radius_m": 0.0,
+        "actual_source_root_ring_samples": 288
+      },
+      "5": {
+        "terminal_ring_clearance_m": -0.23084621131420135,
+        "distal_ring_max_clearance_m": -0.1274828389286995,
+        "above_ground_ring_count": 9,
+        "visible_outer_radius_m": 0.6504892320287889,
+        "actual_source_root_ring_samples": 288
+      },
+      "6": {
+        "terminal_ring_clearance_m": -0.1941489726305008,
+        "distal_ring_max_clearance_m": -0.12549074739217758,
+        "above_ground_ring_count": 1,
+        "visible_outer_radius_m": 0.23501779135613568,
+        "actual_source_root_ring_samples": 288
+      },
+      "7": {
+        "terminal_ring_clearance_m": -0.24422460794448853,
+        "distal_ring_max_clearance_m": -0.14505691826343536,
+        "above_ground_ring_count": 0,
+        "visible_outer_radius_m": 0.0,
+        "actual_source_root_ring_samples": 288
+      }
+    },
+    "v22_actual_root_contact_grid_nodes": 16641,
+    "v22_native_terrain_max_source_error_m": 9.710649399572714e-07,
+    "v22_native_bark_evidence": {
+      "rho_bark": {
+        "actual_native_bark_age_samples": {
+          "1": 0.05999999865889549,
+          "85": 0.18000000715255737,
+          "180": 0.5199999809265137,
+          "258": 0.7900000214576721,
+          "365": 0.9700000286102295,
+          "720": 1.0
+        },
+        "material_model": "Reddish gray-brown small shallow flaky plates and age progression"
+      },
+      "cam_bark": {
+        "actual_native_bark_age_samples": {
+          "1": 0.05999999865889549,
+          "85": 0.18000000715255737,
+          "180": 0.5199999809265137,
+          "258": 0.7900000214576721,
+          "365": 0.9700000286102295,
+          "720": 1.0
+        },
+        "material_model": "Gray-brown smooth mottling, subdued lenticel grain and age progression"
+      }
+    },
+    "v23_native_litter_shells": 251,
+    "v23_min_native_midrib_ground_contact_samples_per_leaf": 5,
+    "v23_native_curved_local_grass_blades": 228,
+    "v246_actual_exact_mixed_seam_patch_sha256": "b175f184839ba314b5d04cb9ada9340ddd740e7518064a48752289208f85c7a5",
+    "v246_actual_optimized_mixed_seam_count": 14,
+    "v246_independent_actual_native_full_control_mesh_topology": true,
+    "camera": "Main fixed root portrait",
+    "editor_native": true,
+    "scope": "Actual Blender independent read-only source topology, shape and opening state. No render, no photographic or app integration claim."
+  },
+  "actual_source_unchanged": true
+}

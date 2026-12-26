@@ -1,0 +1,59 @@
+{
+  "species": "camellia-japonica",
+  "scope": "Actual local editable V249 three selective physically fixed young branch leaves only. Original actual V248 tree/grass/material/action inventory retained, future native independent new leaf/optical source still pending.",
+  "file": "Camellia-Japonica-Winter-Rose-v2.4.9-Selective-True-Distal-Leaves.blend",
+  "size_bytes": 39206794,
+  "sha256": "76bd6833d55aefa8e8174300a76cce7a5263fad167f7145b8884fa3c65916150",
+  "actual_prior_full_native_master_sha256": "41e311496bd821c4c3242a96f7fdef67cf10d58d40f708b47c80360544dc0128",
+  "actual_prior_native_stock_sha256": "0a5f8b8918eb4de4fc619838e05c45f25d545ceefc44eeac672ca395150f7981",
+  "actual_prior_native_stock_guard_sha256": "33d597af897cfe49f77c5facc2f13f48fb17db5dd96e50df6b2c9cf08b49747f",
+  "actual_original_native_inventory": {
+    "scope": "Actual native original scene object inventory at existing saved scene frame; all former physical source gates independently preserved.",
+    "scene_name": "Camellia japonica L. | Evergreen living years",
+    "active_original_camera": "Main fixed root portrait",
+    "original_frame_current": 390,
+    "original_frame_subframe": 0.0,
+    "original_timeline_start": 1,
+    "original_timeline_end": 720,
+    "original_fps": 32,
+    "original_objects": 13048,
+    "actual_object_roster_sha256": "a536bc6f5cc1a358757bee81b52114a521eafc9d07b5fb48b691b9e9fab8e6c3"
+  },
+  "actual_original_native_inventory_after_excluding_nine_new_actors": {
+    "scope": "Actual native original scene object inventory at existing saved scene frame; all former physical source gates independently preserved.",
+    "scene_name": "Camellia japonica L. | Evergreen living years",
+    "active_original_camera": "Main fixed root portrait",
+    "original_frame_current": 390,
+    "original_frame_subframe": 0.0,
+    "original_timeline_start": 1,
+    "original_timeline_end": 720,
+    "original_fps": 32,
+    "original_objects": 13048,
+    "actual_object_roster_sha256": "a536bc6f5cc1a358757bee81b52114a521eafc9d07b5fb48b691b9e9fab8e6c3"
+  },
+  "actual_original_whole_native_inventory_unchanged": true,
+  "actual_new_distal_actor_names": [
+    "V249 attached true distal leaf 20000",
+    "V249 attached true distal leaf 20001",
+    "V249 attached true distal leaf 20002",
+    "V249 distal actual node 20000",
+    "V249 distal actual node 20001",
+    "V249 distal actual node 20002",
+    "V249 fallen true distal leaf 20000",
+    "V249 fallen true distal leaf 20001",
+    "V249 fallen true distal leaf 20002"
+  ],
+  "actual_new_distal_individual_leaf_count": 3,
+  "actual_new_distal_support_sample_count": 546,
+  "actual_new_distal_finite_donor_vertex_counts": [
+    1025,
+    1025,
+    1057
+  ],
+  "actual_new_distal_exact_node_ledger_sha256": "825c71a39f4d01b32c3c4f6fb2c0f271f9e8de1d309c1fa6e9af750ad10cf4a6",
+  "actual_new_distal_source_node_sha256": "1a9ad190f47bca46af7e5caafdc1202ff696c64c625802e3d9a5ac944a134c82",
+  "actual_new_distal_source_physical_candidate_sha256": "714ec2301ffd85c96156db216298907bf1530e5eda196130ccc3c66db6355694",
+  "actual_existing_original_source_bytes_unchanged": true,
+  "local_only": true,
+  "remote_readback_verified": false
+}

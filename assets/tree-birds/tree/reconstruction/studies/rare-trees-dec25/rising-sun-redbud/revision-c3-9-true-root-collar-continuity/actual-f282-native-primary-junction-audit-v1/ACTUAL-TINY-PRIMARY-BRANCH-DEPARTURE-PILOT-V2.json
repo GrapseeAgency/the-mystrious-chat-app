@@ -1,0 +1,3056 @@
+{
+  "actualNativeRawSHA256": "4e6c928fae3ebedbfd0aca5444241862cd1de6ddb3037966ad0611a649ee7e73",
+  "actualTrialWitnesses": [
+    {
+      "actualClearCandidates": [
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 87.32974699704027,
+              "mean": 10.537670154326483,
+              "median": 2.281975028927396,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 8.38339045315958e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 66.1195152383902,
+              "mean": 54.66023374326591,
+              "median": 56.82290599215584,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 17.957616437234392,
+              "mean": 8.482895068787052,
+              "median": 9.95985105940633,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 0,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 0,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 335,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.001560994199157153,
+              0.00760445893454147,
+              0.1044839037659866
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0021562572576669234,
+            "actualOldNativeTubeFirstCenterM": [
+              0.004054758856496351,
+              0.0045782758282836185,
+              0.10339466245336966
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.0031898309561339292,
+              0.005658890374682166,
+              0.10128452019257979
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0034327960252974322,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0036717940371961263,
+              0.004942195557220661,
+              0.10399303574746242
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.004438387230038643,
+              0.00397543259896338,
+              0.10393225401639938
+            ],
+            "actualSameRotatedShootArcM": 0.0034327960252974335,
+            "actualSourceTinyShootReach": 0.0018437500000000006,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.55,
+            2.4,
+            0.7
+          ]
+        }
+      ],
+      "actualOldSurfaceMeasure": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 173.66351008710936,
+          "mean": 13.76847667473249,
+          "median": 2.567199707791841,
+          "n": 1386,
+          "over120": 25,
+          "over90": 43
+        },
+        "minimumRealLocalFaceAreaM2": 2.3032180659778906e-10,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 173.66351008710936,
+          "mean": 91.89944368585502,
+          "median": 106.2070559828878,
+          "n": 22,
+          "over120": 8,
+          "over90": 15
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 138.78789236646608,
+          "mean": 36.15638573694068,
+          "median": 9.528371317158435,
+          "n": 22,
+          "over120": 1,
+          "over90": 4
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualTrialOptions": [
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 81.57553153337005,
+              "mean": 10.26150171550417,
+              "median": 0.2575365212742512,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 3.2065660001468815e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 69.31444727177774,
+              "mean": 54.77192119968415,
+              "median": 59.377502816604036,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 8.668006703213482,
+              "mean": 4.273502104219763,
+              "median": 3.9396654713427885,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 1,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 1,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 335,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.001560994199157153,
+              0.00760445893454147,
+              0.1044839037659866
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0021562572576669234,
+            "actualOldNativeTubeFirstCenterM": [
+              0.004054758856496351,
+              0.0045782758282836185,
+              0.10339466245336966
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.0031898309561339292,
+              0.005658890374682166,
+              0.10128452019257979
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0034327960252974322,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0036717940371961263,
+              0.004942195557220661,
+              0.10399303574746242
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.004438387230038643,
+              0.00397543259896338,
+              0.10393225401639938
+            ],
+            "actualSameRotatedShootArcM": 0.0034327960252974335,
+            "actualSourceTinyShootReach": 0.0018437500000000006,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.85,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 81.5755176837314,
+              "mean": 10.279870285579257,
+              "median": 0.25909134409241097,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 3.20656599172535e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 69.7233102899707,
+              "mean": 54.568626984813314,
+              "median": 58.901378028265434,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 9.278056134446873,
+              "mean": 4.652535800876203,
+              "median": 4.369255423781377,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 1,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 1,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 335,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.0014940890303948113,
+              0.007688834114857834,
+              0.1044892085508613
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0021562572576669234,
+            "actualOldNativeTubeFirstCenterM": [
+              0.004054758856496351,
+              0.0045782758282836185,
+              0.10339466245336966
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.0031898309561339292,
+              0.005658890374682166,
+              0.10128452019257979
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0034327960252974322,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0036048888684337846,
+              0.005026570737537025,
+              0.10399834053233713
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.004438387230038643,
+              0.00397543259896338,
+              0.10393225401639938
+            ],
+            "actualSameRotatedShootArcM": 0.0034327960252974335,
+            "actualSourceTinyShootReach": 0.0018437500000000006,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.075,
+            0.85,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 81.66079954451246,
+              "mean": 10.311343100568223,
+              "median": 0.2551551505888889,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 3.2102501635887995e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 73.97086422901717,
+              "mean": 54.48895233664287,
+              "median": 56.15117206825726,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 10.916610497828234,
+              "mean": 5.615536252127568,
+              "median": 4.599666819640191,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 3,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 3,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 335,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.0015192659762665005,
+              0.007797065818643017,
+              0.10497773522757511
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0021562572576669234,
+            "actualOldNativeTubeFirstCenterM": [
+              0.004054758856496351,
+              0.0045782758282836185,
+              0.10339466245336966
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.0031898309561339292,
+              0.005658890374682166,
+              0.10128452019257979
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0034327960252974322,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0034960573088664184,
+              0.005163819961064522,
+              0.10400696958180763
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.004438387230038643,
+              0.00397543259896338,
+              0.10393225401639938
+            ],
+            "actualSameRotatedShootArcM": 0.0034327960252974327,
+            "actualSourceTinyShootReach": 0.0018437500000000006,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.025,
+            0.85,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 81.66146687532385,
+              "mean": 10.32709027217722,
+              "median": 0.2548410046551136,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 3.210361974034562e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 74.11935983472762,
+              "mean": 54.26876766790115,
+              "median": 56.09200720934817,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 11.49323655787786,
+              "mean": 6.015781197814696,
+              "median": 5.236699128855264,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 3,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 3,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 335,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.0014523608075041584,
+              0.00788144099895938,
+              0.10498304001244982
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0021562572576669234,
+            "actualOldNativeTubeFirstCenterM": [
+              0.004054758856496351,
+              0.0045782758282836185,
+              0.10339466245336966
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.0031898309561339292,
+              0.005658890374682166,
+              0.10128452019257979
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0034327960252974322,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0034291521401040763,
+              0.005248195141380886,
+              0.10401227436668234
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.004438387230038643,
+              0.00397543259896338,
+              0.10393225401639938
+            ],
+            "actualSameRotatedShootArcM": 0.0034327960252974327,
+            "actualSourceTinyShootReach": 0.0018437500000000006,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.075,
+            0.85,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 81.57553153337005,
+              "mean": 10.342344218407936,
+              "median": 0.25933596476489373,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 3.2065660001468815e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 68.70011121763088,
+              "mean": 55.85026522744763,
+              "median": 59.27088704767885,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 15.229705153662438,
+              "mean": 7.53997751695008,
+              "median": 9.45643455989284,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 1,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 1,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 335,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.001560994199157153,
+              0.00760445893454147,
+              0.1044839037659866
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0021562572576669234,
+            "actualOldNativeTubeFirstCenterM": [
+              0.004054758856496351,
+              0.0045782758282836185,
+              0.10339466245336966
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.0031898309561339292,
+              0.005658890374682166,
+              0.10128452019257979
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0034327960252974322,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0036717940371961263,
+              0.004942195557220661,
+              0.10399303574746242
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.004438387230038643,
+              0.00397543259896338,
+              0.10393225401639938
+            ],
+            "actualSameRotatedShootArcM": 0.0034327960252974335,
+            "actualSourceTinyShootReach": 0.0018437500000000006,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.85,
+            2.4,
+            0.7
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 87.32974699704027,
+              "mean": 10.537670154326483,
+              "median": 2.281975028927396,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 8.38339045315958e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 66.1195152383902,
+              "mean": 54.66023374326591,
+              "median": 56.82290599215584,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 17.957616437234392,
+              "mean": 8.482895068787052,
+              "median": 9.95985105940633,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 0,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 0,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 335,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.001560994199157153,
+              0.00760445893454147,
+              0.1044839037659866
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0021562572576669234,
+            "actualOldNativeTubeFirstCenterM": [
+              0.004054758856496351,
+              0.0045782758282836185,
+              0.10339466245336966
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.0031898309561339292,
+              0.005658890374682166,
+              0.10128452019257979
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0034327960252974322,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0036717940371961263,
+              0.004942195557220661,
+              0.10399303574746242
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.004438387230038643,
+              0.00397543259896338,
+              0.10393225401639938
+            ],
+            "actualSameRotatedShootArcM": 0.0034327960252974335,
+            "actualSourceTinyShootReach": 0.0018437500000000006,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.55,
+            2.4,
+            0.7
+          ]
+        }
+      ],
+      "axis": "arm/00",
+      "frame": 37
+    },
+    {
+      "actualClearCandidates": [],
+      "actualOldSurfaceMeasure": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 158.49623315834512,
+          "mean": 12.84038792721489,
+          "median": 6.337751387818683,
+          "n": 1386,
+          "over120": 6,
+          "over90": 32
+        },
+        "minimumRealLocalFaceAreaM2": 2.3514482803240877e-09,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 106.2511652479918,
+          "mean": 47.38143392415307,
+          "median": 36.9974352150902,
+          "n": 22,
+          "over120": 0,
+          "over90": 5
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 153.3785266988634,
+          "mean": 39.19817342975243,
+          "median": 10.251792185643982,
+          "n": 22,
+          "over120": 2,
+          "over90": 6
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualTrialOptions": [
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.40893129247864,
+              "mean": 10.743317551313854,
+              "median": 0.1484530332965277,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.732940879292971e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 73.78607781862743,
+              "mean": 61.766500979244874,
+              "median": 66.86092015761653,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 10.233559568961121,
+              "mean": 4.890599025044576,
+              "median": 4.304553644734222,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 1,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 1,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.001323030343909042,
+              0.01128219745881757,
+              0.10511435911961725
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0035191927768227355,
+              0.0051323436662917285,
+              0.10400512567564706
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.007905602017747568,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.85,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.40934104591207,
+              "mean": 10.753662038589002,
+              "median": 0.1467371545714721,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.732940879292971e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 74.14380615142302,
+              "mean": 61.292530251493446,
+              "median": 66.67966900176904,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 11.00921667621789,
+              "mean": 5.42573021516221,
+              "median": 5.183107818084359,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 1,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 1,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0014103164658293079,
+              0.011392274359858793,
+              0.10512127987129406
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0034319066549024697,
+              0.005242420567332951,
+              0.10401204642732387
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.007905602017747568,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.075,
+            0.85,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.45445460904511,
+              "mean": 10.78165572009994,
+              "median": 0.14935621927024653,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.744511118049092e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 81.6375448366435,
+              "mean": 60.905930117286246,
+              "median": 61.55425273248737,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 13.074360549275902,
+              "mean": 6.711942247035989,
+              "median": 5.533855155989309,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 3,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 3,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0012449405195300795,
+              0.011506232201637174,
+              0.10623827423887358
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0032900399385785315,
+              0.005421329289020673,
+              0.10402329477119898
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.00790560201774757,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.025,
+            0.85,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.45480868884286,
+              "mean": 10.790453507613426,
+              "median": 0.14832839935835343,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.744320506089713e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 80.84093451385617,
+              "mean": 60.44058046201862,
+              "median": 61.35675332427632,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 13.793132791191534,
+              "mean": 7.235169811106889,
+              "median": 6.3384759318798105,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 3,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 3,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0013322266414503448,
+              0.011616309102678395,
+              0.1062451949905504
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.003202753816658266,
+              0.005531406190061895,
+              0.10403021552287581
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.00790560201774757,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.075,
+            0.85,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.40893129247864,
+              "mean": 10.854283291927027,
+              "median": 0.1484530332965277,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.732940879292971e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 75.69456907088042,
+              "mean": 63.13639937652099,
+              "median": 67.75039042350595,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 17.913228416130718,
+              "mean": 8.74175044657035,
+              "median": 10.721043126051224,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 1,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 1,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.001323030343909042,
+              0.01128219745881757,
+              0.10511435911961725
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0035191927768227355,
+              0.0051323436662917285,
+              0.10400512567564706
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.007905602017747568,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.85,
+            2.4,
+            0.7
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.40934104591207,
+              "mean": 10.8796417173889,
+              "median": 0.1467371545714721,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.732940879292971e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 75.21878213395631,
+              "mean": 62.78033840793662,
+              "median": 67.43556431613274,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 18.941912256440784,
+              "mean": 9.543126966526032,
+              "median": 11.874154687426094,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 1,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 1,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0014103164658293079,
+              0.011392274359858793,
+              0.10512127987129406
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0034319066549024697,
+              0.005242420567332951,
+              0.10401204642732387
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.007905602017747568,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.075,
+            0.85,
+            2.4,
+            0.7
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.40893129247864,
+              "mean": 10.778985886887245,
+              "median": 0.1484530332965277,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.732940879292971e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 74.26948648957914,
+              "mean": 61.409842436379385,
+              "median": 66.49779839176318,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 20.929316730556895,
+              "mean": 10.692507352707715,
+              "median": 12.765655193653135,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 1,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 1,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.001323030343909042,
+              0.01128219745881757,
+              0.10511435911961725
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0035191927768227355,
+              0.0051323436662917285,
+              0.10400512567564706
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.007905602017747568,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.85,
+            1.9,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.45445460904511,
+              "mean": 10.952898817090281,
+              "median": 0.14935621927024653,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.744511118049092e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 84.07226582759226,
+              "mean": 62.717728115957044,
+              "median": 61.19800324468332,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 21.45580647625318,
+              "mean": 11.445241600662989,
+              "median": 13.547914431298906,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 3,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 3,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0012449405195300795,
+              0.011506232201637174,
+              0.10623827423887358
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0032900399385785315,
+              0.005421329289020673,
+              0.10402329477119898
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.00790560201774757,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.025,
+            0.85,
+            2.4,
+            0.7
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.40934104591207,
+              "mean": 10.805266884457087,
+              "median": 0.1467371545714721,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.732940879292971e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 73.59776920383825,
+              "mean": 61.015675038813676,
+              "median": 66.12061956039955,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 22.091330098644903,
+              "mean": 11.6531133941416,
+              "median": 14.252917031023829,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 1,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 1,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0014103164658293079,
+              0.011392274359858793,
+              0.10512127987129406
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0034319066549024697,
+              0.005242420567332951,
+              0.10401204642732387
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.007905602017747568,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.075,
+            0.85,
+            1.9,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.45480868884286,
+              "mean": 10.974363563893228,
+              "median": 0.14832839935835343,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.744320506089713e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 83.5978389574208,
+              "mean": 62.382847593143495,
+              "median": 61.19206350710989,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 22.362814572990953,
+              "mean": 12.204281510319104,
+              "median": 14.729691444958586,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 3,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 3,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0013322266414503448,
+              0.011616309102678395,
+              0.1062451949905504
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.003202753816658266,
+              0.005531406190061895,
+              0.10403021552287581
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.00790560201774757,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.075,
+            0.85,
+            2.4,
+            0.7
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.45445460904511,
+              "mean": 10.868604672826496,
+              "median": 0.14935621927024653,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.744511118049092e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 82.67369113403011,
+              "mean": 60.75457418981037,
+              "median": 61.003922811767005,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 25.015848136875732,
+              "mean": 13.938780595985264,
+              "median": 15.986579429276542,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 3,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 3,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0012449405195300795,
+              0.011506232201637174,
+              0.10623827423887358
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.0032900399385785315,
+              0.005421329289020673,
+              0.10402329477119898
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.00790560201774757,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.025,
+            0.85,
+            1.9,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 85.45480868884286,
+              "mean": 10.890264800267497,
+              "median": 0.14832839935835343,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.744320506089713e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 82.00495540239055,
+              "mean": 60.38204677229805,
+              "median": 60.89950559972492,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 26.003621433897443,
+              "mean": 14.82879208575312,
+              "median": 17.369696957480116,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 3,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 3,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 81,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/00/00",
+              "arm/00/01",
+              "arm/00/02",
+              "arm/00/03",
+              "arm/00/04",
+              "arm/00/05",
+              "arm/00/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0013322266414503448,
+              0.011616309102678395,
+              0.1062451949905504
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002813089975560029,
+            "actualOldNativeTubeFirstCenterM": [
+              0.003922763862647116,
+              0.004759125379760834,
+              0.10344165224920619
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.001725445210468024,
+              0.007762436691502278,
+              0.10045101459730756
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00790560201774757,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.003202753816658266,
+              0.005531406190061895,
+              0.10403021552287581
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.00433170679025352,
+              0.004107678774744272,
+              0.1039407029747963
+            ],
+            "actualSameRotatedShootArcM": 0.00790560201774757,
+            "actualSourceTinyShootReach": 0.00411328125,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.075,
+            0.85,
+            1.9,
+            1.1
+          ]
+        }
+      ],
+      "axis": "arm/00",
+      "frame": 38
+    },
+    {
+      "actualClearCandidates": [
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 83.91019839507456,
+              "mean": 10.173638035806853,
+              "median": 0.2984498849118028,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 3.614608811165435e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 75.64818134708791,
+              "mean": 57.71466358240943,
+              "median": 56.72056835661962,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 10.912214126472461,
+              "mean": 3.5371102381489594,
+              "median": 2.464940255884758,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 0,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 0,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 48,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/01/00",
+              "arm/01/01",
+              "arm/01/02",
+              "arm/01/03",
+              "arm/01/04",
+              "arm/01/05",
+              "arm/01/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.02195989235358008,
+              -0.0014784440569125057,
+              0.14400264599636703
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002025791518689523,
+            "actualOldNativeTubeFirstCenterM": [
+              0.016987623054195534,
+              -0.00078364330627003,
+              0.14130774614485828
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.017818584276193924,
+              -0.0009952026038345966,
+              0.14396271380511197
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0033862160380471666,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.018620667400839563,
+              -0.0009430886377692369,
+              0.14383114124703994
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.017232710495591164,
+              -0.0007080682407831773,
+              0.1439410075545311
+            ],
+            "actualSameRotatedShootArcM": 0.0033862160380471657,
+            "actualSourceTinyShootReach": 0.0019889033213371216,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.85,
+            2.4,
+            0.7
+          ]
+        }
+      ],
+      "actualOldSurfaceMeasure": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 174.20383814956625,
+          "mean": 12.235143653659305,
+          "median": 6.373586774662558,
+          "n": 1386,
+          "over120": 7,
+          "over90": 24
+        },
+        "minimumRealLocalFaceAreaM2": 1.2585233817755333e-09,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 121.78904015594385,
+          "mean": 58.82335047645822,
+          "median": 43.0433614752277,
+          "n": 22,
+          "over120": 1,
+          "over90": 4
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 116.85975589098857,
+          "mean": 35.55086587044644,
+          "median": 9.015870957339914,
+          "n": 22,
+          "over120": 0,
+          "over90": 4
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualTrialOptions": [
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 83.91019839507456,
+              "mean": 10.173638035806853,
+              "median": 0.2984498849118028,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 3.614608811165435e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 75.64818134708791,
+              "mean": 57.71466358240943,
+              "median": 56.72056835661962,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 10.912214126472461,
+              "mean": 3.5371102381489594,
+              "median": 2.464940255884758,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 0,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 0,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 48,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/01/00",
+              "arm/01/01",
+              "arm/01/02",
+              "arm/01/03",
+              "arm/01/04",
+              "arm/01/05",
+              "arm/01/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.02195989235358008,
+              -0.0014784440569125057,
+              0.14400264599636703
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.002025791518689523,
+            "actualOldNativeTubeFirstCenterM": [
+              0.016987623054195534,
+              -0.00078364330627003,
+              0.14130774614485828
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.017818584276193924,
+              -0.0009952026038345966,
+              0.14396271380511197
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0033862160380471666,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.018620667400839563,
+              -0.0009430886377692369,
+              0.14383114124703994
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.017232710495591164,
+              -0.0007080682407831773,
+              0.1439410075545311
+            ],
+            "actualSameRotatedShootArcM": 0.0033862160380471657,
+            "actualSourceTinyShootReach": 0.0019889033213371216,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.85,
+            2.4,
+            0.7
+          ]
+        }
+      ],
+      "axis": "arm/01",
+      "frame": 48
+    },
+    {
+      "actualClearCandidates": [
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 83.70720441589543,
+              "mean": 10.08376976510392,
+              "median": 1.2056693030676926,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 7.74396716605138e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 72.35298887297004,
+              "mean": 61.47942562907883,
+              "median": 66.29405201520352,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 15.795725314198783,
+              "mean": 3.1547451122289005,
+              "median": 2.009064154792045,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 0,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 0,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 65,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/02/00",
+              "arm/02/01",
+              "arm/02/02",
+              "arm/02/03",
+              "arm/02/04",
+              "arm/02/05",
+              "arm/02/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.026192576439113952,
+              -0.017117974818704244,
+              0.5034935059463764
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0018285038039462887,
+            "actualOldNativeTubeFirstCenterM": [
+              0.023332332260906696,
+              -0.013291350481185045,
+              0.5168127146634188
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.02381205482577736,
+              -0.014501942490989512,
+              0.5129693665287711
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00373626719063483,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.026069104725097124,
+              -0.013412336818338831,
+              0.5030323424487316
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.02603348158299923,
+              -0.011310738511383533,
+              0.5029814839363098
+            ],
+            "actualSameRotatedShootArcM": 0.00373626719063483,
+            "actualSourceTinyShootReach": 0.0021518962351686974,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.55,
+            2.4,
+            0.7
+          ]
+        }
+      ],
+      "actualOldSurfaceMeasure": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 171.3895654043698,
+          "mean": 13.341845107913691,
+          "median": 2.5398406009976577,
+          "n": 1386,
+          "over120": 24,
+          "over90": 34
+        },
+        "minimumRealLocalFaceAreaM2": 4.6209059699818843e-10,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 157.5636313452693,
+          "mean": 99.60882933701755,
+          "median": 114.56398675372319,
+          "n": 22,
+          "over120": 10,
+          "over90": 13
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 120.52835209579081,
+          "mean": 32.44438282125451,
+          "median": 10.18475877349777,
+          "n": 22,
+          "over120": 1,
+          "over90": 2
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualTrialOptions": [
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 86.26139853478207,
+              "mean": 10.191615184083826,
+              "median": 0.28373970113055913,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 2.7522188209257247e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 73.10558741390733,
+              "mean": 66.4373607011321,
+              "median": 68.05719854431356,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 13.711779623863675,
+              "mean": 2.992056414942614,
+              "median": 1.8941995696693832,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 4,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 4,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 65,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/02/00",
+              "arm/02/01",
+              "arm/02/02",
+              "arm/02/03",
+              "arm/02/04",
+              "arm/02/05",
+              "arm/02/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.026192576439113952,
+              -0.017117974818704244,
+              0.5034935059463764
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0018285038039462887,
+            "actualOldNativeTubeFirstCenterM": [
+              0.023332332260906696,
+              -0.013291350481185045,
+              0.5168127146634188
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.02381205482577736,
+              -0.014501942490989512,
+              0.5129693665287711
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00373626719063483,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.026069104725097124,
+              -0.013412336818338831,
+              0.5030323424487316
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.02603348158299923,
+              -0.011310738511383533,
+              0.5029814839363098
+            ],
+            "actualSameRotatedShootArcM": 0.00373626719063483,
+            "actualSourceTinyShootReach": 0.0021518962351686974,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.85,
+            2.4,
+            0.7
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 86.23945935601549,
+              "mean": 10.227366162873249,
+              "median": 0.243719439815969,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 2.7506462971815043e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 80.56581790590384,
+              "mean": 64.61592080568006,
+              "median": 64.73413212025167,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 8.054333262376067,
+              "mean": 2.679159475695807,
+              "median": 1.905477744955796,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 5,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 5,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 65,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/02/00",
+              "arm/02/01",
+              "arm/02/02",
+              "arm/02/03",
+              "arm/02/04",
+              "arm/02/05",
+              "arm/02/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.02621885515810348,
+              -0.017355001674771657,
+              0.5040570662486803
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0018285038039462889,
+            "actualOldNativeTubeFirstCenterM": [
+              0.023332332260906696,
+              -0.013291350481185045,
+              0.5168127146634188
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.02381205482577736,
+              -0.014501942490989512,
+              0.5129693665287711
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00373626719063483,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.026075039802762653,
+              -0.013762478564376901,
+              0.503040815851228
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.02603348158299923,
+              -0.011310738511383533,
+              0.5029814839363098
+            ],
+            "actualSameRotatedShootArcM": 0.0037362671906348297,
+            "actualSourceTinyShootReach": 0.0021518962351686974,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.075,
+            0.85,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 83.66044215711482,
+              "mean": 10.148979258058837,
+              "median": 0.9832869661801804,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 7.76162012879839e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 80.29360315846414,
+              "mean": 58.38258082387865,
+              "median": 57.72312389140272,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 9.426397449646208,
+              "mean": 2.76600091910035,
+              "median": 1.928757754649917,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 8,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 14,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 65,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/02/00",
+              "arm/02/01",
+              "arm/02/02",
+              "arm/02/03",
+              "arm/02/04",
+              "arm/02/05",
+              "arm/02/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.02621885515810348,
+              -0.017355001674771657,
+              0.5040570662486803
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0018285038039462889,
+            "actualOldNativeTubeFirstCenterM": [
+              0.023332332260906696,
+              -0.013291350481185045,
+              0.5168127146634188
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.02381205482577736,
+              -0.014501942490989512,
+              0.5129693665287711
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00373626719063483,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.026075039802762653,
+              -0.013762478564376901,
+              0.503040815851228
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.02603348158299923,
+              -0.011310738511383533,
+              0.5029814839363098
+            ],
+            "actualSameRotatedShootArcM": 0.0037362671906348297,
+            "actualSourceTinyShootReach": 0.0021518962351686974,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.075,
+            0.55,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 83.65783390715532,
+              "mean": 10.142493994441068,
+              "median": 0.9865157864616898,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 7.750264513631488e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 80.39420183225215,
+              "mean": 58.48740974517713,
+              "median": 57.816043947128904,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 9.18843049846364,
+              "mean": 2.7515498690734312,
+              "median": 1.9395308632279136,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 8,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 14,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 65,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/02/00",
+              "arm/02/01",
+              "arm/02/02",
+              "arm/02/03",
+              "arm/02/04",
+              "arm/02/05",
+              "arm/02/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.026217306131385513,
+              -0.017263616363533307,
+              0.504054854731393
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0018285038039462889,
+            "actualOldNativeTubeFirstCenterM": [
+              0.023332332260906696,
+              -0.013291350481185045,
+              0.5168127146634188
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.02381205482577736,
+              -0.014501942490989512,
+              0.5129693665287711
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00373626719063483,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.026073490776044685,
+              -0.013671093253138552,
+              0.5030386043339407
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.02603348158299923,
+              -0.011310738511383533,
+              0.5029814839363098
+            ],
+            "actualSameRotatedShootArcM": 0.0037362671906348297,
+            "actualSourceTinyShootReach": 0.0021518962351686974,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.025,
+            0.55,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 86.26490689303611,
+              "mean": 10.195207244262837,
+              "median": 0.23398652782677948,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 2.7503405725315314e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 73.04229662755571,
+              "mean": 66.2970979222067,
+              "median": 67.98751770964651,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 14.061403105391408,
+              "mean": 3.038549705913556,
+              "median": 1.9466742498076404,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 7,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 7,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 65,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/02/00",
+              "arm/02/01",
+              "arm/02/02",
+              "arm/02/03",
+              "arm/02/04",
+              "arm/02/05",
+              "arm/02/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.026194125465831917,
+              -0.01720936012994259,
+              0.5034957174636637
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0018285038039462887,
+            "actualOldNativeTubeFirstCenterM": [
+              0.023332332260906696,
+              -0.013291350481185045,
+              0.5168127146634188
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.02381205482577736,
+              -0.014501942490989512,
+              0.5129693665287711
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00373626719063483,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.02607065375181509,
+              -0.013503722129577182,
+              0.5030345539660189
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.02603348158299923,
+              -0.011310738511383533,
+              0.5029814839363098
+            ],
+            "actualSameRotatedShootArcM": 0.00373626719063483,
+            "actualSourceTinyShootReach": 0.0021518962351686974,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.075,
+            0.85,
+            2.4,
+            0.7
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 86.26490689303611,
+              "mean": 10.198723886537143,
+              "median": 0.23019562466353322,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 2.7503405725315314e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 74.27664781890542,
+              "mean": 64.5676815989559,
+              "median": 66.69615770820269,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 8.009479922437121,
+              "mean": 2.6640940961827013,
+              "median": 1.9543830395088275,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 7,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 7,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 65,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/02/00",
+              "arm/02/01",
+              "arm/02/02",
+              "arm/02/03",
+              "arm/02/04",
+              "arm/02/05",
+              "arm/02/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.026194125465831917,
+              -0.01720936012994259,
+              0.5034957174636637
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0018285038039462887,
+            "actualOldNativeTubeFirstCenterM": [
+              0.023332332260906696,
+              -0.013291350481185045,
+              0.5168127146634188
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.02381205482577736,
+              -0.014501942490989512,
+              0.5129693665287711
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00373626719063483,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.02607065375181509,
+              -0.013503722129577182,
+              0.5030345539660189
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.02603348158299923,
+              -0.011310738511383533,
+              0.5029814839363098
+            ],
+            "actualSameRotatedShootArcM": 0.00373626719063483,
+            "actualSourceTinyShootReach": 0.0021518962351686974,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.075,
+            0.85,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 86.2363254581454,
+              "mean": 10.217140224394104,
+              "median": 0.2350167838806729,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 2.750627329431763e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 80.6604707129904,
+              "mean": 64.76069871119115,
+              "median": 64.81401282305131,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 7.820707873373956,
+              "mean": 2.6647066176615195,
+              "median": 1.9567205064112119,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 5,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 5,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 65,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/02/00",
+              "arm/02/01",
+              "arm/02/02",
+              "arm/02/03",
+              "arm/02/04",
+              "arm/02/05",
+              "arm/02/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.026217306131385513,
+              -0.017263616363533307,
+              0.504054854731393
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0018285038039462889,
+            "actualOldNativeTubeFirstCenterM": [
+              0.023332332260906696,
+              -0.013291350481185045,
+              0.5168127146634188
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.02381205482577736,
+              -0.014501942490989512,
+              0.5129693665287711
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00373626719063483,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.026073490776044685,
+              -0.013671093253138552,
+              0.5030386043339407
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.02603348158299923,
+              -0.011310738511383533,
+              0.5029814839363098
+            ],
+            "actualSameRotatedShootArcM": 0.0037362671906348297,
+            "actualSourceTinyShootReach": 0.0021518962351686974,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.6,
+            0.025,
+            0.85,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 83.7071380458595,
+              "mean": 10.116566143972355,
+              "median": 1.1873936888864955,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 7.743857648821643e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 72.34019217235866,
+              "mean": 58.583062998381386,
+              "median": 65.35664808326582,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 9.101102690941591,
+              "mean": 2.7210996720815586,
+              "median": 2.005104979691331,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 1,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 1,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 65,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/02/00",
+              "arm/02/01",
+              "arm/02/02",
+              "arm/02/03",
+              "arm/02/04",
+              "arm/02/05",
+              "arm/02/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.026194125465831917,
+              -0.01720936012994259,
+              0.5034957174636637
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0018285038039462887,
+            "actualOldNativeTubeFirstCenterM": [
+              0.023332332260906696,
+              -0.013291350481185045,
+              0.5168127146634188
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.02381205482577736,
+              -0.014501942490989512,
+              0.5129693665287711
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00373626719063483,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.02607065375181509,
+              -0.013503722129577182,
+              0.5030345539660189
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.02603348158299923,
+              -0.011310738511383533,
+              0.5029814839363098
+            ],
+            "actualSameRotatedShootArcM": 0.00373626719063483,
+            "actualSourceTinyShootReach": 0.0021518962351686974,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.075,
+            0.55,
+            2.4,
+            1.1
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 83.70720441589543,
+              "mean": 10.08376976510392,
+              "median": 1.2056693030676926,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 7.74396716605138e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 72.35298887297004,
+              "mean": 61.47942562907883,
+              "median": 66.29405201520352,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 15.795725314198783,
+              "mean": 3.1547451122289005,
+              "median": 2.009064154792045,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 0,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 0,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 65,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/02/00",
+              "arm/02/01",
+              "arm/02/02",
+              "arm/02/03",
+              "arm/02/04",
+              "arm/02/05",
+              "arm/02/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              0.026192576439113952,
+              -0.017117974818704244,
+              0.5034935059463764
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0018285038039462887,
+            "actualOldNativeTubeFirstCenterM": [
+              0.023332332260906696,
+              -0.013291350481185045,
+              0.5168127146634188
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              0.02381205482577736,
+              -0.014501942490989512,
+              0.5129693665287711
+            ],
+            "actualOriginalAnalyticShootArcM": 0.00373626719063483,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              0.026069104725097124,
+              -0.013412336818338831,
+              0.5030323424487316
+            ],
+            "actualRealApertureSurfaceStartM": [
+              0.02603348158299923,
+              -0.011310738511383533,
+              0.5029814839363098
+            ],
+            "actualSameRotatedShootArcM": 0.00373626719063483,
+            "actualSourceTinyShootReach": 0.0021518962351686974,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.55,
+            2.4,
+            0.7
+          ]
+        }
+      ],
+      "axis": "arm/02",
+      "frame": 90
+    },
+    {
+      "actualClearCandidates": [
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 80.88444789112029,
+              "mean": 10.025283418157933,
+              "median": 1.1739625299884735,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.7488368338351e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 75.31599864615637,
+              "mean": 53.25331991191813,
+              "median": 62.19929066639157,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 13.362775578381823,
+              "mean": 3.9377369248477705,
+              "median": 2.677565449643428,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 0,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 0,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 0,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/03/00",
+              "arm/03/01",
+              "arm/03/02",
+              "arm/03/03",
+              "arm/03/04",
+              "arm/03/05",
+              "arm/03/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0076482106803959045,
+              0.04067914038025487,
+              0.8238971652944096
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0021540195397350996,
+            "actualOldNativeTubeFirstCenterM": [
+              -0.013314369303936308,
+              0.03287294422360984,
+              0.8236161091110923
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              -0.01222510127858682,
+              0.03384107402102514,
+              0.8234515163031492
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0039008792575387996,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              -0.009620348564369444,
+              0.03737565680880163,
+              0.8232533408531906
+            ],
+            "actualRealApertureSurfaceStartM": [
+              -0.01300630858168006,
+              0.03186123538762331,
+              0.8227404057979584
+            ],
+            "actualSameRotatedShootArcM": 0.0039008792575388005,
+            "actualSourceTinyShootReach": 0.0023357762125221075,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.55,
+            2.4,
+            0.7
+          ]
+        }
+      ],
+      "actualOldSurfaceMeasure": {
+        "allLocalSharedEdgeDihedralDegrees": {
+          "max": 172.08498140469217,
+          "mean": 10.539720620636592,
+          "median": 4.793674219859689,
+          "n": 1386,
+          "over120": 2,
+          "over90": 18
+        },
+        "minimumRealLocalFaceAreaM2": 5.945558814635886e-10,
+        "shaftBoundaryDihedralDegrees": {
+          "max": 69.80552543537533,
+          "mean": 23.8283226850289,
+          "median": 20.030084764975804,
+          "n": 22,
+          "over120": 0,
+          "over90": 0
+        },
+        "sharedHostBoundaryDihedralDegrees": {
+          "max": 109.4518940004117,
+          "mean": 33.12832228375296,
+          "median": 10.237016174386518,
+          "n": 22,
+          "over120": 0,
+          "over90": 3
+        },
+        "zeroLocalFaces": 0
+      },
+      "actualTrialOptions": [
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 81.77417914523546,
+              "mean": 10.122134566963128,
+              "median": 0.30134660675556535,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 4.2131662687746234e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 76.35754935081616,
+              "mean": 58.0878413524975,
+              "median": 62.709012830295826,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 13.301904863550453,
+              "mean": 3.78246935715832,
+              "median": 2.4851706617996863,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 5,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 5,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 0,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/03/00",
+              "arm/03/01",
+              "arm/03/02",
+              "arm/03/03",
+              "arm/03/04",
+              "arm/03/05",
+              "arm/03/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0076482106803959045,
+              0.04067914038025487,
+              0.8238971652944096
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0021540195397350996,
+            "actualOldNativeTubeFirstCenterM": [
+              -0.013314369303936308,
+              0.03287294422360984,
+              0.8236161091110923
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              -0.01222510127858682,
+              0.03384107402102514,
+              0.8234515163031492
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0039008792575387996,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              -0.009620348564369444,
+              0.03737565680880163,
+              0.8232533408531906
+            ],
+            "actualRealApertureSurfaceStartM": [
+              -0.01300630858168006,
+              0.03186123538762331,
+              0.8227404057979584
+            ],
+            "actualSameRotatedShootArcM": 0.0039008792575388005,
+            "actualSourceTinyShootReach": 0.0023357762125221075,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.85,
+            2.4,
+            0.7
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 81.82522521381152,
+              "mean": 10.126642900253929,
+              "median": 0.29308753437545076,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 4.2131696471588163e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 76.47147386639652,
+              "mean": 58.01439573584576,
+              "median": 62.63122680465223,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 13.445167158988184,
+              "mean": 3.8282572101204266,
+              "median": 2.5782119382339372,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 4,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 4,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 0,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/03/00",
+              "arm/03/01",
+              "arm/03/02",
+              "arm/03/03",
+              "arm/03/04",
+              "arm/03/05",
+              "arm/03/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.00759203202289812,
+              0.040770633720617726,
+              0.8239056757324063
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0021540195397350996,
+            "actualOldNativeTubeFirstCenterM": [
+              -0.013314369303936308,
+              0.03287294422360984,
+              0.8236161091110923
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              -0.01222510127858682,
+              0.03384107402102514,
+              0.8234515163031492
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0039008792575387996,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              -0.00956416990687166,
+              0.037467150149164484,
+              0.8232618512911872
+            ],
+            "actualRealApertureSurfaceStartM": [
+              -0.01300630858168006,
+              0.03186123538762331,
+              0.8227404057979584
+            ],
+            "actualSameRotatedShootArcM": 0.0039008792575388005,
+            "actualSourceTinyShootReach": 0.0023357762125221075,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.075,
+            0.85,
+            2.4,
+            0.7
+          ]
+        },
+        {
+          "actualNewSurfaceMeasures": {
+            "allLocalSharedEdgeDihedralDegrees": {
+              "max": 80.88444789112029,
+              "mean": 10.025283418157933,
+              "median": 1.1739625299884735,
+              "n": 1386,
+              "over120": 0,
+              "over90": 0
+            },
+            "minimumRealLocalFaceAreaM2": 9.7488368338351e-10,
+            "shaftBoundaryDihedralDegrees": {
+              "max": 75.31599864615637,
+              "mean": 53.25331991191813,
+              "median": 62.19929066639157,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "sharedHostBoundaryDihedralDegrees": {
+              "max": 13.362775578381823,
+              "mean": 3.9377369248477705,
+              "median": 2.677565449643428,
+              "n": 22,
+              "over120": 0,
+              "over90": 0
+            },
+            "zeroLocalFaces": 0
+          },
+          "actualNewUninheritedContacts": 0,
+          "actualNewVisibleBranchLocalNonadjacentContacts": 0,
+          "actualOldVisibleBranchLocalNonadjacentContacts": 0,
+          "details": {
+            "actualAllOriginalDormantDirectChildren": [
+              "arm/03/00",
+              "arm/03/01",
+              "arm/03/02",
+              "arm/03/03",
+              "arm/03/04",
+              "arm/03/05",
+              "arm/03/06"
+            ],
+            "actualNewBranchLastCenterM": [
+              -0.0076482106803959045,
+              0.04067914038025487,
+              0.8238971652944096
+            ],
+            "actualNewFirstPhysicalRadiusM": 0.0021540195397350996,
+            "actualOldNativeTubeFirstCenterM": [
+              -0.013314369303936308,
+              0.03287294422360984,
+              0.8236161091110923
+            ],
+            "actualOldNativeTubeLastCenterM": [
+              -0.01222510127858682,
+              0.03384107402102514,
+              0.8234515163031492
+            ],
+            "actualOriginalAnalyticShootArcM": 0.0039008792575387996,
+            "actualOriginalNativeTubeRingCount": 29,
+            "actualPhysicalTinyShootDepartureStartM": [
+              -0.009620348564369444,
+              0.03737565680880163,
+              0.8232533408531906
+            ],
+            "actualRealApertureSurfaceStartM": [
+              -0.01300630858168006,
+              0.03186123538762331,
+              0.8227404057979584
+            ],
+            "actualSameRotatedShootArcM": 0.0039008792575388005,
+            "actualSourceTinyShootReach": 0.0023357762125221075,
+            "actualWholeTinyBranchSameOriginalRingTopology": true
+          },
+          "parameters": [
+            0.85,
+            0.025,
+            0.55,
+            2.4,
+            0.7
+          ]
+        }
+      ],
+      "axis": "arm/03",
+      "frame": 119
+    }
+  ],
+  "kind": "Actual earliest primary branch source reach, genuine existing topological shoot departure; source-only pilot, not complete dormant descendant coupling",
+  "nativeStarted": false
+}
