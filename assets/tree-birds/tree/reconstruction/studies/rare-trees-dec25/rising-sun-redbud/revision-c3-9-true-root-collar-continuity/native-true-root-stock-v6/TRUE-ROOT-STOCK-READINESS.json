@@ -1,0 +1,102 @@
+{
+  "actualFourMatureRootNativeSurfaceWitnesses": [
+    {
+      "actualFirstOriginalBuriedRootChildRing": 9,
+      "actualProtectedOuterRingIndex": 9,
+      "axis": "root/00",
+      "exactSourceMatureLocalNonadjacentTriangleContacts": 0,
+      "expectedCurrentMatureRootHostSeamDegrees": {
+        "max": 75.45165250748168,
+        "mean": 40.965249179212876,
+        "median": 45.59677976898718,
+        "n": 22,
+        "over120": 0,
+        "over90": 0
+      },
+      "previousMatureRootHostSeamDegrees": {
+        "max": 177.82428209781827,
+        "mean": 78.00481633280738,
+        "median": 78.64604877293567,
+        "n": 22,
+        "over120": 6,
+        "over90": 9
+      }
+    },
+    {
+      "actualFirstOriginalBuriedRootChildRing": 8,
+      "actualProtectedOuterRingIndex": 8,
+      "axis": "root/01",
+      "exactSourceMatureLocalNonadjacentTriangleContacts": 0,
+      "expectedCurrentMatureRootHostSeamDegrees": {
+        "max": 100.47539897394735,
+        "mean": 48.85525259396336,
+        "median": 53.244215547954596,
+        "n": 22,
+        "over120": 0,
+        "over90": 2
+      },
+      "previousMatureRootHostSeamDegrees": {
+        "max": 172.7743790040986,
+        "mean": 85.57286098601372,
+        "median": 85.15465339048517,
+        "n": 22,
+        "over120": 6,
+        "over90": 9
+      }
+    },
+    {
+      "actualFirstOriginalBuriedRootChildRing": 9,
+      "actualProtectedOuterRingIndex": 9,
+      "axis": "root/02",
+      "exactSourceMatureLocalNonadjacentTriangleContacts": 0,
+      "expectedCurrentMatureRootHostSeamDegrees": {
+        "max": 90.88593939511374,
+        "mean": 51.12801553923457,
+        "median": 48.0940330553405,
+        "n": 22,
+        "over120": 0,
+        "over90": 1
+      },
+      "previousMatureRootHostSeamDegrees": {
+        "max": 173.59681689895288,
+        "mean": 88.91954106456896,
+        "median": 91.49109809575046,
+        "n": 22,
+        "over120": 6,
+        "over90": 12
+      }
+    },
+    {
+      "actualFirstOriginalBuriedRootChildRing": 9,
+      "actualProtectedOuterRingIndex": 9,
+      "axis": "root/03",
+      "exactSourceMatureLocalNonadjacentTriangleContacts": 0,
+      "expectedCurrentMatureRootHostSeamDegrees": {
+        "max": 121.33687923881692,
+        "mean": 45.568959111355774,
+        "median": 50.73055359921099,
+        "n": 22,
+        "over120": 1,
+        "over90": 1
+      },
+      "previousMatureRootHostSeamDegrees": {
+        "max": 178.30270377429827,
+        "mean": 81.77514521502079,
+        "median": 79.39362113063973,
+        "n": 22,
+        "over120": 6,
+        "over90": 10
+      }
+    }
+  ],
+  "actualSourceRootProofSHA256": "dd1ccb34e4e8ec81f63b45310718b08c096145ca803bd4d07d0a3da39b1f07eb",
+  "exactExpectedStockSHA256": "aaa3a02150fe6b404da1862f86c5458c4fd6dbecc6abcdc16242a08ee7618e48",
+  "exactLocalMaterializerSHA256": "9b3111331ee908aa0c15bb24a14b73e478bc00c61a6d9432e5f3290dfe29b57a",
+  "exactNativeProbeSHA256": "ec2042d387c97ed0364bae49fa82fdcb2d32fc03da20e25dabc07b2db5645cbd",
+  "exactNativeStockGuardWrapperSHA256": "329a7e7b38806a68501e7891f168e6247956ae868c7343477145f3ca180d0074",
+  "kind": "Exact C3.9 local-only author binding and root physical native stock source readiness, no native",
+  "nativeStarted": false,
+  "pureSourceCodecClosurePreflightPassed": true,
+  "scope": "After actual new source author, separate local exact neutral binding and independent stock inspect. Native 165s/2CPU/2.5GiB/128MiB mandatory no-network guard. Actual all four evaluated original indexed root shared edge normals, no local unintended native fan-triangle crossings, original outer root endpoints below grade, and retained prior selected distal/juvenile/source/fruit/cultivar full checks. Original root camera/no render.",
+  "sourceManifestSHA256": "3a22dcce626c0221b24fc1363b8af7b19b244a16fa43c291f0a5d0947f15c8e4"
+}

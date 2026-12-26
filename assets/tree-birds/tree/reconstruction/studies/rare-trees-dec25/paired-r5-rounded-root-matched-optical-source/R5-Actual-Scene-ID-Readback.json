@@ -1,0 +1,38 @@
+{
+  "ginkgo": {
+    "actual_master_filename": "Autumn-Gold-Ginkgo-Rounded-Root-Bodies-v5.2r5.blend",
+    "actual_saved_scene_id": {
+      "actual_name": "Autumn Gold Ginkgo | Rounded Root Bodies and Living Fissures V5",
+      "actual_name_bytes": 63,
+      "decoded_field_offset": 230968,
+      "exact_null_terminated": true,
+      "field_sha256": "4a4ffa8794cbedc6ed2c66039049664e9914d2897af34d8cd64108cac8099c4a",
+      "sdna_type": "Scene.ID.name[66]"
+    },
+    "decoded_native_frames": 65,
+    "exact_author_receipt_sha256": "a5ed38417dfcc02cee7b24705b41d5bc4b754b4e19c978a8faf1251eb4ba22bd",
+    "master_sha256": "543a057960a4078ffee219d9c6519d8b7e45383f19030f349b004380f896c8aa",
+    "requested_scene_title": "Autumn Gold Ginkgo | Rounded Root Bodies and Living Fissures V5.2r5",
+    "requested_title_bytes": 67,
+    "scope": "Direct exact native Scene and actual author source, no Blender or geometry claim. The 63-byte name payload is truncated by Blender before original save.",
+    "species": "ginkgo"
+  },
+  "sweetgum": {
+    "actual_master_filename": "American-Sweetgum-Rounded-Root-Bodies-v4.1r5.blend",
+    "actual_saved_scene_id": {
+      "actual_name": "American Sweetgum | Rounded Root Bodies and Living Fissures V4.",
+      "actual_name_bytes": 63,
+      "decoded_field_offset": 230968,
+      "exact_null_terminated": true,
+      "field_sha256": "953895736d3b124d2d6e31153b4ff17eadf21692471f5c5aaf5e3df0341b255a",
+      "sdna_type": "Scene.ID.name[66]"
+    },
+    "decoded_native_frames": 63,
+    "exact_author_receipt_sha256": "696f525d61f66b6a6cb2c9baa41b3600b552493e19cc6be62251b0ccb9c224cf",
+    "master_sha256": "625a90e9f5204d446470f1beeaa9828cdb56123c033b730a6e5c0e1d67b46cdd",
+    "requested_scene_title": "American Sweetgum | Rounded Root Bodies and Living Fissures V4.1r5",
+    "requested_title_bytes": 66,
+    "scope": "Direct exact native Scene and actual author source, no Blender or geometry claim. The 63-byte name payload is truncated by Blender before original save.",
+    "species": "sweetgum"
+  }
+}

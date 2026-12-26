@@ -1,0 +1,470 @@
+{
+  "actualAdultWholeWoodyTwigVisibilityFromActualStoredSource": {
+    "282": 0,
+    "347": 2919,
+    "390": 26955,
+    "470": 26955,
+    "550": 26932,
+    "583": 16451,
+    "620": 2000,
+    "651": 201,
+    "672": 201
+  },
+  "actualDonorGeometrySourceSHA256": "c6aa04c954ef7b4a43c52cfceeccabf5162c4d08c25a23a0a0909ab4152fe5b9",
+  "actualLostRealWoodyTwigInstancesFromF470ToF651": 26754,
+  "actualNativeSourceSHA256": "f7c92e7c0520b964eb9c95005bc36c584b9a417e744c80e6fc49fde9ad01fac0",
+  "actualNativeWholeSprayVisibilitySourceSHA256": "5c1852bf2f3c2d045f63d7194b64d15839998717101ccfc20455109058c79651",
+  "actualOriginalAdultSpraySourceRows": 26955,
+  "actualOriginalNativeRawSHA256": "0162c2225f0207a3bea4a7bac96f62f80fb9b6666e3dc3e1ab5beca190c2b3d2",
+  "actualSourceAuthorReceiptSHA256": "5f6db52ed82bec71fcb56dabd85a5f67d56de4add2add1793d5c651dd97e46f8",
+  "allSourceGroupFindings": [
+    {
+      "actualFullSprayDonorFaces": 612,
+      "actualLeafSubsetCounts": [
+        10,
+        8,
+        6,
+        4,
+        2,
+        1
+      ],
+      "actualMinimumAndMaximumRealSpecimenScale": [
+        0.7703903317451477,
+        1.2790560722351074
+      ],
+      "actualOriginalSourceStationCount": 6742,
+      "actualSourceTwigLengthMRangeBeforeStationScale": [
+        0.38,
+        0.51
+      ],
+      "allOriginalSourceVariantMeshesRetainSameRealTwigFaces": true,
+      "allSourceDates": [
+        {
+          "frame": 132,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 161,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 193,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 267,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 282,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 347,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 726
+        },
+        {
+          "frame": 390,
+          "originalVisibleFullScaleTwigInstances": 6537,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6742
+        },
+        {
+          "frame": 470,
+          "originalVisibleFullScaleTwigInstances": 6742,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6742
+        },
+        {
+          "frame": 550,
+          "originalVisibleFullScaleTwigInstances": 6734,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6734
+        },
+        {
+          "frame": 583,
+          "originalVisibleFullScaleTwigInstances": 4119,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 4119
+        },
+        {
+          "frame": 620,
+          "originalVisibleFullScaleTwigInstances": 481,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 481
+        },
+        {
+          "frame": 651,
+          "originalVisibleFullScaleTwigInstances": 17,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 17
+        },
+        {
+          "frame": 672,
+          "originalVisibleFullScaleTwigInstances": 17,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 17
+        }
+      ],
+      "group": "adult spray 0"
+    },
+    {
+      "actualFullSprayDonorFaces": 612,
+      "actualLeafSubsetCounts": [
+        10,
+        8,
+        6,
+        4,
+        2,
+        1
+      ],
+      "actualMinimumAndMaximumRealSpecimenScale": [
+        0.7700676321983337,
+        1.2791951894760132
+      ],
+      "actualOriginalSourceStationCount": 6740,
+      "actualSourceTwigLengthMRangeBeforeStationScale": [
+        0.38,
+        0.51
+      ],
+      "allOriginalSourceVariantMeshesRetainSameRealTwigFaces": true,
+      "allSourceDates": [
+        {
+          "frame": 132,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 161,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 193,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 267,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 282,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 347,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 706
+        },
+        {
+          "frame": 390,
+          "originalVisibleFullScaleTwigInstances": 6530,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6740
+        },
+        {
+          "frame": 470,
+          "originalVisibleFullScaleTwigInstances": 6740,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6740
+        },
+        {
+          "frame": 550,
+          "originalVisibleFullScaleTwigInstances": 6733,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6733
+        },
+        {
+          "frame": 583,
+          "originalVisibleFullScaleTwigInstances": 4119,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 4119
+        },
+        {
+          "frame": 620,
+          "originalVisibleFullScaleTwigInstances": 509,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 509
+        },
+        {
+          "frame": 651,
+          "originalVisibleFullScaleTwigInstances": 80,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 80
+        },
+        {
+          "frame": 672,
+          "originalVisibleFullScaleTwigInstances": 80,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 80
+        }
+      ],
+      "group": "adult spray 1"
+    },
+    {
+      "actualFullSprayDonorFaces": 612,
+      "actualLeafSubsetCounts": [
+        10,
+        8,
+        6,
+        4,
+        2,
+        1
+      ],
+      "actualMinimumAndMaximumRealSpecimenScale": [
+        0.7700603008270264,
+        1.2780178785324097
+      ],
+      "actualOriginalSourceStationCount": 6719,
+      "actualSourceTwigLengthMRangeBeforeStationScale": [
+        0.38,
+        0.51
+      ],
+      "allOriginalSourceVariantMeshesRetainSameRealTwigFaces": true,
+      "allSourceDates": [
+        {
+          "frame": 132,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 161,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 193,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 267,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 282,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 347,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 730
+        },
+        {
+          "frame": 390,
+          "originalVisibleFullScaleTwigInstances": 6513,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6719
+        },
+        {
+          "frame": 470,
+          "originalVisibleFullScaleTwigInstances": 6719,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6719
+        },
+        {
+          "frame": 550,
+          "originalVisibleFullScaleTwigInstances": 6716,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6716
+        },
+        {
+          "frame": 583,
+          "originalVisibleFullScaleTwigInstances": 4070,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 4070
+        },
+        {
+          "frame": 620,
+          "originalVisibleFullScaleTwigInstances": 486,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 486
+        },
+        {
+          "frame": 651,
+          "originalVisibleFullScaleTwigInstances": 18,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 18
+        },
+        {
+          "frame": 672,
+          "originalVisibleFullScaleTwigInstances": 18,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 18
+        }
+      ],
+      "group": "adult spray 2"
+    },
+    {
+      "actualFullSprayDonorFaces": 612,
+      "actualLeafSubsetCounts": [
+        10,
+        8,
+        6,
+        4,
+        2,
+        1
+      ],
+      "actualMinimumAndMaximumRealSpecimenScale": [
+        0.770365297794342,
+        1.2783281803131104
+      ],
+      "actualOriginalSourceStationCount": 6754,
+      "actualSourceTwigLengthMRangeBeforeStationScale": [
+        0.38,
+        0.51
+      ],
+      "allOriginalSourceVariantMeshesRetainSameRealTwigFaces": true,
+      "allSourceDates": [
+        {
+          "frame": 132,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 161,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 193,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 267,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 282,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 347,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 757
+        },
+        {
+          "frame": 390,
+          "originalVisibleFullScaleTwigInstances": 6574,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6754
+        },
+        {
+          "frame": 470,
+          "originalVisibleFullScaleTwigInstances": 6754,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6754
+        },
+        {
+          "frame": 550,
+          "originalVisibleFullScaleTwigInstances": 6749,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 6749
+        },
+        {
+          "frame": 583,
+          "originalVisibleFullScaleTwigInstances": 4143,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 4143
+        },
+        {
+          "frame": 620,
+          "originalVisibleFullScaleTwigInstances": 524,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 524
+        },
+        {
+          "frame": 651,
+          "originalVisibleFullScaleTwigInstances": 86,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 86
+        },
+        {
+          "frame": 672,
+          "originalVisibleFullScaleTwigInstances": 86,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 86
+        }
+      ],
+      "group": "adult spray 3"
+    },
+    {
+      "actualFullSprayDonorFaces": 612,
+      "actualLeafSubsetCounts": [
+        10,
+        8,
+        6,
+        4,
+        2,
+        1
+      ],
+      "actualMinimumAndMaximumRealSpecimenScale": [
+        0.6600131988525391,
+        0.9299460649490356
+      ],
+      "actualOriginalSourceStationCount": 9201,
+      "actualSourceTwigLengthMRangeBeforeStationScale": [
+        0.38,
+        0.51
+      ],
+      "allOriginalSourceVariantMeshesRetainSameRealTwigFaces": true,
+      "allSourceDates": [
+        {
+          "frame": 132,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 161,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 15
+        },
+        {
+          "frame": 193,
+          "originalVisibleFullScaleTwigInstances": 72,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 553
+        },
+        {
+          "frame": 267,
+          "originalVisibleFullScaleTwigInstances": 2596,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 3126
+        },
+        {
+          "frame": 282,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 347,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 390,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 470,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 550,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 583,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 620,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 651,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        },
+        {
+          "frame": 672,
+          "originalVisibleFullScaleTwigInstances": 0,
+          "wholeOriginalWoodyTwigAndFoliageInstancesExpectedVisibleFromActualNativeScalarFields": 0
+        }
+      ],
+      "group": "young spray"
+    }
+  ],
+  "kind": "Actual exact native saved scalar bytes and authored source reveal leaf-visibility also removes real woody spray support; no native eval or optical",
+  "limitation": "This is exact stored native field and actual source geometry/visibility audit, not current evaluated native count or rendered pixel claim. Twig support is genuinely native donor geometry, retained across blade-count variants but absent when whole instance visibility ends. Need separate persistent rooted twig source and individual fixed node expansion; preserve original leaf chronology and dimensions.",
+  "nativeStarted": false
+}

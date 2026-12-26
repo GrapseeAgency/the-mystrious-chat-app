@@ -1,0 +1,30 @@
+{
+  "scope": "Source-only targeted biological new leaf station candidate from actual prior accepted tree and actual measured gaps. Three true Cam candidate leaves on two existing axes and three genuine clustered Rhodo candidate leaves on one axis; no blanket filling or changes to original source. Cam 449 actual native-body stored-coordinate physical source checks pass under unchanged native insertion/exterior/fall criteria. Rhodo actual same-source body proof remains pending actual local acceptance. No native derivative, no visual/remote/app claim. All older masters immutable.",
+  "files": [
+    {
+      "path": "actual-cam-v24731-stored-body-distal-candidate-physics.json",
+      "bytes": 137035,
+      "sha256": "714ec2301ffd85c96156db216298907bf1530e5eda196130ccc3c66db6355694"
+    },
+    {
+      "path": "audit_actual_cam_distal_candidate.py",
+      "bytes": 7606,
+      "sha256": "0107af33f44a08896a7e744d9352696deb88200e5a974e0b9486b5b7d94fa0e8"
+    },
+    {
+      "path": "audit_targeted_distal_candidate.py",
+      "bytes": 3018,
+      "sha256": "db352e344f21d7960e8feee25fd67c8cc897cdbcbcc9cdc75621d0976f8908a4"
+    },
+    {
+      "path": "targeted-distal-f180-source-node-candidate.json",
+      "bytes": 23543,
+      "sha256": "1a9ad190f47bca46af7e5caafdc1202ff696c64c625802e3d9a5ac944a134c82"
+    },
+    {
+      "path": "targeted_distal_live_nodes.py",
+      "bytes": 7314,
+      "sha256": "dc33d1fad072861f9ff3480f65f5586e9a079da85b8bb8a2ede025b3f8148001"
+    }
+  ]
+}

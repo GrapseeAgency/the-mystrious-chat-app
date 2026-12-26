@@ -1,0 +1,389 @@
+{
+  "scope": "Actual source-only dual native face fan parent cap/exterior shoot seat diagnostic at largest real owner lag per selected early primary and adjacent half frame. Full actual whole-wood/sibling/organ station checks and native visual acceptance pending. This is a measured focal gate, no source author or renderer.",
+  "source_master_sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+  "source_velocity_plan_sha256": "7d5965a93e228790a9f39576d83d7a7615d1469126a5603e027b9cccf377b1c4",
+  "source_topology_sha256": "7114b3ff5f75fc2ac8e777d45c41264d2b7d64fbc5a2a96cc7e29ce9167e53c7",
+  "actual_source_focal_pose_count": 14,
+  "actual_focal_parent_seat_rows": [
+    {
+      "axis": 7,
+      "actual_source_frame": 234,
+      "actual_old_candidate_scale": [
+        0.9446064233779907,
+        0.8614639639854431
+      ],
+      "actual_basal_center_motion_m": 4.851735885228098e-09,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.010758385472358533,
+        -0.01075838538851208
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -9.461479108638544e-05,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 7,
+      "actual_source_frame": 234.5,
+      "actual_old_candidate_scale": [
+        0.9650145769119263,
+        0.8831517994403839
+      ],
+      "actual_basal_center_motion_m": 1.7144803995419372e-06,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.010891676850395429,
+        -0.010893212945168235
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -9.813329083913427e-05,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 75,
+      "actual_source_frame": 254,
+      "actual_old_candidate_scale": [
+        0.9854227304458618,
+        0.8971980214118958
+      ],
+      "actual_basal_center_motion_m": 9.427830785780038e-09,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.002611902439150932,
+        -0.002611902498357867
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -0.0001424302905022666,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 75,
+      "actual_source_frame": 254.5,
+      "actual_old_candidate_scale": [
+        0.9927113652229309,
+        0.9112425744533539
+      ],
+      "actual_basal_center_motion_m": 1.249567365620277e-05,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.0026678269101326666,
+        -0.0026691974201196035
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -0.00013790556488123067,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 137,
+      "actual_source_frame": 255,
+      "actual_old_candidate_scale": [
+        0.9854227304458618,
+        0.8863940238952637
+      ],
+      "actual_basal_center_motion_m": 5.3476664931409205e-09,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.002470108245296579,
+        -0.002470108334306398
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -0.00015695666256833958,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 137,
+      "actual_source_frame": 255.5,
+      "actual_old_candidate_scale": [
+        0.9927113652229309,
+        0.9022791683673859
+      ],
+      "actual_basal_center_motion_m": 1.807046584991745e-05,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.0025244805237841614,
+        -0.002526260758819347
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -0.00015181074652234345,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 307,
+      "actual_source_frame": 224,
+      "actual_old_candidate_scale": [
+        0.9854227304458618,
+        0.9255273938179016
+      ],
+      "actual_basal_center_motion_m": 1.4293919683701256e-09,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.005189150842133391,
+        -0.005189151111803809
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -6.099456632270399e-05,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 307,
+      "actual_source_frame": 224.5,
+      "actual_old_candidate_scale": [
+        0.9927113652229309,
+        0.9351462721824646
+      ],
+      "actual_basal_center_motion_m": 1.2422480233358293e-06,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.005317135746579449,
+        -0.005318001920382898
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -6.472466760413121e-05,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 393,
+      "actual_source_frame": 238,
+      "actual_old_candidate_scale": [
+        0.9446064233779907,
+        0.8624893426895142
+      ],
+      "actual_basal_center_motion_m": 8.673229909272185e-09,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.002999274393979546,
+        -0.0029992749462179648
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -8.989403118620128e-05,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 393,
+      "actual_source_frame": 238.5,
+      "actual_old_candidate_scale": [
+        0.9650145769119263,
+        0.8872919678688049
+      ],
+      "actual_basal_center_motion_m": 1.8030348461864363e-05,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.0030846783989842094,
+        -0.0030853329287849865
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -8.794683796836374e-05,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 439,
+      "actual_source_frame": 243,
+      "actual_old_candidate_scale": [
+        0.9446064233779907,
+        0.8744506239891052
+      ],
+      "actual_basal_center_motion_m": 4.022664100858155e-10,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.003087592585041704,
+        -0.0030875928935232195
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -0.00010456239095524701,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 439,
+      "actual_source_frame": 243.5,
+      "actual_old_candidate_scale": [
+        0.9650145769119263,
+        0.9028374254703522
+      ],
+      "actual_basal_center_motion_m": 4.687686439585677e-05,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.003149585281833086,
+        -0.003147868757452321
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -9.611686492330186e-05,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 510,
+      "actual_source_frame": 222,
+      "actual_old_candidate_scale": [
+        1.0,
+        0.9711093306541443
+      ],
+      "actual_basal_center_motion_m": 3.571997744871256e-09,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.002018992225044421,
+        -0.0020189917469276577
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -2.8948242066708036e-05,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    },
+    {
+      "axis": 510,
+      "actual_source_frame": 222.5,
+      "actual_old_candidate_scale": [
+        1.0,
+        0.9755463302135468
+      ],
+      "actual_basal_center_motion_m": 1.331485321999246e-06,
+      "actual_old_candidate_basal_center_signed_parent_skin_m": [
+        -0.0021310610749711526,
+        -0.0021303634937823654
+      ],
+      "actual_old_candidate_exterior_vertices": [
+        132,
+        132
+      ],
+      "actual_old_candidate_exterior_tip_vertices": [
+        11,
+        11
+      ],
+      "actual_old_candidate_supported_cap_vertices": [
+        11,
+        11
+      ],
+      "actual_added_worst_parent_cap_clearance_m": -2.6806506956326623e-05,
+      "actual_focal_parent_and_old_exterior_tip_gate_passed": true
+    }
+  ],
+  "actual_failure_rows": [],
+  "actual_all_focal_parent_seat_gates_passed": true
+}

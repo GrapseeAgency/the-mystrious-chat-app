@@ -1,0 +1,1575 @@
+{
+  "actualAllSourceMatureWindIntegerFrames": 391,
+  "actualCandidateRootAndOtherNonAdjacentTrianglePairs": 3221,
+  "actualCurrentMatureRootWoodSourceSHA256": "617c920b498cda1f804e010a9a386dac118db75caaf58dab3bc7f2b157511913",
+  "actualEmulatedTotalRootLocalTriangleContacts": 0,
+  "actualMatureSourceFrames": [
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 282
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 283
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 284
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 285
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 286
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 287
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 288
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 289
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 290
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 291
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 292
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 293
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 294
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 295
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 296
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 297
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 298
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 299
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 300
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 301
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 302
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 303
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 304
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 305
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 306
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 307
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 308
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 309
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 310
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 311
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 312
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 313
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 314
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 315
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 316
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 317
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 318
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 319
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 320
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 321
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 322
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 323
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 324
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 325
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 326
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 327
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 328
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 329
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 330
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 331
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 332
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 333
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 334
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 335
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 336
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 337
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 338
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 339
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 340
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 341
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 342
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 343
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 344
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 345
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 346
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 347
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 348
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 349
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 350
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 351
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 352
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 353
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 354
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 355
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 356
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 357
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 358
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 359
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 360
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 361
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 362
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 363
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 364
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 365
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 366
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 367
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 368
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 369
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 370
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 371
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 372
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 373
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 374
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 375
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 376
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 377
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 378
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 379
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 380
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 381
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 382
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 383
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 384
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 385
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 386
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 387
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 388
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 389
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 390
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 391
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 392
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 393
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 394
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 395
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 396
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 397
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 398
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 399
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 400
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 401
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 402
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 403
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 404
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 405
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 406
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 407
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 408
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 409
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 410
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 411
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 412
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 413
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 414
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 415
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 416
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 417
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 418
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 419
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 420
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 421
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 422
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 423
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 424
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 425
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 426
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 427
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 428
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 429
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 430
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 431
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 432
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 433
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 434
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 435
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 436
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 437
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 438
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 439
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 440
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 441
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 442
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 443
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 444
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 445
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 446
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 447
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 448
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 449
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 450
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 451
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 452
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 453
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 454
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 455
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 456
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 457
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 458
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 459
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 460
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 461
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 462
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 463
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 464
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 465
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 466
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 467
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 468
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 469
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 470
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 471
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 472
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 473
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 474
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 475
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 476
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 477
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 478
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 479
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 480
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 481
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 482
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 483
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 484
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 485
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 486
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 487
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 488
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 489
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 490
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 491
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 492
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 493
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 494
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 495
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 496
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 497
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 498
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 499
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 500
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 501
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 502
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 503
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 504
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 505
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 506
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 507
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 508
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 509
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 510
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 511
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 512
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 513
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 514
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 515
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 516
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 517
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 518
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 519
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 520
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 521
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 522
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 523
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 524
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 525
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 526
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 527
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 528
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 529
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 530
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 531
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 532
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 533
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 534
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 535
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 536
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 537
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 538
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 539
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 540
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 541
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 542
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 543
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 544
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 545
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 546
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 547
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 548
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 549
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 550
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 551
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 552
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 553
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 554
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 555
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 556
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 557
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 558
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 559
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 560
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 561
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 562
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 563
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 564
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 565
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 566
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 567
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 568
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 569
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 570
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 571
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 572
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 573
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 574
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 575
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 576
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 577
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 578
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 579
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 580
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 581
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 582
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 583
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 584
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 585
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 586
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 587
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 588
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 589
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 590
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 591
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 592
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 593
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 594
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 595
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 596
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 597
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 598
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 599
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 600
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 601
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 602
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 603
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 604
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 605
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 606
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 607
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 608
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 609
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 610
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 611
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 612
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 613
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 614
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 615
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 616
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 617
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 618
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 619
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 620
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 621
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 622
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 623
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 624
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 625
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 626
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 627
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 628
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 629
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 630
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 631
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 632
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 633
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 634
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 635
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 636
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 637
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 638
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 639
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 640
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 641
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 642
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 643
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 644
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 645
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 646
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 647
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 648
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 649
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 650
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 651
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 652
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 653
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 654
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 655
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 656
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 657
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 658
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 659
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 660
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 661
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 662
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 663
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 664
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 665
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 666
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 667
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 668
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 669
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 670
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 671
+    },
+    {
+      "actualEmulatedRootLocalNonadjacentTriangleContacts": 0,
+      "frame": 672
+    }
+  ],
+  "kind": "Exact C3.9 true proximal root source topology mature seasonal wind arithmetic preflight, not native",
+  "nativeStarted": false,
+  "sourceRootPolicySHA256": "315e28d31fd5777da899ea0d70e66d31fa926ae316380924b5bf366ea1d5fb9e"
+}

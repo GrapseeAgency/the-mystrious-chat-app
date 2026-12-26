@@ -1,0 +1,59 @@
+{
+  "actual_current_stock_candidate_adult_sha256": "8abd079494c1828725ca633e1d1701dbf15b7e21f6a54d6ac7f616c29dd84ae0",
+  "actual_prior_r4_camera": {
+    "lens_mm": 42.0,
+    "location": [
+      2.293846607208252,
+      -2.0101661682128906,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1350672245025635,
+      4.201550396487619e-08,
+      0.851213812828064
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "actual_prior_r4_optical_receipt_sha256": "866999b1e129975e121d147f2fd130fd0961ee73b1b529f09353f82682be6cff",
+  "after_saved_r5": {
+    "actual_saved_source_root_counts": {
+      "1": 36,
+      "2": 23,
+      "3": 35,
+      "4": 22,
+      "5": 34,
+      "6": 22,
+      "7": 34
+    },
+    "inside_fraction": 1.0,
+    "same_crop_margin_pixels": [
+      96.76855560425662,
+      65.64525434833592,
+      93.20955462368875,
+      24.865702454746156
+    ],
+    "samples": 336
+  },
+  "before_saved_r4": {
+    "actual_saved_source_root_counts": {
+      "1": 37,
+      "2": 25,
+      "3": 37,
+      "4": 22,
+      "5": 35,
+      "6": 23,
+      "7": 33
+    },
+    "inside_fraction": 1.0,
+    "same_crop_margin_pixels": [
+      90.40288445213736,
+      71.97293214651344,
+      81.18582416890854,
+      24.865702454746156
+    ],
+    "samples": 342
+  },
+  "schema": "anuxeve.rare-tree.r5-source-before-after-same-root-lens-projection.v1",
+  "scope": "Exact current R4 saved and independently stock-proved proposed R5 saved shape coordinates through actual previous physical camera. Not actual evaluated wind or raster.",
+  "species": "ginkgo"
+}

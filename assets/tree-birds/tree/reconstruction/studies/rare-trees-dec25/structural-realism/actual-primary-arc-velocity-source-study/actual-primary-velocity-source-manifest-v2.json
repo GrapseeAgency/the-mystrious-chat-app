@@ -1,0 +1,125 @@
+{
+  "scope": "Actual source-only physically smoother early direct primary branch arc speed candidate, correct existing young timing and original wood/season/owner lineage retained. V1 early gate defect preserved. V2 actual literal source transform patches above, pending seven distinct actual pure integer and half-integer contact gates, no native author or production claim. Separate from prior lower-root crest and later V5 upper key geometry.",
+  "files": [
+    {
+      "path": "actual_primary_early_arc_velocity_easing_probe.py",
+      "bytes": 12306,
+      "sha256": "39e2b54d23c5900fd75f8556dee2b4c7ef02d587db4c9ca5b044e0d1b3e8383e"
+    },
+    {
+      "path": "actual_primary_early_arc_velocity_easing_probe_v2.py",
+      "bytes": 12676,
+      "sha256": "bae798b3a6256733dafa0b2a08a894ddc9f87a966d1a37b5058b3d904e8f67d7"
+    },
+    {
+      "path": "verify_actual_primary_velocity_physical_support_v2.py",
+      "bytes": 17697,
+      "sha256": "ef4ca682c393d3f2ade52541f4a053b3a2b4f0a44b8a255ced5c5334adde1a0b"
+    },
+    {
+      "path": "no_network_primary_velocity_physical_support_v2_exec.py",
+      "bytes": 3220,
+      "sha256": "48247c6cdd6ba0b81ff24f0a5ecb311720fb408daa721d58ba0cff40aecad70d"
+    },
+    {
+      "path": "run_primary_velocity_physical_support_v2_pure_guarded.sh",
+      "bytes": 3463,
+      "sha256": "b6129fcb25ec420fb7a7c5174fda842d5259086d7532190bf1fcd77b2eb75372"
+    },
+    {
+      "path": "actual-source-velocity-probe-v2-attempt1/actual-v1-positive-onset-negative-and-v2-repair.json",
+      "bytes": 1640,
+      "sha256": "c0f02c74bc609ae699c0722d0e3c6adda3d25e674003c6cfffef067a1c60aac6"
+    },
+    {
+      "path": "actual-source-velocity-probe-attempt1/jac-actual-primary-arc-velocity-source-probe.json",
+      "bytes": 36461,
+      "sha256": "819999fdd6bce21fc1e5b41fc1cd6dfdfb04878ce6b18ed1d270b36491bf94d5"
+    },
+    {
+      "path": "actual-source-velocity-probe-v2-attempt1/jac-actual-primary-arc-velocity-source-probe.json",
+      "bytes": 37106,
+      "sha256": "7d5965a93e228790a9f39576d83d7a7615d1469126a5603e027b9cccf377b1c4"
+    },
+    {
+      "path": "actual-source-velocity-probe-attempt1/silk-actual-primary-arc-velocity-source-probe.json",
+      "bytes": 22144,
+      "sha256": "061c5ec701bebbef1adbb9de74a627169fc3f12269c25295ce7f122d7d3c55b4"
+    },
+    {
+      "path": "actual-source-velocity-probe-v2-attempt1/silk-actual-primary-arc-velocity-source-probe.json",
+      "bytes": 22591,
+      "sha256": "d0a6aecfa4eaf4adf7a0dd9ba3e71f2f8cba20c576b3c525ecc52087cbe0a127"
+    }
+  ],
+  "actual_species_source_easing_summary": {
+    "jac": {
+      "actual_selected_primary_axes": [
+        7,
+        75,
+        137,
+        307,
+        393,
+        439,
+        510
+      ],
+      "actual_peak_speed_reduction_fraction_range": [
+        0.12780367530339487,
+        0.17999973635563915
+      ],
+      "actual_maximum_parent_cap_world_residual_m": 0.00011494407469185367,
+      "actual_naive_extension_worse_count": 8,
+      "actual_no_positive_onset_changes": true,
+      "required_future_half_integer_source_ticks2": [
+        [
+          437,
+          461
+        ],
+        [
+          462,
+          486
+        ],
+        [
+          487,
+          511
+        ],
+        [
+          512,
+          519
+        ]
+      ],
+      "actual_full_physical_proofs_pending": true
+    },
+    "silk": {
+      "actual_selected_primary_axes": [
+        7,
+        71,
+        122,
+        311
+      ],
+      "actual_peak_speed_reduction_fraction_range": [
+        0.17999966642721155,
+        0.17999981162687806
+      ],
+      "actual_maximum_parent_cap_world_residual_m": 0.00018908889768069114,
+      "actual_naive_extension_worse_count": 6,
+      "actual_no_positive_onset_changes": true,
+      "required_future_half_integer_source_ticks2": [
+        [
+          453,
+          477
+        ],
+        [
+          478,
+          502
+        ],
+        [
+          503,
+          515
+        ]
+      ],
+      "actual_full_physical_proofs_pending": true
+    }
+  },
+  "root_only_future_single_guard": "bash run_primary_velocity_physical_support_v2_pure_guarded.sh jac|silk source_tick2_start source_tick2_end; same no-network one CPU/3GiB/480s CPU and 540s wall. Each receipt separately accepted; do not author after any failed slot."
+}

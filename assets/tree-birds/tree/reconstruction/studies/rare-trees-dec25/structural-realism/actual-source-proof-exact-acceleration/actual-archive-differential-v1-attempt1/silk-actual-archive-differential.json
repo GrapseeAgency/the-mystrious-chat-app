@@ -1,0 +1,154 @@
+{
+  "scope": "Actual source archived geometry differential only, both existing topology fan pair ordering, counts and contact candidates byte-exact; source station order/payload exact; unchanged-root-point signed-distance payload exact. Short CPU times for sampled actual component work are not promised full-slot speedups. Full exact original receipt replay still required.",
+  "source_author_sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+  "source_ring_archive_sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+  "source_owner_archive_sha256": "8cfdbb5879cce2fa9d2d55a3e165937af240affd9842c1b57f25b83494267486",
+  "source_original_collision_kernel_sha256": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8",
+  "source_accelerator_sha256": "605fa3a96c219adc1ce983877b62ac6f8c652a13690befd65dad9484a2b56e77",
+  "species_slug": "silk",
+  "actual_component_equivalence_rows": [
+    {
+      "source_frame": 401,
+      "actual_geometry_scope": "upper",
+      "actual_both_fan_changed_pair_checks": 54,
+      "actual_ordered_pair_and_count_payload_sha256": "084072f916ecc1c58f5b0dbe685cd7f26c28bc69d5d414647c629653578f79b4",
+      "actual_possible_candidate_contacts": 0,
+      "actual_new_possible_contacts": 0,
+      "actual_shape_and_order_and_count_equal": true,
+      "actual_original_and_accelerated_pair_cpu_s": [
+        0.39210654000000034,
+        0.2147783470000002
+      ],
+      "actual_station_count": 3884,
+      "actual_station_float64_payload_sha256": "ecf16b4314b0052a11078a3cc58c7be232fd068e53e2d482709b0dfa695c0b77",
+      "actual_station_exact": true,
+      "actual_original_and_accelerated_station_cpu_s": [
+        0.0290369290000001,
+        0.01694751399999994
+      ],
+      "actual_root_shell_subset_rows": [],
+      "actual_original_and_accelerated_root_shell_cpu_s": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_frame": 738,
+      "actual_geometry_scope": "upper",
+      "actual_both_fan_changed_pair_checks": 58,
+      "actual_ordered_pair_and_count_payload_sha256": "a95d27a806972beee17e896f2193091dba838f434decbbabb221086ac0373360",
+      "actual_possible_candidate_contacts": 0,
+      "actual_new_possible_contacts": 0,
+      "actual_shape_and_order_and_count_equal": true,
+      "actual_original_and_accelerated_pair_cpu_s": [
+        0.4652036810000002,
+        0.25721912500000155
+      ],
+      "actual_station_count": 4596,
+      "actual_station_float64_payload_sha256": "acc168bb8d079023a7c36be65463ac106082fa68ec090f523f2e288898bd1e77",
+      "actual_station_exact": true,
+      "actual_original_and_accelerated_station_cpu_s": [
+        0.030293491000000117,
+        0.017304499999999834
+      ],
+      "actual_root_shell_subset_rows": [],
+      "actual_original_and_accelerated_root_shell_cpu_s": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "source_frame": 738,
+      "actual_geometry_scope": "root",
+      "actual_both_fan_changed_pair_checks": 12,
+      "actual_ordered_pair_and_count_payload_sha256": "7fc5399a4bdbc341058987a08e6bb26f5d7547dadb733ecf5f06257274dca170",
+      "actual_possible_candidate_contacts": 52,
+      "actual_new_possible_contacts": 1,
+      "actual_shape_and_order_and_count_equal": true,
+      "actual_original_and_accelerated_pair_cpu_s": [
+        0.08341058600000073,
+        0.04334647300000061
+      ],
+      "actual_station_count": 4607,
+      "actual_station_float64_payload_sha256": "5bbcf52745f4c635a50d5a0483d2f9c9a77ac75c9040cd30b22fe5d84a55cd9d",
+      "actual_station_exact": true,
+      "actual_original_and_accelerated_station_cpu_s": [
+        0.027857290000000035,
+        0.01359839900000015
+      ],
+      "actual_root_shell_subset_rows": [
+        {
+          "axis": 1,
+          "old_and_candidate_root_points": 143,
+          "actual_changed_candidate_points": 32,
+          "four_actual_signed_distance_payloads_sha256": [
+            "c0cd27ce0a0a2c1a15ebd6f11de561ac054833276349b237b2de978b893ad836",
+            "1f662b77450e3f1f79ad059eb4d2bbd9eadb62dceb231748246d13637520fa12",
+            "733d1aeae7d9dcc9b0717c9be2af6ceca89718ff4cb36a15ff960c078ea0c13c",
+            "f2256daee7ee0cbb2ac1af469f11dbc62cb0b3d1a5388651f2dd90c545dc9020"
+          ]
+        },
+        {
+          "axis": 2,
+          "old_and_candidate_root_points": 143,
+          "actual_changed_candidate_points": 0,
+          "four_actual_signed_distance_payloads_sha256": [
+            "5a775c91ac3acd04634f290c7bf11afdc0e53d679fe997a90e837799e2ad989c",
+            "1be98f437e1cac184692c6bec5c218f25e486164f5f1d7d292fe4754ca404ae0",
+            "5a775c91ac3acd04634f290c7bf11afdc0e53d679fe997a90e837799e2ad989c",
+            "1be98f437e1cac184692c6bec5c218f25e486164f5f1d7d292fe4754ca404ae0"
+          ]
+        },
+        {
+          "axis": 3,
+          "old_and_candidate_root_points": 143,
+          "actual_changed_candidate_points": 20,
+          "four_actual_signed_distance_payloads_sha256": [
+            "414606733582879ae0fdedcac7bedccc8bff3b46b309cc4dde56f9edbf49eb15",
+            "031e1c7234db40a066445bca8ceb7a64309ebe4d63011732998305a8abbd3157",
+            "1e8086602e6e776b54d5b7b1faf31875f23fe4b5fc6831bdc7cc3fd5b7ea9f92",
+            "0cb5658c47f46114391e019bb943881deea2a7970aad6fed5301ed32108f42b5"
+          ]
+        },
+        {
+          "axis": 4,
+          "old_and_candidate_root_points": 143,
+          "actual_changed_candidate_points": 0,
+          "four_actual_signed_distance_payloads_sha256": [
+            "60f09924b8bfea3a8ef0181fdb21cb75dabe396158c1cbc0d51202c8c2e3201c",
+            "a204b7b9d7bd2177c38afc992cb25b751333080ccded9259283309809f71b274",
+            "60f09924b8bfea3a8ef0181fdb21cb75dabe396158c1cbc0d51202c8c2e3201c",
+            "a204b7b9d7bd2177c38afc992cb25b751333080ccded9259283309809f71b274"
+          ]
+        },
+        {
+          "axis": 5,
+          "old_and_candidate_root_points": 143,
+          "actual_changed_candidate_points": 0,
+          "four_actual_signed_distance_payloads_sha256": [
+            "5e21009c702fa4ce78de7c0e0eed49931ab17c6a81e3253855bb6212e18f7b22",
+            "bc368d96676178e35783b8fc319cf0fecd92b4a4a1ad9de21a1b9c7ef00e93a6",
+            "5e21009c702fa4ce78de7c0e0eed49931ab17c6a81e3253855bb6212e18f7b22",
+            "bc368d96676178e35783b8fc319cf0fecd92b4a4a1ad9de21a1b9c7ef00e93a6"
+          ]
+        },
+        {
+          "axis": 6,
+          "old_and_candidate_root_points": 143,
+          "actual_changed_candidate_points": 0,
+          "four_actual_signed_distance_payloads_sha256": [
+            "1baab94102c6d10a70c3b4ac0f7fc6ef0e06b5f29529fb27a802d1d303f4afeb",
+            "d821e5fd42d1e724e8212f091c39399f936120330d24cabf2f22fe2040045ef6",
+            "1baab94102c6d10a70c3b4ac0f7fc6ef0e06b5f29529fb27a802d1d303f4afeb",
+            "d821e5fd42d1e724e8212f091c39399f936120330d24cabf2f22fe2040045ef6"
+          ]
+        }
+      ],
+      "actual_original_and_accelerated_root_shell_cpu_s": [
+        0.7218154389999998,
+        0.3846692009999999
+      ]
+    }
+  ],
+  "actual_all_tested_component_outputs_exact": true
+}

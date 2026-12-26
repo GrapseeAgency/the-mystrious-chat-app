@@ -1,0 +1,24 @@
+{
+  "actualAuthorReceiptSHA256": "ebd7e3eb120ea0e522c30fc30f7552c5b4159ba0d716994fff944c6620c5357c",
+  "bytesOutsideFieldUnchanged": true,
+  "candidateBytes": 85026538,
+  "candidateUncompressedNativeSHA256": "4e6c928fae3ebedbfd0aca5444241862cd1de6ddb3037966ad0611a649ee7e73",
+  "changedByteCount": 122,
+  "changes": [
+    {
+      "afterLength": 0,
+      "beforeLength": 122,
+      "block": "FileSelectParams",
+      "field": "dir[1090]",
+      "offset": 171816,
+      "replacement": "empty full field, no replacement path"
+    }
+  ],
+  "knownLocalPathNeedlesAbsent": true,
+  "nativeReopenPerformed": false,
+  "originalDecodedSHA256": "f7e56e002ec989a9d6b48ca637e2796a66c9dbd2f63dabb5fe249f5c765eede1",
+  "originalPreserved": true,
+  "sameStockBLENDERSDNAAndBlockInventory": true,
+  "sealedOriginalSHA256": "7386ed4ea58b4a71ba0405d1db827b65ac51e9685681d9d16227024ac6dcdb68",
+  "sourceManifestSHA256": "3a22dcce626c0221b24fc1363b8af7b19b244a16fa43c291f0a5d0947f15c8e4"
+}

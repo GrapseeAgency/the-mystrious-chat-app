@@ -1,0 +1,857 @@
+{
+  "scope": "Actual corrected source evidence candidate only, no current tree changes, no native physical proof or optical acceptance.",
+  "species": [
+    {
+      "species": "camellia-japonica",
+      "actual_source_census_frame": 180,
+      "source_original_graph_body_and_clock_retained": true,
+      "source_original_no_extra_wood_or_adult_organs": true,
+      "source_exact_prior_v245_fixed_nodes_not_modified": true,
+      "source_targets": [
+        895,
+        928,
+        958,
+        1078,
+        1231
+      ],
+      "source_candidate_distinct_fixed_leaf_nodes": [
+        {
+          "id": 20000,
+          "source_axis": 1078,
+          "station": 0.4294896313154301,
+          "arc_length_m": 0.5694170390478032,
+          "original_leader_pioneer_site": null,
+          "flush_group": 2,
+          "rank_within_flush": 0,
+          "nodes_in_group": 1,
+          "desired_azimuth_rad": 6.014006243442458,
+          "leaf_length_m": 0.059588405336571816,
+          "leaf_width_m": 0.029161400921563052,
+          "petiole_length_m": 0.006865161615869481,
+          "adult_leaf_tilt": 0.028837911217883844,
+          "reach_frame": 177,
+          "emergence_frame": 179,
+          "substantial_frame": 184,
+          "full_frame": 193,
+          "senescence_frame": 309,
+          "abscission_frame": 325,
+          "attached_scale_rows": [
+            [
+              1,
+              1e-05
+            ],
+            [
+              178,
+              1e-05
+            ],
+            [
+              179,
+              0.1
+            ],
+            [
+              182,
+              0.36
+            ],
+            [
+              184,
+              0.68
+            ],
+            [
+              193,
+              1.0
+            ],
+            [
+              324,
+              1.0
+            ],
+            [
+              325,
+              1e-05
+            ],
+            [
+              720,
+              1e-05
+            ]
+          ],
+          "attached_pitch_rows": [
+            [
+              1,
+              -0.65
+            ],
+            [
+              179,
+              -0.65
+            ],
+            [
+              182,
+              -0.42
+            ],
+            [
+              184,
+              -0.16
+            ],
+            [
+              193,
+              0.0
+            ],
+            [
+              720,
+              0.0
+            ]
+          ],
+          "source_at_first_opening_conservative_current_age_radius_m": 0.0011942671094392007,
+          "trunk_face_indices": [
+            16642,
+            16643,
+            16667,
+            16666
+          ],
+          "triangle_indices": [
+            16642,
+            16643,
+            16667
+          ],
+          "barycentric_weights": [
+            0.17000000000000004,
+            0.7226278130853803,
+            0.10737218691461974
+          ],
+          "actual_radial_direction": [
+            0.25716519892827555,
+            0.6530772506896314,
+            0.7122893829700488
+          ],
+          "actual_side_direction": [
+            -0.9649964888944614,
+            0.134299316437224,
+            0.22526755209274188
+          ],
+          "actual_trunk_tangent": [
+            0.05145713635194155,
+            -0.7452877284889152,
+            0.6647543643198522
+          ],
+          "parent_radius_m": 0.0174916494100549,
+          "actual_azimuth_rad": 5.976880023454581,
+          "actual_source_parent_face_axis_id": 1078,
+          "source_at_f180_scale": 0.18666666666666668
+        },
+        {
+          "id": 20001,
+          "source_axis": 1231,
+          "station": 0.11411796932067203,
+          "arc_length_m": 0.1792468636519067,
+          "original_leader_pioneer_site": null,
+          "flush_group": 2,
+          "rank_within_flush": 0,
+          "nodes_in_group": 1,
+          "desired_azimuth_rad": 0.6037095284783616,
+          "leaf_length_m": 0.08493383574582164,
+          "leaf_width_m": 0.04179277998874863,
+          "petiole_length_m": 0.006616390407499253,
+          "adult_leaf_tilt": -0.12597257229753603,
+          "reach_frame": 176,
+          "emergence_frame": 178,
+          "substantial_frame": 183,
+          "full_frame": 192,
+          "senescence_frame": 313,
+          "abscission_frame": 329,
+          "attached_scale_rows": [
+            [
+              1,
+              1e-05
+            ],
+            [
+              177,
+              1e-05
+            ],
+            [
+              178,
+              0.1
+            ],
+            [
+              181,
+              0.36
+            ],
+            [
+              183,
+              0.68
+            ],
+            [
+              192,
+              1.0
+            ],
+            [
+              328,
+              1.0
+            ],
+            [
+              329,
+              1e-05
+            ],
+            [
+              720,
+              1e-05
+            ]
+          ],
+          "attached_pitch_rows": [
+            [
+              1,
+              -0.65
+            ],
+            [
+              178,
+              -0.65
+            ],
+            [
+              181,
+              -0.42
+            ],
+            [
+              183,
+              -0.16
+            ],
+            [
+              192,
+              0.0
+            ],
+            [
+              720,
+              0.0
+            ]
+          ],
+          "source_at_first_opening_conservative_current_age_radius_m": 0.0007823879225475236,
+          "trunk_face_indices": [
+            18009,
+            18010,
+            18034,
+            18033
+          ],
+          "triangle_indices": [
+            18009,
+            18034,
+            18033
+          ],
+          "barycentric_weights": [
+            0.22183691136506112,
+            0.30600053557620654,
+            0.47216255305873234
+          ],
+          "actual_radial_direction": [
+            0.4039095643678856,
+            -0.5391790422485441,
+            0.7390149012111241
+          ],
+          "actual_side_direction": [
+            0.8586197704466706,
+            -0.05529433411093326,
+            -0.5096220427074706
+          ],
+          "actual_trunk_tangent": [
+            0.3156408617562869,
+            0.8403740220968109,
+            0.4406158750823413
+          ],
+          "parent_radius_m": 0.02492829024469754,
+          "actual_azimuth_rad": 0.6037095284783616,
+          "actual_source_parent_face_axis_id": 1231,
+          "source_at_f180_scale": 0.2733333333333333
+        },
+        {
+          "id": 20002,
+          "source_axis": 1231,
+          "station": 0.18854273192111032,
+          "arc_length_m": 0.2961469921205415,
+          "original_leader_pioneer_site": null,
+          "flush_group": 5,
+          "rank_within_flush": 0,
+          "nodes_in_group": 1,
+          "desired_azimuth_rad": 0.2150069048207267,
+          "leaf_length_m": 0.06523217007595065,
+          "leaf_width_m": 0.03362920253579679,
+          "petiole_length_m": 0.007880492815275928,
+          "adult_leaf_tilt": 0.36990674444695987,
+          "reach_frame": 179,
+          "emergence_frame": 180,
+          "substantial_frame": 185,
+          "full_frame": 194,
+          "senescence_frame": 313,
+          "abscission_frame": 329,
+          "attached_scale_rows": [
+            [
+              1,
+              1e-05
+            ],
+            [
+              179,
+              1e-05
+            ],
+            [
+              180,
+              0.1
+            ],
+            [
+              183,
+              0.36
+            ],
+            [
+              185,
+              0.68
+            ],
+            [
+              194,
+              1.0
+            ],
+            [
+              328,
+              1.0
+            ],
+            [
+              329,
+              1e-05
+            ],
+            [
+              720,
+              1e-05
+            ]
+          ],
+          "attached_pitch_rows": [
+            [
+              1,
+              -0.65
+            ],
+            [
+              180,
+              -0.65
+            ],
+            [
+              183,
+              -0.42
+            ],
+            [
+              185,
+              -0.16
+            ],
+            [
+              194,
+              0.0
+            ],
+            [
+              720,
+              0.0
+            ]
+          ],
+          "source_at_first_opening_conservative_current_age_radius_m": 0.0008325970175904674,
+          "trunk_face_indices": [
+            18055,
+            18056,
+            18080,
+            18079
+          ],
+          "triangle_indices": [
+            18055,
+            18080,
+            18079
+          ],
+          "barycentric_weights": [
+            0.09355083134548858,
+            0.8212658808265756,
+            0.08518328782793583
+          ],
+          "actual_radial_direction": [
+            0.007524124937315441,
+            -0.5117082708043714,
+            0.8591263196610427
+          ],
+          "actual_side_direction": [
+            0.9349045247353973,
+            -0.3012523445836407,
+            -0.18761810816693716
+          ],
+          "actual_trunk_tangent": [
+            0.3548195557930943,
+            0.8046127456567287,
+            0.476131717441226
+          ],
+          "parent_radius_m": 0.021916968451318398,
+          "actual_azimuth_rad": 0.2150069048207267,
+          "actual_source_parent_face_axis_id": 1231,
+          "source_at_f180_scale": 0.1
+        }
+      ],
+      "source_gap_potential_improvement_witnesses": [
+        {
+          "source_axis": 1231,
+          "original_conservative_f180_bare_gap_m": 0.3896670948954494,
+          "proposed_conservative_f180_remaining_bare_gap_m": 0.09352010277490783,
+          "proposed_fixed_early_leaf_count": 2,
+          "true_actual_native_surface_support_not_yet_verified": true
+        },
+        {
+          "source_axis": 1078,
+          "original_conservative_f180_bare_gap_m": 0.3155679850256643,
+          "proposed_conservative_f180_remaining_bare_gap_m": 0.17040671191385873,
+          "proposed_fixed_early_leaf_count": 1,
+          "true_actual_native_surface_support_not_yet_verified": true
+        }
+      ],
+      "source_omitted_physically_unseatable_candidates": [
+        {
+          "axis": 928,
+          "reason": "No complete directly seated candidate on naturally reached sufficiently thick current-age tissue at f180; existing source left intact."
+        },
+        {
+          "axis": 895,
+          "reason": "No complete directly seated candidate on naturally reached sufficiently thick current-age tissue at f180; existing source left intact."
+        },
+        {
+          "axis": 958,
+          "reason": "No complete directly seated candidate on naturally reached sufficiently thick current-age tissue at f180; existing source left intact."
+        }
+      ],
+      "future_actual_full_native_limit_support_and_finite_donor_gate_required": true,
+      "scope": "Proposed native-free fixed living leaf station map on exact former V246/V24731 common unmodified source topology; not applied, no native source/render or production acceptance.",
+      "exact_original_v246_shared_v24731_mixed_topology": {
+        "integrated_axes": 109,
+        "welded_child_junctions": 108,
+        "integrated_roots": 6,
+        "integrated_primary": 17,
+        "integrated_secondary": 85,
+        "leafy_twig_axes_remaining": 2499,
+        "fallback_overlapping_collars": 0,
+        "vertices": 32184,
+        "faces": 32547,
+        "manifold_edge_count": 64729,
+        "boundary_edges": 0,
+        "orientation_errors": 0,
+        "connected_components": 1,
+        "euler_characteristic": 2
+      },
+      "source_actual_census_sha256": "33b7b397e9753e6a626c8df90281acdeaf260dad4702a60b216a54dd888da204",
+      "source_exact_existing_v245_node_proof_sha256": "8f3dd675a4e55180de533e4f09150fa067d76ebe8f7fbab048dd7b26f05b03ba",
+      "source_exact_v24731_juvenile_age_radius_source_sha256": "ba75f2394e0126cafe9536f77d2a1f5b0177712c210e01a58a12b92cb483bbaf"
+    },
+    {
+      "species": "rhododendron-arboreum",
+      "actual_source_census_frame": 180,
+      "source_original_graph_body_and_clock_retained": true,
+      "source_original_no_extra_wood_or_adult_organs": true,
+      "source_exact_prior_v245_fixed_nodes_not_modified": true,
+      "source_targets": [
+        743,
+        929,
+        1079,
+        1232
+      ],
+      "source_candidate_distinct_fixed_leaf_nodes": [
+        {
+          "id": 20000,
+          "source_axis": 929,
+          "station": 0.06964572683851611,
+          "arc_length_m": 0.08666915789351039,
+          "original_leader_pioneer_site": null,
+          "flush_group": 0,
+          "rank_within_flush": 0,
+          "nodes_in_group": 3,
+          "desired_azimuth_rad": 2.6787638336464874,
+          "leaf_length_m": 0.11676701049466309,
+          "leaf_width_m": 0.03676492339516209,
+          "petiole_length_m": 0.01763658558578357,
+          "adult_leaf_tilt": -0.03726262275324055,
+          "reach_frame": 176,
+          "emergence_frame": 179,
+          "substantial_frame": 185,
+          "full_frame": 195,
+          "senescence_frame": 303,
+          "abscission_frame": 319,
+          "attached_scale_rows": [
+            [
+              1,
+              1e-05
+            ],
+            [
+              178,
+              1e-05
+            ],
+            [
+              179,
+              0.1
+            ],
+            [
+              182,
+              0.36
+            ],
+            [
+              185,
+              0.68
+            ],
+            [
+              195,
+              1.0
+            ],
+            [
+              318,
+              1.0
+            ],
+            [
+              319,
+              1e-05
+            ],
+            [
+              720,
+              1e-05
+            ]
+          ],
+          "attached_pitch_rows": [
+            [
+              1,
+              -0.74
+            ],
+            [
+              179,
+              -0.74
+            ],
+            [
+              182,
+              -0.5
+            ],
+            [
+              185,
+              -0.16
+            ],
+            [
+              195,
+              0.0
+            ],
+            [
+              720,
+              0.0
+            ]
+          ],
+          "source_at_first_opening_conservative_current_age_radius_m": 0.0008380073068723011,
+          "trunk_face_indices": [
+            15927,
+            15928,
+            15944,
+            15943
+          ],
+          "triangle_indices": [
+            15927,
+            15944,
+            15943
+          ],
+          "barycentric_weights": [
+            0.07317917051152123,
+            0.821416088010146,
+            0.10540474147833279
+          ],
+          "actual_radial_direction": [
+            0.5468315413951613,
+            -0.4192260821415039,
+            -0.7247239180458149
+          ],
+          "actual_side_direction": [
+            0.2160467167273924,
+            0.9069478582584601,
+            -0.3616205173821115
+          ],
+          "actual_trunk_tangent": [
+            0.8088875580244178,
+            0.04117128189256561,
+            0.5865201139096738
+          ],
+          "parent_radius_m": 0.014452731395148893,
+          "actual_azimuth_rad": 2.6787638336464874,
+          "actual_source_parent_face_axis_id": 929,
+          "source_at_f180_scale": 0.18666666666666668
+        },
+        {
+          "id": 20001,
+          "source_axis": 929,
+          "station": 0.08462431486880466,
+          "arc_length_m": 0.1053089462904202,
+          "original_leader_pioneer_site": null,
+          "flush_group": 0,
+          "rank_within_flush": 1,
+          "nodes_in_group": 3,
+          "desired_azimuth_rad": 5.0787270633751405,
+          "leaf_length_m": 0.08615485691623957,
+          "leaf_width_m": 0.025571864234257852,
+          "petiole_length_m": 0.012876916240697839,
+          "adult_leaf_tilt": 0.17487205194474587,
+          "reach_frame": 176,
+          "emergence_frame": 180,
+          "substantial_frame": 186,
+          "full_frame": 196,
+          "senescence_frame": 310,
+          "abscission_frame": 326,
+          "attached_scale_rows": [
+            [
+              1,
+              1e-05
+            ],
+            [
+              179,
+              1e-05
+            ],
+            [
+              180,
+              0.1
+            ],
+            [
+              183,
+              0.36
+            ],
+            [
+              186,
+              0.68
+            ],
+            [
+              196,
+              1.0
+            ],
+            [
+              325,
+              1.0
+            ],
+            [
+              326,
+              1e-05
+            ],
+            [
+              720,
+              1e-05
+            ]
+          ],
+          "attached_pitch_rows": [
+            [
+              1,
+              -0.74
+            ],
+            [
+              180,
+              -0.74
+            ],
+            [
+              183,
+              -0.5
+            ],
+            [
+              186,
+              -0.16
+            ],
+            [
+              196,
+              0.0
+            ],
+            [
+              720,
+              0.0
+            ]
+          ],
+          "source_at_first_opening_conservative_current_age_radius_m": 0.000955545068163052,
+          "trunk_face_indices": [
+            15949,
+            15950,
+            15966,
+            15965
+          ],
+          "triangle_indices": [
+            15949,
+            15950,
+            15966
+          ],
+          "barycentric_weights": [
+            0.17000000000000004,
+            0.5531380728184963,
+            0.27686192718150376
+          ],
+          "actual_radial_direction": [
+            -0.23815845951838752,
+            0.9360700105949573,
+            0.2589468737493952
+          ],
+          "actual_side_direction": [
+            -0.5395415105504286,
+            -0.34920716308520466,
+            0.7661261747538359
+          ],
+          "actual_trunk_tangent": [
+            0.8075738396907062,
+            0.04274684216102873,
+            0.5882152675105176
+          ],
+          "parent_radius_m": 0.013814876912912338,
+          "actual_azimuth_rad": 5.03832921819463,
+          "actual_source_parent_face_axis_id": 929,
+          "source_at_f180_scale": 0.1
+        },
+        {
+          "id": 20002,
+          "source_axis": 929,
+          "station": 0.09960290289909321,
+          "arc_length_m": 0.12394873468733002,
+          "original_leader_pioneer_site": null,
+          "flush_group": 0,
+          "rank_within_flush": 2,
+          "nodes_in_group": 3,
+          "desired_azimuth_rad": 1.1955049859242077,
+          "leaf_length_m": 0.11213689914705652,
+          "leaf_width_m": 0.03311385751358792,
+          "petiole_length_m": 0.010921996147355584,
+          "adult_leaf_tilt": -0.12806216771157425,
+          "reach_frame": 177,
+          "emergence_frame": 180,
+          "substantial_frame": 186,
+          "full_frame": 196,
+          "senescence_frame": 317,
+          "abscission_frame": 333,
+          "attached_scale_rows": [
+            [
+              1,
+              1e-05
+            ],
+            [
+              179,
+              1e-05
+            ],
+            [
+              180,
+              0.1
+            ],
+            [
+              183,
+              0.36
+            ],
+            [
+              186,
+              0.68
+            ],
+            [
+              196,
+              1.0
+            ],
+            [
+              332,
+              1.0
+            ],
+            [
+              333,
+              1e-05
+            ],
+            [
+              720,
+              1e-05
+            ]
+          ],
+          "attached_pitch_rows": [
+            [
+              1,
+              -0.74
+            ],
+            [
+              180,
+              -0.74
+            ],
+            [
+              183,
+              -0.5
+            ],
+            [
+              186,
+              -0.16
+            ],
+            [
+              196,
+              0.0
+            ],
+            [
+              720,
+              0.0
+            ]
+          ],
+          "source_at_first_opening_conservative_current_age_radius_m": 0.0009214328318714523,
+          "trunk_face_indices": [
+            15940,
+            15941,
+            15957,
+            15956
+          ],
+          "triangle_indices": [
+            15940,
+            15957,
+            15956
+          ],
+          "barycentric_weights": [
+            0.37479881630015777,
+            0.17,
+            0.4552011836998422
+          ],
+          "actual_radial_direction": [
+            -0.13342110688250058,
+            -0.9569787537193766,
+            0.2576634882321454
+          ],
+          "actual_side_direction": [
+            0.580476458879256,
+            -0.2861841927612505,
+            -0.7623291208530544
+          ],
+          "actual_trunk_tangent": [
+            0.8032719893817086,
+            0.04785679411849456,
+            0.5936866499521883
+          ],
+          "parent_radius_m": 0.013491815459519258,
+          "actual_azimuth_rad": 1.2448560889849556,
+          "actual_source_parent_face_axis_id": 929,
+          "source_at_f180_scale": 0.1
+        }
+      ],
+      "source_gap_potential_improvement_witnesses": [
+        {
+          "source_axis": 929,
+          "original_conservative_f180_bare_gap_m": 0.4050344088093084,
+          "proposed_conservative_f180_remaining_bare_gap_m": 0.28108567412197843,
+          "proposed_fixed_early_leaf_count": 3,
+          "true_actual_native_surface_support_not_yet_verified": true
+        }
+      ],
+      "source_omitted_physically_unseatable_candidates": [
+        {
+          "axis": 1079,
+          "reason": "No complete directly seated candidate on naturally reached sufficiently thick current-age tissue at f180; existing source left intact."
+        },
+        {
+          "axis": 743,
+          "reason": "No complete directly seated candidate on naturally reached sufficiently thick current-age tissue at f180; existing source left intact."
+        },
+        {
+          "axis": 1232,
+          "reason": "No complete directly seated candidate on naturally reached sufficiently thick current-age tissue at f180; existing source left intact."
+        }
+      ],
+      "future_actual_full_native_limit_support_and_finite_donor_gate_required": true,
+      "scope": "Proposed native-free fixed living leaf station map on exact former V246/V24731 common unmodified source topology; not applied, no native source/render or production acceptance.",
+      "exact_original_v246_shared_v24731_mixed_topology": {
+        "integrated_axes": 116,
+        "welded_child_junctions": 115,
+        "integrated_roots": 7,
+        "integrated_primary": 18,
+        "integrated_secondary": 90,
+        "leafy_twig_axes_remaining": 3330,
+        "fallback_overlapping_collars": 0,
+        "vertices": 34265,
+        "faces": 34748,
+        "manifold_edge_count": 69011,
+        "boundary_edges": 0,
+        "orientation_errors": 0,
+        "connected_components": 1,
+        "euler_characteristic": 2
+      },
+      "source_actual_census_sha256": "33b7b397e9753e6a626c8df90281acdeaf260dad4702a60b216a54dd888da204",
+      "source_exact_existing_v245_node_proof_sha256": "8f3dd675a4e55180de533e4f09150fa067d76ebe8f7fbab048dd7b26f05b03ba",
+      "source_exact_v24731_juvenile_age_radius_source_sha256": "ba75f2394e0126cafe9536f77d2a1f5b0177712c210e01a58a12b92cb483bbaf"
+    }
+  ]
+}

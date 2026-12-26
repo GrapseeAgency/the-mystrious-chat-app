@@ -1,0 +1,1223 @@
+{
+  "actual_required_pure_slot_count": 36,
+  "actual_slot_receipts_present": 0,
+  "existing_exact_runtime_dependencies": [
+    {
+      "bytes": 149268904,
+      "relative_shared_path": "magnolia-r10-f9645-f9671-native/runtime/blender-4.3.2-linux-x64/blender",
+      "role": "managed stock Blender executable, prior native guard exact",
+      "sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4"
+    },
+    {
+      "bytes": 13363368,
+      "role": "managed pinned pure Python runtime, exact existing guard",
+      "runtime_path_label": "codex-primary-runtime python3.12 executable",
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    }
+  ],
+  "existing_local_only_exact_inputs": [
+    {
+      "bytes": 79370978,
+      "relative_path": "cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/cerrado-jacaranda-native-v33-opaque-continued-bed-study.blend",
+      "role": "exact actual native author parent, local-only",
+      "sha256": "8a8dc71a0e8999d63f51508cf417ec36f250c323698573eb4fc7f27aac34751f"
+    },
+    {
+      "bytes": 79377437,
+      "relative_path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/cerrado-jacaranda-native-v33-supported-gradual-decline-efficient.blend",
+      "role": "exact original native master, local-only",
+      "sha256": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369"
+    },
+    {
+      "bytes": 243525,
+      "relative_path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/native-shared-match-v33-first-decline-f0474-attempt1/frames/v33-first-decline-f0474.png",
+      "role": "old actual raw native optics PNG, local-only metadata",
+      "sha256": "1f2f5674fc4efbb157194f5a93b8d8fa90c211cabf57ba8c26b2388bebe1d43a"
+    },
+    {
+      "bytes": 41718076,
+      "relative_path": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence.blend",
+      "role": "exact original native master, local-only",
+      "sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57"
+    },
+    {
+      "bytes": 2325602,
+      "relative_path": "structural-realism/jacaranda-v31-supported-emergence/jacaranda-v31-offline-emergence-attempt1/jacaranda-v31-actual-emergence-transform-curves.npz",
+      "role": "exact existing native owner transform archive, local-only",
+      "sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b"
+    },
+    {
+      "bytes": 25881062,
+      "relative_path": "structural-realism/persian-jacaranda-reviewed-v4-v3/jacaranda-v3-offline-precompute-attempt1/corrected-native-ring-arrays.npz",
+      "role": "exact existing native ring archive, local-only",
+      "sha256": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849"
+    },
+    {
+      "bytes": 19016638,
+      "relative_path": "structural-realism/persian-jacaranda-reviewed-v4-v3/persian-v4-offline-precompute-attempt1/corrected-native-ring-arrays.npz",
+      "role": "exact existing native ring archive, local-only",
+      "sha256": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a"
+    },
+    {
+      "bytes": 1482394,
+      "relative_path": "structural-realism/persian-v41-supported-emergence/persian-v41-offline-emergence-attempt1/persian-v41-actual-emergence-transform-curves.npz",
+      "role": "exact existing native owner transform archive, local-only",
+      "sha256": "8cfdbb5879cce2fa9d2d55a3e165937af240affd9842c1b57f25b83494267486"
+    }
+  ],
+  "existing_readable_payload_paths": [
+    {
+      "bytes": 1829118,
+      "relative_path": "cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/cerrado-jacaranda-native-v33-opaque-continued-bed-study.author.json",
+      "role": "exact actual native parent author receipt",
+      "sha256": "132d021ae664bb39743e3af04f2f40513d792909c2b1ffc23df7a330a9f857cf"
+    },
+    {
+      "bytes": 7254,
+      "relative_path": "cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/independent-stock-opaque-bed-attempt1/native-opaque-bed-reopen.json",
+      "role": "actual parent stock proof before this author",
+      "sha256": "1e7e8e4ddd3062a7d451666eb21a68de6df217c9bc1b225835a78ee4bb0a8c60"
+    },
+    {
+      "bytes": 6014,
+      "relative_path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/actual-matched-fixed-profile-first-decline-attempt1/actual-matched-fixed-profile-plan.json",
+      "role": "exact previous optical camera plan",
+      "sha256": "f98517f3c2ec68f1035cae77b42eec41c2dce755cbc6ffd939d61a89e567b981"
+    },
+    {
+      "bytes": 1814434,
+      "relative_path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/cerrado-jacaranda-native-v33-supported-gradual-decline-efficient.author.json",
+      "role": "exact native source author receipt",
+      "sha256": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f"
+    },
+    {
+      "bytes": 2420,
+      "relative_path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/independent-stock-v33-leaf-wood-attempt1/native-v33-leaf-wood-reopen.json",
+      "role": "actual previous full native wood and leaf receipt",
+      "sha256": "e11b78772eca8fa5cf9123976f39f13835081a813890284ad5b38026d1beb03e"
+    },
+    {
+      "bytes": 1421,
+      "relative_path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/native-shared-match-v33-first-decline-f0474-attempt1/frames/v33-first-decline-f0474-source-geometry.json",
+      "role": "old actual native optics geometry proof",
+      "sha256": "13a41cf554db126f2afe303d4c9cd22bf99995946dfc112f5a9df5d21f9080c3"
+    },
+    {
+      "bytes": 1634,
+      "relative_path": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/neutral-factory-ui-identity-proof.json",
+      "role": "exact local-neutral native identity",
+      "sha256": "e6b1ae41a5511a1fafea5f6e7497a782f92fd452719c91d265d4080e91d99a85"
+    },
+    {
+      "bytes": 7561,
+      "relative_path": "neutral_factory_ui.py",
+      "role": "exact prior SDNA helper",
+      "sha256": "61a3504c9c7993f60575acdd2b97cc4e53561f817b9f33888d6d112e3e1c478d"
+    },
+    {
+      "bytes": 3448,
+      "relative_path": "no_network_official_blender_432_exec.py",
+      "role": "unchanged official native no-network resource guard",
+      "sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd"
+    },
+    {
+      "bytes": 4789,
+      "relative_path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-emergence-attempt1/native-v42-emergence-reopen.json",
+      "role": "actual original V42 independent stock phase",
+      "sha256": "49ec0be9fb68c655cc5a3e625d2f80ee81ad363f4f008a7208d14e62d8f9e627"
+    },
+    {
+      "bytes": 1684,
+      "relative_path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-keys-attempt1/native-v42-keys-reopen.json",
+      "role": "actual original V42 independent stock phase",
+      "sha256": "7abdc320cfe54e1a4f4d264fa09c15bed2d6bc5853a934d501c79d122d03a5a2"
+    },
+    {
+      "bytes": 5904,
+      "relative_path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-season-attempt1/native-v42-season-reopen.json",
+      "role": "actual original V42 independent stock phase",
+      "sha256": "2a083f2fe5e18e204f32fe49c10c330d4defcd83efb6e20910fbc753cfb34af3"
+    },
+    {
+      "bytes": 4463,
+      "relative_path": "persian-silk-tree/v42-supported-emergence-clean-native-source/independent-stock-v42-young-attempt1/native-v42-young-reopen.json",
+      "role": "actual original V42 independent stock phase",
+      "sha256": "e6f5b986256ef495ad3b582bda60890417b2e4293719cf83e8ceb0528801f715"
+    },
+    {
+      "bytes": 1500,
+      "relative_path": "persian-silk-tree/v42-supported-emergence-clean-native-source/neutral-factory-ui-identity-proof.json",
+      "role": "exact local-neutral native identity",
+      "sha256": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4"
+    },
+    {
+      "bytes": 950650,
+      "relative_path": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence.author.json",
+      "role": "exact native source author receipt",
+      "sha256": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8"
+    },
+    {
+      "bytes": 19181,
+      "relative_path": "structural-realism/actual-root-lateral-source-audit/actual_root_collar_and_lateral_structure_audit.py",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "6799c2df5dcbd0d9492513deaf29c1dc5d5765a205e08026a6bc715c2904eed3"
+    },
+    {
+      "bytes": 41501,
+      "relative_path": "structural-realism/actual-root-lateral-source-audit/jacaranda-v33-f474-actual-root-lateral-proof.json",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "1523f30c2bc12b329edaa780d7bb59c2169a555031d3fdde0b2c31c0304ec4a6"
+    },
+    {
+      "bytes": 36034,
+      "relative_path": "structural-realism/actual-root-lateral-source-audit/persian-v42-f738-actual-root-lateral-proof.json",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "aeba7acb0396d8ccadbc38275eeea45b64987fc1cfa4cff1941dd80d5217a73c"
+    },
+    {
+      "bytes": 14597,
+      "relative_path": "structural-realism/jacaranda-v32-first-real-crop/verify_jac_v32_independent_stock.py",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "ef5d0910cfeca8982cf84284ac745290a3d12361d64c8163d80138d2d5105453"
+    },
+    {
+      "bytes": 14714,
+      "relative_path": "structural-realism/jacaranda-v33-opaque-bed-actual-readback/verify_actual_jac_opaque_bed_stock.py",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "8f561849a9b86e2237310c6999b867d43959de07ede51d9c31f93b7cdeb4a86f"
+    },
+    {
+      "bytes": 20468,
+      "relative_path": "structural-realism/jacaranda-v33-opaque-continued-bed-study/audit_actual_bed_and_camera_rays.py",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "72b7c76049735709b3a8254a69934b513cc594f91cab6cbd807c9e3e7572ff8c"
+    },
+    {
+      "bytes": 20702,
+      "relative_path": "structural-realism/jacaranda-v33-opaque-continued-bed-study/author_jac_v33_opaque_continued_bed_study_rna_v2.py",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "05e4906f082cee31898b9f0b40cdae11fe5a863e851f5157140902ff16aa0a0b"
+    },
+    {
+      "bytes": 44259,
+      "relative_path": "structural-realism/jacaranda-v33-opaque-continued-bed-study/jacaranda-v33-actual-opaque-bed-candidate-proof.json",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "b8388435440b8b2c5b025e81e127f0351c15d475e3619fd66ced60408387eac4"
+    },
+    {
+      "bytes": 13485,
+      "relative_path": "structural-realism/jacaranda-v33-opaque-continued-bed-study/opaque_continued_bed_kernel.py",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "1356b46e9c5c16e626597416cba23632ad068fe4fe7eb33a91ea9a92af449798"
+    },
+    {
+      "bytes": 37999,
+      "relative_path": "structural-realism/jacaranda-v33-opaque-continued-bed-study/persian-v42-actual-bed-and-camera-limit-proof.json",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "a335d2461e0a060a8f72e5bd348f851541b4e73762997a301e60624a353ad1ad"
+    },
+    {
+      "bytes": 37601,
+      "relative_path": "structural-realism/jacaranda-v33-trunk-foot-cap-source-study/jacaranda-v33-trunk-foot-cap-actual-root-safe-proof.json",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "6d06c859beeb40767707b8232be375e6bc92ac951a2ae60c7d4074386ae5015f"
+    },
+    {
+      "bytes": 1964,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-candidate-macro-focal-source-attempt1/actual-focal-source-key-replay.json",
+      "role": "current exact manifest member",
+      "sha256": "42ecc4009f75f3a55b93903d4dcd6509d9307f5a13c0555d5b05b20da4f68d65"
+    },
+    {
+      "bytes": 1441,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-aligned-basal-flare-focal-source-manifest.json",
+      "role": "exact existing source manifest",
+      "sha256": "29c2bc703bf020c3e52274bf1460431e081fb91bd35aa080b0c1b3b05edbfb5a"
+    },
+    {
+      "bytes": 1916,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-aligned-basal-flare-focal-v2-attempt1/actual-v1-failure-and-v2-scope.json",
+      "role": "current exact manifest member",
+      "sha256": "1c53ac8c8ab56b96662119e4db4f921d9d48d035bd6a82886e9586adff99c136"
+    },
+    {
+      "bytes": 7648,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-aligned-basal-flare-focal-v2-attempt1/jac-actual-focal-probe.json",
+      "role": "current exact manifest member",
+      "sha256": "8c60eeab84037111ba16ef2628de231df6c69e5e32b589ad6508f46ab616e21d"
+    },
+    {
+      "bytes": 7609,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-aligned-basal-flare-focal-v2-attempt1/silk-actual-focal-probe.json",
+      "role": "current exact manifest member",
+      "sha256": "5434f96812eec09b3493eac6887b3119b40b463381ab6addf6ba0315a5b1475b"
+    },
+    {
+      "bytes": 10664,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-crest-and-merge-readable-source-manifest-v4.json",
+      "role": "exact existing source manifest",
+      "sha256": "beecb8b30d5573f3ccc07e02d3f6a90ada7a4493ac1c17879b209f0547cfc6e7"
+    },
+    {
+      "bytes": 5253,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-crest-macro-plan-attempt1/jac-fixed-root-crest-macro-camera-plan.json",
+      "role": "current exact manifest member",
+      "sha256": "71123066439ed7feff760e8b02e59beacee8ec1bbab924215f737836b805a56b"
+    },
+    {
+      "bytes": 5256,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-crest-macro-plan-attempt1/silk-fixed-root-crest-macro-camera-plan.json",
+      "role": "current exact manifest member",
+      "sha256": "41d124ca8d379e390785a1af12c752af7b4e3ae5e4ed9cc26daedbdaeb6fb5f9"
+    },
+    {
+      "bytes": 6191,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-crest-relief-focal-attempt1/jac-root-crest-relief-focal.json",
+      "role": "current exact manifest member",
+      "sha256": "24788899bf6a483c476ac22b75d58f5acbc40b8848f390545a421c033c155ab0"
+    },
+    {
+      "bytes": 5712,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-crest-relief-focal-attempt1/silk-root-crest-relief-focal.json",
+      "role": "current exact manifest member",
+      "sha256": "c8d4ff9e0cfcf6cbd388c88487594f7694de3a422cc207ff881a2bf7219c9853"
+    },
+    {
+      "bytes": 25300,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-exterior-crest-attempt1/jac-actual-root-exterior-crest.json",
+      "role": "current exact manifest member",
+      "sha256": "706e481cad02a3ef42e5cc1324fff6c4b4b5ddff4052a71dc7d44dff959d9f9d"
+    },
+    {
+      "bytes": 25280,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-exterior-crest-attempt1/silk-actual-root-exterior-crest.json",
+      "role": "current exact manifest member",
+      "sha256": "ccab5d81ef323ae2e9ec7a7eff4d85186023ec5da181a2c8300774299c1dc1f7"
+    },
+    {
+      "bytes": 9315,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-upper-merge-witness-attempt1/jac-root-upper-merge-witness.json",
+      "role": "current exact manifest member",
+      "sha256": "fd89923a57ace1b31d5342fe3ec3f5cf848652a3696eced9f98ff2484bc35ff2"
+    },
+    {
+      "bytes": 8776,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual-root-upper-merge-witness-attempt1/silk-root-upper-merge-witness.json",
+      "role": "current exact manifest member",
+      "sha256": "5f499262150580a7a0c8649745cbd5098be4adcf8208407b365725f79dbae2ef"
+    },
+    {
+      "bytes": 9796,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual_root_aligned_basal_flare_focal_probe.py",
+      "role": "current exact manifest member",
+      "sha256": "74e8c472a23c8ce7e5cdf0a445f0e758a6f9b80fe7023f60b567b8f8a507f284"
+    },
+    {
+      "bytes": 11523,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual_root_aligned_basal_flare_focal_probe_v2.py",
+      "role": "current exact manifest member",
+      "sha256": "bdb57e00103fd19271b637b445e8118b517fa2f152250d1f65172ab9231736a3"
+    },
+    {
+      "bytes": 8362,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual_root_and_upper_cambium_source_merge_witness.py",
+      "role": "current exact manifest member",
+      "sha256": "3395d9c4f561dec0f98a9952cc18ba9fdea0ae3dcef9ddc70332e7a330645628"
+    },
+    {
+      "bytes": 6490,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual_root_crest_fixed_macro_camera_plan.py",
+      "role": "current exact manifest member",
+      "sha256": "a1e11efbd689faa03ed53c85437a55eb9f10b746a9cb5a2ec1e3af2b86b34879"
+    },
+    {
+      "bytes": 8732,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual_root_crest_relief_focal_candidate.py",
+      "role": "current exact manifest member",
+      "sha256": "b43028c0bd87759626a0ea87ff7823e6dac46e0c18eb40a1b49d51cd18b7f897"
+    },
+    {
+      "bytes": 4585,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/actual_root_exterior_crest_and_parent_seat.py",
+      "role": "current exact manifest member",
+      "sha256": "170ffa59be6c1d0de0adea77851299ece8ed344ace4f4da5f6708aa353ba4158"
+    },
+    {
+      "bytes": 13694,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/author_native_root_crest_and_optional_upper_cambium.py",
+      "role": "current exact manifest member",
+      "sha256": "d7ed2145e8e5e9a8787191021c929d61a7e68bc488b4368852be1e21dfe54bdc"
+    },
+    {
+      "bytes": 7937,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/author_native_root_crest_and_optional_upper_cambium_guarded_slot.sh",
+      "role": "current exact manifest member",
+      "sha256": "c883a88297728e7a0291b95ff59ab6aa1224a3ef1816f691d4bc3ebd80d17a66"
+    },
+    {
+      "bytes": 14832,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/author_native_root_safe_trunk_foot_cap.py",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "9d68099d6bfb012811df832c29264f3824b3dbf9aca2c4324b538bbfd357cd73"
+    },
+    {
+      "bytes": 34318,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/jacaranda-v33-root-safe-trunk-cap-readable-patch.json",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "4c8434924f4d1454cb07a6a4397977409e20769fde0c13193e9a03460b26904c"
+    },
+    {
+      "bytes": 3864,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/no_network_root_crest_relief_v2_pure_exec.py",
+      "role": "current exact manifest member",
+      "sha256": "21fda3624d8930a42e1336c9c5b1c2964f96af973a76b1e2426dc3ae5882f6e6"
+    },
+    {
+      "bytes": 34106,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/persian-v42-root-safe-trunk-cap-readable-patch.json",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "36c5e079065a2695d994eead7e4304e27678f7a8324716fe535c548a91bfb666"
+    },
+    {
+      "bytes": 16881,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/plan_verify_actual_root_crest_relief.py",
+      "role": "current exact manifest member",
+      "sha256": "b8e830057cb6235a9908061b497b4909d97a26de6a225be07560d78c0bfc1e2e"
+    },
+    {
+      "bytes": 17139,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/plan_verify_actual_root_crest_relief_v2.py",
+      "role": "current exact manifest member",
+      "sha256": "f81e35943e8b5ea48c8a3f4dd848ceede235324040425160db70deef3d467fde"
+    },
+    {
+      "bytes": 14687,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/render_actual_candidate_root_crest_macro.py",
+      "role": "current exact manifest member",
+      "sha256": "1e8cd13b527c84d2537e6ffc59769d904e148ad6be907aa152f71cda44919681"
+    },
+    {
+      "bytes": 5495,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/render_actual_candidate_root_crest_macro_guarded_slot.sh",
+      "role": "current exact manifest member",
+      "sha256": "dd14fab69f2953b7e8161f17451bc101a0df2b9abe89c6ab7b93467bd0e8b1cd"
+    },
+    {
+      "bytes": 9816,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/render_actual_original_root_crest_macro.py",
+      "role": "current exact manifest member",
+      "sha256": "f47849c7185785eb875fff7c690bedde6ed12c5cc953bb1f4d60798dc811ff12"
+    },
+    {
+      "bytes": 5109,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/render_actual_original_root_crest_macro_guarded_slot.sh",
+      "role": "current exact manifest member",
+      "sha256": "453ac35ae2c409ff94329ab21762ff79253d10e135986b3a79ed68f4cdd24199"
+    },
+    {
+      "bytes": 4288,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/reopen_native_root_crest_and_optional_upper_guarded_slot.sh",
+      "role": "current exact manifest member",
+      "sha256": "2bdfd6030c1fb9b7ee0e80cc0be385998cd593964002528d8ce091ca9ae158f0"
+    },
+    {
+      "bytes": 3077,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-landmarks-v2-attempt1/jac-actual-root-crest-landmarks.json",
+      "role": "current exact manifest member",
+      "sha256": "3895040422e9752f269cd2061f9bedd18d77b2d2545531912cd311cb68e452d7"
+    },
+    {
+      "bytes": 3073,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-landmarks-v2-attempt1/silk-actual-root-crest-landmarks.json",
+      "role": "current exact manifest member",
+      "sha256": "cc3ba846d7befe5f861fc9a262b027b2939a6e026705c53815165d9c9f39f15a"
+    },
+    {
+      "bytes": 1633,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-readable-plan-and-focal-attempt1/jac-actual-root-crest-focal-source-proof.json",
+      "role": "current exact manifest member",
+      "sha256": "1a9e085f1e57a4c1817d8e0ed48c18f81f028285813574c5622633d7a12cc01f"
+    },
+    {
+      "bytes": 325393,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-readable-plan-and-focal-attempt1/jac-readable-root-crest-plan.json",
+      "role": "current exact manifest member",
+      "sha256": "e02234e087a05964a55f2719177df4ed0cb17fac7f226b376dcdcd6a349ebe12"
+    },
+    {
+      "bytes": 1632,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-readable-plan-and-focal-attempt1/silk-actual-root-crest-focal-source-proof.json",
+      "role": "current exact manifest member",
+      "sha256": "c7e56b538a27217b8d9c59882f3505ee6e49e15a7a3848878ef13ea9b610131f"
+    },
+    {
+      "bytes": 142196,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-readable-plan-and-focal-attempt1/silk-readable-root-crest-plan.json",
+      "role": "current exact manifest member",
+      "sha256": "24eeae0c229847292e5eef43884bf573738c32e304f685b6efb76641df5cd1fc"
+    },
+    {
+      "bytes": 3932,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh",
+      "role": "current exact manifest member",
+      "sha256": "1d2e87e39fe5f9989573569e4a9e3c4c5a7b905ed3e9faefd96535a4fd9cb2e1"
+    },
+    {
+      "bytes": 7887,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/seal_actual_candidate_root_crest_macro_strict_pair.py",
+      "role": "current exact manifest member",
+      "sha256": "71cd2f255961e7788ad7ba375ebaee6d2a354f3ed2d2ff356821ff218b635ef7"
+    },
+    {
+      "bytes": 4427,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/seal_actual_original_root_crest_macro_strict.py",
+      "role": "current exact manifest member",
+      "sha256": "6bd60c23b12432486d93fd195eac842e84bb88d35ff679129132a0530eac7c48"
+    },
+    {
+      "bytes": 6289,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/seal_actual_root_upper_integer_proof.py",
+      "role": "current exact manifest member",
+      "sha256": "685c935670a9bbcdc26f02af3664eacc39f1b3aab1712d9f7dff7592eb0c6156"
+    },
+    {
+      "bytes": 2812,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/verify_candidate_root_crest_macro_source_focal_keys.py",
+      "role": "current exact manifest member",
+      "sha256": "50df9c8c18ef6f81e55bdc42710126607443eac2f9487f1ff7e016ccd824c1eb"
+    },
+    {
+      "bytes": 14532,
+      "relative_path": "structural-realism/native-root-safe-trunk-cap-study/verify_native_root_crest_and_optional_upper_stock.py",
+      "role": "current exact manifest member",
+      "sha256": "aec360693faaa2c0f8be2ce2b6ad8204cc58726307ddb145a52f7e2361cd198b"
+    },
+    {
+      "bytes": 4820,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/actual-stagger-v5-exact-source-manifest.json",
+      "role": "exact existing source manifest",
+      "sha256": "164cce7cd7c34e7dd94cd23180e747c0badb3cce7c40b519e322a0dbce6a2624"
+    },
+    {
+      "bytes": 3562,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/actual_closed_native_wood_topology_census.py",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "a19f10dbfe40600ec1dfbd266f976982aa15bbf5147845e07f4402e9f7d0c301"
+    },
+    {
+      "bytes": 3681,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/actual_trunk_organ_visibility_gate_census.py",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "0d11d8dcb618bfdffb626147fc5222a2386622e49eb0e4f9917a4bd339cda458"
+    },
+    {
+      "bytes": 11431,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/actual_upper_cambial_support_and_proximal_taper_focal.py",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "075ce32cf766ac38a4b410f56583923da87a2a79dca959df91e34634a6d02d0b"
+    },
+    {
+      "bytes": 4983,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/critical-screen-exact-v3-v4-v5-attempt1/jac-v3-interstage.json",
+      "role": "current exact manifest member",
+      "sha256": "d25bb1930e8133668ccc4394cfc13623d51af732daa6cc05c1940736632f6986"
+    },
+    {
+      "bytes": 2208,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/critical-screen-exact-v3-v4-v5-attempt1/jac-v4-interstage.json",
+      "role": "current exact manifest member",
+      "sha256": "f9443513b7a3089f5dae33054213ef59eec1a933ee29ff33291045ca38756540"
+    },
+    {
+      "bytes": 495,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/critical-screen-exact-v3-v4-v5-attempt1/jac-v5-interstage.json",
+      "role": "current exact manifest member",
+      "sha256": "4db9dd0ef73eb7e9b2bba8dbdb439057eb6ef3ec9bd64c61e77ee30a8f36540f"
+    },
+    {
+      "bytes": 618,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/critical-screen-exact-v3-v4-v5-attempt1/silk-v3-interstage.json",
+      "role": "current exact manifest member",
+      "sha256": "09a2470293a86a80629709602d9826df74e1453396ac3b23bb97e72b376866db"
+    },
+    {
+      "bytes": 495,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/critical-screen-exact-v3-v4-v5-attempt1/silk-v4-interstage.json",
+      "role": "current exact manifest member",
+      "sha256": "d5226d07334569c3840e512ebecc78b96f79c2d88898a3e28f8d1ecd4ae098af"
+    },
+    {
+      "bytes": 495,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/critical-screen-exact-v3-v4-v5-attempt1/silk-v5-interstage.json",
+      "role": "current exact manifest member",
+      "sha256": "5275412fd4e9c1d073d37cf5e236584be62c5e9494012a5128b6e8717bef49cf"
+    },
+    {
+      "bytes": 1534,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/jacaranda-v33-actual-all-wood-topology.json",
+      "role": "exact native-derived source dependency",
+      "sha256": "7114b3ff5f75fc2ac8e777d45c41264d2b7d64fbc5a2a96cc7e29ce9167e53c7"
+    },
+    {
+      "bytes": 19935,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/jacaranda-v33-actual-trunk-organ-gate-census.json",
+      "role": "exact native-derived source dependency",
+      "sha256": "c4793862a452ecdad252c52944fb05b4e42fcc30a76c26adfe5a578c34b5f318"
+    },
+    {
+      "bytes": 10923,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/jacaranda-v33-cambium-stagger-v3-actual-source-landmark-proof.json",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "a826714f00a33ffe510fc9959512216dbf5c4b95061af1d30e29a2247ddf13c0"
+    },
+    {
+      "bytes": 2043,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/jacaranda-v33-f362-stagger-v2-failed-source-proof.json",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "c2dd4fbac0a87d43769b1f238426255e54229ec95edf5dff357c341d99be1a2f"
+    },
+    {
+      "bytes": 2044,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/jacaranda-v33-f401-cambium-first-ramp-failed-source-proof.json",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "d0cb6a115deae43262c4281b4c6be0db63e9ef07b21133eecb740ce12488d06c"
+    },
+    {
+      "bytes": 3906,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/native_changed_triangle_collision_kernel.py",
+      "role": "exact native-derived source dependency",
+      "sha256": "17b95395a1586686540a28f63b55c351223caee70cf9e685e61095cfe864d2b8"
+    },
+    {
+      "bytes": 4078,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/no_network_upper_cambium_stagger_v5_pure_exec.py",
+      "role": "current exact manifest member",
+      "sha256": "694ef1f70e12d8b601e0aa7bfd0293f4d4b6961468b07aa6272efc0015992462"
+    },
+    {
+      "bytes": 1533,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/persian-v42-actual-all-wood-topology.json",
+      "role": "exact native-derived source dependency",
+      "sha256": "9eb04381698ae9d77e3b241c13f561ec4a3150abf37616cb672593e6ee857b4b"
+    },
+    {
+      "bytes": 19934,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/persian-v42-actual-trunk-organ-gate-census.json",
+      "role": "exact native-derived source dependency",
+      "sha256": "91088187fb2b2afb6ba9851d1de790dc753c78eca9681314d530711d035c2187"
+    },
+    {
+      "bytes": 10923,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/persian-v42-cambium-stagger-v3-actual-source-landmark-proof.json",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "be616d295e3be490e1d2c04222ff5f8882196195f9b5d4ce78af4084aee81f40"
+    },
+    {
+      "bytes": 1910,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/persian-v42-f401-cambium-first-ramp-failed-source-proof.json",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "13a712f9e7eda622fde88b74128f1337a5eb1d092968a56da7691d741c48bfd8"
+    },
+    {
+      "bytes": 1912,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/persian-v42-f425-stagger-v2-failed-source-proof.json",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "6cb5196745593dea0fcf46f762e802a114538fd2d3a46eb47dfa6d6098e9011c"
+    },
+    {
+      "bytes": 20126,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/plan_verify_actual_upper_cambium.py",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "47f5b28c8932ec142351fb4d559f3ea1389c20dd5ea573c9f06a72f7333bf267"
+    },
+    {
+      "bytes": 20503,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/plan_verify_actual_upper_cambium_stagger_v2.py",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "20ba5b027bb8940d5f9566373267edcdf4e37cb73c64c46ab505b445f8179bfb"
+    },
+    {
+      "bytes": 20596,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/plan_verify_actual_upper_cambium_stagger_v3.py",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "2fb7a0552ae902d2b54e50dfd037cadf30c31e4fd6c071ff6d6daef36b7288ca"
+    },
+    {
+      "bytes": 20697,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/plan_verify_actual_upper_cambium_stagger_v4.py",
+      "role": "current exact manifest member",
+      "sha256": "78192f660196e89bb83ccda6c170426da8ceeb068276283b8adc3b1dbd5492aa"
+    },
+    {
+      "bytes": 20670,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/plan_verify_actual_upper_cambium_stagger_v5.py",
+      "role": "current exact manifest member",
+      "sha256": "58ca2ce99c75fec7b8d6202f029f73c0f61e5b8442cb8d657176f5e249e1c5c6"
+    },
+    {
+      "bytes": 4423,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh",
+      "role": "current exact manifest member",
+      "sha256": "d14923c385555efba2655a3ddfc1eb366f65608fd0c9aa58c3bfb7fd13fe1e9b"
+    },
+    {
+      "bytes": 2665,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/screen_actual_upper_cambium_critical_siblings.py",
+      "role": "current exact manifest member",
+      "sha256": "917ed26ab998efc0fac856754970d74bbffae55f55d71ad96a25dbb403c97be0"
+    },
+    {
+      "bytes": 1785,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-source-plan-and-focal-attempt1/jac-actual-source-focal.json",
+      "role": "current exact manifest member",
+      "sha256": "82f5669c6ed7e45e69867ecd0f3f2021c2058a55a26d34495cf57bc27c3decef"
+    },
+    {
+      "bytes": 649291,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-source-plan-and-focal-attempt1/jac-readable-source-plan.json",
+      "role": "current exact manifest member",
+      "sha256": "e1b5d46472bb0eb5ae9eeb163f8f9612e149805d98f3167252cac732653d9938"
+    },
+    {
+      "bytes": 1777,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-source-plan-and-focal-attempt1/silk-actual-source-focal.json",
+      "role": "current exact manifest member",
+      "sha256": "bacfcc70c0a8a9391c7cf1be158cdab6b9df6d87281f2374be486dbf07a012f4"
+    },
+    {
+      "bytes": 395670,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-source-plan-and-focal-attempt1/silk-readable-source-plan.json",
+      "role": "current exact manifest member",
+      "sha256": "299d5a4913eca9223e22480e868fc11b27653cae2927aa5fb1cff83994cd5144"
+    },
+    {
+      "bytes": 7176,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/upper_cambial_source_geometry_kernel.py",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "d96f208c632b2de455bfe1f07898d5bfc043b0a34caa77e56679fb3bcbff93fd"
+    },
+    {
+      "bytes": 8153,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/upper_cambial_staggered_growth_kernel.py",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "6a1e998183723f3954b4e237c2e9093dacae48c1b0226a3000eae36a6dde0726"
+    },
+    {
+      "bytes": 8206,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/upper_cambial_staggered_growth_kernel_v3.py",
+      "role": "prior source and negative/landmark proof retained",
+      "sha256": "058effd4c98a565f7904a2c64caeb0f6436d95a87b90df0215c269bf9abd0cb6"
+    },
+    {
+      "bytes": 8229,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/upper_cambial_staggered_growth_kernel_v4.py",
+      "role": "current exact manifest member",
+      "sha256": "211a8121cbb51ee6435fbf3bdc1dc6365c96089f5cdcf6b2d674eb9e67c58471"
+    },
+    {
+      "bytes": 7921,
+      "relative_path": "structural-realism/native-upper-cambium-source-study/upper_cambial_staggered_growth_kernel_v5.py",
+      "role": "current exact manifest member",
+      "sha256": "0802ff7c0916c5488b27fc84409db7db10904c7501603af8167abbe7b993830e"
+    },
+    {
+      "bytes": 2248540,
+      "relative_path": "structural-realism/persian-v41-supported-emergence/persian-v41-offline-emergence-attempt1/persian-v41-actual-emergence-receipt.json",
+      "role": "actual exact prior native owner transform plan",
+      "sha256": "e6a4b0db2021fee9e9291816ffcadd5b3eeeb01eabaa6ef6eb9f77511e3648a2"
+    },
+    {
+      "bytes": 11414,
+      "relative_path": "structural-realism/persian-v42-bare-union-source-audit/actual_bare_primary_union_shell_audit.py",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "eb8e324f73547cb669d963119d1c4bb13e509a586430da56e9da424192fae658"
+    },
+    {
+      "bytes": 8772,
+      "relative_path": "structural-realism/persian-v42-bare-union-source-audit/verify_primary_cap_seating_all_integer_interstage.py",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "a1bcb8e3fe46d4b68d0173d394e721c84129c621606580acedf65bb67611f4f8"
+    },
+    {
+      "bytes": 9151,
+      "relative_path": "structural-realism/persian-v42-supported-emergence/actual-four-phase-native-audit.json",
+      "role": "actual parent stock proof before this author",
+      "sha256": "a799dfe6d175b167106d7f2945f525d5205bf1c91abd9cf2b84cb6d47d5766d4"
+    },
+    {
+      "bytes": 16982,
+      "relative_path": "structural-realism/persian-v42-trunk-foot-cap-source-study/conservative_trunk_foot_cap_source_bulk_candidate.py",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "6a5274995c9288e2fbcc82a460bd4947de8e67b1cc8b2b0feff4c1caf8666230"
+    },
+    {
+      "bytes": 24187,
+      "relative_path": "structural-realism/persian-v42-trunk-foot-cap-source-study/persian-v42-trunk-foot-cap-actual-root-safe-corrected-interval-proof.json",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "bfc0e48ff8bb2e0c1c4201c78eec4d6b72c49653e64868736906643f728a2973"
+    },
+    {
+      "bytes": 37892,
+      "relative_path": "structural-realism/persian-v42-trunk-foot-cap-source-study/persian-v42-trunk-foot-cap-bulk-feasibility-not-passed.json",
+      "role": "exact existing source/ground/contact dependency",
+      "sha256": "5d52654b5488345defd0e1409e6b07135292ecb72b54db3c354b33cefe45ed23"
+    }
+  ],
+  "provisional_jacaranda_taxon": "Jacaranda cuspidifolia Mart. provisional study, no species-certification claim",
+  "required_next_pure_root_and_upper_integer_slots": [
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-jac-integer-221-283-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh jac 221 283",
+      "source_dates_inclusive": [
+        221,
+        283
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-jac-integer-284-346-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh jac 284 346",
+      "source_dates_inclusive": [
+        284,
+        346
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-jac-integer-347-409-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh jac 347 409",
+      "source_dates_inclusive": [
+        347,
+        409
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-jac-integer-410-472-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh jac 410 472",
+      "source_dates_inclusive": [
+        410,
+        472
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-jac-integer-473-535-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh jac 473 535",
+      "source_dates_inclusive": [
+        473,
+        535
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-jac-integer-536-598-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh jac 536 598",
+      "source_dates_inclusive": [
+        536,
+        598
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-jac-integer-599-661-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh jac 599 661",
+      "source_dates_inclusive": [
+        599,
+        661
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-jac-integer-662-724-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh jac 662 724",
+      "source_dates_inclusive": [
+        662,
+        724
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-jac-integer-725-787-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh jac 725 787",
+      "source_dates_inclusive": [
+        725,
+        787
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-jac-integer-788-840-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh jac 788 840",
+      "source_dates_inclusive": [
+        788,
+        840
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-jac-integer-339-401-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh jac chunk 339 401",
+      "source_dates_inclusive": [
+        339,
+        401
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-jac-integer-402-464-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh jac chunk 402 464",
+      "source_dates_inclusive": [
+        402,
+        464
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-jac-integer-465-527-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh jac chunk 465 527",
+      "source_dates_inclusive": [
+        465,
+        527
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-jac-integer-528-590-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh jac chunk 528 590",
+      "source_dates_inclusive": [
+        528,
+        590
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-jac-integer-591-653-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh jac chunk 591 653",
+      "source_dates_inclusive": [
+        591,
+        653
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-jac-integer-654-716-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh jac chunk 654 716",
+      "source_dates_inclusive": [
+        654,
+        716
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-jac-integer-717-779-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh jac chunk 717 779",
+      "source_dates_inclusive": [
+        717,
+        779
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-jac-integer-780-840-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh jac chunk 780 840",
+      "source_dates_inclusive": [
+        780,
+        840
+      ],
+      "species": "jac"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-silk-integer-221-283-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh silk 221 283",
+      "source_dates_inclusive": [
+        221,
+        283
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-silk-integer-284-346-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh silk 284 346",
+      "source_dates_inclusive": [
+        284,
+        346
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-silk-integer-347-409-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh silk 347 409",
+      "source_dates_inclusive": [
+        347,
+        409
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-silk-integer-410-472-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh silk 410 472",
+      "source_dates_inclusive": [
+        410,
+        472
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-silk-integer-473-535-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh silk 473 535",
+      "source_dates_inclusive": [
+        473,
+        535
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-silk-integer-536-598-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh silk 536 598",
+      "source_dates_inclusive": [
+        536,
+        598
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-silk-integer-599-661-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh silk 599 661",
+      "source_dates_inclusive": [
+        599,
+        661
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-silk-integer-662-724-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh silk 662 724",
+      "source_dates_inclusive": [
+        662,
+        724
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-silk-integer-725-787-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh silk 725 787",
+      "source_dates_inclusive": [
+        725,
+        787
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-root-safe-trunk-cap-study/root-crest-v2-silk-integer-788-840-attempt1/actual-source-proof.json",
+      "gate": "root_v2",
+      "single_root_guard_invocation": "bash structural-realism/native-root-safe-trunk-cap-study/run_root_crest_relief_v2_pure_chunk_guarded.sh silk 788 840",
+      "source_dates_inclusive": [
+        788,
+        840
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-silk-integer-339-401-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh silk chunk 339 401",
+      "source_dates_inclusive": [
+        339,
+        401
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-silk-integer-402-464-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh silk chunk 402 464",
+      "source_dates_inclusive": [
+        402,
+        464
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-silk-integer-465-527-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh silk chunk 465 527",
+      "source_dates_inclusive": [
+        465,
+        527
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-silk-integer-528-590-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh silk chunk 528 590",
+      "source_dates_inclusive": [
+        528,
+        590
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-silk-integer-591-653-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh silk chunk 591 653",
+      "source_dates_inclusive": [
+        591,
+        653
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-silk-integer-654-716-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh silk chunk 654 716",
+      "source_dates_inclusive": [
+        654,
+        716
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-silk-integer-717-779-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh silk chunk 717 779",
+      "source_dates_inclusive": [
+        717,
+        779
+      ],
+      "species": "silk"
+    },
+    {
+      "actual_receipt_exists": false,
+      "exact_expected_receipt_relative_path": "structural-realism/native-upper-cambium-source-study/stagger-v5-silk-integer-780-840-attempt1/actual-source-proof.json",
+      "gate": "upper_v5",
+      "single_root_guard_invocation": "bash structural-realism/native-upper-cambium-source-study/run_upper_cambium_stagger_v5_pure_guarded.sh silk chunk 780 840",
+      "source_dates_inclusive": [
+        780,
+        840
+      ],
+      "species": "silk"
+    }
+  ],
+  "scope": "Exact real two-species root/upper full-input closure only. Current actual complete candidate collision/contact gates still pending if receipts absent. Root owns all shared lane execution, native write and Git main. No opaque transport, original source changes, new native scene or artistic acceptance. Separate radial-valley probe is retained negative/limited diagnostic and not author input.",
+  "species_exact_parent_and_future_gate": {
+    "jac": {
+      "A": "cd026dba5f98526952739596fe51a24d4b3b91f0961d88b503ace3e9fc74b51f",
+      "I": "e6b1ae41a5511a1fafea5f6e7497a782f92fd452719c91d265d4080e91d99a85",
+      "M": "78b422c538f52d7237bd308cad5acda455b692a526fca1fc025a83ae20599369",
+      "NA": "132d021ae664bb39743e3af04f2f40513d792909c2b1ffc23df7a330a9f857cf",
+      "NM": "8a8dc71a0e8999d63f51508cf417ec36f250c323698573eb4fc7f27aac34751f",
+      "R": "1a7a9cc556120b3955de5448dfd9f109b86901be4668e6556b785244cc0be849",
+      "S": "1e7e8e4ddd3062a7d451666eb21a68de6df217c9bc1b225835a78ee4bb0a8c60",
+      "T": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+      "actual_original_macro_receipt_exists": false,
+      "archive": "jacaranda-v3-offline-precompute-attempt1",
+      "axes": 802,
+      "date": 474,
+      "future_candidate_macro_cmd_template": "bash structural-realism/native-root-safe-trunk-cap-study/render_actual_candidate_root_crest_macro_guarded_slot.sh jac <root|combined> <actual_master_sha256> <actual_author_sha256> <actual_stock_sha256> <actual_baseline_render_receipt_sha256> <actual_baseline_geometry_sha256>",
+      "future_complete_source_receipt_path_combined": "structural-realism/native-root-safe-trunk-cap-study/verified-root-crest-source-input/jac-combined-full-integer-proof.json",
+      "future_complete_source_receipt_path_root": "structural-realism/native-root-safe-trunk-cap-study/verified-root-crest-source-input/jac-root-full-integer-proof.json",
+      "future_root_author_cmd_template": "bash structural-realism/native-root-safe-trunk-cap-study/author_native_root_crest_and_optional_upper_cambium_guarded_slot.sh jac 1e7e8e4ddd3062a7d451666eb21a68de6df217c9bc1b225835a78ee4bb0a8c60 <root|combined> <actual_complete_integer_receipt_sha256>",
+      "future_stock_reopen_cmd_template": "bash structural-realism/native-root-safe-trunk-cap-study/reopen_native_root_crest_and_optional_upper_guarded_slot.sh jac <root|combined> <actual_master_sha256> <actual_author_sha256> <actual_complete_integer_receipt_sha256>",
+      "keys": 31427,
+      "native_original_fixed_root_macro_output": "cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/native-original-root-crest-macro-attempt1",
+      "organs": 9092,
+      "original": "cerrado-jacaranda-study/v33-supported-gradual-decline-efficient-clean-native-source/cerrado-jacaranda-native-v33-supported-gradual-decline-efficient",
+      "original_macro_command": "bash structural-realism/native-root-safe-trunk-cap-study/render_actual_original_root_crest_macro_guarded_slot.sh jac",
+      "parent": "cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/cerrado-jacaranda-native-v33-opaque-continued-bed-study",
+      "stock": "cerrado-jacaranda-study/v33-opaque-continued-bed-rna-v2-author-attempt2/independent-stock-opaque-bed-attempt1/native-opaque-bed-reopen.json",
+      "transform": "jacaranda-v31-supported-emergence/jacaranda-v31-offline-emergence-attempt1/jacaranda-v31-actual-emergence-transform-curves.npz"
+    },
+    "silk": {
+      "A": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+      "I": "41fef16d6dcd3391376747aeb4378321ad3041c190cce79998bd649315c0a0f4",
+      "M": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+      "NA": "191a0d70629dd2462cd555c424f7ee885858551a5980b383bd2b899d56bb05a8",
+      "NM": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+      "R": "2fdeae9a0ceaec88ea91b452a6b3d4fcd6ac3dc7f20628e41bec87e900a6203a",
+      "S": "a799dfe6d175b167106d7f2945f525d5205bf1c91abd9cf2b84cb6d47d5766d4",
+      "T": "8cfdbb5879cce2fa9d2d55a3e165937af240affd9842c1b57f25b83494267486",
+      "actual_original_macro_receipt_exists": false,
+      "archive": "persian-v4-offline-precompute-attempt1",
+      "axes": 576,
+      "date": 738,
+      "future_candidate_macro_cmd_template": "bash structural-realism/native-root-safe-trunk-cap-study/render_actual_candidate_root_crest_macro_guarded_slot.sh silk <root|combined> <actual_master_sha256> <actual_author_sha256> <actual_stock_sha256> <actual_baseline_render_receipt_sha256> <actual_baseline_geometry_sha256>",
+      "future_complete_source_receipt_path_combined": "structural-realism/native-root-safe-trunk-cap-study/verified-root-crest-source-input/silk-combined-full-integer-proof.json",
+      "future_complete_source_receipt_path_root": "structural-realism/native-root-safe-trunk-cap-study/verified-root-crest-source-input/silk-root-full-integer-proof.json",
+      "future_root_author_cmd_template": "bash structural-realism/native-root-safe-trunk-cap-study/author_native_root_crest_and_optional_upper_cambium_guarded_slot.sh silk a799dfe6d175b167106d7f2945f525d5205bf1c91abd9cf2b84cb6d47d5766d4 <root|combined> <actual_complete_integer_receipt_sha256>",
+      "future_stock_reopen_cmd_template": "bash structural-realism/native-root-safe-trunk-cap-study/reopen_native_root_crest_and_optional_upper_guarded_slot.sh silk <root|combined> <actual_master_sha256> <actual_author_sha256> <actual_complete_integer_receipt_sha256>",
+      "keys": 22731,
+      "native_original_fixed_root_macro_output": "persian-silk-tree/v42-supported-emergence-clean-native-source/native-original-root-crest-macro-attempt1",
+      "organs": 4607,
+      "original": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence",
+      "original_macro_command": "bash structural-realism/native-root-safe-trunk-cap-study/render_actual_original_root_crest_macro_guarded_slot.sh silk",
+      "parent": "persian-silk-tree/v42-supported-emergence-clean-native-source/persian-silk-tree-native-v42-supported-emergence",
+      "stock": "structural-realism/persian-v42-supported-emergence/actual-four-phase-native-audit.json",
+      "transform": "persian-v41-supported-emergence/persian-v41-offline-emergence-attempt1/persian-v41-actual-emergence-transform-curves.npz"
+    }
+  },
+  "strict_scope": "Each unchanged guarded single CPU pure slot; stop on first guard/geometry failure; no automatic chain/retry. Actual all relevant collision and contact receipts required before corresponding native author. Original fixed native macro and strict RGB need actual successful root-owned slots; candidate native stock and macro remain future. All source proofs are integer/reference geometry, not photorealism or complete subframe support."
+}

@@ -1,0 +1,25 @@
+{
+  "actualPrivateOriginalNativeSHA256": "e0331a17254973abbfd2a3c2998d7bda9e475d8655c8c118fc7f87358207123e",
+  "binaryAndPrivateLogExcluded": true,
+  "files": {
+    "compressed-portable-v1/Copper-Beech-Cambial-Rootplate-C2-8-1-True-Host-Wind-Agefill-Continuity.compression-only.json": {
+      "bytes": 842,
+      "sha256": "2c303569030dbd8a74ba44727625a4d9231876cfbc09854cf20650776f6f9db7"
+    },
+    "deliver/Copper-Beech-Cambial-Rootplate-C2-8-1-True-Host-Wind-Agefill-Continuity.author.json": {
+      "bytes": 34670,
+      "sha256": "5f6db52ed82bec71fcb56dabd85a5f67d56de4add2add1793d5c651dd97e46f8"
+    },
+    "native-true-host-wind-stock-v6-1/NATIVE-TRUE-HOST-WIND-PINS.json": {
+      "bytes": 1775,
+      "sha256": "33db1258ad7e2cea39d8003fccb1b767786bed1f82b0cc1645788485d2e3c784"
+    },
+    "sanitized-v1/Copper-Beech-Cambial-Rootplate-C2-8-1-True-Host-Wind-Agefill-Continuity.metadata-only.json": {
+      "bytes": 970,
+      "sha256": "21055f558375e7539613815207597f9048466ef4cfe8d6a34671f4d9df3179b7"
+    }
+  },
+  "localCompactSHA256": "f7c92e7c0520b964eb9c95005bc36c584b9a417e744c80e6fc49fde9ad01fac0",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-8-1-true-host-wind-agefill-lineage-fix/",
+  "sourceManifestSHA256": "643275ba35936d8e7a15cd81b6fb05d065ce8b7b3c0ef31b468dc00f3a15dfcf"
+}

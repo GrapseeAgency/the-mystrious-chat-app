@@ -1,0 +1,799 @@
+{
+  "actualAllCorrectedNativeOrganDecks": [
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualFrozenReleaseAndGradeExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStatic": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 adult leaf 0",
+      "points": 2654,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualFrozenReleaseAndGradeExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStatic": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 adult leaf 1",
+      "points": 2375,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualFrozenReleaseAndGradeExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStatic": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 adult leaf 2",
+      "points": 2521,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualFrozenReleaseAndGradeExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStatic": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 adult leaf 3",
+      "points": 806,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualFrozenReleaseAndGradeExact": true,
+      "actualNativeLinearShapeClockExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 age-fill leaf",
+      "points": 1431,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualNativeLinearShapeClockExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 dormant bud",
+      "points": 695,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStatic": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 flat pods",
+      "points": 99,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStatic": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 flower cluster 0",
+      "points": 2327,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStatic": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 flower cluster 1",
+      "points": 2560,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStatic": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 flower cluster 2",
+      "points": 2478,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualFrozenReleaseAndGradeExact": true,
+      "actualNativeLinearShapeClockExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 juvenile leaf",
+      "points": 7,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualFrozenReleaseAndGradeExact": true,
+      "actualNativeLinearShapeClockExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 juvenile node leaf",
+      "points": 439,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualNativeLinearShapeClockExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 leader active shoot apex",
+      "points": 1,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualFrozenReleaseAndGradeExact": true,
+      "actualNativeLinearShapeClockExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 leader juvenile leaf",
+      "points": 19,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualNativeLinearShapeClockExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 leader lateral winter bud",
+      "points": 4,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStatic": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 next-year bud",
+      "points": 695,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualFrozenReleaseAndGradeExact": true,
+      "actualNativeLinearShapeClockExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 nursery leaf",
+      "points": 4,
+      "poseCount": 35
+    },
+    {
+      "actualAllOriginalScalarAndOwnerFieldsExact": true,
+      "actualFrozenReleaseAndGradeExact": true,
+      "actualNativeLinearShapeClockExact": true,
+      "actualRealRotatedStationAttitudeExact": true,
+      "actualStoredCoordinateHashesExact": true,
+      "object": "Attachment cloud \u2022 young heart",
+      "points": 4614,
+      "poseCount": 35
+    }
+  ],
+  "actualAllCorrectedNativeSourceDecksExact": true,
+  "actualAllOriginalLeafRelativeFoldClockSourcesExact": true,
+  "actualBindingSHA256": "c60f7c3c33ad2d29de7ae2b42bc2a23257a57343e663675d136eeac7f6392f9f",
+  "actualCorrectedLocalAxialBarkFieldSHA256": "bc2a9aea1052716a1fc149a3b39a5bf51610e062582e6a8232cb81f18bd258f9",
+  "actualCorrectedPairedFruitFlowerNodes": 99,
+  "actualCultivarMatureNativeMaterial": [
+    {
+      "actualAllNativeSourceKeyValuesAndWiringExact": true,
+      "actualEvaluatedNewMatureRGB": [
+        0.3472045660018921,
+        0.5593253970146179,
+        0.14401252567768097,
+        1.0
+      ],
+      "actualEvaluatedOldOriginalRGB": [
+        0.2086811363697052,
+        0.2989567816257477,
+        0.07353612035512924,
+        1.0
+      ],
+      "actualFleckMaximum": 0.33909162878990173,
+      "actualGate": 1.0,
+      "cohort": 0
+    },
+    {
+      "actualAllNativeSourceKeyValuesAndWiringExact": true,
+      "actualEvaluatedNewMatureRGB": [
+        0.4526161849498749,
+        0.6419020295143127,
+        0.15957993268966675,
+        1.0
+      ],
+      "actualEvaluatedOldOriginalRGB": [
+        0.47141334414482117,
+        0.3839976191520691,
+        0.06501791626214981,
+        1.0
+      ],
+      "actualFleckMaximum": 0.2886180281639099,
+      "actualGate": 1.0,
+      "cohort": 1
+    },
+    {
+      "actualAllNativeSourceKeyValuesAndWiringExact": true,
+      "actualEvaluatedNewMatureRGB": [
+        0.5674415826797485,
+        0.6494215726852417,
+        0.12682926654815674,
+        1.0
+      ],
+      "actualEvaluatedOldOriginalRGB": [
+        0.6138956546783447,
+        0.3832493722438812,
+        0.06162681430578232,
+        1.0
+      ],
+      "actualFleckMaximum": 0.21876759827136993,
+      "actualGate": 1.0,
+      "cohort": 2
+    },
+    {
+      "actualAllNativeSourceKeyValuesAndWiringExact": true,
+      "actualEvaluatedNewMatureRGB": [
+        0.7011018991470337,
+        0.6038273572921753,
+        0.11953842639923096,
+        1.0
+      ],
+      "actualEvaluatedOldOriginalRGB": [
+        0.7849717140197754,
+        0.3071848452091217,
+        0.07553922384977341,
+        1.0
+      ],
+      "actualFleckMaximum": 0.14000000059604645,
+      "actualGate": 1.0,
+      "cohort": 3
+    }
+  ],
+  "actualIndependentRootCollarSourceProofSHA256": "dd1ccb34e4e8ec81f63b45310718b08c096145ca803bd4d07d0a3da39b1f07eb",
+  "actualIndependentSourceDateCollisionProofSHA256": "6186147056e86366ab924d20eb09bddadc1117a8fdc373d6a8ab099df9057a15",
+  "actualNativeLeafFoldFrameWitnesses": [
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.1307949274778366,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Nursery true leaf | anatomical veins and real petiole"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.1307949274778366,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Additional fixed juvenile nodes | shared exact existing nursery"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.1307949274778366,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Upper leader true young lamina | same measured leaf anatomy"
+        }
+      ],
+      "frame": 51
+    },
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06670539826154709,
+          "actualRelativeValue": 1.0,
+          "nativeDonor": "Nursery true leaf | anatomical veins and real petiole"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06670539826154709,
+          "actualRelativeValue": 1.0,
+          "nativeDonor": "Additional fixed juvenile nodes | shared exact existing nursery"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.06670539826154709,
+          "actualRelativeValue": 1.0,
+          "nativeDonor": "Upper leader true young lamina | same measured leaf anatomy"
+        }
+      ],
+      "frame": 282
+    },
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.15047521889209747,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.1307949274778366,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.11272285878658295,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.14025059342384338,
+          "actualRelativeValue": 0.0,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy"
+        }
+      ],
+      "frame": 470
+    },
+    {
+      "actualCorrectOpenOrPreservedCurl": true,
+      "actualNativeEvaluatedSmallDonors": [
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.10254886746406555,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 1 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.08913673460483551,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 2 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.07682063430547714,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 3 | distinct anatomy"
+        },
+        {
+          "actualEvaluatedDonorMeshChecked": true,
+          "actualEvaluatedGeometryMaxErrorM": 0.0,
+          "actualMiddleChordM": 0.09558077901601791,
+          "actualRelativeValue": 0.6499999761581421,
+          "nativeDonor": "Mature lamina donor 4 | distinct anatomy"
+        }
+      ],
+      "frame": 651
+    }
+  ],
+  "actualNewJuvenileInstanceFrames": [
+    {
+      "actualAttachedToOriginalSourceNodes": 292,
+      "actualDetachedAirborne": 8,
+      "actualLandedAtFixedGradeTarget": 5,
+      "actualMatchedPositionMaxErrorM": 1.7284358452480452e-07,
+      "actualMatchedScaleMaxError": 2.384185791015625e-07,
+      "actualUniqueRealNativeLeafInstances": 305,
+      "frame": 132,
+      "nonTinyExpectedNativeRows": 305,
+      "sourceNewBoughAndWoodNotMutated": true,
+      "sourceStageNominal": {
+        "airborneNominal": 8,
+        "attachedNominal": 292,
+        "landedNominal": 5
+      }
+    },
+    {
+      "actualAttachedToOriginalSourceNodes": 362,
+      "actualDetachedAirborne": 36,
+      "actualLandedAtFixedGradeTarget": 16,
+      "actualMatchedPositionMaxErrorM": 1.7896671312368712e-07,
+      "actualMatchedScaleMaxError": 2.384185791015625e-07,
+      "actualUniqueRealNativeLeafInstances": 414,
+      "frame": 161,
+      "nonTinyExpectedNativeRows": 414,
+      "sourceNewBoughAndWoodNotMutated": true,
+      "sourceStageNominal": {
+        "airborneNominal": 36,
+        "attachedNominal": 362,
+        "landedNominal": 17
+      }
+    },
+    {
+      "actualAttachedToOriginalSourceNodes": 166,
+      "actualDetachedAirborne": 96,
+      "actualLandedAtFixedGradeTarget": 67,
+      "actualMatchedPositionMaxErrorM": 3.9719168733523923e-07,
+      "actualMatchedScaleMaxError": 2.384185791015625e-07,
+      "actualUniqueRealNativeLeafInstances": 329,
+      "frame": 190,
+      "nonTinyExpectedNativeRows": 329,
+      "sourceNewBoughAndWoodNotMutated": true,
+      "sourceStageNominal": {
+        "airborneNominal": 96,
+        "attachedNominal": 166,
+        "landedNominal": 67
+      }
+    },
+    {
+      "actualAttachedToOriginalSourceNodes": 0,
+      "actualDetachedAirborne": 0,
+      "actualLandedAtFixedGradeTarget": 41,
+      "actualMatchedPositionMaxErrorM": 1.3433016637044245e-07,
+      "actualMatchedScaleMaxError": 1.1920928955078125e-07,
+      "actualUniqueRealNativeLeafInstances": 41,
+      "frame": 225,
+      "nonTinyExpectedNativeRows": 40,
+      "sourceNewBoughAndWoodNotMutated": true,
+      "sourceStageNominal": {
+        "airborneNominal": 0,
+        "attachedNominal": 0,
+        "landedNominal": 41
+      }
+    },
+    {
+      "actualAttachedToOriginalSourceNodes": 0,
+      "actualDetachedAirborne": 0,
+      "actualLandedAtFixedGradeTarget": 0,
+      "actualMatchedPositionMaxErrorM": 0.0,
+      "actualMatchedScaleMaxError": 0.0,
+      "actualUniqueRealNativeLeafInstances": 0,
+      "frame": 267,
+      "nonTinyExpectedNativeRows": 0,
+      "sourceNewBoughAndWoodNotMutated": true,
+      "sourceStageNominal": {
+        "airborneNominal": 0,
+        "attachedNominal": 0,
+        "landedNominal": 0
+      }
+    },
+    {
+      "actualAttachedToOriginalSourceNodes": 0,
+      "actualDetachedAirborne": 0,
+      "actualLandedAtFixedGradeTarget": 0,
+      "actualMatchedPositionMaxErrorM": 0.0,
+      "actualMatchedScaleMaxError": 0.0,
+      "actualUniqueRealNativeLeafInstances": 0,
+      "frame": 282,
+      "nonTinyExpectedNativeRows": 0,
+      "sourceNewBoughAndWoodNotMutated": true,
+      "sourceStageNominal": {
+        "airborneNominal": 0,
+        "attachedNominal": 0,
+        "landedNominal": 0
+      }
+    },
+    {
+      "actualAttachedToOriginalSourceNodes": 0,
+      "actualDetachedAirborne": 0,
+      "actualLandedAtFixedGradeTarget": 0,
+      "actualMatchedPositionMaxErrorM": 0.0,
+      "actualMatchedScaleMaxError": 0.0,
+      "actualUniqueRealNativeLeafInstances": 0,
+      "frame": 470,
+      "nonTinyExpectedNativeRows": 0,
+      "sourceNewBoughAndWoodNotMutated": true,
+      "sourceStageNominal": {
+        "airborneNominal": 0,
+        "attachedNominal": 0,
+        "landedNominal": 0
+      }
+    }
+  ],
+  "actualNewJuvenileStoredProof": {
+    "actualExactFrozenReleaseAnchorSHA256": "69689ef59fa2b7c263b7e3cb3ca3aebdbc9ab45cd8fb5a3f57f8a6e6b66ca906",
+    "actualGroundTargetLiftRangeM": [
+      0.002999995832235536,
+      0.0030000029782134632
+    ],
+    "actualNativeNewSharedOriginalNurseryMesh": true,
+    "actualNewIndividualLeafRows": 439,
+    "actualSharedDonorAltFloat32SHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+    "actualSharedDonorBasisFloat32SHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+    "actualSharedDonorFaces": 254,
+    "actualSharedDonorVertices": 290,
+    "allActualExactStoredPointPoses": 35,
+    "allActualNewScalarFields": [
+      "Exit frame",
+      "Flight length",
+      "Open span",
+      "Release frame",
+      "Senescence span",
+      "Specimen scale",
+      "Start frame",
+      "Support axis ordinal",
+      "Wind and phyllotaxis phase"
+    ]
+  },
+  "actualOldBarkFields": {
+    "Bark maturation span": {
+      "count": 99506,
+      "sha256": "e2f721fd5c6041ff2169d25f5fdc4e675a5e432274813537fbcfc417ed0f9489",
+      "valueRange": [
+        94.0,
+        158.0
+      ]
+    },
+    "Bark maturation starts at": {
+      "count": 99506,
+      "sha256": "0a149420f8f52f9dc557ebd2dd25dc49edca36ebbec4e6545c23adec1a10fd80",
+      "valueRange": [
+        29.0,
+        310.0
+      ]
+    },
+    "Bark root tissue weight": {
+      "count": 99506,
+      "sha256": "7d8167a0dfb6d653040dd129232fba0c10257fd507f2955db4a31aee9de135a4",
+      "valueRange": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "actualSelectedNativeContactFrames": [
+    {
+      "actualClosedOrientationAndNoZeroFaces": true,
+      "actualMaximumSelectedCapCentrePlaneDeviationM": 2.2985644787867187e-05,
+      "actualMinimumSelectedCapCentreProjectedEdgeMarginM": 0.0002455787371578927,
+      "actualNativeFaces": 22304,
+      "actualNativeVertices": 99506,
+      "actualSelectedCapCentresInsideMeasuredAssignedNativeHostRing": 14,
+      "actualSelectedCapOutsideBeyondFloat32Tolerance": 0,
+      "frame": 132
+    },
+    {
+      "actualClosedOrientationAndNoZeroFaces": true,
+      "actualMaximumSelectedCapCentrePlaneDeviationM": 5.291984877832237e-05,
+      "actualMinimumSelectedCapCentreProjectedEdgeMarginM": 5.8628698876222466e-05,
+      "actualNativeFaces": 37047,
+      "actualNativeVertices": 99506,
+      "actualSelectedCapCentresInsideMeasuredAssignedNativeHostRing": 71,
+      "actualSelectedCapOutsideBeyondFloat32Tolerance": 0,
+      "frame": 161
+    },
+    {
+      "actualClosedOrientationAndNoZeroFaces": true,
+      "actualMaximumSelectedCapCentrePlaneDeviationM": 4.2724161336459085e-05,
+      "actualMinimumSelectedCapCentreProjectedEdgeMarginM": 6.551517764748896e-05,
+      "actualNativeFaces": 47808,
+      "actualNativeVertices": 99506,
+      "actualSelectedCapCentresInsideMeasuredAssignedNativeHostRing": 90,
+      "actualSelectedCapOutsideBeyondFloat32Tolerance": 0,
+      "frame": 193
+    },
+    {
+      "actualAllFourNativeRootCollarSurfaceWitnesses": [
+        {
+          "actualNativeHostSeamDihedralDegrees": {
+            "actualSharedEdges": 22,
+            "max": 75.45714579554956,
+            "mean": 40.965667465918585,
+            "median": 45.59684084167689,
+            "over120": 0
+          },
+          "actualNativeLocalFanTrianglesChecked": 566,
+          "actualNativeNeighboringFanTrianglesChecked": 762,
+          "actualNativeProximalRootIndexedVertices": 260,
+          "actualNativeShaftSeamDihedralDegrees": {
+            "actualSharedEdges": 24,
+            "max": 70.82632646604398,
+            "mean": 32.75003224523427,
+            "median": 38.18544485054792,
+            "over120": 0
+          },
+          "actualOriginalTerminalRootTopRelativeGroundM": -0.08777562807807913,
+          "actualUnintendedNativeLocalNonadjacentTriangleIntersections": 0,
+          "axis": "root/00",
+          "expectedNewActualSourceHostSeamDihedralDegrees": {
+            "max": 75.45165250748168,
+            "mean": 40.965249179212876,
+            "median": 45.59677976898718,
+            "n": 22,
+            "over120": 0,
+            "over90": 0
+          },
+          "previousExactSourceHostSeamDihedralDegrees": {
+            "max": 177.82428209781827,
+            "mean": 78.00481633280738,
+            "median": 78.64604877293567,
+            "n": 22,
+            "over120": 6,
+            "over90": 9
+          }
+        },
+        {
+          "actualNativeHostSeamDihedralDegrees": {
+            "actualSharedEdges": 22,
+            "max": 100.46666151411554,
+            "mean": 48.84638331952331,
+            "median": 53.241534662164426,
+            "over120": 0
+          },
+          "actualNativeLocalFanTrianglesChecked": 518,
+          "actualNativeNeighboringFanTrianglesChecked": 770,
+          "actualNativeProximalRootIndexedVertices": 236,
+          "actualNativeShaftSeamDihedralDegrees": {
+            "actualSharedEdges": 24,
+            "max": 38.71051043811343,
+            "mean": 14.924653587420712,
+            "median": 6.997830547138442,
+            "over120": 0
+          },
+          "actualOriginalTerminalRootTopRelativeGroundM": -0.06728914833167089,
+          "actualUnintendedNativeLocalNonadjacentTriangleIntersections": 0,
+          "axis": "root/01",
+          "expectedNewActualSourceHostSeamDihedralDegrees": {
+            "max": 100.47539897394735,
+            "mean": 48.85525259396336,
+            "median": 53.244215547954596,
+            "n": 22,
+            "over120": 0,
+            "over90": 2
+          },
+          "previousExactSourceHostSeamDihedralDegrees": {
+            "max": 172.7743790040986,
+            "mean": 85.57286098601372,
+            "median": 85.15465339048517,
+            "n": 22,
+            "over120": 6,
+            "over90": 9
+          }
+        },
+        {
+          "actualNativeHostSeamDihedralDegrees": {
+            "actualSharedEdges": 22,
+            "max": 90.81458541033518,
+            "mean": 51.104615924522186,
+            "median": 48.06346408458768,
+            "over120": 0
+          },
+          "actualNativeLocalFanTrianglesChecked": 566,
+          "actualNativeNeighboringFanTrianglesChecked": 768,
+          "actualNativeProximalRootIndexedVertices": 260,
+          "actualNativeShaftSeamDihedralDegrees": {
+            "actualSharedEdges": 24,
+            "max": 43.210908820143665,
+            "mean": 14.824501217097437,
+            "median": 7.066476287529397,
+            "over120": 0
+          },
+          "actualOriginalTerminalRootTopRelativeGroundM": -0.08909627389692792,
+          "actualUnintendedNativeLocalNonadjacentTriangleIntersections": 0,
+          "axis": "root/02",
+          "expectedNewActualSourceHostSeamDihedralDegrees": {
+            "max": 90.88593939511374,
+            "mean": 51.12801553923457,
+            "median": 48.0940330553405,
+            "n": 22,
+            "over120": 0,
+            "over90": 1
+          },
+          "previousExactSourceHostSeamDihedralDegrees": {
+            "max": 173.59681689895288,
+            "mean": 88.91954106456896,
+            "median": 91.49109809575046,
+            "n": 22,
+            "over120": 6,
+            "over90": 12
+          }
+        },
+        {
+          "actualNativeHostSeamDihedralDegrees": {
+            "actualSharedEdges": 22,
+            "max": 121.33460083511127,
+            "mean": 45.56910823796768,
+            "median": 50.73275273983435,
+            "over120": 1
+          },
+          "actualNativeLocalFanTrianglesChecked": 566,
+          "actualNativeNeighboringFanTrianglesChecked": 768,
+          "actualNativeProximalRootIndexedVertices": 260,
+          "actualNativeShaftSeamDihedralDegrees": {
+            "actualSharedEdges": 24,
+            "max": 88.76217297496746,
+            "mean": 31.412658340531195,
+            "median": 18.127389104217407,
+            "over120": 0
+          },
+          "actualOriginalTerminalRootTopRelativeGroundM": -0.10801135717086355,
+          "actualUnintendedNativeLocalNonadjacentTriangleIntersections": 0,
+          "axis": "root/03",
+          "expectedNewActualSourceHostSeamDihedralDegrees": {
+            "max": 121.33687923881692,
+            "mean": 45.568959111355774,
+            "median": 50.73055359921099,
+            "n": 22,
+            "over120": 1,
+            "over90": 1
+          },
+          "previousExactSourceHostSeamDihedralDegrees": {
+            "max": 178.30270377429827,
+            "mean": 81.77514521502079,
+            "median": 79.39362113063973,
+            "n": 22,
+            "over120": 6,
+            "over90": 10
+          }
+        }
+      ],
+      "actualClosedOrientationAndNoZeroFaces": true,
+      "actualMaximumSelectedCapCentrePlaneDeviationM": 4.7936106049103706e-05,
+      "actualMinimumSelectedCapCentreProjectedEdgeMarginM": 5.9079404176960795e-05,
+      "actualNativeFaces": 92070,
+      "actualNativeVertices": 99506,
+      "actualPreservedRootAndFineSharedCollarWitnesses": [
+        {
+          "actualDihedralAngleDegreesRange": [
+            11.096626202898536,
+            75.45714579554956
+          ],
+          "actualDihedralMedianDegrees": 45.59684084167689,
+          "actualNativeTwoSharedFacesPerExactBoundaryEdge": 22,
+          "actualSourceConnectedNativeCollar": true,
+          "actualTerminalRootRingTopRelativeToGradeM": -0.08777562807807913,
+          "axis": "root/00",
+          "kind": "primary-root",
+          "notVisualSmoothnessOrSelfIntersectionClaim": true,
+          "parent": "stem"
+        },
+        {
+          "actualDihedralAngleDegreesRange": [
+            2.665536394295177,
+            40.9973920997563
+          ],
+          "actualDihedralMedianDegrees": 8.550817477624237,
+          "actualNativeTwoSharedFacesPerExactBoundaryEdge": 10,
+          "actualSourceConnectedNativeCollar": true,
+          "axis": "arm/01/04/01",
+          "kind": "fine-welded-level3-bough",
+          "notVisualSmoothnessOrSelfIntersectionClaim": true,
+          "parent": "arm/01/04"
+        }
+      ],
+      "actualSelectedCapCentresInsideMeasuredAssignedNativeHostRing": 265,
+      "actualSelectedCapOutsideBeyondFloat32Tolerance": 0,
+      "frame": 282
+    }
+  ],
+  "actualStoredLocalCambialWitnesses": [
+    {
+      "actualStoredNativeSourceConnectivityAndClocksExact": true,
+      "axis": "root/00",
+      "parent": "stem",
+      "storedClockFaceCount": 38
+    },
+    {
+      "actualStoredNativeSourceConnectivityAndClocksExact": true,
+      "axis": "arm/01/04/01",
+      "parent": "arm/01/04",
+      "storedClockFaceCount": 24
+    }
+  ],
+  "actualWoodStoredDeck": {
+    "actualNativeLinearShapeClockExact": true,
+    "actualStoredCoordinateHashesExact": true,
+    "object": "Rooted perennial cambium; shared-vertex host collars",
+    "points": 99506,
+    "poseCount": 35
+  },
+  "kind": "actual independent corrected deformed-host native stock readback, not optics",
+  "nativeLoaded": true,
+  "nativeRendered": false,
+  "processRSSPeakKiB": 544688,
+  "sourceSHA256": "3c2b69396e6f53a52b5124a8f4a31d64fa39fd305e607cab1654a790208de432",
+  "sourceUnchanged": true,
+  "wallSeconds": 16.129
+}

@@ -1,0 +1,59 @@
+{
+  "actual_current_stock_candidate_adult_sha256": "ad28374543028f51a192ae6191ceed83a3aef17d610b8d78261524d403164d83",
+  "actual_prior_r4_camera": {
+    "lens_mm": 40.0,
+    "location": [
+      3.144078493118286,
+      -1.1564041376113892,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1698741912841797,
+      -2.2422696588364488e-08,
+      1.2183494567871094
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "actual_prior_r4_optical_receipt_sha256": "1da1fc4a9a9b98ad76f435f95899e8b71ec8bfc83a9f85b86d66cfbfdebf3202",
+  "after_saved_r5": {
+    "actual_saved_source_root_counts": {
+      "1": 24,
+      "2": 32,
+      "3": 32,
+      "4": 23,
+      "5": 37,
+      "6": 26,
+      "7": 35
+    },
+    "inside_fraction": 1.0,
+    "same_crop_margin_pixels": [
+      197.90090139881352,
+      128.9054546842399,
+      215.92291783070903,
+      104.63589690570006
+    ],
+    "samples": 331
+  },
+  "before_saved_r4": {
+    "actual_saved_source_root_counts": {
+      "1": 25,
+      "2": 33,
+      "3": 33,
+      "4": 23,
+      "5": 40,
+      "6": 27,
+      "7": 36
+    },
+    "inside_fraction": 1.0,
+    "same_crop_margin_pixels": [
+      166.460954806926,
+      128.5805121487569,
+      214.70501311899477,
+      104.63589690570006
+    ],
+    "samples": 339
+  },
+  "schema": "anuxeve.rare-tree.r5-source-before-after-same-root-lens-projection.v1",
+  "scope": "Exact current R4 saved and independently stock-proved proposed R5 saved shape coordinates through actual previous physical camera. Not actual evaluated wind or raster.",
+  "species": "sweetgum"
+}

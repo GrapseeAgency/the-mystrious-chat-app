@@ -1,0 +1,17 @@
+{
+  "actualCause": "main assigned t0 as the age-fill target dict at line227 after t0 was set to monotonic clock float on line161",
+  "actualError": "TypeError: unsupported operand type(s) for -: float and dict",
+  "actualFailureLine": 251,
+  "actualPreviousStockReceiptAbsent": true,
+  "actualSourceFix": "Rename assigned age-fill target local to age_target, leaving t0 clock intact; isolate output in a fresh sibling proof directory",
+  "allOriginalPhysicsAssertionsAndHelperFunctionASTExact": true,
+  "allPriorNativeSourceBytesOriginal": true,
+  "exactBindingSHA256": "33db1258ad7e2cea39d8003fccb1b767786bed1f82b0cc1645788485d2e3c784",
+  "exactOriginalProbeSHA256": "a1cfc8da508d3758e3c684df7edbdbbc76934f2c9377b07b50829b1b6160992d",
+  "kind": "Actual C2.8.1 stock inspection reached final report wall time calculation and failed due Python name shadow; distinct timing-only readback source",
+  "newDistinctProbeSHA256": "d47928de2b8982f1dffa9feae7bfdb6b03eb9edd5a6177d608b2d0e57638f7e5",
+  "noNewNativeStarted": true,
+  "previousActualNativeStockGuardExit": 19,
+  "previousActualNativeStockGuardWallSeconds": 68.778,
+  "previousActualNativeStockLogSHA256": "a26391d3c3c1068461107401b97b9be65c493115221f6fa2253e407ef1b6076e"
+}

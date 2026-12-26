@@ -1,0 +1,50 @@
+{
+  "species": "camellia-japonica",
+  "mode": "author",
+  "guard_proof": {
+    "rc": 0,
+    "seconds": 71.636,
+    "peak_rss_kib": 1379848,
+    "min_host_kib": 7367328,
+    "guard": {
+      "cpus": [
+        0,
+        1
+      ],
+      "as_bytes": 6442450944,
+      "file_bytes": 100663296,
+      "blocked_syscalls": 21,
+      "socket_eperm_proofs": 3
+    }
+  },
+  "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "unchanged_native_supervisor_sha256": "65262eb19bcff8ff65d1217921bf1260f4ce62b8c40bc174e9771c4982009023",
+  "actual_v248_new_native_shape_key_count": 6,
+  "actual_v248_new_real_blade_count": 8200,
+  "actual_v248_original_native_scene_inventory_unchanged": true,
+  "original_stock_verified_local_source_sha256": "39c27e4a53e2aa0879774c47078cc479b0ef89c277501bd84560a12cb663bccb",
+  "original_stock_receipt_sha256": "d9604607b4fe861531dc47be9b57b23d380c455b67f85f471f49c0820d606f23",
+  "original_stock_guard_sha256": "a4d335ea0833b5331fa7ef293fcb3c514ffe069c19ab5c754dc4e2503bc307eb",
+  "source_pins": {
+    "derive_v248_from_verified_native.py": "ab21284911772cd33c7cf158282a209731311f0d3838bb2f433c18aed9b310ec",
+    "v248_prior_exact_binding.py": "1dd0439ff0bb5902e76c469e436c826947e75e7fb95076c123374b8ff1296b04",
+    "v248_actual_native_inventory.py": "0e781be6fa329a16046c2644210721ca24350b7e40b1962f111c1b280deaa434",
+    "verify_v248_from_verified_native.py": "db838eb677dc5bde9d765006c86d687bb5497fc66f0d24dfca48b06a4e974475",
+    "../floral-v248-actual-shade-understory-source/native_shade_understory_v248.py": "86893eed1a077c06f03c1b802a69badc1f7dfa4f424540ea4869e3ac4ce7cf01",
+    "../floral-v248-actual-shade-understory-source/shade_sedge_source_v248.py": "3303749dbc6363dca3af19504d84a45cc49f4ca6b2e8889cbedfb3cbd1a3ec7c",
+    "../floral-v248-actual-shade-understory-source/v248-groundcover-readable-source-closure.json": "3bf7a1b3da8f4f7962e1a4676ec860e69d04291a22588f04ca23c6ffc41fad29"
+  },
+  "output_files": {
+    "Camellia-Japonica-Winter-Rose-v2.4.8-Living-Shade-Understory.blend": {
+      "bytes": 39096711,
+      "sha256": "a5142cfb0a2b79b387f5ef25ce6f35b6f399ea62c770fb795cb2dc8c8e1b680a"
+    },
+    "native-source-receipt.json": {
+      "bytes": 4002,
+      "sha256": "748597f54562970ba3971e32c98464f3bf2644e035ef00ed6f0491d51de97a67"
+    }
+  },
+  "local_only": true,
+  "remote_readback_verified": false,
+  "author_only_not_independent_stock_or_optical": true
+}

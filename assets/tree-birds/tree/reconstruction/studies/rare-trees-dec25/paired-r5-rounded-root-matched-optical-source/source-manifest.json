@@ -1,0 +1,70 @@
+{
+  "files": {
+    "Paired-R5-Actual-Native-Local-Neutral-Proof.json": {
+      "bytes": 2326,
+      "sha256": "1d906209cea3326beb27203aa9720ca79c5afe1e2f53941c0d6546840b09983a"
+    },
+    "R5-Actual-Scene-ID-Readback.json": {
+      "bytes": 2036,
+      "sha256": "c216f836e29e8e3da826ac1c9e8b367d475f2101df58b979522ee843e936e183"
+    },
+    "cambial_close_review_plan_v2.json": {
+      "bytes": 18809,
+      "sha256": "77fac29fc899614d66c0ace2cd4b4396197dc9640886787787680a81571f4755"
+    },
+    "ginkgo-R5-Same-Lens-Saved-Source-Projection.json": {
+      "bytes": 1552,
+      "sha256": "1299a566c4dac370bc35c823b68bd4560cba539ac2fd8ee60520c1a8149f478e"
+    },
+    "ginkgo_cambial_close_review_plan_v51.json": {
+      "bytes": 15409,
+      "sha256": "f82a1f69406fba75f15ce83f3275755296903f7060d74a4e8263c9e0a63d09cd"
+    },
+    "paired_root_r5_matched_guard.py": {
+      "bytes": 16120,
+      "sha256": "94caa2595cbc6243034a2762c311908eb194808269acf099c913ea18a352c163"
+    },
+    "paired_root_r5_matched_native.py": {
+      "bytes": 12780,
+      "sha256": "4afe29f93e26d08cd159fa722eaad9e445249311b4d9b8266e22f22c3fed133a"
+    },
+    "prepare_r5_same_lens_exact_source.py": {
+      "bytes": 12327,
+      "sha256": "0cd9c8cc1966bde769a10f7b726912e5d66ec04f00fc335944c7329bfab161cd"
+    },
+    "r5_actual_native_local_neutral_read.py": {
+      "bytes": 3645,
+      "sha256": "157614f0575bc14ce688b6acf951b5383b7bd625875896acd71704ae45a2cb5a"
+    },
+    "r5_actual_saved_root_projection_preflight.py": {
+      "bytes": 3246,
+      "sha256": "27b89df6aa61f2ad619262856a5d8770f2bfccde486928af733d81630cb16a39"
+    },
+    "r5_actual_scene_name_native_read.py": {
+      "bytes": 3305,
+      "sha256": "9ec514b406dfe17c0f6cb21c0393565e150462588f812bd76bd3d8365d044abe"
+    },
+    "r5_native_stock_guard_exact_scene_id.py": {
+      "bytes": 15837,
+      "sha256": "a885d909560c3a3327e6b0a908a3ee02e02f152da3add2970667c9322d4bc29d"
+    },
+    "r5_native_stock_reopen_exact_scene_id.py": {
+      "bytes": 15755,
+      "sha256": "ef576d0b3a17f619dabec8d631cf2881ccd94dfea8aca5835d6ee47cea11fd8f"
+    },
+    "root-run-r5-matched-optical-local.sh": {
+      "bytes": 1999,
+      "sha256": "c89fcf2b49c83a0ee27c3a54e051c4d5d9c866ed550e640e9380f987ae597c83"
+    },
+    "root-run-r5-native-stock-exact-scene-id-local.sh": {
+      "bytes": 3428,
+      "sha256": "010aaca53e71a367dae48e16365a1fc6529f4e8133eefb85b8238b1a33282b0c"
+    },
+    "sweetgum-R5-Same-Lens-Saved-Source-Projection.json": {
+      "bytes": 1559,
+      "sha256": "d6a4301aa897cbe5e1a0371a4b1b1e60711cb2e3d53e0dafeb222b566c126459"
+    }
+  },
+  "schema": "anuxeve.rare-tree.paired-r5-rounded-root-actual-stock-and-optics-source.v1",
+  "scope": "Exact actual native author master and independent stock passed separately. Actual Scene.ID metadata first failure corrected without source/guard cap changes. Same f506 native lens source; no new optics at source closure. Readable source/proofs only; master not transferred."
+}

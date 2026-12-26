@@ -1,0 +1,65 @@
+{
+  "species": "camellia-japonica",
+  "taxon": "Camellia japonica L.",
+  "scope": "Actual local native editable derivative source only. Same exact prior independently read back body receipt; new true grass geometry independently stock/pixel result still pending. No remote transfer.",
+  "file": "Camellia-Japonica-Winter-Rose-v2.4.8-Living-Shade-Understory.blend",
+  "size_bytes": 39096711,
+  "sha256": "a5142cfb0a2b79b387f5ef25ce6f35b6f399ea62c770fb795cb2dc8c8e1b680a",
+  "actual_v248_prior_verified_clean_source_sha256": "39c27e4a53e2aa0879774c47078cc479b0ef89c277501bd84560a12cb663bccb",
+  "actual_v248_prior_stock_receipt_sha256": "d9604607b4fe861531dc47be9b57b23d380c455b67f85f471f49c0820d606f23",
+  "actual_v248_prior_stock_guard_receipt_sha256": "a4d335ea0833b5331fa7ef293fcb3c514ffe069c19ab5c754dc4e2503bc307eb",
+  "actual_original_native_scene_inventory": {
+    "scope": "Actual native original scene object inventory at existing saved scene frame; all former physical source gates independently preserved.",
+    "scene_name": "Camellia japonica L. | Evergreen living years",
+    "active_original_camera": "Main fixed root portrait",
+    "original_frame_current": 390,
+    "original_frame_subframe": 0.0,
+    "original_timeline_start": 1,
+    "original_timeline_end": 720,
+    "original_fps": 32,
+    "original_objects": 13047,
+    "actual_object_roster_sha256": "6f1fb6cdb585d5d52e4642cdbebf1cdb8bdafe4d93078d29ffd2e149b282e5e8"
+  },
+  "actual_original_native_inventory_after_excluding_new_object": {
+    "scope": "Actual native original scene object inventory at existing saved scene frame; all former physical source gates independently preserved.",
+    "scene_name": "Camellia japonica L. | Evergreen living years",
+    "active_original_camera": "Main fixed root portrait",
+    "original_frame_current": 390,
+    "original_frame_subframe": 0.0,
+    "original_timeline_start": 1,
+    "original_timeline_end": 720,
+    "original_fps": 32,
+    "original_objects": 13047,
+    "actual_object_roster_sha256": "6f1fb6cdb585d5d52e4642cdbebf1cdb8bdafe4d93078d29ffd2e149b282e5e8"
+  },
+  "actual_exact_original_native_inventory_unchanged": true,
+  "actual_v248_new_rooted_grass_source": {
+    "actual_native_source_shape_float32_byte_hashes": {
+      "1": "9d23ba6f37501f599b0616c3f7b3bb04a88db4ed22ba9b741ebd3b9703e2a9ca",
+      "85": "26fb1565889f75c1483ed35bcecd0478836d0d5d967b1cf5eb270a812d77a341",
+      "180": "23ab2446cc06b32f06764ec7831efde40df93298d820ef1b5887bce1fb17846f",
+      "365": "fe83393c00fa05e15c9aa8204f1fd98c423b91ac3596d4e910469650fc233057",
+      "648": "828f6e455d005a86aff150610b4a25434586a70102ef9505905e1ccdb3935360",
+      "720": "080a66fcb5b48a3c2ae5e5901826f21756b04ba4e421d9793a8e850762bfcfb6"
+    },
+    "actual_native_new_true_blades": 8200,
+    "actual_native_colony_count": 57,
+    "actual_native_rooted_tuft_count": 983,
+    "actual_native_vertices": 90200,
+    "actual_native_faces": 41000,
+    "actual_source_morphology_ledger_sha256": "213cf1a90e91576378212fda7a3d6080fe3e96a336e76b2c1c6d38b7742a3854",
+    "actual_source_contract_sha256": "9c16512b493f1fcb34de5762a36ff6b31af4af4a56475c30ec2aa16ff3106455",
+    "original_old_ground_objects_not_modified": true
+  },
+  "actual_existing_original_source_bytes_unchanged": true,
+  "source_pins": {
+    "derive_v248_from_verified_native.py": "ab21284911772cd33c7cf158282a209731311f0d3838bb2f433c18aed9b310ec",
+    "v248_prior_exact_binding.py": "1dd0439ff0bb5902e76c469e436c826947e75e7fb95076c123374b8ff1296b04",
+    "v248_actual_native_inventory.py": "0e781be6fa329a16046c2644210721ca24350b7e40b1962f111c1b280deaa434",
+    "native_shade_understory_v248.py": "86893eed1a077c06f03c1b802a69badc1f7dfa4f424540ea4869e3ac4ce7cf01",
+    "shade_sedge_source_v248.py": "3303749dbc6363dca3af19504d84a45cc49f4ca6b2e8889cbedfb3cbd1a3ec7c",
+    "v248-groundcover-readable-source-closure.json": "3bf7a1b3da8f4f7962e1a4676ec860e69d04291a22588f04ca23c6ffc41fad29"
+  },
+  "local_only": true,
+  "remote_readback_verified": false
+}

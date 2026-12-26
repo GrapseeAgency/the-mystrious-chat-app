@@ -1,0 +1,20 @@
+{
+  "files": {
+    "native-matched-root-f282-pair-v1/SCOPE.json": {
+      "bytes": 24136,
+      "sha256": "8044e8a1ae3398314bbd148c1cc8b185fdeef1753ec74ec435f1100f6c6dee91"
+    },
+    "native-matched-root-f282-pair-v1/probe_matched_root_f282.py": {
+      "bytes": 6528,
+      "sha256": "deaccd57c22ea2d429f1e2569f37ebf078e66b602702579cce88e05f32b8b574"
+    },
+    "native-matched-root-f282-pair-v1/run_matched_root_f282.py": {
+      "bytes": 6195,
+      "sha256": "1621c6a544b8502d96994ab880d8851dda02746ebf4c059126cb0cb767dbeadd"
+    }
+  },
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-9-true-root-collar-continuity/",
+  "sourceManifestSHA256": "3a22dcce626c0221b24fc1363b8af7b19b244a16fa43c291f0a5d0947f15c8e4",
+  "sourceOnly": true
+}

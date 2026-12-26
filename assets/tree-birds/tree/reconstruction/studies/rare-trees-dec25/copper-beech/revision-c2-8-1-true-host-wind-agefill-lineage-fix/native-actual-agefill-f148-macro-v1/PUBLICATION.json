@@ -1,0 +1,21 @@
+{
+  "actualPriorSuccessfulStockSHA256": "8b407e3bd1cca4df5366183a3e87093efdc8e7b903c3dd1bb4dad2a254070b05",
+  "files": {
+    "native-actual-agefill-f148-macro-v1/SCOPE.json": {
+      "bytes": 2672,
+      "sha256": "dd40c5bda0b819cb51d5b94fa9e0092a03cd39c06e5d5bcca25b91af16c9a086"
+    },
+    "native-actual-agefill-f148-macro-v1/probe_actual_agefill_f148_macro.py": {
+      "bytes": 11917,
+      "sha256": "d24da7cca09d8596945dd5457b363932e4da9f02833712a6b7d6893c06a9c0db"
+    },
+    "native-actual-agefill-f148-macro-v1/run_actual_agefill_f148_macro.py": {
+      "bytes": 5984,
+      "sha256": "119ee4a9274086586d8068f212d673db52363cde59149d7d9975a44fb2889744"
+    }
+  },
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-8-1-true-host-wind-agefill-lineage-fix/",
+  "sourceManifestSHA256": "643275ba35936d8e7a15cd81b6fb05d065ce8b7b3c0ef31b468dc00f3a15dfcf",
+  "sourceOnly": true
+}

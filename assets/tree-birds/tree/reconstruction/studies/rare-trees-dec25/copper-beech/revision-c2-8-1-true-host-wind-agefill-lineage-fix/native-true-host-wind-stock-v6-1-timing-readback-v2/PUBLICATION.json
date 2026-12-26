@@ -1,0 +1,22 @@
+{
+  "actualCurrentBindingSHA256": "33db1258ad7e2cea39d8003fccb1b767786bed1f82b0cc1645788485d2e3c784",
+  "actualPriorFailedNativeStockLogSHA256": "a26391d3c3c1068461107401b97b9be65c493115221f6fa2253e407ef1b6076e",
+  "allOldPhysicsFunctionASTExact": true,
+  "files": {
+    "native-true-host-wind-stock-v6-1-timing-readback-v2/ACTUAL-C281-STOCK-TIMING-FAILURE-RECEIPT.json": {
+      "bytes": 1229,
+      "sha256": "30258b228faef14ed269cbf2d53a11d05851319b47809aba34b6338d59b0f15e"
+    },
+    "native-true-host-wind-stock-v6-1-timing-readback-v2/probe_timing_readback_v2.py": {
+      "bytes": 26459,
+      "sha256": "d47928de2b8982f1dffa9feae7bfdb6b03eb9edd5a6177d608b2d0e57638f7e5"
+    },
+    "native-true-host-wind-stock-v6-1-timing-readback-v2/run_timing_readback_v2.py": {
+      "bytes": 12048,
+      "sha256": "228564af9ec3499d32f5dbcc7d5010f88ec1bbf8df0a5bcb5fede549b5bbb014"
+    }
+  },
+  "noNativeStarted": true,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-8-1-true-host-wind-agefill-lineage-fix/",
+  "sourceManifestSHA256": "643275ba35936d8e7a15cd81b6fb05d065ce8b7b3c0ef31b468dc00f3a15dfcf"
+}

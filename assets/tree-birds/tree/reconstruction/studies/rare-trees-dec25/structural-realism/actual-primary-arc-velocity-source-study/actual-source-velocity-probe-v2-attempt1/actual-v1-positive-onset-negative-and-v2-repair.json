@@ -1,0 +1,43 @@
+{
+  "scope": "Actual source V1 failed positive onset requirement for Silk71. Preserved exact source probe bytes, never a native release. V2 actual probe retains original positive owner onset and all integer/half-frame positivity with literal floor. Physical source shell gates pending.",
+  "old_source_plan_sha256": "061c5ec701bebbef1adbb9de74a627169fc3f12269c25295ce7f122d7d3c55b4",
+  "corrected_source_plan_sha256": "d0a6aecfa4eaf4adf7a0dd9ba3e71f2f8cba20c576b3c525ecc52087cbe0a127",
+  "actual_axis": 71,
+  "actual_source_frame": 243,
+  "actual_old_positive_native_owner_scale": 0.019675925374031067,
+  "actual_failed_v1_candidate_native_owner_scale": 0.0,
+  "actual_corrected_v2_candidate_native_owner_scale": 0.018518518656492233,
+  "actual_v1_failing_key_info": {
+    "candidate_location_float32_m": [
+      -0.12591366469860077,
+      0.15801844000816345,
+      3.1028172969818115
+    ],
+    "candidate_scale_float32": 0.0,
+    "old_location_float32_m": [
+      -0.12343619763851166,
+      0.15490928292274475,
+      3.041766405105591
+    ],
+    "old_scale_float32": 0.019675925374031067,
+    "source_frame": 243,
+    "source_stored_key_index": 2
+  },
+  "actual_v2_corresponding_key_info": {
+    "candidate_location_float32_m": [
+      -0.12358193099498749,
+      0.15509217977523804,
+      3.0453577041625977
+    ],
+    "candidate_scale_float32": 0.018518518656492233,
+    "old_location_float32_m": [
+      -0.12343619763851166,
+      0.15490928292274475,
+      3.041766405105591
+    ],
+    "old_scale_float32": 0.019675925374031067,
+    "source_frame": 243,
+    "source_stored_key_index": 2
+  },
+  "actual_no_native_author": true
+}

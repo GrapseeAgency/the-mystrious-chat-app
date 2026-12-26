@@ -1,0 +1,115 @@
+{
+  "actual_native_guard": {
+    "guards": {
+      "address_space_bytes": 6442450944,
+      "cpus": [
+        0,
+        1
+      ],
+      "mode": "proof",
+      "network_seccomp_deny_rules": 21,
+      "no_new_privileges": true,
+      "per_file_bytes": 4000000,
+      "socket_eperm_proofs": 3
+    },
+    "native_author_guard_sha256": "ded22fd7b75f9ad83230a2b66d58a52c89a6eca97f22e17725b1fb009a306ddc",
+    "native_author_receipt_sha256": "696f525d61f66b6a6cb2c9baa41b3600b552493e19cc6be62251b0ccb9c224cf",
+    "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "native_master_sha256": "625a90e9f5204d446470f1beeaa9828cdb56123c033b730a6e5c0e1d67b46cdd",
+    "native_readback_sha256": "89975edb0235bc876e11646a2492457de9e36e97e4160b24c1ff98193766ee8e",
+    "native_reopen_guard_sha256": "b1401ade741a8e6aa4758817778a478b31c684339be3c3df80aa4284923b85d7",
+    "peak_sampled_descendant_rss_kib": 1209124,
+    "private_witness_sha256": "56bd17e07d7c899a38e054e2d20f618ee73827a0d596688d7f2e535c8ec28f44",
+    "review_renderer_sha256": "4afe29f93e26d08cd159fa722eaad9e445249311b4d9b8266e22f22c3fed133a",
+    "schema": "anuxeve.rare-tree.r5-rounded-root-matched-optical-slot.v1",
+    "source_manifest_sha256": "78a30579702b1cfab14cb0d644932ec25f7814949229d637bf80aff6148813bf",
+    "wall_seconds": 90.674
+  },
+  "bark_source_proof_sha256": "d8a92fecc5ee3a496a45f7f90ebb8238d6ed224b67467fd0c0c14bf3da46f99e",
+  "camera": {
+    "lens_mm": 40.0,
+    "location": [
+      3.144078493118286,
+      -1.1564041376113892,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1698741912841797,
+      -2.2422696588364488e-08,
+      1.2183494567871094
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "crop": null,
+  "denoiser": "OPENIMAGEDENOISE",
+  "edition": "native-v4.1r5-rounded-root-bodies",
+  "frame": 506,
+  "geometry_source_proof_sha256": "f488e5c13203fee852c0ca93ff9f667d4deee608661b197d87498698cf6ca08a",
+  "growth_age": 1.0,
+  "height": 512,
+  "native_author_receipt_sha256": "696f525d61f66b6a6cb2c9baa41b3600b552493e19cc6be62251b0ccb9c224cf",
+  "native_readback_sha256": "89975edb0235bc876e11646a2492457de9e36e97e4160b24c1ff98193766ee8e",
+  "original_idat_chunks_crc_sha256": "2ccf5d4258ec8293d0d4e70444b4f9d6f275e2e094d3cf70721cf77148fcd793",
+  "plan_sha256": "77fac29fc899614d66c0ace2cd4b4396197dc9640886787787680a81571f4755",
+  "previous_native_png_sha256": "86ccf238f24886b7279e80f5ebb61d349b2a7fcad70abbceb3bd7a57adfc3dba",
+  "previous_native_witness_sha256": "1da1fc4a9a9b98ad76f435f95899e8b71ec8bfc83a9f85b86d66cfbfdebf3202",
+  "previous_optical_scope": "Actual previous independently guarded R4 matched root native optical pixels, art rejected; exact physical camera and genuine earlier source.",
+  "projection": {
+    "inside_fraction": 1.0,
+    "samples": 331,
+    "uv_max": [
+      0.7188508682627265,
+      0.7955376329399632
+    ],
+    "uv_min": [
+      0.25768356371281004,
+      0.25176849346380087
+    ]
+  },
+  "raw_png": {
+    "bytes": 502715,
+    "file": "Cambial-sweetgum-adult-root-front-f0506.png",
+    "sha256": "6105d975eab7b6d1c953fe4d1d4641b3b21d52fc083788cc636c4138e5ac42e6"
+  },
+  "removed_chunks": [
+    "eXIf",
+    "oFFs",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "root_axes": {
+    "1": 24,
+    "2": 32,
+    "3": 32,
+    "4": 23,
+    "5": 37,
+    "6": 26,
+    "7": 35
+  },
+  "same_filtered_scanline_sha256": "5f66c28fe36f9f31e5cc967d333eb5c88f246bd542c9b7ce5f0258caf6b73d4e",
+  "samples": 16,
+  "sanitized_png": {
+    "bytes": 502023,
+    "file": "Cambial-sweetgum-adult-root-front-f0506.png",
+    "sha256": "f4b8e391239dd04aae47b0d2e01e80e9d594b9544bce0ee94896f6febf562faa"
+  },
+  "schema": "anuxeve.rare-tree.r5-matched-root-lens-native-optics.v1",
+  "scope": "One actual native same inherited lens r5 rounded root/soil/physical bark and dense fine grass. No master change, no art acceptance, film or transfer claim.",
+  "season_clock": 2.5300071239471436,
+  "shot": "adult-root-front",
+  "source_sha256": "625a90e9f5204d446470f1beeaa9828cdb56123c033b730a6e5c0e1d67b46cdd",
+  "source_unchanged": true,
+  "species": "sweetgum",
+  "turf_source_proof_sha256": "da3980b464104ac68dbdd1e08d3c2accc7b8971e9d7a9f7aa44d48a91c94a474",
+  "view": "root",
+  "width": 768
+}

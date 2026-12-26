@@ -1,0 +1,4190 @@
+{
+  "species": "camellia-japonica",
+  "scope": "Actual accepted native V24731 source real stored mesh coordinates and mathematical existing native-limit/donor source candidate for additional fixed young leaves, not run through Blender or rendered; unchanged existing source. Future independent native candidate required.",
+  "source_exact_actual_local_clean_native_master_sha256": "39c27e4a53e2aa0879774c47078cc479b0ef89c277501bd84560a12cb663bccb",
+  "source_actual_local_full_stock_receipt_sha256": "d9604607b4fe861531dc47be9b57b23d380c455b67f85f471f49c0820d606f23",
+  "source_exact_candidate_node_sha256": "1a9ad190f47bca46af7e5caafdc1202ff696c64c625802e3d9a5ac944a134c82",
+  "actual_all_56_native_body_key_hashes_independently_reextracted": {
+    "1": "9af787e51989b97ccd3f55efd7b384cb613a45f40a5b915ca03869389ad42c8e",
+    "9": "f5de14ef9de47ea6f1c31b9877c6d16873cd74a932531b816207953424471e20",
+    "17": "4f434d26b0abc9ab7b3d8e45a7f8aeedf42095bf08db00cbd3288a30490fe0e6",
+    "25": "6af8dc3851b5d9709be82863c7c6d1040af4b52c51cc3738871c143497ce5d30",
+    "33": "297f5ae0877322e307c2e05067f45f677a4aa43af9b5f0cae4585126fc070073",
+    "36": "a8d57f405fad485344499ff5b53c89fe421ae5264c98e2a1982a255df4c1ae3f",
+    "41": "32d6f58dff0d04de82dc2a13fe8e8c151f21978c78a3822e46d07bf2f93aa2ad",
+    "49": "f9c657529b065a1edc7abc12e6e7795a884f1b8993d89640071e901af6a8e91f",
+    "57": "399571ec1fa028a5bc4fda39db8fae560ef1a77ce439f26823c6dc5381936a54",
+    "65": "4c81ba7354c358231f6e1b3c7f3433ba3ed1aaf495016c01f71416e8b0530dcf",
+    "73": "3e6458fa31f9a3078f01e65f3dc85af4570d1ef67d3c4296feea9a21fad0a301",
+    "81": "506672e8c062cdd1d26a984f3458477ea26122bd3c624645a77b29e788f515a7",
+    "85": "d369199133db95f34463ec83fa44423a71ba3d75b392664bbdfea8537b038e96",
+    "89": "55d5de4207c76b7c83f064c51690b67607edf4253d211c0b83a5e15d5550a8aa",
+    "97": "55bec06f9c914af5041ccef832a4ccec789831ba012c65f8aff12aed3716b932",
+    "105": "502058d7f925201d2802d8d73d9100e885fb4d7b3c5cf992880d07633ca74db8",
+    "113": "b67f64f1266b72a17e91e8c51b8fb45c8ec5c5b76afa6e32d614e0c6632f9e0e",
+    "121": "e6cd04406cc7aa384fd5a35b36a6e28e276adaa99ab3c658c325f6ad95520117",
+    "129": "b615450028bddcca9aab7eb26d95f5a85911588e0fddf4d3ddefc65c7796e494",
+    "137": "eb639238ac748da9c1628adda9d20b6a4ac3e786f1ffd5cd1043bd859ae6ef4b",
+    "140": "1db82e144bab2478d6fe8acb53609f08ac602a19959e9cb3752a0433240ea663",
+    "145": "806f4774465b6a3322fc165c517e7220335cd237a41c87e3f10786a0a71d3b82",
+    "153": "e89e16cd6635e268c82569109c2287fbd39130b147c4dae2b166ac86a2774ad3",
+    "161": "0d4cabcb3abbd424aeb56b8856e97e9d84c88ca7680c6bdb725ea5736881e9c7",
+    "169": "8434f35c4fa6a6a9e843e34ce8261236e4b01d19fd855dd98f988e2eff919cc9",
+    "177": "4fe425505f47ffb44fcfb3a2da3805c2d7f62645785a3c0db5423aab46b9544d",
+    "180": "55894282aa09b3105ab28cd71f5948d91581aaf1c4fede6fb9649af705570850",
+    "185": "02ed39fe5abfec2cff952065ded0b611ae88c28a73acd9d3dacf83e887add776",
+    "193": "2163f8c5f7fa12384c8dac8d60cc79ae8710e5dff7a6477cad2174b65be0e867",
+    "201": "6b484a487b7fa528158cafc64ffdd1194cf96eaef47fa5cf81e3c59e69e64d2d",
+    "205": "cdd959196dc359ec60ae724b2b8b083ca9c181f60e56d3c9543a44ef876c41d7",
+    "209": "579e789ddcf3936e0bad9a8afc0cd8ea1b6bb0de4dff6e34c475ce89724831b0",
+    "217": "bfc2cdc48e6a41d225488442165de81ee6073a773b3f04c300e3ca9b22c11cb5",
+    "225": "0157c0870c05f4fd11c41265f6c67df3b9fd5a3fc08d4be3d1e7504291631ffb",
+    "233": "a90a93fa942f5caa6f2689496bf8822454b9dae0d7da4951e84566d45b1bf92e",
+    "241": "00d2c92c4f86a372ecbc0a33f8fd0fcdf57599e17ec57e806663cca9d774ef05",
+    "249": "7f103cd53ad5c11d5a34d18c238fd657b3c3e1a0aeab943d9f60b07a02313abc",
+    "257": "9c13b09c5488abc9f842b7f332fd1c1f7d0a0ab84d037004b1b65894be176612",
+    "258": "4d81abd62314a8ee3324db0a02d3b8f8c157d4f2c26c38fbb25e8c69dadce258",
+    "263": "4a8bdc455d7f8e5fef41b4197f6b82a963a7620fb6e2b6d6aa5397881721004b",
+    "265": "b2f3cadf0cec5d7476e8673610d5a2f917f8bffcb983c4fe4316c4066bcff7b9",
+    "273": "bd7e25c730dc2945ef0f291b6220d94a9cc88f9507b1872f3c47ce4821f638f1",
+    "281": "6556ffa1da006e4f043b93183b5a69140ebde80286545c948b254e5543f5fd55",
+    "289": "e5c1a03460f89a9d102666439bce871f5660475b3577e1976cac97deaafccba7",
+    "297": "322473418f2530c989100b65b207f0b1eacda62454f85a25d328c065b0a25ad7",
+    "305": "8f39ff0c7f19f263e2c9263bfde6f12ea118ede5837f4fdbfa6935b62cb6e10d",
+    "313": "c19dce173b12135882dfa225543dd28d2b936bc3e31aa64a51e352587d6c232d",
+    "321": "d687dabcc841a742bfc9d8f32ad8ff3dca1d3f1abb909f3b674040e634939181",
+    "322": "01c74edef7a0490d43524fdcb979bb83f3f489831971237b774be84eb51f61d5",
+    "329": "5e0020944b6c918446294c274679f06a23880b7efe17af58f8225be41dfc5ac9",
+    "365": "f7a992fc6b91df90ed890eb5c4f39b848bcf7374b5eef0f957ea6df3762b8bf7",
+    "407": "b5cf130bb48d6044d63e2338ca8764f0191768b9c4d38aad308d3db4e6ea614b",
+    "430": "363eb4a87929311614669d00f2024e9539462aed99fdbcf2fee7b50b47bde844",
+    "533": "718a7809eb0af46d7bb2db95e63ac7711dfe593b50986d203cf13f2c56580382",
+    "648": "28a4966245fccfb558c4c3641c877414225f17b3f3cabde81686fd3518604a79",
+    "720": "cb5192f905b9a92db9f2fba912c0a56501f540395f6a39eba68b67e021a2ace3"
+  },
+  "source_candidate_actual_stored_native_body_topology_matches": true,
+  "source_candidate_all_visible_integer_support_rows": 449,
+  "source_candidate_source_finite_leaf_physics_failure_count": 0,
+  "source_candidate_physical_failures": [],
+  "source_candidate_nodes": [
+    {
+      "id": 20000,
+      "axis": 1078,
+      "source_exact_node_geometry_unchanged": true,
+      "actual_native_body_shape_key_coords_all_scene_frames_preserved": true,
+      "source_candidate_full_support_key_count": 180,
+      "actual_source_fixed_support_visible_dates": 147,
+      "source_candidate_actual_stored_body_limit_and_donor_witnesses": [
+        {
+          "frame": 179,
+          "body_limit_depths_m": [
+            0.0007499999999999986,
+            0.0007503109038409713
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0046074550436313
+        },
+        {
+          "frame": 180,
+          "body_limit_depths_m": [
+            0.0007499999999999508,
+            0.0007503257667863344
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.009743187970997465
+        },
+        {
+          "frame": 181,
+          "body_limit_depths_m": [
+            0.0007499999999998803,
+            0.0007503615528936994
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.01524545131039798
+        },
+        {
+          "frame": 182,
+          "body_limit_depths_m": [
+            0.0007499999999997549,
+            0.0007503972790215145
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.021022703591784556
+        },
+        {
+          "frame": 183,
+          "body_limit_depths_m": [
+            0.0007500000000000164,
+            0.0007504329481711288
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.03207869156064243
+        },
+        {
+          "frame": 184,
+          "body_limit_depths_m": [
+            0.0007499999999999694,
+            0.0007504685624707441
+          ],
+          "independent_source_seat_error_m": 4.996003610813204e-16,
+          "finite_donor_lower_exterior_m": 0.043248539251003484
+        },
+        {
+          "frame": 185,
+          "body_limit_depths_m": [
+            0.0007499999999999709,
+            0.0007505041234731
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.04536083231391419
+        },
+        {
+          "frame": 186,
+          "body_limit_depths_m": [
+            0.0007499999999999253,
+            0.0007505559609788559
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.04745320970230633
+        },
+        {
+          "frame": 187,
+          "body_limit_depths_m": [
+            0.0007499999999998909,
+            0.0007506077090387457
+          ],
+          "independent_source_seat_error_m": 1.1102230246251565e-16,
+          "finite_donor_lower_exterior_m": 0.049523566368909505
+        },
+        {
+          "frame": 188,
+          "body_limit_depths_m": [
+            0.00074999999999996,
+            0.0007506593677043019
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.05165042892127446
+        },
+        {
+          "frame": 189,
+          "body_limit_depths_m": [
+            0.0007499999999998573,
+            0.000750710937008164
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.05443577419583147
+        },
+        {
+          "frame": 190,
+          "body_limit_depths_m": [
+            0.0007499999999998518,
+            0.0007507624169710784
+          ],
+          "independent_source_seat_error_m": 4.577566798522237e-16,
+          "finite_donor_lower_exterior_m": 0.05719786886111541
+        },
+        {
+          "frame": 191,
+          "body_limit_depths_m": [
+            0.0007499999999998632,
+            0.0007508138076047003
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.059933932286649665
+        },
+        {
+          "frame": 192,
+          "body_limit_depths_m": [
+            0.000749999999999969,
+            0.0007508651089153289
+          ],
+          "independent_source_seat_error_m": 4.509747244882934e-16,
+          "finite_donor_lower_exterior_m": 0.06264118735212836
+        },
+        {
+          "frame": 193,
+          "body_limit_depths_m": [
+            0.0007499999999997608,
+            0.0007509163209043867
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0632195503891524
+        },
+        {
+          "frame": 194,
+          "body_limit_depths_m": [
+            0.0007499999999999235,
+            0.0007509716811425109
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06309406746455729
+        },
+        {
+          "frame": 195,
+          "body_limit_depths_m": [
+            0.0007499999999997498,
+            0.0007510269606169325
+          ],
+          "independent_source_seat_error_m": 4.775249788392736e-16,
+          "finite_donor_lower_exterior_m": 0.06296858462072585
+        },
+        {
+          "frame": 196,
+          "body_limit_depths_m": [
+            0.0007499999999999934,
+            0.0007510821596561093
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06315479008128418
+        },
+        {
+          "frame": 197,
+          "body_limit_depths_m": [
+            0.000749999999999792,
+            0.0007511372785193736
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0633409956220184
+        },
+        {
+          "frame": 198,
+          "body_limit_depths_m": [
+            0.0007499999999999278,
+            0.0007511923174157484
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06352720124271953
+        },
+        {
+          "frame": 199,
+          "body_limit_depths_m": [
+            0.0007499999999999,
+            0.0007512472765130733
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0637134069432197
+        },
+        {
+          "frame": 200,
+          "body_limit_depths_m": [
+            0.0007499999999997898,
+            0.0007513021559484704
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.0638996127233818
+        },
+        {
+          "frame": 201,
+          "body_limit_depths_m": [
+            0.0007499999999999149,
+            0.0007513569558346173
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06408581858309315
+        },
+        {
+          "frame": 202,
+          "body_limit_depths_m": [
+            0.0007499999999999028,
+            0.0007514127203587144
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0640448608023758
+        },
+        {
+          "frame": 203,
+          "body_limit_depths_m": [
+            0.0007499999999999147,
+            0.0007514684181703212
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.06381872140658633
+        },
+        {
+          "frame": 204,
+          "body_limit_depths_m": [
+            0.0007499999999999186,
+            0.0007515240494244685
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06377373049647883
+        },
+        {
+          "frame": 205,
+          "body_limit_depths_m": [
+            0.0007499999999999808,
+            0.0007515796142517767
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06372873965279816
+        },
+        {
+          "frame": 206,
+          "body_limit_depths_m": [
+            0.000749999999999793,
+            0.000751636550212649
+          ],
+          "independent_source_seat_error_m": 4.611102534756203e-16,
+          "finite_donor_lower_exterior_m": 0.06368374743798393
+        },
+        {
+          "frame": 207,
+          "body_limit_depths_m": [
+            0.0007499999999998734,
+            0.0007516934220319849
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06363875528731124
+        },
+        {
+          "frame": 208,
+          "body_limit_depths_m": [
+            0.0007499999999998005,
+            0.0007517502300075277
+          ],
+          "independent_source_seat_error_m": 2.0014830212433605e-16,
+          "finite_donor_lower_exterior_m": 0.06359376320048235
+        },
+        {
+          "frame": 209,
+          "body_limit_depths_m": [
+            0.0007499999999999334,
+            0.0007518069743981233
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06354877117723838
+        },
+        {
+          "frame": 210,
+          "body_limit_depths_m": [
+            0.0007499999999997984,
+            0.0007518626183293386
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06350378025445381
+        },
+        {
+          "frame": 211,
+          "body_limit_depths_m": [
+            0.0007499999999998242,
+            0.0007519182128404003
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.0634587893810894
+        },
+        {
+          "frame": 212,
+          "body_limit_depths_m": [
+            0.0007499999999998174,
+            0.0007519737581432738
+          ],
+          "independent_source_seat_error_m": 2.482534153247273e-16,
+          "finite_donor_lower_exterior_m": 0.06369708985580357
+        },
+        {
+          "frame": 213,
+          "body_limit_depths_m": [
+            0.0007499999999998809,
+            0.0007520292544251524
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06393539037953874
+        },
+        {
+          "frame": 214,
+          "body_limit_depths_m": [
+            0.0007499999999997316,
+            0.0007520847018511138
+          ],
+          "independent_source_seat_error_m": 4.871083751574258e-16,
+          "finite_donor_lower_exterior_m": 0.06403064317698759
+        },
+        {
+          "frame": 215,
+          "body_limit_depths_m": [
+            0.000749999999999909,
+            0.0007521401005685599
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06407462487719981
+        },
+        {
+          "frame": 216,
+          "body_limit_depths_m": [
+            0.0007499999999997601,
+            0.0007521954507072736
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06411860662599077
+        },
+        {
+          "frame": 217,
+          "body_limit_depths_m": [
+            0.0007499999999999629,
+            0.0007522507523841891
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06416258842324352
+        },
+        {
+          "frame": 218,
+          "body_limit_depths_m": [
+            0.000749999999999846,
+            0.0007522985716145927
+          ],
+          "independent_source_seat_error_m": 4.775249788392736e-16,
+          "finite_donor_lower_exterior_m": 0.06411283224265442
+        },
+        {
+          "frame": 219,
+          "body_limit_depths_m": [
+            0.0007499999999997496,
+            0.0007523463675452735
+          ],
+          "independent_source_seat_error_m": 4.47545209131181e-16,
+          "finite_donor_lower_exterior_m": 0.06400608602699111
+        },
+        {
+          "frame": 220,
+          "body_limit_depths_m": [
+            0.0007499999999997335,
+            0.0007523941404144511
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06411175800694294
+        },
+        {
+          "frame": 221,
+          "body_limit_depths_m": [
+            0.0007499999999997826,
+            0.0007524418904410008
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06421743000973738
+        },
+        {
+          "frame": 222,
+          "body_limit_depths_m": [
+            0.0007499999999999493,
+            0.0007524896178251669
+          ],
+          "independent_source_seat_error_m": 4.611102534756203e-16,
+          "finite_donor_lower_exterior_m": 0.06432310203517425
+        },
+        {
+          "frame": 223,
+          "body_limit_depths_m": [
+            0.0007499999999998758,
+            0.000752537322751088
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06442877408306932
+        },
+        {
+          "frame": 224,
+          "body_limit_depths_m": [
+            0.0007499999999998479,
+            0.0007525850053888586
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06451345261996885
+        },
+        {
+          "frame": 225,
+          "body_limit_depths_m": [
+            0.0007499999999999119,
+            0.0007526326658953171
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06418227980514883
+        },
+        {
+          "frame": 226,
+          "body_limit_depths_m": [
+            0.0007499999999999939,
+            0.0007526652461787295
+          ],
+          "independent_source_seat_error_m": 4.47545209131181e-16,
+          "finite_donor_lower_exterior_m": 0.06385112207055185
+        },
+        {
+          "frame": 227,
+          "body_limit_depths_m": [
+            0.000749999999999926,
+            0.0007526978295719815
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06351996433284504
+        },
+        {
+          "frame": 228,
+          "body_limit_depths_m": [
+            0.0007499999999999496,
+            0.0007527304162048106
+          ],
+          "independent_source_seat_error_m": 4.611102534756203e-16,
+          "finite_donor_lower_exterior_m": 0.06341647166293284
+        },
+        {
+          "frame": 229,
+          "body_limit_depths_m": [
+            0.0007499999999998306,
+            0.0007527630061998582
+          ],
+          "independent_source_seat_error_m": 5.79553433516819e-16,
+          "finite_donor_lower_exterior_m": 0.0633129789896584
+        },
+        {
+          "frame": 230,
+          "body_limit_depths_m": [
+            0.000749999999999991,
+            0.0007527955996741712
+          ],
+          "independent_source_seat_error_m": 1.1102230246251565e-16,
+          "finite_donor_lower_exterior_m": 0.06320948631290473
+        },
+        {
+          "frame": 231,
+          "body_limit_depths_m": [
+            0.0007499999999999769,
+            0.0007528281967386986
+          ],
+          "independent_source_seat_error_m": 4.710277376051325e-16,
+          "finite_donor_lower_exterior_m": 0.06310599363256084
+        },
+        {
+          "frame": 232,
+          "body_limit_depths_m": [
+            0.000749999999999873,
+            0.0007528607974990404
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06300250094852111
+        },
+        {
+          "frame": 233,
+          "body_limit_depths_m": [
+            0.0007500000000000226,
+            0.0007528934020565177
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06289900826068426
+        },
+        {
+          "frame": 234,
+          "body_limit_depths_m": [
+            0.0007499999999999034,
+            0.0007529056048454686
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06279553597461594
+        },
+        {
+          "frame": 235,
+          "body_limit_depths_m": [
+            0.0007499999999997226,
+            0.0007529178100281827
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06269206368615385
+        },
+        {
+          "frame": 236,
+          "body_limit_depths_m": [
+            0.0007499999999998154,
+            0.0007529300176230657
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06293950825719626
+        },
+        {
+          "frame": 237,
+          "body_limit_depths_m": [
+            0.0007499999999997809,
+            0.0007529422276475087
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0631869528258091
+        },
+        {
+          "frame": 238,
+          "body_limit_depths_m": [
+            0.0007499999999997711,
+            0.0007529544401190388
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06343439739197487
+        },
+        {
+          "frame": 239,
+          "body_limit_depths_m": [
+            0.0007499999999999385,
+            0.0007529666550552377
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06368184195567596
+        },
+        {
+          "frame": 240,
+          "body_limit_depths_m": [
+            0.0007499999999997862,
+            0.0007529788724723723
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06392928651689611
+        },
+        {
+          "frame": 241,
+          "body_limit_depths_m": [
+            0.0007499999999997909,
+            0.0007529910923874868
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0641767310756183
+        },
+        {
+          "frame": 242,
+          "body_limit_depths_m": [
+            0.0007499999999998026,
+            0.0007530002506165616
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.0643538029253982
+        },
+        {
+          "frame": 243,
+          "body_limit_depths_m": [
+            0.0007499999999999406,
+            0.0007530094073046034
+          ],
+          "independent_source_seat_error_m": 4.611102534756203e-16,
+          "finite_donor_lower_exterior_m": 0.06441177649726351
+        },
+        {
+          "frame": 244,
+          "body_limit_depths_m": [
+            0.0007499999999999895,
+            0.0007530185624513024
+          ],
+          "independent_source_seat_error_m": 4.509747244882934e-16,
+          "finite_donor_lower_exterior_m": 0.06462545613756522
+        },
+        {
+          "frame": 245,
+          "body_limit_depths_m": [
+            0.000749999999999945,
+            0.0007530277160567477
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06483913577940817
+        },
+        {
+          "frame": 246,
+          "body_limit_depths_m": [
+            0.0007499999999997091,
+            0.000753036868120748
+          ],
+          "independent_source_seat_error_m": 4.47545209131181e-16,
+          "finite_donor_lower_exterior_m": 0.06505281542279256
+        },
+        {
+          "frame": 247,
+          "body_limit_depths_m": [
+            0.0007499999999999533,
+            0.0007530460186439226
+          ],
+          "independent_source_seat_error_m": 9.222205069512407e-16,
+          "finite_donor_lower_exterior_m": 0.0650685693014465
+        },
+        {
+          "frame": 248,
+          "body_limit_depths_m": [
+            0.0007499999999999171,
+            0.0007530551676254792
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06484165906243751
+        },
+        {
+          "frame": 249,
+          "body_limit_depths_m": [
+            0.0007499999999997537,
+            0.0007530643150655156
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0645839713526469
+        },
+        {
+          "frame": 250,
+          "body_limit_depths_m": [
+            0.0007499999999999666,
+            0.0007530737849012855
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.06420437058981131
+        },
+        {
+          "frame": 251,
+          "body_limit_depths_m": [
+            0.0007499999999998539,
+            0.0007530832528561098
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06382476982885668
+        },
+        {
+          "frame": 252,
+          "body_limit_depths_m": [
+            0.0007499999999998227,
+            0.0007530927189301267
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06366817460730809
+        },
+        {
+          "frame": 253,
+          "body_limit_depths_m": [
+            0.0007499999999997375,
+            0.0007531021831230358
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.0635115793876406
+        },
+        {
+          "frame": 254,
+          "body_limit_depths_m": [
+            0.0007499999999998952,
+            0.0007531116454352658
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.0633549841698538
+        },
+        {
+          "frame": 255,
+          "body_limit_depths_m": [
+            0.0007499999999999883,
+            0.0007531211058663265
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06319838895394816
+        },
+        {
+          "frame": 256,
+          "body_limit_depths_m": [
+            0.0007499999999997636,
+            0.000753130564416067
+          ],
+          "independent_source_seat_error_m": 1.5700924586837752e-16,
+          "finite_donor_lower_exterior_m": 0.06304179373992386
+        },
+        {
+          "frame": 257,
+          "body_limit_depths_m": [
+            0.0007499999999999736,
+            0.000753140021085174
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06288519852778017
+        },
+        {
+          "frame": 258,
+          "body_limit_depths_m": [
+            0.0007499999999999675,
+            0.0007531522821456255
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06272860051124515
+        },
+        {
+          "frame": 259,
+          "body_limit_depths_m": [
+            0.0007499999999999078,
+            0.0007531621647469394
+          ],
+          "independent_source_seat_error_m": 4.47545209131181e-16,
+          "finite_donor_lower_exterior_m": 0.06257200487316926
+        },
+        {
+          "frame": 260,
+          "body_limit_depths_m": [
+            0.0007499999999997878,
+            0.0007531720452282143
+          ],
+          "independent_source_seat_error_m": 4.775249788392736e-16,
+          "finite_donor_lower_exterior_m": 0.06277752085928935
+        },
+        {
+          "frame": 261,
+          "body_limit_depths_m": [
+            0.0007499999999999849,
+            0.0007531819235895637
+          ],
+          "independent_source_seat_error_m": 4.611102534756203e-16,
+          "finite_donor_lower_exterior_m": 0.06298303684752939
+        },
+        {
+          "frame": 262,
+          "body_limit_depths_m": [
+            0.000749999999999824,
+            0.0007531917998304417
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.06318855283788988
+        },
+        {
+          "frame": 263,
+          "body_limit_depths_m": [
+            0.0007499999999999859,
+            0.0007532016739514879
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06339406883037021
+        },
+        {
+          "frame": 264,
+          "body_limit_depths_m": [
+            0.0007499999999998738,
+            0.0007532127553170247
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06359958361560605
+        },
+        {
+          "frame": 265,
+          "body_limit_depths_m": [
+            0.0007499999999999723,
+            0.0007532238345049547
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0638050984030195
+        },
+        {
+          "frame": 266,
+          "body_limit_depths_m": [
+            0.0007499999999997769,
+            0.0007532346442232602
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06401061345990255
+        },
+        {
+          "frame": 267,
+          "body_limit_depths_m": [
+            0.0007499999999997255,
+            0.0007532454516661072
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06421612851906108
+        },
+        {
+          "frame": 268,
+          "body_limit_depths_m": [
+            0.0007499999999998362,
+            0.0007532562568334811
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06457317476691031
+        },
+        {
+          "frame": 269,
+          "body_limit_depths_m": [
+            0.0007499999999998267,
+            0.0007532670597250687
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06493022101703531
+        },
+        {
+          "frame": 270,
+          "body_limit_depths_m": [
+            0.0007499999999999085,
+            0.0007532778603409823
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06490836966034395
+        },
+        {
+          "frame": 271,
+          "body_limit_depths_m": [
+            0.0007499999999998206,
+            0.0007532886586809704
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06471007374148788
+        },
+        {
+          "frame": 272,
+          "body_limit_depths_m": [
+            0.0007499999999999569,
+            0.0007532994547452368
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06444599332609036
+        },
+        {
+          "frame": 273,
+          "body_limit_depths_m": [
+            0.0007499999999998644,
+            0.0007533102485333051
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06418191291296904
+        },
+        {
+          "frame": 274,
+          "body_limit_depths_m": [
+            0.0007499999999999923,
+            0.0007533216797321146
+          ],
+          "independent_source_seat_error_m": 4.47545209131181e-16,
+          "finite_donor_lower_exterior_m": 0.06391783186243696
+        },
+        {
+          "frame": 275,
+          "body_limit_depths_m": [
+            0.000749999999999949,
+            0.0007533331085977505
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06365375081423807
+        },
+        {
+          "frame": 276,
+          "body_limit_depths_m": [
+            0.0007499999999998212,
+            0.0007533445351302066
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06363815498121599
+        },
+        {
+          "frame": 277,
+          "body_limit_depths_m": [
+            0.0007499999999999583,
+            0.0007533559593296324
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06362255915052692
+        },
+        {
+          "frame": 278,
+          "body_limit_depths_m": [
+            0.0007499999999998674,
+            0.0007533673811954621
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06360696332217143
+        },
+        {
+          "frame": 279,
+          "body_limit_depths_m": [
+            0.0007499999999998464,
+            0.0007533788007281268
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06359136749614915
+        },
+        {
+          "frame": 280,
+          "body_limit_depths_m": [
+            0.0007499999999998364,
+            0.0007533902179272352
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06357577167246038
+        },
+        {
+          "frame": 281,
+          "body_limit_depths_m": [
+            0.0007499999999997049,
+            0.000753401632792697
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06344173581306235
+        },
+        {
+          "frame": 282,
+          "body_limit_depths_m": [
+            0.0007499999999997642,
+            0.0007534118077261307
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06327201708641615
+        },
+        {
+          "frame": 283,
+          "body_limit_depths_m": [
+            0.0007499999999998486,
+            0.0007534219802182364
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06310229836221128
+        },
+        {
+          "frame": 284,
+          "body_limit_depths_m": [
+            0.0007499999999997354,
+            0.0007534321502688371
+          ],
+          "independent_source_seat_error_m": 4.47545209131181e-16,
+          "finite_donor_lower_exterior_m": 0.06324826712704787
+        },
+        {
+          "frame": 285,
+          "body_limit_depths_m": [
+            0.0007499999999998776,
+            0.0007534423178783126
+          ],
+          "independent_source_seat_error_m": 1.1102230246251565e-16,
+          "finite_donor_lower_exterior_m": 0.0633942358943256
+        },
+        {
+          "frame": 286,
+          "body_limit_depths_m": [
+            0.000749999999999885,
+            0.0007534524830462344
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0635402046640449
+        },
+        {
+          "frame": 287,
+          "body_limit_depths_m": [
+            0.0007499999999998132,
+            0.0007534626457724701
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06368617343620586
+        },
+        {
+          "frame": 288,
+          "body_limit_depths_m": [
+            0.0007499999999998218,
+            0.0007534728060570672
+          ],
+          "independent_source_seat_error_m": 2.482534153247273e-16,
+          "finite_donor_lower_exterior_m": 0.06383214221080848
+        },
+        {
+          "frame": 289,
+          "body_limit_depths_m": [
+            0.0007499999999997776,
+            0.0007534829639000919
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06397811098785265
+        },
+        {
+          "frame": 290,
+          "body_limit_depths_m": [
+            0.0007499999999999097,
+            0.0007534938308196063
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.06412407905582036
+        },
+        {
+          "frame": 291,
+          "body_limit_depths_m": [
+            0.0007499999999999108,
+            0.0007535046954497857
+          ],
+          "independent_source_seat_error_m": 4.871083751574258e-16,
+          "finite_donor_lower_exterior_m": 0.0642700471260774
+        },
+        {
+          "frame": 292,
+          "body_limit_depths_m": [
+            0.000750000000000003,
+            0.0007535155577906207
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06433546036563435
+        },
+        {
+          "frame": 293,
+          "body_limit_depths_m": [
+            0.0007499999999999825,
+            0.0007535264178417476
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06422504259714337
+        },
+        {
+          "frame": 294,
+          "body_limit_depths_m": [
+            0.0007499999999998152,
+            0.0007535372756030628
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06411462483094221
+        },
+        {
+          "frame": 295,
+          "body_limit_depths_m": [
+            0.0007499999999999671,
+            0.0007535481310751351
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0640042070670303
+        },
+        {
+          "frame": 296,
+          "body_limit_depths_m": [
+            0.0007499999999998579,
+            0.000753558984257182
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06389378930540843
+        },
+        {
+          "frame": 297,
+          "body_limit_depths_m": [
+            0.0007499999999999208,
+            0.0007535698351496949
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06378337154607606
+        },
+        {
+          "frame": 298,
+          "body_limit_depths_m": [
+            0.0007500000000000097,
+            0.0007535807695227149
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0636729537032632
+        },
+        {
+          "frame": 299,
+          "body_limit_depths_m": [
+            0.0007499999999997366,
+            0.000753591701818745
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06353127679771953
+        },
+        {
+          "frame": 300,
+          "body_limit_depths_m": [
+            0.0007499999999998248,
+            0.0007536026320383031
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.06350474487672779
+        },
+        {
+          "frame": 301,
+          "body_limit_depths_m": [
+            0.0007499999999997383,
+            0.0007536135601807147
+          ],
+          "independent_source_seat_error_m": 4.611102534756203e-16,
+          "finite_donor_lower_exterior_m": 0.06347821295781318
+        },
+        {
+          "frame": 302,
+          "body_limit_depths_m": [
+            0.0007499999999997667,
+            0.0007536244862465541
+          ],
+          "independent_source_seat_error_m": 5.79553433516819e-16,
+          "finite_donor_lower_exterior_m": 0.06345168104097518
+        },
+        {
+          "frame": 303,
+          "body_limit_depths_m": [
+            0.0007499999999997788,
+            0.0007536354102352919
+          ],
+          "independent_source_seat_error_m": 4.577566798522237e-16,
+          "finite_donor_lower_exterior_m": 0.06342514912621425
+        },
+        {
+          "frame": 304,
+          "body_limit_depths_m": [
+            0.000749999999999942,
+            0.0007536463321472732
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06339861721353009
+        },
+        {
+          "frame": 305,
+          "body_limit_depths_m": [
+            0.0007499999999998712,
+            0.000753657251981945
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06337208530292324
+        },
+        {
+          "frame": 306,
+          "body_limit_depths_m": [
+            0.0007499999999998816,
+            0.0007536665538582493
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06334555501027475
+        },
+        {
+          "frame": 307,
+          "body_limit_depths_m": [
+            0.0007500000000000247,
+            0.0007536758538048163
+          ],
+          "independent_source_seat_error_m": 4.47545209131181e-16,
+          "finite_donor_lower_exterior_m": 0.063319024719556
+        },
+        {
+          "frame": 308,
+          "body_limit_depths_m": [
+            0.0007499999999998988,
+            0.0007536851518211188
+          ],
+          "independent_source_seat_error_m": 4.611102534756203e-16,
+          "finite_donor_lower_exterior_m": 0.06357741530991981
+        },
+        {
+          "frame": 309,
+          "body_limit_depths_m": [
+            0.0007499999999998696,
+            0.0007536944479072802
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06383580590221376
+        },
+        {
+          "frame": 310,
+          "body_limit_depths_m": [
+            0.000749999999999983,
+            0.0007537037420636981
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.06409419649643747
+        },
+        {
+          "frame": 311,
+          "body_limit_depths_m": [
+            0.0007499999999997779,
+            0.0007537130342896325
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06435258709259165
+        },
+        {
+          "frame": 312,
+          "body_limit_depths_m": [
+            0.000749999999999735,
+            0.0007537223245854841
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06456031147558046
+        },
+        {
+          "frame": 313,
+          "body_limit_depths_m": [
+            0.00074999999999984,
+            0.0007537316129512726
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06466366962056701
+        },
+        {
+          "frame": 314,
+          "body_limit_depths_m": [
+            0.0007499999999999262,
+            0.0007537405134001577
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0646267871222798
+        },
+        {
+          "frame": 315,
+          "body_limit_depths_m": [
+            0.00074999999999979,
+            0.0007537494122366931
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06432238807739374
+        },
+        {
+          "frame": 316,
+          "body_limit_depths_m": [
+            0.0007499999999999087,
+            0.00075375830946153
+          ],
+          "independent_source_seat_error_m": 1.1102230246251565e-16,
+          "finite_donor_lower_exterior_m": 0.06441683253809727
+        },
+        {
+          "frame": 317,
+          "body_limit_depths_m": [
+            0.0007499999999998721,
+            0.0007537672050739972
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06451127700041318
+        },
+        {
+          "frame": 318,
+          "body_limit_depths_m": [
+            0.000749999999999698,
+            0.0007537760990741658
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.06460572146434139
+        },
+        {
+          "frame": 319,
+          "body_limit_depths_m": [
+            0.0007499999999997187,
+            0.0007537849914622452
+          ],
+          "independent_source_seat_error_m": 2.830524433501838e-16,
+          "finite_donor_lower_exterior_m": 0.0647001659298817
+        },
+        {
+          "frame": 320,
+          "body_limit_depths_m": [
+            0.0007499999999998168,
+            0.000753793882238282
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.06479461039703403
+        },
+        {
+          "frame": 321,
+          "body_limit_depths_m": [
+            0.000749999999999913,
+            0.0007538027714018708
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06488905486579882
+        },
+        {
+          "frame": 322,
+          "body_limit_depths_m": [
+            0.0007499999999998126,
+            0.0007538107853834718
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0649835002097456
+        },
+        {
+          "frame": 323,
+          "body_limit_depths_m": [
+            0.0007499999999997624,
+            0.0007538188219941199
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.06507794553106333
+        },
+        {
+          "frame": 324,
+          "body_limit_depths_m": [
+            0.0007500000000000026,
+            0.0007538268573672772
+          ],
+          "independent_source_seat_error_m": 2.482534153247273e-16,
+          "finite_donor_lower_exterior_m": 0.06542347401479767
+        },
+        {
+          "frame": 325,
+          "body_limit_depths_m": [
+            0.0007499999999998038,
+            0.0007538348915024747
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": null
+        }
+      ],
+      "source_candidate_fall": {
+        "drop": 325,
+        "land": 357,
+        "actual_release_m": [
+          0.34566383487137425,
+          -0.419343457739099,
+          2.779352437348499
+        ],
+        "actual_ground_final_m": [
+          0.40295018579034975,
+          -0.0764300626461237,
+          0.010598273486967512
+        ],
+        "minimum_ground_clearance_lower_m": 0.00015000000000000083,
+        "minimum_ground_clearance_upper_m": 4.346265453847569e-05
+      }
+    },
+    {
+      "id": 20001,
+      "axis": 1231,
+      "source_exact_node_geometry_unchanged": true,
+      "actual_native_body_shape_key_coords_all_scene_frames_preserved": true,
+      "source_candidate_full_support_key_count": 184,
+      "actual_source_fixed_support_visible_dates": 152,
+      "source_candidate_actual_stored_body_limit_and_donor_witnesses": [
+        {
+          "frame": 178,
+          "body_limit_depths_m": [
+            0.000750000000000008,
+            0.0007500597776836254
+          ],
+          "independent_source_seat_error_m": 1.1775693440128312e-16,
+          "finite_donor_lower_exterior_m": 0.007378671289956085
+        },
+        {
+          "frame": 179,
+          "body_limit_depths_m": [
+            0.0007499999999997443,
+            0.0007500803885622038
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.014930572363694564
+        },
+        {
+          "frame": 180,
+          "body_limit_depths_m": [
+            0.0007499999999998037,
+            0.0007501006974359955
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.022817926707172195
+        },
+        {
+          "frame": 181,
+          "body_limit_depths_m": [
+            0.0007499999999997401,
+            0.0007501073133951998
+          ],
+          "independent_source_seat_error_m": 4.458205583648681e-16,
+          "finite_donor_lower_exterior_m": 0.0309066953337652
+        },
+        {
+          "frame": 182,
+          "body_limit_depths_m": [
+            0.0007499999999998919,
+            0.0007501139218919668
+          ],
+          "independent_source_seat_error_m": 4.509747244882934e-16,
+          "finite_donor_lower_exterior_m": 0.04596616945433697
+        },
+        {
+          "frame": 183,
+          "body_limit_depths_m": [
+            0.0007499999999997825,
+            0.0007501205232028212
+          ],
+          "independent_source_seat_error_m": 4.552252871008668e-16,
+          "finite_donor_lower_exterior_m": 0.06059286708885116
+        },
+        {
+          "frame": 184,
+          "body_limit_depths_m": [
+            0.0007499999999997501,
+            0.0007501271175364992
+          ],
+          "independent_source_seat_error_m": 4.783309287441108e-16,
+          "finite_donor_lower_exterior_m": 0.0633870132034704
+        },
+        {
+          "frame": 185,
+          "body_limit_depths_m": [
+            0.0007499999999997446,
+            0.0007501337050523297
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06613939616367975
+        },
+        {
+          "frame": 186,
+          "body_limit_depths_m": [
+            0.0007499999999999275,
+            0.0007501545641314008
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06884711462657196
+        },
+        {
+          "frame": 187,
+          "body_limit_depths_m": [
+            0.0007500000000000403,
+            0.000750175252329226
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.07189160040514318
+        },
+        {
+          "frame": 188,
+          "body_limit_depths_m": [
+            0.0007499999999997356,
+            0.000750195784797394
+          ],
+          "independent_source_seat_error_m": 4.552252871008668e-16,
+          "finite_donor_lower_exterior_m": 0.07551911989047647
+        },
+        {
+          "frame": 189,
+          "body_limit_depths_m": [
+            0.0007499999999998002,
+            0.0007502161712716315
+          ],
+          "independent_source_seat_error_m": 1.0007415106216802e-16,
+          "finite_donor_lower_exterior_m": 0.0790906988513786
+        },
+        {
+          "frame": 190,
+          "body_limit_depths_m": [
+            0.000749999999999829,
+            0.0007502364182857582
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.08260258656570056
+        },
+        {
+          "frame": 191,
+          "body_limit_depths_m": [
+            0.0007500000000000215,
+            0.0007502565303836332
+          ],
+          "independent_source_seat_error_m": 4.458205583648681e-16,
+          "finite_donor_lower_exterior_m": 0.086051050212398
+        },
+        {
+          "frame": 192,
+          "body_limit_depths_m": [
+            0.0007499999999998136,
+            0.0007502765108158722
+          ],
+          "independent_source_seat_error_m": 1.0007415106216802e-16,
+          "finite_donor_lower_exterior_m": 0.08655802933123433
+        },
+        {
+          "frame": 193,
+          "body_limit_depths_m": [
+            0.0007499999999997576,
+            0.0007502963619681425
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08634844324481902
+        },
+        {
+          "frame": 194,
+          "body_limit_depths_m": [
+            0.0007499999999997729,
+            0.0007503235753976061
+          ],
+          "independent_source_seat_error_m": 4.552252871008668e-16,
+          "finite_donor_lower_exterior_m": 0.08613884979612653
+        },
+        {
+          "frame": 195,
+          "body_limit_depths_m": [
+            0.0007499999999997626,
+            0.0007503506517501386
+          ],
+          "independent_source_seat_error_m": 1.7772239894833365e-16,
+          "finite_donor_lower_exterior_m": 0.08633589226125402
+        },
+        {
+          "frame": 196,
+          "body_limit_depths_m": [
+            0.0007499999999997475,
+            0.0007503775917156167
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08653293486276854
+        },
+        {
+          "frame": 197,
+          "body_limit_depths_m": [
+            0.0007499999999998814,
+            0.0007504043957643293
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08672997760019983
+        },
+        {
+          "frame": 198,
+          "body_limit_depths_m": [
+            0.0007500000000000216,
+            0.0007504310642202816
+          ],
+          "independent_source_seat_error_m": 4.449557262054371e-16,
+          "finite_donor_lower_exterior_m": 0.08685376003005447
+        },
+        {
+          "frame": 199,
+          "body_limit_depths_m": [
+            0.0007499999999999829,
+            0.0007504575973056417
+          ],
+          "independent_source_seat_error_m": 2.3551386880256624e-16,
+          "finite_donor_lower_exterior_m": 0.0867777012899769
+        },
+        {
+          "frame": 200,
+          "body_limit_depths_m": [
+            0.0007499999999998985,
+            0.0007504839951714973
+          ],
+          "independent_source_seat_error_m": 4.871083751574258e-16,
+          "finite_donor_lower_exterior_m": 0.08670164268511885
+        },
+        {
+          "frame": 201,
+          "body_limit_depths_m": [
+            0.0007499999999999486,
+            0.000750510257916549
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0866255842153816
+        },
+        {
+          "frame": 202,
+          "body_limit_depths_m": [
+            0.0007499999999998193,
+            0.0007505349691287909
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08654952729717716
+        },
+        {
+          "frame": 203,
+          "body_limit_depths_m": [
+            0.0007499999999998721,
+            0.0007505596006058499
+          ],
+          "independent_source_seat_error_m": 4.652682298944613e-16,
+          "finite_donor_lower_exterior_m": 0.08684643945800168
+        },
+        {
+          "frame": 204,
+          "body_limit_depths_m": [
+            0.0007499999999999977,
+            0.0007505841520684184
+          ],
+          "independent_source_seat_error_m": 6.206335383118183e-17,
+          "finite_donor_lower_exterior_m": 0.08714335169884072
+        },
+        {
+          "frame": 205,
+          "body_limit_depths_m": [
+            0.0007499999999998261,
+            0.0007506086232763168
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08744026401993439
+        },
+        {
+          "frame": 206,
+          "body_limit_depths_m": [
+            0.0007499999999998994,
+            0.000750628521056483
+          ],
+          "independent_source_seat_error_m": 3.925231146709438e-17,
+          "finite_donor_lower_exterior_m": 0.08773718091445583
+        },
+        {
+          "frame": 207,
+          "body_limit_depths_m": [
+            0.0007499999999998728,
+            0.0007506483746422129
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.08803409785317168
+        },
+        {
+          "frame": 208,
+          "body_limit_depths_m": [
+            0.0007499999999998152,
+            0.0007506681838280549
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08833101483628743
+        },
+        {
+          "frame": 209,
+          "body_limit_depths_m": [
+            0.0007500000000000221,
+            0.0007506879484322927
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08844978199034405
+        },
+        {
+          "frame": 210,
+          "body_limit_depths_m": [
+            0.0007499999999999367,
+            0.0007507079027917473
+          ],
+          "independent_source_seat_error_m": 1.3877787807814457e-16,
+          "finite_donor_lower_exterior_m": 0.08798546376915772
+        },
+        {
+          "frame": 211,
+          "body_limit_depths_m": [
+            0.0007499999999997976,
+            0.0007507278238053873
+          ],
+          "independent_source_seat_error_m": 2.387624894196368e-16,
+          "finite_donor_lower_exterior_m": 0.08769001703040724
+        },
+        {
+          "frame": 212,
+          "body_limit_depths_m": [
+            0.0007499999999998695,
+            0.0007507477118199305
+          ],
+          "independent_source_seat_error_m": 4.458205583648681e-16,
+          "finite_donor_lower_exterior_m": 0.08739457032465588
+        },
+        {
+          "frame": 213,
+          "body_limit_depths_m": [
+            0.0007499999999999349,
+            0.0007507675671428769
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0870991236515961
+        },
+        {
+          "frame": 214,
+          "body_limit_depths_m": [
+            0.0007499999999999754,
+            0.0007507873900464699
+          ],
+          "independent_source_seat_error_m": 4.552252871008668e-16,
+          "finite_donor_lower_exterior_m": 0.08680367701095566
+        },
+        {
+          "frame": 215,
+          "body_limit_depths_m": [
+            0.0007499999999999071,
+            0.0007508071807732459
+          ],
+          "independent_source_seat_error_m": 8.326672684688674e-17,
+          "finite_donor_lower_exterior_m": 0.08650823040249205
+        },
+        {
+          "frame": 216,
+          "body_limit_depths_m": [
+            0.0007499999999997366,
+            0.0007508269395398952
+          ],
+          "independent_source_seat_error_m": 1.1443916996305594e-16,
+          "finite_donor_lower_exterior_m": 0.08621278382598856
+        },
+        {
+          "frame": 217,
+          "body_limit_depths_m": [
+            0.0007499999999999204,
+            0.0007508466665402118
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08591733728125141
+        },
+        {
+          "frame": 218,
+          "body_limit_depths_m": [
+            0.0007499999999997756,
+            0.000750864887647908
+          ],
+          "independent_source_seat_error_m": 4.552252871008668e-16,
+          "finite_donor_lower_exterior_m": 0.08562189224240688
+        },
+        {
+          "frame": 219,
+          "body_limit_depths_m": [
+            0.0007499999999997915,
+            0.0007508831026626137
+          ],
+          "independent_source_seat_error_m": 6.206335383118183e-17,
+          "finite_donor_lower_exterior_m": 0.08579326319266899
+        },
+        {
+          "frame": 220,
+          "body_limit_depths_m": [
+            0.0007499999999999697,
+            0.0007509013117875977
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.0859646341488208
+        },
+        {
+          "frame": 221,
+          "body_limit_depths_m": [
+            0.0007499999999997567,
+            0.000750919515209609
+          ],
+          "independent_source_seat_error_m": 4.509747244882934e-16,
+          "finite_donor_lower_exterior_m": 0.08613600511067558
+        },
+        {
+          "frame": 222,
+          "body_limit_depths_m": [
+            0.0007499999999998284,
+            0.0007509377131015952
+          ],
+          "independent_source_seat_error_m": 3.925231146709438e-17,
+          "finite_donor_lower_exterior_m": 0.0863073760780604
+        },
+        {
+          "frame": 223,
+          "body_limit_depths_m": [
+            0.000749999999999818,
+            0.0007509559056225359
+          ],
+          "independent_source_seat_error_m": 6.206335383118183e-17,
+          "finite_donor_lower_exterior_m": 0.08647874705081626
+        },
+        {
+          "frame": 224,
+          "body_limit_depths_m": [
+            0.0007499999999999705,
+            0.0007509740929200515
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.08665011802879555
+        },
+        {
+          "frame": 225,
+          "body_limit_depths_m": [
+            0.0007499999999997173,
+            0.0007509922751296146
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08682148901186278
+        },
+        {
+          "frame": 226,
+          "body_limit_depths_m": [
+            0.0007499999999997936,
+            0.0007510039002383862
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08699286655203083
+        },
+        {
+          "frame": 227,
+          "body_limit_depths_m": [
+            0.0007499999999998997,
+            0.0007510155424893296
+          ],
+          "independent_source_seat_error_m": 3.925231146709438e-17,
+          "finite_donor_lower_exterior_m": 0.08730111882759553
+        },
+        {
+          "frame": 228,
+          "body_limit_depths_m": [
+            0.0007499999999998298,
+            0.0007510272018862351
+          ],
+          "independent_source_seat_error_m": 1.0007415106216802e-16,
+          "finite_donor_lower_exterior_m": 0.08753232370212806
+        },
+        {
+          "frame": 229,
+          "body_limit_depths_m": [
+            0.0007499999999998643,
+            0.0007510388784337889
+          ],
+          "independent_source_seat_error_m": 6.206335383118183e-17,
+          "finite_donor_lower_exterior_m": 0.08776352855950995
+        },
+        {
+          "frame": 230,
+          "body_limit_depths_m": [
+            0.0007499999999999673,
+            0.0007510505721368987
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.08799473339973628
+        },
+        {
+          "frame": 231,
+          "body_limit_depths_m": [
+            0.0007500000000000184,
+            0.0007510622829996264
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.08822593822280299
+        },
+        {
+          "frame": 232,
+          "body_limit_depths_m": [
+            0.0007499999999998244,
+            0.0007510740110264425
+          ],
+          "independent_source_seat_error_m": 4.611102534756203e-16,
+          "finite_donor_lower_exterior_m": 0.08807499422593587
+        },
+        {
+          "frame": 233,
+          "body_limit_depths_m": [
+            0.0007499999999999354,
+            0.0007510857562228771
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08771104198752336
+        },
+        {
+          "frame": 234,
+          "body_limit_depths_m": [
+            0.0007500000000000208,
+            0.0007510910308758419
+          ],
+          "independent_source_seat_error_m": 5.585701844806365e-16,
+          "finite_donor_lower_exterior_m": 0.08734709621965431
+        },
+        {
+          "frame": 235,
+          "body_limit_depths_m": [
+            0.0007499999999998159,
+            0.0007510963090493919
+          ],
+          "independent_source_seat_error_m": 6.206335383118183e-17,
+          "finite_donor_lower_exterior_m": 0.08722774734204053
+        },
+        {
+          "frame": 236,
+          "body_limit_depths_m": [
+            0.0007499999999999081,
+            0.0007511015907620411
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.08710839846088766
+        },
+        {
+          "frame": 237,
+          "body_limit_depths_m": [
+            0.0007499999999998165,
+            0.0007511068760322233
+          ],
+          "independent_source_seat_error_m": 1.0007415106216802e-16,
+          "finite_donor_lower_exterior_m": 0.08698904957617726
+        },
+        {
+          "frame": 238,
+          "body_limit_depths_m": [
+            0.000749999999999824,
+            0.0007511121648771997
+          ],
+          "independent_source_seat_error_m": 5.042050700450315e-16,
+          "finite_donor_lower_exterior_m": 0.08686970068789207
+        },
+        {
+          "frame": 239,
+          "body_limit_depths_m": [
+            0.0007499999999997406,
+            0.0007511174573143094
+          ],
+          "independent_source_seat_error_m": 4.710277376051325e-16,
+          "finite_donor_lower_exterior_m": 0.08675035179601473
+        },
+        {
+          "frame": 240,
+          "body_limit_depths_m": [
+            0.0007499999999998648,
+            0.0007511227533614261
+          ],
+          "independent_source_seat_error_m": 4.871083751574258e-16,
+          "finite_donor_lower_exterior_m": 0.08658860188749616
+        },
+        {
+          "frame": 241,
+          "body_limit_depths_m": [
+            0.0007499999999998806,
+            0.000751128053034881
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08625889720552748
+        },
+        {
+          "frame": 242,
+          "body_limit_depths_m": [
+            0.0007499999999998149,
+            0.0007511312968214231
+          ],
+          "independent_source_seat_error_m": 1.5700924586837752e-16,
+          "finite_donor_lower_exterior_m": 0.08592919457944576
+        },
+        {
+          "frame": 243,
+          "body_limit_depths_m": [
+            0.0007499999999999794,
+            0.0007511345394255985
+          ],
+          "independent_source_seat_error_m": 1.1775693440128312e-16,
+          "finite_donor_lower_exterior_m": 0.08605355008999553
+        },
+        {
+          "frame": 244,
+          "body_limit_depths_m": [
+            0.0007499999999997422,
+            0.0007511377808465109
+          ],
+          "independent_source_seat_error_m": 4.458205583648681e-16,
+          "finite_donor_lower_exterior_m": 0.08617790560172858
+        },
+        {
+          "frame": 245,
+          "body_limit_depths_m": [
+            0.0007499999999999014,
+            0.0007511410210851523
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.0863022611146439
+        },
+        {
+          "frame": 246,
+          "body_limit_depths_m": [
+            0.0007499999999998504,
+            0.000751144260140691
+          ],
+          "independent_source_seat_error_m": 4.783309287441108e-16,
+          "finite_donor_lower_exterior_m": 0.08642661662874233
+        },
+        {
+          "frame": 247,
+          "body_limit_depths_m": [
+            0.000750000000000025,
+            0.000751147498013456
+          ],
+          "independent_source_seat_error_m": 5.33167196845001e-16,
+          "finite_donor_lower_exterior_m": 0.08655097214402353
+        },
+        {
+          "frame": 248,
+          "body_limit_depths_m": [
+            0.0007499999999998449,
+            0.000751150734702792
+          ],
+          "independent_source_seat_error_m": 4.871083751574258e-16,
+          "finite_donor_lower_exterior_m": 0.08667532766048816
+        },
+        {
+          "frame": 249,
+          "body_limit_depths_m": [
+            0.000749999999999946,
+            0.0007511539702091144
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0867996831781358
+        },
+        {
+          "frame": 250,
+          "body_limit_depths_m": [
+            0.0007499999999997393,
+            0.0007511570505052415
+          ],
+          "independent_source_seat_error_m": 4.594365265244385e-16,
+          "finite_donor_lower_exterior_m": 0.08692403885099365
+        },
+        {
+          "frame": 251,
+          "body_limit_depths_m": [
+            0.0007499999999998439,
+            0.0007511601292863918
+          ],
+          "independent_source_seat_error_m": 5.155369359468229e-16,
+          "finite_donor_lower_exterior_m": 0.08734740016975447
+        },
+        {
+          "frame": 252,
+          "body_limit_depths_m": [
+            0.0007499999999998839,
+            0.0007511632065520673
+          ],
+          "independent_source_seat_error_m": 4.652682298944613e-16,
+          "finite_donor_lower_exterior_m": 0.08777076149003077
+        },
+        {
+          "frame": 253,
+          "body_limit_depths_m": [
+            0.000749999999999767,
+            0.0007511662823020105
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.08819412281182279
+        },
+        {
+          "frame": 254,
+          "body_limit_depths_m": [
+            0.0007500000000000118,
+            0.0007511693565367398
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08858370034098957
+        },
+        {
+          "frame": 255,
+          "body_limit_depths_m": [
+            0.0007499999999998615,
+            0.0007511724292548302
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.0883389189985472
+        },
+        {
+          "frame": 256,
+          "body_limit_depths_m": [
+            0.0007499999999998072,
+            0.000751175500457273
+          ],
+          "independent_source_seat_error_m": 3.925231146709438e-17,
+          "finite_donor_lower_exterior_m": 0.08788172408435589
+        },
+        {
+          "frame": 257,
+          "body_limit_depths_m": [
+            0.0007499999999999236,
+            0.0007511785701438847
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0874245291716804
+        },
+        {
+          "frame": 258,
+          "body_limit_depths_m": [
+            0.000749999999999954,
+            0.0007511814608575418
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08696733443797788
+        },
+        {
+          "frame": 259,
+          "body_limit_depths_m": [
+            0.0007499999999997344,
+            0.0007511853769989956
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.08680490165199128
+        },
+        {
+          "frame": 260,
+          "body_limit_depths_m": [
+            0.0007500000000000361,
+            0.0007511892914498114
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.08664246886769532
+        },
+        {
+          "frame": 261,
+          "body_limit_depths_m": [
+            0.0007499999999999596,
+            0.0007511932042095999
+          ],
+          "independent_source_seat_error_m": 3.925231146709438e-17,
+          "finite_donor_lower_exterior_m": 0.08648003608509038
+        },
+        {
+          "frame": 262,
+          "body_limit_depths_m": [
+            0.0007499999999999317,
+            0.0007511971152781135
+          ],
+          "independent_source_seat_error_m": 2.1677797545656835e-16,
+          "finite_donor_lower_exterior_m": 0.08631760330417672
+        },
+        {
+          "frame": 263,
+          "body_limit_depths_m": [
+            0.0007499999999999435,
+            0.0007512010246556897
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.086155170524954
+        },
+        {
+          "frame": 264,
+          "body_limit_depths_m": [
+            0.0007499999999998586,
+            0.000751206337627435
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.08599273634213711
+        },
+        {
+          "frame": 265,
+          "body_limit_depths_m": [
+            0.0007499999999998343,
+            0.0007512116489938971
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08583030216092549
+        },
+        {
+          "frame": 266,
+          "body_limit_depths_m": [
+            0.0007499999999999713,
+            0.0007512163805231476
+          ],
+          "independent_source_seat_error_m": 2.9504581591051765e-16,
+          "finite_donor_lower_exterior_m": 0.0856678685595511
+        },
+        {
+          "frame": 267,
+          "body_limit_depths_m": [
+            0.0007499999999999646,
+            0.0007512211101876948
+          ],
+          "independent_source_seat_error_m": 1.1775693440128312e-16,
+          "finite_donor_lower_exterior_m": 0.08597815015352368
+        },
+        {
+          "frame": 268,
+          "body_limit_depths_m": [
+            0.000749999999999902,
+            0.000751225837987296
+          ],
+          "independent_source_seat_error_m": 1.962615573354719e-16,
+          "finite_donor_lower_exterior_m": 0.0862884317493612
+        },
+        {
+          "frame": 269,
+          "body_limit_depths_m": [
+            0.0007499999999999524,
+            0.0007512305639220915
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08659871334706352
+        },
+        {
+          "frame": 270,
+          "body_limit_depths_m": [
+            0.0007499999999997954,
+            0.0007512352879917007
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08690899494663104
+        },
+        {
+          "frame": 271,
+          "body_limit_depths_m": [
+            0.0007500000000000441,
+            0.0007512400101961319
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08721927654806373
+        },
+        {
+          "frame": 272,
+          "body_limit_depths_m": [
+            0.0007499999999998763,
+            0.0007512447305349457
+          ],
+          "independent_source_seat_error_m": 6.206335383118183e-17,
+          "finite_donor_lower_exterior_m": 0.08736638758481778
+        },
+        {
+          "frame": 273,
+          "body_limit_depths_m": [
+            0.0007499999999998143,
+            0.000751249449008177
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08746433791663039
+        },
+        {
+          "frame": 274,
+          "body_limit_depths_m": [
+            0.0007499999999999093,
+            0.0007512520207926348
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.08756229039513175
+        },
+        {
+          "frame": 275,
+          "body_limit_depths_m": [
+            0.0007499999999997221,
+            0.0007512545903343499
+          ],
+          "independent_source_seat_error_m": 6.087272963323595e-16,
+          "finite_donor_lower_exterior_m": 0.08788811625251591
+        },
+        {
+          "frame": 276,
+          "body_limit_depths_m": [
+            0.000749999999999838,
+            0.0007512571576340769
+          ],
+          "independent_source_seat_error_m": 4.710277376051325e-16,
+          "finite_donor_lower_exterior_m": 0.08821394211214204
+        },
+        {
+          "frame": 277,
+          "body_limit_depths_m": [
+            0.0007499999999998207,
+            0.0007512597226905022
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08825850264351502
+        },
+        {
+          "frame": 278,
+          "body_limit_depths_m": [
+            0.0007499999999998613,
+            0.0007512622855035826
+          ],
+          "independent_source_seat_error_m": 3.387999773988765e-16,
+          "finite_donor_lower_exterior_m": 0.08799146614910645
+        },
+        {
+          "frame": 279,
+          "body_limit_depths_m": [
+            0.000749999999999713,
+            0.0007512648460734871
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.08772442965694106
+        },
+        {
+          "frame": 280,
+          "body_limit_depths_m": [
+            0.0007499999999997498,
+            0.0007512674043995939
+          ],
+          "independent_source_seat_error_m": 4.509747244882934e-16,
+          "finite_donor_lower_exterior_m": 0.08745739316701946
+        },
+        {
+          "frame": 281,
+          "body_limit_depths_m": [
+            0.0007500000000000257,
+            0.0007512699604826472
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08719035667934091
+        },
+        {
+          "frame": 282,
+          "body_limit_depths_m": [
+            0.0007499999999999159,
+            0.0007512751254540168
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.08692331758277407
+        },
+        {
+          "frame": 283,
+          "body_limit_depths_m": [
+            0.0007499999999999448,
+            0.000751280288456308
+          ],
+          "independent_source_seat_error_m": 1.3877787807814457e-16,
+          "finite_donor_lower_exterior_m": 0.08697614871873183
+        },
+        {
+          "frame": 284,
+          "body_limit_depths_m": [
+            0.0007499999999997496,
+            0.0007512854494884455
+          ],
+          "independent_source_seat_error_m": 4.871083751574258e-16,
+          "finite_donor_lower_exterior_m": 0.08689643636001614
+        },
+        {
+          "frame": 285,
+          "body_limit_depths_m": [
+            0.0007499999999997625,
+            0.0007512906085514531
+          ],
+          "independent_source_seat_error_m": 4.594365265244385e-16,
+          "finite_donor_lower_exterior_m": 0.08668718907716091
+        },
+        {
+          "frame": 286,
+          "body_limit_depths_m": [
+            0.0007499999999997521,
+            0.0007512957656446178
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0864779417962755
+        },
+        {
+          "frame": 287,
+          "body_limit_depths_m": [
+            0.00074999999999973,
+            0.0007513009207672627
+          ],
+          "independent_source_seat_error_m": 4.484050470211362e-16,
+          "finite_donor_lower_exterior_m": 0.08626869451736063
+        },
+        {
+          "frame": 288,
+          "body_limit_depths_m": [
+            0.000749999999999816,
+            0.0007513060739200826
+          ],
+          "independent_source_seat_error_m": 4.710277376051325e-16,
+          "finite_donor_lower_exterior_m": 0.08605944724041557
+        },
+        {
+          "frame": 289,
+          "body_limit_depths_m": [
+            0.0007499999999997765,
+            0.0007513112251021343
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0858501999654413
+        },
+        {
+          "frame": 290,
+          "body_limit_depths_m": [
+            0.0007499999999998476,
+            0.0007513150088244418
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08564095405792677
+        },
+        {
+          "frame": 291,
+          "body_limit_depths_m": [
+            0.0007499999999998754,
+            0.0007513187904524614
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.08589381857955278
+        },
+        {
+          "frame": 292,
+          "body_limit_depths_m": [
+            0.0007499999999998984,
+            0.000751322569985753
+          ],
+          "independent_source_seat_error_m": 1.1775693440128312e-16,
+          "finite_donor_lower_exterior_m": 0.08614668310327353
+        },
+        {
+          "frame": 293,
+          "body_limit_depths_m": [
+            0.0007499999999999549,
+            0.000751326347424381
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08639954762908894
+        },
+        {
+          "frame": 294,
+          "body_limit_depths_m": [
+            0.0007499999999997125,
+            0.0007513301227678243
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.08665241215699955
+        },
+        {
+          "frame": 295,
+          "body_limit_depths_m": [
+            0.0007500000000000268,
+            0.0007513338960163054
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.0869052766870051
+        },
+        {
+          "frame": 296,
+          "body_limit_depths_m": [
+            0.0007499999999997456,
+            0.0007513376671689936
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.08715814121910645
+        },
+        {
+          "frame": 297,
+          "body_limit_depths_m": [
+            0.000749999999999772,
+            0.0007513414362260481
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08741100575330343
+        },
+        {
+          "frame": 298,
+          "body_limit_depths_m": [
+            0.0007499999999998152,
+            0.0007513454875820649
+          ],
+          "independent_source_seat_error_m": 1.7772239894833365e-16,
+          "finite_donor_lower_exterior_m": 0.08766387000520147
+        },
+        {
+          "frame": 299,
+          "body_limit_depths_m": [
+            0.000749999999999954,
+            0.0007513495370124048
+          ],
+          "independent_source_seat_error_m": 1.0007415106216802e-16,
+          "finite_donor_lower_exterior_m": 0.08808214015371836
+        },
+        {
+          "frame": 300,
+          "body_limit_depths_m": [
+            0.0007499999999998227,
+            0.0007513535845168912
+          ],
+          "independent_source_seat_error_m": 1.3877787807814457e-16,
+          "finite_donor_lower_exterior_m": 0.08797698249154934
+        },
+        {
+          "frame": 301,
+          "body_limit_depths_m": [
+            0.0007499999999999996,
+            0.0007513576300952544
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08787182483130644
+        },
+        {
+          "frame": 302,
+          "body_limit_depths_m": [
+            0.0007499999999998358,
+            0.0007513616737474423
+          ],
+          "independent_source_seat_error_m": 4.594365265244385e-16,
+          "finite_donor_lower_exterior_m": 0.08776666717298971
+        },
+        {
+          "frame": 303,
+          "body_limit_depths_m": [
+            0.0007499999999997991,
+            0.0007513657154729455
+          ],
+          "independent_source_seat_error_m": 6.206335383118183e-17,
+          "finite_donor_lower_exterior_m": 0.08759170850033784
+        },
+        {
+          "frame": 304,
+          "body_limit_depths_m": [
+            0.0007499999999997756,
+            0.000751369755272368
+          ],
+          "independent_source_seat_error_m": 1.1775693440128312e-16,
+          "finite_donor_lower_exterior_m": 0.08727296822688177
+        },
+        {
+          "frame": 305,
+          "body_limit_depths_m": [
+            0.0007499999999997864,
+            0.0007513737931446489
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08695422795535286
+        },
+        {
+          "frame": 306,
+          "body_limit_depths_m": [
+            0.0007499999999997603,
+            0.0007513778130055665
+          ],
+          "independent_source_seat_error_m": 1.0007415106216802e-16,
+          "finite_donor_lower_exterior_m": 0.0866354877018353
+        },
+        {
+          "frame": 307,
+          "body_limit_depths_m": [
+            0.0007499999999998023,
+            0.0007513818311489405
+          ],
+          "independent_source_seat_error_m": 8.886119947416683e-17,
+          "finite_donor_lower_exterior_m": 0.08668750328896097
+        },
+        {
+          "frame": 308,
+          "body_limit_depths_m": [
+            0.0007499999999997261,
+            0.0007513858475749208
+          ],
+          "independent_source_seat_error_m": 1.3877787807814457e-16,
+          "finite_donor_lower_exterior_m": 0.08673951887780403
+        },
+        {
+          "frame": 309,
+          "body_limit_depths_m": [
+            0.0007499999999999457,
+            0.0007513898622831161
+          ],
+          "independent_source_seat_error_m": 4.621532547029659e-16,
+          "finite_donor_lower_exterior_m": 0.08679153446836486
+        },
+        {
+          "frame": 310,
+          "body_limit_depths_m": [
+            0.0007499999999999857,
+            0.0007513938752731404
+          ],
+          "independent_source_seat_error_m": 1.3877787807814457e-17,
+          "finite_donor_lower_exterior_m": 0.08684355006064388
+        },
+        {
+          "frame": 311,
+          "body_limit_depths_m": [
+            0.000749999999999826,
+            0.0007513978865448127
+          ],
+          "independent_source_seat_error_m": 8.886119947416683e-17,
+          "finite_donor_lower_exterior_m": 0.08689556565464125
+        },
+        {
+          "frame": 312,
+          "body_limit_depths_m": [
+            0.0007499999999997274,
+            0.0007514018960981023
+          ],
+          "independent_source_seat_error_m": 4.528924144620228e-16,
+          "finite_donor_lower_exterior_m": 0.08690853354272556
+        },
+        {
+          "frame": 313,
+          "body_limit_depths_m": [
+            0.0007499999999999227,
+            0.000751405903933453
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08669359110213565
+        },
+        {
+          "frame": 314,
+          "body_limit_depths_m": [
+            0.0007499999999999444,
+            0.0007514095593263212
+          ],
+          "independent_source_seat_error_m": 3.1031676915590914e-17,
+          "finite_donor_lower_exterior_m": 0.08647864901398825
+        },
+        {
+          "frame": 315,
+          "body_limit_depths_m": [
+            0.0007499999999999236,
+            0.0007514132132646554
+          ],
+          "independent_source_seat_error_m": 3.925231146709438e-17,
+          "finite_donor_lower_exterior_m": 0.08667011450227038
+        },
+        {
+          "frame": 316,
+          "body_limit_depths_m": [
+            0.0007500000000000341,
+            0.0007514168657479453
+          ],
+          "independent_source_seat_error_m": 4.825400815232003e-16,
+          "finite_donor_lower_exterior_m": 0.08686157999200758
+        },
+        {
+          "frame": 317,
+          "body_limit_depths_m": [
+            0.0007499999999997071,
+            0.0007514205167761887
+          ],
+          "independent_source_seat_error_m": 1.0007415106216802e-16,
+          "finite_donor_lower_exterior_m": 0.08705304548319982
+        },
+        {
+          "frame": 318,
+          "body_limit_depths_m": [
+            0.0007499999999999475,
+            0.0007514241663497235
+          ],
+          "independent_source_seat_error_m": 2.063081476116683e-16,
+          "finite_donor_lower_exterior_m": 0.08724451097584678
+        },
+        {
+          "frame": 319,
+          "body_limit_depths_m": [
+            0.0007499999999999196,
+            0.0007514278144675919
+          ],
+          "independent_source_seat_error_m": 8.777083671441753e-17,
+          "finite_donor_lower_exterior_m": 0.08743597646994941
+        },
+        {
+          "frame": 320,
+          "body_limit_depths_m": [
+            0.0007499999999999755,
+            0.0007514314611302786
+          ],
+          "independent_source_seat_error_m": 4.652682298944613e-16,
+          "finite_donor_lower_exterior_m": 0.0876274419655072
+        },
+        {
+          "frame": 321,
+          "body_limit_depths_m": [
+            0.0007500000000000101,
+            0.0007514351063371717
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0878189074625208
+        },
+        {
+          "frame": 322,
+          "body_limit_depths_m": [
+            0.000750000000000045,
+            0.0007514325390438621
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.08759446064723345
+        },
+        {
+          "frame": 323,
+          "body_limit_depths_m": [
+            0.0007499999999998482,
+            0.0007514367328678161
+          ],
+          "independent_source_seat_error_m": 1.0007415106216802e-16,
+          "finite_donor_lower_exterior_m": 0.08786844360528494
+        },
+        {
+          "frame": 324,
+          "body_limit_depths_m": [
+            0.0007499999999999856,
+            0.000751440925622892
+          ],
+          "independent_source_seat_error_m": 1.2794688166302258e-16,
+          "finite_donor_lower_exterior_m": 0.08814242656440531
+        },
+        {
+          "frame": 325,
+          "body_limit_depths_m": [
+            0.0007499999999999087,
+            0.0007514451173084584
+          ],
+          "independent_source_seat_error_m": 4.594365265244385e-16,
+          "finite_donor_lower_exterior_m": 0.08841640952459517
+        },
+        {
+          "frame": 326,
+          "body_limit_depths_m": [
+            0.0007499999999998414,
+            0.0007514493079243967
+          ],
+          "independent_source_seat_error_m": 5.721958498152797e-17,
+          "finite_donor_lower_exterior_m": 0.08869039248585468
+        },
+        {
+          "frame": 327,
+          "body_limit_depths_m": [
+            0.0007499999999999067,
+            0.0007514534974712529
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.08896437544818327
+        },
+        {
+          "frame": 328,
+          "body_limit_depths_m": [
+            0.0007499999999999539,
+            0.0007514576859485646
+          ],
+          "independent_source_seat_error_m": 3.1031676915590914e-17,
+          "finite_donor_lower_exterior_m": 0.08923835841158141
+        },
+        {
+          "frame": 329,
+          "body_limit_depths_m": [
+            0.0007499999999998002,
+            0.0007514618733560316
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": null
+        }
+      ],
+      "source_candidate_fall": {
+        "drop": 329,
+        "land": 361,
+        "actual_release_m": [
+          0.23631433601768492,
+          0.12423734685765754,
+          2.8200175135167136
+        ],
+        "actual_ground_final_m": [
+          0.41288447437183123,
+          -0.23892473922022991,
+          0.008495766340536854
+        ],
+        "minimum_ground_clearance_lower_m": 0.0001500000000000017,
+        "minimum_ground_clearance_upper_m": 0.0001491628770858653
+      }
+    },
+    {
+      "id": 20002,
+      "axis": 1231,
+      "source_exact_node_geometry_unchanged": true,
+      "actual_native_body_shape_key_coords_all_scene_frames_preserved": true,
+      "source_candidate_full_support_key_count": 182,
+      "actual_source_fixed_support_visible_dates": 150,
+      "source_candidate_actual_stored_body_limit_and_donor_witnesses": [
+        {
+          "frame": 180,
+          "body_limit_depths_m": [
+            0.00030658713211520906,
+            0.00030597685463882256
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0038881218133825406
+        },
+        {
+          "frame": 181,
+          "body_limit_depths_m": [
+            0.00030730708853713204,
+            0.0003065998631906624
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.008292383116421317
+        },
+        {
+          "frame": 182,
+          "body_limit_depths_m": [
+            0.00030802455421350197,
+            0.0003072228818779923
+          ],
+          "independent_source_seat_error_m": 4.518280359883027e-16,
+          "finite_donor_lower_exterior_m": 0.013336708086152121
+        },
+        {
+          "frame": 183,
+          "body_limit_depths_m": [
+            0.00030874021192334357,
+            0.00030784590802292774
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.01894131851978487
+        },
+        {
+          "frame": 184,
+          "body_limit_depths_m": [
+            0.0003094545212597011,
+            0.00030846893981678055
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.03036782029874816
+        },
+        {
+          "frame": 185,
+          "body_limit_depths_m": [
+            0.00031016780293369254,
+            0.00030909197599206576
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.04286853260981065
+        },
+        {
+          "frame": 186,
+          "body_limit_depths_m": [
+            0.00031117257636135005,
+            0.00030998216343036986
+          ],
+          "independent_source_seat_error_m": 1.3877787807814457e-16,
+          "finite_donor_lower_exterior_m": 0.04515150358556782
+        },
+        {
+          "frame": 187,
+          "body_limit_depths_m": [
+            0.0003121768420038241,
+            0.00031087235269311816
+          ],
+          "independent_source_seat_error_m": 4.440892098500626e-16,
+          "finite_donor_lower_exterior_m": 0.047434435122946414
+        },
+        {
+          "frame": 188,
+          "body_limit_depths_m": [
+            0.00031318068309579085,
+            0.0003117625433641393
+          ],
+          "independent_source_seat_error_m": 4.611102534756203e-16,
+          "finite_donor_lower_exterior_m": 0.04971510774803221
+        },
+        {
+          "frame": 189,
+          "body_limit_depths_m": [
+            0.00031418416068257983,
+            0.00031265273514651497
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.052471761231734
+        },
+        {
+          "frame": 190,
+          "body_limit_depths_m": [
+            0.0003151873205450504,
+            0.0003135429278189653
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.05595249129850256
+        },
+        {
+          "frame": 191,
+          "body_limit_depths_m": [
+            0.00031619019769389754,
+            0.00031443312121821686
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.05947872073870893
+        },
+        {
+          "frame": 192,
+          "body_limit_depths_m": [
+            0.00031719281935241843,
+            0.0003153233152161836
+          ],
+          "independent_source_seat_error_m": 4.652682298944613e-16,
+          "finite_donor_lower_exterior_m": 0.06304748126354875
+        },
+        {
+          "frame": 193,
+          "body_limit_depths_m": [
+            0.0003181952070111229,
+            0.00031621350971537725
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06665578506203983
+        },
+        {
+          "frame": 194,
+          "body_limit_depths_m": [
+            0.0003200479572078458,
+            0.00031786692909029996
+          ],
+          "independent_source_seat_error_m": 8.326672684688674e-17,
+          "finite_donor_lower_exterior_m": 0.06799806595204198
+        },
+        {
+          "frame": 195,
+          "body_limit_depths_m": [
+            0.0003219005171030488,
+            0.0003195203484841197
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.0677738054935494
+        },
+        {
+          "frame": 196,
+          "body_limit_depths_m": [
+            0.0003237528872234801,
+            0.000321173767891395
+          ],
+          "independent_source_seat_error_m": 4.518280359883027e-16,
+          "finite_donor_lower_exterior_m": 0.06754954522483161
+        },
+        {
+          "frame": 197,
+          "body_limit_depths_m": [
+            0.0003256050679172175,
+            0.000322827187310472
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06750998059919396
+        },
+        {
+          "frame": 198,
+          "body_limit_depths_m": [
+            0.0003274570594097581,
+            0.0003244806067375906
+          ],
+          "independent_source_seat_error_m": 1.1102230246251565e-16,
+          "finite_donor_lower_exterior_m": 0.06747041616275748
+        },
+        {
+          "frame": 199,
+          "body_limit_depths_m": [
+            0.00032930886184833093,
+            0.0003261340261725928
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06743085191537498
+        },
+        {
+          "frame": 200,
+          "body_limit_depths_m": [
+            0.000331160475319325,
+            0.00032778744561286617
+          ],
+          "independent_source_seat_error_m": 1.942890293094024e-16,
+          "finite_donor_lower_exterior_m": 0.0673043865092843
+        },
+        {
+          "frame": 201,
+          "body_limit_depths_m": [
+            0.0003330118998706745,
+            0.0003294408650583365
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06709407418059926
+        },
+        {
+          "frame": 202,
+          "body_limit_depths_m": [
+            0.00033477089033049273,
+            0.00033101296488198263
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06688385428600577
+        },
+        {
+          "frame": 203,
+          "body_limit_depths_m": [
+            0.00033652973601010184,
+            0.000332585064747126
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06667363453619246
+        },
+        {
+          "frame": 204,
+          "body_limit_depths_m": [
+            0.0003382884380313242,
+            0.0003341571646478315
+          ],
+          "independent_source_seat_error_m": 1.1102230246251565e-16,
+          "finite_donor_lower_exterior_m": 0.06646341493003756
+        },
+        {
+          "frame": 205,
+          "body_limit_depths_m": [
+            0.0003400469973060922,
+            0.00033572926458023364
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06659973738086145
+        },
+        {
+          "frame": 206,
+          "body_limit_depths_m": [
+            0.00034161720240930704,
+            0.00033713427378711017
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06673624818585688
+        },
+        {
+          "frame": 207,
+          "body_limit_depths_m": [
+            0.00034318730525101837,
+            0.0003385392830502615
+          ],
+          "independent_source_seat_error_m": 4.577566798522237e-16,
+          "finite_donor_lower_exterior_m": 0.06687275909311384
+        },
+        {
+          "frame": 208,
+          "body_limit_depths_m": [
+            0.0003447573070639667,
+            0.0003399442923630606
+          ],
+          "independent_source_seat_error_m": 1.1102230246251565e-16,
+          "finite_donor_lower_exterior_m": 0.06700927010139954
+        },
+        {
+          "frame": 209,
+          "body_limit_depths_m": [
+            0.00034632720890664985,
+            0.0003413493017209404
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0671457812096555
+        },
+        {
+          "frame": 210,
+          "body_limit_depths_m": [
+            0.00034790607749459574,
+            0.0003427621976434554
+          ],
+          "independent_source_seat_error_m": 4.871083751574258e-16,
+          "finite_donor_lower_exterior_m": 0.06728228335116622
+        },
+        {
+          "frame": 211,
+          "body_limit_depths_m": [
+            0.0003494848552555384,
+            0.00034417509364177896
+          ],
+          "independent_source_seat_error_m": 4.518280359883027e-16,
+          "finite_donor_lower_exterior_m": 0.0673610091286846
+        },
+        {
+          "frame": 212,
+          "body_limit_depths_m": [
+            0.0003510635437955001,
+            0.0003455879897083521
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06728971060006562
+        },
+        {
+          "frame": 213,
+          "body_limit_depths_m": [
+            0.0003526421445231899,
+            0.00034700088583822805
+          ],
+          "independent_source_seat_error_m": 4.484050470211362e-16,
+          "finite_donor_lower_exterior_m": 0.06744573553436521
+        },
+        {
+          "frame": 214,
+          "body_limit_depths_m": [
+            0.0003542206586738481,
+            0.00034841378202524523
+          ],
+          "independent_source_seat_error_m": 4.449557262054371e-16,
+          "finite_donor_lower_exterior_m": 0.06760176055524182
+        },
+        {
+          "frame": 215,
+          "body_limit_depths_m": [
+            0.0003557990873380356,
+            0.00034982667826438316
+          ],
+          "independent_source_seat_error_m": 8.326672684688674e-17,
+          "finite_donor_lower_exterior_m": 0.06775778566160492
+        },
+        {
+          "frame": 216,
+          "body_limit_depths_m": [
+            0.0003573774314806319,
+            0.0003512395745516182
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.0679138108524896
+        },
+        {
+          "frame": 217,
+          "body_limit_depths_m": [
+            0.0003589556919582044,
+            0.0003526524708830684
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06780101660287685
+        },
+        {
+          "frame": 218,
+          "body_limit_depths_m": [
+            0.00036037924746025295,
+            0.0003539282541745083
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06747244694945244
+        },
+        {
+          "frame": 219,
+          "body_limit_depths_m": [
+            0.00036180274924143337,
+            0.00035520403754206307
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.0671438773497489
+        },
+        {
+          "frame": 220,
+          "body_limit_depths_m": [
+            0.00036322619841575916,
+            0.00035647982098071444
+          ],
+          "independent_source_seat_error_m": 4.652682298944613e-16,
+          "finite_donor_lower_exterior_m": 0.0668153078026522
+        },
+        {
+          "frame": 221,
+          "body_limit_depths_m": [
+            0.00036464959599407114,
+            0.00035775560448519223
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06674596045405108
+        },
+        {
+          "frame": 222,
+          "body_limit_depths_m": [
+            0.00036607294289810275,
+            0.00035903138805114335
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06667661315612423
+        },
+        {
+          "frame": 223,
+          "body_limit_depths_m": [
+            0.00036749623996904077,
+            0.00036030717167514
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06660726590803048
+        },
+        {
+          "frame": 224,
+          "body_limit_depths_m": [
+            0.00036891948797518955,
+            0.0003615829553534835
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06653791870900153
+        },
+        {
+          "frame": 225,
+          "body_limit_depths_m": [
+            0.00037034268762015294,
+            0.0003628587390828386
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06646857155833376
+        },
+        {
+          "frame": 226,
+          "body_limit_depths_m": [
+            0.0003713964273982797,
+            0.0003638041623280705
+          ],
+          "independent_source_seat_error_m": 5.417672226377439e-16,
+          "finite_donor_lower_exterior_m": 0.06639959386753282
+        },
+        {
+          "frame": 227,
+          "body_limit_depths_m": [
+            0.00037245014988055423,
+            0.0003647495856612793
+          ],
+          "independent_source_seat_error_m": 4.577566798522237e-16,
+          "finite_donor_lower_exterior_m": 0.06633061619402773
+        },
+        {
+          "frame": 228,
+          "body_limit_depths_m": [
+            0.0003735038559400458,
+            0.000365695009078991
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06626163853694542
+        },
+        {
+          "frame": 229,
+          "body_limit_depths_m": [
+            0.00037455754639794997,
+            0.00036664043257716647
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06655773033840344
+        },
+        {
+          "frame": 230,
+          "body_limit_depths_m": [
+            0.00037561122202856397,
+            0.00036758585615227573
+          ],
+          "independent_source_seat_error_m": 1.0007415106216802e-16,
+          "finite_donor_lower_exterior_m": 0.06685382215468876
+        },
+        {
+          "frame": 231,
+          "body_limit_depths_m": [
+            0.00037666488356245847,
+            0.0003685312798017461
+          ],
+          "independent_source_seat_error_m": 4.47545209131181e-16,
+          "finite_donor_lower_exterior_m": 0.06713878245412858
+        },
+        {
+          "frame": 232,
+          "body_limit_depths_m": [
+            0.0003777185316897419,
+            0.00036947670352285953
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06726495318862001
+        },
+        {
+          "frame": 233,
+          "body_limit_depths_m": [
+            0.0003787721670599802,
+            0.0003704221273115229
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06739112393586852
+        },
+        {
+          "frame": 234,
+          "body_limit_depths_m": [
+            0.00037923927266178043,
+            0.0003708420467882318
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06751788121288543
+        },
+        {
+          "frame": 235,
+          "body_limit_depths_m": [
+            0.00037970637589126283,
+            0.0003712619663282601
+          ],
+          "independent_source_seat_error_m": 1.0007415106216802e-16,
+          "finite_donor_lower_exterior_m": 0.06764463849227469
+        },
+        {
+          "frame": 236,
+          "body_limit_depths_m": [
+            0.0003801734770058312,
+            0.0003716818859310033
+          ],
+          "independent_source_seat_error_m": 4.652682298944613e-16,
+          "finite_donor_lower_exterior_m": 0.06777139577377884
+        },
+        {
+          "frame": 237,
+          "body_limit_depths_m": [
+            0.00038064057625559973,
+            0.0003721018055941954
+          ],
+          "independent_source_seat_error_m": 8.326672684688674e-17,
+          "finite_donor_lower_exterior_m": 0.0680677306236971
+        },
+        {
+          "frame": 238,
+          "body_limit_depths_m": [
+            0.00038110767388608083,
+            0.0003725217253177788
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06836406547523464
+        },
+        {
+          "frame": 239,
+          "body_limit_depths_m": [
+            0.0003815747701357584,
+            0.00037294164510023897
+          ],
+          "independent_source_seat_error_m": 4.577566798522237e-16,
+          "finite_donor_lower_exterior_m": 0.06866040032815299
+        },
+        {
+          "frame": 240,
+          "body_limit_depths_m": [
+            0.0003820418652378051,
+            0.00037336156494110497
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06837074435664987
+        },
+        {
+          "frame": 241,
+          "body_limit_depths_m": [
+            0.0003825089594187307,
+            0.0003737814848384273
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06796881814915344
+        },
+        {
+          "frame": 242,
+          "body_limit_depths_m": [
+            0.00038275744254885624,
+            0.00037400391970633846
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.0675671105527078
+        },
+        {
+          "frame": 243,
+          "body_limit_depths_m": [
+            0.000383005923542378,
+            0.00037422635457398646
+          ],
+          "independent_source_seat_error_m": 9.155133597044475e-16,
+          "finite_donor_lower_exterior_m": 0.06716540295839876
+        },
+        {
+          "frame": 244,
+          "body_limit_depths_m": [
+            0.0003832544024012475,
+            0.00037444878944311254
+          ],
+          "independent_source_seat_error_m": 1.6653345369377348e-16,
+          "finite_donor_lower_exterior_m": 0.06676369536622437
+        },
+        {
+          "frame": 245,
+          "body_limit_depths_m": [
+            0.00038350287912389,
+            0.0003746712243124175
+          ],
+          "independent_source_seat_error_m": 7.850462293418876e-17,
+          "finite_donor_lower_exterior_m": 0.06663959841241779
+        },
+        {
+          "frame": 246,
+          "body_limit_depths_m": [
+            0.0003837513537107085,
+            0.0003748936591826113
+          ],
+          "independent_source_seat_error_m": 4.577566798522237e-16,
+          "finite_donor_lower_exterior_m": 0.06651550146074701
+        },
+        {
+          "frame": 247,
+          "body_limit_depths_m": [
+            0.00038399982616133676,
+            0.0003751160940531613
+          ],
+          "independent_source_seat_error_m": 2.498001805406602e-16,
+          "finite_donor_lower_exterior_m": 0.06639140451121243
+        },
+        {
+          "frame": 248,
+          "body_limit_depths_m": [
+            0.0003842482964761742,
+            0.00037533852892476777
+          ],
+          "independent_source_seat_error_m": 4.552252871008668e-16,
+          "finite_donor_lower_exterior_m": 0.06626730756381365
+        },
+        {
+          "frame": 249,
+          "body_limit_depths_m": [
+            0.0003844967646541784,
+            0.0003755609637966025
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06614321061855169
+        },
+        {
+          "frame": 250,
+          "body_limit_depths_m": [
+            0.00038477473317638885,
+            0.0003758101929609827
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06601908417294554
+        },
+        {
+          "frame": 251,
+          "body_limit_depths_m": [
+            0.00038505269899851455,
+            0.0003760594221258402
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06589495773003946
+        },
+        {
+          "frame": 252,
+          "body_limit_depths_m": [
+            0.00038533066211912247,
+            0.00037630865129003173
+          ],
+          "independent_source_seat_error_m": 4.552252871008668e-16,
+          "finite_donor_lower_exterior_m": 0.06577083128983491
+        },
+        {
+          "frame": 253,
+          "body_limit_depths_m": [
+            0.0003856086225391048,
+            0.00037655788045455943
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06604475386166693
+        },
+        {
+          "frame": 254,
+          "body_limit_depths_m": [
+            0.00038588658025796337,
+            0.0003768071096192904
+          ],
+          "independent_source_seat_error_m": 8.326672684688674e-17,
+          "finite_donor_lower_exterior_m": 0.06631867643620006
+        },
+        {
+          "frame": 255,
+          "body_limit_depths_m": [
+            0.00038616453527512033,
+            0.0003770563387837739
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06659259901343491
+        },
+        {
+          "frame": 256,
+          "body_limit_depths_m": [
+            0.0003864424875903559,
+            0.0003773055679480607
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06686652159337167
+        },
+        {
+          "frame": 257,
+          "body_limit_depths_m": [
+            0.0003867204372045404,
+            0.000377554797113012
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06714044417600949
+        },
+        {
+          "frame": 258,
+          "body_limit_depths_m": [
+            0.0003870153504456382,
+            0.00037781673125546493
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0674143497950204
+        },
+        {
+          "frame": 259,
+          "body_limit_depths_m": [
+            0.0003873153455179644,
+            0.00037808578715267297
+          ],
+          "independent_source_seat_error_m": 4.585973723508303e-16,
+          "finite_donor_lower_exterior_m": 0.06768825033220008
+        },
+        {
+          "frame": 260,
+          "body_limit_depths_m": [
+            0.0003876153374344927,
+            0.0003783548430503971
+          ],
+          "independent_source_seat_error_m": 1.3877787807814457e-16,
+          "finite_donor_lower_exterior_m": 0.06796215087253554
+        },
+        {
+          "frame": 261,
+          "body_limit_depths_m": [
+            0.0003879153261949243,
+            0.0003786238989485311
+          ],
+          "independent_source_seat_error_m": 4.611102534756203e-16,
+          "finite_donor_lower_exterior_m": 0.06837190691539928
+        },
+        {
+          "frame": 262,
+          "body_limit_depths_m": [
+            0.0003882153117987214,
+            0.00037889295484693614
+          ],
+          "independent_source_seat_error_m": 1.1102230246251565e-16,
+          "finite_donor_lower_exterior_m": 0.06857601626923844
+        },
+        {
+          "frame": 263,
+          "body_limit_depths_m": [
+            0.0003885152942465466,
+            0.0003791620107464562
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06842614859243897
+        },
+        {
+          "frame": 264,
+          "body_limit_depths_m": [
+            0.00038882409832266654,
+            0.0003794384825747835
+          ],
+          "independent_source_seat_error_m": 4.518280359883027e-16,
+          "finite_donor_lower_exterior_m": 0.06821383005167152
+        },
+        {
+          "frame": 265,
+          "body_limit_depths_m": [
+            0.00038913289910590923,
+            0.000379714954402914
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06800151151419694
+        },
+        {
+          "frame": 266,
+          "body_limit_depths_m": [
+            0.00038945132783857874,
+            0.000379999774671122
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06778918334877293
+        },
+        {
+          "frame": 267,
+          "body_limit_depths_m": [
+            0.00038976975308332903,
+            0.0003802845949393191
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06757685518683684
+        },
+        {
+          "frame": 268,
+          "body_limit_depths_m": [
+            0.0003900881748403013,
+            0.00038056941520826125
+          ],
+          "independent_source_seat_error_m": 2.830524433501838e-16,
+          "finite_donor_lower_exterior_m": 0.06735062636555898
+        },
+        {
+          "frame": 269,
+          "body_limit_depths_m": [
+            0.0003904065931096631,
+            0.00038085423547833293
+          ],
+          "independent_source_seat_error_m": 4.47545209131181e-16,
+          "finite_donor_lower_exterior_m": 0.06718331361193092
+        },
+        {
+          "frame": 270,
+          "body_limit_depths_m": [
+            0.0003907250078898345,
+            0.00038113905574834546
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06701600086179206
+        },
+        {
+          "frame": 271,
+          "body_limit_depths_m": [
+            0.0003910434191815861,
+            0.00038142387601929165
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06684868811514161
+        },
+        {
+          "frame": 272,
+          "body_limit_depths_m": [
+            0.0003913618269835587,
+            0.00038170869628996874
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06668137537198095
+        },
+        {
+          "frame": 273,
+          "body_limit_depths_m": [
+            0.0003916802312966346,
+            0.00038199351656193587
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06651406263230916
+        },
+        {
+          "frame": 274,
+          "body_limit_depths_m": [
+            0.0003920079125131179,
+            0.00038228731843311845
+          ],
+          "independent_source_seat_error_m": 1.3877787807814457e-16,
+          "finite_donor_lower_exterior_m": 0.06634674061573399
+        },
+        {
+          "frame": 275,
+          "body_limit_depths_m": [
+            0.00039233558995756886,
+            0.0003825811203048191
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06617941860293085
+        },
+        {
+          "frame": 276,
+          "body_limit_depths_m": [
+            0.0003926632636294354,
+            0.0003828749221765354
+          ],
+          "independent_source_seat_error_m": 4.742874840267547e-16,
+          "finite_donor_lower_exterior_m": 0.06601209659390028
+        },
+        {
+          "frame": 277,
+          "body_limit_depths_m": [
+            0.0003929909335284002,
+            0.0003831687240484175
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06621145485334062
+        },
+        {
+          "frame": 278,
+          "body_limit_depths_m": [
+            0.0003933185996543561,
+            0.00038346252592041155
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06641081311655397
+        },
+        {
+          "frame": 279,
+          "body_limit_depths_m": [
+            0.00039364626200728955,
+            0.00038375632779320487
+          ],
+          "independent_source_seat_error_m": 4.652682298944613e-16,
+          "finite_donor_lower_exterior_m": 0.06661017138354036
+        },
+        {
+          "frame": 280,
+          "body_limit_depths_m": [
+            0.0003939739205865127,
+            0.00038405012966621677
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06680952965430044
+        },
+        {
+          "frame": 281,
+          "body_limit_depths_m": [
+            0.0003943015753914143,
+            0.0003843439315394096
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06700888792883485
+        },
+        {
+          "frame": 282,
+          "body_limit_depths_m": [
+            0.0003946328680292041,
+            0.0003846406753103672
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06720824256553637
+        },
+        {
+          "frame": 283,
+          "body_limit_depths_m": [
+            0.0003949641568606921,
+            0.00038493741908154656
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0674075972060442
+        },
+        {
+          "frame": 284,
+          "body_limit_depths_m": [
+            0.00039529544188501804,
+            0.00038523416285244266
+          ],
+          "independent_source_seat_error_m": 4.652682298944613e-16,
+          "finite_donor_lower_exterior_m": 0.0675135900446471
+        },
+        {
+          "frame": 285,
+          "body_limit_depths_m": [
+            0.00039562672310237637,
+            0.0003855309066237944
+          ],
+          "independent_source_seat_error_m": 4.577566798522237e-16,
+          "finite_donor_lower_exterior_m": 0.06744750172343514
+        },
+        {
+          "frame": 286,
+          "body_limit_depths_m": [
+            0.0003959580005121158,
+            0.00038582765039507974
+          ],
+          "independent_source_seat_error_m": 8.326672684688674e-17,
+          "finite_donor_lower_exterior_m": 0.0673814134060308
+        },
+        {
+          "frame": 287,
+          "body_limit_depths_m": [
+            0.0003962892741136855,
+            0.00038612439416615377
+          ],
+          "independent_source_seat_error_m": 8.326672684688674e-17,
+          "finite_donor_lower_exterior_m": 0.06731532509243462
+        },
+        {
+          "frame": 288,
+          "body_limit_depths_m": [
+            0.00039662054390692274,
+            0.0003864211379372755
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06724923678264678
+        },
+        {
+          "frame": 289,
+          "body_limit_depths_m": [
+            0.0003969518098915342,
+            0.0003867178817084113
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06718314847666756
+        },
+        {
+          "frame": 290,
+          "body_limit_depths_m": [
+            0.00039727982528454074,
+            0.00038701163801465775
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06711706342127996
+        },
+        {
+          "frame": 291,
+          "body_limit_depths_m": [
+            0.00039760783695115217,
+            0.000387305394321639
+          ],
+          "independent_source_seat_error_m": 4.449557262054371e-16,
+          "finite_donor_lower_exterior_m": 0.06705097836961874
+        },
+        {
+          "frame": 292,
+          "body_limit_depths_m": [
+            0.0003979358448902951,
+            0.0003875991506285223
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06698489332168499
+        },
+        {
+          "frame": 293,
+          "body_limit_depths_m": [
+            0.000398263849101048,
+            0.0003878929069348122
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06720940325202807
+        },
+        {
+          "frame": 294,
+          "body_limit_depths_m": [
+            0.00039859184958433426,
+            0.00038818666324152035
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06739979473705895
+        },
+        {
+          "frame": 295,
+          "body_limit_depths_m": [
+            0.00039891984633942917,
+            0.00038848041954855586
+          ],
+          "independent_source_seat_error_m": 4.440892098500626e-16,
+          "finite_donor_lower_exterior_m": 0.0674577719888621
+        },
+        {
+          "frame": 296,
+          "body_limit_depths_m": [
+            0.00039924783936535633,
+            0.00038877417585505175
+          ],
+          "independent_source_seat_error_m": 4.47545209131181e-16,
+          "finite_donor_lower_exterior_m": 0.06751574924439441
+        },
+        {
+          "frame": 297,
+          "body_limit_depths_m": [
+            0.0003995758286629438,
+            0.0003890679321622417
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06745741392172054
+        },
+        {
+          "frame": 298,
+          "body_limit_depths_m": [
+            0.0003998939084840472,
+            0.0003893527851493037
+          ],
+          "independent_source_seat_error_m": 4.652682298944613e-16,
+          "finite_donor_lower_exterior_m": 0.06729752483584477
+        },
+        {
+          "frame": 299,
+          "body_limit_depths_m": [
+            0.0004002119847935184,
+            0.00038963763813691996
+          ],
+          "independent_source_seat_error_m": 1.6653345369377348e-16,
+          "finite_donor_lower_exterior_m": 0.06713763575348063
+        },
+        {
+          "frame": 300,
+          "body_limit_depths_m": [
+            0.0004005300575899828,
+            0.0003899224911238646
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0669777466746295
+        },
+        {
+          "frame": 301,
+          "body_limit_depths_m": [
+            0.00040084812687421267,
+            0.00039020734411128645
+          ],
+          "independent_source_seat_error_m": 1.4946834900704541e-16,
+          "finite_donor_lower_exterior_m": 0.06709024933214419
+        },
+        {
+          "frame": 302,
+          "body_limit_depths_m": [
+            0.0004011661926454076,
+            0.0003904921970986861
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06720275199317194
+        },
+        {
+          "frame": 303,
+          "body_limit_depths_m": [
+            0.00040148425490292767,
+            0.00039077705008572694
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06731525465771335
+        },
+        {
+          "frame": 304,
+          "body_limit_depths_m": [
+            0.00040180231364701525,
+            0.00039106190307288666
+          ],
+          "independent_source_seat_error_m": 4.652682298944613e-16,
+          "finite_donor_lower_exterior_m": 0.0674277573257682
+        },
+        {
+          "frame": 305,
+          "body_limit_depths_m": [
+            0.00040212036887752787,
+            0.00039134675606053356
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06754025999733661
+        },
+        {
+          "frame": 306,
+          "body_limit_depths_m": [
+            0.0004024210650094302,
+            0.00039161674312149735
+          ],
+          "independent_source_seat_error_m": 1.7554167342883506e-16,
+          "finite_donor_lower_exterior_m": 0.06765278002800365
+        },
+        {
+          "frame": 307,
+          "body_limit_depths_m": [
+            0.00040272175793338834,
+            0.00039188673018211094
+          ],
+          "independent_source_seat_error_m": 4.775249788392736e-16,
+          "finite_donor_lower_exterior_m": 0.0673434139249057
+        },
+        {
+          "frame": 308,
+          "body_limit_depths_m": [
+            0.0004030224476499776,
+            0.000392156717243118
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06699407599554376
+        },
+        {
+          "frame": 309,
+          "body_limit_depths_m": [
+            0.0004033231341585725,
+            0.0003924267043040943
+          ],
+          "independent_source_seat_error_m": 1.0007415106216802e-16,
+          "finite_donor_lower_exterior_m": 0.06686163240471048
+        },
+        {
+          "frame": 310,
+          "body_limit_depths_m": [
+            0.0004036238174590823,
+            0.0003926966913652809
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0667291888170853
+        },
+        {
+          "frame": 311,
+          "body_limit_depths_m": [
+            0.0004039244975510134,
+            0.00039296667842651545
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06659674523266869
+        },
+        {
+          "frame": 312,
+          "body_limit_depths_m": [
+            0.0004042251744338163,
+            0.00039323666548736464
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.06646430165146121
+        },
+        {
+          "frame": 313,
+          "body_limit_depths_m": [
+            0.00040452584810846446,
+            0.0003935066525492078
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.0663318580734619
+        },
+        {
+          "frame": 314,
+          "body_limit_depths_m": [
+            0.0004048044847023528,
+            0.0003937559010871925
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06619943653254333
+        },
+        {
+          "frame": 315,
+          "body_limit_depths_m": [
+            0.00040508311862339034,
+            0.0003940051496255193
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06606701499429761
+        },
+        {
+          "frame": 316,
+          "body_limit_depths_m": [
+            0.0004053617498717879,
+            0.0003942543981643044
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06593459345872454
+        },
+        {
+          "frame": 317,
+          "body_limit_depths_m": [
+            0.00040564037844706104,
+            0.0003945036467034799
+          ],
+          "independent_source_seat_error_m": 4.449557262054371e-16,
+          "finite_donor_lower_exterior_m": 0.06624812210002672
+        },
+        {
+          "frame": 318,
+          "body_limit_depths_m": [
+            0.00040591900434862614,
+            0.00039475289524252595
+          ],
+          "independent_source_seat_error_m": 4.449557262054371e-16,
+          "finite_donor_lower_exterior_m": 0.06656165074400261
+        },
+        {
+          "frame": 319,
+          "body_limit_depths_m": [
+            0.00040619762757595574,
+            0.0003950021437812522
+          ],
+          "independent_source_seat_error_m": 1.2412670766236366e-16,
+          "finite_donor_lower_exterior_m": 0.06687517939065273
+        },
+        {
+          "frame": 320,
+          "body_limit_depths_m": [
+            0.00040647624812974675,
+            0.0003952513923204882
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.0671887080399764
+        },
+        {
+          "frame": 321,
+          "body_limit_depths_m": [
+            0.00040675486600897807,
+            0.00039550064085948464
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06750223669197461
+        },
+        {
+          "frame": 322,
+          "body_limit_depths_m": [
+            0.0004070137137091062,
+            0.00039573571719789133
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": 0.06781578511415194
+        },
+        {
+          "frame": 323,
+          "body_limit_depths_m": [
+            0.00040726005698342644,
+            0.0003959564161813981
+          ],
+          "independent_source_seat_error_m": 5.551115123125783e-17,
+          "finite_donor_lower_exterior_m": 0.06812934604075506
+        },
+        {
+          "frame": 324,
+          "body_limit_depths_m": [
+            0.0004075063981543801,
+            0.0003961771151647454
+          ],
+          "independent_source_seat_error_m": 4.577566798522237e-16,
+          "finite_donor_lower_exterior_m": 0.06844290696946155
+        },
+        {
+          "frame": 325,
+          "body_limit_depths_m": [
+            0.0004077527372216862,
+            0.0003963978141480183
+          ],
+          "independent_source_seat_error_m": 2.7755575615628914e-17,
+          "finite_donor_lower_exterior_m": 0.06866380774283672
+        },
+        {
+          "frame": 326,
+          "body_limit_depths_m": [
+            0.00040799907418542504,
+            0.00039661851313114744
+          ],
+          "independent_source_seat_error_m": 4.449557262054371e-16,
+          "finite_donor_lower_exterior_m": 0.06888470851831545
+        },
+        {
+          "frame": 327,
+          "body_limit_depths_m": [
+            0.00040824540904568275,
+            0.00039683921211449775
+          ],
+          "independent_source_seat_error_m": 4.577566798522237e-16,
+          "finite_donor_lower_exterior_m": 0.06906588116892497
+        },
+        {
+          "frame": 328,
+          "body_limit_depths_m": [
+            0.00040849174180197936,
+            0.00039705991109774034
+          ],
+          "independent_source_seat_error_m": 5.23691153334427e-16,
+          "finite_donor_lower_exterior_m": 0.06918283290502233
+        },
+        {
+          "frame": 329,
+          "body_limit_depths_m": [
+            0.00040873807245448037,
+            0.0003972806100812377
+          ],
+          "independent_source_seat_error_m": 0.0,
+          "finite_donor_lower_exterior_m": null
+        }
+      ],
+      "source_candidate_fall": {
+        "drop": 329,
+        "land": 361,
+        "actual_release_m": [
+          0.26614734412147384,
+          0.22277234374680357,
+          2.873721947438687
+        ],
+        "actual_ground_final_m": [
+          0.3131674133374553,
+          -0.23000995928944223,
+          0.006041182982059413
+        ],
+        "minimum_ground_clearance_lower_m": 0.00014999999999999996,
+        "minimum_ground_clearance_upper_m": 0.0001474736714960562
+      }
+    }
+  ]
+}
