@@ -1,0 +1,278 @@
+{
+  "actual_clock_and_organic_seat_dates": [
+    {
+      "actual_native_detached_wings_released_count": 0,
+      "actual_native_final_wing_terrain_landed_rows": [],
+      "actual_native_new_leaf_bounds_m": null,
+      "actual_native_new_leaf_faces": 0,
+      "actual_native_new_leaf_instances": 0,
+      "actual_native_organ_instances": [
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 real opposed spring buds",
+          "prototype": "V12 opposed living winter bud"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 real following-year dormant buds",
+          "prototype": "V12 opposed living winter bud"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 real flower stations 0",
+          "prototype": "V12 small actual flower cluster 0"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 same fertile support stems 0",
+          "prototype": "V12 same fertile peduncle 0"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 real flower stations 1",
+          "prototype": "V12 small actual flower cluster 1"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 same fertile support stems 1",
+          "prototype": "V12 same fertile peduncle 1"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 real flower stations 2",
+          "prototype": "V12 small actual flower cluster 2"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 same fertile support stems 2",
+          "prototype": "V12 same fertile peduncle 2"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 real paired attached wing members",
+          "prototype": "V12 single actual samara member"
+        }
+      ],
+      "frame": 721
+    },
+    {
+      "actual_native_detached_wings_released_count": 0,
+      "actual_native_final_wing_terrain_landed_rows": [],
+      "actual_native_new_leaf_bounds_m": [
+        [
+          -2.0732779502868652,
+          -2.3092377185821533,
+          0.12352956831455231
+        ],
+        [
+          2.0336244106292725,
+          2.1806185245513916,
+          3.3471035957336426
+        ]
+      ],
+      "actual_native_new_leaf_faces": 1202590,
+      "actual_native_new_leaf_instances": 1205,
+      "actual_native_organ_instances": [
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 1.2003558458317798e-07,
+          "actual_native_active_instance_count": 266,
+          "actual_realized_mesh_faces": 114912,
+          "actual_realized_mesh_vertices": 127680,
+          "object": "V12 real opposed spring buds",
+          "prototype": "V12 opposed living winter bud"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 real following-year dormant buds",
+          "prototype": "V12 opposed living winter bud"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 1.271567020566522e-07,
+          "actual_native_active_instance_count": 14,
+          "actual_realized_mesh_faces": 107576,
+          "actual_realized_mesh_vertices": 109046,
+          "object": "V12 real flower stations 0",
+          "prototype": "V12 small actual flower cluster 0"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 same fertile support stems 0",
+          "prototype": "V12 same fertile peduncle 0"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 1.2827818673954994e-07,
+          "actual_native_active_instance_count": 13,
+          "actual_realized_mesh_faces": 124709,
+          "actual_realized_mesh_vertices": 126347,
+          "object": "V12 real flower stations 1",
+          "prototype": "V12 small actual flower cluster 1"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 same fertile support stems 1",
+          "prototype": "V12 same fertile peduncle 1"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 1.2245018110590422e-07,
+          "actual_native_active_instance_count": 13,
+          "actual_realized_mesh_faces": 141531,
+          "actual_realized_mesh_vertices": 143351,
+          "object": "V12 real flower stations 2",
+          "prototype": "V12 small actual flower cluster 2"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 same fertile support stems 2",
+          "prototype": "V12 same fertile peduncle 2"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 real paired attached wing members",
+          "prototype": "V12 single actual samara member"
+        }
+      ],
+      "frame": 750
+    },
+    {
+      "actual_native_detached_wings_released_count": 0,
+      "actual_native_final_wing_terrain_landed_rows": [],
+      "actual_native_new_leaf_bounds_m": [
+        [
+          -2.230285406112671,
+          -2.414616107940674,
+          0.12470503151416779
+        ],
+        [
+          2.2163782119750977,
+          2.3514015674591064,
+          3.373185396194458
+        ]
+      ],
+      "actual_native_new_leaf_faces": 2990008,
+      "actual_native_new_leaf_instances": 2996,
+      "actual_native_organ_instances": [
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 real opposed spring buds",
+          "prototype": "V12 opposed living winter bud"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 0.0,
+          "actual_native_active_instance_count": 0,
+          "actual_realized_mesh_faces": 0,
+          "actual_realized_mesh_vertices": 0,
+          "object": "V12 real following-year dormant buds",
+          "prototype": "V12 opposed living winter bud"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 1.245975291830348e-07,
+          "actual_native_active_instance_count": 14,
+          "actual_realized_mesh_faces": 107576,
+          "actual_realized_mesh_vertices": 109046,
+          "object": "V12 real flower stations 0",
+          "prototype": "V12 small actual flower cluster 0"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 1.187219194065392e-07,
+          "actual_native_active_instance_count": 8,
+          "actual_realized_mesh_faces": 768,
+          "actual_realized_mesh_vertices": 1096,
+          "object": "V12 same fertile support stems 0",
+          "prototype": "V12 same fertile peduncle 0"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 1.2048841080414263e-07,
+          "actual_native_active_instance_count": 13,
+          "actual_realized_mesh_faces": 124709,
+          "actual_realized_mesh_vertices": 126347,
+          "object": "V12 real flower stations 1",
+          "prototype": "V12 small actual flower cluster 1"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 5.949278025774163e-08,
+          "actual_native_active_instance_count": 7,
+          "actual_realized_mesh_faces": 826,
+          "actual_realized_mesh_vertices": 1183,
+          "object": "V12 same fertile support stems 1",
+          "prototype": "V12 same fertile peduncle 1"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 1.2458646025947928e-07,
+          "actual_native_active_instance_count": 13,
+          "actual_realized_mesh_faces": 141531,
+          "actual_realized_mesh_vertices": 143351,
+          "object": "V12 real flower stations 2",
+          "prototype": "V12 small actual flower cluster 2"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 1.1918242215358532e-07,
+          "actual_native_active_instance_count": 7,
+          "actual_realized_mesh_faces": 924,
+          "actual_realized_mesh_vertices": 1323,
+          "object": "V12 same fertile support stems 2",
+          "prototype": "V12 same fertile peduncle 2"
+        },
+        {
+          "actual_max_evaluated_native_surface_seat_geometry_error_m": 2.273731407598234e-07,
+          "actual_native_active_instance_count": 98,
+          "actual_realized_mesh_faces": 17346,
+          "actual_realized_mesh_vertices": 17934,
+          "object": "V12 real paired attached wing members",
+          "prototype": "V12 single actual samara member"
+        }
+      ],
+      "frame": 770
+    }
+  ],
+  "actual_original_and_new_source_full_static_ledger_valid": true,
+  "exact_author_sha256": "0012c9254b8eb28d90d691f54753a93748a61c471b39fc0a274db63cc9c548b6",
+  "independent_reopen": true,
+  "native_sha256": "f619f322f3820785b36a4d72781c186896182923ac07bdd8bf73a0c2bbadd693",
+  "scope": "verify-year",
+  "source_V11_sha256": "e80fac8c82ca68e5a26c05452dd0ce3ab4ff1e6881b419b1c66c23a8264deb54"
+}

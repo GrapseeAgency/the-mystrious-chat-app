@@ -1,0 +1,4983 @@
+{
+  "species": "camellia-japonica",
+  "scope": "Actual stored native source geometry, age-resolved living seedling root collars and exact original upper source/donor data. Source trial only; no native or final art.",
+  "actual_original_native_source_sha256": "39c27e4a53e2aa0879774c47078cc479b0ef89c277501bd84560a12cb663bccb",
+  "actual_prior_native_stock_sha256": "d9604607b4fe861531dc47be9b57b23d380c455b67f85f471f49c0820d606f23",
+  "exact_prior_mature_contact_crest_proof_sha256": "f16a753c0a75e0689eda2dc1c5789c33a26ef779ea8c4b8efed0b90e73a2607e",
+  "exact_prior_original_root_seam_source_candidate_sha256": "1fb30e3049a268457c2d10ea81ed9feee7bf9ca0b942cb46f941df7a906dd073",
+  "actual_original_true_support_stencil_count": 2474,
+  "actual_original_real_supported_node_count": 67,
+  "actual_candidate_same_source_manifold": {
+    "vertices": 32184,
+    "faces": 32569,
+    "manifold_edges": 64751,
+    "boundary_edges": 0,
+    "orientation_failures": 0,
+    "connected_components": 1,
+    "euler_characteristic": 2
+  },
+  "source_exact_previous_v25152_corrected_static_root_pair_proof_sha256": "80930d8bb9dd50c7a275d13d7c99a8407544a19a936862358086522b07f90402",
+  "source_hybrid_root_ids_from_v25152": [
+    4,
+    6
+  ],
+  "source_hybrid_kept_v2512_root_ids": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "source_exact_new_actual_hybrid_per_root_face_patches": {
+    "1": {
+      "original_face_indices": [
+        29614,
+        29615,
+        29616,
+        29617,
+        29618,
+        29619,
+        29620,
+        29621,
+        29622,
+        29623,
+        29624,
+        29625,
+        29626,
+        29627,
+        29628,
+        29629,
+        29630,
+        29631,
+        29632,
+        29633,
+        29634,
+        29635
+      ],
+      "new_actual_faces": [
+        [
+          48,
+          49,
+          3681
+        ],
+        [
+          49,
+          50,
+          3681
+        ],
+        [
+          50,
+          96,
+          3681
+        ],
+        [
+          96,
+          3682,
+          3681
+        ],
+        [
+          96,
+          3683,
+          3682
+        ],
+        [
+          96,
+          126,
+          3683
+        ],
+        [
+          126,
+          156,
+          3683
+        ],
+        [
+          156,
+          188,
+          3683
+        ],
+        [
+          188,
+          187,
+          3683
+        ],
+        [
+          187,
+          186,
+          3683
+        ],
+        [
+          186,
+          218,
+          3683
+        ],
+        [
+          218,
+          217,
+          3683
+        ],
+        [
+          217,
+          185,
+          3683
+        ],
+        [
+          185,
+          155,
+          3683
+        ],
+        [
+          155,
+          125,
+          3683
+        ],
+        [
+          125,
+          94,
+          3683
+        ],
+        [
+          94,
+          95,
+          3683
+        ],
+        [
+          95,
+          48,
+          3683
+        ],
+        [
+          48,
+          3668,
+          3683
+        ],
+        [
+          48,
+          3669,
+          3668
+        ],
+        [
+          48,
+          3670,
+          3669
+        ],
+        [
+          48,
+          3671,
+          3670
+        ],
+        [
+          48,
+          3672,
+          3671
+        ],
+        [
+          48,
+          3673,
+          3672
+        ],
+        [
+          48,
+          3674,
+          3673
+        ],
+        [
+          48,
+          3675,
+          3674
+        ],
+        [
+          48,
+          3676,
+          3675
+        ],
+        [
+          48,
+          3677,
+          3676
+        ],
+        [
+          48,
+          3678,
+          3677
+        ],
+        [
+          48,
+          3679,
+          3678
+        ],
+        [
+          48,
+          3680,
+          3679
+        ],
+        [
+          48,
+          3681,
+          3680
+        ]
+      ],
+      "source_actual_multi_age_geometric_cost": 952.896387381923,
+      "source_cycle_shift": 13,
+      "actual_original_perimeter_count": 32
+    },
+    "2": {
+      "original_face_indices": [
+        29636,
+        29637,
+        29638,
+        29639,
+        29640,
+        29641,
+        29642,
+        29643,
+        29644,
+        29645,
+        29646,
+        29647,
+        29648,
+        29649,
+        29650,
+        29651,
+        29652,
+        29653,
+        29654,
+        29655,
+        29656,
+        29657,
+        29658,
+        29659,
+        29660,
+        29661,
+        29662,
+        29663,
+        29664,
+        29665,
+        29666
+      ],
+      "new_actual_faces": [
+        [
+          52,
+          53,
+          3963
+        ],
+        [
+          53,
+          3964,
+          3963
+        ],
+        [
+          53,
+          54,
+          3965,
+          3964
+        ],
+        [
+          54,
+          3966,
+          3965
+        ],
+        [
+          54,
+          3967,
+          3966
+        ],
+        [
+          54,
+          3968,
+          3967
+        ],
+        [
+          54,
+          55,
+          3968
+        ],
+        [
+          55,
+          56,
+          3968
+        ],
+        [
+          56,
+          99,
+          3968
+        ],
+        [
+          99,
+          129,
+          3969,
+          3968
+        ],
+        [
+          129,
+          3970,
+          3969
+        ],
+        [
+          129,
+          159,
+          3970
+        ],
+        [
+          159,
+          191,
+          3970
+        ],
+        [
+          191,
+          224,
+          3970
+        ],
+        [
+          224,
+          263,
+          3970
+        ],
+        [
+          263,
+          262,
+          3970
+        ],
+        [
+          262,
+          261,
+          3970
+        ],
+        [
+          261,
+          260,
+          3970
+        ],
+        [
+          260,
+          259,
+          3970
+        ],
+        [
+          259,
+          223,
+          3970
+        ],
+        [
+          223,
+          190,
+          3970
+        ],
+        [
+          190,
+          158,
+          3970
+        ],
+        [
+          158,
+          128,
+          3970
+        ],
+        [
+          128,
+          3971,
+          3970
+        ],
+        [
+          128,
+          3956,
+          3971
+        ],
+        [
+          128,
+          3957,
+          3956
+        ],
+        [
+          128,
+          3958,
+          3957
+        ],
+        [
+          128,
+          98,
+          3958
+        ],
+        [
+          98,
+          3959,
+          3958
+        ],
+        [
+          98,
+          3960,
+          3959
+        ],
+        [
+          98,
+          3961,
+          3960
+        ],
+        [
+          98,
+          3962,
+          3961
+        ],
+        [
+          98,
+          52,
+          3962
+        ],
+        [
+          52,
+          3963,
+          3962
+        ]
+      ],
+      "source_actual_multi_age_geometric_cost": 1255.2482358800432,
+      "source_cycle_shift": 7,
+      "actual_original_perimeter_count": 36
+    },
+    "3": {
+      "original_face_indices": [
+        29667,
+        29668,
+        29669,
+        29670,
+        29671,
+        29672,
+        29673,
+        29674,
+        29675,
+        29676,
+        29677,
+        29678,
+        29679,
+        29680,
+        29681,
+        29682,
+        29683,
+        29684,
+        29685,
+        29686,
+        29687,
+        29688,
+        29689,
+        29690,
+        29691,
+        29692,
+        29693,
+        29694,
+        29695,
+        29696,
+        29697,
+        29698,
+        29699,
+        29700,
+        29701,
+        29702,
+        29703
+      ],
+      "new_actual_faces": [
+        [
+          63,
+          64,
+          4248
+        ],
+        [
+          64,
+          4249,
+          4248
+        ],
+        [
+          64,
+          4250,
+          4249
+        ],
+        [
+          64,
+          65,
+          4250
+        ],
+        [
+          65,
+          4251,
+          4250
+        ],
+        [
+          65,
+          4252,
+          4251
+        ],
+        [
+          65,
+          66,
+          4252
+        ],
+        [
+          66,
+          4253,
+          4252
+        ],
+        [
+          66,
+          4254,
+          4253
+        ],
+        [
+          66,
+          4255,
+          4254
+        ],
+        [
+          66,
+          4256,
+          4255
+        ],
+        [
+          66,
+          67,
+          4256
+        ],
+        [
+          67,
+          4257,
+          4256
+        ],
+        [
+          67,
+          107,
+          4257
+        ],
+        [
+          107,
+          4258,
+          4257
+        ],
+        [
+          107,
+          4259,
+          4258
+        ],
+        [
+          107,
+          137,
+          4259
+        ],
+        [
+          137,
+          4244,
+          4259
+        ],
+        [
+          137,
+          4245,
+          4244
+        ],
+        [
+          137,
+          167,
+          4245
+        ],
+        [
+          167,
+          199,
+          4245
+        ],
+        [
+          199,
+          232,
+          4245
+        ],
+        [
+          232,
+          271,
+          4245
+        ],
+        [
+          271,
+          310,
+          4245
+        ],
+        [
+          310,
+          352,
+          4245
+        ],
+        [
+          352,
+          351,
+          4245
+        ],
+        [
+          351,
+          350,
+          4245
+        ],
+        [
+          350,
+          349,
+          4245
+        ],
+        [
+          349,
+          348,
+          4245
+        ],
+        [
+          348,
+          309,
+          4245
+        ],
+        [
+          309,
+          270,
+          4245
+        ],
+        [
+          270,
+          231,
+          4245
+        ],
+        [
+          231,
+          198,
+          4245
+        ],
+        [
+          198,
+          166,
+          4245
+        ],
+        [
+          166,
+          136,
+          4245
+        ],
+        [
+          136,
+          4246,
+          4245
+        ],
+        [
+          136,
+          4247,
+          4246
+        ],
+        [
+          136,
+          106,
+          4247
+        ],
+        [
+          106,
+          4248,
+          4247
+        ],
+        [
+          106,
+          63,
+          4248
+        ]
+      ],
+      "source_actual_multi_age_geometric_cost": 1829.0172648692978,
+      "source_cycle_shift": 4,
+      "actual_original_perimeter_count": 40
+    },
+    "4": {
+      "original_face_indices": [
+        29704,
+        29705,
+        29706,
+        29707,
+        29708,
+        29709,
+        29710,
+        29711,
+        29712,
+        29713,
+        29714,
+        29715,
+        29716,
+        29717,
+        29718,
+        29719,
+        29720,
+        29721,
+        29722,
+        29723,
+        29724,
+        29725,
+        29726,
+        29727,
+        29728,
+        29729,
+        29730,
+        29731,
+        29732,
+        29733,
+        29734,
+        29735,
+        29736,
+        29737,
+        29738,
+        29739,
+        29740,
+        29741,
+        29742,
+        29743,
+        29744,
+        29745,
+        29746
+      ],
+      "new_actual_faces": [
+        [
+          70,
+          71,
+          4547
+        ],
+        [
+          71,
+          72,
+          4547
+        ],
+        [
+          72,
+          73,
+          4547
+        ],
+        [
+          73,
+          74,
+          4547
+        ],
+        [
+          74,
+          111,
+          4547
+        ],
+        [
+          111,
+          141,
+          4547
+        ],
+        [
+          141,
+          171,
+          4547
+        ],
+        [
+          171,
+          203,
+          4547
+        ],
+        [
+          203,
+          236,
+          4532,
+          4547
+        ],
+        [
+          236,
+          4533,
+          4532
+        ],
+        [
+          236,
+          275,
+          4533
+        ],
+        [
+          275,
+          314,
+          4533
+        ],
+        [
+          314,
+          356,
+          4533
+        ],
+        [
+          356,
+          398,
+          4533
+        ],
+        [
+          398,
+          443,
+          4533
+        ],
+        [
+          443,
+          491,
+          4533
+        ],
+        [
+          491,
+          490,
+          4533
+        ],
+        [
+          490,
+          489,
+          4533
+        ],
+        [
+          489,
+          488,
+          4533
+        ],
+        [
+          488,
+          487,
+          4533
+        ],
+        [
+          487,
+          442,
+          4533
+        ],
+        [
+          442,
+          397,
+          4533
+        ],
+        [
+          397,
+          355,
+          4533
+        ],
+        [
+          355,
+          313,
+          4533
+        ],
+        [
+          313,
+          274,
+          4533
+        ],
+        [
+          274,
+          235,
+          4533
+        ],
+        [
+          235,
+          202,
+          4533
+        ],
+        [
+          202,
+          4534,
+          4533
+        ],
+        [
+          202,
+          4535,
+          4534
+        ],
+        [
+          202,
+          4536,
+          4535
+        ],
+        [
+          202,
+          4537,
+          4536
+        ],
+        [
+          202,
+          4538,
+          4537
+        ],
+        [
+          202,
+          4539,
+          4538
+        ],
+        [
+          202,
+          4540,
+          4539
+        ],
+        [
+          202,
+          4541,
+          4540
+        ],
+        [
+          202,
+          4542,
+          4541
+        ],
+        [
+          202,
+          4543,
+          4542
+        ],
+        [
+          202,
+          4544,
+          4543
+        ],
+        [
+          202,
+          4545,
+          4544
+        ],
+        [
+          202,
+          4546,
+          4545
+        ],
+        [
+          202,
+          4547,
+          4546
+        ],
+        [
+          202,
+          170,
+          4547
+        ],
+        [
+          170,
+          140,
+          4547
+        ],
+        [
+          140,
+          110,
+          4547
+        ],
+        [
+          110,
+          70,
+          4547
+        ]
+      ],
+      "source_actual_multi_age_geometric_cost": 3468.117699273771,
+      "source_cycle_shift": 15,
+      "actual_original_perimeter_count": 46
+    },
+    "5": {
+      "original_face_indices": [
+        29747,
+        29748,
+        29749,
+        29750,
+        29751,
+        29752,
+        29753,
+        29754,
+        29755,
+        29756,
+        29757,
+        29758,
+        29759,
+        29760,
+        29761,
+        29762,
+        29763,
+        29764,
+        29765,
+        29766,
+        29767,
+        29768,
+        29769,
+        29770,
+        29771,
+        29772,
+        29773,
+        29774,
+        29775,
+        29776
+      ],
+      "new_actual_faces": [
+        [
+          79,
+          4824,
+          4823
+        ],
+        [
+          79,
+          80,
+          4824
+        ],
+        [
+          80,
+          4825,
+          4824
+        ],
+        [
+          80,
+          4826,
+          4825
+        ],
+        [
+          80,
+          4827,
+          4826
+        ],
+        [
+          80,
+          4828,
+          4827
+        ],
+        [
+          80,
+          4829,
+          4828
+        ],
+        [
+          80,
+          4830,
+          4829
+        ],
+        [
+          80,
+          81,
+          4830
+        ],
+        [
+          81,
+          82,
+          4830
+        ],
+        [
+          82,
+          83,
+          4830
+        ],
+        [
+          83,
+          4831,
+          4830
+        ],
+        [
+          83,
+          4832,
+          4831
+        ],
+        [
+          83,
+          4833,
+          4832
+        ],
+        [
+          83,
+          117,
+          4834,
+          4833
+        ],
+        [
+          117,
+          147,
+          4834
+        ],
+        [
+          147,
+          177,
+          4834
+        ],
+        [
+          177,
+          209,
+          4834
+        ],
+        [
+          209,
+          245,
+          4834
+        ],
+        [
+          245,
+          244,
+          4834
+        ],
+        [
+          244,
+          243,
+          4834
+        ],
+        [
+          243,
+          242,
+          4834
+        ],
+        [
+          242,
+          241,
+          4834
+        ],
+        [
+          241,
+          208,
+          4834
+        ],
+        [
+          208,
+          176,
+          4834
+        ],
+        [
+          176,
+          146,
+          4834
+        ],
+        [
+          146,
+          116,
+          4834
+        ],
+        [
+          116,
+          79,
+          4834
+        ],
+        [
+          79,
+          4835,
+          4834
+        ],
+        [
+          79,
+          4820,
+          4835
+        ],
+        [
+          79,
+          4821,
+          4820
+        ],
+        [
+          79,
+          4822,
+          4821
+        ],
+        [
+          79,
+          4823,
+          4822
+        ]
+      ],
+      "source_actual_multi_age_geometric_cost": 1814.518554679277,
+      "source_cycle_shift": 3,
+      "actual_original_perimeter_count": 34
+    },
+    "6": {
+      "original_face_indices": [
+        29777,
+        29778,
+        29779,
+        29780,
+        29781,
+        29782,
+        29783,
+        29784,
+        29785,
+        29786,
+        29787,
+        29788,
+        29789,
+        29790,
+        29791,
+        29792,
+        29793,
+        29794,
+        29795,
+        29796,
+        29797,
+        29798,
+        29799,
+        29800,
+        29801,
+        29802,
+        29803,
+        29804,
+        29805,
+        29806,
+        29807,
+        29808,
+        29809,
+        29810,
+        29811,
+        29812,
+        29813,
+        29814,
+        29815,
+        29816
+      ],
+      "new_actual_faces": [
+        [
+          86,
+          87,
+          5122
+        ],
+        [
+          87,
+          88,
+          5122
+        ],
+        [
+          88,
+          89,
+          5122
+        ],
+        [
+          89,
+          90,
+          5122
+        ],
+        [
+          90,
+          121,
+          5122
+        ],
+        [
+          121,
+          151,
+          5123,
+          5122
+        ],
+        [
+          151,
+          181,
+          5123
+        ],
+        [
+          181,
+          213,
+          5123
+        ],
+        [
+          213,
+          249,
+          5123
+        ],
+        [
+          249,
+          288,
+          5123
+        ],
+        [
+          288,
+          327,
+          5123
+        ],
+        [
+          327,
+          369,
+          5123
+        ],
+        [
+          369,
+          414,
+          5123
+        ],
+        [
+          414,
+          413,
+          5123
+        ],
+        [
+          413,
+          412,
+          5123
+        ],
+        [
+          412,
+          411,
+          5123
+        ],
+        [
+          411,
+          410,
+          5123
+        ],
+        [
+          410,
+          368,
+          5123
+        ],
+        [
+          368,
+          326,
+          5123
+        ],
+        [
+          326,
+          287,
+          5123
+        ],
+        [
+          287,
+          248,
+          5123
+        ],
+        [
+          248,
+          212,
+          5123
+        ],
+        [
+          212,
+          5108,
+          5123
+        ],
+        [
+          212,
+          5109,
+          5108
+        ],
+        [
+          212,
+          5110,
+          5109
+        ],
+        [
+          212,
+          5111,
+          5110
+        ],
+        [
+          212,
+          5112,
+          5111
+        ],
+        [
+          212,
+          5113,
+          5112
+        ],
+        [
+          212,
+          5114,
+          5113
+        ],
+        [
+          212,
+          5115,
+          5114
+        ],
+        [
+          212,
+          5116,
+          5115
+        ],
+        [
+          212,
+          5117,
+          5116
+        ],
+        [
+          212,
+          5118,
+          5117
+        ],
+        [
+          212,
+          5119,
+          5118
+        ],
+        [
+          212,
+          5120,
+          5119
+        ],
+        [
+          212,
+          5121,
+          5120
+        ],
+        [
+          212,
+          5122,
+          5121
+        ],
+        [
+          212,
+          180,
+          5122
+        ],
+        [
+          180,
+          150,
+          5122
+        ],
+        [
+          150,
+          120,
+          5122
+        ],
+        [
+          120,
+          86,
+          5122
+        ]
+      ],
+      "source_actual_multi_age_geometric_cost": 3374.2832789288095,
+      "source_cycle_shift": 14,
+      "actual_original_perimeter_count": 42
+    }
+  },
+  "actual_source_total_severe_visible_root_fold_count_before": 193,
+  "actual_source_total_severe_visible_root_fold_count_candidate": 137,
+  "actual_candidate_grade_regressions": 0,
+  "actual_candidate_per_frame_severe_count_regression_count": 2,
+  "actual_candidate_same_grade_per_frame_physical_severe_area_regression_count": 0,
+  "actual_source_candidate_selected": false,
+  "source_frames": [
+    {
+      "frame": 1,
+      "source_original_actual_native_limit": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 5762,
+            "median_deg": 2.505393576326842,
+            "p90_deg": 5.6571120504559635,
+            "max_deg": 155.74551233008398,
+            "over_75deg": 34,
+            "over_100deg": 29
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 565,
+            "median_deg": 5.951108698287286,
+            "p90_deg": 102.40576211628769,
+            "max_deg": 179.22836202201867,
+            "over_75deg": 94,
+            "over_100deg": 62
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "2": {
+            "samples": 73,
+            "median_deg": 0.6240627348295206,
+            "p90_deg": 32.70196194208294,
+            "max_deg": 69.36857209891943,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "3": {
+            "samples": 99,
+            "median_deg": 1.7312517641345606,
+            "p90_deg": 101.43730061876309,
+            "max_deg": 148.37847512755704,
+            "over_75deg": 17,
+            "over_100deg": 12
+          },
+          "4": {
+            "samples": 154,
+            "median_deg": 17.12214438065022,
+            "p90_deg": 141.65428370757488,
+            "max_deg": 179.22836202201867,
+            "over_75deg": 35,
+            "over_100deg": 23
+          },
+          "5": {
+            "samples": 76,
+            "median_deg": 7.203905278940896,
+            "p90_deg": 84.30851943069362,
+            "max_deg": 128.20389638837162,
+            "over_75deg": 9,
+            "over_100deg": 5
+          },
+          "6": {
+            "samples": 127,
+            "median_deg": 8.106533634552479,
+            "p90_deg": 109.47739918417241,
+            "max_deg": 163.77065042341079,
+            "over_75deg": 27,
+            "over_100deg": 19
+          },
+          "1": {
+            "samples": 36,
+            "median_deg": 5.160968169494708,
+            "p90_deg": 96.08791672354857,
+            "max_deg": 156.19899026289988,
+            "over_75deg": 6,
+            "over_100deg": 3
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.016956812827274056,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.009367926507129958,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.012090076120664707,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.007995301692832212,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.014126105755618063,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.011503001374359417,
+            "actual_visible_finite_midpoint_count": 0
+          }
+        ]
+      },
+      "source_new_native_actual_limit_geometry_candidate": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 5672,
+            "median_deg": 2.6338818984079526,
+            "p90_deg": 12.888246785205896,
+            "max_deg": 179.4467652273626,
+            "over_75deg": 147,
+            "over_100deg": 70
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 838,
+            "median_deg": 11.618139754230112,
+            "p90_deg": 78.16068347009677,
+            "max_deg": 178.85828110438283,
+            "over_75deg": 88,
+            "over_100deg": 55
+          },
+          "actual_root_rib_tissue": {
+            "samples": 863,
+            "median_deg": 7.088192425965239,
+            "p90_deg": 27.323227465371513,
+            "max_deg": 133.9235917233689,
+            "over_75deg": 9,
+            "over_100deg": 5
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "1": {
+            "samples": 44,
+            "median_deg": 7.783521117676233,
+            "p90_deg": 132.2279607173112,
+            "max_deg": 145.95642829997536,
+            "over_75deg": 7,
+            "over_100deg": 6
+          },
+          "2": {
+            "samples": 103,
+            "median_deg": 7.59482462796064,
+            "p90_deg": 22.468422569333992,
+            "max_deg": 98.45469239228622,
+            "over_75deg": 1,
+            "over_100deg": 0
+          },
+          "3": {
+            "samples": 141,
+            "median_deg": 16.13477988555004,
+            "p90_deg": 79.02386758483424,
+            "max_deg": 172.60683933802545,
+            "over_75deg": 17,
+            "over_100deg": 8
+          },
+          "4": {
+            "samples": 254,
+            "median_deg": 11.682426863918908,
+            "p90_deg": 99.64034865198629,
+            "max_deg": 178.85828110438283,
+            "over_75deg": 35,
+            "over_100deg": 24
+          },
+          "5": {
+            "samples": 69,
+            "median_deg": 7.902322559263609,
+            "p90_deg": 79.69505044778863,
+            "max_deg": 169.92018196754825,
+            "over_75deg": 10,
+            "over_100deg": 4
+          },
+          "6": {
+            "samples": 227,
+            "median_deg": 12.113091999410786,
+            "p90_deg": 63.281931182293384,
+            "max_deg": 171.90422294173803,
+            "over_75deg": 18,
+            "over_100deg": 13
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0009144781079070611,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 74,
+            "actual_visible_outer_radius_m": 0.009670153717598017,
+            "actual_peak_surface_clearance_m": 0.0015483108507350603,
+            "actual_visible_finite_midpoint_count": 272
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 104,
+            "actual_visible_outer_radius_m": 0.010866139442012394,
+            "actual_peak_surface_clearance_m": 0.0022152405182406234,
+            "actual_visible_finite_midpoint_count": 418
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 170,
+            "actual_visible_outer_radius_m": 0.010423382627344595,
+            "actual_peak_surface_clearance_m": 0.0034267824924136825,
+            "actual_visible_finite_midpoint_count": 752
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 2,
+            "actual_visible_outer_radius_m": 0.002778875612192293,
+            "actual_peak_surface_clearance_m": 0.00011676026489355375,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 141,
+            "actual_visible_outer_radius_m": 0.01189142112590803,
+            "actual_peak_surface_clearance_m": 0.00282682295890941,
+            "actual_visible_finite_midpoint_count": 597
+          }
+        ]
+      },
+      "source_original_and_candidate_actual_physical_fold_area_measurements": [
+        {
+          "all_actual_visible_severe_count": 62,
+          "actual_severe_edge_length_max_m": 0.049073317349835395,
+          "actual_severe_smaller_patch_area_total_m2": 3.1876649891865574e-05,
+          "actual_edges_over_point2mm_count": 62,
+          "actual_severe_patches_over_point01mm2_count": 62
+        },
+        {
+          "all_actual_visible_severe_count": 55,
+          "actual_severe_edge_length_max_m": 0.011766188847187624,
+          "actual_severe_smaller_patch_area_total_m2": 2.2278780594684935e-05,
+          "actual_edges_over_point2mm_count": 49,
+          "actual_severe_patches_over_point01mm2_count": 27
+        }
+      ],
+      "source_actual_grade_regressions": [],
+      "source_early_actual_root_clock_geometry_report": {
+        "frame": 1,
+        "early_source_alpha": 1.0,
+        "actual_original_parent_opening_top_clearance_m": 0.07696706122159958,
+        "source_corrected_parent_opening_top_clearance_m": 0.007662329999999995,
+        "actual_same_upper_anchor_clearance_m": 0.07694137907028198,
+        "actual_same_upper_anchor_station": 0.0357142857,
+        "actual_old_protected_support_coordinate_count": 2474,
+        "actual_old_protected_support_coordinates_exact": true,
+        "actual_other_original_coordinates_exact": true,
+        "source_changed_basal_trunk_vertex_count": 357,
+        "source_max_actual_basal_trunk_displacement_m": 0.06930543565087283,
+        "source_root_course_rows": [
+          {
+            "root": 1,
+            "source_original_living_true_root_front": 0.035,
+            "source_early_living_first_ring_station": 0.0066500000000000005,
+            "source_original_parent_socket_mean_z_m": 0.010882446669711499,
+            "source_corrected_parent_socket_mean_z_m": 0.002630564203213237,
+            "source_old_first_to_second_spacing_m": 2.7108332514469457e-07,
+            "source_current_first_to_second_spacing_m": 0.000754373305143624,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.010643819313817277,
+            "source_current_actual_root_course_max_radius_m": 0.010643819313817277,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9594007694136154,
+            "source_first_root_ring_actual_grade_clearance_m": -0.0008339310085162368
+          },
+          {
+            "root": 2,
+            "source_original_living_true_root_front": 0.035,
+            "source_early_living_first_ring_station": 0.0066500000000000005,
+            "source_original_parent_socket_mean_z_m": 0.02878962014347053,
+            "source_corrected_parent_socket_mean_z_m": 0.004813419908091814,
+            "source_old_first_to_second_spacing_m": 3.3174582496314923e-07,
+            "source_current_first_to_second_spacing_m": 0.0008158576013031145,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.01262544910360898,
+            "source_current_actual_root_course_max_radius_m": 0.01262544910360898,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9519814671786968,
+            "source_first_root_ring_actual_grade_clearance_m": 0.0014109892365406556
+          },
+          {
+            "root": 3,
+            "source_original_living_true_root_front": 0.035,
+            "source_early_living_first_ring_station": 0.0066500000000000005,
+            "source_original_parent_socket_mean_z_m": 0.03789470353088594,
+            "source_corrected_parent_socket_mean_z_m": 0.0060323252346671345,
+            "source_old_first_to_second_spacing_m": 3.7157120105206013e-07,
+            "source_current_first_to_second_spacing_m": 0.0009366139685567863,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.01613543827665436,
+            "source_current_actual_root_course_max_radius_m": 0.01613543827665436,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9663306523840312,
+            "source_first_root_ring_actual_grade_clearance_m": 0.0019326538433288541
+          },
+          {
+            "root": 4,
+            "source_original_living_true_root_front": 0.035,
+            "source_early_living_first_ring_station": 0.0066500000000000005,
+            "source_original_parent_socket_mean_z_m": 0.04655924738011284,
+            "source_corrected_parent_socket_mean_z_m": 0.00719191261754057,
+            "source_old_first_to_second_spacing_m": 5.8735882730479796e-05,
+            "source_current_first_to_second_spacing_m": 0.0011893801067580925,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.023252864448234184,
+            "source_current_actual_root_course_max_radius_m": 0.023252864448234184,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9945028663401785,
+            "source_first_root_ring_actual_grade_clearance_m": 0.0029633517548802897
+          },
+          {
+            "root": 5,
+            "source_original_living_true_root_front": 0.035,
+            "source_early_living_first_ring_station": 0.0066500000000000005,
+            "source_original_parent_socket_mean_z_m": 0.019121366857386118,
+            "source_corrected_parent_socket_mean_z_m": 0.003766284212763425,
+            "source_old_first_to_second_spacing_m": 2.736008068961748e-07,
+            "source_current_first_to_second_spacing_m": 0.0007855465117997671,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.009915250664681161,
+            "source_current_actual_root_course_max_radius_m": 0.009915100270855945,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9704863222976584,
+            "source_first_root_ring_actual_grade_clearance_m": 0.00022527212972407208
+          },
+          {
+            "root": 6,
+            "source_original_living_true_root_front": 0.035,
+            "source_early_living_first_ring_station": 0.0066500000000000005,
+            "source_original_parent_socket_mean_z_m": 0.04122579722913473,
+            "source_corrected_parent_socket_mean_z_m": 0.006477715942096009,
+            "source_old_first_to_second_spacing_m": 4.4721321277121847e-07,
+            "source_current_first_to_second_spacing_m": 0.0010214393067184335,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.019875790644456378,
+            "source_current_actual_root_course_max_radius_m": 0.019875790644456378,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9793951960229542,
+            "source_first_root_ring_actual_grade_clearance_m": 0.0024637352924557175
+          }
+        ]
+      },
+      "source_original_root_crest_shape_constraints": [
+        {
+          "root": 1,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 2,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 3,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 4,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 5,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 6,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        }
+      ],
+      "source_old_native_supports_and_unchanged_root_tips_exact": true
+    },
+    {
+      "frame": 9,
+      "source_original_actual_native_limit": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 5648,
+            "median_deg": 2.3389580706140927,
+            "p90_deg": 5.622138029894834,
+            "max_deg": 166.20843682122072,
+            "over_75deg": 34,
+            "over_100deg": 25
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 396,
+            "median_deg": 0.2550802773807447,
+            "p90_deg": 106.68484949385143,
+            "max_deg": 176.27791948762538,
+            "over_75deg": 59,
+            "over_100deg": 42
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "1": {
+            "samples": 19,
+            "median_deg": 8.771593277287845,
+            "p90_deg": 109.02160387107621,
+            "max_deg": 143.69530464472,
+            "over_75deg": 4,
+            "over_100deg": 3
+          },
+          "2": {
+            "samples": 50,
+            "median_deg": 1.9175614369371063,
+            "p90_deg": 101.13160294520534,
+            "max_deg": 160.6281709852624,
+            "over_75deg": 7,
+            "over_100deg": 6
+          },
+          "3": {
+            "samples": 80,
+            "median_deg": 0.2756573497516776,
+            "p90_deg": 83.79690503626603,
+            "max_deg": 174.46591520857493,
+            "over_75deg": 10,
+            "over_100deg": 5
+          },
+          "4": {
+            "samples": 122,
+            "median_deg": 0.15792063972052892,
+            "p90_deg": 154.28028274559574,
+            "max_deg": 176.27791948762538,
+            "over_75deg": 24,
+            "over_100deg": 17
+          },
+          "5": {
+            "samples": 31,
+            "median_deg": 10.914005521115767,
+            "p90_deg": 118.92318954443958,
+            "max_deg": 131.03781755974444,
+            "over_75deg": 6,
+            "over_100deg": 5
+          },
+          "6": {
+            "samples": 94,
+            "median_deg": 0.13782881205724062,
+            "p90_deg": 66.18727582692173,
+            "max_deg": 166.21447325878023,
+            "over_75deg": 8,
+            "over_100deg": 6
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.02610585527073571,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.024081859437403114,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.022882728053977203,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.01892964324882864,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.025088920152612482,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.019018972530679534,
+            "actual_visible_finite_midpoint_count": 0
+          }
+        ]
+      },
+      "source_new_native_actual_limit_geometry_candidate": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 5567,
+            "median_deg": 2.3577224032351225,
+            "p90_deg": 8.445583696723713,
+            "max_deg": 176.5135617472711,
+            "over_75deg": 53,
+            "over_100deg": 26
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 657,
+            "median_deg": 6.643221995554539,
+            "p90_deg": 58.51748553510593,
+            "max_deg": 179.3720668096072,
+            "over_75deg": 47,
+            "over_100deg": 37
+          },
+          "actual_root_rib_tissue": {
+            "samples": 463,
+            "median_deg": 5.815605115083545,
+            "p90_deg": 23.214872963640538,
+            "max_deg": 98.69664510736423,
+            "over_75deg": 3,
+            "over_100deg": 0
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "1": {
+            "samples": 19,
+            "median_deg": 30.490698366334282,
+            "p90_deg": 99.54794253443411,
+            "max_deg": 122.17461601285106,
+            "over_75deg": 5,
+            "over_100deg": 2
+          },
+          "2": {
+            "samples": 58,
+            "median_deg": 4.581531528996443,
+            "p90_deg": 80.18683148611686,
+            "max_deg": 136.08943867466897,
+            "over_75deg": 7,
+            "over_100deg": 5
+          },
+          "3": {
+            "samples": 106,
+            "median_deg": 2.402132925950695,
+            "p90_deg": 32.98099120607258,
+            "max_deg": 169.31767237500753,
+            "over_75deg": 8,
+            "over_100deg": 8
+          },
+          "4": {
+            "samples": 230,
+            "median_deg": 8.182296513692508,
+            "p90_deg": 59.4094073419481,
+            "max_deg": 179.3720668096072,
+            "over_75deg": 12,
+            "over_100deg": 10
+          },
+          "5": {
+            "samples": 44,
+            "median_deg": 6.027434825758802,
+            "p90_deg": 57.389204325423414,
+            "max_deg": 165.50852794601352,
+            "over_75deg": 3,
+            "over_100deg": 3
+          },
+          "6": {
+            "samples": 200,
+            "median_deg": 10.041800546769196,
+            "p90_deg": 34.933521236870796,
+            "max_deg": 155.39670583530616,
+            "over_75deg": 12,
+            "over_100deg": 9
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0016778769841124326,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0006211376403782638,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 12,
+            "actual_visible_outer_radius_m": 0.006766240495690206,
+            "actual_peak_surface_clearance_m": 0.000750320211097502,
+            "actual_visible_finite_midpoint_count": 37
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 144,
+            "actual_visible_outer_radius_m": 0.010380685790042117,
+            "actual_peak_surface_clearance_m": 0.003580577820071181,
+            "actual_visible_finite_midpoint_count": 617
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0012137601065051978,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 109,
+            "actual_visible_outer_radius_m": 0.011356951817890098,
+            "actual_peak_surface_clearance_m": 0.0025127931624551007,
+            "actual_visible_finite_midpoint_count": 441
+          }
+        ]
+      },
+      "source_original_and_candidate_actual_physical_fold_area_measurements": [
+        {
+          "all_actual_visible_severe_count": 42,
+          "actual_severe_edge_length_max_m": 0.06729181067934092,
+          "actual_severe_smaller_patch_area_total_m2": 9.521212626392534e-05,
+          "actual_edges_over_point2mm_count": 42,
+          "actual_severe_patches_over_point01mm2_count": 42
+        },
+        {
+          "all_actual_visible_severe_count": 37,
+          "actual_severe_edge_length_max_m": 0.014929018357257106,
+          "actual_severe_smaller_patch_area_total_m2": 5.184433251238721e-05,
+          "actual_edges_over_point2mm_count": 34,
+          "actual_severe_patches_over_point01mm2_count": 35
+        }
+      ],
+      "source_actual_grade_regressions": [],
+      "source_early_actual_root_clock_geometry_report": {
+        "frame": 9,
+        "early_source_alpha": 1.0,
+        "actual_original_parent_opening_top_clearance_m": 0.09657836025953292,
+        "source_corrected_parent_opening_top_clearance_m": 0.008735336928556894,
+        "actual_same_upper_anchor_clearance_m": 0.09655272281169891,
+        "actual_same_upper_anchor_station": 0.0357142857,
+        "actual_old_protected_support_coordinate_count": 2474,
+        "actual_old_protected_support_coordinates_exact": true,
+        "actual_other_original_coordinates_exact": true,
+        "source_changed_basal_trunk_vertex_count": 327,
+        "source_max_actual_basal_trunk_displacement_m": 0.08784373488333581,
+        "source_root_course_rows": [
+          {
+            "root": 1,
+            "source_original_living_true_root_front": 0.07004128,
+            "source_early_living_first_ring_station": 0.013307843199999999,
+            "source_original_parent_socket_mean_z_m": 0.003770321405568211,
+            "source_corrected_parent_socket_mean_z_m": 0.0018212371011810972,
+            "source_old_first_to_second_spacing_m": 2.7270888640769617e-07,
+            "source_current_first_to_second_spacing_m": 0.0013804877839615772,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.02123645402016815,
+            "source_current_actual_root_course_max_radius_m": 0.021236045806771527,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9891414198482829,
+            "source_first_root_ring_actual_grade_clearance_m": -0.001553157101123223
+          },
+          {
+            "root": 2,
+            "source_original_living_true_root_front": 0.07004128,
+            "source_early_living_first_ring_station": 0.013307843199999999,
+            "source_original_parent_socket_mean_z_m": 0.009932257593754911,
+            "source_corrected_parent_socket_mean_z_m": 0.002792964617483039,
+            "source_old_first_to_second_spacing_m": 3.3765583277145584e-07,
+            "source_current_first_to_second_spacing_m": 0.0015573640381798988,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.025012631299490693,
+            "source_current_actual_root_course_max_radius_m": 0.02501255424471508,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9899382362998463,
+            "source_first_root_ring_actual_grade_clearance_m": -0.0005068013326060012
+          },
+          {
+            "root": 3,
+            "source_original_living_true_root_front": 0.07004128,
+            "source_early_living_first_ring_station": 0.013307843199999999,
+            "source_original_parent_socket_mean_z_m": 0.016474933835714484,
+            "source_corrected_parent_socket_mean_z_m": 0.0037337932380947583,
+            "source_old_first_to_second_spacing_m": 3.7113053053705375e-07,
+            "source_current_first_to_second_spacing_m": 0.0017720583047842885,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.032273831923264745,
+            "source_current_actual_root_course_max_radius_m": 0.032273831923264745,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9919661390982768,
+            "source_first_root_ring_actual_grade_clearance_m": 0.0008303363871958302
+          },
+          {
+            "root": 4,
+            "source_original_living_true_root_front": 0.07004128,
+            "source_early_living_first_ring_station": 0.013307843199999999,
+            "source_original_parent_socket_mean_z_m": 0.039480513175415885,
+            "source_corrected_parent_socket_mean_z_m": 0.0061389695305385595,
+            "source_old_first_to_second_spacing_m": 5.789121055079747e-05,
+            "source_current_first_to_second_spacing_m": 0.0023413949667552645,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.048569149403027694,
+            "source_current_actual_root_course_max_radius_m": 0.048569149403027694,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9974448244580572,
+            "source_first_root_ring_actual_grade_clearance_m": 0.003456399454077096
+          },
+          {
+            "root": 5,
+            "source_original_living_true_root_front": 0.07004128,
+            "source_early_living_first_ring_station": 0.013307843199999999,
+            "source_original_parent_socket_mean_z_m": 0.006782262626883393,
+            "source_corrected_parent_socket_mean_z_m": 0.0024722749716001783,
+            "source_old_first_to_second_spacing_m": 2.7828828837243474e-07,
+            "source_current_first_to_second_spacing_m": 0.0013653510716121252,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.019899464560300676,
+            "source_current_actual_root_course_max_radius_m": 0.01989882269593674,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9899714643893174,
+            "source_first_root_ring_actual_grade_clearance_m": -0.0009893919806239302
+          },
+          {
+            "root": 6,
+            "source_original_living_true_root_front": 0.07004128,
+            "source_early_living_first_ring_station": 0.013307843199999999,
+            "source_original_parent_socket_mean_z_m": 0.030021410557415387,
+            "source_corrected_parent_socket_mean_z_m": 0.005083058446041779,
+            "source_old_first_to_second_spacing_m": 4.472198645370939e-07,
+            "source_current_first_to_second_spacing_m": 0.00197636347854869,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.039858631989003857,
+            "source_current_actual_root_course_max_radius_m": 0.039858631989003857,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9943753726679126,
+            "source_first_root_ring_actual_grade_clearance_m": 0.0025059509819323877
+          }
+        ]
+      },
+      "source_original_root_crest_shape_constraints": [
+        {
+          "root": 1,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 2,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 3,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 4,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 5,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 6,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        }
+      ],
+      "source_old_native_supports_and_unchanged_root_tips_exact": true
+    },
+    {
+      "frame": 17,
+      "source_original_actual_native_limit": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 5165,
+            "median_deg": 2.4140831016455353,
+            "p90_deg": 5.584567119020678,
+            "max_deg": 170.26358736308362,
+            "over_75deg": 32,
+            "over_100deg": 22
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 113,
+            "median_deg": 1.1576085319451364,
+            "p90_deg": 162.32936408396787,
+            "max_deg": 173.65759645186213,
+            "over_75deg": 20,
+            "over_100deg": 20
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "3": {
+            "samples": 19,
+            "median_deg": 8.307476477450475,
+            "p90_deg": 160.36804150805253,
+            "max_deg": 162.40439610904747,
+            "over_75deg": 5,
+            "over_100deg": 5
+          },
+          "6": {
+            "samples": 32,
+            "median_deg": 2.4844897051020483,
+            "p90_deg": 169.22683096033018,
+            "max_deg": 171.4720293804787,
+            "over_75deg": 7,
+            "over_100deg": 7
+          },
+          "4": {
+            "samples": 62,
+            "median_deg": 0.16833860823528837,
+            "p90_deg": 141.32598517720226,
+            "max_deg": 173.65759645186213,
+            "over_75deg": 8,
+            "over_100deg": 8
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.03638705758815823,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.03780207104367986,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.03406561319454667,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.03265711480518303,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.03681698733039826,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.03300482071619795,
+            "actual_visible_finite_midpoint_count": 0
+          }
+        ]
+      },
+      "source_new_native_actual_limit_geometry_candidate": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 5070,
+            "median_deg": 2.749068409978887,
+            "p90_deg": 9.976411592817826,
+            "max_deg": 166.47900813905528,
+            "over_75deg": 29,
+            "over_100deg": 11
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 330,
+            "median_deg": 10.043770681657017,
+            "p90_deg": 79.78917850428398,
+            "max_deg": 179.95940125682716,
+            "over_75deg": 35,
+            "over_100deg": 27
+          },
+          "actual_root_rib_tissue": {
+            "samples": 129,
+            "median_deg": 5.072327016495763,
+            "p90_deg": 18.15915386101493,
+            "max_deg": 40.053164024122424,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 186,
+            "median_deg": 15.018557195523497,
+            "p90_deg": 71.74564428036103,
+            "max_deg": 179.95940125682716,
+            "over_75deg": 17,
+            "over_100deg": 11
+          },
+          "3": {
+            "samples": 52,
+            "median_deg": 11.055027489087859,
+            "p90_deg": 118.56477812662301,
+            "max_deg": 142.70583311913427,
+            "over_75deg": 9,
+            "over_100deg": 8
+          },
+          "6": {
+            "samples": 92,
+            "median_deg": 4.489661337294325,
+            "p90_deg": 62.90582107331593,
+            "max_deg": 160.61013918759048,
+            "over_75deg": 9,
+            "over_100deg": 8
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.002771668929876524,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0019169726377196187,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0006574070646903542,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 74,
+            "actual_visible_outer_radius_m": 0.011821583099161651,
+            "actual_peak_surface_clearance_m": 0.0029834526497383145,
+            "actual_visible_finite_midpoint_count": 305
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0020940274134391462,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 4,
+            "actual_visible_outer_radius_m": 0.006917936984456645,
+            "actual_peak_surface_clearance_m": 0.00030904526169487755,
+            "actual_visible_finite_midpoint_count": 4
+          }
+        ]
+      },
+      "source_original_and_candidate_actual_physical_fold_area_measurements": [
+        {
+          "all_actual_visible_severe_count": 20,
+          "actual_severe_edge_length_max_m": 0.09160899170112921,
+          "actual_severe_smaller_patch_area_total_m2": 0.00021651964452858318,
+          "actual_edges_over_point2mm_count": 20,
+          "actual_severe_patches_over_point01mm2_count": 20
+        },
+        {
+          "all_actual_visible_severe_count": 27,
+          "actual_severe_edge_length_max_m": 0.022248509320521772,
+          "actual_severe_smaller_patch_area_total_m2": 0.00011606585480987311,
+          "actual_edges_over_point2mm_count": 27,
+          "actual_severe_patches_over_point01mm2_count": 27
+        }
+      ],
+      "source_actual_grade_regressions": [],
+      "source_early_actual_root_clock_geometry_report": {
+        "frame": 17,
+        "early_source_alpha": 1.0,
+        "actual_original_parent_opening_top_clearance_m": 0.0996291942000389,
+        "source_corrected_parent_opening_top_clearance_m": 0.01115584093018522,
+        "actual_same_upper_anchor_clearance_m": 0.14128562616122722,
+        "actual_same_upper_anchor_station": 0.0357142857,
+        "actual_old_protected_support_coordinate_count": 2474,
+        "actual_old_protected_support_coordinates_exact": true,
+        "actual_other_original_coordinates_exact": true,
+        "source_changed_basal_trunk_vertex_count": 258,
+        "source_max_actual_basal_trunk_displacement_m": 0.08847826257347746,
+        "source_root_course_rows": [
+          {
+            "root": 1,
+            "source_original_living_true_root_front": 0.13715423999999998,
+            "source_early_living_first_ring_station": 0.026059305599999995,
+            "source_original_parent_socket_mean_z_m": 0.0006110174545028713,
+            "source_corrected_parent_socket_mean_z_m": 0.0006110174545028713,
+            "source_old_first_to_second_spacing_m": 2.76057478243853e-07,
+            "source_current_first_to_second_spacing_m": 0.0025861910740309726,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.04162286773239056,
+            "source_current_actual_root_course_max_radius_m": 0.04162200796835978,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9972464168746397,
+            "source_first_root_ring_actual_grade_clearance_m": -0.0025636857274255395
+          },
+          {
+            "root": 2,
+            "source_original_living_true_root_front": 0.13715423999999998,
+            "source_early_living_first_ring_station": 0.026059305599999995,
+            "source_original_parent_socket_mean_z_m": 0.0017846345210273285,
+            "source_corrected_parent_socket_mean_z_m": 0.0015139614791406784,
+            "source_old_first_to_second_spacing_m": 3.3820492346460595e-07,
+            "source_current_first_to_second_spacing_m": 0.0029658146985147675,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.049064257482747224,
+            "source_current_actual_root_course_max_radius_m": 0.049064257482747224,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9976292648648445,
+            "source_first_root_ring_actual_grade_clearance_m": -0.0015566835268908674
+          },
+          {
+            "root": 3,
+            "source_original_living_true_root_front": 0.13715423999999998,
+            "source_early_living_first_ring_station": 0.026059305599999995,
+            "source_original_parent_socket_mean_z_m": 0.0032301109977197484,
+            "source_corrected_parent_socket_mean_z_m": 0.002183047297616382,
+            "source_old_first_to_second_spacing_m": 3.694376729194559e-07,
+            "source_current_first_to_second_spacing_m": 0.0033952116650641157,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.06345650058076445,
+            "source_current_actual_root_course_max_radius_m": 0.06345650058076445,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9981373818427386,
+            "source_first_root_ring_actual_grade_clearance_m": -0.00036798130359458597
+          },
+          {
+            "root": 4,
+            "source_original_living_true_root_front": 0.13715423999999998,
+            "source_early_living_first_ring_station": 0.026059305599999995,
+            "source_original_parent_socket_mean_z_m": 0.023925366489371904,
+            "source_corrected_parent_socket_mean_z_m": 0.004950632178133203,
+            "source_old_first_to_second_spacing_m": 5.597488313222987e-05,
+            "source_current_first_to_second_spacing_m": 0.004514707544647228,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.09602211669265275,
+            "source_current_actual_root_course_max_radius_m": 0.09602211669265275,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9992370028719944,
+            "source_first_root_ring_actual_grade_clearance_m": 0.0031063320691313567
+          },
+          {
+            "root": 5,
+            "source_original_living_true_root_front": 0.13715423999999998,
+            "source_early_living_first_ring_station": 0.026059305599999995,
+            "source_original_parent_socket_mean_z_m": 0.0015793572917270164,
+            "source_corrected_parent_socket_mean_z_m": 0.0015793572917270164,
+            "source_old_first_to_second_spacing_m": 2.902920336120802e-07,
+            "source_current_first_to_second_spacing_m": 0.002521334130918809,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.03908961660214975,
+            "source_current_actual_root_course_max_radius_m": 0.03908846572377571,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9970701979246284,
+            "source_first_root_ring_actual_grade_clearance_m": -0.0017049621118271335
+          },
+          {
+            "root": 6,
+            "source_original_living_true_root_front": 0.13715423999999998,
+            "source_early_living_first_ring_station": 0.026059305599999995,
+            "source_original_parent_socket_mean_z_m": 0.006476476957459454,
+            "source_corrected_parent_socket_mean_z_m": 0.0027180004445783476,
+            "source_old_first_to_second_spacing_m": 4.48037187887635e-07,
+            "source_current_first_to_second_spacing_m": 0.003809730133849016,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.07806404618324381,
+            "source_current_actual_root_course_max_radius_m": 0.07806404618324381,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9988255392005796,
+            "source_first_root_ring_actual_grade_clearance_m": 0.0005898423859945837
+          }
+        ]
+      },
+      "source_original_root_crest_shape_constraints": [
+        {
+          "root": 1,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 2,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 3,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 4,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 5,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 6,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        }
+      ],
+      "source_old_native_supports_and_unchanged_root_tips_exact": true
+    },
+    {
+      "frame": 25,
+      "source_original_actual_native_limit": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 4411,
+            "median_deg": 2.4075813240211783,
+            "p90_deg": 5.437643150770453,
+            "max_deg": 167.69199253570767,
+            "over_75deg": 19,
+            "over_100deg": 13
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 42,
+            "median_deg": 0.7435557682490073,
+            "p90_deg": 173.56669630859494,
+            "max_deg": 174.5847777658695,
+            "over_75deg": 7,
+            "over_100deg": 7
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 42,
+            "median_deg": 0.7435557682490073,
+            "p90_deg": 173.56669630859494,
+            "max_deg": 174.5847777658695,
+            "over_75deg": 7,
+            "over_100deg": 7
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.04165827570262836,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.043810664954797095,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.036677172190563,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.038059779728289854,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.04242936208571933,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.037146453172471595,
+            "actual_visible_finite_midpoint_count": 0
+          }
+        ]
+      },
+      "source_new_native_actual_limit_geometry_candidate": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 4378,
+            "median_deg": 2.6448502616094207,
+            "p90_deg": 5.472702096568706,
+            "max_deg": 93.6403037025842,
+            "over_75deg": 3,
+            "over_100deg": 0
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 207,
+            "median_deg": 10.992565066227257,
+            "p90_deg": 64.52255329400079,
+            "max_deg": 165.83082208135144,
+            "over_75deg": 17,
+            "over_100deg": 9
+          },
+          "actual_root_rib_tissue": {
+            "samples": 118,
+            "median_deg": 4.695536567810102,
+            "p90_deg": 18.042107792233537,
+            "max_deg": 36.51581214363036,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 167,
+            "median_deg": 10.231831928249715,
+            "p90_deg": 54.813536094300716,
+            "max_deg": 165.83082208135144,
+            "over_75deg": 11,
+            "over_100deg": 7
+          },
+          "6": {
+            "samples": 40,
+            "median_deg": 16.13407386557097,
+            "p90_deg": 92.37260641943733,
+            "max_deg": 110.82840305956276,
+            "over_75deg": 6,
+            "over_100deg": 2
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.003256821680993591,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0030332984647139924,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0013894942695127249,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 69,
+            "actual_visible_outer_radius_m": 0.016912486505491185,
+            "actual_peak_surface_clearance_m": 0.00342420652345594,
+            "actual_visible_finite_midpoint_count": 286
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.002659505053361157,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -5.6433137892586936e-05,
+            "actual_visible_finite_midpoint_count": 0
+          }
+        ]
+      },
+      "source_original_and_candidate_actual_physical_fold_area_measurements": [
+        {
+          "all_actual_visible_severe_count": 7,
+          "actual_severe_edge_length_max_m": 0.04851148241906921,
+          "actual_severe_smaller_patch_area_total_m2": 0.00019480824862149688,
+          "actual_edges_over_point2mm_count": 7,
+          "actual_severe_patches_over_point01mm2_count": 7
+        },
+        {
+          "all_actual_visible_severe_count": 9,
+          "actual_severe_edge_length_max_m": 0.015381885574057227,
+          "actual_severe_smaller_patch_area_total_m2": 1.8433054678021464e-05,
+          "actual_edges_over_point2mm_count": 9,
+          "actual_severe_patches_over_point01mm2_count": 9
+        }
+      ],
+      "source_actual_grade_regressions": [],
+      "source_early_actual_root_clock_geometry_report": {
+        "frame": 25,
+        "early_source_alpha": 1.0,
+        "actual_original_parent_opening_top_clearance_m": 0.02849974176287651,
+        "source_corrected_parent_opening_top_clearance_m": 0.013726066828821496,
+        "actual_same_upper_anchor_clearance_m": 0.09471859848499298,
+        "actual_same_upper_anchor_station": 0.0357142857,
+        "actual_old_protected_support_coordinate_count": 2474,
+        "actual_old_protected_support_coordinates_exact": true,
+        "actual_other_original_coordinates_exact": true,
+        "source_changed_basal_trunk_vertex_count": 138,
+        "source_max_actual_basal_trunk_displacement_m": 0.014778902457524418,
+        "source_root_course_rows": [
+          {
+            "root": 1,
+            "source_original_living_true_root_front": 0.17932256,
+            "source_early_living_first_ring_station": 0.0340712864,
+            "source_original_parent_socket_mean_z_m": -1.9410049318935307e-05,
+            "source_corrected_parent_socket_mean_z_m": -1.9410049318935307e-05,
+            "source_old_first_to_second_spacing_m": 2.7563338514525385e-07,
+            "source_current_first_to_second_spacing_m": 0.0033338427718672442,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.05451126332635032,
+            "source_current_actual_root_course_max_radius_m": 0.05451065700315184,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9983872142024113,
+            "source_first_root_ring_actual_grade_clearance_m": -0.0029821950818948793
+          },
+          {
+            "root": 2,
+            "source_original_living_true_root_front": 0.17932256,
+            "source_early_living_first_ring_station": 0.0340712864,
+            "source_original_parent_socket_mean_z_m": 0.0003806109521747203,
+            "source_corrected_parent_socket_mean_z_m": 0.0003806109521747203,
+            "source_old_first_to_second_spacing_m": 3.398074505699608e-07,
+            "source_current_first_to_second_spacing_m": 0.0038324840278839167,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.06457252068582389,
+            "source_current_actual_root_course_max_radius_m": 0.06457252068582389,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.998702693690363,
+            "source_first_root_ring_actual_grade_clearance_m": -0.00244674067039296
+          },
+          {
+            "root": 3,
+            "source_original_living_true_root_front": 0.17932256,
+            "source_early_living_first_ring_station": 0.0340712864,
+            "source_original_parent_socket_mean_z_m": 0.0012498964677736997,
+            "source_corrected_parent_socket_mean_z_m": 0.0012498964677736997,
+            "source_old_first_to_second_spacing_m": 3.717147606348634e-07,
+            "source_current_first_to_second_spacing_m": 0.004412400519130222,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.08360595776311958,
+            "source_current_actual_root_course_max_radius_m": 0.08360595776311958,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.999021654518426,
+            "source_first_root_ring_actual_grade_clearance_m": -0.0009272413604746958
+          },
+          {
+            "root": 4,
+            "source_original_living_true_root_front": 0.17932256,
+            "source_early_living_first_ring_station": 0.0340712864,
+            "source_original_parent_socket_mean_z_m": 0.008000655504292808,
+            "source_corrected_parent_socket_mean_z_m": 0.004980392372852182,
+            "source_old_first_to_second_spacing_m": 5.3931694385454304e-05,
+            "source_current_first_to_second_spacing_m": 0.005864379250036996,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.12591181173594204,
+            "source_current_actual_root_course_max_radius_m": 0.12591181173594204,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9995400078924959,
+            "source_first_root_ring_actual_grade_clearance_m": 0.003683845107913343
+          },
+          {
+            "root": 5,
+            "source_original_living_true_root_front": 0.17932256,
+            "source_early_living_first_ring_station": 0.0340712864,
+            "source_original_parent_socket_mean_z_m": 0.0009692746890424234,
+            "source_corrected_parent_socket_mean_z_m": 0.0009692746890424234,
+            "source_old_first_to_second_spacing_m": 2.898129216438088e-07,
+            "source_current_first_to_second_spacing_m": 0.0032425387161426184,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.05130669278327941,
+            "source_current_actual_root_course_max_radius_m": 0.05130598905920512,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9982477833057964,
+            "source_first_root_ring_actual_grade_clearance_m": -0.002126822606719674
+          },
+          {
+            "root": 6,
+            "source_original_living_true_root_front": 0.17932256,
+            "source_early_living_first_ring_station": 0.0340712864,
+            "source_original_parent_socket_mean_z_m": 0.0024528601479687495,
+            "source_corrected_parent_socket_mean_z_m": 0.002053276160390655,
+            "source_old_first_to_second_spacing_m": 4.462350383048925e-07,
+            "source_current_first_to_second_spacing_m": 0.004965454055232288,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.10191134281469713,
+            "source_current_actual_root_course_max_radius_m": 0.10191134281469713,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9993856313003806,
+            "source_first_root_ring_actual_grade_clearance_m": 0.00040151232535018573
+          }
+        ]
+      },
+      "source_original_root_crest_shape_constraints": [
+        {
+          "root": 1,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 2,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 3,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 4,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 5,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 6,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        }
+      ],
+      "source_old_native_supports_and_unchanged_root_tips_exact": true
+    },
+    {
+      "frame": 49,
+      "source_original_actual_native_limit": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 4641,
+            "median_deg": 2.338240191801808,
+            "p90_deg": 5.390919340306344,
+            "max_deg": 82.32442134816995,
+            "over_75deg": 2,
+            "over_100deg": 0
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 27,
+            "median_deg": 8.260087162545492,
+            "p90_deg": 90.46565578424186,
+            "max_deg": 103.08891586976442,
+            "over_75deg": 5,
+            "over_100deg": 2
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 27,
+            "median_deg": 8.260087162545492,
+            "p90_deg": 90.46565578424186,
+            "max_deg": 103.08891586976442,
+            "over_75deg": 5,
+            "over_100deg": 2
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.057870141245104645,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.05587435572036573,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.04090606830142835,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.03843604783450425,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0569819709856892,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.04055418313606502,
+            "actual_visible_finite_midpoint_count": 0
+          }
+        ]
+      },
+      "source_new_native_actual_limit_geometry_candidate": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 4655,
+            "median_deg": 2.3578658361730374,
+            "p90_deg": 5.371946079644682,
+            "max_deg": 65.10970723205814,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 75,
+            "median_deg": 8.220400634616286,
+            "p90_deg": 45.769999015841655,
+            "max_deg": 97.59999284785192,
+            "over_75deg": 5,
+            "over_100deg": 0
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 56,
+            "median_deg": 7.510876648761465,
+            "p90_deg": 57.158475265684245,
+            "max_deg": 97.59999284785192,
+            "over_75deg": 5,
+            "over_100deg": 0
+          },
+          "6": {
+            "samples": 19,
+            "median_deg": 9.567176109305468,
+            "p90_deg": 32.14126940871304,
+            "max_deg": 32.61687116057745,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.02354937676315525,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.023595509815891837,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.015550869591218507,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.011239439866881591,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.022476896957878474,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.01485445721346916,
+            "actual_visible_finite_midpoint_count": 0
+          }
+        ]
+      },
+      "source_original_and_candidate_actual_physical_fold_area_measurements": [
+        {
+          "all_actual_visible_severe_count": 2,
+          "actual_severe_edge_length_max_m": 0.047246508998284,
+          "actual_severe_smaller_patch_area_total_m2": 3.301235616466364e-05,
+          "actual_edges_over_point2mm_count": 2,
+          "actual_severe_patches_over_point01mm2_count": 2
+        },
+        {
+          "all_actual_visible_severe_count": 0,
+          "actual_severe_edge_length_max_m": 0.0,
+          "actual_severe_smaller_patch_area_total_m2": 0,
+          "actual_edges_over_point2mm_count": 0,
+          "actual_severe_patches_over_point01mm2_count": 0
+        }
+      ],
+      "source_actual_grade_regressions": [],
+      "source_early_actual_root_clock_geometry_report": {
+        "frame": 49,
+        "early_source_alpha": 0.6479999999999999,
+        "actual_original_parent_opening_top_clearance_m": 0.014317794427275658,
+        "source_corrected_parent_opening_top_clearance_m": 0.014317794427275658,
+        "actual_same_upper_anchor_clearance_m": 0.03055572947859764,
+        "actual_same_upper_anchor_station": 0.0357142857,
+        "actual_old_protected_support_coordinate_count": 2474,
+        "actual_old_protected_support_coordinates_exact": true,
+        "actual_other_original_coordinates_exact": true,
+        "source_changed_basal_trunk_vertex_count": 0,
+        "source_max_actual_basal_trunk_displacement_m": 0.0,
+        "source_root_course_rows": [
+          {
+            "root": 1,
+            "source_original_living_true_root_front": 0.4649264148080716,
+            "source_early_living_first_ring_station": 0.0883360188135336,
+            "source_original_parent_socket_mean_z_m": -0.0005099004174553556,
+            "source_corrected_parent_socket_mean_z_m": -0.0005099004174553556,
+            "source_old_first_to_second_spacing_m": 0.014804946335016346,
+            "source_current_first_to_second_spacing_m": 0.010610929976549008,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.1462737413994144,
+            "source_current_actual_root_course_max_radius_m": 0.1462737413994144,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9917273116350708,
+            "source_first_root_ring_actual_grade_clearance_m": -0.027501984900038284
+          },
+          {
+            "root": 2,
+            "source_original_living_true_root_front": 0.4649264148080716,
+            "source_early_living_first_ring_station": 0.0883360188135336,
+            "source_original_parent_socket_mean_z_m": -0.00020805196108995006,
+            "source_corrected_parent_socket_mean_z_m": -0.00020805196108995006,
+            "source_old_first_to_second_spacing_m": 0.01709650695234352,
+            "source_current_first_to_second_spacing_m": 0.012271982065143003,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.17427609571127972,
+            "source_current_actual_root_course_max_radius_m": 0.17427609571127972,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9931305762715879,
+            "source_first_root_ring_actual_grade_clearance_m": -0.02740015769408628
+          },
+          {
+            "root": 3,
+            "source_original_living_true_root_front": 0.4649264148080716,
+            "source_early_living_first_ring_station": 0.0883360188135336,
+            "source_original_parent_socket_mean_z_m": 0.0017157048984396777,
+            "source_corrected_parent_socket_mean_z_m": 0.0017157048984396777,
+            "source_old_first_to_second_spacing_m": 0.020376762608678208,
+            "source_current_first_to_second_spacing_m": 0.014533854953696903,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.2178415582153827,
+            "source_current_actual_root_course_max_radius_m": 0.2178415582153827,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9996104571334739,
+            "source_first_root_ring_actual_grade_clearance_m": -0.017989610100628238
+          },
+          {
+            "root": 4,
+            "source_original_living_true_root_front": 0.4649264148080716,
+            "source_early_living_first_ring_station": 0.0883360188135336,
+            "source_original_parent_socket_mean_z_m": 0.006303065367198239,
+            "source_corrected_parent_socket_mean_z_m": 0.006303065367198239,
+            "source_old_first_to_second_spacing_m": 0.030285637394082084,
+            "source_current_first_to_second_spacing_m": 0.020453595207477596,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.3302558927182553,
+            "source_current_actual_root_course_max_radius_m": 0.3302558927182553,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9991611492502104,
+            "source_first_root_ring_actual_grade_clearance_m": -0.013782067097200396
+          },
+          {
+            "root": 5,
+            "source_original_living_true_root_front": 0.4649264148080716,
+            "source_early_living_first_ring_station": 0.0883360188135336,
+            "source_original_parent_socket_mean_z_m": 0.002388169290497899,
+            "source_corrected_parent_socket_mean_z_m": 0.002388169290497899,
+            "source_old_first_to_second_spacing_m": 0.014301297185526717,
+            "source_current_first_to_second_spacing_m": 0.010284696501325864,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.1389558431479933,
+            "source_current_actual_root_course_max_radius_m": 0.1389558431479933,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9933658078313279,
+            "source_first_root_ring_actual_grade_clearance_m": -0.02630692496400923
+          },
+          {
+            "root": 6,
+            "source_original_living_true_root_front": 0.4649264148080716,
+            "source_early_living_first_ring_station": 0.0883360188135336,
+            "source_original_parent_socket_mean_z_m": 0.0029215224886824077,
+            "source_corrected_parent_socket_mean_z_m": 0.0029215224886824077,
+            "source_old_first_to_second_spacing_m": 0.024584897911199638,
+            "source_current_first_to_second_spacing_m": 0.016848379271587964,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.2644642717336323,
+            "source_current_actual_root_course_max_radius_m": 0.2644642717336323,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9914049821214678,
+            "source_first_root_ring_actual_grade_clearance_m": -0.01736303289248513
+          }
+        ]
+      },
+      "source_original_root_crest_shape_constraints": [
+        {
+          "root": 1,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 2,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 3,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 4,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 5,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 6,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        }
+      ],
+      "source_old_native_supports_and_unchanged_root_tips_exact": true
+    },
+    {
+      "frame": 65,
+      "source_original_actual_native_limit": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 5640,
+            "median_deg": 2.106774716822322,
+            "p90_deg": 5.852763741909915,
+            "max_deg": 66.0079934402983,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 153,
+            "median_deg": 6.080887611683075,
+            "p90_deg": 24.627173214915068,
+            "max_deg": 46.59752707896926,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 86,
+            "median_deg": 6.080887611683075,
+            "p90_deg": 24.627173214915068,
+            "max_deg": 46.59752707896926,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "5": {
+            "samples": 3,
+            "median_deg": 3.9401944087140324,
+            "p90_deg": 39.8095454001971,
+            "max_deg": 39.8095454001971,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "6": {
+            "samples": 39,
+            "median_deg": 5.873224926900966,
+            "p90_deg": 17.14966590005655,
+            "max_deg": 42.32178575933371,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "3": {
+            "samples": 25,
+            "median_deg": 10.011234417495738,
+            "p90_deg": 30.193433497403987,
+            "max_deg": 40.404728838704706,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.05470166800846769,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.05232083978488807,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.03712190867815434,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.03124199537328915,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.05291092738620036,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.036141542651157536,
+            "actual_visible_finite_midpoint_count": 0
+          }
+        ]
+      },
+      "source_new_native_actual_limit_geometry_candidate": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 5657,
+            "median_deg": 2.1080056752570697,
+            "p90_deg": 5.750638682357746,
+            "max_deg": 52.107710145804745,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 210,
+            "median_deg": 6.302691156139347,
+            "p90_deg": 26.550482850940405,
+            "max_deg": 46.32003628862699,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 99,
+            "median_deg": 7.821393175855846,
+            "p90_deg": 31.3500025613076,
+            "max_deg": 46.32003628862699,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "3": {
+            "samples": 39,
+            "median_deg": 9.247569700273056,
+            "p90_deg": 15.203631305197518,
+            "max_deg": 40.19969280037802,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "5": {
+            "samples": 21,
+            "median_deg": 3.027708812824038,
+            "p90_deg": 29.27047682942884,
+            "max_deg": 35.28138901290481,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "6": {
+            "samples": 51,
+            "median_deg": 6.093320779624519,
+            "p90_deg": 16.593139831658444,
+            "max_deg": 42.354926970672196,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.042445472403738624,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.04176929884926591,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.026240623919673335,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.020299336277735988,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.04224127925843986,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.02683282159303972,
+            "actual_visible_finite_midpoint_count": 0
+          }
+        ]
+      },
+      "source_original_and_candidate_actual_physical_fold_area_measurements": [
+        {
+          "all_actual_visible_severe_count": 0,
+          "actual_severe_edge_length_max_m": 0.0,
+          "actual_severe_smaller_patch_area_total_m2": 0,
+          "actual_edges_over_point2mm_count": 0,
+          "actual_severe_patches_over_point01mm2_count": 0
+        },
+        {
+          "all_actual_visible_severe_count": 0,
+          "actual_severe_edge_length_max_m": 0.0,
+          "actual_severe_smaller_patch_area_total_m2": 0,
+          "actual_edges_over_point2mm_count": 0,
+          "actual_severe_patches_over_point01mm2_count": 0
+        }
+      ],
+      "source_actual_grade_regressions": [],
+      "source_early_actual_root_clock_geometry_report": {
+        "frame": 65,
+        "early_source_alpha": 0.2592592592592593,
+        "actual_original_parent_opening_top_clearance_m": 0.027857207417488098,
+        "source_corrected_parent_opening_top_clearance_m": 0.027857207417488098,
+        "actual_same_upper_anchor_clearance_m": 0.03695124339233759,
+        "actual_same_upper_anchor_station": 0.0357142857,
+        "actual_old_protected_support_coordinate_count": 2474,
+        "actual_old_protected_support_coordinates_exact": true,
+        "actual_other_original_coordinates_exact": true,
+        "source_changed_basal_trunk_vertex_count": 0,
+        "source_max_actual_basal_trunk_displacement_m": 0.0,
+        "source_root_course_rows": [
+          {
+            "root": 1,
+            "source_original_living_true_root_front": 0.63,
+            "source_early_living_first_ring_station": 0.1197,
+            "source_original_parent_socket_mean_z_m": 0.00035299870796734467,
+            "source_corrected_parent_socket_mean_z_m": 0.00035299870796734467,
+            "source_old_first_to_second_spacing_m": 0.01480506227456717,
+            "source_current_first_to_second_spacing_m": 0.013849300574092695,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.19721603783369182,
+            "source_current_actual_root_course_max_radius_m": 0.19721603783369182,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.981317997676881,
+            "source_first_root_ring_actual_grade_clearance_m": -0.051503341178253725
+          },
+          {
+            "root": 2,
+            "source_original_living_true_root_front": 0.63,
+            "source_early_living_first_ring_station": 0.1197,
+            "source_original_parent_socket_mean_z_m": 0.0012114893470425159,
+            "source_corrected_parent_socket_mean_z_m": 0.0012114893470425159,
+            "source_old_first_to_second_spacing_m": 0.01709670425333062,
+            "source_current_first_to_second_spacing_m": 0.01601217663662757,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.23545529975296636,
+            "source_current_actual_root_course_max_radius_m": 0.23545529975296636,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9842209647999551,
+            "source_first_root_ring_actual_grade_clearance_m": -0.04871951734961208
+          },
+          {
+            "root": 3,
+            "source_original_living_true_root_front": 0.63,
+            "source_early_living_first_ring_station": 0.1197,
+            "source_original_parent_socket_mean_z_m": 0.005659685264466437,
+            "source_corrected_parent_socket_mean_z_m": 0.005659685264466437,
+            "source_old_first_to_second_spacing_m": 0.020376472060567523,
+            "source_current_first_to_second_spacing_m": 0.0190595190123023,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.29192862135613257,
+            "source_current_actual_root_course_max_radius_m": 0.29192862135613257,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9995970168020695,
+            "source_first_root_ring_actual_grade_clearance_m": -0.030853892066626126
+          },
+          {
+            "root": 4,
+            "source_original_living_true_root_front": 0.63,
+            "source_early_living_first_ring_station": 0.1197,
+            "source_original_parent_socket_mean_z_m": 0.013696183760960897,
+            "source_corrected_parent_socket_mean_z_m": 0.013696183760960897,
+            "source_old_first_to_second_spacing_m": 0.030285496780907226,
+            "source_current_first_to_second_spacing_m": 0.02772048812144806,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.4454899830653294,
+            "source_current_actual_root_course_max_radius_m": 0.4454899830653294,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9983725766300171,
+            "source_first_root_ring_actual_grade_clearance_m": -0.026030438041253313
+          },
+          {
+            "root": 5,
+            "source_original_living_true_root_front": 0.63,
+            "source_early_living_first_ring_station": 0.1197,
+            "source_original_parent_socket_mean_z_m": 0.006907036450381081,
+            "source_corrected_parent_socket_mean_z_m": 0.006907036450381081,
+            "source_old_first_to_second_spacing_m": 0.014301415839772104,
+            "source_current_first_to_second_spacing_m": 0.01339984225971247,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.18724128571229498,
+            "source_current_actual_root_course_max_radius_m": 0.18724128571229498,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9837244085699296,
+            "source_first_root_ring_actual_grade_clearance_m": -0.050878472586891
+          },
+          {
+            "root": 6,
+            "source_original_living_true_root_front": 0.63,
+            "source_early_living_first_ring_station": 0.1197,
+            "source_original_parent_socket_mean_z_m": 0.008058793870776963,
+            "source_corrected_parent_socket_mean_z_m": 0.008058793870776963,
+            "source_old_first_to_second_spacing_m": 0.02458498417914606,
+            "source_current_first_to_second_spacing_m": 0.022626821428384552,
+            "source_actual_root_terminal_unchanged": true,
+            "source_old_actual_root_course_max_radius_m": 0.3567720114751068,
+            "source_current_actual_root_course_max_radius_m": 0.3567720114751068,
+            "source_actual_early_corrected_first_ring_center_tangent_alignment": 0.9858659466724151,
+            "source_first_root_ring_actual_grade_clearance_m": -0.03216519975730328
+          }
+        ]
+      },
+      "source_original_root_crest_shape_constraints": [
+        {
+          "root": 1,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 2,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 3,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 4,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 5,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 6,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        }
+      ],
+      "source_old_native_supports_and_unchanged_root_tips_exact": true
+    },
+    {
+      "frame": 85,
+      "source_original_actual_native_limit": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 6119,
+            "median_deg": 2.0118211819175906,
+            "p90_deg": 7.860891891830622,
+            "max_deg": 73.99985571730537,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 910,
+            "median_deg": 6.077068837685607,
+            "p90_deg": 29.399528949058986,
+            "max_deg": 175.79661254542904,
+            "over_75deg": 5,
+            "over_100deg": 3
+          },
+          "actual_root_rib_tissue": {
+            "samples": 48,
+            "median_deg": 9.850624219002077,
+            "p90_deg": 28.435374609643947,
+            "max_deg": 132.32448410673115,
+            "over_75deg": 2,
+            "over_100deg": 2
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 287,
+            "median_deg": 4.922654859030717,
+            "p90_deg": 26.694124548290265,
+            "max_deg": 175.79661254542904,
+            "over_75deg": 3,
+            "over_100deg": 3
+          },
+          "3": {
+            "samples": 139,
+            "median_deg": 6.778263436335599,
+            "p90_deg": 27.461072614978388,
+            "max_deg": 57.67349061661455,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "5": {
+            "samples": 91,
+            "median_deg": 5.4311319658975545,
+            "p90_deg": 30.433153344281305,
+            "max_deg": 89.66129309639572,
+            "over_75deg": 1,
+            "over_100deg": 0
+          },
+          "6": {
+            "samples": 218,
+            "median_deg": 5.493523207678909,
+            "p90_deg": 27.935145226786208,
+            "max_deg": 82.5607026632556,
+            "over_75deg": 1,
+            "over_100deg": 0
+          },
+          "1": {
+            "samples": 71,
+            "median_deg": 8.433796431008766,
+            "p90_deg": 28.304739287158597,
+            "max_deg": 46.97408088183149,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "2": {
+            "samples": 104,
+            "median_deg": 7.043287415304031,
+            "p90_deg": 31.493113484704914,
+            "max_deg": 55.10184211911065,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.02121914231910665,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.016540845145705814,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0012405217105313387,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 37,
+            "actual_visible_outer_radius_m": 0.17030387514485926,
+            "actual_peak_surface_clearance_m": 0.018123220926774826,
+            "actual_visible_finite_midpoint_count": 125
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.020679732751516272,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 2,
+            "actual_visible_outer_radius_m": 0.12660121114236922,
+            "actual_peak_surface_clearance_m": 0.0030509198776189914,
+            "actual_visible_finite_midpoint_count": 2
+          }
+        ]
+      },
+      "source_new_native_actual_limit_geometry_candidate": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 6128,
+            "median_deg": 1.9960388129662523,
+            "p90_deg": 8.030288139594132,
+            "max_deg": 76.16167267611523,
+            "over_75deg": 1,
+            "over_100deg": 0
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 918,
+            "median_deg": 4.354617544049357,
+            "p90_deg": 26.765705668364927,
+            "max_deg": 99.46069909958574,
+            "over_75deg": 4,
+            "over_100deg": 0
+          },
+          "actual_root_rib_tissue": {
+            "samples": 72,
+            "median_deg": 10.043275191165595,
+            "p90_deg": 28.91561031306572,
+            "max_deg": 88.11645540912087,
+            "over_75deg": 2,
+            "over_100deg": 0
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 318,
+            "median_deg": 5.309805811970855,
+            "p90_deg": 30.153921251255483,
+            "max_deg": 96.08497912465727,
+            "over_75deg": 2,
+            "over_100deg": 0
+          },
+          "3": {
+            "samples": 134,
+            "median_deg": 3.6128823488830295,
+            "p90_deg": 23.756287785791294,
+            "max_deg": 49.04452501065079,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "5": {
+            "samples": 80,
+            "median_deg": 5.002749291824408,
+            "p90_deg": 13.090084237810954,
+            "max_deg": 60.53587558835012,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "6": {
+            "samples": 231,
+            "median_deg": 4.580388702360807,
+            "p90_deg": 27.676351931977443,
+            "max_deg": 99.46069909958574,
+            "over_75deg": 2,
+            "over_100deg": 0
+          },
+          "1": {
+            "samples": 62,
+            "median_deg": 4.438495262221196,
+            "p90_deg": 29.311955902784046,
+            "max_deg": 49.81377009477617,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "2": {
+            "samples": 93,
+            "median_deg": 3.877030333427476,
+            "p90_deg": 19.915858609919695,
+            "max_deg": 59.31148047585614,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.028912732645908646,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.022079385289797027,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.004125937945684062,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 49,
+            "actual_visible_outer_radius_m": 0.17082452415624794,
+            "actual_peak_surface_clearance_m": 0.021611197322271535,
+            "actual_visible_finite_midpoint_count": 169
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.02957161138465278,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 8,
+            "actual_visible_outer_radius_m": 0.1330344951062247,
+            "actual_peak_surface_clearance_m": 0.005426251959453449,
+            "actual_visible_finite_midpoint_count": 7
+          }
+        ]
+      },
+      "source_original_and_candidate_actual_physical_fold_area_measurements": [
+        {
+          "all_actual_visible_severe_count": 3,
+          "actual_severe_edge_length_max_m": 0.06163572237354346,
+          "actual_severe_smaller_patch_area_total_m2": 0.00012217939220097621,
+          "actual_edges_over_point2mm_count": 3,
+          "actual_severe_patches_over_point01mm2_count": 3
+        },
+        {
+          "all_actual_visible_severe_count": 0,
+          "actual_severe_edge_length_max_m": 0.0,
+          "actual_severe_smaller_patch_area_total_m2": 0,
+          "actual_edges_over_point2mm_count": 0,
+          "actual_severe_patches_over_point01mm2_count": 0
+        }
+      ],
+      "source_actual_grade_regressions": [],
+      "source_early_actual_root_clock_geometry_report": {
+        "frame": 85,
+        "early_source_alpha": 0.0,
+        "source_original_body_exact": true
+      },
+      "source_original_root_crest_shape_constraints": [
+        {
+          "root": 1,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 2,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 3,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 4,
+          "source_actual_positive_original_crest_constraints": 27,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.0026532232111832516,
+            "1": 0.002374873791381649,
+            "2": 0.001263313123848636,
+            "3": 0.00036829829448199145,
+            "4": 5.8188374030382186e-05,
+            "5": 1.129262245333562e-06
+          },
+          "source_unresolved_source_crest_constraints": 0,
+          "source_maximum_crest_unresolved_m": 0.0,
+          "source_max_vertical_tissue_correction_m": 0.0026532232111832516,
+          "source_corrected_root_ring_count": 6
+        },
+        {
+          "root": 5,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 6,
+          "source_actual_positive_original_crest_constraints": 3,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.0038780384012652973,
+            "1": 0.0035898813387954453,
+            "2": 0.0019930666264240966,
+            "3": 0.0006328207546705528,
+            "4": 0.0001159886908069354,
+            "5": 6.926161593136782e-06
+          },
+          "source_unresolved_source_crest_constraints": 0,
+          "source_maximum_crest_unresolved_m": 0.0,
+          "source_max_vertical_tissue_correction_m": 0.0038780384012652973,
+          "source_corrected_root_ring_count": 6
+        }
+      ],
+      "source_old_native_supports_and_unchanged_root_tips_exact": true
+    },
+    {
+      "frame": 180,
+      "source_original_actual_native_limit": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 6239,
+            "median_deg": 1.8663073259242688,
+            "p90_deg": 5.3621889100722475,
+            "max_deg": 117.00752205524078,
+            "over_75deg": 2,
+            "over_100deg": 2
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 1134,
+            "median_deg": 8.948677211814429,
+            "p90_deg": 27.498589260617308,
+            "max_deg": 175.62876960031267,
+            "over_75deg": 14,
+            "over_100deg": 10
+          },
+          "actual_root_rib_tissue": {
+            "samples": 495,
+            "median_deg": 4.9466539009261865,
+            "p90_deg": 22.893877863910873,
+            "max_deg": 134.11416757657844,
+            "over_75deg": 4,
+            "over_100deg": 3
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 310,
+            "median_deg": 8.560448072684252,
+            "p90_deg": 25.122679692298792,
+            "max_deg": 168.29357572549014,
+            "over_75deg": 3,
+            "over_100deg": 3
+          },
+          "5": {
+            "samples": 169,
+            "median_deg": 7.770792903286162,
+            "p90_deg": 43.73685065272778,
+            "max_deg": 175.62876960031267,
+            "over_75deg": 9,
+            "over_100deg": 6
+          },
+          "6": {
+            "samples": 262,
+            "median_deg": 9.463272171751514,
+            "p90_deg": 28.515238902261654,
+            "max_deg": 82.73145168582589,
+            "over_75deg": 1,
+            "over_100deg": 0
+          },
+          "3": {
+            "samples": 203,
+            "median_deg": 10.090816332793622,
+            "p90_deg": 24.191279057389572,
+            "max_deg": 74.93523514725062,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "1": {
+            "samples": 73,
+            "median_deg": 6.910456090822331,
+            "p90_deg": 27.26430396711534,
+            "max_deg": 110.84068009957757,
+            "over_75deg": 1,
+            "over_100deg": 1
+          },
+          "2": {
+            "samples": 117,
+            "median_deg": 7.967264566016235,
+            "p90_deg": 24.74949235455803,
+            "max_deg": 66.67963972151684,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.01197840145760096,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.004661565767752008,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 6,
+            "actual_visible_outer_radius_m": 0.1441146488022357,
+            "actual_peak_surface_clearance_m": 0.010652808108727417,
+            "actual_visible_finite_midpoint_count": 8
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 222,
+            "actual_visible_outer_radius_m": 0.2790890803461013,
+            "actual_peak_surface_clearance_m": 0.035636014358750315,
+            "actual_visible_finite_midpoint_count": 978
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.006690108161856502,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 59,
+            "actual_visible_outer_radius_m": 0.18699288268627037,
+            "actual_peak_surface_clearance_m": 0.01927078026937721,
+            "actual_visible_finite_midpoint_count": 206
+          }
+        ]
+      },
+      "source_new_native_actual_limit_geometry_candidate": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 6240,
+            "median_deg": 1.8607772701906788,
+            "p90_deg": 5.345975831946599,
+            "max_deg": 143.25765789419904,
+            "over_75deg": 4,
+            "over_100deg": 2
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 1065,
+            "median_deg": 7.913314604955419,
+            "p90_deg": 24.16485734684978,
+            "max_deg": 104.45770247044874,
+            "over_75deg": 8,
+            "over_100deg": 1
+          },
+          "actual_root_rib_tissue": {
+            "samples": 650,
+            "median_deg": 5.13073878116456,
+            "p90_deg": 22.44923348089459,
+            "max_deg": 105.04612968734156,
+            "over_75deg": 3,
+            "over_100deg": 1
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 318,
+            "median_deg": 8.818823421171505,
+            "p90_deg": 26.884808529818486,
+            "max_deg": 87.63674094573446,
+            "over_75deg": 4,
+            "over_100deg": 0
+          },
+          "5": {
+            "samples": 125,
+            "median_deg": 2.2691101501342588,
+            "p90_deg": 18.573833769878668,
+            "max_deg": 104.45770247044874,
+            "over_75deg": 2,
+            "over_100deg": 1
+          },
+          "6": {
+            "samples": 286,
+            "median_deg": 9.741882145738051,
+            "p90_deg": 25.486778611812653,
+            "max_deg": 93.840838157067,
+            "over_75deg": 2,
+            "over_100deg": 0
+          },
+          "3": {
+            "samples": 185,
+            "median_deg": 8.918062046957301,
+            "p90_deg": 24.393858776981315,
+            "max_deg": 42.59483559400581,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "1": {
+            "samples": 60,
+            "median_deg": 3.0545644452248673,
+            "p90_deg": 10.980079636577262,
+            "max_deg": 20.574030140118232,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "2": {
+            "samples": 91,
+            "median_deg": 6.439359221587316,
+            "p90_deg": 20.70305556669572,
+            "max_deg": 36.91656299485354,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.020107910728483485,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.01105206236252872,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 19,
+            "actual_visible_outer_radius_m": 0.15376715691247378,
+            "actual_peak_surface_clearance_m": 0.013976509680453887,
+            "actual_visible_finite_midpoint_count": 49
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 237,
+            "actual_visible_outer_radius_m": 0.2790890803461013,
+            "actual_peak_surface_clearance_m": 0.04019788065774664,
+            "actual_visible_finite_midpoint_count": 1041
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.01656741287060438,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 116,
+            "actual_visible_outer_radius_m": 0.1912481019073264,
+            "actual_peak_surface_clearance_m": 0.024806298393479802,
+            "actual_visible_finite_midpoint_count": 468
+          }
+        ]
+      },
+      "source_original_and_candidate_actual_physical_fold_area_measurements": [
+        {
+          "all_actual_visible_severe_count": 10,
+          "actual_severe_edge_length_max_m": 0.045136643117024616,
+          "actual_severe_smaller_patch_area_total_m2": 0.00022484919877320853,
+          "actual_edges_over_point2mm_count": 10,
+          "actual_severe_patches_over_point01mm2_count": 10
+        },
+        {
+          "all_actual_visible_severe_count": 1,
+          "actual_severe_edge_length_max_m": 0.020190435733049898,
+          "actual_severe_smaller_patch_area_total_m2": 1.0977449017608383e-05,
+          "actual_edges_over_point2mm_count": 1,
+          "actual_severe_patches_over_point01mm2_count": 1
+        }
+      ],
+      "source_actual_grade_regressions": [],
+      "source_early_actual_root_clock_geometry_report": {
+        "frame": 180,
+        "early_source_alpha": 0.0,
+        "source_original_body_exact": true
+      },
+      "source_original_root_crest_shape_constraints": [
+        {
+          "root": 1,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 2,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 3,
+          "source_actual_positive_original_crest_constraints": 18,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.0072601772686496265,
+            "1": 0.006992711675552602,
+            "2": 0.004067164262613854,
+            "3": 0.0014012982562933765,
+            "4": 0.0002880487080257043,
+            "5": 2.505692391083502e-05
+          },
+          "source_unresolved_source_crest_constraints": 0,
+          "source_maximum_crest_unresolved_m": 8.673617379884035e-19,
+          "source_max_vertical_tissue_correction_m": 0.0072601772686496265,
+          "source_corrected_root_ring_count": 6
+        },
+        {
+          "root": 4,
+          "source_actual_positive_original_crest_constraints": 47,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.003894184601167586,
+            "1": 0.00348564602824747,
+            "2": 0.001854187952452861,
+            "3": 0.0005405581938838985,
+            "4": 8.540414887107806e-05,
+            "5": 1.6574390077405977e-06
+          },
+          "source_unresolved_source_crest_constraints": 0,
+          "source_maximum_crest_unresolved_m": -4.336808689942018e-19,
+          "source_max_vertical_tissue_correction_m": 0.003894184601167586,
+          "source_corrected_root_ring_count": 6
+        },
+        {
+          "root": 5,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 6,
+          "source_actual_positive_original_crest_constraints": 46,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.00790452476668012,
+            "1": 0.007590192297359162,
+            "2": 0.004399566959010403,
+            "3": 0.0015072485000628463,
+            "4": 0.0003075841807071556,
+            "5": 2.625267632405844e-05
+          },
+          "source_unresolved_source_crest_constraints": 0,
+          "source_maximum_crest_unresolved_m": 0.0,
+          "source_max_vertical_tissue_correction_m": 0.00790452476668012,
+          "source_corrected_root_ring_count": 6
+        }
+      ],
+      "source_old_native_supports_and_unchanged_root_tips_exact": true
+    },
+    {
+      "frame": 365,
+      "source_original_actual_native_limit": {
+        "normals": {
+          "actual_lower_trunk_tissue": {
+            "samples": 6233,
+            "median_deg": 1.8572960364410942,
+            "p90_deg": 5.425051705270789,
+            "max_deg": 142.81496113827424,
+            "over_75deg": 32,
+            "over_100deg": 12
+          },
+          "actual_root_mixed_trunk_junction": {
+            "samples": 1189,
+            "median_deg": 9.855032526092614,
+            "p90_deg": 35.415535970673425,
+            "max_deg": 173.8185919344048,
+            "over_75deg": 35,
+            "over_100deg": 22
+          },
+          "actual_root_rib_tissue": {
+            "samples": 1045,
+            "median_deg": 5.062345252742821,
+            "p90_deg": 23.15984997844492,
+            "max_deg": 140.8563919000488,
+            "over_75deg": 1,
+            "over_100deg": 1
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "4": {
+            "samples": 310,
+            "median_deg": 10.80565249522698,
+            "p90_deg": 35.59520580140615,
+            "max_deg": 133.13624433905747,
+            "over_75deg": 12,
+            "over_100deg": 9
+          },
+          "5": {
+            "samples": 194,
+            "median_deg": 11.344345481000895,
+            "p90_deg": 40.341293833658746,
+            "max_deg": 173.8185919344048,
+            "over_75deg": 3,
+            "over_100deg": 1
+          },
+          "6": {
+            "samples": 281,
+            "median_deg": 9.420541374910602,
+            "p90_deg": 31.945715477161013,
+            "max_deg": 118.11431222953242,
+            "over_75deg": 9,
+            "over_100deg": 8
+          },
+          "3": {
+            "samples": 218,
+            "median_deg": 9.306597111935016,
+            "p90_deg": 33.00073721458166,
+            "max_deg": 144.80131507227233,
+            "over_75deg": 7,
+            "over_100deg": 4
+          },
+          "1": {
+            "samples": 73,
+            "median_deg": 6.864889402449061,
+            "p90_deg": 39.28599353557303,
+            "max_deg": 66.80069721915987,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "2": {
+            "samples": 113,
+            "median_deg": 10.232567854551446,
+            "p90_deg": 30.077813430756645,
+            "max_deg": 95.65635226221139,
+            "over_75deg": 4,
+            "over_100deg": 0
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.006490331208442288,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 2,
+            "actual_visible_outer_radius_m": 0.1344539406666769,
+            "actual_peak_surface_clearance_m": 0.0008919079030756611,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 45,
+            "actual_visible_outer_radius_m": 0.1671277891593069,
+            "actual_peak_surface_clearance_m": 0.019753021912749923,
+            "actual_visible_finite_midpoint_count": 160
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 343,
+            "actual_visible_outer_radius_m": 0.3539411976127557,
+            "actual_peak_surface_clearance_m": 0.04847523208763984,
+            "actual_visible_finite_midpoint_count": 1568
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 4,
+            "actual_visible_outer_radius_m": 0.09810633164350636,
+            "actual_peak_surface_clearance_m": 0.0036714716730339605,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 186,
+            "actual_visible_outer_radius_m": 0.2315425816308048,
+            "actual_peak_surface_clearance_m": 0.031459026173136874,
+            "actual_visible_finite_midpoint_count": 790
+          }
+        ]
+      },
+      "source_new_native_actual_limit_geometry_candidate": {
+        "normals": {
+          "actual_root_mixed_trunk_junction": {
+            "samples": 1161,
+            "median_deg": 4.808602420359588,
+            "p90_deg": 21.91595322149561,
+            "max_deg": 175.22380045155288,
+            "over_75deg": 9,
+            "over_100deg": 4
+          },
+          "actual_lower_trunk_tissue": {
+            "samples": 6236,
+            "median_deg": 1.6577016091815668,
+            "p90_deg": 4.933385495333212,
+            "max_deg": 140.15714297264265,
+            "over_75deg": 26,
+            "over_100deg": 2
+          },
+          "actual_root_rib_tissue": {
+            "samples": 1210,
+            "median_deg": 6.09317512908732,
+            "p90_deg": 23.2310589879969,
+            "max_deg": 71.44211659567341,
+            "over_75deg": 0,
+            "over_100deg": 0
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "3": {
+            "samples": 214,
+            "median_deg": 4.681134157172228,
+            "p90_deg": 20.76403186631859,
+            "max_deg": 49.6621581910683,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "4": {
+            "samples": 318,
+            "median_deg": 6.393198355796203,
+            "p90_deg": 23.480859252730447,
+            "max_deg": 89.38983789305475,
+            "over_75deg": 4,
+            "over_100deg": 0
+          },
+          "5": {
+            "samples": 168,
+            "median_deg": 5.583043668208574,
+            "p90_deg": 23.797865955952066,
+            "max_deg": 175.22380045155288,
+            "over_75deg": 4,
+            "over_100deg": 4
+          },
+          "6": {
+            "samples": 290,
+            "median_deg": 5.150510065733925,
+            "p90_deg": 22.87888405255171,
+            "max_deg": 74.04796902727513,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "1": {
+            "samples": 60,
+            "median_deg": 2.120445891919185,
+            "p90_deg": 5.699112162736691,
+            "max_deg": 10.054742235039908,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "2": {
+            "samples": 111,
+            "median_deg": 3.619047746709838,
+            "p90_deg": 19.462170133763745,
+            "max_deg": 91.25619138155932,
+            "over_75deg": 1,
+            "over_100deg": 0
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.012941757153960433,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 7,
+            "actual_visible_outer_radius_m": 0.1706618184614169,
+            "actual_peak_surface_clearance_m": 0.005350483581516018,
+            "actual_visible_finite_midpoint_count": 7
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 94,
+            "actual_visible_outer_radius_m": 0.18986403076797423,
+            "actual_peak_surface_clearance_m": 0.024029942391454274,
+            "actual_visible_finite_midpoint_count": 392
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 353,
+            "actual_visible_outer_radius_m": 0.3539411976127557,
+            "actual_peak_surface_clearance_m": 0.054292757926775355,
+            "actual_visible_finite_midpoint_count": 1610
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 2,
+            "actual_visible_outer_radius_m": 0.13524060035862942,
+            "actual_peak_surface_clearance_m": 0.001164842703052997,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 213,
+            "actual_visible_outer_radius_m": 0.23198208157588399,
+            "actual_peak_surface_clearance_m": 0.03666875517906126,
+            "actual_visible_finite_midpoint_count": 941
+          }
+        ]
+      },
+      "source_original_and_candidate_actual_physical_fold_area_measurements": [
+        {
+          "all_actual_visible_severe_count": 22,
+          "actual_severe_edge_length_max_m": 0.027231995375081888,
+          "actual_severe_smaller_patch_area_total_m2": 0.0006869122297147646,
+          "actual_edges_over_point2mm_count": 22,
+          "actual_severe_patches_over_point01mm2_count": 22
+        },
+        {
+          "all_actual_visible_severe_count": 4,
+          "actual_severe_edge_length_max_m": 0.028603256645830404,
+          "actual_severe_smaller_patch_area_total_m2": 4.6974231749228885e-05,
+          "actual_edges_over_point2mm_count": 4,
+          "actual_severe_patches_over_point01mm2_count": 4
+        }
+      ],
+      "source_actual_grade_regressions": [],
+      "source_early_actual_root_clock_geometry_report": {
+        "frame": 365,
+        "early_source_alpha": 0.0,
+        "source_original_body_exact": true
+      },
+      "source_original_root_crest_shape_constraints": [
+        {
+          "root": 1,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 2,
+          "source_actual_positive_original_crest_constraints": 2,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.012153244382887543,
+            "1": 0.011802242358538006,
+            "2": 0.0069277137879967116,
+            "3": 0.0024227328656898453,
+            "4": 0.0005073954240368434,
+            "5": 4.6243633583104714e-05
+          },
+          "source_unresolved_source_crest_constraints": 2,
+          "source_maximum_crest_unresolved_m": 0.002081501181920315,
+          "source_max_vertical_tissue_correction_m": 0.012153244382887543,
+          "source_corrected_root_ring_count": 6
+        },
+        {
+          "root": 3,
+          "source_actual_positive_original_crest_constraints": 254,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.007954548640239532,
+            "1": 0.007661502342448994,
+            "2": 0.004456152344173178,
+            "3": 0.0015353199690180239,
+            "4": 0.0003155980045615051,
+            "5": 2.7453395784727233e-05
+          },
+          "source_unresolved_source_crest_constraints": 0,
+          "source_maximum_crest_unresolved_m": 0.0,
+          "source_max_vertical_tissue_correction_m": 0.007954548640239532,
+          "source_corrected_root_ring_count": 6
+        },
+        {
+          "root": 4,
+          "source_actual_positive_original_crest_constraints": 915,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.003981144116861686,
+            "1": 0.0035634826285993334,
+            "2": 0.001895593099579885,
+            "3": 0.0005526291878297241,
+            "4": 8.731127557017417e-05,
+            "5": 1.6944506310114663e-06
+          },
+          "source_unresolved_source_crest_constraints": 0,
+          "source_maximum_crest_unresolved_m": 4.336808689942018e-19,
+          "source_max_vertical_tissue_correction_m": 0.003981144116861686,
+          "source_corrected_root_ring_count": 6
+        },
+        {
+          "root": 5,
+          "source_actual_positive_original_crest_constraints": 2,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.009823150538842558,
+            "1": 0.009539444754938559,
+            "2": 0.00559949041470177,
+            "3": 0.001958231802577996,
+            "4": 0.0004101144909133757,
+            "5": 3.737752322248488e-05
+          },
+          "source_unresolved_source_crest_constraints": 2,
+          "source_maximum_crest_unresolved_m": 0.011673554289349807,
+          "source_max_vertical_tissue_correction_m": 0.009823150538842558,
+          "source_corrected_root_ring_count": 6
+        },
+        {
+          "root": 6,
+          "source_actual_positive_original_crest_constraints": 655,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.007945691662199049,
+            "1": 0.0076297221441870315,
+            "2": 0.004422479976386674,
+            "3": 0.0015150982751416342,
+            "4": 0.00030918608419967444,
+            "5": 2.6389400695886635e-05
+          },
+          "source_unresolved_source_crest_constraints": 0,
+          "source_maximum_crest_unresolved_m": -8.673617379884035e-19,
+          "source_max_vertical_tissue_correction_m": 0.007945691662199049,
+          "source_corrected_root_ring_count": 6
+        }
+      ],
+      "source_old_native_supports_and_unchanged_root_tips_exact": true
+    },
+    {
+      "frame": 720,
+      "source_original_actual_native_limit": {
+        "normals": {
+          "actual_root_mixed_trunk_junction": {
+            "samples": 1192,
+            "median_deg": 10.82189473356966,
+            "p90_deg": 37.16013872548914,
+            "max_deg": 172.102251303954,
+            "over_75deg": 36,
+            "over_100deg": 25
+          },
+          "actual_lower_trunk_tissue": {
+            "samples": 6230,
+            "median_deg": 1.8781862500497173,
+            "p90_deg": 5.533471845489574,
+            "max_deg": 143.21563557925228,
+            "over_75deg": 32,
+            "over_100deg": 12
+          },
+          "actual_root_rib_tissue": {
+            "samples": 1090,
+            "median_deg": 5.012470369534407,
+            "p90_deg": 23.275959092422887,
+            "max_deg": 143.50745052908647,
+            "over_75deg": 1,
+            "over_100deg": 1
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "3": {
+            "samples": 221,
+            "median_deg": 10.875742992358965,
+            "p90_deg": 41.33852552693907,
+            "max_deg": 156.36275249149895,
+            "over_75deg": 8,
+            "over_100deg": 5
+          },
+          "4": {
+            "samples": 310,
+            "median_deg": 11.68726278281991,
+            "p90_deg": 38.10105626040278,
+            "max_deg": 131.10068548362648,
+            "over_75deg": 12,
+            "over_100deg": 11
+          },
+          "5": {
+            "samples": 194,
+            "median_deg": 11.096392844154598,
+            "p90_deg": 39.75669513370148,
+            "max_deg": 172.102251303954,
+            "over_75deg": 3,
+            "over_100deg": 1
+          },
+          "6": {
+            "samples": 281,
+            "median_deg": 10.368935879707465,
+            "p90_deg": 34.479743669787666,
+            "max_deg": 115.12308086332295,
+            "over_75deg": 10,
+            "over_100deg": 8
+          },
+          "1": {
+            "samples": 73,
+            "median_deg": 7.527080742896599,
+            "p90_deg": 35.20850622311631,
+            "max_deg": 63.88274301463109,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "2": {
+            "samples": 113,
+            "median_deg": 11.380347750794476,
+            "p90_deg": 28.364666327992897,
+            "max_deg": 88.9026378545726,
+            "over_75deg": 3,
+            "over_100deg": 0
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.0058312993733259984,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 2,
+            "actual_visible_outer_radius_m": 0.1356667073004401,
+            "actual_peak_surface_clearance_m": 0.0014765981243505858,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 55,
+            "actual_visible_outer_radius_m": 0.1706214961919534,
+            "actual_peak_surface_clearance_m": 0.020749745742659694,
+            "actual_visible_finite_midpoint_count": 201
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 352,
+            "actual_visible_outer_radius_m": 0.37258705598025665,
+            "actual_peak_surface_clearance_m": 0.049678423025375645,
+            "actual_visible_finite_midpoint_count": 1619
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 4,
+            "actual_visible_outer_radius_m": 0.09929728787902298,
+            "actual_peak_surface_clearance_m": 0.004644993770874637,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 191,
+            "actual_visible_outer_radius_m": 0.23253117192744482,
+            "actual_peak_surface_clearance_m": 0.032577224018197015,
+            "actual_visible_finite_midpoint_count": 824
+          }
+        ]
+      },
+      "source_new_native_actual_limit_geometry_candidate": {
+        "normals": {
+          "actual_root_mixed_trunk_junction": {
+            "samples": 1168,
+            "median_deg": 5.063776072508548,
+            "p90_deg": 22.975148117674156,
+            "max_deg": 176.45950427623023,
+            "over_75deg": 9,
+            "over_100deg": 4
+          },
+          "actual_lower_trunk_tissue": {
+            "samples": 6230,
+            "median_deg": 1.657326358228217,
+            "p90_deg": 4.951119791135137,
+            "max_deg": 137.5865296066611,
+            "over_75deg": 26,
+            "over_100deg": 2
+          },
+          "actual_root_rib_tissue": {
+            "samples": 1279,
+            "median_deg": 5.784677516627556,
+            "p90_deg": 23.08272164605088,
+            "max_deg": 76.41177906307914,
+            "over_75deg": 1,
+            "over_100deg": 0
+          }
+        },
+        "actual_root_mixed_seam_turns_by_root_id": {
+          "3": {
+            "samples": 220,
+            "median_deg": 4.964927045851972,
+            "p90_deg": 21.820746109725157,
+            "max_deg": 85.46839464650584,
+            "over_75deg": 1,
+            "over_100deg": 0
+          },
+          "4": {
+            "samples": 318,
+            "median_deg": 6.499396565731146,
+            "p90_deg": 24.249756930827843,
+            "max_deg": 87.29899774192027,
+            "over_75deg": 3,
+            "over_100deg": 0
+          },
+          "5": {
+            "samples": 172,
+            "median_deg": 5.8521344531906765,
+            "p90_deg": 24.040726837320683,
+            "max_deg": 176.45950427623023,
+            "over_75deg": 4,
+            "over_100deg": 4
+          },
+          "6": {
+            "samples": 290,
+            "median_deg": 5.439637196966799,
+            "p90_deg": 24.756582696766365,
+            "max_deg": 74.70653280202546,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "1": {
+            "samples": 58,
+            "median_deg": 2.0408908478989787,
+            "p90_deg": 5.761703091068191,
+            "max_deg": 10.026945783465068,
+            "over_75deg": 0,
+            "over_100deg": 0
+          },
+          "2": {
+            "samples": 110,
+            "median_deg": 3.984340571804215,
+            "p90_deg": 22.46082637287454,
+            "max_deg": 92.91246499567382,
+            "over_75deg": 1,
+            "over_100deg": 0
+          }
+        },
+        "contact": [
+          {
+            "root": 1,
+            "visible_limit_patch_count": 0,
+            "actual_visible_outer_radius_m": 0.0,
+            "actual_peak_surface_clearance_m": -0.01214218130507696,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 2,
+            "visible_limit_patch_count": 12,
+            "actual_visible_outer_radius_m": 0.18118642805180019,
+            "actual_peak_surface_clearance_m": 0.006154892276139505,
+            "actual_visible_finite_midpoint_count": 29
+          },
+          {
+            "root": 3,
+            "visible_limit_patch_count": 100,
+            "actual_visible_outer_radius_m": 0.19993028598076595,
+            "actual_peak_surface_clearance_m": 0.024533829252824785,
+            "actual_visible_finite_midpoint_count": 423
+          },
+          {
+            "root": 4,
+            "visible_limit_patch_count": 372,
+            "actual_visible_outer_radius_m": 0.37258705598025665,
+            "actual_peak_surface_clearance_m": 0.055222462248140626,
+            "actual_visible_finite_midpoint_count": 1707
+          },
+          {
+            "root": 5,
+            "visible_limit_patch_count": 2,
+            "actual_visible_outer_radius_m": 0.14084684076495144,
+            "actual_peak_surface_clearance_m": 0.0024182978333320976,
+            "actual_visible_finite_midpoint_count": 0
+          },
+          {
+            "root": 6,
+            "visible_limit_patch_count": 219,
+            "actual_visible_outer_radius_m": 0.2337600611496174,
+            "actual_peak_surface_clearance_m": 0.03702783536947444,
+            "actual_visible_finite_midpoint_count": 970
+          }
+        ]
+      },
+      "source_original_and_candidate_actual_physical_fold_area_measurements": [
+        {
+          "all_actual_visible_severe_count": 25,
+          "actual_severe_edge_length_max_m": 0.02733746506402277,
+          "actual_severe_smaller_patch_area_total_m2": 0.0007357762814737887,
+          "actual_edges_over_point2mm_count": 25,
+          "actual_severe_patches_over_point01mm2_count": 25
+        },
+        {
+          "all_actual_visible_severe_count": 4,
+          "actual_severe_edge_length_max_m": 0.029173601675373535,
+          "actual_severe_smaller_patch_area_total_m2": 4.853871286793562e-05,
+          "actual_edges_over_point2mm_count": 4,
+          "actual_severe_patches_over_point01mm2_count": 4
+        }
+      ],
+      "source_actual_grade_regressions": [],
+      "source_early_actual_root_clock_geometry_report": {
+        "frame": 720,
+        "early_source_alpha": 0.0,
+        "source_original_body_exact": true
+      },
+      "source_original_root_crest_shape_constraints": [
+        {
+          "root": 1,
+          "source_actual_positive_original_crest_constraints": 0,
+          "source_actual_root_ring_vertical_offsets_m": {},
+          "source_unresolved_source_crest_constraints": 0,
+          "source_max_vertical_tissue_correction_m": 0.0
+        },
+        {
+          "root": 2,
+          "source_actual_positive_original_crest_constraints": 2,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.012692741136933229,
+            "1": 0.012326157721571206,
+            "2": 0.00723524311792974,
+            "3": 0.002530280815503138,
+            "4": 0.000529919301255255,
+            "5": 4.8296442646048565e-05
+          },
+          "source_unresolved_source_crest_constraints": 2,
+          "source_maximum_crest_unresolved_m": 0.0014728170084232755,
+          "source_max_vertical_tissue_correction_m": 0.012692741136933229,
+          "source_corrected_root_ring_count": 6
+        },
+        {
+          "root": 3,
+          "source_actual_positive_original_crest_constraints": 204,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.007771173312575126,
+            "1": 0.007484882578589471,
+            "2": 0.004353425158358815,
+            "3": 0.0014999264080352967,
+            "4": 0.0003083225587613577,
+            "5": 2.6820515696213072e-05
+          },
+          "source_unresolved_source_crest_constraints": 0,
+          "source_maximum_crest_unresolved_m": -8.673617379884035e-19,
+          "source_max_vertical_tissue_correction_m": 0.007771173312575126,
+          "source_corrected_root_ring_count": 6
+        },
+        {
+          "root": 4,
+          "source_actual_positive_original_crest_constraints": 1162,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.004966642732144202,
+            "1": 0.00541159626832465,
+            "2": 0.0037886371224006565,
+            "3": 0.0020597599356441355,
+            "4": 0.0012250839987881389,
+            "5": 0.0008216106922779442,
+            "6": 0.0004631426897434748,
+            "7": 0.00018215829470137802
+          },
+          "source_unresolved_source_crest_constraints": 0,
+          "source_maximum_crest_unresolved_m": 0.0,
+          "source_max_vertical_tissue_correction_m": 0.00541159626832465,
+          "source_corrected_root_ring_count": 8
+        },
+        {
+          "root": 5,
+          "source_actual_positive_original_crest_constraints": 4,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.010294005778755198,
+            "1": 0.009826483902023214,
+            "2": 0.005657691946229441,
+            "3": 0.0019165624244599343,
+            "4": 0.0003854015939637837,
+            "5": 3.1603095477230555e-05
+          },
+          "source_unresolved_source_crest_constraints": 4,
+          "source_maximum_crest_unresolved_m": 0.01105037922563434,
+          "source_max_vertical_tissue_correction_m": 0.010294005778755198,
+          "source_corrected_root_ring_count": 6
+        },
+        {
+          "root": 6,
+          "source_actual_positive_original_crest_constraints": 668,
+          "source_actual_root_ring_vertical_offsets_m": {
+            "0": 0.00773582989222703,
+            "1": 0.007431417196936221,
+            "2": 0.004322512933676563,
+            "3": 0.0015246348824193583,
+            "4": 0.0003940011451147946,
+            "5": 0.0001415712450624194,
+            "6": 9.299405487471896e-05,
+            "7": 4.9615964900362645e-05,
+            "8": 1.702217142914301e-05
+          },
+          "source_unresolved_source_crest_constraints": 0,
+          "source_maximum_crest_unresolved_m": 0.0,
+          "source_max_vertical_tissue_correction_m": 0.00773582989222703,
+          "source_corrected_root_ring_count": 9
+        }
+      ],
+      "source_old_native_supports_and_unchanged_root_tips_exact": true
+    }
+  ]
+}

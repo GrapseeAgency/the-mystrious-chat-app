@@ -1,0 +1,480 @@
+{
+  "actualAllOriginalFallingLeafSourceActorSummary": {
+    "actualFullNominalHorizontalAtReleaseAlreadyBelow80Percent": 370,
+    "actualOriginalEndsBeforeCompletingOwnFlight": 66,
+    "actualOriginalFallingLeafActorRows": 14870,
+    "actualOriginalHasLessThanOneGroundedFrame": 78,
+    "actualOriginallyInvisibleAtRelease": 0,
+    "actualShrinksHorizontalMoreThan20PercentBeforeGround": 3327,
+    "actualShrinksHorizontalMoreThan50PercentBeforeGround": 727
+  },
+  "actualAllOriginalGroundedSourceLifetimeFrameQuantiles": [
+    -4.8403472900390625,
+    10.53943042755127,
+    13.45649790763855,
+    18.34820556640625,
+    22.916529178619385,
+    66.30455017089848,
+    130.76678466796875
+  ],
+  "actualAllOriginalLeafLossBeforeGroundFractionQuantiles": [
+    -2.7105712890625,
+    0.0,
+    0.0,
+    0.0008915960788726807,
+    0.16618269681930542,
+    0.3868366360664368,
+    1.0
+  ],
+  "actualCurrentNativeStockSHA256": "dce8ca3aa1c476b5b6b09c8357f3de723ab2bbc13cd7e283b42d4b5176c1d0f7",
+  "actualOriginalCurrentNeutralNativeRawSHA256": "4e6c928fae3ebedbfd0aca5444241862cd1de6ddb3037966ad0611a649ee7e73",
+  "actualSourceNativeGeometryNodeFormulaSHA256": "5684c83e5eecf3a60a11aca3bad18e31cc58cdade40827b829024f0326c35c25",
+  "actualSourceNativeScalarExpectationSHA256": "aaa3a02150fe6b404da1862f86c5458c4fd6dbecc6abcdc16242a08ee7618e48",
+  "actualSourceOldVerticalShapeContractionStartsAtFlightFraction": 0.72,
+  "actualSourceOldVerticalShapeScaleAtFlightEndRelativeToOldHorizontal": 0.26,
+  "allActualStoredSourceGroupRows": [
+    {
+      "actualOriginalEndedBeforeLanding": 0,
+      "actualOriginalFallingRows": 2654,
+      "actualOriginalFlightFrameQuantiles": [
+        16.438030242919922,
+        18.674523544311523,
+        19.570266246795654,
+        21.051559448242188,
+        22.214252948760986,
+        23.394027328491212,
+        24.73889923095703
+      ],
+      "actualOriginalHorizontalPreGroundShrinkOver20Percent": 684,
+      "actualOriginalHorizontalPreGroundShrinkOver50Percent": 116,
+      "actualOriginalHorizontalScaleAtReleaseNormalizedQuantiles": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualOriginalHorizontalScaleChangeReleaseToLandingFractionQuantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.012913405895233154,
+        0.21260015666484833,
+        0.3963990151882173,
+        0.6700148582458496
+      ],
+      "actualOriginalLessThanOneGroundedFrame": 0,
+      "actualOriginalLifetimeAfterLandingFrameQuantiles": [
+        9.014751434326172,
+        10.773354721069335,
+        13.561272144317627,
+        17.706640243530273,
+        22.06552791595459,
+        91.18693389892582,
+        130.76678466796875
+      ],
+      "group": "adult leaf 0"
+    },
+    {
+      "actualOriginalEndedBeforeLanding": 0,
+      "actualOriginalFallingRows": 2375,
+      "actualOriginalFlightFrameQuantiles": [
+        16.438030242919922,
+        18.710514068603516,
+        19.583223342895508,
+        21.070951461791992,
+        22.23299789428711,
+        23.39210662841797,
+        24.73889923095703
+      ],
+      "actualOriginalHorizontalPreGroundShrinkOver20Percent": 624,
+      "actualOriginalHorizontalPreGroundShrinkOver50Percent": 119,
+      "actualOriginalHorizontalScaleAtReleaseNormalizedQuantiles": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualOriginalHorizontalScaleChangeReleaseToLandingFractionQuantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.012490808963775635,
+        0.21652865409851074,
+        0.4143052101135254,
+        0.6704339981079102
+      ],
+      "actualOriginalLessThanOneGroundedFrame": 0,
+      "actualOriginalLifetimeAfterLandingFrameQuantiles": [
+        9.00490951538086,
+        10.795252227783203,
+        13.371711730957031,
+        17.741958618164062,
+        22.275901794433594,
+        93.38577880859374,
+        128.89698791503906
+      ],
+      "group": "adult leaf 1"
+    },
+    {
+      "actualOriginalEndedBeforeLanding": 0,
+      "actualOriginalFallingRows": 2521,
+      "actualOriginalFlightFrameQuantiles": [
+        16.438030242919922,
+        18.675554275512695,
+        19.570476531982422,
+        21.068004608154297,
+        22.214933395385742,
+        23.38475227355957,
+        24.73889923095703
+      ],
+      "actualOriginalHorizontalPreGroundShrinkOver20Percent": 648,
+      "actualOriginalHorizontalPreGroundShrinkOver50Percent": 121,
+      "actualOriginalHorizontalScaleAtReleaseNormalizedQuantiles": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualOriginalHorizontalScaleChangeReleaseToLandingFractionQuantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.01866680383682251,
+        0.20597314834594727,
+        0.4032684564590454,
+        0.6707439422607422
+      ],
+      "actualOriginalLessThanOneGroundedFrame": 0,
+      "actualOriginalLifetimeAfterLandingFrameQuantiles": [
+        9.00091552734375,
+        10.729133605957031,
+        13.405183792114258,
+        17.669723510742188,
+        21.94138526916504,
+        92.57250213623047,
+        130.28201293945312
+      ],
+      "group": "adult leaf 2"
+    },
+    {
+      "actualOriginalEndedBeforeLanding": 0,
+      "actualOriginalFallingRows": 806,
+      "actualOriginalFlightFrameQuantiles": [
+        16.438030242919922,
+        18.52815818786621,
+        19.263540267944336,
+        20.56174373626709,
+        21.95018434524536,
+        23.30058479309082,
+        24.73889923095703
+      ],
+      "actualOriginalHorizontalPreGroundShrinkOver20Percent": 200,
+      "actualOriginalHorizontalPreGroundShrinkOver50Percent": 41,
+      "actualOriginalHorizontalScaleAtReleaseNormalizedQuantiles": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualOriginalHorizontalScaleChangeReleaseToLandingFractionQuantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.01067313551902771,
+        0.19716493785381317,
+        0.4211108982563019,
+        0.6720697283744812
+      ],
+      "actualOriginalLessThanOneGroundedFrame": 0,
+      "actualOriginalLifetimeAfterLandingFrameQuantiles": [
+        9.031942367553711,
+        10.57572078704834,
+        13.317940711975098,
+        17.58161163330078,
+        21.76085901260376,
+        90.74344635009766,
+        128.86109924316406
+      ],
+      "group": "adult leaf 3"
+    },
+    {
+      "actualOriginalEndedBeforeLanding": 0,
+      "actualOriginalFallingRows": 1431,
+      "actualOriginalFlightFrameQuantiles": [
+        7.5315351486206055,
+        10.117145538330078,
+        10.98694372177124,
+        11.902654647827148,
+        12.824958801269531,
+        13.55512809753418,
+        15.05004596710205
+      ],
+      "actualOriginalHorizontalPreGroundShrinkOver20Percent": 404,
+      "actualOriginalHorizontalPreGroundShrinkOver50Percent": 17,
+      "actualOriginalHorizontalScaleAtReleaseNormalizedQuantiles": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualOriginalHorizontalScaleChangeReleaseToLandingFractionQuantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.03456556797027588,
+        0.23178347945213318,
+        0.36728543043136597,
+        0.5940269231796265
+      ],
+      "actualOriginalLessThanOneGroundedFrame": 0,
+      "actualOriginalLifetimeAfterLandingFrameQuantiles": [
+        8.94995403289795,
+        11.303146362304688,
+        13.009241104125977,
+        17.105915069580078,
+        21.10485553741455,
+        22.843524932861328,
+        25.98308563232422
+      ],
+      "group": "age-fill leaf"
+    },
+    {
+      "actualOriginalEndedBeforeLanding": 0,
+      "actualOriginalFallingRows": 7,
+      "actualOriginalFlightFrameQuantiles": [
+        18.0,
+        18.0,
+        18.0,
+        18.0,
+        18.0,
+        18.0,
+        18.0
+      ],
+      "actualOriginalHorizontalPreGroundShrinkOver20Percent": 7,
+      "actualOriginalHorizontalPreGroundShrinkOver50Percent": 4,
+      "actualOriginalHorizontalScaleAtReleaseNormalizedQuantiles": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualOriginalHorizontalScaleChangeReleaseToLandingFractionQuantiles": [
+        0.21201777458190918,
+        0.29349766969680785,
+        0.3983081877231598,
+        0.5445055961608887,
+        0.6671329736709595,
+        0.7431381225585938,
+        0.8398434519767761
+      ],
+      "actualOriginalLessThanOneGroundedFrame": 0,
+      "actualOriginalLifetimeAfterLandingFrameQuantiles": [
+        6.0,
+        6.6,
+        7.5,
+        9.0,
+        10.5,
+        11.4,
+        12.0
+      ],
+      "group": "juvenile leaf"
+    },
+    {
+      "actualOriginalEndedBeforeLanding": 0,
+      "actualOriginalFallingRows": 439,
+      "actualOriginalFlightFrameQuantiles": [
+        6.368592262268066,
+        9.518865394592286,
+        10.585740089416504,
+        11.52458667755127,
+        12.43269681930542,
+        13.04368839263916,
+        14.438682556152344
+      ],
+      "actualOriginalHorizontalPreGroundShrinkOver20Percent": 18,
+      "actualOriginalHorizontalPreGroundShrinkOver50Percent": 0,
+      "actualOriginalHorizontalScaleAtReleaseNormalizedQuantiles": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualOriginalHorizontalScaleChangeReleaseToLandingFractionQuantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.01325380802154541,
+        0.06708431243896484,
+        0.13402193784713742,
+        0.3161255121231079
+      ],
+      "actualOriginalLessThanOneGroundedFrame": 0,
+      "actualOriginalLifetimeAfterLandingFrameQuantiles": [
+        8.003277778625488,
+        8.45423469543457,
+        9.057540893554688,
+        9.85119342803955,
+        10.87133502960205,
+        11.516622352600098,
+        11.999197959899902
+      ],
+      "group": "juvenile node leaf"
+    },
+    {
+      "actualOriginalEndedBeforeLanding": 0,
+      "actualOriginalFallingRows": 19,
+      "actualOriginalFlightFrameQuantiles": [
+        11.453878402709961,
+        12.697850227355957,
+        13.458797454833984,
+        14.0,
+        14.0,
+        14.0,
+        14.0
+      ],
+      "actualOriginalHorizontalPreGroundShrinkOver20Percent": 19,
+      "actualOriginalHorizontalPreGroundShrinkOver50Percent": 19,
+      "actualOriginalHorizontalScaleAtReleaseNormalizedQuantiles": [
+        0.9994264245033264,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualOriginalHorizontalScaleChangeReleaseToLandingFractionQuantiles": [
+        0.5203263759613037,
+        0.589678955078125,
+        0.6757619678974152,
+        0.7853314280509949,
+        0.9448113441467285,
+        0.9627292037010193,
+        0.9697881937026978
+      ],
+      "actualOriginalLessThanOneGroundedFrame": 1,
+      "actualOriginalLifetimeAfterLandingFrameQuantiles": [
+        0.9999847412109375,
+        1.0,
+        1.4229984283447266,
+        3.3352766036987305,
+        4.0,
+        4.0,
+        4.0
+      ],
+      "group": "leader juvenile leaf"
+    },
+    {
+      "actualOriginalEndedBeforeLanding": 0,
+      "actualOriginalFallingRows": 4,
+      "actualOriginalFlightFrameQuantiles": [
+        14.0,
+        14.0,
+        14.0,
+        14.0,
+        14.0,
+        14.0,
+        14.0
+      ],
+      "actualOriginalHorizontalPreGroundShrinkOver20Percent": 4,
+      "actualOriginalHorizontalPreGroundShrinkOver50Percent": 4,
+      "actualOriginalHorizontalScaleAtReleaseNormalizedQuantiles": [
+        0.9602629542350769,
+        0.9622908473014832,
+        0.9653326869010925,
+        0.9731082618236542,
+        0.980836495757103,
+        0.9837931215763092,
+        0.98576420545578
+      ],
+      "actualOriginalHorizontalScaleChangeReleaseToLandingFractionQuantiles": [
+        0.9887983202934265,
+        0.9888832211494446,
+        0.9890105724334717,
+        0.989282876253128,
+        0.9895302355289459,
+        0.9896126866340638,
+        0.9896676540374756
+      ],
+      "actualOriginalLessThanOneGroundedFrame": 0,
+      "actualOriginalLifetimeAfterLandingFrameQuantiles": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "group": "nursery leaf"
+    },
+    {
+      "actualOriginalEndedBeforeLanding": 66,
+      "actualOriginalFallingRows": 4614,
+      "actualOriginalFlightFrameQuantiles": [
+        7.606367111206055,
+        10.49488525390625,
+        11.362479209899902,
+        12.352972507476807,
+        13.264050006866455,
+        14.042076587677002,
+        16.090795516967773
+      ],
+      "actualOriginalHorizontalPreGroundShrinkOver20Percent": 719,
+      "actualOriginalHorizontalPreGroundShrinkOver50Percent": 286,
+      "actualOriginalHorizontalScaleAtReleaseNormalizedQuantiles": [
+        0.24800284206867218,
+        0.8689453899860382,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actualOriginalHorizontalScaleChangeReleaseToLandingFractionQuantiles": [
+        -2.7105712890625,
+        -0.03806693553924559,
+        0.0,
+        0.0,
+        0.05504530668258667,
+        0.354164385795593,
+        1.0
+      ],
+      "actualOriginalLessThanOneGroundedFrame": 77,
+      "actualOriginalLifetimeAfterLandingFrameQuantiles": [
+        -4.8403472900390625,
+        11.287672138214111,
+        15.965649366378784,
+        21.12960147857666,
+        26.221339225769043,
+        30.494794464111326,
+        41.1195068359375
+      ],
+      "group": "young heart"
+    }
+  ],
+  "kind": "Actual current C3.9 stored native scalar + exact authored geometry node size formula audit, not optical or evaluated native motion",
+  "limit": "Actual saved native scalar fields and source graph size math; not native evaluated or optical. Genuine leaf geometrical shrinking in air is distinct from natural leaf curl/rotation. Preserve original attached donor geometry, owner, all old source clocks, drift and flight. A possible separate correction is keep actual release dimensions through flight, place same real blade against actual original soil mesh and fade/settle only after actual contact; only adjust originally impossible grounded lifetimes if present and independently measured. Do not change living-season attached geometry.",
+  "nativeStarted": false
+}

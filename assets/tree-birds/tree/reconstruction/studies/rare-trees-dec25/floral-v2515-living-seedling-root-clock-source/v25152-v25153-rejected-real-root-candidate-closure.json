@@ -1,0 +1,30 @@
+{
+  "scope": "Actual native-derived source-only ten-age root collar geometry candidate. Both V25152 and V25153 held; V25153 all true grade/contact and severe physical area non-regression across actual dates, but two early hard-fold-count regressions. No native launch, original geometry remains unmodified, no threshold relaxation.",
+  "source_files": [
+    {
+      "path": "actual-camellia-seedling-root-clock-v25152-real-corrected-zipper-candidate.json",
+      "bytes": 160111,
+      "sha256": "80930d8bb9dd50c7a275d13d7c99a8407544a19a936862358086522b07f90402"
+    },
+    {
+      "path": "audit_living_seedling_root_clock_candidate_v25152_actual_corrected_zipper.py",
+      "bytes": 10385,
+      "sha256": "f706f13a437ae3c345b8d5b2e438cadedbc454fffa13c851278d177faf959c2b"
+    },
+    {
+      "path": "actual-camellia-seedling-root-clock-v25153-hybrid-candidate.json",
+      "bytes": 164349,
+      "sha256": "0977184c2dac60cb182a5c774178cc25ef239e2dd728e20f502d05a6d2bd8589"
+    },
+    {
+      "path": "audit_living_seedling_root_clock_candidate_v25153_hybrid.py",
+      "bytes": 10086,
+      "sha256": "78b7597b440d8860f714a2415e87c5f83b66d0966dde2212bfd9e5af1c189596"
+    },
+    {
+      "path": "living_seedling_root_clock_v25153_true_throat_tangent.py",
+      "bytes": 8499,
+      "sha256": "47deabc08deaa4930934edd12e6b071ad46748398dc9cd76f50a0343840a2bd3"
+    }
+  ]
+}

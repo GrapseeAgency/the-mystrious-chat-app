@@ -1,0 +1,429 @@
+{
+  "actual_leaf_native_static": {
+    "actual_exact_source_mount_and_pose_hashes": true,
+    "actual_new_leaf_graph_sha256": "6c6f899d6dd2eb45b83342610589d8fc44d848867c2d838dabf607c397c8393e",
+    "actual_same_three_animated_geometry_materials": true,
+    "leaf": "V12 adult year two \u00b7 true existing leaf stations",
+    "prototype": "V12 adult year two original-shape prototype"
+  },
+  "actual_organ_native_static": {
+    "actual_266_spring_266_autumn_opposed_buds": true,
+    "actual_398_separate_attached_and_398_detached_wing_members": true,
+    "actual_all_native_simple_valid_drivers_and_mesh_attributes_exact": true,
+    "actual_native_attached_groups": 9,
+    "actual_native_wing_actor_count": 398,
+    "actual_true_40_flower_and_40_same_fertile_peduncle_sites": true
+  },
+  "actual_paired_fertile_samara_count": 199,
+  "actual_spring_flower_count": 584,
+  "flight_gate": {
+    "actual_geometry_group_sha256": "3c53b509ad31e914397608aab36cf8c744b1019e56d364bbbc6311704246fb8b",
+    "geometry_group": "V12 real wing visible exactly on separation",
+    "native_boolean_input": "Socket_1"
+  },
+  "leaf": {
+    "actual_720_old_frames_new_cohort_empty": true,
+    "actual_new_phenology_graph_sha256": "6c6f899d6dd2eb45b83342610589d8fc44d848867c2d838dabf607c397c8393e",
+    "actual_new_source_pose_sha256": "804b8ab68cae85468725bcebb4d138fb26877bd2556cd6fe250150dce9d66f65",
+    "actual_old_leaf_graph_sha256": "9e545f1f077bf7c132f0d620406fdd8ae357109bdd8789bd3bfcfd3e03bb291f",
+    "actual_original_adult_separate_open_gate": {
+      "actual_adult_open_duration27": true,
+      "actual_adult_open_start_relative_f369_plus_leaf_phase_times38": true,
+      "actual_first_growth_gate_zero_relative_f356": true,
+      "actual_new_adult_first_frame721_has_no_blade_instances": true
+    },
+    "actual_original_blade_geometry_exact": true,
+    "actual_separate_adult_action": {
+      "actual_original_action_sha256": "db138f64d494ffb6c56d8b45f0332bf13afe9ee79eebad07180fd84177720f32",
+      "actual_shifted_action_sha256": "4ef4d37af3d8f22ae633d70f06da1d5759e45555fe30d17fb6c9be078a1c8ce5",
+      "new_action": "V12 year two \u00b7 Key.001Action",
+      "original_action": "Key.001Action"
+    },
+    "new_leaf": "V12 adult year two \u00b7 true existing leaf stations",
+    "new_leaf_materials": [
+      {
+        "new_material": "V12 adult year two \u00b7 Olive copper petiole",
+        "original_graph_sha256": "ba300ec5be13673d804ee36f111a9b9ec4c78604fc609ee7f3a8dd431de06cf5",
+        "original_material": "Olive copper petiole",
+        "shift": {
+          "actual_original_action_sha256": "f2be52ba9e2c1c6ca4bd274c1c2a9bc36b06fd9a1932a5dc205e7ea30c5e7548",
+          "actual_shifted_action_sha256": "59421bf3c45c764b22110faded1d37ccee3ba40256f62d376a1319acec4cd18b",
+          "new_action": "V12 year two \u00b7 Shader NodetreeAction",
+          "original_action": "Shader NodetreeAction"
+        }
+      },
+      {
+        "new_material": "V12 adult year two \u00b7 Maple blade \u00b7 seasonal pigments",
+        "original_graph_sha256": "a3a70f197c6e8fbc710d333287eae9f50cd8338bcf4b85abc9cabcd755130615",
+        "original_material": "Maple blade \u00b7 seasonal pigments",
+        "shift": {
+          "actual_original_action_sha256": "f2be52ba9e2c1c6ca4bd274c1c2a9bc36b06fd9a1932a5dc205e7ea30c5e7548",
+          "actual_shifted_action_sha256": "59421bf3c45c764b22110faded1d37ccee3ba40256f62d376a1319acec4cd18b",
+          "new_action": "V12 year two \u00b7 Shader NodetreeAction.001",
+          "original_action": "Shader NodetreeAction.001"
+        }
+      },
+      {
+        "new_material": "V12 adult year two \u00b7 Maple minute underside structure",
+        "original_graph_sha256": "5c46f4158f70d3f5f5074e90cd9afe5790a697db3baf08b566ecfcd93eb709c9",
+        "original_material": "Maple minute underside structure",
+        "shift": {
+          "actual_original_action_sha256": "f2be52ba9e2c1c6ca4bd274c1c2a9bc36b06fd9a1932a5dc205e7ea30c5e7548",
+          "actual_shifted_action_sha256": "59421bf3c45c764b22110faded1d37ccee3ba40256f62d376a1319acec4cd18b",
+          "new_action": "V12 year two \u00b7 Shader NodetreeAction.002",
+          "original_action": "Shader NodetreeAction.002"
+        }
+      }
+    ],
+    "new_leaf_mesh": "V12 true mature adult leaf station mesh",
+    "original_leaf": "Opposite leaf pairs \u00b7 authored mounts on original axis ancestr"
+  },
+  "ledger_summaries": {
+    "attached_carriers": {
+      "canonical_json_bytes": 665911,
+      "canonical_json_sha256": "22a3a0b65bd627c632f1905cbaaf93ce3454a392c708763f4b7c6c547418e380",
+      "count": 9
+    },
+    "detached_wing_actors": {
+      "canonical_json_bytes": 674486,
+      "canonical_json_sha256": "91ddd8088a238259b27f1a27d83d79dfdcb73cef6377877fe077b5595c007d5a",
+      "count": 398
+    }
+  },
+  "native_bytes": 38647137,
+  "native_sha256": "f619f322f3820785b36a4d72781c186896182923ac07bdd8bf73a0c2bbadd693",
+  "new_adult_source_frame_span": [
+    721,
+    1085
+  ],
+  "original_V11_native_wood_readback": {
+    "actual_15_shape_rows": [
+      {
+        "actual_exact_pose_sha256": "971d2a9b6b2d4b1281a4b95b97fc87ac545bed109c6f475f7edddcc8e761d68f",
+        "actual_existing_source_seat_error_m": 0.0,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 0,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 0,
+          "minimum_forward_edge_projection_m": 0.0
+        },
+        "shape_key": "Basis"
+      },
+      {
+        "actual_exact_pose_sha256": "ead7a6ecff4bf1e3c47f40599072fdedb5fabea2f3cad937a4a7b1e053f71100",
+        "actual_existing_source_seat_error_m": 0.0,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 24,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 2,
+          "minimum_forward_edge_projection_m": 0.0001382795560724433
+        },
+        "shape_key": "Authored pose 020"
+      },
+      {
+        "actual_exact_pose_sha256": "d8d34391d23951cca92f5bb606f21b518f63fbd360163f7355c41abedc5ea3df",
+        "actual_existing_source_seat_error_m": 1.45538336264181e-10,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 74,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 5,
+          "minimum_forward_edge_projection_m": 0.00011464205412578253
+        },
+        "shape_key": "Authored pose 040"
+      },
+      {
+        "actual_exact_pose_sha256": "e222c963147739b53b7f3dce5998033a97b84cb3077f9da8fa7408b4d74ad9c4",
+        "actual_existing_source_seat_error_m": 0.0,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 130,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 11,
+          "minimum_forward_edge_projection_m": 5.7517693303669213e-05
+        },
+        "shape_key": "Authored pose 064"
+      },
+      {
+        "actual_exact_pose_sha256": "9346f4389df4d16231123193147bc05f752351f5d44eaf6e6a3ecc7225daa137",
+        "actual_existing_source_seat_error_m": 5.5380421680653565e-09,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 184,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 14,
+          "minimum_forward_edge_projection_m": 1.4160623346560736e-05
+        },
+        "shape_key": "Authored pose 088"
+      },
+      {
+        "actual_exact_pose_sha256": "507e007b97840c5eaecc5e7519f79c074bae8306bc9b98e78a532fa68317d7f1",
+        "actual_existing_source_seat_error_m": 7.681153157066729e-09,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 246,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 19,
+          "minimum_forward_edge_projection_m": 1.5949364612929475e-05
+        },
+        "shape_key": "Authored pose 112"
+      },
+      {
+        "actual_exact_pose_sha256": "e3f3c7988e97247a577179577bd3f19293081daa821fa84ecbe8f4735e1c7f0e",
+        "actual_existing_source_seat_error_m": 2.081257847229317e-09,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 315,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 24,
+          "minimum_forward_edge_projection_m": 1.829916780764656e-05
+        },
+        "shape_key": "Authored pose 140"
+      },
+      {
+        "actual_exact_pose_sha256": "4d02b92a3c62219ef7381aaaac721b79ac96fd113a5372fb64034f56113fd71b",
+        "actual_existing_source_seat_error_m": 2.5258403649720705e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 371,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 30,
+          "minimum_forward_edge_projection_m": 2.0821613767912433e-05
+        },
+        "shape_key": "Authored pose 168"
+      },
+      {
+        "actual_exact_pose_sha256": "607a97954d4eb22c423eb03ba6676fefde3e519fb836433df5a72501f3bdc0ef",
+        "actual_existing_source_seat_error_m": 1.1845576148313187e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 424,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 36,
+          "minimum_forward_edge_projection_m": 2.3408429254349842e-05
+        },
+        "shape_key": "Authored pose 196"
+      },
+      {
+        "actual_exact_pose_sha256": "8f671080a6527851da62bd827e033c13310d5828b80d18fc475cbf6757f430e1",
+        "actual_existing_source_seat_error_m": 1.349933597120919e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 476,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 42,
+          "minimum_forward_edge_projection_m": 2.5388715108296446e-05
+        },
+        "shape_key": "Authored pose 224"
+      },
+      {
+        "actual_exact_pose_sha256": "a85b14b4f882718bbb8d811f90d9d6d2e5e1516a313f70c23e6dd5aef37baf95",
+        "actual_existing_source_seat_error_m": 1.3366341590881351e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 526,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 47,
+          "minimum_forward_edge_projection_m": 2.746596352792811e-05
+        },
+        "shape_key": "Authored pose 250"
+      },
+      {
+        "actual_exact_pose_sha256": "d16190a6959397211fda5a2327960cd9a331848f3981451b0f57447e21bc87f5",
+        "actual_existing_source_seat_error_m": 1.698738580262879e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 583,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 54,
+          "minimum_forward_edge_projection_m": 3.012174001801476e-05
+        },
+        "shape_key": "Authored pose 280"
+      },
+      {
+        "actual_exact_pose_sha256": "37970ddd6d616ae60b023abbb2ad542ee7cd3678c7c4658b582d4ed9d7839a18",
+        "actual_existing_source_seat_error_m": 2.3957990394254836e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 643,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 61,
+          "minimum_forward_edge_projection_m": 3.1686703647048574e-05
+        },
+        "shape_key": "Authored pose 312"
+      },
+      {
+        "actual_exact_pose_sha256": "9c7faef58c15d2bceb2c0e6282075a8cc22e610be7408325464827137d4285d4",
+        "actual_existing_source_seat_error_m": 2.9877896888944704e-08,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 685,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 65,
+          "minimum_forward_edge_projection_m": 4.28238354393524e-05
+        },
+        "shape_key": "Authored pose 340"
+      },
+      {
+        "actual_exact_pose_sha256": "84084f90485105a615f52e93f9d3847364f9d13960407e12142ed4882264ce5b",
+        "actual_existing_source_seat_error_m": 3.725290298461914e-09,
+        "actual_leader_ring_geometry": {
+          "actual_all_leader_ring_spans": 685,
+          "actual_backfolded_longitudinal_edges": 0,
+          "actual_leader_join_count": 65,
+          "minimum_forward_edge_projection_m": 4.2810016817306335e-05
+        },
+        "shape_key": "Authored pose 366"
+      }
+    ],
+    "actual_bark_material_name": "Acer palmatum V11 \u00b7 living shallow longitudinal cortex",
+    "actual_exact_former_f88_support_rows": [
+      {
+        "actual_seat_delta_m": 0.0,
+        "child": 195,
+        "exact_original_two_support_rings": true,
+        "existing_parent": 18,
+        "frame": 88,
+        "source_interpolated_ring": 2.58
+      },
+      {
+        "actual_seat_delta_m": 0.0,
+        "child": 88,
+        "exact_original_two_support_rings": true,
+        "existing_parent": 18,
+        "frame": 88,
+        "source_interpolated_ring": 2.58
+      }
+    ],
+    "actual_exact_preserved_old_grass_material_indices_for_kept_faces": true,
+    "actual_new_grass_shape_sha256": "e6a37dfc3a2b5e9dc9f98ff53dd8be8c95ded26da6496e03d3bc386eee9a93cf",
+    "actual_new_grass_tip_field_sha256": "fdda1151ee6e18f6dca2fdd1e7d01f6cdc09f56723e0eef407fc56825725ec32",
+    "actual_new_pose_sha256": "5d598ecdb243b3eb2083a977f5f9c532e69e8621680cfe53e937f7cdcd3f3ca0",
+    "actual_new_topology_sha256": "272e48861b6e994ab194784e17c2867d11f06f7bd78a307ed05bf58d62d5280f",
+    "actual_new_wood_field_hashes": {
+      "Maple V11 living metric axial and circular chart": "ab9bef6af781e45f19cb9bc8919eb02be07efe03fe4d0d2535929a141608c1a4",
+      "Maple V9 adult local radius": "9586db0238b1089cffe01514978a106518ffc12625b132a8dd9215f07003ff42",
+      "Maple V9 original birth": "350de0e9b8da6bf7e457ab464f442bebf4943d189cc23882a13e712821806925",
+      "Maple V9 rest height above actual grade": "ebd4218372293e2f77f0bcc7d6a8b7b3ac65400bef43bb916a120f91ea15cd06",
+      "Maple V9 rest position": "84084f90485105a615f52e93f9d3847364f9d13960407e12142ed4882264ce5b"
+    },
+    "actual_same_wind_group": "Natural common stem/leaf wind",
+    "actual_unchanged_60_appended_sha256": "4c05a2fde8aa35012905d7fa393af5262efa74a8f2932ca00a5c9b8398a112f2"
+  },
+  "original_exact_camera_sha256": "a0f9b23e54549094ff2e4d37cb007ca6a97d00b4ee182dc907d13a4833aacd09",
+  "original_exact_leaf_sha256": "39cd8504e5523a629972ba21eed8f2e5938ed8f0545bbb77225187f094dee722",
+  "original_first_720_source_frames_preserved": true,
+  "original_full_author_proof": {
+    "bytes": 2396771,
+    "local_only": true,
+    "sha256": "0012c9254b8eb28d90d691f54753a93748a61c471b39fc0a274db63cc9c548b6"
+  },
+  "prototypes": {
+    "V12 opposed living winter bud": {
+      "actual_face_material_sha256": "ce365e42ccb1bb1e0769140e513047ef1c854a2021db1db039b9b0d4c24f8bfc",
+      "actual_face_sha256": "238cc858453c9b0e3c96abce0033b5fd5a4bfb2f069489e37b7a1249c2a91d12",
+      "actual_materials": [
+        "V12 bud_core",
+        "V12 bud_papery_margin",
+        "V12 bud_scale"
+      ],
+      "actual_vertex_f32_sha256": "f257f5247bd2970df034bde1af62b47aa65f2b87027e7c1b2e9b745e834174d5",
+      "faces": 432,
+      "vertices": 480
+    },
+    "V12 same fertile peduncle 0": {
+      "actual_face_material_sha256": "1213e8b6ee69a94ca82a65d6bb2b10b725aa1ab58c88c131b9fd6c4cc6be982e",
+      "actual_face_sha256": "1451f0e68adda45dc77ffc60a722dc9bc98babbda952d1b7e59cb760c44f040a",
+      "actual_materials": [
+        "V12 pedicel",
+        "V12 peduncle"
+      ],
+      "actual_vertex_f32_sha256": "193f8047e22cc862e2a76df55dbe3083d0fb871aa8147fa5fdf410997e97b0f9",
+      "faces": 96,
+      "vertices": 137
+    },
+    "V12 same fertile peduncle 1": {
+      "actual_face_material_sha256": "caf77ee095ab1b107a765ee4882b51d5f8c2863099a8e6d3096c883fc7b59c3e",
+      "actual_face_sha256": "731ab4a23237c531f0f16b9391451e063f222536225fdb5d09fc5ead5cd80e94",
+      "actual_materials": [
+        "V12 pedicel",
+        "V12 peduncle"
+      ],
+      "actual_vertex_f32_sha256": "81ad2e56836e5f2088c77d23840a6418e9af0d815f381b49b283cc386cfd5d18",
+      "faces": 118,
+      "vertices": 169
+    },
+    "V12 same fertile peduncle 2": {
+      "actual_face_material_sha256": "21f197edc1d8e2e397fb4b51e968ab0df4906c2ed464031ce76707eddf560077",
+      "actual_face_sha256": "b7e8c31852f902ff564b8b21b4836c97c5ccc3bed46b8ee088285a3640d55601",
+      "actual_materials": [
+        "V12 pedicel",
+        "V12 peduncle"
+      ],
+      "actual_vertex_f32_sha256": "23a4baeb6e4a6b2a8a3e6171339c9ec8bf8786ed3a6a80ea52a3ac859bb5d869",
+      "faces": 132,
+      "vertices": 189
+    },
+    "V12 single actual samara member": {
+      "actual_face_material_sha256": "5a9e3737f0d948f73aee7ea8099d14e83d8059f3f483506c94bf296b736efa15",
+      "actual_face_sha256": "d879bad553628a5c5fab2290241770e2291dfc07ca39543d343222228c5c8913",
+      "actual_materials": [
+        "V12 nutlet",
+        "V12 samara_edge",
+        "V12 samara_vein",
+        "V12 samara_wing"
+      ],
+      "actual_vertex_f32_sha256": "9386611e86bae8615f36338ab738df919f471917155f7c3d9bbf2888e264d7a3",
+      "faces": 177,
+      "vertices": 183
+    },
+    "V12 small actual flower cluster 0": {
+      "actual_face_material_sha256": "e97ba0fa3ecb00cbdf18989ac36452c0822b87dc2f33c6b597f1a2ee5d3d118c",
+      "actual_face_sha256": "f60581abd660b7e14371969b26168c3ceb95a8b846e985e7dd7006c35266a2c3",
+      "actual_materials": [
+        "V12 anther",
+        "V12 disk",
+        "V12 filament",
+        "V12 ovary",
+        "V12 pedicel",
+        "V12 peduncle",
+        "V12 petal",
+        "V12 sepal",
+        "V12 style"
+      ],
+      "actual_vertex_f32_sha256": "87d1ab606d8f2c526eda4918d4b59e0526cfc301f16f5b8dd7cfe3ec994c125d",
+      "faces": 7684,
+      "vertices": 7789
+    },
+    "V12 small actual flower cluster 1": {
+      "actual_face_material_sha256": "00dc94ed32ed0cc598ab04d76fcfbed2326d359c34db54f136ab077d7b2a1820",
+      "actual_face_sha256": "bdf10806e2e5d304e44e677110834c0be44433f967ac1fde25ca201c43a3970a",
+      "actual_materials": [
+        "V12 anther",
+        "V12 disk",
+        "V12 filament",
+        "V12 ovary",
+        "V12 pedicel",
+        "V12 peduncle",
+        "V12 petal",
+        "V12 sepal",
+        "V12 style"
+      ],
+      "actual_vertex_f32_sha256": "b189f25199191f2848b11b236b26567445944406df4f79cbdd69703f0a89a0e9",
+      "faces": 9593,
+      "vertices": 9719
+    },
+    "V12 small actual flower cluster 2": {
+      "actual_face_material_sha256": "2795c34ebed41ad48710b4426d073ce55750093619a700fa3fae732f449bfcf8",
+      "actual_face_sha256": "bc0ce3d1ff6ab3e24f192e9cfd0df614bb4b3f27539768589db78789e16e8dae",
+      "actual_materials": [
+        "V12 anther",
+        "V12 disk",
+        "V12 filament",
+        "V12 ovary",
+        "V12 pedicel",
+        "V12 peduncle",
+        "V12 petal",
+        "V12 sepal",
+        "V12 style"
+      ],
+      "actual_vertex_f32_sha256": "9fcf7537d371899de32c0e822547794961813e934e5c8d29aca752a7560ac04f",
+      "faces": 10887,
+      "vertices": 11027
+    }
+  },
+  "scope": "V12 distinct adults second real growing season from exact V11; first 720 source dates, existing wood, clock, optics, materials and original ground remain immutable. Native source candidate, optics separately.",
+  "source_V11_optic_RGB_sha256": "67a756614a02e30d99fc883876a7e1fe4434278dd4a56920f3d11b5913579f90",
+  "source_V11_sha256": "e80fac8c82ca68e5a26c05452dd0ce3ab4ff1e6881b419b1c66c23a8264deb54",
+  "source_V11_stock_sha256": "b8cbaca95a32075f175aeda15a3da69cf49b31cd80e9d9ed91801a64f84c6f20",
+  "source_pure_SHA256": "c714f385d76b10d0dde1c8fe58ffbd1eef3bbb7f609f0360911f4ec47dea730b",
+  "summary_scope": "Readable factual summary of exact actual native author proof, not a replacement or reconstructible copy of the full actor ledgers or native scene; both remain local. No remote binary or final art acceptance."
+}

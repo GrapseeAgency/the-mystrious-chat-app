@@ -1,0 +1,138 @@
+{
+  "actual_native_guard": {
+    "guards": {
+      "address_space_bytes": 6442450944,
+      "cpus": [
+        0,
+        1
+      ],
+      "mode": "proof",
+      "network_seccomp_deny_rules": 21,
+      "no_new_privileges": true,
+      "per_file_bytes": 4000000,
+      "socket_eperm_proofs": 3
+    },
+    "native_author_guard_sha256": "b7a518c0034b7d8464796d0110c6f703d2678ea85c76799227041e96395c0ae8",
+    "native_author_receipt_sha256": "2f03d425b7347a5bc8ae9f8f984d6b6513d590a71d1c26179ca17b7723919131",
+    "native_binary_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+    "native_master_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+    "native_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+    "native_reopen_guard_sha256": "d6769781c1374089db0c4d0126c83e00921399b7a5c48c736927074a0b33aa09",
+    "peak_sampled_descendant_rss_kib": 1448460,
+    "private_witness_sha256": "72b3f5eca6e09a69096221c7502f89544f90fabf6cd5dca46a7030c4678d9fb8",
+    "review_renderer_sha256": "648439a5499320818d1923b39c1f86ce2ef27affda2bf98f7d839d22f53ea607",
+    "schema": "anuxeve.rare-tree.r6-rounded-side-root-mantle-matched-optical-slot.v1",
+    "source_manifest_sha256": "212d348e4106bee5e1b3954a2c9151636245fc97b61d4253ad498df78847b7d2",
+    "wall_seconds": 110.92
+  },
+  "bark_source_proof_sha256": "22be0d907bde579d0112567839d0ee12d68f1da1ea7350f29be45f4ba9088326",
+  "camera": {
+    "lens_mm": 42.0,
+    "location": [
+      2.293846607208252,
+      -2.0101661682128906,
+      1.6200000047683716
+    ],
+    "rotation_euler": [
+      1.1350672245025635,
+      4.201550396487619e-08,
+      0.851213812828064
+    ],
+    "sensor_height_mm": 24.0
+  },
+  "crop": {
+    "actual_projected_margins_pixels": [
+      93.7694482642047,
+      66.068268102814,
+      85.18834046249049,
+      25.021080696823162
+    ],
+    "full_reference_resolution": [
+      768,
+      512
+    ],
+    "output_resolution": [
+      522,
+      416
+    ],
+    "pixel_bounds_bottom_origin_exclusive": [
+      96,
+      32,
+      618,
+      448
+    ],
+    "previous_same_crop_png_sha256": "1297d8082e0581fad60a4d55a3ce5af5c248ac28d255a09bf8788798f2325545",
+    "scope": "Same 522x416 crop at 768x512 camera and ray density; OIDN context differs from full-frame edges."
+  },
+  "denoiser": "OPENIMAGEDENOISE",
+  "edition": "native-v5.2r6-rounded-side-crests-and-fissures",
+  "frame": 506,
+  "geometry_source_proof_sha256": "0f6cc3c81215105d265f925f17a329ed723886ce83fca20da0b22c1e6455d6f6",
+  "growth_age": 1.0,
+  "height": 416,
+  "native_author_receipt_sha256": "2f03d425b7347a5bc8ae9f8f984d6b6513d590a71d1c26179ca17b7723919131",
+  "native_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+  "original_idat_chunks_crc_sha256": "252b8f791612830420352c6e3932e690c7a4fe4fedd668c5ad0354f19d515fb5",
+  "plan_sha256": "f82a1f69406fba75f15ce83f3275755296903f7060d74a4e8263c9e0a63d09cd",
+  "previous_native_png_sha256": "1297d8082e0581fad60a4d55a3ce5af5c248ac28d255a09bf8788798f2325545",
+  "previous_native_witness_sha256": "ee3f26cddb0be8671d60bf1325e3031db302a2654c780e772d6b4618a386df97",
+  "previous_optical_scope": "Actual previous independently guarded R5 root optics same lens, partial geometry improvement but art rejected; real existing source.",
+  "projection": {
+    "inside_fraction": 1.0,
+    "samples": 358,
+    "uv_max": [
+      0.6937651816894654,
+      0.8261307017640173
+    ],
+    "uv_min": [
+      0.24709563576068322,
+      0.1915395861383086
+    ]
+  },
+  "raw_png": {
+    "bytes": 282414,
+    "file": "Cambial-ginkgo-adult-root-front-cropped-f0506.png",
+    "sha256": "05d841abe586d0ea94a856655bb532f0fa4bf795ffa7a93cc2debc97fd92016c"
+  },
+  "removed_chunks": [
+    "eXIf",
+    "oFFs",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt",
+    "tEXt"
+  ],
+  "root_axes": {
+    "1": 37,
+    "2": 27,
+    "3": 41,
+    "4": 24,
+    "5": 40,
+    "6": 25,
+    "7": 34
+  },
+  "same_filtered_scanline_sha256": "4d7789e144239e4e98546b9d3031dc712df8813562b1026779646b62e95f1037",
+  "samples": 16,
+  "sanitized_png": {
+    "bytes": 281715,
+    "file": "Cambial-ginkgo-adult-root-front-cropped-f0506.png",
+    "sha256": "f56f98ba279c867a0972680597e39ba5f609bad9dd6a2eca9601fdf70f68c36f"
+  },
+  "schema": "anuxeve.rare-tree.r6-matched-root-lens-native-optics.v1",
+  "scope": "One actual native same inherited lens r6 rounded side root and actual coarse mantle/soil/physical bark and dense fine grass. No master change, no art acceptance, film or transfer claim.",
+  "season_clock": 2.5299603939056396,
+  "shot": "adult-root-front-cropped",
+  "source_sha256": "ebba271bc7ca4c4fb53a4a7ff472b569d80dab34e1052df2e2d1d1caf66509fa",
+  "source_unchanged": true,
+  "species": "ginkgo",
+  "turf_source_proof_sha256": "95ea7755873865540a0c48b29b87f54bbc5d9d568bffea18aedce8cdcdc0d039",
+  "view": "root",
+  "width": 522
+}

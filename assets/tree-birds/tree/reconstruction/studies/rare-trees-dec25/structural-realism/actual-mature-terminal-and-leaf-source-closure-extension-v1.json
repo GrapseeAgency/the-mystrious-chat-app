@@ -1,0 +1,271 @@
+{
+  "scope": "Exact additive readable closure for mature seasonal persistent woody terminal, real V2 near-tip woody source closure correction, all-age source region separation, genuine leaf pinna V3 basal root correction, and future guarded exact physical verification. No full native acceptance or binary source transfer; root main writer/lane only. Prior root+upper complete source closure and existing actual passed full upper receipts preserved. Full current root/upper proof priority remains.",
+  "previous_root_branch_full_input_closure_sha256": "2c7c3f4a9c6a0b345ffb69837252af42bb304e7cb96341f35b7b3e7014f7a279",
+  "source_extension_manifests": [
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-mature-terminal-wood-support-source-manifest-v3.json",
+      "sha256": "b0510dc9979c5cc352d4b5332e2ecbcad758a48fd367aabd47d8aa7744cd2ba8",
+      "bytes": 7435
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-leaf-pinna-proximal-seat-source-manifest-v3.json",
+      "sha256": "f264753a1972ad9d7166577e3de91df4110d0e46ca3c74f604bf25418393b484",
+      "bytes": 5102
+    }
+  ],
+  "existing_exact_readable_extension_members": [
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-distal-root-upper-merge-source-attempt1/jac-actual-merge-separation.json",
+      "bytes": 77836,
+      "sha256": "2c5ebdb486a7b38f2c440dc0d93876a8e1b78f751f5a2a6b14771ab9354d73c0"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-distal-root-upper-merge-source-attempt1/silk-actual-merge-separation.json",
+      "bytes": 85994,
+      "sha256": "e46796e3f68d6ef2d197fa645bb155ac73e82cb888c5eefe1f68b794c8b6ab62"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-donor-proximal-tube-source-preflight-holds.json",
+      "bytes": 843,
+      "sha256": "50b28ecec9e831cb4a8e7f6a8a14059d55f645765e5a949e5d0c9bad8baf8762"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-leaf-pinna-internal-contact-focal-v2-attempt1/jac-donor-6-actual-focal.json",
+      "bytes": 22329,
+      "sha256": "a14b911b40817f59934a3864f5a59e5e7eee53a22da9ab83a4942fea27fcf366"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-leaf-pinna-internal-contact-focal-v2-attempt1/silk-donor-3-actual-focal.json",
+      "bytes": 1472,
+      "sha256": "3a766dbbf2e45b72c4dbec22dbe5a4c2ee1311c3797aa8b22dd12b0943e68a3c"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-leaf-pinna-source-recipe-seat-forecast-v2-attempt1/jac-source-recipe-seat-forecast.json",
+      "bytes": 55378,
+      "sha256": "2b1a1c2e1542a35f2b724d63a219f3bc0323c78fcecee3fbe3e7239afe64ffcc"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-leaf-pinna-source-recipe-seat-forecast-v2-attempt1/silk-source-recipe-seat-forecast.json",
+      "bytes": 53200,
+      "sha256": "de1684148db92ccb26b8ac7b7767765764a996f3bf69963860e8ed42c974e51f"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-mature-seasonal-terminal-wood-persistence-witness-v2.json",
+      "bytes": 9924,
+      "sha256": "8be013b56fbf02b1751548a8ca1c1209fe5a1caf92ecea6a155a5cfc4b7d9988"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-mature-seasonal-terminal-wood-persistence-witness.json",
+      "bytes": 3250,
+      "sha256": "ece04cdd491dcdd68b4f5f333c5d3b239041c01fc133136876283fba58235f30"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-mature-terminal-donor-support-attempt1/jac-actual-mature-terminal-donor-support.json",
+      "bytes": 711229,
+      "sha256": "06e88f39bb830304204b28778dec1de08453fbe81107af5e4150bc7c574439b5"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-mature-terminal-donor-support-attempt1/silk-actual-mature-terminal-donor-support.json",
+      "bytes": 525441,
+      "sha256": "4a8ec2ae027e58acad26c3f85a34dd024f7e57ddb077d7d35ba78745a1bcbf60"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-native-leaf-pinna-selective-seat-v2-attempt1/jac-actual-leaf-pinna-seat-candidate.json",
+      "bytes": 111993,
+      "sha256": "cf4c78ec4d492d6ff09864a3de982b08a89e668170af7a5edfa36eb92644dd89"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-native-leaf-pinna-selective-seat-v2-attempt1/silk-actual-leaf-pinna-seat-candidate.json",
+      "bytes": 110251,
+      "sha256": "8d225104ec5e95c0b0fedf72b36e58a320721090dfdcc6980afea92042467273"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-native-leaf-pinna-selective-seat-v3-attempt2/jac-actual-leaf-pinna-seat-candidate.json",
+      "bytes": 138125,
+      "sha256": "d85ed5fafe56c34bfa23d1854f4414ec8cd330ca8ef8e7e6e725151ee052c7df"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-native-leaf-pinna-selective-seat-v3-attempt2/silk-actual-leaf-pinna-seat-candidate.json",
+      "bytes": 135119,
+      "sha256": "ff3053915bf8321f041b0faec70c125d88f453cf61fb8f19980b89d86184f0cc"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-pinna-source-probe-held-evidence.json",
+      "bytes": 1647,
+      "sha256": "35b7070233c643697f2ac7648bf33a661d81bc21592a6bce8847cee7be2839ab"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-terminal-distal-focal-contacts-attempt1/jac-actual-focal-contacts.json",
+      "bytes": 28425,
+      "sha256": "08ddbe4ff2895bee8e45f71d10477d708ff227b9461c60f9b282dd240cb3d6c9"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-terminal-distal-focal-contacts-attempt1/silk-actual-focal-contacts.json",
+      "bytes": 20606,
+      "sha256": "7714a5e272715b2d7988488cf9a25227bc4bfc4c26e49a4564bf570101b5cef5"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-terminal-distal-focal-contacts-v2-attempt1/jac-actual-focal-contacts.json",
+      "bytes": 1494,
+      "sha256": "5dca62c501c876e30492fe00e92dab83d7ec02751900d9c8a80b0676a3385ca0"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-terminal-distal-focal-contacts-v2-attempt1/silk-actual-focal-contacts.json",
+      "bytes": 1494,
+      "sha256": "f07693bef4cca41ed77cd41cd7c15179f363da0d937799b7f3cedd40d841e1d5"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-terminal-distal-wood-support-candidate-attempt1/jac-actual-distal-wood-source-candidate.json",
+      "bytes": 1870719,
+      "sha256": "e8613143127f79296792d22200d885f311ba91797d19668d11646c2ab14158fe"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-terminal-distal-wood-support-candidate-attempt1/silk-actual-distal-wood-source-candidate.json",
+      "bytes": 2076852,
+      "sha256": "3eae30f58016cd6a1dc576053a1df2de38bbfc53ad96038b642c973cb034f172"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-terminal-distal-wood-support-candidate-v2-attempt1/jac-actual-distal-wood-source-candidate.json",
+      "bytes": 2394801,
+      "sha256": "7d5cbcee7205911fe82daa5a6521be316fc98ec02655eab1444cf8be4340ece6"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual-terminal-distal-wood-support-candidate-v2-attempt1/silk-actual-distal-wood-source-candidate.json",
+      "bytes": 2480511,
+      "sha256": "dc70dc6fd577ecee7871db48d11f27533e328e23cf79d8e97757a431b60b90b5"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual_leaf_pinna_source_recipe_seat_forecast.py",
+      "bytes": 6154,
+      "sha256": "08b7db8cb72391bb4275bc0e6e7f99801d58ce4623bec2458861ae33b3b83c50"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual_leaf_pinna_source_recipe_seat_forecast_v2.py",
+      "bytes": 6159,
+      "sha256": "54f5cfd4275348db4dc1baa8f3fd91255c9795df13b10432e017e1f308bf87f8"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual_native_leaf_pinna_selective_seat_correction.py",
+      "bytes": 10448,
+      "sha256": "932a0b8cdd158c84e998bb8308bce59a9da13442acb36ad06cbe49fe4ba51938"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual_native_leaf_pinna_selective_seat_correction_v2.py",
+      "bytes": 10455,
+      "sha256": "42499519dbce01693e52412e3a63644ca047e641fc5529b447047a2b260f5618"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual_native_leaf_pinna_selective_seat_correction_v3.py",
+      "bytes": 12312,
+      "sha256": "83becc2d52cfc24bab95827287b6dacf99c57d953adb56cfa69c66db2549fe02"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual_terminal_distal_wood_support_candidate.py",
+      "bytes": 10481,
+      "sha256": "94731d7dec3e3b7dfe22614661a3121d134f5a3eb55092d407a620f8b399932d"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/actual_terminal_distal_wood_support_candidate_v2.py",
+      "bytes": 13726,
+      "sha256": "ad18eee05b2d2ff8943442ccddd63982c7fb056a17a94e4af4f136a9599d034f"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/audit_actual_mature_donor_proximal_tube_morphology.py",
+      "bytes": 7657,
+      "sha256": "4377ce7a10190f8ebaa21cb76b50a3235ae5730dd1a43cd7c66a39a0b582b9cb"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/audit_actual_mature_donor_proximal_tube_morphology_v2.py",
+      "bytes": 8725,
+      "sha256": "efc956acd566520bc42a2fedc08b366bdea02ab560f02fb3a521dca9dbb0f949"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/audit_actual_mature_terminal_organ_donor_support.py",
+      "bytes": 11451,
+      "sha256": "34b2aa50453a53210cc66eaa9400acb99dacab5cf87ce3ad6fe10a4453efcab3"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/no_network_distal_terminal_full_contacts_v2_exec.py",
+      "bytes": 3328,
+      "sha256": "66b5eab41bdee6112ad0ff170cd234eabe3580dd4664ca1cc5e449339c9a5c14"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/no_network_leaf_pinna_all_donor_batch_v3_exec.py",
+      "bytes": 3085,
+      "sha256": "3549fbbcfd5a3722cac2a44c9e32876eebb4e70c36cf8e3efec7cd4bf0f1d7a0"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/run_distal_terminal_full_integer_contacts_v2_pure_guarded.sh",
+      "bytes": 3978,
+      "sha256": "66c50b86db3222002092b34e4a9c9b1993364f9540b7da6c760ed75a871dba9a"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/run_leaf_pinna_all_donor_batch_v3_pure_guarded.sh",
+      "bytes": 3476,
+      "sha256": "1696853b03e59ded2b56487fd216c14f79dc246b01dd2ec8b23f9e3e4c105d13"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/verify_actual_leaf_pinna_all_donor_internal_contacts_batch_v3.py",
+      "bytes": 9411,
+      "sha256": "3d88d30494845797a9812d1ada4abc9bc5895c3e8b41dd1578fea620fb35bb05"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/verify_actual_leaf_pinna_internal_contacts_source_v2.py",
+      "bytes": 8354,
+      "sha256": "6d88715d20c1b5a8c8969d6b119f59b52cb7b0d4fa67c8c43997a8339f52e63b"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/verify_actual_leaf_pinna_internal_contacts_source_v3.py",
+      "bytes": 8412,
+      "sha256": "781eb64474d7c4c7b86f99e91bfe9d65b365798f2dd9995297eb9cba2582ecad"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/verify_actual_terminal_distal_wood_focal_contacts.py",
+      "bytes": 9076,
+      "sha256": "7818effb32fa4370653e4ca24707d05d7e84f13db8dc76ab7910a6302a0d6855"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/verify_actual_terminal_distal_wood_focal_contacts_v2.py",
+      "bytes": 9085,
+      "sha256": "0c1562298793e4c63479b5940641869e7e65f523e5ca73978a4cf1818a9aa1ae"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/verify_actual_terminal_distal_wood_full_integer_contacts_v2.py",
+      "bytes": 12388,
+      "sha256": "6811542b9cb8813d439da374924095db2e722d3c513f1640e47f5f4575066e4d"
+    },
+    {
+      "relative_path": "actual-mature-organ-wood-seat-study/verify_distal_root_upper_actual_source_merge_separation.py",
+      "bytes": 10499,
+      "sha256": "dfd6d88b30f84c9eac8fe06d3ef823284782394f8ce25830a091709ab9bb0473"
+    }
+  ],
+  "actual_prior_accepted_upper_source_progress": [
+    {
+      "path": "native-upper-cambium-source-study/stagger-v5-jac-integer-339-401-attempt1/actual-source-proof.json",
+      "bytes": 13485,
+      "sha256": "aee8c8532af5ac2a1c3d7a8d26ee6abe67ae19a40202d006cff6c8f28d048953",
+      "actual_source_integer_range": [
+        339,
+        401
+      ],
+      "actual_failure_count": 0
+    },
+    {
+      "path": "native-upper-cambium-source-study/stagger-v5-jac-integer-402-464-attempt1/actual-source-proof.json",
+      "bytes": 13613,
+      "sha256": "36077368998814331d5cfc0ec08f264071b7eb9023e0742f79e1b8e1afb500b4",
+      "actual_source_integer_range": [
+        402,
+        464
+      ],
+      "actual_failure_count": 0
+    }
+  ],
+  "actual_source_state_summary": {
+    "terminal_wood": "V2 actual four focal geometry gates zero, lower+upper region separation actual all840, fifteen full integer physical slices pending",
+    "leaf_internal_pinna": "V3 physically seat all135 detached caps actual source; all later pinna/leaflet positions retained, relative fold offsets retained, full all-five donor batch per species pending",
+    "biological_season": "All sampled mature 463 Jac/334 Silk terminal wood stable identity/gate, f534-840 source arc variations <1%; late source growth through f510 retained",
+    "root_upper": "Two accepted actual Jac V5 source slices, first exact accelerated byte-replay verified. Root full source baseline not yet emerged at check; root variant acceleration still requires original actual accepted full root slice independently replayed."
+  }
+}

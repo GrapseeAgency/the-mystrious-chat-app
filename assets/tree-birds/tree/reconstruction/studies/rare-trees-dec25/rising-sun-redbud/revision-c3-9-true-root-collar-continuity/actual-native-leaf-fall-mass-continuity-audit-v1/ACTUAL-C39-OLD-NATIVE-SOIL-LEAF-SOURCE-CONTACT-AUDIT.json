@@ -1,0 +1,234 @@
+{
+  "actualGroupSourceRows": [
+    {
+      "actualAtF282Airborne": 0,
+      "actualAtF282Attached": 0,
+      "actualAtF282Landed": 0,
+      "actualAtF282LandedMinimumVertexClearanceQuantilesM": [],
+      "actualOldGroundMinimumVertexClearanceQuantilesM": [
+        0.002427821631222439,
+        0.0027973171821437082,
+        0.0036107182059064978,
+        0.004396595711824834,
+        0.0047918075474650094
+      ],
+      "actualVisibleAtOriginalLandingRows": 2654,
+      "originalExistingGroup": "adult leaf 0"
+    },
+    {
+      "actualAtF282Airborne": 0,
+      "actualAtF282Attached": 0,
+      "actualAtF282Landed": 0,
+      "actualAtF282LandedMinimumVertexClearanceQuantilesM": [],
+      "actualOldGroundMinimumVertexClearanceQuantilesM": [
+        0.0024330764540575894,
+        0.002850328216727231,
+        0.003640142427951,
+        0.004422121674322781,
+        0.0048806804507808485
+      ],
+      "actualVisibleAtOriginalLandingRows": 2375,
+      "originalExistingGroup": "adult leaf 1"
+    },
+    {
+      "actualAtF282Airborne": 0,
+      "actualAtF282Attached": 0,
+      "actualAtF282Landed": 0,
+      "actualAtF282LandedMinimumVertexClearanceQuantilesM": [],
+      "actualOldGroundMinimumVertexClearanceQuantilesM": [
+        0.0024267148906337126,
+        0.0028807040939020836,
+        0.003678416454699689,
+        0.004492862622727425,
+        0.004889432986742791
+      ],
+      "actualVisibleAtOriginalLandingRows": 2521,
+      "originalExistingGroup": "adult leaf 2"
+    },
+    {
+      "actualAtF282Airborne": 0,
+      "actualAtF282Attached": 0,
+      "actualAtF282Landed": 0,
+      "actualAtF282LandedMinimumVertexClearanceQuantilesM": [],
+      "actualOldGroundMinimumVertexClearanceQuantilesM": [
+        0.00254772815545869,
+        0.002808117167380695,
+        0.0036095767055482502,
+        0.004413807500520209,
+        0.004827678609832416
+      ],
+      "actualVisibleAtOriginalLandingRows": 806,
+      "originalExistingGroup": "adult leaf 3"
+    },
+    {
+      "actualAtF282Airborne": 0,
+      "actualAtF282Attached": 0,
+      "actualAtF282Landed": 1431,
+      "actualAtF282LandedMinimumVertexClearanceQuantilesM": [
+        0.002701223005669367,
+        0.0030234884767172347,
+        0.003829556274809405,
+        0.004632705144733639,
+        0.004942197143337938
+      ],
+      "actualOldGroundMinimumVertexClearanceQuantilesM": [
+        0.002637859108789189,
+        0.002918217087093425,
+        0.0037180003236947715,
+        0.004517347972478422,
+        0.00487762388620732
+      ],
+      "actualVisibleAtOriginalLandingRows": 1431,
+      "originalExistingGroup": "age-fill leaf"
+    },
+    {
+      "actualAtF282Airborne": 0,
+      "actualAtF282Attached": 0,
+      "actualAtF282Landed": 0,
+      "actualAtF282LandedMinimumVertexClearanceQuantilesM": [],
+      "actualOldGroundMinimumVertexClearanceQuantilesM": [
+        0.002776717732376164,
+        0.0028466836620039647,
+        0.0034919111235762273,
+        0.003948945821317917,
+        0.004277605012709332
+      ],
+      "actualVisibleAtOriginalLandingRows": 7,
+      "originalExistingGroup": "juvenile leaf"
+    },
+    {
+      "actualAtF282Airborne": 0,
+      "actualAtF282Attached": 0,
+      "actualAtF282Landed": 0,
+      "actualAtF282LandedMinimumVertexClearanceQuantilesM": [],
+      "actualOldGroundMinimumVertexClearanceQuantilesM": [
+        0.002579643117241067,
+        0.002698316895670505,
+        0.002727381978432246,
+        0.0027695182670398224,
+        0.002824187930569249
+      ],
+      "actualVisibleAtOriginalLandingRows": 439,
+      "originalExistingGroup": "juvenile node leaf"
+    },
+    {
+      "actualAtF282Airborne": 0,
+      "actualAtF282Attached": 0,
+      "actualAtF282Landed": 0,
+      "actualAtF282LandedMinimumVertexClearanceQuantilesM": [],
+      "actualOldGroundMinimumVertexClearanceQuantilesM": [
+        0.0029054186533698165,
+        0.0029248443270597844,
+        0.0029810437451105115,
+        0.00299168473343848,
+        0.0029934186763651118
+      ],
+      "actualVisibleAtOriginalLandingRows": 19,
+      "originalExistingGroup": "leader juvenile leaf"
+    },
+    {
+      "actualAtF282Airborne": 0,
+      "actualAtF282Attached": 0,
+      "actualAtF282Landed": 0,
+      "actualAtF282LandedMinimumVertexClearanceQuantilesM": [],
+      "actualOldGroundMinimumVertexClearanceQuantilesM": [
+        0.0037646509489914445,
+        0.003776318667977985,
+        0.003836884666147074,
+        0.0044728608015776146,
+        0.004731132865104777
+      ],
+      "actualVisibleAtOriginalLandingRows": 4,
+      "originalExistingGroup": "nursery leaf"
+    },
+    {
+      "actualAtF282Airborne": 208,
+      "actualAtF282Attached": 0,
+      "actualAtF282Landed": 4329,
+      "actualAtF282LandedMinimumVertexClearanceQuantilesM": [
+        0.0026369346973591622,
+        0.0029820211503935284,
+        0.0037956255962760463,
+        0.004565019120434031,
+        0.004952245570280223
+      ],
+      "actualOldGroundMinimumVertexClearanceQuantilesM": [
+        0.0026328532252170283,
+        0.0029022082271289613,
+        0.003708705072154402,
+        0.004491184410300116,
+        0.004934052019702616
+      ],
+      "actualVisibleAtOriginalLandingRows": 4548,
+      "originalExistingGroup": "young heart"
+    }
+  ],
+  "actualNativeOldTerrainFaceCornerSHA256": "0d95706e47fb9f40e98c82d69482659f72bf7438cd029ec17fda145725022fee",
+  "actualNativeOldTerrainFaceOffsetSHA256": "2206f686c55422135448baacc57d1821eb7228f6ff06240842cbfa5f024d1295",
+  "actualNativeOldTerrainSourceVertexSHA256": "543f0799fe2ef141b49f39a1a0871ebe2848c7b387d5f40b8c224189a7d9849b",
+  "actualOldAllAtOriginalLandMinVertexClearanceQuantilesM": [
+    0.0024267148906337126,
+    0.0028086363254340324,
+    0.003637353921120844,
+    0.004454030679725468,
+    0.004934052019702616
+  ],
+  "actualOldAllF282LandedMinVertexClearanceQuantilesM": [
+    0.0026369346973591622,
+    0.0029925119598546257,
+    0.0038063141591145504,
+    0.0045841227859962684,
+    0.004952245570280223
+  ],
+  "actualOldNativeOriginalFoldCurveHandleCoordsSHA256": {
+    "adult 0": "702a2e3f76695ce3d2e1eeb057c5ad7cb5fcc2fe7cfa4b2ce6bd8f6be75e8a23",
+    "adult 1": "93b211c5ba2312e2c4a0edfca746343eb93823cc6a3d52484020a5c1d826f3b2",
+    "adult 2": "05221d8987d479fd4cf8b52910e4644aeed9fb849bdfbe2d8a75d90759d175d5",
+    "adult 3": "ea2e3dbb5cd3039b32f98d8f6d3080cc5455bb50b9df0db551cc9f5ba1c14d0e",
+    "nursery": "640afbeb8aa8aa04c5a562fcd06d1522e2441dc39d584dff43a857669226c690"
+  },
+  "actualOldNativePhysicalSourceGroupSummary": {
+    "actualOldAtF282AirborneLeaves": 208,
+    "actualOldAtF282AttachedLeaves": 0,
+    "actualOldAtF282LandedEntireLeafAboveSoilMoreThan1mm": 5760,
+    "actualOldAtF282LandedEntireLeafAboveSoilMoreThan5mm": 0,
+    "actualOldAtF282LandedLeaves": 5760,
+    "actualOldAtF282LandedMinVertexBelowSoilMoreThan1mm": 0,
+    "actualOldAtOwnContactEntireLeafAboveSoilMoreThan1mm": 14804,
+    "actualOldAtOwnContactEntireLeafAboveSoilMoreThan5mm": 0,
+    "actualOldAtOwnContactMinVertexBelowSoilMoreThan1mm": 0,
+    "actualOldStillVisibleAndLandWithinTimelineRows": 14804
+  },
+  "actualOldTerrainConvexDefaultTriangleNormalsDotMinimum": 0.9902687636212305,
+  "actualOriginalSourceDonorBasisAltSHA256s": {
+    "Mature lamina donor 1 | distinct anatomy": [
+      "0d6bb8e248d176bc34a8ccda278446beb7ecb604f17b2f3e92e6bf8e6e3c5af1",
+      "c32331f858c4e94d39fb32ecd17bbd6037eab1be187da289f1b361da76b121c4"
+    ],
+    "Mature lamina donor 2 | distinct anatomy": [
+      "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1"
+    ],
+    "Mature lamina donor 3 | distinct anatomy": [
+      "e9da26343345bde6d74d4bb46613b9a1e3a2eddb84507f616dc726fbe1567882",
+      "25fb4f29039795c8cf33c1b2733f6ec4825195afd50fc41f10eafa48c58073fd"
+    ],
+    "Mature lamina donor 4 | distinct anatomy": [
+      "10fe403d043b0bd4985383a37a480c9c677a30de8beffbdec2d33045a463697a",
+      "aa24f90f3f5b83cd9cb936700b0ad9964391a5cde679863f4b761b9f2fd8372f"
+    ],
+    "Nursery true leaf | anatomical veins and real petiole": [
+      "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1"
+    ],
+    "Upper leader true young lamina | same measured leaf anatomy": [
+      "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+      "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1"
+    ]
+  },
+  "actualParentNeutralNativeRawSHA256": "4e6c928fae3ebedbfd0aca5444241862cd1de6ddb3037966ad0611a649ee7e73",
+  "actualParentPassedStockSHA256": "dce8ca3aa1c476b5b6b09c8357f3de723ab2bbc13cd7e283b42d4b5176c1d0f7",
+  "kind": "Actual exact original native C3.9 stored donor geometry and actual old physical flight/rest source evaluated against original terrain mesh triangle source; not actual native optical/ray claim",
+  "limits": "Exact old stored native mesh/point field bytes and deterministic existing source formulas, conservative default non-degenerate convex triangle soil source. Actual current C3.9 native stock donor/root unchanged; no new native launch. Actual native evaluated fractional runtime and ray review still required. F282 airborne rows should not be mislabeled as floating landed litter.",
+  "nativeStarted": false
+}

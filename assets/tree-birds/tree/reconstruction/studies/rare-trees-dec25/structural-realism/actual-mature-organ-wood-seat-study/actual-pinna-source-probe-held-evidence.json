@@ -1,0 +1,13 @@
+{
+  "scope": "Actual source iteration errors and physical gate distinctions; no native result. V1 forecast passed first-root ring calibration but JSON non-Python integer serialization failed before output; V2 type conversion exact. Direct native selective V1 field-name KeyError actual no receipt; V2 exact field binding corrected and real donor-local cap seat proof passed. Physical V2 rigid subtree Jac donor06 had actual 85 possible new unrelated contacts, Silk donor03 actual open/folded zero. V3 first-ring-only proximal collar passed actual seat/area source proof both species, focal Jac donor06 voluntarily short pure read/run produced no output under 12s cap. Full V3 contact gate still pending; no retries or native launch here.",
+  "actual_source_forecast_v1_sha256": "08b7db8cb72391bb4275bc0e6e7f99801d58ce4623bec2458861ae33b3b83c50",
+  "actual_forecast_v1_error": "TypeError: Object of type int64 is not JSON serializable",
+  "actual_direct_native_read_v1_source_sha256": "932a0b8cdd158c84e998bb8308bce59a9da13442acb36ad06cbe49fe4ba51938",
+  "actual_direct_native_read_v1_error": "KeyError: source_recipe_vertex_group_starts",
+  "actual_v2_jac_negative_sha256": "a14b911b40817f59934a3864f5a59e5e7eee53a22da9ab83a4942fea27fcf366",
+  "actual_v2_silk_focal_pass_sha256": "3a766dbbf2e45b72c4dbec22dbe5a4c2ee1311c3797aa8b22dd12b0943e68a3c",
+  "actual_v3_jac_source_candidate_sha256": "d85ed5fafe56c34bfa23d1854f4414ec8cd330ca8ef8e7e6e725151ee052c7df",
+  "actual_v3_silk_source_candidate_sha256": "ff3053915bf8321f041b0faec70c125d88f453cf61fb8f19980b89d86184f0cc",
+  "actual_v3_focal_no_output_bytes": 0,
+  "actual_no_native_result": true
+}

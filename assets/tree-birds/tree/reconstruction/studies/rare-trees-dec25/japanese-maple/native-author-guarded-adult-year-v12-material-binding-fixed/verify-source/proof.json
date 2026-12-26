@@ -1,0 +1,23 @@
+{
+  "actual_original_and_new_source_full_static_ledger_valid": true,
+  "actual_source_leaf": {
+    "actual_exact_source_mount_and_pose_hashes": true,
+    "actual_new_leaf_graph_sha256": "6c6f899d6dd2eb45b83342610589d8fc44d848867c2d838dabf607c397c8393e",
+    "actual_same_three_animated_geometry_materials": true,
+    "leaf": "V12 adult year two \u00b7 true existing leaf stations",
+    "prototype": "V12 adult year two original-shape prototype"
+  },
+  "actual_source_organs": {
+    "actual_266_spring_266_autumn_opposed_buds": true,
+    "actual_398_separate_attached_and_398_detached_wing_members": true,
+    "actual_all_native_simple_valid_drivers_and_mesh_attributes_exact": true,
+    "actual_native_attached_groups": 9,
+    "actual_native_wing_actor_count": 398,
+    "actual_true_40_flower_and_40_same_fertile_peduncle_sites": true
+  },
+  "exact_author_sha256": "0012c9254b8eb28d90d691f54753a93748a61c471b39fc0a274db63cc9c548b6",
+  "independent_reopen": true,
+  "native_sha256": "f619f322f3820785b36a4d72781c186896182923ac07bdd8bf73a0c2bbadd693",
+  "scope": "verify-source",
+  "source_V11_sha256": "e80fac8c82ca68e5a26c05452dd0ce3ab4ff1e6881b419b1c66c23a8264deb54"
+}

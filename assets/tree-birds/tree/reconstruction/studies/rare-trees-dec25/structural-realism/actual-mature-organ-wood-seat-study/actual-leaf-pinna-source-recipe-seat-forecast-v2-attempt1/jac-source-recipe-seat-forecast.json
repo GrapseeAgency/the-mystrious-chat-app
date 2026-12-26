@@ -1,0 +1,1415 @@
+{
+  "scope": "Exact old source generator + V2 donor scaling analytical pinna attachment source forecast calibrated to actual independently read native first ring positions. Positive conservative source recipe clearances identify a likely internal leaf pinna attachment gap, but actual native pinna roots must be independently read and matched before correcting source or claiming real geometry. Candidate group translation only forecast, all foliage orientation, leaflets and input shape-key offsets must remain exact.",
+  "source_original_generator_sha256": "7fa6aea85a77d03c1e3a31a2ee1fb62489fa7381c3a58ddd4e65281a4c747837",
+  "source_original_species_author_receipt_sha256": "91ff4794d69441980a0984891df403bc5738c7ab352b96eb657d7e3a887c284d",
+  "source_later_native_donor_scaling_author_sha256": "ba9a30cdb3608ae7326e04d6a557226fe68ada3536e5058cc2b485ca0994a5f2",
+  "source_actual_existing_donor_root_census_sha256": "06e88f39bb830304204b28778dec1de08453fbe81107af5e4150bc7c574439b5",
+  "species_slug": "jac",
+  "actual_first_root_ring_calibrated_variants": 5,
+  "source_recipe_pinna_rows": [
+    {
+      "donor": "Native twice-divided compound leaf • 02",
+      "actual_donor_first_root_ring_byte_sha256": "aecc634c82790816d33b54ff24e8905a07028b67726b25215a2c2390ab34233a",
+      "actual_first_ring_source_recipe_position_max_residual_m": 1.6883026573988325e-10,
+      "source_original_pinna_pairs": 9,
+      "source_original_leaflet_pairs_per_pinna": 15,
+      "source_original_rachis_length_m": 0.2810110888972058,
+      "actual_native_post_source_recipe_x_scale": 1.17,
+      "source_native_y_scale_recovered_from_actual_root_ring": 1.1599999925833475,
+      "source_recipe_predicted_native_vertex_count": 4016,
+      "source_recipe_negative_attachment_pairs": 6,
+      "source_recipe_pinna_root_seat_rows": [
+        {
+          "source_pinna_pair": 0,
+          "actual_source_recipe_vertex_group_starts": [
+            20,
+            242
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.08505884235712374,
+          "source_recipe_root_center_gap_m": 0.0034006220224037137,
+          "source_recipe_root_max_radius_m": 0.0012164970038360038,
+          "source_recipe_conservative_central_parent_radius_m": 0.0014795233830437883,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0007046016355239217,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.06213733247771604,
+            0.006595411896499866
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.06193484359695345,
+            0.00999
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00020248888076258853,
+            -0.0033945881035001343
+          ]
+        },
+        {
+          "source_pinna_pair": 1,
+          "actual_source_recipe_vertex_group_starts": [
+            464,
+            686
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.3455493749922746,
+          "source_recipe_root_center_gap_m": 0.0035461965952805845,
+          "source_recipe_root_max_radius_m": 0.0012164970038360038,
+          "source_recipe_conservative_central_parent_radius_m": 0.0014795233830437883,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0008501762084007927,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.09270595638828583,
+            0.008418845624945923
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.09249479931913443,
+            0.01195875
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00021115706915139643,
+            -0.003539904375054078
+          ]
+        },
+        {
+          "source_pinna_pair": 2,
+          "actual_source_recipe_vertex_group_starts": [
+            908,
+            1130
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.6060399076274254,
+          "source_recipe_root_center_gap_m": 0.0036917711681574567,
+          "source_recipe_root_max_radius_m": 0.0012164970038360038,
+          "source_recipe_conservative_central_parent_radius_m": 0.0014795233830437883,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0009957507812776644,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.12327458029885563,
+            0.010242279353391979
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.12305475504131541,
+            0.0139275
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0002198252575402182,
+            -0.003685220646608022
+          ]
+        },
+        {
+          "source_pinna_pair": 3,
+          "actual_source_recipe_vertex_group_starts": [
+            1352,
+            1574
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.8665304402625761,
+          "source_recipe_root_center_gap_m": 0.00383734574103433,
+          "source_recipe_root_max_radius_m": 0.0012164970038360038,
+          "source_recipe_conservative_central_parent_radius_m": 0.0014795233830437883,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0011413253541545378,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.15384320420942538,
+            0.012065713081838032
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.15361471076349636,
+            0.01589625
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00022849344592901222,
+            -0.003830536918161969
+          ]
+        },
+        {
+          "source_pinna_pair": 4,
+          "actual_source_recipe_vertex_group_starts": [
+            1796,
+            2018
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.0957653648537027,
+          "source_recipe_root_center_gap_m": 0.0035383643225367703,
+          "source_recipe_root_max_radius_m": 0.0012164970038360038,
+          "source_recipe_conservative_central_parent_radius_m": 0.0010849838142321115,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0012368835044686548,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.18449000452442652,
+            0.014340715107951837
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.18417466648567735,
+            0.017865
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0003153380387491689,
+            -0.003524284892048162
+          ]
+        },
+        {
+          "source_pinna_pair": 5,
+          "actual_source_recipe_vertex_group_starts": [
+            2240,
+            2462
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.29064351898005986,
+          "source_recipe_root_center_gap_m": 0.002775785804748676,
+          "source_recipe_root_max_radius_m": 0.0012164970038360038,
+          "source_recipe_conservative_central_parent_radius_m": 0.0010849838142321115,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.00047430498668056065,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.21498199946239432,
+            0.017069009265720837
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.21473462220785833,
+            0.01983375
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00024737725453599646,
+            -0.0027647407342791634
+          ]
+        },
+        {
+          "source_pinna_pair": 6,
+          "actual_source_recipe_vertex_group_starts": [
+            2684,
+            2906
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.485521673106417,
+          "source_recipe_root_center_gap_m": 0.002013207286960581,
+          "source_recipe_root_max_radius_m": 0.0012164970038360038,
+          "source_recipe_conservative_central_parent_radius_m": 0.0010849838142321115,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.00028827353110753417,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.2454739944003621,
+            0.019797303423489836
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.2452945779300393,
+            0.021802500000000002
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00017941647032279628,
+            -0.0020051965765101668
+          ]
+        },
+        {
+          "source_pinna_pair": 7,
+          "actual_source_recipe_vertex_group_starts": [
+            3128,
+            3350
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.6803998272327741,
+          "source_recipe_root_center_gap_m": 0.0012506287691724843,
+          "source_recipe_root_max_radius_m": 0.0012164970038360038,
+          "source_recipe_conservative_central_parent_radius_m": 0.0010849838142321115,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.001050852048895631,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.27596598933832994,
+            0.022525597581258838
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.2758545336522203,
+            0.02377125
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00011145568610965162,
+            -0.0012456524187411631
+          ]
+        },
+        {
+          "source_pinna_pair": 8,
+          "actual_source_recipe_vertex_group_starts": [
+            3572,
+            3794
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.8752779813591315,
+          "source_recipe_root_center_gap_m": 0.0004880502513843802,
+          "source_recipe_root_max_radius_m": 0.0012164970038360038,
+          "source_recipe_conservative_central_parent_radius_m": 0.0010849838142321115,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.001813430566683735,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.3064579842762977,
+            0.02525389173902784
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.3064144893744013,
+            0.02574
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            4.349490189642369e-05,
+            -0.00048610826097215953
+          ]
+        }
+      ]
+    },
+    {
+      "donor": "Native twice-divided compound leaf • 05",
+      "actual_donor_first_root_ring_byte_sha256": "e674af3d26c73d3571317d40c045bc5c620dfa04e5aeb68a28f0023b1ffd015e",
+      "actual_first_ring_source_recipe_position_max_residual_m": 6.554973629817387e-11,
+      "source_original_pinna_pairs": 8,
+      "source_original_leaflet_pairs_per_pinna": 12,
+      "source_original_rachis_length_m": 0.2852100827566676,
+      "actual_native_post_source_recipe_x_scale": 1.17,
+      "source_native_y_scale_recovered_from_actual_root_ring": 1.1600000094066436,
+      "source_recipe_predicted_native_vertex_count": 2900,
+      "source_recipe_negative_attachment_pairs": 5,
+      "source_recipe_pinna_root_seat_rows": [
+        {
+          "source_pinna_pair": 0,
+          "actual_source_recipe_vertex_group_starts": [
+            20,
+            200
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 180,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.0850085824478996,
+          "source_recipe_root_center_gap_m": 0.0034007982402017166,
+          "source_recipe_root_max_radius_m": 0.001234674448253614,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015016310857138546,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.000664492706234248,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.06305983117009359,
+            0.006595060077135297
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.06286030274931476,
+            0.00999
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00019952842077883282,
+            -0.0033949399228647035
+          ]
+        },
+        {
+          "source_pinna_pair": 1,
+          "actual_source_recipe_vertex_group_starts": [
+            380,
+            560
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 180,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.382709589416975,
+          "source_recipe_root_center_gap_m": 0.00356717780185542,
+          "source_recipe_root_max_radius_m": 0.001234674448253614,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015016310857138546,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0008308722678879515,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.09851713197886569,
+            0.008678967125918825
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.0983078418936652,
+            0.012240000000000001
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00020929008520048642,
+            -0.003561032874081176
+          ]
+        },
+        {
+          "source_pinna_pair": 2,
+          "actual_source_recipe_vertex_group_starts": [
+            740,
+            920
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 180,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.68041059638605,
+          "source_recipe_root_center_gap_m": 0.003733557363509128,
+          "source_recipe_root_max_radius_m": 0.001234674448253614,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015016310857138546,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0009972518295416593,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.13397443278763776,
+            0.010762874174702348
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.1337553810380156,
+            0.01449
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00021905174962216778,
+            -0.003727125825297651
+          ]
+        },
+        {
+          "source_pinna_pair": 3,
+          "actual_source_recipe_vertex_group_starts": [
+            1100,
+            1280
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 180,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.9781116033551256,
+          "source_recipe_root_center_gap_m": 0.00389993692516283,
+          "source_recipe_root_max_radius_m": 0.001234674448253614,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015016310857138546,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0011636313911953615,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.1694317335964099,
+            0.012846781223485879
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.16920292018236607,
+            0.01674
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00022881341404382138,
+            -0.0038932187765141225
+          ]
+        },
+        {
+          "source_pinna_pair": 4,
+          "actual_source_recipe_vertex_group_starts": [
+            1460,
+            1640
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 180,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.2070730572909984,
+          "source_recipe_root_center_gap_m": 0.003102965351327594,
+          "source_recipe_root_max_radius_m": 0.001234674448253614,
+          "source_recipe_conservative_central_parent_radius_m": 0.0011011961295234935,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0007670947735504863,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.20492295507611627,
+            0.015899022802073975
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.20465045932671647,
+            0.01899
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0002724957493998037,
+            -0.0030909771979260245
+          ]
+        },
+        {
+          "source_pinna_pair": 5,
+          "actual_source_recipe_vertex_group_starts": [
+            1820,
+            2000
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 180,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.42980534456880787,
+          "source_recipe_root_center_gap_m": 0.002231345870617598,
+          "source_recipe_root_max_radius_m": 0.001234674448253614,
+          "source_recipe_conservative_central_parent_radius_m": 0.0011011961295234935,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.00010452470715950949,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.24029395047063531,
+            0.019017274823963308
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.24009799847106691,
+            0.021240000000000002
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00019595199956840004,
+            -0.002222725176036694
+          ]
+        },
+        {
+          "source_pinna_pair": 6,
+          "actual_source_recipe_vertex_group_starts": [
+            2180,
+            2360
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 180,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.6525376318466174,
+          "source_recipe_root_center_gap_m": 0.0013597263899075972,
+          "source_recipe_root_max_radius_m": 0.001234674448253614,
+          "source_recipe_conservative_central_parent_radius_m": 0.0011011961295234935,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.0009761441878695103,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.27566494586515433,
+            0.02213552684585264
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.2755455376154174,
+            0.023490000000000004
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00011940824973694086,
+            -0.0013544731541473634
+          ]
+        },
+        {
+          "source_pinna_pair": 7,
+          "actual_source_recipe_vertex_group_starts": [
+            2540,
+            2720
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 180,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.8752699191244261,
+          "source_recipe_root_center_gap_m": 0.0004881069091976012,
+          "source_recipe_root_max_radius_m": 0.001234674448253614,
+          "source_recipe_conservative_central_parent_radius_m": 0.0011011961295234935,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.0018477636685795063,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.31103594125967327,
+            0.025253778867741966
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.31099307675976773,
+            0.02574
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            4.28644999055372e-05,
+            -0.0004862211322580329
+          ]
+        }
+      ]
+    },
+    {
+      "donor": "Native twice-divided compound leaf • 03",
+      "actual_donor_first_root_ring_byte_sha256": "929ef21895fb16c0faf9340b7b206361b4507fb81a096c8c7389889b70ef8e49",
+      "actual_first_ring_source_recipe_position_max_residual_m": 4.0083393303259155e-10,
+      "source_original_pinna_pairs": 9,
+      "source_original_leaflet_pairs_per_pinna": 15,
+      "source_original_rachis_length_m": 0.3870867079114254,
+      "actual_native_post_source_recipe_x_scale": 1.17,
+      "source_native_y_scale_recovered_from_actual_root_ring": 1.1599998206184456,
+      "source_recipe_predicted_native_vertex_count": 4016,
+      "source_recipe_negative_attachment_pairs": 2,
+      "source_recipe_pinna_root_seat_rows": [
+        {
+          "source_pinna_pair": 0,
+          "actual_source_recipe_vertex_group_starts": [
+            20,
+            242
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.08424424585352765,
+          "source_recipe_root_center_gap_m": 0.0034034769795822347,
+          "source_recipe_root_max_radius_m": 0.0016756983585485606,
+          "source_recipe_conservative_central_parent_radius_m": 0.0020380115171536547,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.00031023289611998065,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.08546114385694607,
+            0.006589709720974694
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.08531389723079724,
+            0.00999
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00014724662614883088,
+            -0.0034002902790253066
+          ]
+        },
+        {
+          "source_pinna_pair": 1,
+          "actual_source_recipe_vertex_group_starts": [
+            464,
+            686
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.34469990706301096,
+          "source_recipe_root_center_gap_m": 0.003549173768091748,
+          "source_recipe_root_max_radius_m": 0.0016756983585485606,
+          "source_recipe_conservative_central_parent_radius_m": 0.0020380115171536547,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.00016453610761046748,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.12756312019851382,
+            0.008412899349441076
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.12740957020651958,
+            0.01195875
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00015354999199423958,
+            -0.003545850650558924
+          ]
+        },
+        {
+          "source_pinna_pair": 2,
+          "actual_source_recipe_vertex_group_starts": [
+            908,
+            1130
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.6051555682724942,
+          "source_recipe_root_center_gap_m": 0.0036948705566012606,
+          "source_recipe_root_max_radius_m": 0.0016756983585485606,
+          "source_recipe_conservative_central_parent_radius_m": 0.0020380115171536547,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -1.883931910095474e-05,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.16966509654008155,
+            0.010236088977907459
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.16950524318224192,
+            0.0139275
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0001598533578396344,
+            -0.0036914110220925417
+          ]
+        },
+        {
+          "source_pinna_pair": 3,
+          "actual_source_recipe_vertex_group_starts": [
+            1352,
+            1574
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.8656112294819776,
+          "source_recipe_root_center_gap_m": 0.003840567345110773,
+          "source_recipe_root_max_radius_m": 0.0016756983585485606,
+          "source_recipe_conservative_central_parent_radius_m": 0.0020380115171536547,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.00012685746940855756,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.2117670728816493,
+            0.012059278606373843
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.21160091615796425,
+            0.01589625
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00016615672368505696,
+            -0.0038369713936261575
+          ]
+        },
+        {
+          "source_pinna_pair": 4,
+          "actual_source_recipe_vertex_group_starts": [
+            1796,
+            2018
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.09481615100163426,
+          "source_recipe_root_center_gap_m": 0.003545029087318427,
+          "source_recipe_root_max_radius_m": 0.0016756983585485606,
+          "source_recipe_conservative_central_parent_radius_m": 0.0014945417792460135,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.000374788949523853,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.2539263764944931,
+            0.014327426114022879
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.25369658913368653,
+            0.017865
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00022978736080658813,
+            -0.0035375738859771202
+          ]
+        },
+        {
+          "source_pinna_pair": 5,
+          "actual_source_recipe_vertex_group_starts": [
+            2240,
+            2462
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.2898988770788682,
+          "source_recipe_root_center_gap_m": 0.002781014197810148,
+          "source_recipe_root_max_radius_m": 0.0016756983585485606,
+          "source_recipe_conservative_central_parent_radius_m": 0.0014945417792460135,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.000389225939984426,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.2959725263321106,
+            0.017058584279104155
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.29579226210940884,
+            0.01983375
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00018026422270173148,
+            -0.002775165720895846
+          ]
+        },
+        {
+          "source_pinna_pair": 6,
+          "actual_source_recipe_vertex_group_starts": [
+            2684,
+            2906
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.48498160315610234,
+          "source_recipe_root_center_gap_m": 0.0020169993083018647,
+          "source_recipe_root_max_radius_m": 0.0016756983585485606,
+          "source_recipe_conservative_central_parent_radius_m": 0.0014945417792460135,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.0011532408294927094,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.338018676169728,
+            0.01978974244418543
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.3378879350851312,
+            0.021802500000000002
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00013074108459681932,
+            -0.002012757555814572
+          ]
+        },
+        {
+          "source_pinna_pair": 7,
+          "actual_source_recipe_vertex_group_starts": [
+            3128,
+            3350
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.6800643292333362,
+          "source_recipe_root_center_gap_m": 0.0012529844187935825,
+          "source_recipe_root_max_radius_m": 0.0016756983585485606,
+          "source_recipe_conservative_central_parent_radius_m": 0.0014945417792460135,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.0019172557190009916,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.3800648260073455,
+            0.022520900609266706
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.3799836080608535,
+            0.02377125
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            8.121794649196268e-05,
+            -0.0012503493907332942
+          ]
+        },
+        {
+          "source_pinna_pair": 8,
+          "actual_source_recipe_vertex_group_starts": [
+            3572,
+            3794
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 222,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.8751470553105701,
+          "source_recipe_root_center_gap_m": 0.0004889695292852996,
+          "source_recipe_root_max_radius_m": 0.0016756983585485606,
+          "source_recipe_conservative_central_parent_radius_m": 0.0014945417792460135,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.0026812706085092746,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.42211097584496293,
+            0.025252058774347982
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.4220792810365758,
+            0.02574
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            3.169480838710603e-05,
+            -0.0004879412256520166
+          ]
+        }
+      ]
+    },
+    {
+      "donor": "Native twice-divided compound leaf • 04",
+      "actual_donor_first_root_ring_byte_sha256": "da56aecaf09d2e56c687e90581b976b0050254313edea5aee44d5a3c63829589",
+      "actual_first_ring_source_recipe_position_max_residual_m": 1.8969805847673937e-10,
+      "source_original_pinna_pairs": 10,
+      "source_original_leaflet_pairs_per_pinna": 13,
+      "source_original_rachis_length_m": 0.3968954138954931,
+      "actual_native_post_source_recipe_x_scale": 1.17,
+      "source_native_y_scale_recovered_from_actual_root_ring": 1.160000038917433,
+      "source_recipe_predicted_native_vertex_count": 3900,
+      "source_recipe_negative_attachment_pairs": 1,
+      "source_recipe_pinna_root_seat_rows": [
+        {
+          "source_pinna_pair": 0,
+          "actual_source_recipe_vertex_group_starts": [
+            20,
+            214
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 194,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.08419985723717709,
+          "source_recipe_root_center_gap_m": 0.003403632481788262,
+          "source_recipe_root_max_radius_m": 0.0017181602467535896,
+          "source_recipe_conservative_central_parent_radius_m": 0.0020896543541597708,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.00040418211912509857,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.08761937288833728,
+            0.006589399000660239
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.08747575215733532,
+            0.00999
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00014362073100196437,
+            -0.0034006009993397613
+          ]
+        },
+        {
+          "source_pinna_pair": 1,
+          "actual_source_recipe_vertex_group_starts": [
+            408,
+            602
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 194,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.31571431146994633,
+          "source_recipe_root_center_gap_m": 0.00353314665537229,
+          "source_recipe_root_max_radius_m": 0.0017181602467535896,
+          "source_recipe_conservative_central_parent_radius_m": 0.0020896543541597708,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.0002746679455410705,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.12599139587228636,
+            0.008210000180289624
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.12584231012107885,
+            0.01174
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0001490857512075061,
+            -0.0035299998197103766
+          ]
+        },
+        {
+          "source_pinna_pair": 2,
+          "actual_source_recipe_vertex_group_starts": [
+            796,
+            990
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 194,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.5472287657027157,
+          "source_recipe_root_center_gap_m": 0.00366266082895632,
+          "source_recipe_root_max_radius_m": 0.0017181602467535896,
+          "source_recipe_conservative_central_parent_radius_m": 0.0020896543541597708,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.00014515377195704025,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.1643634188562355,
+            0.009830601359919009
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.16420886808482243,
+            0.013490000000000002
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0001545507714130756,
+            -0.003659398640080993
+          ]
+        },
+        {
+          "source_pinna_pair": 3,
+          "actual_source_recipe_vertex_group_starts": [
+            1184,
+            1378
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 194,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.778743219935485,
+          "source_recipe_root_center_gap_m": 0.0037921750025403465,
+          "source_recipe_root_max_radius_m": 0.0017181602467535896,
+          "source_recipe_conservative_central_parent_radius_m": 0.0020896543541597708,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -1.5639598373013916e-05,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.2027354418401846,
+            0.011451202539548394
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.20257542604856596,
+            0.01524
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0001600157916186451,
+            -0.0037887974604516057
+          ]
+        },
+        {
+          "source_pinna_pair": 4,
+          "actual_source_recipe_vertex_group_starts": [
+            1572,
+            1766
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 194,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.008055913876915632,
+          "source_recipe_root_center_gap_m": 0.0038849897011519656,
+          "source_recipe_root_max_radius_m": 0.0017181602467535896,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015324131930504988,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.000634416261347877,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.24118760916920712,
+            0.013112782794276818
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.2409419840123095,
+            0.016989999999999998
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00024562515689760533,
+            -0.0038772172057231803
+          ]
+        },
+        {
+          "source_pinna_pair": 5,
+          "actual_source_recipe_vertex_group_starts": [
+            1960,
+            2154
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 194,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.1814727121501822,
+          "source_recipe_root_center_gap_m": 0.003205795697454071,
+          "source_recipe_root_max_radius_m": 0.0017181602467535896,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015324131930504988,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -4.477774235001736e-05,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.27951122567195463,
+            0.01554061797010255
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.2793085419760531,
+            0.01874
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0002026836959015399,
+            -0.0031993820298974497
+          ]
+        },
+        {
+          "source_pinna_pair": 6,
+          "actual_source_recipe_vertex_group_starts": [
+            2348,
+            2542
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 194,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.3548895104234487,
+          "source_recipe_root_center_gap_m": 0.0025266016937561748,
+          "source_recipe_root_max_radius_m": 0.0017181602467535896,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015324131930504988,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.0007239717460479137,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.3178348421747021,
+            0.017968453145928282
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.31767509993979665,
+            0.02049
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0001597422349054467,
+            -0.002521546854071719
+          ]
+        },
+        {
+          "source_pinna_pair": 7,
+          "actual_source_recipe_vertex_group_starts": [
+            2736,
+            2930
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 194,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.528306308696715,
+          "source_recipe_root_center_gap_m": 0.0018474076900582817,
+          "source_recipe_root_max_radius_m": 0.0017181602467535896,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015324131930504988,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.0014031657497458067,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.35615845867744955,
+            0.02039628832175401
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.3560416579035402,
+            0.022240000000000003
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0001168007739093535,
+            -0.001843711678245992
+          ]
+        },
+        {
+          "source_pinna_pair": 8,
+          "actual_source_recipe_vertex_group_starts": [
+            3124,
+            3318
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 194,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.7017231069699816,
+          "source_recipe_root_center_gap_m": 0.0011682136863603889,
+          "source_recipe_root_max_radius_m": 0.0017181602467535896,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015324131930504988,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.0020823597534436996,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.39448207518019707,
+            0.022824123497579743
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.39440821586728375,
+            0.023990000000000004
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            7.385931291331582e-05,
+            -0.0011658765024202614
+          ]
+        },
+        {
+          "source_pinna_pair": 9,
+          "actual_source_recipe_vertex_group_starts": [
+            3512,
+            3706
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 194,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.8751399052432478,
+          "source_recipe_root_center_gap_m": 0.0004890196826624923,
+          "source_recipe_root_max_radius_m": 0.0017181602467535896,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015324131930504988,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.002761553757141596,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.43280569168294447,
+            0.025251958673405468
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.43277477383102725,
+            0.02574
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            3.091785191722263e-05,
+            -0.00048804132659453076
+          ]
+        }
+      ]
+    },
+    {
+      "donor": "Native twice-divided compound leaf • 06",
+      "actual_donor_first_root_ring_byte_sha256": "2059d9f70babd8f351a3a643fd9923d6002e6bf123c4942250b55c730b20da05",
+      "actual_first_ring_source_recipe_position_max_residual_m": 1.847462032957529e-10,
+      "source_original_pinna_pairs": 10,
+      "source_original_leaflet_pairs_per_pinna": 11,
+      "source_original_rachis_length_m": 0.29754127997950486,
+      "actual_native_post_source_recipe_x_scale": 1.17,
+      "source_native_y_scale_recovered_from_actual_root_ring": 1.159999947760101,
+      "source_recipe_predicted_native_vertex_count": 3340,
+      "source_recipe_negative_attachment_pairs": 7,
+      "source_recipe_pinna_root_seat_rows": [
+        {
+          "source_pinna_pair": 0,
+          "actual_source_recipe_vertex_group_starts": [
+            20,
+            186
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 166,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.08487303330445525,
+          "source_recipe_root_center_gap_m": 0.0034012734476662945,
+          "source_recipe_root_max_radius_m": 0.0012880562010312764,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015665548390920929,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0005466624075429252,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.06576940785335739,
+            0.006594111233131187
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.06557809515421285,
+            0.00999
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00019131269914453297,
+            -0.003395888766868814
+          ]
+        },
+        {
+          "source_pinna_pair": 1,
+          "actual_source_recipe_vertex_group_starts": [
+            352,
+            518
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 166,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.3164131030648986,
+          "source_recipe_root_center_gap_m": 0.0035306978558727743,
+          "source_recipe_root_max_radius_m": 0.0012880562010312764,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015665548390920929,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0006760868157494053,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.09453901007248812,
+            0.00821489172145429
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.09434041759027112,
+            0.01174
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00019859248221699988,
+            -0.00352510827854571
+          ]
+        },
+        {
+          "source_pinna_pair": 2,
+          "actual_source_recipe_vertex_group_starts": [
+            684,
+            850
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 166,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.5479531728253423,
+          "source_recipe_root_center_gap_m": 0.0036601222640792563,
+          "source_recipe_root_max_radius_m": 0.0012880562010312764,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015665548390920929,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0008055112239558873,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.12330861229161888,
+            0.009835672209777395
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.1231027400263294,
+            0.013490000000000002
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00020587226528948066,
+            -0.0036543277902226067
+          ]
+        },
+        {
+          "source_pinna_pair": 3,
+          "actual_source_recipe_vertex_group_starts": [
+            1016,
+            1182
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 166,
+          "source_rachis_material_centerline_segment": 1,
+          "source_rachis_segment_fraction": 0.7794932425857858,
+          "source_recipe_root_center_gap_m": 0.003789546672285734,
+          "source_recipe_root_max_radius_m": 0.0012880562010312764,
+          "source_recipe_conservative_central_parent_radius_m": 0.0015665548390920929,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.000934935632162365,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.15207821451074963,
+            0.0114564526981005
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.15186506246238768,
+            0.01524
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00021315204836194757,
+            -0.0037835473018995
+          ]
+        },
+        {
+          "source_pinna_pair": 4,
+          "actual_source_recipe_vertex_group_starts": [
+            1348,
+            1514
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 166,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.008915979367259777,
+          "source_recipe_root_center_gap_m": 0.0038789524828826416,
+          "source_recipe_root_max_radius_m": 0.0012880562010312764,
+          "source_recipe_conservative_central_parent_radius_m": 0.0011488068820008682,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.001442089399850497,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.18095401101575517,
+            0.013124823711141636
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.18062738489844593,
+            0.016989999999999998
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0003266261173092422,
+            -0.0038651762888583623
+          ]
+        },
+        {
+          "source_pinna_pair": 5,
+          "actual_source_recipe_vertex_group_starts": [
+            1680,
+            1846
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 166,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.18218241654081577,
+          "source_recipe_root_center_gap_m": 0.0032008139369241375,
+          "source_recipe_root_max_radius_m": 0.0012880562010312764,
+          "source_recipe_conservative_central_parent_radius_m": 0.0011488068820008682,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 0.0007639508538919929,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.2096592309837524,
+            0.015550553831571421
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.2093897073345042,
+            0.01874
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00026952364924817673,
+            -0.0031894461684285787
+          ]
+        },
+        {
+          "source_pinna_pair": 6,
+          "actual_source_recipe_vertex_group_starts": [
+            2012,
+            2178
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 166,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.3554488537143716,
+          "source_recipe_root_center_gap_m": 0.002522675390965636,
+          "source_recipe_root_max_radius_m": 0.0012880562010312764,
+          "source_recipe_conservative_central_parent_radius_m": 0.0011488068820008682,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": 8.581230793349142e-05,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.23836445095174957,
+            0.017976283952001203
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.23815202977056246,
+            0.02049
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.00021242118118711129,
+            -0.0025137160479987986
+          ]
+        },
+        {
+          "source_pinna_pair": 7,
+          "actual_source_recipe_vertex_group_starts": [
+            2344,
+            2510
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 166,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.528715290887928,
+          "source_recipe_root_center_gap_m": 0.0018445368450071306,
+          "source_recipe_root_max_radius_m": 0.0012880562010312764,
+          "source_recipe_conservative_central_parent_radius_m": 0.0011488068820008682,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.000592326238025014,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.26706967091974687,
+            0.02040201407243099
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.2669143522066208,
+            0.022240000000000003
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            0.0001553187131260736,
+            -0.0018379859275690115
+          ]
+        },
+        {
+          "source_pinna_pair": 8,
+          "actual_source_recipe_vertex_group_starts": [
+            2676,
+            2842
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 166,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.7019817280614834,
+          "source_recipe_root_center_gap_m": 0.0011663982990486362,
+          "source_recipe_root_max_radius_m": 0.0012880562010312764,
+          "source_recipe_conservative_central_parent_radius_m": 0.0011488068820008682,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.0012704647839835083,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.295774890887744,
+            0.022827744192860766
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.295676674642679,
+            0.023990000000000004
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            9.821624506500815e-05,
+            -0.0011622558071392383
+          ]
+        },
+        {
+          "source_pinna_pair": 9,
+          "actual_source_recipe_vertex_group_starts": [
+            3008,
+            3174
+          ],
+          "source_recipe_vertices_per_pinna_subtree": 166,
+          "source_rachis_material_centerline_segment": 2,
+          "source_rachis_segment_fraction": 0.8752481652350393,
+          "source_recipe_root_center_gap_m": 0.0004882597530901248,
+          "source_recipe_root_max_radius_m": 0.0012880562010312764,
+          "source_recipe_conservative_central_parent_radius_m": 0.0011488068820008682,
+          "source_recipe_positive_clearance_beyond_both_max_radius_bounds_m": -0.0019486033299420198,
+          "source_recipe_central_station_m": [
+            0.0,
+            0.3244801108557412,
+            0.02525347431329055
+          ],
+          "source_recipe_pinna_root_center_m": [
+            0.0,
+            0.32443899707873725,
+            0.02574
+          ],
+          "potential_rigid_pinna_subtree_translation_m": [
+            0.0,
+            4.11137770039427e-05,
+            -0.0004865256867094478
+          ]
+        }
+      ]
+    }
+  ]
+}

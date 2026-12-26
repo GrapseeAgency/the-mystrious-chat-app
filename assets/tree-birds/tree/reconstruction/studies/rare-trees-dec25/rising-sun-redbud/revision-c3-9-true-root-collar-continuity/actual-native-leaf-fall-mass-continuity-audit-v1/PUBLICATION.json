@@ -1,0 +1,29 @@
+{
+  "files": {
+    "ACTUAL-C39-NATIVE-LEAF-FALL-MASS-CONTINUITY-AUDIT.json": {
+      "bytes": 14381,
+      "sha256": "3efa16dc555c6eb0684853627d9ace1d44b7901e016df4470d0a37b3c2b331fb"
+    },
+    "ACTUAL-C39-OLD-NATIVE-SOIL-LEAF-SOURCE-CONTACT-AUDIT.json": {
+      "bytes": 9295,
+      "sha256": "5a3cbf0ad8d2972c9b6811c57513870903b4f81a3d9f6bef9fef7329f5fdb918"
+    },
+    "audit_actual_redbud_ground_contact.py": {
+      "bytes": 8336,
+      "sha256": "4ee72582e5430e90feb8a4828253622d2886e4dafbe7f5f99934bf4c9d9d2a48"
+    },
+    "audit_actual_redbud_leaf_flight.py": {
+      "bytes": 6533,
+      "sha256": "0b9b8951a20a91ac00f3121bfed48e833f8c2769140d3983018d0f66f8ce8928"
+    },
+    "read_actual_redbud_native_leaf_soil_geometry.py": {
+      "bytes": 7380,
+      "sha256": "c30010132653935db35030ecd8b26462e5fe6490e11f8ef6b3b946cc56eef349"
+    }
+  },
+  "kind": "Actual C3.9 parent native Redbud stored source fall-mass and real terrain mesh ground-contact defect evidence. No native launch.",
+  "nativeStarted": false,
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-9-true-root-collar-continuity/actual-native-leaf-fall-mass-continuity-audit-v1/",
+  "totalBytes": 45925,
+  "totalFiles": 5
+}

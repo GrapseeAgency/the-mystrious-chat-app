@@ -1,0 +1,20 @@
+{
+  "scope": "Future root-only exact actual successful V249 native author and independent neutral/reopen source. Original exact local actual V248 accepted source; original full supervisor and native caps; no native or opaque transfer ran. Future actual author/neutral hashes required.",
+  "source_files": [
+    {
+      "path": "guard_v249_camellia_exact_local_reopen.py",
+      "bytes": 7564,
+      "sha256": "2fde9b97407d05dce4b084dbcb5db2877e5168897b1e90d5762e040421459493"
+    },
+    {
+      "path": "neutralize_actual_v249_local.py",
+      "bytes": 6613,
+      "sha256": "a9b28fcd926b05ddd007474d59d68f7a6c0bd3b223a1a0b8e32be2f979e0be6c"
+    },
+    {
+      "path": "v249_actual_local_custody.py",
+      "bytes": 9023,
+      "sha256": "27d4778fda3ce84d446122cb3d2cf48091f0129b196c73cba07d223c75739e5f"
+    }
+  ]
+}

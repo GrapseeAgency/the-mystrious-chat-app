@@ -1,0 +1,1284 @@
+{
+  "actual_exact_original_122_major_branch_geometry_preserved": true,
+  "actual_exact_original_axis_organ_and_physical_peel_lifecycle_preserved": true,
+  "actual_physical_underlay": {
+    "actual_new_physical_lift_area_pixels": 22222,
+    "actual_new_physical_underlay_coverage_fraction": 0.009418911404079862,
+    "actual_only_same_original_phase_under_true_physical_sheet_free_margin": true,
+    "actual_sheet_lip_atlas_sha256": "5a32bbb837a5b890497e5924494455527f188674836ad95c0ef497cb75e757b9",
+    "actual_source_sheet_lip_masks": [
+      {
+        "actual_new_physical_lip_texels": 231,
+        "physical_source_patch_id": 4,
+        "sheet_index": 0
+      },
+      {
+        "actual_new_physical_lip_texels": 530,
+        "physical_source_patch_id": 8,
+        "sheet_index": 1
+      },
+      {
+        "actual_new_physical_lip_texels": 240,
+        "physical_source_patch_id": 12,
+        "sheet_index": 2
+      },
+      {
+        "actual_new_physical_lip_texels": 511,
+        "physical_source_patch_id": 16,
+        "sheet_index": 3
+      },
+      {
+        "actual_new_physical_lip_texels": 484,
+        "physical_source_patch_id": 20,
+        "sheet_index": 4
+      },
+      {
+        "actual_new_physical_lip_texels": 346,
+        "physical_source_patch_id": 24,
+        "sheet_index": 5
+      },
+      {
+        "actual_new_physical_lip_texels": 435,
+        "physical_source_patch_id": 28,
+        "sheet_index": 6
+      },
+      {
+        "actual_new_physical_lip_texels": 689,
+        "physical_source_patch_id": 32,
+        "sheet_index": 7
+      },
+      {
+        "actual_new_physical_lip_texels": 241,
+        "physical_source_patch_id": 36,
+        "sheet_index": 8
+      },
+      {
+        "actual_new_physical_lip_texels": 658,
+        "physical_source_patch_id": 40,
+        "sheet_index": 9
+      },
+      {
+        "actual_new_physical_lip_texels": 243,
+        "physical_source_patch_id": 44,
+        "sheet_index": 10
+      },
+      {
+        "actual_new_physical_lip_texels": 517,
+        "physical_source_patch_id": 48,
+        "sheet_index": 11
+      },
+      {
+        "actual_new_physical_lip_texels": 289,
+        "physical_source_patch_id": 52,
+        "sheet_index": 12
+      },
+      {
+        "actual_new_physical_lip_texels": 518,
+        "physical_source_patch_id": 56,
+        "sheet_index": 13
+      },
+      {
+        "actual_new_physical_lip_texels": 316,
+        "physical_source_patch_id": 60,
+        "sheet_index": 14
+      },
+      {
+        "actual_new_physical_lip_texels": 262,
+        "physical_source_patch_id": 64,
+        "sheet_index": 15
+      },
+      {
+        "actual_new_physical_lip_texels": 302,
+        "physical_source_patch_id": 68,
+        "sheet_index": 16
+      },
+      {
+        "actual_new_physical_lip_texels": 421,
+        "physical_source_patch_id": 72,
+        "sheet_index": 17
+      },
+      {
+        "actual_new_physical_lip_texels": 239,
+        "physical_source_patch_id": 76,
+        "sheet_index": 18
+      },
+      {
+        "actual_new_physical_lip_texels": 759,
+        "physical_source_patch_id": 80,
+        "sheet_index": 19
+      },
+      {
+        "actual_new_physical_lip_texels": 483,
+        "physical_source_patch_id": 84,
+        "sheet_index": 20
+      },
+      {
+        "actual_new_physical_lip_texels": 521,
+        "physical_source_patch_id": 88,
+        "sheet_index": 21
+      },
+      {
+        "actual_new_physical_lip_texels": 720,
+        "physical_source_patch_id": 92,
+        "sheet_index": 22
+      },
+      {
+        "actual_new_physical_lip_texels": 442,
+        "physical_source_patch_id": 96,
+        "sheet_index": 23
+      },
+      {
+        "actual_new_physical_lip_texels": 581,
+        "physical_source_patch_id": 100,
+        "sheet_index": 24
+      },
+      {
+        "actual_new_physical_lip_texels": 405,
+        "physical_source_patch_id": 104,
+        "sheet_index": 25
+      },
+      {
+        "actual_new_physical_lip_texels": 379,
+        "physical_source_patch_id": 108,
+        "sheet_index": 26
+      },
+      {
+        "actual_new_physical_lip_texels": 533,
+        "physical_source_patch_id": 112,
+        "sheet_index": 27
+      },
+      {
+        "actual_new_physical_lip_texels": 265,
+        "physical_source_patch_id": 116,
+        "sheet_index": 28
+      },
+      {
+        "actual_new_physical_lip_texels": 526,
+        "physical_source_patch_id": 120,
+        "sheet_index": 29
+      },
+      {
+        "actual_new_physical_lip_texels": 585,
+        "physical_source_patch_id": 124,
+        "sheet_index": 30
+      },
+      {
+        "actual_new_physical_lip_texels": 490,
+        "physical_source_patch_id": 128,
+        "sheet_index": 31
+      },
+      {
+        "actual_new_physical_lip_texels": 437,
+        "physical_source_patch_id": 132,
+        "sheet_index": 32
+      },
+      {
+        "actual_new_physical_lip_texels": 388,
+        "physical_source_patch_id": 136,
+        "sheet_index": 33
+      },
+      {
+        "actual_new_physical_lip_texels": 416,
+        "physical_source_patch_id": 140,
+        "sheet_index": 34
+      },
+      {
+        "actual_new_physical_lip_texels": 648,
+        "physical_source_patch_id": 144,
+        "sheet_index": 35
+      },
+      {
+        "actual_new_physical_lip_texels": 399,
+        "physical_source_patch_id": 148,
+        "sheet_index": 36
+      },
+      {
+        "actual_new_physical_lip_texels": 557,
+        "physical_source_patch_id": 152,
+        "sheet_index": 37
+      },
+      {
+        "actual_new_physical_lip_texels": 411,
+        "physical_source_patch_id": 156,
+        "sheet_index": 38
+      },
+      {
+        "actual_new_physical_lip_texels": 631,
+        "physical_source_patch_id": 160,
+        "sheet_index": 39
+      },
+      {
+        "actual_new_physical_lip_texels": 431,
+        "physical_source_patch_id": 164,
+        "sheet_index": 40
+      },
+      {
+        "actual_new_physical_lip_texels": 642,
+        "physical_source_patch_id": 168,
+        "sheet_index": 41
+      },
+      {
+        "actual_new_physical_lip_texels": 596,
+        "physical_source_patch_id": 172,
+        "sheet_index": 42
+      },
+      {
+        "actual_new_physical_lip_texels": 782,
+        "physical_source_patch_id": 176,
+        "sheet_index": 43
+      },
+      {
+        "actual_new_physical_lip_texels": 615,
+        "physical_source_patch_id": 180,
+        "sheet_index": 44
+      },
+      {
+        "actual_new_physical_lip_texels": 662,
+        "physical_source_patch_id": 184,
+        "sheet_index": 45
+      },
+      {
+        "actual_new_physical_lip_texels": 134,
+        "physical_source_patch_id": 188,
+        "sheet_index": 46
+      },
+      {
+        "actual_new_physical_lip_texels": 312,
+        "physical_source_patch_id": 192,
+        "sheet_index": 47
+      }
+    ]
+  },
+  "actual_projected_source_root_and_rind_changes_only": true,
+  "local_source_files": [
+    {
+      "bytes": 9437184,
+      "name": "physical-underlay.raw",
+      "sha256": "5a32bbb837a5b890497e5924494455527f188674836ad95c0ef497cb75e757b9"
+    },
+    {
+      "bytes": 519552,
+      "name": "rind-curls.f32",
+      "sha256": "ba116922e10743895ba02c355340b977affa32430ba70b3f8cd7328902a37a63"
+    },
+    {
+      "bytes": 274956,
+      "name": "root-full.f32",
+      "sha256": "1f5976880e2d686fd445dce85845123c3647d9401af10a5306b84c6ae4038116"
+    }
+  ],
+  "peels": [
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0022068101911626955,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 147.57420277333853,
+      "index": 0,
+      "new_curl_sha256": "cb14bc290a2c69c6c7af71459606390b61781ca5cfb24943b492e36718ba168a",
+      "new_max_lift_m": 0.050115698910765435,
+      "old_curl_sha256": "3b75c62a0aa52d82c1fee9139384c50966ef1f5307acb67169dc3a2691b03cf6",
+      "old_max_lift_m": 0.04935788555966183,
+      "patch_id": 4
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.002177331067787422,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 334.1758815446874,
+      "index": 1,
+      "new_curl_sha256": "ba0bebbbbaa38f2cd21723d4ec45c269faf945eddb21a3f568ba54d7820e25ae",
+      "new_max_lift_m": 0.03410546006605493,
+      "old_curl_sha256": "a4e203a4a7078ca1ff581710851d422be7a6f017ed182dcf001721af258abdf2",
+      "old_max_lift_m": 0.03358515690701728,
+      "patch_id": 8
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0032727626114599693,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 193.4502893361267,
+      "index": 2,
+      "new_curl_sha256": "ebfb45a9f3ff71d1586a1eaaf072dae2eacb5403b364b0e4ad451843b58ad34f",
+      "new_max_lift_m": 0.029271017112011893,
+      "old_curl_sha256": "8ce432e568926a5b81febd6e3fe4ad6c1002809033cd9ec90684ae13e84e3ef7",
+      "old_max_lift_m": 0.02887225818850745,
+      "patch_id": 12
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0014477953167610714,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 233.75215665265296,
+      "index": 3,
+      "new_curl_sha256": "d11a971640dddb5b85dbb022703b42b753f6d419f7cb0fcd67a79fc8d0943eb1",
+      "new_max_lift_m": 0.03409128434923751,
+      "old_curl_sha256": "a45da1969ac756f0c62ab3c032125058e7927c47e8346744a58bbfba1455822d",
+      "old_max_lift_m": 0.033876824660600706,
+      "patch_id": 16
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.001709929578491823,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 258.9449571994804,
+      "index": 4,
+      "new_curl_sha256": "b81db4c967be659183b2e7f669272ddc017b2336ce07794f8069c0a091023cf4",
+      "new_max_lift_m": 0.03031776244516245,
+      "old_curl_sha256": "5719bfd96f686c44ba4304eea8b5963802fdfe2fe453253ca7f31b3611e1dd34",
+      "old_max_lift_m": 0.03017598122628898,
+      "patch_id": 20
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0016385930257396559,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 245.96760750907526,
+      "index": 5,
+      "new_curl_sha256": "a496903e1c7728807e3cb02bbb27b5eb4a3d604ccb9da347494c19e875332a23",
+      "new_max_lift_m": 0.028124860653770897,
+      "old_curl_sha256": "a55a94c1849fc53fc839689062ffe6d9d025b6522ebe5de302c8e2b64b323c67",
+      "old_max_lift_m": 0.02748230505017648,
+      "patch_id": 24
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0015035088744893555,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 328.39491146869887,
+      "index": 6,
+      "new_curl_sha256": "6ae34a80da476a42dcb61dd118cc9778639ec99cf175a24f335b0c3a68f4acfd",
+      "new_max_lift_m": 0.03254277493406653,
+      "old_curl_sha256": "6b9a4c44a054b754672ab959422c211d1a0d737b27ada0488cc00e369a8aa070",
+      "old_max_lift_m": 0.03185898668817421,
+      "patch_id": 28
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0023517969146683686,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 302.05286113451905,
+      "index": 7,
+      "new_curl_sha256": "ba98168b624ea0de871aac2a6400864d9a8aa8f0e2520afe0bb7f4225a2f981c",
+      "new_max_lift_m": 0.02802059065150446,
+      "old_curl_sha256": "caebdda7556f09a3a1883e629562f2f3c5dfc034b264ec7fdf7e61d179018c82",
+      "old_max_lift_m": 0.02750449929152453,
+      "patch_id": 32
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.002007765643592478,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 304.38315634424697,
+      "index": 8,
+      "new_curl_sha256": "ba2d13134a89f73b6caa30f8f7912dd2cc53367bad2dcdbbbc9ddfd82e4ac4ad",
+      "new_max_lift_m": 0.03417017487801928,
+      "old_curl_sha256": "c972f1376dfa48e0bea1835225fa22242b0f9abb7b603e7e841214a33b4d9712",
+      "old_max_lift_m": 0.0336168365337538,
+      "patch_id": 36
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.001699332711142846,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 280.5781406114622,
+      "index": 9,
+      "new_curl_sha256": "851dfc03b5508c5c3c7694d7990588ba1a81411db7a65bd58579850dcdf03009",
+      "new_max_lift_m": 0.033839602196276325,
+      "old_curl_sha256": "f811be523aac7bd3b04f1c9c0ffb045a9da8620d40180262c5a17a670ebe8443",
+      "old_max_lift_m": 0.033710185291124004,
+      "patch_id": 40
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0013453350450211797,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 226.83470080756447,
+      "index": 10,
+      "new_curl_sha256": "a0faf5d5acf89f395626db2ef793bce02943966acfafdcd8af0642af512e6d97",
+      "new_max_lift_m": 0.03197811816828227,
+      "old_curl_sha256": "f9c72b12722597e8a45475109e198a8792c473c74a32363fd02fa9a304680952",
+      "old_max_lift_m": 0.03162052381700627,
+      "patch_id": 44
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0015636503992642878,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 18.648027788974588,
+      "index": 11,
+      "new_curl_sha256": "15f5fa93b07e032e51d1a0a6888baf0946deda778cb28ff435a51485c3bfa97e",
+      "new_max_lift_m": 0.03347150553971893,
+      "old_curl_sha256": "e779cc9159fb3c9fa9447af78b259a876d1bd6b757e8f9a46e5f2773b1d7dfc4",
+      "old_max_lift_m": 0.03301172612224084,
+      "patch_id": 48
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.001989965189951028,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 58.706911221007076,
+      "index": 12,
+      "new_curl_sha256": "07ef4830013055308706b51d3fdfd32e486248444fc6de710399e55ed24e3d0b",
+      "new_max_lift_m": 0.032914950600219026,
+      "old_curl_sha256": "2735bcb101897ed0a8c0b314582acf8775f7e76fb3c3b8a287132ae131342612",
+      "old_max_lift_m": 0.03226561843926076,
+      "patch_id": 52
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0020410786961962317,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 96.6293598218047,
+      "index": 13,
+      "new_curl_sha256": "1b5be86020e2ccc1ebecd743f6a19dc8f8632836c6c8d7714987f5ecc02d0d4b",
+      "new_max_lift_m": 0.02715313786395383,
+      "old_curl_sha256": "689c548254731458e03f39cc585882a85f501df3788be0fa1dfe537fdafe939c",
+      "old_max_lift_m": 0.02646557905815367,
+      "patch_id": 56
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0016731573681753257,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 62.9235315654751,
+      "index": 14,
+      "new_curl_sha256": "43b53fdf461337108547219a9ddba3886c4de232fc266b78c81d7b5ab205b555",
+      "new_max_lift_m": 0.02651633935951695,
+      "old_curl_sha256": "f4d0f53313d709279c78587fab46313b3b0aff9c222ebbbb94fe40805a0a0104",
+      "old_max_lift_m": 0.0253389654514491,
+      "patch_id": 60
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0016301763399858963,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 318.60696548725866,
+      "index": 15,
+      "new_curl_sha256": "9cd4209e3c2bc0bb796f3fcb148cececa6940051d26ba779c970da45b4edfded",
+      "new_max_lift_m": 0.038304327866694445,
+      "old_curl_sha256": "15e816b17cfadc962d71761c4d83a8ca39804af85505eb4994bb9517ec814bab",
+      "old_max_lift_m": 0.038124017612723576,
+      "patch_id": 64
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0016456780471893991,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 240.1934884150528,
+      "index": 16,
+      "new_curl_sha256": "a46250a7156f7f8273a190dbbc2865aa4311f79940b3d7da97901001f4810027",
+      "new_max_lift_m": 0.035908246210078786,
+      "old_curl_sha256": "46a7aca66b3515e0da3704a49a0eb34f157c3873476d369be7e343e6e3e63cdc",
+      "old_max_lift_m": 0.03564976280844815,
+      "patch_id": 68
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0015356231743279063,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 702,
+      "exact_original_local_phase_days": 160.13214671567212,
+      "index": 17,
+      "new_curl_sha256": "fd2f0a12e0a130e3e02123e4893bb81d9ceae94cf885e24fc14dca4102012117",
+      "new_max_lift_m": 0.034136900264456295,
+      "old_curl_sha256": "88e2651eb60d537e824f786ab5d1967c7847f73c3775c70c94b8c6e6c99d4f02",
+      "old_max_lift_m": 0.03361244366049202,
+      "patch_id": 72
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0018156110967312178,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 173.4200627467813,
+      "index": 18,
+      "new_curl_sha256": "5feeb5869d45b26b9dd7c26ea1e416f194e5da2fd09207e66bdfd9726c05ba37",
+      "new_max_lift_m": 0.03684970963864316,
+      "old_curl_sha256": "6d5368355cdbc771a7ce30170074eba90f4f38fb6f923ea733ab4ea8106818f3",
+      "old_max_lift_m": 0.0361291991740591,
+      "patch_id": 76
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0018121033290880815,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 359.5528030002847,
+      "index": 19,
+      "new_curl_sha256": "b1dae60b6d43be0ac203a39860e0cc277c50f529155e7193c78604b61ea98ab4",
+      "new_max_lift_m": 0.03395973450383898,
+      "old_curl_sha256": "19607e4e0d31c9d2523da3f5ecc8c4e839bf0ced889377c9c94521145dbe2c9d",
+      "old_max_lift_m": 0.03302713701452402,
+      "patch_id": 80
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0015654502642774605,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 130.1971338461908,
+      "index": 20,
+      "new_curl_sha256": "e20d4d3ae4c170cac43bd0f108b8f709f675e6a7b75b153aa0063723de484e81",
+      "new_max_lift_m": 0.03219406630010075,
+      "old_curl_sha256": "6c19adaac02b2fc490785a231a6cbcca0ec826745036a14cb619d96e97918d1b",
+      "old_max_lift_m": 0.03124624890246867,
+      "patch_id": 84
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.001533935191054431,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 129.421358566479,
+      "index": 21,
+      "new_curl_sha256": "b2db8be58b6ce461d9a5293e4bef2e37f2ef0e33e7bd45ceb0591d46ca3658bb",
+      "new_max_lift_m": 0.03059188700652652,
+      "old_curl_sha256": "87a9fcc197ad720b72d445e823780865022423e1b32237468d55f83c042ac147",
+      "old_max_lift_m": 0.030115929194023644,
+      "patch_id": 88
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.001579458028935191,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 35.81026447466994,
+      "index": 22,
+      "new_curl_sha256": "eff276f6f48e24daa247fb1a1f439cd50fbd0b1972abda4b77bbdcbd881c5779",
+      "new_max_lift_m": 0.03183998440018811,
+      "old_curl_sha256": "896a1c11459f031dd7288ff7bcc5d0fb59ada1c17ae3aab3fb39b3d4c884b344",
+      "old_max_lift_m": 0.03154406773391836,
+      "patch_id": 92
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0010303409495679794,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 290.9590069825231,
+      "index": 23,
+      "new_curl_sha256": "7a115dc80ad2366204ee2009465e83df6dce8d4210fe01c07c631dc38797390f",
+      "new_max_lift_m": 0.027276527468726507,
+      "old_curl_sha256": "1c42aa9b2db65cbf9baaacea194815f64eb3845375231eff3fc2c9677565976d",
+      "old_max_lift_m": 0.026924334015551048,
+      "patch_id": 96
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0016461065305089764,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 196.96250414761806,
+      "index": 24,
+      "new_curl_sha256": "9a3b13944931743a55fb7331054addc8a9a28ef0027627bf62f1b6f917a04b7a",
+      "new_max_lift_m": 0.02625968008286635,
+      "old_curl_sha256": "8fe844c72ab5cf07ac1001d85ecae69a6ecdfd14a63039cbee405ed25d596b78",
+      "old_max_lift_m": 0.02569551931609196,
+      "patch_id": 100
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0017281906596697924,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 173.3080896317815,
+      "index": 25,
+      "new_curl_sha256": "91298d192f4395d4fc2f04b53334f6e6b5804ebfd5fbf29fbbcfc983a8a9f696",
+      "new_max_lift_m": 0.03160267981420387,
+      "old_curl_sha256": "62a399e269321c1975b36110da17615905abbed73682c8cfd77bbacc1a28d39f",
+      "old_max_lift_m": 0.03070182742106998,
+      "patch_id": 104
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0018172349338100796,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 361.8428418486041,
+      "index": 26,
+      "new_curl_sha256": "a847e8ed1b82abec7e69497603b14252760ad27a4085c02953ea16a412b8e3b0",
+      "new_max_lift_m": 0.029553823932729237,
+      "old_curl_sha256": "fb96b9c26adc2499f7dae63608d00c9bb74382123efe59b125379f739bae91ca",
+      "old_max_lift_m": 0.028664661017940237,
+      "patch_id": 108
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0015214930658622836,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 34.048764763008066,
+      "index": 27,
+      "new_curl_sha256": "fb26ccfbc7c0ee7b68599b205ea8e7797e842c9a7ae7ce642e8a39ea67c34b57",
+      "new_max_lift_m": 0.02759219228070319,
+      "old_curl_sha256": "94ea110e83a3d97ba158df2127d0afefd6192a919aa7e9d335c05e07cf85105a",
+      "old_max_lift_m": 0.026700373655393853,
+      "patch_id": 112
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.001368138193811872,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 702,
+      "exact_original_local_phase_days": 253.28179407936474,
+      "index": 28,
+      "new_curl_sha256": "cd39f49123f959fc69973bd68e927b5af0c2f7b9d80fe5cfcb4550d33598d961",
+      "new_max_lift_m": 0.027501266545137324,
+      "old_curl_sha256": "df2e5450f3d4f934a22861cd5c4285283698b7923ab505c4a4a4905fe002fd65",
+      "old_max_lift_m": 0.027285511412400057,
+      "patch_id": 116
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0011939344047933026,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 89.53839314172579,
+      "index": 29,
+      "new_curl_sha256": "e21c830df219ccdb742f5ff5b29bfcb7e2a77bfe069894336dc904227321c4b5",
+      "new_max_lift_m": 0.02676708221533315,
+      "old_curl_sha256": "9008bb272d4cc49c2dd4938c3a0f30b06bdf634855700306d0dc0ece634b1655",
+      "old_max_lift_m": 0.02648869837254801,
+      "patch_id": 120
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0014023162279309844,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 153.85746643433214,
+      "index": 30,
+      "new_curl_sha256": "16a6f14bd58ebdf2eb5747bb000f09316a2d96108075e540a86ef2b8ba10b093",
+      "new_max_lift_m": 0.03275392400463548,
+      "old_curl_sha256": "fb2568085424b6b7a1266d0500020c174e9aa86b0d44bfb2c9d0a9133862e077",
+      "old_max_lift_m": 0.03230999437422752,
+      "patch_id": 124
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.001479741792069648,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 141.25326943814738,
+      "index": 31,
+      "new_curl_sha256": "0341a97687ba76943ac20094d21d46bb4ed51547cbc703cc34bcc8ec2c9a9265",
+      "new_max_lift_m": 0.028055861303641502,
+      "old_curl_sha256": "0efba417ea53e1f0016ff461e56884eef5b37a367804b71bb4e93783cc09639f",
+      "old_max_lift_m": 0.027376351965819085,
+      "patch_id": 128
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0015333077037570477,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 225.50766239512453,
+      "index": 32,
+      "new_curl_sha256": "3c51151f4e584207cf3b370b250bcbc9cf23a09945df0ac708c9e04d9c72c23f",
+      "new_max_lift_m": 0.025745000021380447,
+      "old_curl_sha256": "3ef87efa5effe6d63a90fa4622ea16b3b751dd9b5e3d975fe8dfdca5d55a3004",
+      "old_max_lift_m": 0.02491635068267397,
+      "patch_id": 132
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0015858720924707655,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 291.5895620098256,
+      "index": 33,
+      "new_curl_sha256": "2c27b714401a2cd73e5fea87aa89553e82ee8ec51ad13e5cfdda8b90f4425a44",
+      "new_max_lift_m": 0.028310552702649948,
+      "old_curl_sha256": "a5f174ab2ba12c7605820a20c541f4ae69ab623c29a6cba3184ef16edbacebaa",
+      "old_max_lift_m": 0.02738237552003895,
+      "patch_id": 136
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.001523898443504496,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 46.465192282006775,
+      "index": 34,
+      "new_curl_sha256": "85eb5f51fe98c317fc05a81e8936116357a21268e9ec239fe4c36c43de92a5d9",
+      "new_max_lift_m": 0.03025014039607097,
+      "old_curl_sha256": "14ebfb9a566187465bb565a1dc8c7ad6ddd5b436f057ab0857d6f20559a65789",
+      "old_max_lift_m": 0.0300035519018894,
+      "patch_id": 140
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0012816330970703558,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 196.8550542606832,
+      "index": 35,
+      "new_curl_sha256": "9922732e4a569e9834670792053ab488dc12bdd4129e180b39723eecf4303ec2",
+      "new_max_lift_m": 0.02986346521984159,
+      "old_curl_sha256": "861b8e9ff6ad07c1bd5feb84c00dba2a5321d245fcd4b517c161981188eaab19",
+      "old_max_lift_m": 0.029535527160028767,
+      "patch_id": 144
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0012718135026921998,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 16.88234491017324,
+      "index": 36,
+      "new_curl_sha256": "99a9bc7d438dc89a2f2c04c7f1ddbe1ed3ac6c48a4c41d6d131169f8b74584e3",
+      "new_max_lift_m": 0.031170461990049324,
+      "old_curl_sha256": "59a0f9fd798760360aeccbb521e1e920d737dd29c901dc6581594df19fc3607c",
+      "old_max_lift_m": 0.03085266153273204,
+      "patch_id": 148
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.001301073547690472,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 204.47266525514118,
+      "index": 37,
+      "new_curl_sha256": "98d383504c93af112545e8e162cc2e0b085dce992c867e0901129d30c9de6ec8",
+      "new_max_lift_m": 0.028297089618994957,
+      "old_curl_sha256": "0f84bafcc1f397dfe48d8dff8366342c5de973eb0ae6f3af9e8558d282e1f45f",
+      "old_max_lift_m": 0.027866718786248756,
+      "patch_id": 152
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.001387643986206678,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 298.49821243313636,
+      "index": 38,
+      "new_curl_sha256": "af3bbcffacadbeb833ebf16c1f9cc7393b64c02977e22d462156fec6b7198e66",
+      "new_max_lift_m": 0.02533881204693129,
+      "old_curl_sha256": "7c5636047378e9172d268d16d8c1f2f54faba2982b6dda4b94c068bb2f6564b0",
+      "old_max_lift_m": 0.024539815940250082,
+      "patch_id": 156
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0014543515379488313,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 702,
+      "exact_original_local_phase_days": 136.87993477254264,
+      "index": 39,
+      "new_curl_sha256": "7134a15497b56c8172c82bad3ca6e2cc1746b4f5d3a1125afb56721e15188a40",
+      "new_max_lift_m": 0.027283429610447017,
+      "old_curl_sha256": "7f725786bf38ec4987af62ccc3b6beef30412f7460c5d2f3964507d2929b3f6d",
+      "old_max_lift_m": 0.027067220517466555,
+      "patch_id": 160
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0012776226632788908,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 280.6103978878816,
+      "index": 40,
+      "new_curl_sha256": "846b853dc4a05588a5c2aae0b7c13924293af57418f9cb56333117a89418b881",
+      "new_max_lift_m": 0.026965181618804002,
+      "old_curl_sha256": "4439d717f3ae68d5fa12a8210badb5d74b5c9632accabfb4fef3d08c3c67ea9b",
+      "old_max_lift_m": 0.02635518074515524,
+      "patch_id": 164
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0012205980301221273,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 53.78713035878495,
+      "index": 41,
+      "new_curl_sha256": "39151cb03ce7a5e148434480981147f856ca9ecae5c2614ae222941f8ccb7893",
+      "new_max_lift_m": 0.026380493938078883,
+      "old_curl_sha256": "118b016d89bb99b96c980daa3a8a4990b65d382f6a97bd030af8257909ca36f7",
+      "old_max_lift_m": 0.0261893355746713,
+      "patch_id": 168
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0012085870194611084,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 76.29374551525356,
+      "index": 42,
+      "new_curl_sha256": "4ffe7c236a9edb1cbd7446584b36c313bbd3f46e5eec51ca25f3aaacabd4a177",
+      "new_max_lift_m": 0.03024152005794534,
+      "old_curl_sha256": "70488cd35abba98b71c98542461db072b15beb4438f0487214e30b78b04e5bb1",
+      "old_max_lift_m": 0.029797782518971673,
+      "patch_id": 172
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0012167827075995937,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 7.81537454880632,
+      "index": 43,
+      "new_curl_sha256": "ed96e424c09e61def2a5887dd87c2c19d35cf8a4fb76d068a0e45fc79aea26bc",
+      "new_max_lift_m": 0.025113300810857827,
+      "old_curl_sha256": "1d51eb1240a952e8fcd24e993e5bbab4e82f7cfeffcb39d8518e7e28a202b4b5",
+      "old_max_lift_m": 0.024658538914301257,
+      "patch_id": 176
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0015427915004792656,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 288.5810945862748,
+      "index": 44,
+      "new_curl_sha256": "a6c16f8fff1638313bbb04d7e7e341e15ec7cebb81cea08f9c9ab62567148ebb",
+      "new_max_lift_m": 0.02832304050226156,
+      "old_curl_sha256": "9d0fabeda0eb23db046a692c09f483329304679f5121899ea66afbaa27535568",
+      "old_max_lift_m": 0.027741695651169324,
+      "patch_id": 180
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0014359410095365567,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 696,
+      "exact_original_local_phase_days": 16.24247646430962,
+      "index": 45,
+      "new_curl_sha256": "617ab8d484f1af23c2d447bafa82755a54958b8d237288d15f1d104c89b92b1c",
+      "new_max_lift_m": 0.0241388851824943,
+      "old_curl_sha256": "fbe8b6f5dd697cacf5504efd2d5ac83f102058f62724e3a1963cb84d3740c25b",
+      "old_max_lift_m": 0.023475466213416216,
+      "patch_id": 184
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0011996672004338338,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 700,
+      "exact_original_local_phase_days": 33.65279756664758,
+      "index": 46,
+      "new_curl_sha256": "1b0b637e1441f6771cc0346c67117e969399e64a0400c4f8e2d7486d1459b1e9",
+      "new_max_lift_m": 0.02506787051876804,
+      "old_curl_sha256": "41e6b959f58843fa0c4cf765a81ff788c5c165c00efcfcec6eddd97821dbed98",
+      "old_max_lift_m": 0.02482095630151637,
+      "patch_id": 188
+    },
+    {
+      "actual_exact_unchanged_core_and_thin_full_and_physical_thickness": true,
+      "actual_free_lip_fold_gain": 1.0,
+      "actual_new_max_free_edge_fold_m": 0.0010582312735234523,
+      "actual_no_new_inverted_sheet_faces": true,
+      "actual_original_attached_sheet_core_vertices": 698,
+      "exact_original_local_phase_days": 157.72957740371098,
+      "index": 47,
+      "new_curl_sha256": "e002c2873016fef8e27c9dad20e503b95a8f47f075318845d348267a83052988",
+      "new_max_lift_m": 0.02591543061633318,
+      "old_curl_sha256": "03613eed83d420a40454490fdffb211ca7e4fbd70b9d792c61b3c011157d82c8",
+      "old_max_lift_m": 0.02573152396415941,
+      "patch_id": 192
+    }
+  ],
+  "pigment": {
+    "actual_living_species_palette_linear": [
+      [
+        0.0,
+        [
+          0.038,
+          0.172,
+          0.027,
+          1
+        ]
+      ],
+      [
+        0.075,
+        [
+          0.067,
+          0.216,
+          0.044,
+          1
+        ]
+      ],
+      [
+        0.15,
+        [
+          0.124,
+          0.206,
+          0.06,
+          1
+        ]
+      ],
+      [
+        0.25,
+        [
+          0.176,
+          0.204,
+          0.089,
+          1
+        ]
+      ],
+      [
+        0.34,
+        [
+          0.072,
+          0.146,
+          0.095,
+          1
+        ]
+      ],
+      [
+        0.43,
+        [
+          0.058,
+          0.122,
+          0.166,
+          1
+        ]
+      ],
+      [
+        0.55,
+        [
+          0.112,
+          0.081,
+          0.121,
+          1
+        ]
+      ],
+      [
+        0.66,
+        [
+          0.187,
+          0.105,
+          0.064,
+          1
+        ]
+      ],
+      [
+        0.77,
+        [
+          0.253,
+          0.128,
+          0.051,
+          1
+        ]
+      ],
+      [
+        0.88,
+        [
+          0.169,
+          0.068,
+          0.045,
+          1
+        ]
+      ],
+      [
+        0.999,
+        [
+          0.088,
+          0.044,
+          0.033,
+          1
+        ]
+      ]
+    ],
+    "actual_original_encoded_phase_texture_bytes_unchanged": [
+      "1bdca16ed96f4ad26803cf75f308909eceedb41dba5cc7206169ea1774efd1ab",
+      "7a835f77563e0679490bf6b07b02d706cf60a42fdbc5cdc1d80bc47cae79fc54"
+    ],
+    "actual_prior_filtered_phase_vector_cancellation": [
+      {
+        "actual_encoded_phase_midpoint_vector_norm_lt0p3_count": 22612,
+        "actual_matched_lower_bole_azimuth_midpoint_lt0p3_fraction": 0.009065656565656565,
+        "actual_midpoint_fraction_lt0p3": 0.009584214952256944,
+        "axis": 0,
+        "field": "primary"
+      },
+      {
+        "actual_encoded_phase_midpoint_vector_norm_lt0p3_count": 38922,
+        "actual_matched_lower_bole_azimuth_midpoint_lt0p3_fraction": 0.015025252525252525,
+        "actual_midpoint_fraction_lt0p3": 0.016497294108072918,
+        "axis": 1,
+        "field": "primary"
+      },
+      {
+        "actual_encoded_phase_midpoint_vector_norm_lt0p3_count": 36882,
+        "actual_matched_lower_bole_azimuth_midpoint_lt0p3_fraction": 0.013223905723905725,
+        "actual_midpoint_fraction_lt0p3": 0.01563262939453125,
+        "axis": 0,
+        "field": "neighbor"
+      },
+      {
+        "actual_encoded_phase_midpoint_vector_norm_lt0p3_count": 64025,
+        "actual_matched_lower_bole_azimuth_midpoint_lt0p3_fraction": 0.02159090909090909,
+        "actual_midpoint_fraction_lt0p3": 0.027137332492404513,
+        "axis": 1,
+        "field": "neighbor"
+      }
+    ],
+    "actual_sheet4_box_is_source_rest_not_native_ray": true,
+    "actual_sheet4_source_rest_projected_camera_box_px": [
+      [
+        222.11553116486013,
+        137.09167967754212
+      ],
+      [
+        247.2714468344229,
+        302.64076457422516
+      ]
+    ],
+    "actual_visible_old_physical_sheet_wrap_evidence": [
+      {
+        "actual_dry_outer_visible_age_days": 337.71999875470374,
+        "new_old_outer_sheet_without_POST_physical_phase_fract": true,
+        "old_phase_noise_max_bound_days": 16.607499999999998,
+        "old_shader_can_invent_fresh_green_after_wrap": false,
+        "proposed_outer_oxidized_age_max": 365,
+        "proposed_outer_oxidized_age_min": 299,
+        "sheet_index": 3
+      },
+      {
+        "actual_dry_outer_visible_age_days": 362.9127993015312,
+        "new_old_outer_sheet_without_POST_physical_phase_fract": true,
+        "old_phase_noise_max_bound_days": 16.607499999999998,
+        "old_shader_can_invent_fresh_green_after_wrap": true,
+        "proposed_outer_oxidized_age_max": 365,
+        "proposed_outer_oxidized_age_min": 299,
+        "sheet_index": 4
+      },
+      {
+        "actual_dry_outer_visible_age_days": 349.93544961112605,
+        "new_old_outer_sheet_without_POST_physical_phase_fract": true,
+        "old_phase_noise_max_bound_days": 16.607499999999998,
+        "old_shader_can_invent_fresh_green_after_wrap": true,
+        "proposed_outer_oxidized_age_max": 365,
+        "proposed_outer_oxidized_age_min": 299,
+        "sheet_index": 5
+      },
+      {
+        "actual_dry_outer_visible_age_days": 330.8025429096152,
+        "new_old_outer_sheet_without_POST_physical_phase_fract": true,
+        "old_phase_noise_max_bound_days": 16.607499999999998,
+        "old_shader_can_invent_fresh_green_after_wrap": false,
+        "proposed_outer_oxidized_age_max": 365,
+        "proposed_outer_oxidized_age_min": 299,
+        "sheet_index": 10
+      },
+      {
+        "actual_dry_outer_visible_age_days": 344.1613305171036,
+        "new_old_outer_sheet_without_POST_physical_phase_fract": true,
+        "old_phase_noise_max_bound_days": 16.607499999999998,
+        "old_shader_can_invent_fresh_green_after_wrap": false,
+        "proposed_outer_oxidized_age_max": 365,
+        "proposed_outer_oxidized_age_min": 299,
+        "sheet_index": 16
+      },
+      {
+        "actual_dry_outer_visible_age_days": 300.93034624966884,
+        "new_old_outer_sheet_without_POST_physical_phase_fract": true,
+        "old_phase_noise_max_bound_days": 16.607499999999998,
+        "old_shader_can_invent_fresh_green_after_wrap": false,
+        "proposed_outer_oxidized_age_max": 365,
+        "proposed_outer_oxidized_age_min": 299,
+        "sheet_index": 24
+      },
+      {
+        "actual_dry_outer_visible_age_days": 357.24963618141555,
+        "new_old_outer_sheet_without_POST_physical_phase_fract": true,
+        "old_phase_noise_max_bound_days": 16.607499999999998,
+        "old_shader_can_invent_fresh_green_after_wrap": true,
+        "proposed_outer_oxidized_age_max": 365,
+        "proposed_outer_oxidized_age_min": 299,
+        "sheet_index": 28
+      },
+      {
+        "actual_dry_outer_visible_age_days": 329.4755044971753,
+        "new_old_outer_sheet_without_POST_physical_phase_fract": true,
+        "old_phase_noise_max_bound_days": 16.607499999999998,
+        "old_shader_can_invent_fresh_green_after_wrap": false,
+        "proposed_outer_oxidized_age_max": 365,
+        "proposed_outer_oxidized_age_min": 299,
+        "sheet_index": 32
+      },
+      {
+        "actual_dry_outer_visible_age_days": 300.822896362734,
+        "new_old_outer_sheet_without_POST_physical_phase_fract": true,
+        "old_phase_noise_max_bound_days": 16.607499999999998,
+        "old_shader_can_invent_fresh_green_after_wrap": false,
+        "proposed_outer_oxidized_age_max": 365,
+        "proposed_outer_oxidized_age_min": 299,
+        "sheet_index": 35
+      },
+      {
+        "actual_dry_outer_visible_age_days": 308.44050735719196,
+        "new_old_outer_sheet_without_POST_physical_phase_fract": true,
+        "old_phase_noise_max_bound_days": 16.607499999999998,
+        "old_shader_can_invent_fresh_green_after_wrap": false,
+        "proposed_outer_oxidized_age_max": 365,
+        "proposed_outer_oxidized_age_min": 299,
+        "sheet_index": 37
+      }
+    ],
+    "new_actual_cyclic_calendar_only_once_then_noncyclic_weather_no_per_pixel_wrap_modulation": true,
+    "old_outer_living_green_bug_corrected_by_noncyclic_dry_independent_palette": true
+  },
+  "primary_species_morphology": [
+    "https://www.nparks.gov.sg/FloraFaunaWeb/Flora/2/8/2886",
+    "https://heritagetrees.nparks.gov.sg/heritagetrees/ht-2003-53/",
+    "https://www.fs.usda.gov/psw/publications/documents/misc/ah679.pdf#page=218"
+  ],
+  "root": {
+    "actual_face_triangle_grade_witness_count": 42240,
+    "actual_no_xy_winding_or_face_collapse": true,
+    "actual_original_eight_root_source_ids": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "actual_prior_persistent_extension_and_cambium_laws_unchanged": true,
+    "actual_root_source_areas_not_optical": true,
+    "age": [
+      {
+        "actual_max_source_tip_grade_m": -0.010960001374552667,
+        "actual_original_outer_endpoint_native_source_geometry_equal": true,
+        "age_years": 0.85,
+        "exact_original_root_extension": 0.0005733453360768161
+      },
+      {
+        "actual_max_source_tip_grade_m": -0.012626671672731106,
+        "actual_original_outer_endpoint_native_source_geometry_equal": true,
+        "age_years": 2.8,
+        "exact_original_root_extension": 0.5829903978052126
+      },
+      {
+        "actual_max_source_tip_grade_m": -0.014307209010765348,
+        "actual_original_outer_endpoint_native_source_geometry_equal": true,
+        "age_years": 6.2,
+        "exact_original_root_extension": 1.0
+      },
+      {
+        "actual_max_source_tip_grade_m": -0.017928305644944617,
+        "actual_original_outer_endpoint_native_source_geometry_equal": true,
+        "age_years": 13.2,
+        "exact_original_root_extension": 1.0
+      },
+      {
+        "actual_max_source_tip_grade_m": -0.0669999911270595,
+        "actual_original_outer_endpoint_native_source_geometry_equal": true,
+        "age_years": 27.5,
+        "exact_original_root_extension": 1.0
+      }
+    ],
+    "new_exposed_root_reach_m": 0.9830722990159569,
+    "new_far_root_surface_above20mm_m2": 0.009798756893042547,
+    "new_max_shoulder_m": 0.19212646319660587,
+    "new_root_full_sha256": "1f5976880e2d686fd445dce85845123c3647d9401af10a5306b84c6ae4038116",
+    "new_visible_projected_root_surface_m2": 0.35768824182184356,
+    "old_exposed_root_reach_m": 1.2028561633214772,
+    "old_far_root_surface_above20mm_m2": 0.18197710079250212,
+    "old_max_shoulder_m": 0.20365374940496866,
+    "old_visible_projected_root_surface_m2": 0.6279888620880786,
+    "original_exact_tip_max_grade_m": -0.0669999911270595,
+    "original_root_plate_XY_and_buried_rim_exact": true,
+    "original_shared_bole_ring_3_and_all_other_original_vertices_exact": true,
+    "source_original_e6_root_sha256": "48f7fc170bd38336186fbcf0f5d1dc3ad2ea121da828782703f690280695c37c"
+  },
+  "scope": "E7 physical source geometry and local cortex-model candidate only. Exact actual E6.1 frozen, no new native or artistic acceptance.",
+  "source_E61_complete_acceptance_sha256": "83629b435040c6b542b5a1c1673772579c40530dde9b44cf4583ea1b6b44bc7f",
+  "source_E61_exact_f261_actual_phase": {
+    "actual_mature_root_crest_m": 0.20352965593338013,
+    "actual_root_tip_highest_above_grade_m": -0.06577372923493385,
+    "actual_visible_peel_ids": [
+      3,
+      4,
+      5,
+      10,
+      16,
+      24,
+      28,
+      32,
+      35,
+      37
+    ],
+    "age_years": 27.5,
+    "exact_dormant_legacy_state": {
+      "actual_legacy_count": 26,
+      "all_original_dormant_radius_drivers_exact_and_unevaluated": true,
+      "dormant_legacy_rows_sha256": "2f9082018e2a6a61c79cc9646d683b30b53338bfec183548ed184e6e40826a61",
+      "frame": 261
+    },
+    "frame": 261,
+    "local_day": 103.96784210205078
+  },
+  "source_E61_native_restore_sha256": "16d6b07d3e56f6aeeea51e198afdd5bc66829371b1b23d1799f57fa8243e45f4",
+  "source_E61_rejected_matched_pixel_archive_sha256": "5e64aaf7bcc4940b34857175bb9de67d18c8cbe19e83797a126ec5f433eb1b6a",
+  "source_E61_rejected_matched_raw_png_sha256": "ff820bc612efe0eb3a745790add682a11a54bd3e102f4333896eb1266c76bcfa",
+  "source_E61_sha256": "62af37814ede928acc8842643393a4dd380d3d18b8f184b8883071fd015fc262",
+  "species": "Eucalyptus deglupta"
+}

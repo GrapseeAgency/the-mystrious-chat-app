@@ -1,0 +1,27 @@
+{
+  "scope": "Actual native donor-local relative shape source contact check in both existing polygon fans. Real newly intended rachis/proximal pinna attachments are not unrelated intersections. Any other new possible source contact retained as failure. Original donor source/native actor untouched; no visual or native acceptance, source shape interpolation only.",
+  "source_master_sha256": "032dba48367072f39d36aa38fe823fb241e38f541e82c518d517db0cda25bb57",
+  "exact_candidate_source_plan_sha256": "8d225104ec5e95c0b0fedf72b36e58a320721090dfdcc6980afea92042467273",
+  "actual_native_leaf_donor": "Native twice-divided compound leaf • 03",
+  "actual_candidate_moved_pinna_groups": 16,
+  "actual_shape_contact_mode": "focal",
+  "actual_shape_key_weight_contact_rows": [
+    {
+      "actual_source_shape_key_weight": 0.0,
+      "actual_native_pair_fan_checks": 156,
+      "actual_candidate_touched_possible_old_new_triangle_contacts": 8496,
+      "actual_intended_proximal_rachis_attachment_pairs": 620,
+      "actual_root_contained_sibling_pairs": 0
+    },
+    {
+      "actual_source_shape_key_weight": 1.0,
+      "actual_native_pair_fan_checks": 148,
+      "actual_candidate_touched_possible_old_new_triangle_contacts": 7801,
+      "actual_intended_proximal_rachis_attachment_pairs": 620,
+      "actual_root_contained_sibling_pairs": 0
+    }
+  ],
+  "actual_failure_count": 0,
+  "actual_failure_rows": [],
+  "actual_all_tested_source_donor_contact_gates_passed": true
+}

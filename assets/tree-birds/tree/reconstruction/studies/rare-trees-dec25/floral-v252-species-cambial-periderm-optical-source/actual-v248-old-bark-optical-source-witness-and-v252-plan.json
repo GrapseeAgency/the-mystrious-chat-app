@@ -1,0 +1,702 @@
+{
+  "scope": "Actual read-only old/native same camera visual texture diagnosis; proposed source-only species metric bark material refinement, no independent new Blender or optical approval.",
+  "actual_local_camellia_source_complete_sha256": "fb6e6cb5da245baa6fb2715e799bc167fe11fa1d464efad27198826e9e2edda7",
+  "actual_prior_exact_local_camellia_source_complete_sha256": "9f611610cff5988e50df677907559c898ef5eeb78206df1002f5e618db3c9216",
+  "exact_actual_native_camera_signature": "19c9c313a9b2e81d609067cdad9996b6b7005df16d6cca3aa4624366624d9d96",
+  "actual_visible_body_bounds_m": {
+    "min_m": [
+      -0.9872692823410034,
+      -0.9749305248260498,
+      0.0010042438516393304
+    ],
+    "max_m": [
+      1.4855064153671265,
+      1.098635196685791,
+      3.2969272136688232
+    ]
+  },
+  "source_reference_approx_whole_body_m_per_px": 0.008263127100268221,
+  "old_source_fine_noise_nominal_approx_reference_px": 1.08053177934073,
+  "actual_previous_native_selected_sample": {
+    "source_native_image_sha256": "961b3b3fbaae03deabd239e50daf00b620b2811404da1133efb46a4129b3b0bd",
+    "sample_pixel_count": 168,
+    "source_selected_strip_rgb_median": [
+      176.0,
+      166.0,
+      158.0
+    ],
+    "source_selected_local_high_frequency_luminance_rms_8bit": 0.852122630038289,
+    "manual_native_image_strip_witnesses": [
+      [
+        430,
+        157
+      ],
+      [
+        431,
+        157
+      ],
+      [
+        432,
+        157
+      ],
+      [
+        433,
+        157
+      ],
+      [
+        434,
+        156
+      ],
+      [
+        435,
+        156
+      ],
+      [
+        436,
+        156
+      ],
+      [
+        437,
+        156
+      ],
+      [
+        438,
+        156
+      ],
+      [
+        439,
+        156
+      ],
+      [
+        440,
+        156
+      ],
+      [
+        441,
+        156
+      ],
+      [
+        442,
+        155
+      ],
+      [
+        443,
+        155
+      ],
+      [
+        444,
+        155
+      ],
+      [
+        445,
+        155
+      ],
+      [
+        446,
+        155
+      ],
+      [
+        447,
+        155
+      ],
+      [
+        448,
+        155
+      ],
+      [
+        449,
+        154
+      ],
+      [
+        450,
+        154
+      ],
+      [
+        451,
+        154
+      ],
+      [
+        452,
+        154
+      ],
+      [
+        453,
+        154
+      ],
+      [
+        454,
+        154
+      ],
+      [
+        455,
+        154
+      ],
+      [
+        456,
+        154
+      ],
+      [
+        457,
+        153
+      ],
+      [
+        458,
+        153
+      ],
+      [
+        459,
+        153
+      ],
+      [
+        476,
+        150
+      ],
+      [
+        477,
+        150
+      ],
+      [
+        478,
+        149
+      ],
+      [
+        479,
+        149
+      ],
+      [
+        480,
+        149
+      ],
+      [
+        481,
+        149
+      ],
+      [
+        482,
+        149
+      ],
+      [
+        483,
+        148
+      ],
+      [
+        484,
+        148
+      ],
+      [
+        485,
+        148
+      ],
+      [
+        486,
+        148
+      ],
+      [
+        487,
+        148
+      ],
+      [
+        488,
+        147
+      ],
+      [
+        489,
+        147
+      ],
+      [
+        490,
+        147
+      ],
+      [
+        491,
+        147
+      ],
+      [
+        492,
+        147
+      ],
+      [
+        493,
+        147
+      ],
+      [
+        494,
+        147
+      ],
+      [
+        495,
+        147
+      ],
+      [
+        496,
+        147
+      ],
+      [
+        497,
+        146
+      ],
+      [
+        498,
+        146
+      ],
+      [
+        499,
+        146
+      ],
+      [
+        500,
+        146
+      ],
+      [
+        501,
+        146
+      ]
+    ]
+  },
+  "actual_same_camera_new_ground_selected_sample": {
+    "source_native_image_sha256": "3f323f9d908efc026d34a727d4d4a9eef6a0670f13067ee71f88876584b20b91",
+    "sample_pixel_count": 168,
+    "source_selected_strip_rgb_median": [
+      176.0,
+      166.0,
+      158.0
+    ],
+    "source_selected_local_high_frequency_luminance_rms_8bit": 0.8496694194654572,
+    "manual_native_image_strip_witnesses": [
+      [
+        430,
+        157
+      ],
+      [
+        431,
+        157
+      ],
+      [
+        432,
+        157
+      ],
+      [
+        433,
+        157
+      ],
+      [
+        434,
+        156
+      ],
+      [
+        435,
+        156
+      ],
+      [
+        436,
+        156
+      ],
+      [
+        437,
+        156
+      ],
+      [
+        438,
+        156
+      ],
+      [
+        439,
+        156
+      ],
+      [
+        440,
+        156
+      ],
+      [
+        441,
+        156
+      ],
+      [
+        442,
+        155
+      ],
+      [
+        443,
+        155
+      ],
+      [
+        444,
+        155
+      ],
+      [
+        445,
+        155
+      ],
+      [
+        446,
+        155
+      ],
+      [
+        447,
+        155
+      ],
+      [
+        448,
+        155
+      ],
+      [
+        449,
+        154
+      ],
+      [
+        450,
+        154
+      ],
+      [
+        451,
+        154
+      ],
+      [
+        452,
+        154
+      ],
+      [
+        453,
+        154
+      ],
+      [
+        454,
+        154
+      ],
+      [
+        455,
+        154
+      ],
+      [
+        456,
+        154
+      ],
+      [
+        457,
+        153
+      ],
+      [
+        458,
+        153
+      ],
+      [
+        459,
+        153
+      ],
+      [
+        476,
+        150
+      ],
+      [
+        477,
+        150
+      ],
+      [
+        478,
+        149
+      ],
+      [
+        479,
+        149
+      ],
+      [
+        480,
+        149
+      ],
+      [
+        481,
+        149
+      ],
+      [
+        482,
+        149
+      ],
+      [
+        483,
+        148
+      ],
+      [
+        484,
+        148
+      ],
+      [
+        485,
+        148
+      ],
+      [
+        486,
+        148
+      ],
+      [
+        487,
+        148
+      ],
+      [
+        488,
+        147
+      ],
+      [
+        489,
+        147
+      ],
+      [
+        490,
+        147
+      ],
+      [
+        491,
+        147
+      ],
+      [
+        492,
+        147
+      ],
+      [
+        493,
+        147
+      ],
+      [
+        494,
+        147
+      ],
+      [
+        495,
+        147
+      ],
+      [
+        496,
+        147
+      ],
+      [
+        497,
+        146
+      ],
+      [
+        498,
+        146
+      ],
+      [
+        499,
+        146
+      ],
+      [
+        500,
+        146
+      ],
+      [
+        501,
+        146
+      ]
+    ]
+  },
+  "source_reference_current_actual_root_visual_is_smooth_putty_not_complete": true,
+  "botanical_reference_scope": "Flora of China Camellia taxon200014034 older gray-brown and young twig purplish-brown, Rhododendron taxon200016337 irregular flaky gray-brown bark. Color values illustrative, not measured spectral reflectance.",
+  "source_candidate": {
+    "camellia-japonica": {
+      "source_species_actual_metric_optical_params": {
+        "material": "cam_bark",
+        "coarse_scale": 24.0,
+        "coarse_aniso": [
+          1.0,
+          1.0,
+          0.65
+        ],
+        "young_col": [
+          "694f4c",
+          "97786a"
+        ],
+        "old_col": [
+          "5d5347",
+          "8f806e"
+        ],
+        "blend_young": 0.21,
+        "blend_old": 0.36,
+        "mark_scale": 78.0,
+        "mark_aniso": [
+          1.0,
+          1.0,
+          3.3
+        ],
+        "mark_feature": "F1",
+        "mark_pos": [
+          0.075,
+          0.22
+        ],
+        "mark_col": [
+          "554840",
+          "837467"
+        ],
+        "mark_weight": 0.11,
+        "bump_distance": 0.00042,
+        "bump_strength": 0.16,
+        "rough": [
+          0.7,
+          0.83
+        ]
+      },
+      "source_coarse_noise_nominal_metric_scale_m": 0.041666666666666664,
+      "source_coarse_scale_approx_f180_reference_pixels": 5.042481636923407,
+      "source_fine_mark_nominal_metric_scale_m": 0.01282051282051282,
+      "source_old_proof_actual_rough_age_weights": [
+        {
+          "age": 0,
+          "stem": 1.0,
+          "global_age": 0.06,
+          "source_local_periderm_age": 0.0,
+          "source_new_coarse_color_weight": 0.21,
+          "source_new_mark_weight": 0.0,
+          "source_new_microrelief_strength": 0.0
+        },
+        {
+          "age": 25,
+          "stem": 1.0,
+          "global_age": 0.18,
+          "source_local_periderm_age": 0.27796532064471874,
+          "source_new_coarse_color_weight": 0.2516947980967078,
+          "source_new_mark_weight": 0.03057618527091906,
+          "source_new_microrelief_strength": 0.044474451303155
+        },
+        {
+          "age": 72,
+          "stem": 1.0,
+          "global_age": 0.52,
+          "source_local_periderm_age": 1.0,
+          "source_new_coarse_color_weight": 0.36,
+          "source_new_mark_weight": 0.11,
+          "source_new_microrelief_strength": 0.16
+        },
+        {
+          "age": 120,
+          "stem": 1.0,
+          "global_age": 0.52,
+          "source_local_periderm_age": 1.0,
+          "source_new_coarse_color_weight": 0.36,
+          "source_new_mark_weight": 0.11,
+          "source_new_microrelief_strength": 0.16
+        },
+        {
+          "age": 120,
+          "stem": 0.0,
+          "global_age": 0.52,
+          "source_local_periderm_age": 0.52,
+          "source_new_coarse_color_weight": 0.288,
+          "source_new_mark_weight": 0.0572,
+          "source_new_microrelief_strength": 0.08320000000000001
+        },
+        {
+          "age": 720,
+          "stem": 0.0,
+          "global_age": 1.0,
+          "source_local_periderm_age": 1.0,
+          "source_new_coarse_color_weight": 0.36,
+          "source_new_mark_weight": 0.11,
+          "source_new_microrelief_strength": 0.16
+        }
+      ],
+      "source_no_displacement": true
+    },
+    "rhododendron-arboreum": {
+      "source_species_actual_metric_optical_params": {
+        "material": "rho_bark",
+        "coarse_scale": 21.0,
+        "coarse_aniso": [
+          1.0,
+          1.0,
+          0.83
+        ],
+        "young_col": [
+          "685844",
+          "8f7b64"
+        ],
+        "old_col": [
+          "554236",
+          "897263"
+        ],
+        "blend_young": 0.2,
+        "blend_old": 0.39,
+        "mark_scale": 36.0,
+        "mark_aniso": [
+          1.0,
+          1.0,
+          0.73
+        ],
+        "mark_feature": "DISTANCE_TO_EDGE",
+        "mark_pos": [
+          0.018,
+          0.105
+        ],
+        "mark_col": [
+          "4e4137",
+          "887460"
+        ],
+        "mark_weight": 0.18,
+        "bump_distance": 0.00105,
+        "bump_strength": 0.23,
+        "rough": [
+          0.77,
+          0.89
+        ]
+      },
+      "source_coarse_noise_nominal_metric_scale_m": 0.047619047619047616,
+      "source_coarse_scale_approx_f180_reference_pixels": 5.7628361564838935,
+      "source_fine_mark_nominal_metric_scale_m": 0.027777777777777776,
+      "source_old_proof_actual_rough_age_weights": [
+        {
+          "age": 0,
+          "stem": 1.0,
+          "global_age": 0.06,
+          "source_local_periderm_age": 0.0,
+          "source_new_coarse_color_weight": 0.2,
+          "source_new_mark_weight": 0.0,
+          "source_new_microrelief_strength": 0.0
+        },
+        {
+          "age": 25,
+          "stem": 1.0,
+          "global_age": 0.18,
+          "source_local_periderm_age": 0.25343071147397583,
+          "source_new_coarse_color_weight": 0.24815183518005543,
+          "source_new_mark_weight": 0.045617528065315646,
+          "source_new_microrelief_strength": 0.05828906363901445
+        },
+        {
+          "age": 72,
+          "stem": 1.0,
+          "global_age": 0.52,
+          "source_local_periderm_age": 0.99198133838752,
+          "source_new_coarse_color_weight": 0.3884764542936288,
+          "source_new_mark_weight": 0.1785566409097536,
+          "source_new_microrelief_strength": 0.2281557078291296
+        },
+        {
+          "age": 120,
+          "stem": 1.0,
+          "global_age": 0.52,
+          "source_local_periderm_age": 1.0,
+          "source_new_coarse_color_weight": 0.39,
+          "source_new_mark_weight": 0.18,
+          "source_new_microrelief_strength": 0.23
+        },
+        {
+          "age": 120,
+          "stem": 0.0,
+          "global_age": 0.52,
+          "source_local_periderm_age": 0.52,
+          "source_new_coarse_color_weight": 0.2988,
+          "source_new_mark_weight": 0.0936,
+          "source_new_microrelief_strength": 0.11960000000000001
+        },
+        {
+          "age": 720,
+          "stem": 0.0,
+          "global_age": 1.0,
+          "source_local_periderm_age": 1.0,
+          "source_new_coarse_color_weight": 0.39,
+          "source_new_mark_weight": 0.18,
+          "source_new_microrelief_strength": 0.23
+        }
+      ],
+      "source_no_displacement": true
+    }
+  }
+}

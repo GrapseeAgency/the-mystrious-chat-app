@@ -1,0 +1,35 @@
+{
+  "scope": "Source-only actual age resolved seedling root mechanism evidence; V25151 rejected due same original per-frame hard fold threshold. Earlier two preflight source scripts retained (missing exact frame 45 vs49; protected station same as upper anchor) no native calls. Exact new source/receipt only, all original native preserved.",
+  "source_files": [
+    {
+      "path": "living_seedling_root_clock.py",
+      "bytes": 7819,
+      "sha256": "950f062ad08ef0b8a260355e2f2c15e7615d1d71eed1077cc0a5629dd9191964"
+    },
+    {
+      "path": "audit_living_seedling_root_clock_candidate.py",
+      "bytes": 8560,
+      "sha256": "0b4bc59d5311ddb548cf2eb9dfeba40a4b88dc6ae5c91dd06e62826cc2b19bf5"
+    },
+    {
+      "path": "audit_living_seedling_root_clock_candidate_datefix.py",
+      "bytes": 8560,
+      "sha256": "9a7482cce1cd9cb58e117dc6ab0f71995a8ab000835b3ac1e7167827fd0d50fb"
+    },
+    {
+      "path": "living_seedling_root_clock_v25151.py",
+      "bytes": 8100,
+      "sha256": "193b61866cb2cf7354a878e182e2696e6438a98fbf5f14d42794b9817f22f69e"
+    },
+    {
+      "path": "audit_living_seedling_root_clock_candidate_v25151.py",
+      "bytes": 8574,
+      "sha256": "376fdcbb1adb34ef1fbe244f14228d37ea06f3db55394aae7905d2619e1cc398"
+    },
+    {
+      "path": "actual-camellia-seedling-root-clock-v25151-candidate.json",
+      "bytes": 140850,
+      "sha256": "f725fdb55a7e6ab0b30765670e026366a8d3135d9624bab262bb66b00012d5a5"
+    }
+  ]
+}

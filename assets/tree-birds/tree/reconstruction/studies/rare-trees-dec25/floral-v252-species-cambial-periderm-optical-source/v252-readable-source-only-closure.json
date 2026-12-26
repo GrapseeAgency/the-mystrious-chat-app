@@ -1,0 +1,25 @@
+{
+  "scope": "Actual previous native optical source evidence, additive species-specific V252 physical metric material code and independent native verifier recipe. Not executed in native Blender; preserve prior source, user PC and Library not used.",
+  "source_files": [
+    {
+      "path": "actual-v248-old-bark-optical-source-witness-and-v252-plan.json",
+      "bytes": 12792,
+      "sha256": "687b945d0459384a562d08654019ae69004f999ef74b3250241d93b8d0a36163"
+    },
+    {
+      "path": "audit_actual_camellia_periderm_optical_source.py",
+      "bytes": 5047,
+      "sha256": "36d012ea6e9ba64d12ba6430cef2b112fb7b506f335f9a6c8d9406253a080136"
+    },
+    {
+      "path": "native_species_periderm_v252.py",
+      "bytes": 10157,
+      "sha256": "43f783a184a734e023563057b80215b222e58f613c0bd86e47ee12175ea23a77"
+    },
+    {
+      "path": "verify_native_species_periderm_v252.py",
+      "bytes": 9165,
+      "sha256": "65cac03d1df9165483f63051366511423aa7f03faba5a87c44efad51277dbdd0"
+    }
+  ]
+}
