@@ -1,0 +1,47 @@
+{
+  "actual_6_distinct_immutable_complete_scope_receipts": [
+    {
+      "mode": "slots-a",
+      "sha256": "1913a47d1e27ac9906660bd825d463a0def93ad206433c9903ea93b22264279e"
+    },
+    {
+      "mode": "slots-b",
+      "sha256": "e2c91f69c0ac1ed504abca6fe6f22554ec4bdbaef791a97326fa9789612191b2"
+    },
+    {
+      "mode": "anatomy",
+      "sha256": "d5baeb2564af11c7ab9da38109c38e7d4210f90ad26a1b1c8b90aa2141ff6573"
+    },
+    {
+      "mode": "graphs",
+      "sha256": "8c00b637d4a1b69d3721928b93ef8a3b6dcec6377dba21d330c74bbbeddc960a"
+    },
+    {
+      "mode": "images-previous",
+      "sha256": "0f703b2c0665afbe2cb0419ce141c837cfccace6111a258788e6953c97cc2723"
+    },
+    {
+      "mode": "images-new",
+      "sha256": "10cb244000fd369890fcdaaef41d83ecfe482fe91a533df9dcac31bccbc1ea3f"
+    }
+  ],
+  "actual_all_original_scoped_material_predicates_retained": true,
+  "actual_artistic_acceptance": false,
+  "actual_exact_original_normalized_all_6416_material_slot_stream_sha256": "14aba79058c7da4ce8477f3568538b2404b22736399391a2a96874badd9cbcb2",
+  "actual_root_material": {
+    "actual_all_old_143_living_users_exact_with_only_declared_material_substitution": true,
+    "actual_current_new_material_graphs": {
+      "E8.1 living cortex with real source host age": "ac415e4169a5ee808e27f24349a64c4c84e943c8e08ee7c7887aa6fdd847b775",
+      "E8.1 physical rind with real source host age": "f6b86bf54143163672f4b939508cdff06bf7196d8c34b209fd68d542a0e0976d"
+    },
+    "actual_exact_stageA_root_and_48_prior_layers": true,
+    "actual_local_physical_host_age_image_sha256": "e7a34d39f55ca92c3886ba34bce944af026ea63e454bc15468fd295ec3e4d211",
+    "actual_original_E7_E6_and_stageA_material_graphs_retained": true
+  },
+  "complete": true,
+  "mode": "stock-material-composable",
+  "native_sha256": "99016f3cc54c7b8895e6fc1c5913015174a3d515136b4320c4a91febd3d2b378",
+  "source_author_sha256": "83e8426b0cdde6d7fe72540af894eafc5ac51e6780e2dd46befdfa21bc318aed",
+  "source_exact_geometry_stock_sha256": "77200d8024050bc51a55a7e9bc52d5b620e756dd6cbf5dfa8855cf870730819a",
+  "source_previous_material_timeout_log_sha256": "518bcd850372a46979a3feb83073f1c8d825e7f846bf694c215aee33fc11de97"
+}

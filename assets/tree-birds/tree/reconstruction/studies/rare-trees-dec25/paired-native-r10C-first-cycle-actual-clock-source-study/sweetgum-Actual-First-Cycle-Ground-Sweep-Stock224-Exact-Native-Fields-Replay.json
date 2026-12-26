@@ -1,0 +1,26 @@
+{
+  "actual_all_source_identity_keys_exact": true,
+  "actual_diagnostic_nonzero_float64_delta_max_by_field": {
+    "actual_new_source_physical_floor_gap_m": 1.734723475976807e-18,
+    "actual_previous_formula_vertex_floor_gap_m": 1.734723475976807e-18
+  },
+  "actual_native_F32_field_replays": {
+    "actual_new_exact_native_f32_physical_seat_m": {
+      "all_exact": true,
+      "hash": "e73b5e299854ffdf440e9d2072768ef53d3847814147571f4808c49d74abc9c1"
+    },
+    "actual_old_current_native_clock_source_landing_estimate": {
+      "all_exact": true,
+      "hash": "54d8d347cf7cc1517c2c18d6cf424963b32eb23fdf681cc80f3216793b7a390c"
+    }
+  },
+  "actual_stable_rows": 36,
+  "actual_stock_numpy": "2.2.4",
+  "all_same_physical_inequalities_and_source_sweep_proven": true,
+  "full_precision_canonical_json_byte_equal": false,
+  "original_canonical_source_proof_bytes": 52545,
+  "original_canonical_source_proof_sha256": "09560b8e74f30ed334490320be38097f4e8d45d5a2d8f989bb1cea928e76e34c",
+  "recomputed_full_precision_canonical_sha256": "5552d1cfacdc61d43fff1d734125c58640fcd929ff7e6e48b5f15a7a03520195",
+  "schema": "anuxeve.rare-tree.first-cycle-ground-sweep-stock224-exact-native-fields-replay.v2",
+  "species": "sweetgum"
+}

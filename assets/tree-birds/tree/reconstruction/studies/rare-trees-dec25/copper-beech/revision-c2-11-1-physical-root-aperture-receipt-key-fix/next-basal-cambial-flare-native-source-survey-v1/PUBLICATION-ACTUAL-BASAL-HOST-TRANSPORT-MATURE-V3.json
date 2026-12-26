@@ -1,0 +1,34 @@
+{
+  "files": {
+    "next-basal-cambial-flare-native-source-survey-v1/ACTUAL-COPPER-INTEGRATED-BASAL-FLARE-CONTACT-OWNER-DIAGNOSIS.json": {
+      "bytes": 81865,
+      "sha256": "b1b1d14eb80f0b3666a8260284a6ae9dfe80b6152edd7193544a7bbd42e06277"
+    },
+    "next-basal-cambial-flare-native-source-survey-v1/ACTUAL-COPPER-INTEGRATED-BASAL-HOST-MATERIAL-TRANSPORT-MATURE-SOURCE-PILOT-V3.json": {
+      "bytes": 258919,
+      "sha256": "50063963f437d3840d6b14191201734acb2127c4599143fb4f0af6be0ed8c88e"
+    },
+    "next-basal-cambial-flare-native-source-survey-v1/ACTUAL-COPPER-INTEGRATED-BASAL-STATION-LOFT-MATURE-SOURCE-PILOT-V2.json": {
+      "bytes": 300943,
+      "sha256": "0bc57e66308d29ce449a9c8d7f5da323ae486b2cf08f447467713ea297bd21e6"
+    },
+    "next-basal-cambial-flare-native-source-survey-v1/diagnose_integrated_basal_candidate_contacts.py": {
+      "bytes": 2751,
+      "sha256": "e013d95c7dc2905ff5b69837912404c0fc81c861106e38f799b96fe16599af25"
+    },
+    "next-basal-cambial-flare-native-source-survey-v1/pilot_actual_copper_basal_host_material_transport_v3.py": {
+      "bytes": 11186,
+      "sha256": "6e844d19c22804fc2516a61608ba2a6a02ecdf0023669e2d6e6eda57149ac883"
+    },
+    "next-basal-cambial-flare-native-source-survey-v1/pilot_actual_copper_basal_integrated_rootflare_v2.py": {
+      "bytes": 10463,
+      "sha256": "bb596b730d4f36b2401ac168a6fe5a35fd60dddaf2f74441a1265dbc56ff7a4a"
+    },
+    "next-basal-cambial-flare-native-source-survey-v1/root_proximal_station_continuous_loft_v2.py": {
+      "bytes": 5372,
+      "sha256": "7fa224d2f467c8f8e2ed9540c604b0746ffb95adb9586d4af447cf785e6a2f40"
+    }
+  },
+  "kind": "Actual mature native-derived source basal body geometry; prior variants held, V3 strict mature candidate only, no all-life/native acceptance",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-11-1-physical-root-aperture-receipt-key-fix/"
+}

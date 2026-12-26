@@ -1,0 +1,22 @@
+{
+  "actualPriorExactPublishedWitnessManifestSHA256": "837bf9a93680e9617ec17abb07b14fac857f3767a8c91d09331e9f7098191909",
+  "actualPriorExactWitnessSHA256": "1592f078ba36aa7cd417c6cd13aefc83bd19a23a83071626d164dd5f7ef74aa0",
+  "bytes": 27624,
+  "fileCount": 3,
+  "files": {
+    "native-physical-root-stock-v11-1-ready/prepare_local_physical_root.py": {
+      "bytes": 11426,
+      "sha256": "cd28027479b7b36b522487eb7fe8ed701e32ac46e404a349ca137f0416939d31"
+    },
+    "native-physical-root-stock-v11-1-ready/probe_physical_root_stock.py": {
+      "bytes": 10612,
+      "sha256": "9a959da6d94819a60a9db2c051941fab19f851814acce3787e424ef8c70642b8"
+    },
+    "native-physical-root-stock-v11-1-ready/run_physical_root_stock.py": {
+      "bytes": 5586,
+      "sha256": "0da79611060b6ef6646b5162f01b8a3f0c8bf849285fd7ef6fdbbb9c73226932"
+    }
+  },
+  "kind": "Distinct C2.11.1 receipt-only correction independent stock, reuse exact C2.11 source numerical witness without source duplication",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/copper-beech/revision-c2-11-1-physical-root-aperture-receipt-key-fix/"
+}

@@ -1,0 +1,38 @@
+{
+  "edition": "native-v4.1r10C-rooted-weathered-bark-convergence",
+  "guards": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "input_bytes_unchanged": true,
+  "mode": "author",
+  "native_binary_sha256": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4",
+  "native_wall_seconds": 66.578,
+  "outputs": {
+    "American-Sweetgum-Rooted-Weathered-Bark-v4.1r10C.author.json": {
+      "bytes": 12092,
+      "sha256": "d15dddd59c9962b765bfe06824d7b0375e6c6e0cf449bb6b5ffd786aae72531c"
+    },
+    "American-Sweetgum-Rooted-Weathered-Bark-v4.1r10C.blend": {
+      "bytes": 50692842,
+      "sha256": "56137b8af1a4587d4fd2ce17edf62886e1aa7536b9fa86bd5782dd37185b3520"
+    }
+  },
+  "peak_sampled_descendant_rss_kib": 694284,
+  "prior_native_readback_sha256": "3066ea8f63b9feb91220cb7f71cb18092f50d22433e738ee87251ab4cf5b6de2",
+  "prior_native_sha256": "ee545dce64515b096e1752fa342c0db47d13c2d47f61c34c01ac447358610c49",
+  "result": "success",
+  "runtime_guard_sha256": "88ded8f2e948c646766bf6f93abb47562781987d4948d66601e0c8b968ee5e40",
+  "schema": "anuxeve.rare-tree.r10C-rooted-weathered-bark-native-slot.v1",
+  "scope": "Actual one root-coordinated author or independent native stock; same bounded no-network guard. No visual acceptance.",
+  "source_manifest_sha256": "de2bfb6e858e1f885935d424d7048b6c21041df8999072b6d5973e7469c0af0a",
+  "species": "sweetgum"
+}

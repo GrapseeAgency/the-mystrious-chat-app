@@ -1,0 +1,16 @@
+{
+  "actual_artistic_acceptance": false,
+  "actual_native_driver_inventory": {
+    "actual_current_total_native_drivers": 18497,
+    "actual_new_730_simple_valid_10_material_and_720_physical_actor_channels": true,
+    "actual_new_source_driver_rows_sha256": "a7659aa25b84e1e37d14c47fe23b966e9a4152b1c4d7b3b411563a4212d6d330",
+    "actual_original_17767_driver_inventory_exact": true
+  },
+  "complete": true,
+  "mode": "inventory",
+  "native_sha256": "99016f3cc54c7b8895e6fc1c5913015174a3d515136b4320c4a91febd3d2b378",
+  "previous_receipt_sha256": "f93fab385b0640d621a38735658585b3f1136d4865cfe0f145147a6e773505d8",
+  "source_author_sha256": "83e8426b0cdde6d7fe72540af894eafc5ac51e6780e2dd46befdfa21bc318aed",
+  "source_exact_geometry_stock_sha256": "77200d8024050bc51a55a7e9bc52d5b620e756dd6cbf5dfa8855cf870730819a",
+  "source_previous_material_timeout_log_sha256": "518bcd850372a46979a3feb83073f1c8d825e7f846bf694c215aee33fc11de97"
+}

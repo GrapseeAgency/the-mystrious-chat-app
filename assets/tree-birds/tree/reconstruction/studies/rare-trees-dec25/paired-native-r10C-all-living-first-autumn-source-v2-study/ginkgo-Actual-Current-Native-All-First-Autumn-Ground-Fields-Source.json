@@ -1,0 +1,104 @@
+{
+  "actual_R9B_native_master_sha256": "e5f148749e4965b301138e363dc61b759d91033e8cd4eb98b0facd204c063b36",
+  "actual_R9B_native_readback_sha256": "9a8debe33ad0daae3cd3c5d1a4472377ca4b27db150b5730dc5210ab556f8821",
+  "actual_current_and_proposed_full_root_sweep_intervals": 38,
+  "actual_current_original_native_R8L_key_source": {
+    "actual_R8L_native_master_sha256": "c82332c9ab8ee96a05aa7be236293733b4f26b55a84c10e6e4bc0bd26ab80307",
+    "actual_R8L_native_readback_sha256": "2d589b455c11b5db8814a2d156fbcfd763c63cd413dba1bf4ca997e16cdbc0a6",
+    "actual_exact_R8L_key_sha256": [
+      "44963a919e46ac9abd786909240befd9067c5d2b10f8c2476804c5e36acc8ca3",
+      "55fa4a277fea4ce808b585332c2bb7e504204de5264dd709fe3fd8e851313600",
+      "5d1a8c4f6ea6fd1af0b5ac4f5f0204a4d50ea5a8610a8c186bd426cfb10a3a71",
+      "49dec2d24555e9561392d0124b38bfdf9782b63620e52b7ee7446f23b2b2d6cc",
+      "a2737e30bfda9d58ddf0d7b97fe392a50d21a188754a537b1812dbbcbbd8f7d7",
+      "362213719d8d3570b62600efe1851fe99eadd38d4f4441ef4dc2cdae1188822d",
+      "c723fff6d444be7a7ad08df7c1023592eac9fb9fc36ff45189b215c33c6abd34",
+      "a03ad8f698d45b99fc2101115391dda57fed6c16529f30f6bd07c69a136bf1f4",
+      "e85671b1291c9c716336995bdbd553e3275f35a196c634ea29cd212a0041ab21",
+      "805e8dd01c21cc790d81a16236239e303401b2b5c48fb8b3039aca1ac3b8df0a",
+      "47fbba45c0aab3dc336746a2a95adf7055c9585a4bc9f3a644cf0cbd3d204e24",
+      "869d978f945ebaae76c45faea1f8a3478f70d84598be61e81c8fa35be9417c91",
+      "8f26b742d9b53980880cb9d63a14cbd2b59b6132632f7897e862c635976a8679",
+      "46c7275b0db8a83e734d82b6dc9b09fefb5dd491f121d42eff957356eef91665",
+      "151f4c09bac807a892c15ae9c38faf6870a3cc87d66547de8727c7dc0166fb7c",
+      "4aeb4b7b6811d5cf00a6195cbe12e896f431a478cb6ee4b34cf7192b667d4cb6",
+      "8a363d0a0afb68b2a4e843b0947feedbc0f59dadbf479f65f24b0b2f7d582d48",
+      "8ff1d1be91183be2c65174b9202eb48d3ebd84609ea15a03c124aacaf2b75ffc",
+      "3af321894675aedc27e1139440dec2caf35ac123826452f85d8c82adee622331",
+      "f139a7476d9ef91b223d4a8625da5d1c603c9c94dffec1702542b936fcbe75e1"
+    ],
+    "actual_native_frames_decoded": 205,
+    "actual_old_R6_named_key_readback_sha256": "06bec8f921959bb8550489ef2225f7ddc9dc146e1a9d82d80ef276357f9307ec",
+    "actual_requested_original_key_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "source_scope": "Exact actual separate current R8L stock source data-addressed payloads, verified original unchanged names from actual earlier R6 stock."
+  },
+  "actual_future_or_ineligible_source_rows_no_historical_litter": 20388,
+  "actual_independent_native_clock_source_numeric_witness": {
+    "actual_independent_41_scalar_bezier_numeric_agreement": 3.3306690738754696e-16,
+    "actual_original_native_evaluated_date_max_age_error": 3.621397204334187e-08,
+    "actual_original_native_evaluated_date_max_season_error": 2.3490439193807333e-07
+  },
+  "actual_native_clock_source_sha256": "98eae8e2f52caa5d04001ef8b48bcfcd66e2b77740aa8e55a46f3d80bb687f8f",
+  "actual_native_original_donor_mesh_source_sha256": "023c859ee210bab6eddae95c04ba7487eaecea3c7aba5f5eae3d6eecfad25b48",
+  "actual_original_actor_fields": [
+    {
+      "actual_first_year_rows": 258,
+      "actual_max_local_ground_shift_m": 0.42000001492924316,
+      "actual_max_true_donor_floor_gap_m": 0.000667852894783872,
+      "bytes": 258318,
+      "file": "ginkgo-Actual-Current-Native-First-Autumn-Actor0-Ground-Fields.json",
+      "sha256": "32b33a2cb90772cd62aac1cd10fa8758f69887d4d8366139e2d0fe3a86c855fd"
+    },
+    {
+      "actual_first_year_rows": 249,
+      "actual_max_local_ground_shift_m": 0.33000000135740937,
+      "actual_max_true_donor_floor_gap_m": 0.0006941521743925073,
+      "bytes": 249522,
+      "file": "ginkgo-Actual-Current-Native-First-Autumn-Actor1-Ground-Fields.json",
+      "sha256": "4f08a49e3a0327dcc89b1560ed2f90bcc4aef30dd4f94c592501db7384ad4573"
+    },
+    {
+      "actual_first_year_rows": 225,
+      "actual_max_local_ground_shift_m": 0.5299999997498115,
+      "actual_max_true_donor_floor_gap_m": 0.0007272922837719305,
+      "bytes": 225402,
+      "file": "ginkgo-Actual-Current-Native-First-Autumn-Actor2-Ground-Fields.json",
+      "sha256": "2443d158fec64c2bf53500ef303913ee599a50359ccf6f87292c8ede97ef04ff"
+    },
+    {
+      "actual_first_year_rows": 51,
+      "actual_max_local_ground_shift_m": 0.3299999926036077,
+      "actual_max_true_donor_floor_gap_m": 0.0006461133759649001,
+      "bytes": 52358,
+      "file": "ginkgo-Actual-Current-Native-First-Autumn-Actor3-Ground-Fields.json",
+      "sha256": "f8b35099ad58ce6fdd54c45f5c19ceda27b15bcd0fb4d21852fb49572247e39e"
+    }
+  ],
+  "actual_original_unmodified_organ_cache_sha256": "3e87e6b607e6df528a61dadc1bdaf30943fde704ddff4dbaabfc993ca8993d41",
+  "actual_proved_R10C_current_root_source_sha256": "ba73eb579d358e19367b6de5bd42206f4c0277c9c72b422900527b1ac1788c47",
+  "actual_same_original_first_year_visible_mature_releases": 783,
+  "schema": "anuxeve.rare-tree.actual-current-R9B-proved-R10C-all-original-first-autumn-native-clock-ground-source.v1",
+  "scope": "Actual stored native clock and original leaf row fields/donor geometry, physical root-swept all first-year original mature-release rows. Source after release remains same frozen original enable/scale/ID, no prebirth phantom previous litter. Exact native author/reopen and flight visual proof not yet performed.",
+  "species": "ginkgo"
+}

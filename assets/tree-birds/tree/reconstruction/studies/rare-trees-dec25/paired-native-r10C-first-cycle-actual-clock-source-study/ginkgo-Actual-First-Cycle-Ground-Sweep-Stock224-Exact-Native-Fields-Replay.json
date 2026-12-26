@@ -1,0 +1,26 @@
+{
+  "actual_all_source_identity_keys_exact": true,
+  "actual_diagnostic_nonzero_float64_delta_max_by_field": {
+    "actual_new_source_physical_floor_gap_m": 8.673617379884035e-19,
+    "actual_previous_formula_vertex_floor_gap_m": 1.734723475976807e-18
+  },
+  "actual_native_F32_field_replays": {
+    "actual_new_exact_native_f32_physical_seat_m": {
+      "all_exact": true,
+      "hash": "b2a0c36548ee349e9e17d24e95fd2fd81a077ed3b6d679cafb149f3d5d09f75b"
+    },
+    "actual_old_current_native_clock_source_landing_estimate": {
+      "all_exact": true,
+      "hash": "428cae0042964aa7863f9b2196f4e40f010a16d6da1be68d7af5f599f4f5390b"
+    }
+  },
+  "actual_stable_rows": 31,
+  "actual_stock_numpy": "2.2.4",
+  "all_same_physical_inequalities_and_source_sweep_proven": true,
+  "full_precision_canonical_json_byte_equal": false,
+  "original_canonical_source_proof_bytes": 45770,
+  "original_canonical_source_proof_sha256": "edda94bc3deadfe5dcec4e3fe349f0fb46d9e727dc76ea563af644909dd20ed3",
+  "recomputed_full_precision_canonical_sha256": "7c272a0b730e31bcd4e829fbc368ed7990bb038e1c8a77113a0e5992d217771e",
+  "schema": "anuxeve.rare-tree.first-cycle-ground-sweep-stock224-exact-native-fields-replay.v2",
+  "species": "ginkgo"
+}

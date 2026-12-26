@@ -1,0 +1,18 @@
+{
+  "actual_artistic_acceptance": false,
+  "actual_scope": {
+    "actual_all_three_exact_new_native_packed_source_image_hashes": {
+      "E8 exact physical local sheet host cortex age": "e7a34d39f55ca92c3886ba34bce944af026ea63e454bc15468fd295ec3e4d211",
+      "E8 true cortex phase rim and physical weather": "2ff445ea36add7768cedd734aa46ace136e664a8ffa1cb898f13cbc2d8999c1b",
+      "E8 true new lamina exposed cortex footprint": "fe05f35ef3941cdc1a2336d574afac4410b2ad8db9be9d87a3b3a382db66f32a"
+    },
+    "actual_local_physical_host_age_image_sha256": "e7a34d39f55ca92c3886ba34bce944af026ea63e454bc15468fd295ec3e4d211"
+  },
+  "complete": true,
+  "mode": "images-new",
+  "native_sha256": "99016f3cc54c7b8895e6fc1c5913015174a3d515136b4320c4a91febd3d2b378",
+  "previous_receipt_sha256": "77200d8024050bc51a55a7e9bc52d5b620e756dd6cbf5dfa8855cf870730819a",
+  "source_author_sha256": "83e8426b0cdde6d7fe72540af894eafc5ac51e6780e2dd46befdfa21bc318aed",
+  "source_exact_geometry_stock_sha256": "77200d8024050bc51a55a7e9bc52d5b620e756dd6cbf5dfa8855cf870730819a",
+  "source_previous_material_timeout_log_sha256": "518bcd850372a46979a3feb83073f1c8d825e7f846bf694c215aee33fc11de97"
+}

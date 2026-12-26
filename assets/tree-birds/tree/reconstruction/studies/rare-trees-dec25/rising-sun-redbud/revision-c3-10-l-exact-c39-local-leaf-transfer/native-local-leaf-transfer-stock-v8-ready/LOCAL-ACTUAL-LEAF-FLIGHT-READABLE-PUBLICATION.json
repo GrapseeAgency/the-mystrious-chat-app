@@ -1,0 +1,25 @@
+{
+  "actualPrivateOriginalNativeSHA256": "f34169356ee80c31d4322abe88f30c7151fcfdb7f0f10df9397c3a3aa483d9ea",
+  "binaryAndPrivateLogExcluded": true,
+  "files": {
+    "compressed-portable-v1/Rising-Sun-Redbud-Cambial-Rootplate-C3-10-L-Exact-C39-Local-Leaf-Transfer.compression-only.json": {
+      "bytes": 840,
+      "sha256": "e6512ffc798a22176738763debf2ec45ec1c3138d07442b4ee0a7bc780e94897"
+    },
+    "deliver/Rising-Sun-Redbud-Cambial-Rootplate-C3-10-L-Exact-C39-Local-Leaf-Transfer.author.json": {
+      "bytes": 680326,
+      "sha256": "ef16c262c7e4aaa323990f7bd8450affee13a325bf5863dbb0c9166d0c5d9657"
+    },
+    "native-local-leaf-transfer-stock-v8-ready/NATIVE-ACTUAL-LEAF-FLIGHT-PINS.json": {
+      "bytes": 2331,
+      "sha256": "d50e8d535831f62af127a4edfcbc191780b2b38b928a8fe64d4351476e3d7f61"
+    },
+    "sanitized-v1/Rising-Sun-Redbud-Cambial-Rootplate-C3-10-L-Exact-C39-Local-Leaf-Transfer.metadata-only.json": {
+      "bytes": 753,
+      "sha256": "19b7b6f953cca7c10fecdc3ecc1ad565758974f377138095bce88eb7dd93343d"
+    }
+  },
+  "localCompactSHA256": "909214a7490110cc28beeaafd5524f972c40b8d9b1b9c6b3746cac4e92c5cfde",
+  "publicationBase": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rising-sun-redbud/revision-c3-10-l-exact-c39-local-leaf-transfer/",
+  "sourceManifestSHA256": "098090b37343a1865ea6fd2b89fb5052febfe1cc802bc7d442a459d3313e16ba"
+}

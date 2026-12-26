@@ -1,0 +1,3918 @@
+{
+  "actual_active_full_ground_source_rows": [
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4721111825839747,
+      "actual_first_year_source_release_frame": 158.20990200767156,
+      "actual_native_row": 0,
+      "actual_new_f32_ground_m": [
+        2.6062538623809814,
+        0.2838926613330841,
+        -0.016362015157938004
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.671352744102478,
+        0.19395464658737183,
+        1.633449673652649
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.1486492156982422,
+      "actual_original_soil_upper_bound_m": -0.020123140522146296,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 21169,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0012947733269421148,
+      "actual_whole_triangle_floor_bound_m": 0.0012847727724702462,
+      "root_clear_nearby_deflection_m": 1.1435371167924299e-08,
+      "stable_id": 10
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49036209220129423,
+      "actual_first_year_source_release_frame": 162.68637470638205,
+      "actual_native_row": 1,
+      "actual_new_f32_ground_m": [
+        2.691709041595459,
+        0.8500759601593018,
+        -0.022062035277485847
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.9014615416526794,
+        0.29031968116760254,
+        1.8772978782653809
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.778193473815918,
+      "actual_original_soil_upper_bound_m": -0.024769190346615566,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 21223,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009900707841134365,
+      "actual_whole_triangle_floor_bound_m": 0.0009800700890466312,
+      "root_clear_nearby_deflection_m": 4.976216811124298e-08,
+      "stable_id": 12
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4912774378956626,
+      "actual_first_year_source_release_frame": 162.91101544357338,
+      "actual_native_row": 2,
+      "actual_new_f32_ground_m": [
+        3.002225160598755,
+        0.9119245409965515,
+        -0.023144833743572235
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.0576839447021484,
+        0.3733317255973816,
+        2.0293264389038086
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9988498091697693,
+      "actual_original_soil_upper_bound_m": -0.027183538122557693,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 21275,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011715611231342786,
+      "actual_whole_triangle_floor_bound_m": 0.001161561613931935,
+      "root_clear_nearby_deflection_m": 9.173832753692311e-08,
+      "stable_id": 14
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47116783865138595,
+      "actual_first_year_source_release_frame": 157.97836336155882,
+      "actual_native_row": 3,
+      "actual_new_f32_ground_m": [
+        2.6764519214630127,
+        0.13345175981521606,
+        -0.017143815755844116
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.7419938445091248,
+        -0.09062016010284424,
+        1.537833571434021
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.0389741659164429,
+      "actual_original_soil_upper_bound_m": -0.021024624152863915,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 21367,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0012045638602209315,
+      "actual_whole_triangle_floor_bound_m": 0.0011945642044957534,
+      "root_clear_nearby_deflection_m": 1.1835335927771708e-07,
+      "stable_id": 16
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.44770679505596994,
+      "actual_first_year_source_release_frame": 152.19476928509752,
+      "actual_native_row": 4,
+      "actual_new_f32_ground_m": [
+        2.739893913269043,
+        0.2532820701599121,
+        -0.012441285885870457
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.7982986569404602,
+        0.14992636442184448,
+        1.582566261291504
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9792228937149048,
+      "actual_original_soil_upper_bound_m": -0.02196117304557657,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 21587,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.001155418302945875,
+      "actual_whole_triangle_floor_bound_m": 0.001145418325732274,
+      "root_clear_nearby_deflection_m": 6.952278946411981e-08,
+      "stable_id": 19
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5025834132090711,
+      "actual_first_year_source_release_frame": 165.69014923488743,
+      "actual_native_row": 5,
+      "actual_new_f32_ground_m": [
+        1.9864581823349,
+        -0.26055097579956055,
+        -0.010910001583397388
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.1859616041183472,
+        0.2881542444229126,
+        2.1204023361206055
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.0931187868118286,
+      "actual_original_soil_upper_bound_m": -0.014434280449308159,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 21639,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0012490987649989242,
+      "actual_whole_triangle_floor_bound_m": 0.0012390985696427216,
+      "root_clear_nearby_deflection_m": 3.046775452852741e-08,
+      "stable_id": 21
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49418953642760166,
+      "actual_first_year_source_release_frame": 163.6259747840374,
+      "actual_native_row": 6,
+      "actual_new_f32_ground_m": [
+        3.2262609004974365,
+        0.10900475829839706,
+        -0.02350776642560959
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.1963284015655518,
+        -0.16154243052005768,
+        2.003298282623291
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9817658066749573,
+      "actual_original_soil_upper_bound_m": -0.02746573024681586,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 21879,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011575092633653236,
+      "actual_whole_triangle_floor_bound_m": 0.0011475098911071383,
+      "root_clear_nearby_deflection_m": 4.097465573516601e-08,
+      "stable_id": 27
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5001381780853205,
+      "actual_first_year_source_release_frame": 165.08820823469017,
+      "actual_native_row": 7,
+      "actual_new_f32_ground_m": [
+        2.4063377380371094,
+        -0.7145812511444092,
+        -0.014597794972360134
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.2654926776885986,
+        -0.2132270783185959,
+        2.092456340789795
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.0982531309127808,
+      "actual_original_soil_upper_bound_m": -0.018721610853542743,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 21911,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0012533216085282989,
+      "actual_whole_triangle_floor_bound_m": 0.0012433216069675885,
+      "root_clear_nearby_deflection_m": 9.398008632350334e-08,
+      "stable_id": 28
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4973202184162027,
+      "actual_first_year_source_release_frame": 164.39518763375548,
+      "actual_native_row": 8,
+      "actual_new_f32_ground_m": [
+        2.7585222721099854,
+        0.07304234802722931,
+        -0.02099118009209633
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.1263961791992188,
+        0.2623167037963867,
+        1.9235248565673828
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.7464566826820374,
+      "actual_original_soil_upper_bound_m": -0.02383052298526112,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 22001,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009639654831398205,
+      "actual_whole_triangle_floor_bound_m": 0.0009539663354035846,
+      "root_clear_nearby_deflection_m": 7.744672945193676e-08,
+      "stable_id": 31
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4805659048289375,
+      "actual_first_year_source_release_frame": 160.2837296992569,
+      "actual_native_row": 9,
+      "actual_new_f32_ground_m": [
+        1.8333795070648193,
+        -0.16850383579730988,
+        -0.009821932762861252
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.101933240890503,
+        0.31538814306259155,
+        1.840802788734436
+      ],
+      "actual_original_frozen_enable": 0.9997909665107727,
+      "actual_original_frozen_scale": 0.7387533783912659,
+      "actual_original_soil_upper_bound_m": -0.012944267208068808,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 22053,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009576304013434265,
+      "actual_whole_triangle_floor_bound_m": 0.0009476303086579866,
+      "root_clear_nearby_deflection_m": 4.8337067479935707e-08,
+      "stable_id": 33
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5019654709182618,
+      "actual_first_year_source_release_frame": 165.53797533425183,
+      "actual_native_row": 10,
+      "actual_new_f32_ground_m": [
+        2.0309033393859863,
+        -0.197458878159523,
+        -0.011884880252182484
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.1964699029922485,
+        0.362223356962204,
+        1.9932105541229248
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.0064566135406494,
+      "actual_original_soil_upper_bound_m": -0.014434280449308159,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 22059,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011778179099659752,
+      "actual_whole_triangle_floor_bound_m": 0.0011678182687547452,
+      "root_clear_nearby_deflection_m": 8.949330525428946e-08,
+      "stable_id": 34
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.45621126958088104,
+      "actual_first_year_source_release_frame": 154.2985904988402,
+      "actual_native_row": 11,
+      "actual_new_f32_ground_m": [
+        1.9485018253326416,
+        -0.2079048752784729,
+        -0.012061762623488903
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.032810091972351,
+        0.30886247754096985,
+        1.6979080438613892
+      ],
+      "actual_original_frozen_enable": 0.3831912577152252,
+      "actual_original_frozen_scale": 0.3657032251358032,
+      "actual_original_soil_upper_bound_m": -0.013116586826550251,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 22121,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0006507935232089763,
+      "actual_whole_triangle_floor_bound_m": 0.0006407937020205395,
+      "root_clear_nearby_deflection_m": 1.2894995402408388e-08,
+      "stable_id": 35
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4631746850501275,
+      "actual_first_year_source_release_frame": 156.01426803090706,
+      "actual_native_row": 12,
+      "actual_new_f32_ground_m": [
+        2.055966377258301,
+        0.4643721580505371,
+        -0.010931032709777355
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.1608279943466187,
+        0.1360817551612854,
+        1.7458285093307495
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8825119733810425,
+      "actual_original_soil_upper_bound_m": -0.014786871139814486,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 22207,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010758725822338777,
+      "actual_whole_triangle_floor_bound_m": 0.0010658728534651551,
+      "root_clear_nearby_deflection_m": 9.757494341525543e-08,
+      "stable_id": 39
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48421162385467775,
+      "actual_first_year_source_release_frame": 161.17769908030766,
+      "actual_native_row": 13,
+      "actual_new_f32_ground_m": [
+        2.1187198162078857,
+        0.290946900844574,
+        -0.012835022062063217
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.3377389907836914,
+        0.3256051242351532,
+        1.974413514137268
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.1458841562271118,
+      "actual_original_soil_upper_bound_m": -0.01663753710374783,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 22423,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0012924984247426712,
+      "actual_whole_triangle_floor_bound_m": 0.0012824984898895568,
+      "root_clear_nearby_deflection_m": 1.4112444318736963e-08,
+      "stable_id": 43
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4542738547066849,
+      "actual_first_year_source_release_frame": 153.82023193835033,
+      "actual_native_row": 14,
+      "actual_new_f32_ground_m": [
+        2.496595859527588,
+        -0.24839963018894196,
+        -0.010328576900064945
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.2282871007919312,
+        0.30881568789482117,
+        1.7785578966140747
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.1569547653198242,
+      "actual_original_soil_upper_bound_m": -0.017040982813565513,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 22455,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0013016037322892728,
+      "actual_whole_triangle_floor_bound_m": 0.0012916041506104395,
+      "root_clear_nearby_deflection_m": 4.287375603607263e-08,
+      "stable_id": 44
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4858185438305047,
+      "actual_first_year_source_release_frame": 161.5717741021594,
+      "actual_native_row": 15,
+      "actual_new_f32_ground_m": [
+        2.4949493408203125,
+        0.5950081944465637,
+        -0.01867915317416191
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.4743809700012207,
+        0.39162975549697876,
+        2.0734665393829346
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.949038028717041,
+      "actual_original_soil_upper_bound_m": -0.022671937068666534,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 22509,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011305912349741584,
+      "actual_whole_triangle_floor_bound_m": 0.0011205910432156214,
+      "root_clear_nearby_deflection_m": 1.344012349591444e-08,
+      "stable_id": 46
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4987443082028842,
+      "actual_first_year_source_release_frame": 164.74533014588036,
+      "actual_native_row": 16,
+      "actual_new_f32_ground_m": [
+        3.0274980068206787,
+        0.06125527620315552,
+        -0.0215409304946661
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.5909384489059448,
+        0.4351314902305603,
+        2.215040445327759
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.1664509773254395,
+      "actual_original_soil_upper_bound_m": -0.02578309051908421,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 22533,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.001309415405167734,
+      "actual_whole_triangle_floor_bound_m": 0.0012994148576756567,
+      "root_clear_nearby_deflection_m": 1.946330084153374e-08,
+      "stable_id": 48
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5014687630707179,
+      "actual_first_year_source_release_frame": 165.41568444126702,
+      "actual_native_row": 17,
+      "actual_new_f32_ground_m": [
+        2.4216604232788086,
+        -0.14112284779548645,
+        -0.017166391015052795
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.482677936553955,
+        0.416025310754776,
+        2.151317596435547
+      ],
+      "actual_original_frozen_enable": 0.773385763168335,
+      "actual_original_frozen_scale": 0.7718818187713623,
+      "actual_original_soil_upper_bound_m": -0.01982440724336213,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 22695,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.000984878564842584,
+      "actual_whole_triangle_floor_bound_m": 0.000974878704458695,
+      "root_clear_nearby_deflection_m": 2.0510077581017738e-08,
+      "stable_id": 51
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48700065150928934,
+      "actual_first_year_source_release_frame": 161.8617029703973,
+      "actual_native_row": 18,
+      "actual_new_f32_ground_m": [
+        2.6464736461639404,
+        0.7536299824714661,
+        -0.023701626807451248
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.4208487272262573,
+        0.3967423439025879,
+        2.0546088218688965
+      ],
+      "actual_original_frozen_enable": 0.3161627948284149,
+      "actual_original_frozen_scale": 0.23109212517738342,
+      "actual_original_soil_upper_bound_m": -0.02441950005175446,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 22715,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005400746505979763,
+      "actual_whole_triangle_floor_bound_m": 0.0005300750418979386,
+      "root_clear_nearby_deflection_m": 3.4190756683515884e-08,
+      "stable_id": 52
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.46932981596373047,
+      "actual_first_year_source_release_frame": 157.52709774056822,
+      "actual_native_row": 20,
+      "actual_new_f32_ground_m": [
+        1.430833339691162,
+        0.5925248861312866,
+        -0.004236388951539993
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.5414022207260132,
+        0.15446405112743378,
+        2.040693998336792
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.2140750885009766,
+      "actual_original_soil_upper_bound_m": -0.0081920639019621,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 22837,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0013485859084947024,
+      "actual_whole_triangle_floor_bound_m": 0.0013385860536655417,
+      "root_clear_nearby_deflection_m": 4.575720274664775e-08,
+      "stable_id": 56
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5021131237422262,
+      "actual_first_year_source_release_frame": 165.57433264284504,
+      "actual_native_row": 21,
+      "actual_new_f32_ground_m": [
+        -0.002534790663048625,
+        -0.9318633079528809,
+        0.0017389405984431505
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.9712167382240295,
+        0.15447130799293518,
+        2.408906936645508
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.2016363143920898,
+      "actual_original_soil_upper_bound_m": -0.0016434894799255025,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 22923,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0013383551197139916,
+      "actual_whole_triangle_floor_bound_m": 0.0013283550667459708,
+      "root_clear_nearby_deflection_m": 0.529999992849535,
+      "stable_id": 59
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48902151464793764,
+      "actual_first_year_source_release_frame": 162.35743914349507,
+      "actual_native_row": 22,
+      "actual_new_f32_ground_m": [
+        0.6646179556846619,
+        0.6872353553771973,
+        -0.0015401438577100635
+      ],
+      "actual_original_f32_release_origin_m": [
+        -1.0185210704803467,
+        0.15806187689304352,
+        2.340096950531006
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.7632814645767212,
+      "actual_original_soil_upper_bound_m": -0.003962545823053831,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 22955,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009778049046289504,
+      "actual_whole_triangle_floor_bound_m": 0.0009678048473005217,
+      "root_clear_nearby_deflection_m": 3.009941173471442e-08,
+      "stable_id": 60
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49269641695500194,
+      "actual_first_year_source_release_frame": 163.25933604484814,
+      "actual_native_row": 23,
+      "actual_new_f32_ground_m": [
+        1.7206826210021973,
+        1.1664140224456787,
+        -0.013541748747229576
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.4227445423603058,
+        0.7246540188789368,
+        2.4169530868530273
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.2020341157913208,
+      "actual_original_soil_upper_bound_m": -0.017798131060493556,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 23059,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.001338682152822606,
+      "actual_whole_triangle_floor_bound_m": 0.0013286822614418862,
+      "root_clear_nearby_deflection_m": 2.8119010019106478e-08,
+      "stable_id": 61
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4980608637837268,
+      "actual_first_year_source_release_frame": 164.5772704320538,
+      "actual_native_row": 24,
+      "actual_new_f32_ground_m": [
+        1.2816110849380493,
+        0.8499464988708496,
+        -0.008893647231161594
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.4089243710041046,
+        1.140578031539917,
+        2.7033650875091553
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.761472225189209,
+      "actual_original_soil_upper_bound_m": -0.0106832765133951,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 23139,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009763171706529822,
+      "actual_whole_triangle_floor_bound_m": 0.0009663167340551187,
+      "root_clear_nearby_deflection_m": 9.301779765752185e-09,
+      "stable_id": 63
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.46239963437474074,
+      "actual_first_year_source_release_frame": 155.82355517555112,
+      "actual_native_row": 25,
+      "actual_new_f32_ground_m": [
+        0.23146380484104156,
+        1.1915615797042847,
+        0.0006740933749824762
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.7006809711456299,
+        0.9610089659690857,
+        2.3149683475494385
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8914417624473572,
+      "actual_original_soil_upper_bound_m": -0.0038379212959918103,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 23533,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010832176562061459,
+      "actual_whole_triangle_floor_bound_m": 0.0010732176733270033,
+      "root_clear_nearby_deflection_m": 4.854521264530131e-08,
+      "stable_id": 69
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4566218592479808,
+      "actual_first_year_source_release_frame": 154.399905524341,
+      "actual_native_row": 26,
+      "actual_new_f32_ground_m": [
+        0.610798180103302,
+        0.27427753806114197,
+        0.003048528917133808
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.7749729752540588,
+        0.6005098223686218,
+        2.274460792541504
+      ],
+      "actual_original_frozen_enable": 0.9667133688926697,
+      "actual_original_frozen_scale": 0.7718290686607361,
+      "actual_original_soil_upper_bound_m": -0.0011837330804231059,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 23713,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.000984835416656326,
+      "actual_whole_triangle_floor_bound_m": 0.000974835317088919,
+      "root_clear_nearby_deflection_m": 0.41999999712638897,
+      "stable_id": 72
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.45240805366936104,
+      "actual_first_year_source_release_frame": 153.3590739475613,
+      "actual_native_row": 27,
+      "actual_new_f32_ground_m": [
+        1.0564424991607666,
+        0.42957109212875366,
+        -0.0014508216409012675
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.6816943883895874,
+        0.8998127579689026,
+        2.333057403564453
+      ],
+      "actual_original_frozen_enable": 0.4148801565170288,
+      "actual_original_frozen_scale": 0.49415406584739685,
+      "actual_original_soil_upper_bound_m": -0.005264221569800781,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 24007,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0007564455593182815,
+      "actual_whole_triangle_floor_bound_m": 0.0007464455017577253,
+      "root_clear_nearby_deflection_m": 2.055627320625879e-08,
+      "stable_id": 81
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.453058744788269,
+      "actual_first_year_source_release_frame": 153.519956870681,
+      "actual_native_row": 28,
+      "actual_new_f32_ground_m": [
+        0.8590917587280273,
+        0.2999134957790375,
+        -0.00357449590228498
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.7879467606544495,
+        0.8137364387512207,
+        2.413989543914795
+      ],
+      "actual_original_frozen_enable": 0.08414500206708908,
+      "actual_original_frozen_scale": 0.07884932309389114,
+      "actual_original_soil_upper_bound_m": -0.0037836598678613626,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 24163,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004148540634344713,
+      "actual_whole_triangle_floor_bound_m": 0.0004048541718121784,
+      "root_clear_nearby_deflection_m": 1.44315275169967e-08,
+      "stable_id": 83
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5004277181207417,
+      "actual_first_year_source_release_frame": 165.15945403207357,
+      "actual_native_row": 29,
+      "actual_new_f32_ground_m": [
+        0.4275527596473694,
+        0.8455074429512024,
+        -0.0010755173861980438
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.8837645649909973,
+        1.3648855686187744,
+        2.9799163341522217
+      ],
+      "actual_original_frozen_enable": 0.9928971529006958,
+      "actual_original_frozen_scale": 0.8835369944572449,
+      "actual_original_soil_upper_bound_m": -0.003288653431091559,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 24393,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010767159010500733,
+      "actual_whole_triangle_floor_bound_m": 0.0010667159411465546,
+      "root_clear_nearby_deflection_m": 2.3502505678578446e-08,
+      "stable_id": 89
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4472118665319385,
+      "actual_first_year_source_release_frame": 152.07198638392777,
+      "actual_native_row": 30,
+      "actual_new_f32_ground_m": [
+        2.4770543575286865,
+        -0.26530271768569946,
+        -0.00892065092921257
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.4372013509273529,
+        -0.43559929728507996,
+        2.0369362831115723
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9855163097381592,
+      "actual_original_soil_upper_bound_m": -0.01831218354347098,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 24527,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011605949989626635,
+      "actual_whole_triangle_floor_bound_m": 0.0011505947085855756,
+      "root_clear_nearby_deflection_m": 8.21978589067554e-08,
+      "stable_id": 91
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4458306912758716,
+      "actual_first_year_source_release_frame": 151.72911470234445,
+      "actual_native_row": 31,
+      "actual_new_f32_ground_m": [
+        2.525578022003174,
+        -0.12766410410404205,
+        -0.013296165503561497
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.5669518113136292,
+        -0.46750104427337646,
+        2.111694574356079
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.7771706581115723,
+      "actual_original_soil_upper_bound_m": -0.01982440724336213,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 24585,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009892284946203117,
+      "actual_whole_triangle_floor_bound_m": 0.0009792288153004653,
+      "root_clear_nearby_deflection_m": 1.2752037133744736e-08,
+      "stable_id": 94
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.492164658933881,
+      "actual_first_year_source_release_frame": 163.12879187960363,
+      "actual_native_row": 32,
+      "actual_new_f32_ground_m": [
+        2.369323492050171,
+        -0.4860612452030182,
+        -0.014367066323757172
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.2634117007255554,
+        -0.9726642966270447,
+        2.3709487915039062
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.0995182991027832,
+      "actual_original_soil_upper_bound_m": -0.017866383910289944,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 24761,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0012543625176889839,
+      "actual_whole_triangle_floor_bound_m": 0.0012443622174883409,
+      "root_clear_nearby_deflection_m": 1.7594810203480424e-08,
+      "stable_id": 98
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49833129058064624,
+      "actual_first_year_source_release_frame": 164.64376405614627,
+      "actual_native_row": 33,
+      "actual_new_f32_ground_m": [
+        2.2850842475891113,
+        -1.2874680757522583,
+        -0.013870839029550552
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.6678459048271179,
+        -0.9625398516654968,
+        2.617401599884033
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8350309729576111,
+      "actual_original_soil_upper_bound_m": -0.01719507196911376,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 24937,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010368192209167237,
+      "actual_whole_triangle_floor_bound_m": 0.0010268193671643462,
+      "root_clear_nearby_deflection_m": 1.104570431262505e-07,
+      "stable_id": 104
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48604727341785936,
+      "actual_first_year_source_release_frame": 161.62787079316516,
+      "actual_native_row": 34,
+      "actual_new_f32_ground_m": [
+        1.8971112966537476,
+        -0.7690050005912781,
+        -0.009880748577415943
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.7183743119239807,
+        -1.0042012929916382,
+        2.554018259048462
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8042696118354797,
+      "actual_original_soil_upper_bound_m": -0.01273794298972428,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 24975,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010115175576944791,
+      "actual_whole_triangle_floor_bound_m": 0.001001517912172582,
+      "root_clear_nearby_deflection_m": 2.4131914574023177e-08,
+      "stable_id": 106
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.44560379028722885,
+      "actual_first_year_source_release_frame": 151.67275472288122,
+      "actual_native_row": 35,
+      "actual_new_f32_ground_m": [
+        2.6757538318634033,
+        -0.5671348571777344,
+        -0.012122968211770058
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.7005935907363892,
+        -0.9314350485801697,
+        2.272974967956543
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9625406265258789,
+      "actual_original_soil_upper_bound_m": -0.020064882198855227,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 25023,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011416969478129646,
+      "actual_whole_triangle_floor_bound_m": 0.001131697033271647,
+      "root_clear_nearby_deflection_m": 3.338829029512739e-08,
+      "stable_id": 107
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4575303114317082,
+      "actual_first_year_source_release_frame": 154.6239970628426,
+      "actual_native_row": 36,
+      "actual_new_f32_ground_m": [
+        1.666179895401001,
+        -1.4179614782333374,
+        -0.006179566029459238
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.751426100730896,
+        -1.0022670030593872,
+        2.3887932300567627
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8456901907920837,
+      "actual_original_soil_upper_bound_m": -0.010596519296748968,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 25029,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010455866052299732,
+      "actual_whole_triangle_floor_bound_m": 0.0010355866554262526,
+      "root_clear_nearby_deflection_m": 5.6384062476906155e-08,
+      "stable_id": 108
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4760428315196188,
+      "actual_first_year_source_release_frame": 159.17451062059877,
+      "actual_native_row": 37,
+      "actual_new_f32_ground_m": [
+        2.5607175827026367,
+        -1.6192171573638916,
+        -0.013956760056316853
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.8920678496360779,
+        -1.1854103803634644,
+        2.6487770080566406
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9833268523216248,
+      "actual_original_soil_upper_bound_m": -0.01890759914249702,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 25061,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011587939207292272,
+      "actual_whole_triangle_floor_bound_m": 0.001148793863100849,
+      "root_clear_nearby_deflection_m": 1.0822233999239958e-07,
+      "stable_id": 109
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49645311114774576,
+      "actual_first_year_source_release_frame": 164.1820687785201,
+      "actual_native_row": 38,
+      "actual_new_f32_ground_m": [
+        2.2692337036132812,
+        -1.1757550239562988,
+        -0.012319165281951427
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.33609890937805176,
+        -1.114499807357788,
+        2.5537502765655518
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.2041800022125244,
+      "actual_original_soil_upper_bound_m": -0.01721960363590256,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 25155,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0013404469006611068,
+      "actual_whole_triangle_floor_bound_m": 0.0013304472694494307,
+      "root_clear_nearby_deflection_m": 2.613916820712681e-08,
+      "stable_id": 110
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5011790178990914,
+      "actual_first_year_source_release_frame": 165.34435957450304,
+      "actual_native_row": 39,
+      "actual_new_f32_ground_m": [
+        1.381866693496704,
+        -1.7436329126358032,
+        -0.008123686537146568
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.28477728366851807,
+        -1.1926323175430298,
+        2.6141855716705322
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8119282126426697,
+      "actual_original_soil_upper_bound_m": -0.010722670601983392,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 25187,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010178175407156535,
+      "actual_whole_triangle_floor_bound_m": 0.0010078171699607426,
+      "root_clear_nearby_deflection_m": 6.645919328107209e-08,
+      "stable_id": 111
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.46857396502642423,
+      "actual_first_year_source_release_frame": 157.3414668984207,
+      "actual_native_row": 40,
+      "actual_new_f32_ground_m": [
+        2.1280434131622314,
+        -0.6434160470962524,
+        -0.009882243350148201
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.15499940514564514,
+        -1.1419601440429688,
+        2.376033306121826
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9996130466461182,
+      "actual_original_soil_upper_bound_m": -0.013922352688370424,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 25259,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.001172189790769912,
+      "actual_whole_triangle_floor_bound_m": 0.0011621893825985814,
+      "root_clear_nearby_deflection_m": 9.81480078326102e-08,
+      "stable_id": 114
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4733047024743182,
+      "actual_first_year_source_release_frame": 158.50278695933255,
+      "actual_native_row": 41,
+      "actual_new_f32_ground_m": [
+        2.9004993438720703,
+        -1.209633469581604,
+        -0.01827218197286129
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.8405961394309998,
+        -1.1226240396499634,
+        2.512054443359375
+      ],
+      "actual_original_frozen_enable": 0.7861649394035339,
+      "actual_original_frozen_scale": 0.7600958943367004,
+      "actual_original_soil_upper_bound_m": -0.02107164784495526,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 25479,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009751855853728023,
+      "actual_whole_triangle_floor_bound_m": 0.0009651846913935387,
+      "root_clear_nearby_deflection_m": 6.220575720544445e-08,
+      "stable_id": 117
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4447458224319922,
+      "actual_first_year_source_release_frame": 151.45955854626834,
+      "actual_native_row": 42,
+      "actual_new_f32_ground_m": [
+        2.2132411003112793,
+        -0.7652356624603271,
+        -0.012309328652918339
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.34927067160606384,
+        -1.2108901739120483,
+        2.2521398067474365
+      ],
+      "actual_original_frozen_enable": 0.4300379455089569,
+      "actual_original_frozen_scale": 0.4996612071990967,
+      "actual_original_soil_upper_bound_m": -0.01626005729488185,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 25657,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.000760975067370738,
+      "actual_whole_triangle_floor_bound_m": 0.0007509751676749812,
+      "root_clear_nearby_deflection_m": 7.139530170554039e-08,
+      "stable_id": 121
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.44244497100083846,
+      "actual_first_year_source_release_frame": 150.88713119185886,
+      "actual_native_row": 43,
+      "actual_new_f32_ground_m": [
+        1.837443470954895,
+        -0.6372647881507874,
+        -0.01036065723747015
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.34952205419540405,
+        -1.1952307224273682,
+        2.2273051738739014
+      ],
+      "actual_original_frozen_enable": 0.285234272480011,
+      "actual_original_frozen_scale": 0.3212357461452484,
+      "actual_original_soil_upper_bound_m": -0.01273794298972428,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 25663,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0006142185900017937,
+      "actual_whole_triangle_floor_bound_m": 0.0006042188601658565,
+      "root_clear_nearby_deflection_m": 5.3950884331704065e-08,
+      "stable_id": 122
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4606048604644355,
+      "actual_first_year_source_release_frame": 155.38170314378903,
+      "actual_native_row": 44,
+      "actual_new_f32_ground_m": [
+        1.4336614608764648,
+        -1.2753180265426636,
+        -0.008000285364687443
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.636235773563385,
+        -1.2516874074935913,
+        2.36669921875
+      ],
+      "actual_original_frozen_enable": 0.3300528824329376,
+      "actual_original_frozen_scale": 0.2959951162338257,
+      "actual_original_soil_upper_bound_m": -0.009393665800629806,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 25815,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005934579583445759,
+      "actual_whole_triangle_floor_bound_m": 0.0005834582488544089,
+      "root_clear_nearby_deflection_m": 1.552562058167317e-08,
+      "stable_id": 125
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4993352131042595,
+      "actual_first_year_source_release_frame": 164.89066603484207,
+      "actual_native_row": 45,
+      "actual_new_f32_ground_m": [
+        2.3092000484466553,
+        -1.9439427852630615,
+        -0.015319899655878544
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.8446893095970154,
+        -1.5083283185958862,
+        2.7852838039398193
+      ],
+      "actual_original_frozen_enable": 0.5702729821205139,
+      "actual_original_frozen_scale": 0.5129351019859314,
+      "actual_original_soil_upper_bound_m": -0.017262300432421863,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 25901,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0007718931801564098,
+      "actual_whole_triangle_floor_bound_m": 0.0007618930477447576,
+      "root_clear_nearby_deflection_m": 1.0792738571919964e-07,
+      "stable_id": 128
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47328991793985586,
+      "actual_first_year_source_release_frame": 158.49915926069488,
+      "actual_native_row": 47,
+      "actual_new_f32_ground_m": [
+        2.552422285079956,
+        0.8461139798164368,
+        -0.018654264509677887
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.4593135118484497,
+        0.9309462308883667,
+        2.638535737991333
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9836164116859436,
+      "actual_original_soil_upper_bound_m": -0.021959186247472704,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 26229,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011590319756386719,
+      "actual_whole_triangle_floor_bound_m": 0.0011490320278944898,
+      "root_clear_nearby_deflection_m": 5.891304048179011e-08,
+      "stable_id": 134
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4653056342741694,
+      "actual_first_year_source_release_frame": 156.53834781109467,
+      "actual_native_row": 48,
+      "actual_new_f32_ground_m": [
+        2.1934762001037598,
+        1.840894341468811,
+        -0.019661322236061096
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.6596745848655701,
+        1.3223003149032593,
+        2.8221120834350586
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.7244673371315002,
+      "actual_original_soil_upper_bound_m": -0.02404799284073139,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 26679,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009458797764689969,
+      "actual_whole_triangle_floor_bound_m": 0.0009358799303665528,
+      "root_clear_nearby_deflection_m": 5.345179502780113e-08,
+      "stable_id": 144
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.46688551318292015,
+      "actual_first_year_source_release_frame": 156.9266630338315,
+      "actual_native_row": 49,
+      "actual_new_f32_ground_m": [
+        2.758915901184082,
+        1.7284321784973145,
+        -0.024116335436701775
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.9362052083015442,
+        1.1686513423919678,
+        2.8109333515167236
+      ],
+      "actual_original_frozen_enable": 0.5448455810546875,
+      "actual_original_frozen_scale": 0.5383695363998413,
+      "actual_original_soil_upper_bound_m": -0.0270261383225891,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 26855,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0007928123682116178,
+      "actual_whole_triangle_floor_bound_m": 0.0007828130647430151,
+      "root_clear_nearby_deflection_m": 5.376452661431733e-08,
+      "stable_id": 147
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4881052046499763,
+      "actual_first_year_source_release_frame": 162.132643906446,
+      "actual_native_row": 50,
+      "actual_new_f32_ground_m": [
+        2.8508596420288086,
+        1.7679989337921143,
+        -0.024759022518992424
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.1465009450912476,
+        1.2999515533447266,
+        3.118582010269165
+      ],
+      "actual_original_frozen_enable": 0.6907628178596497,
+      "actual_original_frozen_scale": 0.6852817535400391,
+      "actual_original_soil_upper_bound_m": -0.02811236369461375,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 26917,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009136487291673476,
+      "actual_whole_triangle_floor_bound_m": 0.0009036494879089182,
+      "root_clear_nearby_deflection_m": 1.2021697277994378e-07,
+      "stable_id": 148
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47617963141163744,
+      "actual_first_year_source_release_frame": 159.20806458018956,
+      "actual_native_row": 51,
+      "actual_new_f32_ground_m": [
+        2.8262100219726562,
+        0.8136476874351501,
+        -0.02489621564745903
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.097442865371704,
+        1.2601075172424316,
+        2.9924142360687256
+      ],
+      "actual_original_frozen_enable": 0.2599470913410187,
+      "actual_original_frozen_scale": 0.23411336541175842,
+      "actual_original_soil_upper_bound_m": -0.025647112366617077,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 26949,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.000542560811358183,
+      "actual_whole_triangle_floor_bound_m": 0.000532560035117382,
+      "root_clear_nearby_deflection_m": 5.723028570410162e-08,
+      "stable_id": 149
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4807944800036259,
+      "actual_first_year_source_release_frame": 160.3397781648524,
+      "actual_native_row": 52,
+      "actual_new_f32_ground_m": [
+        1.9174251556396484,
+        1.131678819656372,
+        -0.01501930970698595
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.8926194906234741,
+        1.5973552465438843,
+        3.0927209854125977
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9833441972732544,
+      "actual_original_soil_upper_bound_m": -0.018822526072618327,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 27039,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011588079824425349,
+      "actual_whole_triangle_floor_bound_m": 0.0011488081294563348,
+      "root_clear_nearby_deflection_m": 6.556356253548619e-08,
+      "stable_id": 150
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47277241053135827,
+      "actual_first_year_source_release_frame": 158.37217221689727,
+      "actual_native_row": 53,
+      "actual_new_f32_ground_m": [
+        3.3759965896606445,
+        1.5915027856826782,
+        -0.02568337321281433
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.140392541885376,
+        1.599575400352478,
+        3.0118608474731445
+      ],
+      "actual_original_frozen_enable": 0.546755313873291,
+      "actual_original_frozen_scale": 0.5296698808670044,
+      "actual_original_soil_upper_bound_m": -0.028896639637337306,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 27255,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.000785656690596985,
+      "actual_whole_triangle_floor_bound_m": 0.0007756575314740543,
+      "root_clear_nearby_deflection_m": 1.019065656524929e-07,
+      "stable_id": 153
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4849198509613192,
+      "actual_first_year_source_release_frame": 161.3513766981568,
+      "actual_native_row": 54,
+      "actual_new_f32_ground_m": [
+        2.517760992050171,
+        1.7925008535385132,
+        -0.025484520941972733
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.3474090099334717,
+        1.7204022407531738,
+        3.203883409500122
+      ],
+      "actual_original_frozen_enable": 0.2560384273529053,
+      "actual_original_frozen_scale": 0.2803354263305664,
+      "actual_original_soil_upper_bound_m": -0.026765035551127418,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 27341,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005805783497957254,
+      "actual_whole_triangle_floor_bound_m": 0.0005705780340388414,
+      "root_clear_nearby_deflection_m": 6.084966735811023e-08,
+      "stable_id": 156
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.46799114064830205,
+      "actual_first_year_source_release_frame": 157.19830538352198,
+      "actual_native_row": 56,
+      "actual_new_f32_ground_m": [
+        3.164100170135498,
+        2.387216806411743,
+        -0.02730746567249298
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.0993043184280396,
+        1.855494499206543,
+        3.0610742568969727
+      ],
+      "actual_original_frozen_enable": 0.07769599556922913,
+      "actual_original_frozen_scale": 0.07425497472286224,
+      "actual_original_soil_upper_bound_m": -0.027869331617233015,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 27469,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004110755175278681,
+      "actual_whole_triangle_floor_bound_m": 0.00040107528510867547,
+      "root_clear_nearby_deflection_m": 1.2456761578317078e-07,
+      "stable_id": 160
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5023920987097703,
+      "actual_first_year_source_release_frame": 165.64303212174684,
+      "actual_native_row": 58,
+      "actual_new_f32_ground_m": [
+        2.4014875888824463,
+        1.7221218347549438,
+        -0.02547493204474449
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.2241041660308838,
+        2.2758893966674805,
+        3.554197072982788
+      ],
+      "actual_original_frozen_enable": 0.16971327364444733,
+      "actual_original_frozen_scale": 0.1628352403640747,
+      "actual_original_soil_upper_bound_m": -0.026177969246051872,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 27551,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004839340725364162,
+      "actual_whole_triangle_floor_bound_m": 0.0004739332316534147,
+      "root_clear_nearby_deflection_m": 9.741841373065962e-08,
+      "stable_id": 162
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49573159824256335,
+      "actual_first_year_source_release_frame": 164.00477630902859,
+      "actual_native_row": 59,
+      "actual_new_f32_ground_m": [
+        3.689572811126709,
+        2.327230930328369,
+        -0.024258891120553017
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.4162664413452148,
+        2.27908992767334,
+        3.515011787414551
+      ],
+      "actual_original_frozen_enable": 0.5621662735939026,
+      "actual_original_frozen_scale": 0.5138727426528931,
+      "actual_original_soil_upper_bound_m": -0.025427316911802084,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 27727,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0007726644995519824,
+      "actual_whole_triangle_floor_bound_m": 0.0007626642643706862,
+      "root_clear_nearby_deflection_m": 7.657342908986952e-08,
+      "stable_id": 165
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48413823688868785,
+      "actual_first_year_source_release_frame": 161.15970289250947,
+      "actual_native_row": 60,
+      "actual_new_f32_ground_m": [
+        2.498903274536133,
+        2.1082074642181396,
+        -0.027286138385534286
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.3747406005859375,
+        2.153918504714966,
+        3.375917911529541
+      ],
+      "actual_original_frozen_enable": 0.02423824556171894,
+      "actual_original_frozen_scale": 0.021198615431785583,
+      "actual_original_soil_upper_bound_m": -0.027567775829525784,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 27785,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0003674354723129415,
+      "actual_whole_triangle_floor_bound_m": 0.0003574360234615614,
+      "root_clear_nearby_deflection_m": 1.282754268388836e-07,
+      "stable_id": 168
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.44245280040915624,
+      "actual_first_year_source_release_frame": 150.88908082115333,
+      "actual_native_row": 61,
+      "actual_new_f32_ground_m": [
+        1.2160747051239014,
+        0.46890711784362793,
+        -0.008530054241418839
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.3196268677711487,
+        -0.08896643668413162,
+        2.412954092025757
+      ],
+      "actual_original_frozen_enable": 0.023571448400616646,
+      "actual_original_frozen_scale": 0.02089853398501873,
+      "actual_original_soil_upper_bound_m": -0.007494788129350274,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 27963,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0003671892655177887,
+      "actual_whole_triangle_floor_bound_m": 0.00035718920417456397,
+      "root_clear_nearby_deflection_m": 1.3455702705563315e-08,
+      "stable_id": 171
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47913412223342855,
+      "actual_first_year_source_release_frame": 159.93263722903865,
+      "actual_native_row": 62,
+      "actual_new_f32_ground_m": [
+        0.4825907051563263,
+        -0.6667409539222717,
+        0.0038196444511413574
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.673509955406189,
+        -0.11246024817228317,
+        2.8363101482391357
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.164586067199707,
+      "actual_original_soil_upper_bound_m": -0.0019989456949349197,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 28301,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0013078809292730708,
+      "actual_whole_triangle_floor_bound_m": 0.001297880954821925,
+      "root_clear_nearby_deflection_m": 1.7620941323349498e-08,
+      "stable_id": 176
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5002273882750039,
+      "actual_first_year_source_release_frame": 165.11015895678176,
+      "actual_native_row": 63,
+      "actual_new_f32_ground_m": [
+        0.5129652619361877,
+        -0.6910958886146545,
+        0.0007741820299997926
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.8566872477531433,
+        -0.18385347723960876,
+        3.0718295574188232
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.7408682703971863,
+      "actual_original_soil_upper_bound_m": -0.0015603529156562514,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 28335,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009593698010432351,
+      "actual_whole_triangle_floor_bound_m": 0.0009493698235217077,
+      "root_clear_nearby_deflection_m": 2.1901620765257777e-08,
+      "stable_id": 177
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5033156033477888,
+      "actual_first_year_source_release_frame": 165.87050910904594,
+      "actual_native_row": 64,
+      "actual_new_f32_ground_m": [
+        0.014921615831553936,
+        -0.8022949695587158,
+        0.0024811590556055307
+      ],
+      "actual_original_f32_release_origin_m": [
+        -1.0557273626327515,
+        -0.2521360218524933,
+        3.148463010787964
+      ],
+      "actual_original_frozen_enable": 0.9989395141601562,
+      "actual_original_frozen_scale": 1.184710144996643,
+      "actual_original_soil_upper_bound_m": -0.0011260516681155658,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 28393,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0013244330658269956,
+      "actual_whole_triangle_floor_bound_m": 0.001314433162853566,
+      "root_clear_nearby_deflection_m": 0.0749999956788011,
+      "stable_id": 180
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49987511515243155,
+      "actual_first_year_source_release_frame": 165.023484187537,
+      "actual_native_row": 65,
+      "actual_new_f32_ground_m": [
+        0.48682934045791626,
+        -0.8026012778282166,
+        0.0016065723029896617
+      ],
+      "actual_original_f32_release_origin_m": [
+        -1.105406641960144,
+        -0.27295994758605957,
+        3.1358699798583984
+      ],
+      "actual_original_frozen_enable": 0.9155053496360779,
+      "actual_original_frozen_scale": 1.0442405939102173,
+      "actual_original_soil_upper_bound_m": -0.0015603529156562514,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 28413,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0012088958423719415,
+      "actual_whole_triangle_floor_bound_m": 0.0011988958818335285,
+      "root_clear_nearby_deflection_m": 0.15000000478204054,
+      "stable_id": 181
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48707747929908657,
+      "actual_first_year_source_release_frame": 161.88054728758857,
+      "actual_native_row": 66,
+      "actual_new_f32_ground_m": [
+        0.635604739189148,
+        0.4772726893424988,
+        7.613278285134584e-05
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.8533836007118225,
+        0.11150284856557846,
+        3.0499558448791504
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.773657500743866,
+      "actual_original_soil_upper_bound_m": -0.002150916269250727,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 28507,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009863392198147997,
+      "actual_whole_triangle_floor_bound_m": 0.0009763392164733818,
+      "root_clear_nearby_deflection_m": 9.699939670194556e-09,
+      "stable_id": 182
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4812880009690217,
+      "actual_first_year_source_release_frame": 160.46079290051756,
+      "actual_native_row": 67,
+      "actual_new_f32_ground_m": [
+        0.4286307990550995,
+        -0.23359650373458862,
+        0.0019645357970148325
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.9646201133728027,
+        0.2893674373626709,
+        3.0710158348083496
+      ],
+      "actual_original_frozen_enable": 0.6995325088500977,
+      "actual_original_frozen_scale": 0.5357463359832764,
+      "actual_original_soil_upper_bound_m": -0.0008670883423224991,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 28631,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0007906553466007437,
+      "actual_whole_triangle_floor_bound_m": 0.0007806554623205936,
+      "root_clear_nearby_deflection_m": 0.42000001045934937,
+      "stable_id": 187
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5009195438686269,
+      "actual_first_year_source_release_frame": 165.2804932701908,
+      "actual_native_row": 68,
+      "actual_new_f32_ground_m": [
+        0.28875428438186646,
+        -0.7648853063583374,
+        -0.0018448950722813606
+      ],
+      "actual_original_f32_release_origin_m": [
+        -1.0031763315200806,
+        -0.22227658331394196,
+        3.2317168712615967
+      ],
+      "actual_original_frozen_enable": 0.06353654712438583,
+      "actual_original_frozen_scale": 0.04824170470237732,
+      "actual_original_soil_upper_bound_m": -0.0022505400131948012,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 28773,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.000389679188295819,
+      "actual_whole_triangle_floor_bound_m": 0.0003796791713932006,
+      "root_clear_nearby_deflection_m": 1.4808835640873455e-08,
+      "stable_id": 190
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.46968810849794096,
+      "actual_first_year_source_release_frame": 157.61507944957452,
+      "actual_native_row": 69,
+      "actual_new_f32_ground_m": [
+        1.2109798192977905,
+        0.4228096306324005,
+        -0.008188252337276936
+      ],
+      "actual_original_f32_release_origin_m": [
+        -1.027565598487854,
+        0.019711481407284737,
+        2.984245777130127
+      ],
+      "actual_original_frozen_enable": 0.04340140148997307,
+      "actual_original_frozen_scale": 0.03472315892577171,
+      "actual_original_soil_upper_bound_m": -0.007494788129350274,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 29011,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00037856041743013213,
+      "actual_whole_triangle_floor_bound_m": 0.0003685600640116091,
+      "root_clear_nearby_deflection_m": 3.0293398242609685e-08,
+      "stable_id": 194
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48136285900506826,
+      "actual_first_year_source_release_frame": 160.47914856624615,
+      "actual_native_row": 71,
+      "actual_new_f32_ground_m": [
+        -0.10316949337720871,
+        -0.653556227684021,
+        0.0003918927686754614
+      ],
+      "actual_original_f32_release_origin_m": [
+        -1.1897152662277222,
+        -0.2022949606180191,
+        3.1198410987854004
+      ],
+      "actual_original_frozen_enable": 0.5765097141265869,
+      "actual_original_frozen_scale": 0.4202740788459778,
+      "actual_original_soil_upper_bound_m": -0.0016710174755455685,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 29167,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0006956786427685833,
+      "actual_whole_triangle_floor_bound_m": 0.0006856786469203532,
+      "root_clear_nearby_deflection_m": 0.1000000006305704,
+      "stable_id": 197
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49270337182483637,
+      "actual_first_year_source_release_frame": 163.26104353405537,
+      "actual_native_row": 72,
+      "actual_new_f32_ground_m": [
+        1.076629400253296,
+        0.22883659601211548,
+        -0.004072688054293394
+      ],
+      "actual_original_f32_release_origin_m": [
+        -1.2771580219268799,
+        -0.2122739553451538,
+        3.2574381828308105
+      ],
+      "actual_original_frozen_enable": 0.7060274481773376,
+      "actual_original_frozen_scale": 0.5308269262313843,
+      "actual_original_soil_upper_bound_m": -0.005406832061308993,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 29171,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0007866094308278584,
+      "actual_whole_triangle_floor_bound_m": 0.0007766092101430852,
+      "root_clear_nearby_deflection_m": 1.1239626275309265e-09,
+      "stable_id": 198
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.45972979948082193,
+      "actual_first_year_source_release_frame": 155.16615480839994,
+      "actual_native_row": 77,
+      "actual_new_f32_ground_m": [
+        1.586061954498291,
+        -0.5056362152099609,
+        -0.005794179625809193
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.6158424615859985,
+        -0.3568471074104309,
+        3.120121955871582
+      ],
+      "actual_original_frozen_enable": 0.717624306678772,
+      "actual_original_frozen_scale": 0.6438948512077332,
+      "actual_original_soil_upper_bound_m": -0.007938014479302515,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 29989,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0008796086043662242,
+      "actual_whole_triangle_floor_bound_m": 0.000869608443936517,
+      "root_clear_nearby_deflection_m": 3.4634263559114384e-08,
+      "stable_id": 213
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48502225366351304,
+      "actual_first_year_source_release_frame": 161.37648942314553,
+      "actual_native_row": 78,
+      "actual_new_f32_ground_m": [
+        2.116016149520874,
+        -0.2488740235567093,
+        -0.013558332808315754
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.8398720026016235,
+        -0.3362877368927002,
+        3.5725369453430176
+      ],
+      "actual_original_frozen_enable": 0.888163685798645,
+      "actual_original_frozen_scale": 0.6499710083007812,
+      "actual_original_soil_upper_bound_m": -0.015533347125386652,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 30043,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0008846057813062386,
+      "actual_whole_triangle_floor_bound_m": 0.0008746061296566733,
+      "root_clear_nearby_deflection_m": 9.770832623324568e-08,
+      "stable_id": 215
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.44604444934664156,
+      "actual_first_year_source_release_frame": 151.78220158224514,
+      "actual_native_row": 79,
+      "actual_new_f32_ground_m": [
+        2.7749900817871094,
+        -0.5055039525032043,
+        -0.020673176273703575
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.5462805032730103,
+        -0.821291446685791,
+        3.1095361709594727
+      ],
+      "actual_original_frozen_enable": 0.22218024730682373,
+      "actual_original_frozen_scale": 0.19484463334083557,
+      "actual_original_soil_upper_bound_m": -0.02253423858402162,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 30253,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005102604510315578,
+      "actual_whole_triangle_floor_bound_m": 0.000500261202398914,
+      "root_clear_nearby_deflection_m": 3.8676347178478004e-08,
+      "stable_id": 220
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.45350262087165194,
+      "actual_first_year_source_release_frame": 153.62967030309193,
+      "actual_native_row": 86,
+      "actual_new_f32_ground_m": [
+        1.297419786453247,
+        -0.268540620803833,
+        -0.003080368973314762
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.3952729105949402,
+        0.2670832872390747,
+        2.9138402938842773
+      ],
+      "actual_original_frozen_enable": 0.3871997892856598,
+      "actual_original_frozen_scale": 0.41603758931159973,
+      "actual_original_soil_upper_bound_m": -0.005694941570962911,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 31487,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0006921941992087278,
+      "actual_whole_triangle_floor_bound_m": 0.0006821941018492956,
+      "root_clear_nearby_deflection_m": 2.9094888678017906e-08,
+      "stable_id": 248
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.46529286162234607,
+      "actual_first_year_source_release_frame": 156.5352076644905,
+      "actual_native_row": 87,
+      "actual_new_f32_ground_m": [
+        1.0928760766983032,
+        0.8331107497215271,
+        -0.008334592916071415
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.5145695209503174,
+        0.3152273893356323,
+        3.1262810230255127
+      ],
+      "actual_original_frozen_enable": 0.13666152954101562,
+      "actual_original_frozen_scale": 0.1501157581806183,
+      "actual_original_soil_upper_bound_m": -0.008353057712834564,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 31559,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00047347161432157933,
+      "actual_whole_triangle_floor_bound_m": 0.00046347136019377587,
+      "root_clear_nearby_deflection_m": 2.7925221050030872e-08,
+      "stable_id": 251
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4878329699309176,
+      "actual_first_year_source_release_frame": 162.06586282623854,
+      "actual_native_row": 88,
+      "actual_new_f32_ground_m": [
+        1.1510894298553467,
+        1.142058253288269,
+        -0.008824818767607212
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.565777599811554,
+        0.6978912949562073,
+        3.3796639442443848
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8398259878158569,
+      "actual_original_soil_upper_bound_m": -0.011126082837686534,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 31665,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010407637685773598,
+      "actual_whole_triangle_floor_bound_m": 0.0010307633035896257,
+      "root_clear_nearby_deflection_m": 1.6361461371432135e-08,
+      "stable_id": 254
+    },
+    {
+      "actual_conservative_root_top_m": -0.00378890847787261,
+      "actual_first_year_source_release_age": 0.48173073518523934,
+      "actual_first_year_source_release_frame": 160.56935411301876,
+      "actual_native_row": 89,
+      "actual_new_f32_ground_m": [
+        0.4448722004890442,
+        0.49959906935691833,
+        0.0026559229008853436
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.7094522714614868,
+        0.9154828190803528,
+        3.3506839275360107
+      ],
+      "actual_original_frozen_enable": 0.9821640849113464,
+      "actual_original_frozen_scale": 0.9857971668243408,
+      "actual_original_soil_upper_bound_m": -0.0015157351166611923,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 31747,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011608256530081635,
+      "actual_whole_triangle_floor_bound_m": 0.001150825715688835,
+      "root_clear_nearby_deflection_m": 0.12500000386338622,
+      "stable_id": 256
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4635525019376806,
+      "actual_first_year_source_release_frame": 156.10721575920613,
+      "actual_native_row": 90,
+      "actual_new_f32_ground_m": [
+        0.7269497513771057,
+        0.7817378044128418,
+        0.003852699650451541
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.7668523788452148,
+        0.3705565929412842,
+        3.3280510902404785
+      ],
+      "actual_original_frozen_enable": 0.9999465346336365,
+      "actual_original_frozen_scale": 1.1696981191635132,
+      "actual_original_soil_upper_bound_m": -0.0024999066533522175,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 31901,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0013120856020164724,
+      "actual_whole_triangle_floor_bound_m": 0.00130208565669335,
+      "root_clear_nearby_deflection_m": 0.1499999658021677,
+      "stable_id": 259
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4602846556120088,
+      "actual_first_year_source_release_frame": 155.30283841700742,
+      "actual_native_row": 91,
+      "actual_new_f32_ground_m": [
+        0.5847011208534241,
+        0.4932675063610077,
+        0.0005165929906070232
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.8836163282394409,
+        0.23958827555179596,
+        3.412107229232788
+      ],
+      "actual_original_frozen_enable": 0.6791831851005554,
+      "actual_original_frozen_scale": 0.5397608876228333,
+      "actual_original_soil_upper_bound_m": -0.0019561948159084706,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 31981,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0007939574739126249,
+      "actual_whole_triangle_floor_bound_m": 0.000783957461774294,
+      "root_clear_nearby_deflection_m": 0.5299999851947901,
+      "stable_id": 261
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49135552229748497,
+      "actual_first_year_source_release_frame": 162.93018041645445,
+      "actual_native_row": 92,
+      "actual_new_f32_ground_m": [
+        1.4660999774932861,
+        1.444973349571228,
+        -0.01765626296401024
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.9171082377433777,
+        0.9097442626953125,
+        3.7510788440704346
+      ],
+      "actual_original_frozen_enable": 0.02378666028380394,
+      "actual_original_frozen_scale": 0.020734965801239014,
+      "actual_original_soil_upper_bound_m": -0.01710212031359655,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 32167,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00036705559265923227,
+      "actual_whole_triangle_floor_bound_m": 0.0003570546680913407,
+      "root_clear_nearby_deflection_m": 3.65732940188667e-08,
+      "stable_id": 264
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4894488853643002,
+      "actual_first_year_source_release_frame": 162.4622947974596,
+      "actual_native_row": 93,
+      "actual_new_f32_ground_m": [
+        0.859920084476471,
+        1.5537186861038208,
+        -0.012556958943605423
+      ],
+      "actual_original_f32_release_origin_m": [
+        -1.331590175628662,
+        1.0069363117218018,
+        4.068446636199951
+      ],
+      "actual_original_frozen_enable": 0.16665306687355042,
+      "actual_original_frozen_scale": 0.19211514294147491,
+      "actual_original_soil_upper_bound_m": -0.011937490966632911,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 32735,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005080159416761144,
+      "actual_whole_triangle_floor_bound_m": 0.0004980161756520257,
+      "root_clear_nearby_deflection_m": 2.7662453160828087e-08,
+      "stable_id": 277
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47987839316433367,
+      "actual_first_year_source_release_frame": 160.11514461387105,
+      "actual_native_row": 97,
+      "actual_new_f32_ground_m": [
+        1.2064523696899414,
+        -0.8587902784347534,
+        -0.006323030684143305
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.016712719574570656,
+        -0.3313702940940857,
+        3.379004716873169
+      ],
+      "actual_original_frozen_enable": 0.12775826454162598,
+      "actual_original_frozen_scale": 0.1379101425409317,
+      "actual_original_soil_upper_bound_m": -0.006230106290880052,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 33605,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00046343196321212924,
+      "actual_whole_triangle_floor_bound_m": 0.0004534321478998789,
+      "root_clear_nearby_deflection_m": 2.5607364181374896e-08,
+      "stable_id": 297
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4999464769095743,
+      "actual_first_year_source_release_frame": 165.0410414256574,
+      "actual_native_row": 110,
+      "actual_new_f32_ground_m": [
+        2.466644287109375,
+        0.07087640464305878,
+        -0.018431534990668297
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.793984055519104,
+        0.5585892200469971,
+        4.07970666885376
+      ],
+      "actual_original_frozen_enable": 0.849722683429718,
+      "actual_original_frozen_scale": 0.7094781398773193,
+      "actual_original_soil_upper_bound_m": -0.02044694781554449,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 35081,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009335516424690167,
+      "actual_whole_triangle_floor_bound_m": 0.0009235512008872684,
+      "root_clear_nearby_deflection_m": 9.751221816455311e-08,
+      "stable_id": 331
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4778296874322453,
+      "actual_first_year_source_release_frame": 159.61275173123227,
+      "actual_native_row": 126,
+      "actual_new_f32_ground_m": [
+        1.3358741998672485,
+        -0.4847985804080963,
+        -0.004544984083622694
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.24309991300106049,
+        0.06329124420881271,
+        3.645861864089966
+      ],
+      "actual_original_frozen_enable": 0.6577088832855225,
+      "actual_original_frozen_scale": 0.6019765138626099,
+      "actual_original_soil_upper_bound_m": -0.006788940760534331,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 36707,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0008451302866988447,
+      "actual_whole_triangle_floor_bound_m": 0.0008351302905981011,
+      "root_clear_nearby_deflection_m": 1.7141211010330274e-08,
+      "stable_id": 367
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4712661443146624,
+      "actual_first_year_source_release_frame": 158.00249398123063,
+      "actual_native_row": 127,
+      "actual_new_f32_ground_m": [
+        2.2004342079162598,
+        0.250448077917099,
+        -0.016642723232507706
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.2428925633430481,
+        0.039830710738897324,
+        3.574282646179199
+      ],
+      "actual_original_frozen_enable": 0.3962656855583191,
+      "actual_original_frozen_scale": 0.37461626529693604,
+      "actual_original_soil_upper_bound_m": -0.017943607950981214,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 36727,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0006581253672467563,
+      "actual_whole_triangle_floor_bound_m": 0.0006481247457796678,
+      "root_clear_nearby_deflection_m": 5.9521210012791066e-08,
+      "stable_id": 368
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48508165703339556,
+      "actual_first_year_source_release_frame": 161.39105728878022,
+      "actual_native_row": 128,
+      "actual_new_f32_ground_m": [
+        1.0230623483657837,
+        0.04975240305066109,
+        -0.003329698694869876
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.3244275152683258,
+        -0.0465162992477417,
+        3.8255324363708496
+      ],
+      "actual_original_frozen_enable": 0.35722991824150085,
+      "actual_original_frozen_scale": 0.38532379269599915,
+      "actual_original_soil_upper_bound_m": -0.004839629793386041,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 36793,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0006669317370084239,
+      "actual_whole_triangle_floor_bound_m": 0.0006569317690282445,
+      "root_clear_nearby_deflection_m": 1.999838752828152e-08,
+      "stable_id": 370
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49469606882550043,
+      "actual_first_year_source_release_frame": 163.7503854093293,
+      "actual_native_row": 130,
+      "actual_new_f32_ground_m": [
+        2.135519504547119,
+        0.4644016921520233,
+        -0.0187913216650486
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.32117876410484314,
+        0.26352831721305847,
+        3.834617853164673
+      ],
+      "actual_original_frozen_enable": 0.053104937076568604,
+      "actual_original_frozen_scale": 0.047012683004140854,
+      "actual_original_soil_upper_bound_m": -0.017891694725776237,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 36975,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0003886691547619406,
+      "actual_whole_triangle_floor_bound_m": 0.00037866829163861585,
+      "root_clear_nearby_deflection_m": 9.741932716618591e-08,
+      "stable_id": 376
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4777206956010367,
+      "actual_first_year_source_release_frame": 159.5860225150483,
+      "actual_native_row": 348,
+      "actual_new_f32_ground_m": [
+        1.877469539642334,
+        -0.21774794161319733,
+        -0.009824683889746666
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.751473605632782,
+        0.3267555832862854,
+        1.7535992860794067
+      ],
+      "actual_original_frozen_enable": 0.6374361515045166,
+      "actual_original_frozen_scale": 0.7737759947776794,
+      "actual_original_soil_upper_bound_m": -0.012944267208068808,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 71537,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009864364811318325,
+      "actual_whole_triangle_floor_bound_m": 0.0009764366787232289,
+      "root_clear_nearby_deflection_m": 2.828798419748867e-08,
+      "stable_id": 1160
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48624644652777516,
+      "actual_first_year_source_release_frame": 161.67671959338827,
+      "actual_native_row": 349,
+      "actual_new_f32_ground_m": [
+        1.9630094766616821,
+        0.49624165892601013,
+        -0.014118589460849762
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.9325806498527527,
+        0.2340613156557083,
+        1.8237130641937256
+      ],
+      "actual_original_frozen_enable": 0.6293846368789673,
+      "actual_original_frozen_scale": 0.700069010257721,
+      "actual_original_soil_upper_bound_m": -0.01659439505101549,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 71601,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009258125516789055,
+      "actual_whole_triangle_floor_bound_m": 0.0009158121197511391,
+      "root_clear_nearby_deflection_m": 4.927879473232713e-09,
+      "stable_id": 1166
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.46021235629946927,
+      "actual_first_year_source_release_frame": 155.28503000554235,
+      "actual_native_row": 350,
+      "actual_new_f32_ground_m": [
+        1.388037085533142,
+        0.18654246628284454,
+        -0.009056665934622288
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.778308629989624,
+        0.26688385009765625,
+        1.662984013557434
+      ],
+      "actual_original_frozen_enable": 0.05437494441866875,
+      "actual_original_frozen_scale": 0.04225607588887215,
+      "actual_original_soil_upper_bound_m": -0.009012354362464049,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 71647,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00038475600461947146,
+      "actual_whole_triangle_floor_bound_m": 0.00037475594587593465,
+      "root_clear_nearby_deflection_m": 4.693211481137432e-08,
+      "stable_id": 1170
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4852832344543078,
+      "actual_first_year_source_release_frame": 161.44049185973742,
+      "actual_native_row": 351,
+      "actual_new_f32_ground_m": [
+        1.9177521467208862,
+        0.46689510345458984,
+        -0.015236266888678074
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.0127300024032593,
+        0.34077295660972595,
+        1.9417165517807007
+      ],
+      "actual_original_frozen_enable": 0.25751355290412903,
+      "actual_original_frozen_scale": 0.30052584409713745,
+      "actual_original_soil_upper_bound_m": -0.01659439505101549,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 71705,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005971852191560788,
+      "actual_whole_triangle_floor_bound_m": 0.000587184807203319,
+      "root_clear_nearby_deflection_m": 5.22030124746709e-09,
+      "stable_id": 1175
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4978731484711054,
+      "actual_first_year_source_release_frame": 164.5311177298167,
+      "actual_native_row": 353,
+      "actual_new_f32_ground_m": [
+        2.649759531021118,
+        0.10607466101646423,
+        -0.02256752736866474
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.0879898071289062,
+        0.37196898460388184,
+        2.046422004699707
+      ],
+      "actual_original_frozen_enable": 0.12634888291358948,
+      "actual_original_frozen_scale": 0.09899507462978363,
+      "actual_original_soil_upper_bound_m": -0.022759416770444865,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 71725,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004314236207387488,
+      "actual_whole_triangle_floor_bound_m": 0.00042142420666001657,
+      "root_clear_nearby_deflection_m": 9.002503269959464e-08,
+      "stable_id": 1177
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48724068830424283,
+      "actual_first_year_source_release_frame": 161.92057971688902,
+      "actual_native_row": 354,
+      "actual_new_f32_ground_m": [
+        2.2719790935516357,
+        0.7725264430046082,
+        -0.019899314269423485
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.0158610343933105,
+        0.38841408491134644,
+        1.9941456317901611
+      ],
+      "actual_original_frozen_enable": 0.42094686627388,
+      "actual_original_frozen_scale": 0.38503554463386536,
+      "actual_original_soil_upper_bound_m": -0.02126836002976739,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 71771,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0006666947038107829,
+      "actual_whole_triangle_floor_bound_m": 0.0006566946827906888,
+      "root_clear_nearby_deflection_m": 1.0542946723445831e-07,
+      "stable_id": 1181
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4618884797997508,
+      "actual_first_year_source_release_frame": 155.6977471303921,
+      "actual_native_row": 356,
+      "actual_new_f32_ground_m": [
+        1.451239824295044,
+        0.052886564284563065,
+        -0.008593514561653137
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.7788994312286377,
+        -0.10791508853435516,
+        1.5029650926589966
+      ],
+      "actual_original_frozen_enable": 0.1403840035200119,
+      "actual_original_frozen_scale": 0.14523081481456757,
+      "actual_original_soil_upper_bound_m": -0.008347825107431027,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 71827,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004694532530316927,
+      "actual_whole_triangle_floor_bound_m": 0.0004594534568824517,
+      "root_clear_nearby_deflection_m": 3.1762493560126263e-08,
+      "stable_id": 1191
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4661130968514701,
+      "actual_first_year_source_release_frame": 156.73683596214593,
+      "actual_native_row": 357,
+      "actual_new_f32_ground_m": [
+        2.1738758087158203,
+        0.4370333254337311,
+        -0.01834462396800518
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.8111957907676697,
+        -0.11440755426883698,
+        1.5314757823944092
+      ],
+      "actual_original_frozen_enable": 0.13742443919181824,
+      "actual_original_frozen_scale": 0.11927314102649689,
+      "actual_original_soil_upper_bound_m": -0.01915604296905947,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 71843,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00044810368892440194,
+      "actual_whole_triangle_floor_bound_m": 0.0004381030714937096,
+      "root_clear_nearby_deflection_m": 6.03294840835491e-08,
+      "stable_id": 1192
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4983598973347453,
+      "actual_first_year_source_release_frame": 164.65079835012594,
+      "actual_native_row": 364,
+      "actual_new_f32_ground_m": [
+        2.6888561248779297,
+        -0.11017289012670517,
+        -0.0225857961922884
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.2050120830535889,
+        0.2182842195034027,
+        2.1058969497680664
+      ],
+      "actual_original_frozen_enable": 0.044659215956926346,
+      "actual_original_frozen_scale": 0.04883982241153717,
+      "actual_original_soil_upper_bound_m": -0.02217733461796375,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 72097,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0003901705394008144,
+      "actual_whole_triangle_floor_bound_m": 0.0003801711277873927,
+      "root_clear_nearby_deflection_m": 6.827843151043508e-08,
+      "stable_id": 1219
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47602984679680016,
+      "actual_first_year_source_release_frame": 159.17132573219442,
+      "actual_native_row": 371,
+      "actual_new_f32_ground_m": [
+        2.7392423152923584,
+        -0.09563737362623215,
+        -0.02289440669119358
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.2177540063858032,
+        0.33693820238113403,
+        2.0503790378570557
+      ],
+      "actual_original_frozen_enable": 0.06478553265333176,
+      "actual_original_frozen_scale": 0.06968892365694046,
+      "actual_original_soil_upper_bound_m": -0.023277713825228655,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 72255,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00040732036831740356,
+      "actual_whole_triangle_floor_bound_m": 0.00039731967315523043,
+      "root_clear_nearby_deflection_m": 1.490708040384766e-08,
+      "stable_id": 1239
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48085400424864133,
+      "actual_first_year_source_release_frame": 160.35437395392643,
+      "actual_native_row": 394,
+      "actual_new_f32_ground_m": [
+        1.9985260963439941,
+        -0.3364239037036896,
+        -0.0145032349973917
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.280967116355896,
+        0.12421698123216629,
+        1.8824827671051025
+      ],
+      "actual_original_frozen_enable": 0.10381915420293808,
+      "actual_original_frozen_scale": 0.10075134038925171,
+      "actual_original_soil_upper_bound_m": -0.014240426887166632,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 72727,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004328683572007927,
+      "actual_whole_triangle_floor_bound_m": 0.00042286874869085635,
+      "root_clear_nearby_deflection_m": 5.857353439874538e-08,
+      "stable_id": 1297
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47676899613730583,
+      "actual_first_year_source_release_frame": 159.35261717709633,
+      "actual_native_row": 418,
+      "actual_new_f32_ground_m": [
+        0.7509716749191284,
+        -0.37161165475845337,
+        0.0033059287816286087
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.6551278233528137,
+        0.12236232310533524,
+        2.152017831802368
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.118496060371399,
+      "actual_original_soil_upper_bound_m": -0.0021026788724084204,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 73435,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0012699715867942772,
+      "actual_whole_triangle_floor_bound_m": 0.0012599715714007357,
+      "root_clear_nearby_deflection_m": 2.0095594375160537e-08,
+      "stable_id": 1379
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4957686416703173,
+      "actual_first_year_source_release_frame": 164.01387784268772,
+      "actual_native_row": 419,
+      "actual_new_f32_ground_m": [
+        1.2440391778945923,
+        0.17439356446266174,
+        -0.003908052109181881
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.7205676436424255,
+        0.13185960054397583,
+        2.2986793518066406
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.008278727531433,
+      "actual_original_soil_upper_bound_m": -0.007390623963540703,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 73439,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011793169627006272,
+      "actual_whole_triangle_floor_bound_m": 0.00116931697145989,
+      "root_clear_nearby_deflection_m": 1.0486643296191292e-08,
+      "stable_id": 1380
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4735249731222446,
+      "actual_first_year_source_release_frame": 158.55683399913937,
+      "actual_native_row": 420,
+      "actual_new_f32_ground_m": [
+        1.2753264904022217,
+        -0.024875428527593613,
+        -0.0033742471132427454
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.6640452146530151,
+        0.0943983793258667,
+        2.1289405822753906
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.7238060235977173,
+      "actual_original_soil_upper_bound_m": -0.005694941570962911,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 73455,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.000945335918564382,
+      "actual_whole_triangle_floor_bound_m": 0.0009353359949228635,
+      "root_clear_nearby_deflection_m": 1.884803018726349e-08,
+      "stable_id": 1381
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4834183165709558,
+      "actual_first_year_source_release_frame": 160.98316503471437,
+      "actual_native_row": 421,
+      "actual_new_f32_ground_m": [
+        0.4659505784511566,
+        -0.2401699423789978,
+        0.004573672544211149
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.7051575183868408,
+        0.06658244132995605,
+        2.227088451385498
+      ],
+      "actual_original_frozen_enable": 0.981708824634552,
+      "actual_original_frozen_scale": 1.1317217350006104,
+      "actual_original_soil_upper_bound_m": -0.0008670883423224991,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 73457,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0012808498214646527,
+      "actual_whole_triangle_floor_bound_m": 0.0012708497900217565,
+      "root_clear_nearby_deflection_m": 0.4199999874882411,
+      "stable_id": 1384
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4994073691480839,
+      "actual_first_year_source_release_frame": 164.9084152296905,
+      "actual_native_row": 422,
+      "actual_new_f32_ground_m": [
+        0.6544662714004517,
+        -0.22927704453468323,
+        0.002008049050346017
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.8019258379936218,
+        0.2523900866508484,
+        2.333540439605713
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9854214191436768,
+      "actual_original_soil_upper_bound_m": -0.0020486938445383224,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 73501,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011605166140758916,
+      "actual_whole_triangle_floor_bound_m": 0.0011505166603452553,
+      "root_clear_nearby_deflection_m": 0.12499999598155928,
+      "stable_id": 1389
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5035137355935133,
+      "actual_first_year_source_release_frame": 165.91932471018248,
+      "actual_native_row": 423,
+      "actual_new_f32_ground_m": [
+        0.16023822128772736,
+        -0.8560362458229065,
+        0.001648938748985529
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.9071950316429138,
+        0.1096796914935112,
+        2.4040958881378174
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 1.030356764793396,
+      "actual_original_soil_upper_bound_m": -0.0016434894799255025,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 73559,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.001197476354539873,
+      "actual_whole_triangle_floor_bound_m": 0.0011874763261084773,
+      "root_clear_nearby_deflection_m": 0.5300000034242532,
+      "stable_id": 1396
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4842184982410186,
+      "actual_first_year_source_release_frame": 161.17938484299572,
+      "actual_native_row": 424,
+      "actual_new_f32_ground_m": [
+        0.47657129168510437,
+        -0.22377212345600128,
+        0.003295356407761574
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.8370836973190308,
+        0.07001450657844543,
+        2.2553563117980957
+      ],
+      "actual_original_frozen_enable": 0.9974269866943359,
+      "actual_original_frozen_scale": 0.8821342587471008,
+      "actual_original_soil_upper_bound_m": -0.0008670883423224991,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 73573,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010755621665288458,
+      "actual_whole_triangle_floor_bound_m": 0.001065562180287448,
+      "root_clear_nearby_deflection_m": 0.529999999653406,
+      "stable_id": 1399
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5011276931468899,
+      "actual_first_year_source_release_frame": 165.33172611160646,
+      "actual_native_row": 425,
+      "actual_new_f32_ground_m": [
+        0.029496457427740097,
+        -0.728745698928833,
+        0.001428805524483323
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.8876656889915466,
+        0.02968866005539894,
+        2.4126532077789307
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.7986389398574829,
+      "actual_original_soil_upper_bound_m": -0.0011260516681155658,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 73577,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010068866736262674,
+      "actual_whole_triangle_floor_bound_m": 0.0009968866413696078,
+      "root_clear_nearby_deflection_m": 0.24999999857231245,
+      "stable_id": 1400
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48741038157515076,
+      "actual_first_year_source_release_frame": 161.9622034123434,
+      "actual_native_row": 426,
+      "actual_new_f32_ground_m": [
+        0.5213264226913452,
+        0.43903517723083496,
+        0.0010666039306670427
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.8437178730964661,
+        0.03664237633347511,
+        2.299539566040039
+      ],
+      "actual_original_frozen_enable": 0.9516084790229797,
+      "actual_original_frozen_scale": 0.7804030776023865,
+      "actual_original_soil_upper_bound_m": -0.0015157351166611923,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 73581,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.000991887551915615,
+      "actual_whole_triangle_floor_bound_m": 0.0009818875050748425,
+      "root_clear_nearby_deflection_m": 2.2391885972485577e-08,
+      "stable_id": 1401
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47911517340491394,
+      "actual_first_year_source_release_frame": 159.92799059111505,
+      "actual_native_row": 427,
+      "actual_new_f32_ground_m": [
+        0.41165804862976074,
+        -0.6360324621200562,
+        0.0012601809576153755
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.8138346672058105,
+        0.039307478815317154,
+        2.2266128063201904
+      ],
+      "actual_original_frozen_enable": 0.7867529988288879,
+      "actual_original_frozen_scale": 0.5827992558479309,
+      "actual_original_soil_upper_bound_m": -0.0015603529156562514,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 73587,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0008293567915399844,
+      "actual_whole_triangle_floor_bound_m": 0.0008193568490849827,
+      "root_clear_nearby_deflection_m": 0.25000001425912194,
+      "stable_id": 1402
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48909737825311017,
+      "actual_first_year_source_release_frame": 162.37605182613422,
+      "actual_native_row": 429,
+      "actual_new_f32_ground_m": [
+        0.7124871015548706,
+        0.7722330093383789,
+        -0.004529409576207399
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.9819691181182861,
+        0.23940998315811157,
+        2.3300819396972656
+      ],
+      "actual_original_frozen_enable": 0.31501391530036926,
+      "actual_original_frozen_scale": 0.286262184381485,
+      "actual_original_soil_upper_bound_m": -0.004627631182314804,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 73659,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005854529111860764,
+      "actual_whole_triangle_floor_bound_m": 0.0005754528379032422,
+      "root_clear_nearby_deflection_m": 2.4582383495741955e-08,
+      "stable_id": 1411
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.475131665789726,
+      "actual_first_year_source_release_frame": 158.95100866016878,
+      "actual_native_row": 431,
+      "actual_new_f32_ground_m": [
+        0.7262100577354431,
+        -0.2236548662185669,
+        -0.0019745747558772564
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.9996858835220337,
+        0.11206083744764328,
+        2.219022750854492
+      ],
+      "actual_original_frozen_enable": 0.057474926114082336,
+      "actual_original_frozen_scale": 0.06107757240533829,
+      "actual_original_soil_upper_bound_m": -0.0020486938445383224,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 73707,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00040023674019678797,
+      "actual_whole_triangle_floor_bound_m": 0.0003902367708335275,
+      "root_clear_nearby_deflection_m": 5.434715035398428e-09,
+      "stable_id": 1417
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.44575749200298925,
+      "actual_first_year_source_release_frame": 151.71093374265484,
+      "actual_native_row": 433,
+      "actual_new_f32_ground_m": [
+        1.5746822357177734,
+        1.0517596006393433,
+        -0.01270277053117752
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.3803558349609375,
+        0.7039073705673218,
+        2.1271984577178955
+      ],
+      "actual_original_frozen_enable": 0.47571003437042236,
+      "actual_original_frozen_scale": 0.3597743809223175,
+      "actual_original_soil_upper_bound_m": -0.01466316319792656,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 73751,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0006459172431886526,
+      "actual_whole_triangle_floor_bound_m": 0.0006359171822714583,
+      "root_clear_nearby_deflection_m": 5.816176371527926e-08,
+      "stable_id": 1421
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4613528181738571,
+      "actual_first_year_source_release_frame": 155.56588016418775,
+      "actual_native_row": 434,
+      "actual_new_f32_ground_m": [
+        0.40251874923706055,
+        0.8940337300300598,
+        -0.001628084690310061
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.4229702949523926,
+        0.8092598915100098,
+        2.3049476146698
+      ],
+      "actual_original_frozen_enable": 0.4449920058250427,
+      "actual_original_frozen_scale": 0.43471047282218933,
+      "actual_original_soil_upper_bound_m": -0.003288653431091559,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 73765,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0007075527131053033,
+      "actual_whole_triangle_floor_bound_m": 0.000697552691471968,
+      "root_clear_nearby_deflection_m": 1.6288849764528827e-08,
+      "stable_id": 1424
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47523961176855906,
+      "actual_first_year_source_release_frame": 158.977488258538,
+      "actual_native_row": 435,
+      "actual_new_f32_ground_m": [
+        1.3861699104309082,
+        0.5411233305931091,
+        -0.010032916441559792
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.36869803071022034,
+        0.8896098732948303,
+        2.4095892906188965
+      ],
+      "actual_original_frozen_enable": 0.2214910387992859,
+      "actual_original_frozen_scale": 0.1607191413640976,
+      "actual_original_soil_upper_bound_m": -0.009976986542349211,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 73793,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004821926162515214,
+      "actual_whole_triangle_floor_bound_m": 0.0004721927240278429,
+      "root_clear_nearby_deflection_m": 9.047206051277976e-09,
+      "stable_id": 1428
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5032274602255534,
+      "actual_first_year_source_release_frame": 165.84879386412763,
+      "actual_native_row": 436,
+      "actual_new_f32_ground_m": [
+        0.5102190375328064,
+        0.5386530756950378,
+        -0.001936794724315405
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.3874484598636627,
+        1.0595895051956177,
+        2.7034780979156494
+      ],
+      "actual_original_frozen_enable": 0.2940506339073181,
+      "actual_original_frozen_scale": 0.2525733709335327,
+      "actual_original_soil_upper_bound_m": -0.0024999066533522175,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 73817,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005577435869476492,
+      "actual_whole_triangle_floor_bound_m": 0.0005477435309647378,
+      "root_clear_nearby_deflection_m": 2.1831471476292516e-08,
+      "stable_id": 1433
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49166376148683577,
+      "actual_first_year_source_release_frame": 163.00583726900365,
+      "actual_native_row": 437,
+      "actual_new_f32_ground_m": [
+        1.7487387657165527,
+        1.5181829929351807,
+        -0.020551299676299095
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.3736511766910553,
+        0.9985560774803162,
+        2.5892064571380615
+      ],
+      "actual_original_frozen_enable": 0.033718209713697433,
+      "actual_original_frozen_scale": 0.033190689980983734,
+      "actual_original_soil_upper_bound_m": -0.020011689114770033,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 73821,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0003772991595817343,
+      "actual_whole_triangle_floor_bound_m": 0.00036729959657393985,
+      "root_clear_nearby_deflection_m": 5.971948571272107e-08,
+      "stable_id": 1434
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4770503546259946,
+      "actual_first_year_source_release_frame": 159.42162265069769,
+      "actual_native_row": 438,
+      "actual_new_f32_ground_m": [
+        1.0467004776000977,
+        0.5732613801956177,
+        -0.006330280564725399
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.3983653783798218,
+        1.0856733322143555,
+        2.5236594676971436
+      ],
+      "actual_original_frozen_enable": 0.17863714694976807,
+      "actual_original_frozen_scale": 0.21790054440498352,
+      "actual_original_soil_upper_bound_m": -0.00693672227053583,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 73859,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005292248035771293,
+      "actual_whole_triangle_floor_bound_m": 0.0005192248657351234,
+      "root_clear_nearby_deflection_m": 3.530655841532736e-08,
+      "stable_id": 1437
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49899759580385183,
+      "actual_first_year_source_release_frame": 164.80762377230218,
+      "actual_native_row": 439,
+      "actual_new_f32_ground_m": [
+        1.0493296384811401,
+        0.8297572731971741,
+        -0.008546710014343262
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.4712313413619995,
+        1.2313693761825562,
+        2.7481424808502197
+      ],
+      "actual_original_frozen_enable": 0.23345232009887695,
+      "actual_original_frozen_scale": 0.17220500111579895,
+      "actual_original_soil_upper_bound_m": -0.008353057712834564,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 73869,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004916396867648536,
+      "actual_whole_triangle_floor_bound_m": 0.00048163993159436086,
+      "root_clear_nearby_deflection_m": 5.8646567340841465e-08,
+      "stable_id": 1439
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5005507591039157,
+      "actual_first_year_source_release_frame": 165.18973251731643,
+      "actual_native_row": 441,
+      "actual_new_f32_ground_m": [
+        0.7340889573097229,
+        0.7353724837303162,
+        -0.0055794562213122845
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.503576397895813,
+        1.2614465951919556,
+        2.770220994949341
+      ],
+      "actual_original_frozen_enable": 0.02823845110833645,
+      "actual_original_frozen_scale": 0.02636517398059368,
+      "actual_original_soil_upper_bound_m": -0.004627631182314804,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 73879,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00037168553814408145,
+      "actual_whole_triangle_floor_bound_m": 0.0003616855574163816,
+      "root_clear_nearby_deflection_m": 2.6944040088650514e-08,
+      "stable_id": 1441
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4977013628847541,
+      "actual_first_year_source_release_frame": 164.48888407062924,
+      "actual_native_row": 451,
+      "actual_new_f32_ground_m": [
+        0.9161695241928101,
+        0.7804470062255859,
+        -0.004254926461726427
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.8281072378158569,
+        1.0230978727340698,
+        2.6484215259552
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9009817242622375,
+      "actual_original_soil_upper_bound_m": -0.007279265103504431,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 74153,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010910641368102074,
+      "actual_whole_triangle_floor_bound_m": 0.0010810643649452325,
+      "root_clear_nearby_deflection_m": 1.9328197864920886e-08,
+      "stable_id": 1472
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48424122882434373,
+      "actual_first_year_source_release_frame": 161.1849589259183,
+      "actual_native_row": 452,
+      "actual_new_f32_ground_m": [
+        0.1244380846619606,
+        1.0672295093536377,
+        -0.002815843792632222
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.8223159313201904,
+        1.0974245071411133,
+        2.625608205795288
+      ],
+      "actual_original_frozen_enable": 0.3797011971473694,
+      "actual_original_frozen_scale": 0.36341339349746704,
+      "actual_original_soil_upper_bound_m": -0.004087449871095539,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 74197,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0006489103895484403,
+      "actual_whole_triangle_floor_bound_m": 0.0006389102979700472,
+      "root_clear_nearby_deflection_m": 5.821165688244538e-08,
+      "stable_id": 1476
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49562903287194937,
+      "actual_first_year_source_release_frame": 163.9795765951422,
+      "actual_native_row": 493,
+      "actual_new_f32_ground_m": [
+        2.6873955726623535,
+        -0.44650688767433167,
+        -0.01900573819875717
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.6543895602226257,
+        -0.5101459622383118,
+        2.5039193630218506
+      ],
+      "actual_original_frozen_enable": 0.9442372918128967,
+      "actual_original_frozen_scale": 0.7812047600746155,
+      "actual_original_soil_upper_bound_m": -0.021424216323529876,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 75433,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009925467769012798,
+      "actual_whole_triangle_floor_bound_m": 0.0009825468950448852,
+      "root_clear_nearby_deflection_m": 9.142191331165937e-09,
+      "stable_id": 1632
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47265285635828824,
+      "actual_first_year_source_release_frame": 158.34283416508606,
+      "actual_native_row": 495,
+      "actual_new_f32_ground_m": [
+        2.6944997310638428,
+        -0.4424414336681366,
+        -0.021208658814430237
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.6220948696136475,
+        -0.4521676301956177,
+        2.320862293243408
+      ],
+      "actual_original_frozen_enable": 0.14651905000209808,
+      "actual_original_frozen_scale": 0.15348407626152039,
+      "actual_original_soil_upper_bound_m": -0.021424216323529876,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 75459,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00047624179362283983,
+      "actual_whole_triangle_floor_bound_m": 0.0004662418275987626,
+      "root_clear_nearby_deflection_m": 3.910219917968547e-08,
+      "stable_id": 1635
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4738833348988588,
+      "actual_first_year_source_release_frame": 158.64475995799341,
+      "actual_native_row": 496,
+      "actual_new_f32_ground_m": [
+        2.559493064880371,
+        -0.7216695547103882,
+        -0.01569446735084057
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.6130125522613525,
+        -0.5508061647415161,
+        2.3359286785125732
+      ],
+      "actual_original_frozen_enable": 0.7462985515594482,
+      "actual_original_frozen_scale": 0.8143196105957031,
+      "actual_original_soil_upper_bound_m": -0.01956158336221163,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 75479,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010197841397041156,
+      "actual_whole_triangle_floor_bound_m": 0.0010097841130825326,
+      "root_clear_nearby_deflection_m": 2.1835360874015866e-08,
+      "stable_id": 1637
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4941334574738091,
+      "actual_first_year_source_release_frame": 163.61220208607284,
+      "actual_native_row": 497,
+      "actual_new_f32_ground_m": [
+        2.8645029067993164,
+        -0.340248167514801,
+        -0.020253706723451614
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.6997647285461426,
+        -0.6182184219360352,
+        2.5321269035339355
+      ],
+      "actual_original_frozen_enable": 0.9155067801475525,
+      "actual_original_frozen_scale": 0.9152782559394836,
+      "actual_original_soil_upper_bound_m": -0.023831755823178452,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 75487,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011028232190712153,
+      "actual_whole_triangle_floor_bound_m": 0.001092823371685345,
+      "root_clear_nearby_deflection_m": 9.354457092616285e-08,
+      "stable_id": 1639
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48112707243619157,
+      "actual_first_year_source_release_frame": 160.4213321773469,
+      "actual_native_row": 498,
+      "actual_new_f32_ground_m": [
+        1.495546817779541,
+        -1.0397709608078003,
+        -0.008688535541296005
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.6645023226737976,
+        -0.6037260293960571,
+        2.4132633209228516
+      ],
+      "actual_original_frozen_enable": 0.30114689469337463,
+      "actual_original_frozen_scale": 0.23972685635089874,
+      "actual_original_soil_upper_bound_m": -0.009663411399433799,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 75505,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005471772273997425,
+      "actual_whole_triangle_floor_bound_m": 0.0005371771743843813,
+      "root_clear_nearby_deflection_m": 5.710966465126151e-08,
+      "stable_id": 1643
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4783390481261327,
+      "actual_first_year_source_release_frame": 159.73766489370988,
+      "actual_native_row": 499,
+      "actual_new_f32_ground_m": [
+        1.942842721939087,
+        -1.1059560775756836,
+        -0.01109455619007349
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.7518021464347839,
+        -0.5473331809043884,
+        2.4583685398101807
+      ],
+      "actual_original_frozen_enable": 0.7150669693946838,
+      "actual_original_frozen_scale": 0.5614221692085266,
+      "actual_original_soil_upper_bound_m": -0.014004026387996898,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 75541,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0008117740725657116,
+      "actual_whole_triangle_floor_bound_m": 0.0008017740316890124,
+      "root_clear_nearby_deflection_m": 3.122404005719126e-08,
+      "stable_id": 1645
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.45021385293222166,
+      "actual_first_year_source_release_frame": 152.8160964856782,
+      "actual_native_row": 500,
+      "actual_new_f32_ground_m": [
+        2.6416449546813965,
+        -0.7161740064620972,
+        -0.02070828154683113
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.6449095606803894,
+        -0.4763370156288147,
+        2.1934335231781006
+      ],
+      "actual_original_frozen_enable": 0.026688650250434875,
+      "actual_original_frozen_scale": 0.027900490909814835,
+      "actual_original_soil_upper_bound_m": -0.021005435577806902,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 75545,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.000372948702790539,
+      "actual_whole_triangle_floor_bound_m": 0.0003629483673430475,
+      "root_clear_nearby_deflection_m": 1.1801017872175399e-07,
+      "stable_id": 1646
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4751960400428905,
+      "actual_first_year_source_release_frame": 158.96679997596988,
+      "actual_native_row": 501,
+      "actual_new_f32_ground_m": [
+        2.519688129425049,
+        -0.8751076459884644,
+        -0.01818525232374668
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.7510098218917847,
+        -0.5317419767379761,
+        2.434556484222412
+      ],
+      "actual_original_frozen_enable": 0.24906986951828003,
+      "actual_original_frozen_scale": 0.2659268379211426,
+      "actual_original_soil_upper_bound_m": -0.01956158336221163,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 75551,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.000568726677220726,
+      "actual_whole_triangle_floor_bound_m": 0.0005587268597787527,
+      "root_clear_nearby_deflection_m": 9.444584153323558e-08,
+      "stable_id": 1647
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47907631828023445,
+      "actual_first_year_source_release_frame": 159.9184625115106,
+      "actual_native_row": 502,
+      "actual_new_f32_ground_m": [
+        1.8501981496810913,
+        -1.0815742015838623,
+        -0.012690432369709015
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.7747658491134644,
+        -0.5261222720146179,
+        2.4785640239715576
+      ],
+      "actual_original_frozen_enable": 0.07378467917442322,
+      "actual_original_frozen_scale": 0.07827834039926529,
+      "actual_original_soil_upper_bound_m": -0.012833437004192445,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 75559,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004143841197071507,
+      "actual_whole_triangle_floor_bound_m": 0.00040438453417515076,
+      "root_clear_nearby_deflection_m": 5.090770244741525e-08,
+      "stable_id": 1649
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49376059541202943,
+      "actual_first_year_source_release_frame": 163.52063399291373,
+      "actual_native_row": 503,
+      "actual_new_f32_ground_m": [
+        3.1649506092071533,
+        -0.33515027165412903,
+        -0.025887146592140198
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.9442235231399536,
+        -0.6607587933540344,
+        2.7044081687927246
+      ],
+      "actual_original_frozen_enable": 0.10779708623886108,
+      "actual_original_frozen_scale": 0.10661996901035309,
+      "actual_original_soil_upper_bound_m": -0.02579445216617575,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 75625,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00043769651464758974,
+      "actual_whole_triangle_floor_bound_m": 0.00042769574065426943,
+      "root_clear_nearby_deflection_m": 1.1459053170750492e-07,
+      "stable_id": 1655
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4940296222342686,
+      "actual_first_year_source_release_frame": 163.58670120429343,
+      "actual_native_row": 513,
+      "actual_new_f32_ground_m": [
+        2.4153952598571777,
+        -0.9037364721298218,
+        -0.018022147938609123
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.27236202359199524,
+        -1.1952800750732422,
+        2.4278626441955566
+      ],
+      "actual_original_frozen_enable": 0.13521023094654083,
+      "actual_original_frozen_scale": 0.14478375017642975,
+      "actual_original_soil_upper_bound_m": -0.018453856060366557,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 75841,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004690852774536236,
+      "actual_whole_triangle_floor_bound_m": 0.00045908574279544025,
+      "root_clear_nearby_deflection_m": 5.3736106667042264e-08,
+      "stable_id": 1684
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4663910480357859,
+      "actual_first_year_source_release_frame": 156.80514960729195,
+      "actual_native_row": 521,
+      "actual_new_f32_ground_m": [
+        2.2818031311035156,
+        -0.33735015988349915,
+        -0.013173136860132217
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.6558658480644226,
+        -0.8944374322891235,
+        2.379171371459961
+      ],
+      "actual_original_frozen_enable": 0.6442780494689941,
+      "actual_original_frozen_scale": 0.6884110569953918,
+      "actual_original_soil_upper_bound_m": -0.01662333749314899,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 75959,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009162229372539424,
+      "actual_whole_triangle_floor_bound_m": 0.0009062233639548068,
+      "root_clear_nearby_deflection_m": 9.522644278810105e-08,
+      "stable_id": 1702
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4851124395303697,
+      "actual_first_year_source_release_frame": 161.39860629988172,
+      "actual_native_row": 523,
+      "actual_new_f32_ground_m": [
+        1.9791191816329956,
+        -1.0594931840896606,
+        -0.013521394692361355
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.9090249538421631,
+        -1.1603410243988037,
+        2.6989500522613525
+      ],
+      "actual_original_frozen_enable": 0.20827987790107727,
+      "actual_original_frozen_scale": 0.1661510020494461,
+      "actual_original_soil_upper_bound_m": -0.013945638595078264,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 76083,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004866608466513444,
+      "actual_whole_triangle_floor_bound_m": 0.0004766604710207743,
+      "root_clear_nearby_deflection_m": 1.5577593014602853e-08,
+      "stable_id": 1716
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49710920347425513,
+      "actual_first_year_source_release_frame": 164.343318851257,
+      "actual_native_row": 593,
+      "actual_new_f32_ground_m": [
+        2.7192258834838867,
+        1.3705726861953735,
+        -0.02634020335972309
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.7311569452285767,
+        1.5293896198272705,
+        3.1998796463012695
+      ],
+      "actual_original_frozen_enable": 0.12859168648719788,
+      "actual_original_frozen_scale": 0.11545443534851074,
+      "actual_original_soil_upper_bound_m": -0.02644657499672219,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 77827,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00044496272433458203,
+      "actual_whole_triangle_floor_bound_m": 0.000434962156842542,
+      "root_clear_nearby_deflection_m": 1.0593692232077308e-07,
+      "stable_id": 1932
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4980118573030501,
+      "actual_first_year_source_release_frame": 164.56522115949537,
+      "actual_native_row": 594,
+      "actual_new_f32_ground_m": [
+        2.5677614212036133,
+        1.2937970161437988,
+        -0.02559233456850052
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.7348088026046753,
+        1.578040599822998,
+        3.2358157634735107
+      ],
+      "actual_original_frozen_enable": 0.042151786386966705,
+      "actual_original_frozen_scale": 0.04122815281152725,
+      "actual_original_soil_upper_bound_m": -0.02538079505215894,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 77837,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00038391063896318217,
+      "actual_whole_triangle_floor_bound_m": 0.0003739104712763817,
+      "root_clear_nearby_deflection_m": 4.414667003233963e-08,
+      "stable_id": 1934
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49648534796143384,
+      "actual_first_year_source_release_frame": 164.1899909854518,
+      "actual_native_row": 792,
+      "actual_new_f32_ground_m": [
+        1.514032244682312,
+        0.690917432308197,
+        -0.013017778284847736
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.6505342125892639,
+        0.7570369243621826,
+        3.4991471767425537
+      ],
+      "actual_original_frozen_enable": 0.04510768502950668,
+      "actual_original_frozen_scale": 0.04708321392536163,
+      "actual_original_soil_upper_bound_m": -0.01248818648885594,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 83453,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00038872639727795255,
+      "actual_whole_triangle_floor_bound_m": 0.0003787263038612126,
+      "root_clear_nearby_deflection_m": 5.222494198584025e-08,
+      "stable_id": 2617
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.46556888768298277,
+      "actual_first_year_source_release_frame": 156.6030655841426,
+      "actual_native_row": 2872,
+      "actual_new_f32_ground_m": [
+        1.9253052473068237,
+        0.808435320854187,
+        -0.011261827312409878
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.6270034313201904,
+        0.27649733424186707,
+        1.682047963142395
+      ],
+      "actual_original_frozen_enable": 0.9179960489273071,
+      "actual_original_frozen_scale": 0.8565928339958191,
+      "actual_original_soil_upper_bound_m": -0.01508252118126783,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 133398,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010545543946404723,
+      "actual_whole_triangle_floor_bound_m": 0.001044554162917724,
+      "root_clear_nearby_deflection_m": 1.775969924818129e-08,
+      "stable_id": 9588
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4866776968488796,
+      "actual_first_year_source_release_frame": 161.78249035550598,
+      "actual_native_row": 2874,
+      "actual_new_f32_ground_m": [
+        2.1926512718200684,
+        0.6205260157585144,
+        -0.0197908878326416
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.0435569286346436,
+        0.30260705947875977,
+        1.9890713691711426
+      ],
+      "actual_original_frozen_enable": 0.10272370278835297,
+      "actual_original_frozen_scale": 0.09114760905504227,
+      "actual_original_soil_upper_bound_m": -0.019618610684927845,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 133411,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004249690544661164,
+      "actual_whole_triangle_floor_bound_m": 0.0004149696061548429,
+      "root_clear_nearby_deflection_m": 1.178835549152715e-08,
+      "stable_id": 9596
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49106768435062154,
+      "actual_first_year_source_release_frame": 162.85953512935342,
+      "actual_native_row": 2875,
+      "actual_new_f32_ground_m": [
+        2.7676613330841064,
+        0.46954673528671265,
+        -0.023031162098050117
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.9170594215393066,
+        -0.07688497006893158,
+        1.7475312948226929
+      ],
+      "actual_original_frozen_enable": 0.44092413783073425,
+      "actual_original_frozen_scale": 0.4513237774372101,
+      "actual_original_soil_upper_bound_m": -0.024723296239845358,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 133432,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0007212178443946754,
+      "actual_whole_triangle_floor_bound_m": 0.0007112172616875883,
+      "root_clear_nearby_deflection_m": 3.336100858719019e-08,
+      "stable_id": 9603
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4953514122577818,
+      "actual_first_year_source_release_frame": 163.91137045141562,
+      "actual_native_row": 2876,
+      "actual_new_f32_ground_m": [
+        2.8349530696868896,
+        -0.17869450151920319,
+        -0.02276528812944889
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.9634758234024048,
+        -0.2840007245540619,
+        1.7321645021438599
+      ],
+      "actual_original_frozen_enable": 0.24970395863056183,
+      "actual_original_frozen_scale": 0.3034989833831787,
+      "actual_original_soil_upper_bound_m": -0.023017789848219714,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 133441,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005996311612302754,
+      "actual_whole_triangle_floor_bound_m": 0.0005896302370245599,
+      "root_clear_nearby_deflection_m": 7.035272662084458e-08,
+      "stable_id": 9604
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.49062568608799245,
+      "actual_first_year_source_release_frame": 162.75106107772473,
+      "actual_native_row": 2878,
+      "actual_new_f32_ground_m": [
+        3.1465046405792236,
+        0.830242395401001,
+        -0.02719222940504551
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.2556926012039185,
+        0.2730894088745117,
+        2.1314759254455566
+      ],
+      "actual_original_frozen_enable": 0.19637957215309143,
+      "actual_original_frozen_scale": 0.1784498393535614,
+      "actual_original_soil_upper_bound_m": -0.027838077491367387,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 133472,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004967762219760495,
+      "actual_whole_triangle_floor_bound_m": 0.00048677635884724724,
+      "root_clear_nearby_deflection_m": 8.702502919730865e-08,
+      "stable_id": 9614
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.5006912127668497,
+      "actual_first_year_source_release_frame": 165.22429772524444,
+      "actual_native_row": 2891,
+      "actual_new_f32_ground_m": [
+        2.498690128326416,
+        -0.1079489141702652,
+        -0.020830968394875526
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.4409000873565674,
+        0.4250524342060089,
+        2.145671844482422
+      ],
+      "actual_original_frozen_enable": 0.02313399314880371,
+      "actual_original_frozen_scale": 0.026903290301561356,
+      "actual_original_soil_upper_bound_m": -0.021024624152863915,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 133578,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0003721283009859022,
+      "actual_whole_triangle_floor_bound_m": 0.00036212816220949337,
+      "root_clear_nearby_deflection_m": 1.6112829984980315e-08,
+      "stable_id": 9649
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4594200292514268,
+      "actual_first_year_source_release_frame": 155.08983145824064,
+      "actual_native_row": 2896,
+      "actual_new_f32_ground_m": [
+        -0.44534507393836975,
+        -0.44995397329330444,
+        0.002613555174320936
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.710429847240448,
+        0.02548016980290413,
+        2.074634552001953
+      ],
+      "actual_original_frozen_enable": 0.8467855453491211,
+      "actual_original_frozen_scale": 0.7337534427642822,
+      "actual_original_soil_upper_bound_m": -0.0015157351166611923,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 133642,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0009535179103692237,
+      "actual_whole_triangle_floor_bound_m": 0.0009435178233318146,
+      "root_clear_nearby_deflection_m": 0.5299999929424686,
+      "stable_id": 9665
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.48191647731961484,
+      "actual_first_year_source_release_frame": 160.6148992838294,
+      "actual_native_row": 2897,
+      "actual_new_f32_ground_m": [
+        0.5594004392623901,
+        0.7282747626304626,
+        -0.002860552631318569
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.28706881403923035,
+        1.0804799795150757,
+        2.60925030708313
+      ],
+      "actual_original_frozen_enable": 0.3545452356338501,
+      "actual_original_frozen_scale": 0.2938529849052429,
+      "actual_original_soil_upper_bound_m": -0.003827090120783563,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 133685,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005916964156127509,
+      "actual_whole_triangle_floor_bound_m": 0.0005816963294392895,
+      "root_clear_nearby_deflection_m": 4.144371103949975e-08,
+      "stable_id": 9674
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4814682031410972,
+      "actual_first_year_source_release_frame": 160.50497960991527,
+      "actual_native_row": 2902,
+      "actual_new_f32_ground_m": [
+        0.09238621592521667,
+        0.8116968870162964,
+        -0.00227882107719779
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.765622615814209,
+        1.2137207984924316,
+        2.59544038772583
+      ],
+      "actual_original_frozen_enable": 0.07159674912691116,
+      "actual_original_frozen_scale": 0.06966270506381989,
+      "actual_original_soil_upper_bound_m": -0.0025049986591337827,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 133743,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.00040729800512192367,
+      "actual_whole_triangle_floor_bound_m": 0.00039729810816169345,
+      "root_clear_nearby_deflection_m": 2.9109659341279168e-08,
+      "stable_id": 9691
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4540862110781557,
+      "actual_first_year_source_release_frame": 153.773875215736,
+      "actual_native_row": 2914,
+      "actual_new_f32_ground_m": [
+        1.930264949798584,
+        -0.9359966516494751,
+        -0.011601343750953674
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.5326381921768188,
+        -0.3820844888687134,
+        2.1587212085723877
+      ],
+      "actual_original_frozen_enable": 0.29962611198425293,
+      "actual_original_frozen_scale": 0.2308262139558792,
+      "actual_original_soil_upper_bound_m": -0.012764531209882843,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 133880,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0005398562730749984,
+      "actual_whole_triangle_floor_bound_m": 0.0005298563278827823,
+      "root_clear_nearby_deflection_m": 3.570948518949929e-08,
+      "stable_id": 9733
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4797067088855298,
+      "actual_first_year_source_release_frame": 160.07304529335903,
+      "actual_native_row": 2918,
+      "actual_new_f32_ground_m": [
+        1.5731228590011597,
+        -1.4086127281188965,
+        -0.006221872754395008
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.5973171591758728,
+        -0.8730804324150085,
+        2.43674373626709
+      ],
+      "actual_original_frozen_enable": 0.8679152131080627,
+      "actual_original_frozen_scale": 1.0415600538253784,
+      "actual_original_soil_upper_bound_m": -0.011440298619621734,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 133933,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0012066909950169888,
+      "actual_whole_triangle_floor_bound_m": 0.001196691117095034,
+      "root_clear_nearby_deflection_m": 5.13652085673904e-08,
+      "stable_id": 9752
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4713332404873216,
+      "actual_first_year_source_release_frame": 158.01896347888578,
+      "actual_native_row": 2919,
+      "actual_new_f32_ground_m": [
+        2.8205559253692627,
+        -0.5783273577690125,
+        -0.021049026399850845
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.667268693447113,
+        -0.7796775102615356,
+        2.415971279144287
+      ],
+      "actual_original_frozen_enable": 0.3918822705745697,
+      "actual_original_frozen_scale": 0.3313963711261749,
+      "actual_original_soil_upper_bound_m": -0.022100390268379462,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 133936,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0006225752275903218,
+      "actual_whole_triangle_floor_bound_m": 0.0006125760519891453,
+      "root_clear_nearby_deflection_m": 1.454162677395141e-08,
+      "stable_id": 9754
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4871570747236878,
+      "actual_first_year_source_release_frame": 161.90007061807017,
+      "actual_native_row": 2936,
+      "actual_new_f32_ground_m": [
+        1.8432650566101074,
+        1.3706382513046265,
+        -0.020001066848635674
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.3970280885696411,
+        0.995832085609436,
+        2.8184571266174316
+      ],
+      "actual_original_frozen_enable": 0.12534195184707642,
+      "actual_original_frozen_scale": 0.13989701867103577,
+      "actual_original_soil_upper_bound_m": -0.020326385434325057,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 134116,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004650659869609719,
+      "actual_whole_triangle_floor_bound_m": 0.0004550663687258186,
+      "root_clear_nearby_deflection_m": 4.0711730425957015e-08,
+      "stable_id": 9809
+    },
+    {
+      "actual_conservative_root_top_m": -0.0007975323242135346,
+      "actual_first_year_source_release_age": 0.5032171161454346,
+      "actual_first_year_source_release_frame": 165.84624551532835,
+      "actual_native_row": 3018,
+      "actual_new_f32_ground_m": [
+        0.39523419737815857,
+        -0.1917133927345276,
+        0.00011121534771518782
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.9149468541145325,
+        0.37977325916290283,
+        3.8927907943725586
+      ],
+      "actual_original_frozen_enable": 0.15439607203006744,
+      "actual_original_frozen_scale": 0.15801481902599335,
+      "actual_original_soil_upper_bound_m": -0.00043718238267349244,
+      "actual_root_sweep_intervals": 8,
+      "actual_same_source_original_host": 134926,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0004799683970872362,
+      "actual_whole_triangle_floor_bound_m": 0.0004699683982039918,
+      "root_clear_nearby_deflection_m": 0.12499999684753647,
+      "stable_id": 10051
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4845881103005479,
+      "actual_first_year_source_release_frame": 161.2700234417089,
+      "actual_native_row": 3807,
+      "actual_new_f32_ground_m": [
+        0.3531075417995453,
+        0.2717016637325287,
+        -0.0008011605241335928
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.7841818332672119,
+        0.24328084290027618,
+        2.2366044521331787
+      ],
+      "actual_original_frozen_enable": 0.020154660567641258,
+      "actual_original_frozen_scale": 0.018238510936498642,
+      "actual_original_soil_upper_bound_m": -0.0007057284874006086,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 143629,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.000365001322098253,
+      "actual_whole_triangle_floor_bound_m": 0.00035500131485549327,
+      "root_clear_nearby_deflection_m": 0.25000001506493036,
+      "stable_id": 12800
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.45079417181360176,
+      "actual_first_year_source_release_frame": 152.95977366419848,
+      "actual_native_row": 13089,
+      "actual_new_f32_ground_m": [
+        2.795153856277466,
+        -0.16005751490592957,
+        -0.013537450693547726
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.0089290142059326,
+        0.1509321630001068,
+        1.5986309051513672
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8126421570777893,
+      "actual_original_soil_upper_bound_m": -0.02217733461796375,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 5235,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010184048576127695,
+      "actual_whole_triangle_floor_bound_m": 0.0010084043947236549,
+      "root_clear_nearby_deflection_m": 1.0732348529821153e-08,
+      "stable_id": 50100
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.46176022040917436,
+      "actual_first_year_source_release_frame": 155.6661753185264,
+      "actual_native_row": 13090,
+      "actual_new_f32_ground_m": [
+        0.19056789577007294,
+        0.8495176434516907,
+        0.0023464553523808718
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.6848862171173096,
+        0.7067000865936279,
+        2.3654658794403076
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8411984443664551,
+      "actual_original_soil_upper_bound_m": -0.001671017475545569,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 5803,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010418922392454568,
+      "actual_whole_triangle_floor_bound_m": 0.0010318921596082279,
+      "root_clear_nearby_deflection_m": 2.814979850965762e-08,
+      "stable_id": 50105
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.46436942266107706,
+      "actual_first_year_source_release_frame": 156.30814584501275,
+      "actual_native_row": 13091,
+      "actual_new_f32_ground_m": [
+        1.72201406955719,
+        -0.6317416429519653,
+        -0.004898890852928162
+      ],
+      "actual_original_f32_release_origin_m": [
+        0.48958665132522583,
+        -1.0835144519805908,
+        2.3057661056518555
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8680402636528015,
+      "actual_original_soil_upper_bound_m": -0.009119136473379115,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 6391,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010639695312962116,
+      "actual_whole_triangle_floor_bound_m": 0.0010539697614371651,
+      "root_clear_nearby_deflection_m": 2.6854844707629285e-08,
+      "stable_id": 50110
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.47737649339392263,
+      "actual_first_year_source_release_frame": 159.5016087029809,
+      "actual_native_row": 13092,
+      "actual_new_f32_ground_m": [
+        2.543344020843506,
+        1.073880672454834,
+        -0.020421411842107773
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.0388342142105103,
+        1.604034423828125,
+        3.009801149368286
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.84517502784729,
+      "actual_original_soil_upper_bound_m": -0.024215896170453173,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 6979,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010451632305941636,
+      "actual_whole_triangle_floor_bound_m": 0.001035162929960745,
+      "root_clear_nearby_deflection_m": 7.796360768958343e-08,
+      "stable_id": 50115
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4665572852347851,
+      "actual_first_year_source_release_frame": 156.8460039264328,
+      "actual_native_row": 13093,
+      "actual_new_f32_ground_m": [
+        0.8550119400024414,
+        0.4064810276031494,
+        0.0014472822658717632
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.9402531981468201,
+        -0.15256614983081818,
+        2.9353723526000977
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8550326228141785,
+      "actual_original_soil_upper_bound_m": -0.0025343142879880507,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 7545,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010532708451146747,
+      "actual_whole_triangle_floor_bound_m": 0.0010432708772778853,
+      "root_clear_nearby_deflection_m": 9.753915371523062e-09,
+      "stable_id": 50120
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.45026315197550987,
+      "actual_first_year_source_release_frame": 152.82830414177116,
+      "actual_native_row": 13094,
+      "actual_new_f32_ground_m": [
+        3.5907974243164062,
+        -1.4595504999160767,
+        -0.015759777277708054
+      ],
+      "actual_original_f32_release_origin_m": [
+        1.186924934387207,
+        -1.2134535312652588,
+        3.840906858444214
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.9280214905738831,
+      "actual_original_soil_upper_bound_m": -0.02548477195286261,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 8133,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0011133055053595443,
+      "actual_whole_triangle_floor_bound_m": 0.0011033047797177021,
+      "root_clear_nearby_deflection_m": 3.2235901757402194e-08,
+      "stable_id": 50125
+    },
+    {
+      "actual_conservative_root_top_m": -1.0,
+      "actual_first_year_source_release_age": 0.4510974967750258,
+      "actual_first_year_source_release_frame": 153.03485109124153,
+      "actual_native_row": 13095,
+      "actual_new_f32_ground_m": [
+        1.2181907892227173,
+        0.45382651686668396,
+        0.0019386245403438807
+      ],
+      "actual_original_f32_release_origin_m": [
+        -0.9895703792572021,
+        0.7995068430900574,
+        3.434178590774536
+      ],
+      "actual_original_frozen_enable": 1.0,
+      "actual_original_frozen_scale": 0.8897542357444763,
+      "actual_original_soil_upper_bound_m": -0.006341451867591598,
+      "actual_root_sweep_intervals": 10,
+      "actual_same_source_original_host": 8703,
+      "actual_true_donor_triangle_min_vertex_gap_m": 0.0010818297013008068,
+      "actual_whole_triangle_floor_bound_m": 0.001071829669696383,
+      "root_clear_nearby_deflection_m": 3.216417011995688e-08,
+      "stable_id": 50130
+    }
+  ],
+  "actual_partially_aged_or_future_ineligible_rows": 12940,
+  "actual_physical_first_year_released_rows": 156,
+  "actual_same_original_row_host_sha256": "3153e174564633f333a17b2b774bb4ba76f67d4367ee4d90e85e3e34bd8523c9",
+  "actual_same_stable_id_order_sha256": "7c5c66905020301a0f37c8d467f27eeff79b4c967ea20b363cceb07ae05130af",
+  "actual_source_f32_birth_sha256": "0e8cdaa9c9263922beab27f93f94b788b90ab9e0e231f21a1fa59d976f80bb23",
+  "actual_source_f32_phase_sha256": "7ce43d67a73962cb3acdfd8245b3aba90acc5a573b56f65769bebeff02667a95",
+  "actual_source_f32_scale_sha256": "bbf7051c7d6f7ead3d7b5569eed8352ff500d2e122637008d35c50680e2e643e",
+  "actual_true_native_stored_clock_f32_release_enable_sha256": "0125ba9a8b0a2e6d09ba8b0d3d3ed5119641382832d7a5b770ffadb371876331",
+  "actual_true_native_stored_clock_f32_release_origin_sha256": "621b6bca9ee9b2d604228a119c3069b95b3754b733053eb0ce966ec703dd9d3e",
+  "actual_true_source_f32_frozen_release_scale_sha256": "eea67a6394ed35377f209d8be150894d40779f7ce62c511658f6f037ac9bc7a8",
+  "actual_true_source_physical_f32_all_ground_sha256": "e918cb6fd58414cc3007e5e7bbc1fe57ef95d4100a8a3b23029e5eebbad82ae9",
+  "source_row_count": 13096,
+  "species": "sweetgum",
+  "variant": 2
+}

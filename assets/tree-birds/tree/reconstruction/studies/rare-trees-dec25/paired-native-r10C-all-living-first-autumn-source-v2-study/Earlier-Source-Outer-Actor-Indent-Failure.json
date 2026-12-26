@@ -1,0 +1,6 @@
+{
+  "actual_failure": "Source worker outer variant loop omitted the final physical per-actor generation for variants 0\u20132 due to one indentation level. Last actor partial 49 row output was computed but the total >100 full-cohort guard stopped. This separate source-only V2 fixes only indentation; exact all four member and total gates unchanged. No native action/overwrite.",
+  "original_partial_original_actor3_result_sha256": "0dcadcf6e0834814012c5e30987d5e9e66610866a69d31df1689ff4c24964a8c",
+  "original_source_sha256": "dad5a5607000765f82d1e63ba21f8da135d64016805451c6cf014bbab87aaf3d",
+  "schema": "anuxeve.rare-tree.source-only-replay-failure-retained.v1"
+}

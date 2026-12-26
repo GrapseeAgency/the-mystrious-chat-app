@@ -1,0 +1,285 @@
+{
+  "actual_current_new_topology_sha256": {
+    "indices": "1bed50c02297737bfd4c43d9c69afdeab786312a945fb9d76eac6b13737dc886",
+    "offset": "5efb86335f90d87f39b7acb60aef3310d85776762c865b75b0d220fde1876977",
+    "roles": "4ff04bc5ebdb095ea653970377cc6475f60bde4de20eec25c5c1068f6350dee8"
+  },
+  "actual_dependent_root_chart_source_sha256": "2f4387f2b41b20588f82886deac339ad8310ed858a434216ae0ef33d4fdd43ef",
+  "actual_live_native_bark_driver_bindings": {
+    "0": {
+      "actual_age_driver_expression": "v",
+      "actual_age_driver_path": "[\"Growth age\"]",
+      "actual_age_driver_socket": "nodes[\"Value\"].outputs[0].default_value",
+      "actual_scene_driver_id_is_original_scene": true,
+      "value_node": "Value"
+    },
+    "1": {
+      "actual_age_driver_expression": "v",
+      "actual_age_driver_path": "[\"Growth age\"]",
+      "actual_age_driver_socket": "nodes[\"Value\"].outputs[0].default_value",
+      "actual_scene_driver_id_is_original_scene": true,
+      "value_node": "Value"
+    }
+  },
+  "actual_native_bark_age_sample_f506": {
+    "actual_native_material_driver_roles": {
+      "0": {
+        "absolute_age_error": 0.0,
+        "evaluated_original_growth_age": 1.0
+      },
+      "1": {
+        "absolute_age_error": 0.0,
+        "evaluated_original_growth_age": 1.0
+      }
+    },
+    "actual_original_scene_age": 1.0,
+    "frame": 506
+  },
+  "actual_native_bark_fields": {
+    "birth": {
+      "bytes": 1162172,
+      "sha256": "f53a2b79579d1ac5971f2df0347b7257a7b1ddf2503310dc160360a3cfa9f353"
+    },
+    "flow": {
+      "bytes": 3486516,
+      "sha256": "ed490cd79ebf24c4a6d04ac84ffe76338c307e8cdb06b51bd9ac0e432a8b415b"
+    },
+    "rest": {
+      "bytes": 3486516,
+      "sha256": "d3b0f2de5dbb1a230d2e5ba860db27df1069e1d3cd16f3e8b9e60a8d71e46838"
+    }
+  },
+  "actual_native_curvilinear_chart": {
+    "axial": {
+      "bytes": 1162172,
+      "sha256": "9f623da5618558d9ee06f551f896e5d66ae221f07f554a273c5005c7f3b6b9c0"
+    },
+    "radial": {
+      "bytes": 3486516,
+      "sha256": "ff32a59732a65b1a8adfc59dc5bb33ce9af024d67fd8ccc3bc958e3f7c5f9909"
+    }
+  },
+  "actual_native_grass": {
+    "actual_clock_drivers_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+    "actual_node_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+    "face_sizes_sha256": "f1a9fab3a00d4957a68337b6cd2674520d46ed8a1d53214c7319dfd67362f1d5",
+    "faces": 111166,
+    "faces_flat_sha256": "4372a9a621ae1f2513e07a3c39895c331ea6dbf353f530edd20888b1e0139bf0",
+    "fade_sha256": "417402abf0456ad4ab15e906aa27be467177237ec83b593db23748b8b42da3c7",
+    "near_sha256": "f71b4b5250ab3a258e1232a77ec2a63f7b23f1c5d1c7f8ee2723228ac7f02dd3",
+    "origin_sha256": "c662d32d1ddaa76850d16fba242371e40f2167f9a652386eb9a27d1f36498497",
+    "roles_sha256": "9413206ae8e946a4fbfa6fb18cec27020955ce520745d62c8be50d42d3eb42cf",
+    "smooth_sha256": "644f6a692e6510eeb8220285c816b8a920e1760faa3aa0647bb41418383fbe4e",
+    "vertices": 192271,
+    "vertices_sha256": "2e7f3d4822df571a405ded227c52d374a00051360a16fb3ed82aaf986819a8c8"
+  },
+  "actual_native_material_graphs": {
+    "0": {
+      "actual_native_chart_image_references": 3,
+      "graph": "3f593a1076c26332d091c985a58f286ca30a170478f0609d7cfb5c7e5a52c63e"
+    },
+    "1": {
+      "actual_native_chart_image_references": 3,
+      "graph": "4bdf075237871b7575023d6c47a7b48cd97c101b9c978578792eff9f32ecd0eb"
+    },
+    "2": {
+      "graph": "9a62f70f407afb530694a36b35bd7246baf3d2822eff54e4b7a0fd5a1011f62d"
+    }
+  },
+  "actual_new_native_keys": [
+    {
+      "actual_original_unchanged_prior_key_sha256": "0d804ad248cb288e105f6412045b3ca44210549d3717bbf2ba70e168322be715",
+      "age": 0.0,
+      "index": 0,
+      "sha256": "0d804ad248cb288e105f6412045b3ca44210549d3717bbf2ba70e168322be715"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "a1981a5c3d5681a8a73eb77c336f376ec94c9746e89fdc9d4086e851f1177b2e",
+      "age": 0.038,
+      "index": 1,
+      "sha256": "a1981a5c3d5681a8a73eb77c336f376ec94c9746e89fdc9d4086e851f1177b2e"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "da2cb001ddd5773d36bd8a935143d03c16949a3f0ccbb9e15bface0acd6a7ca6",
+      "age": 0.083,
+      "index": 2,
+      "sha256": "da2cb001ddd5773d36bd8a935143d03c16949a3f0ccbb9e15bface0acd6a7ca6"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "4b49adeb40b7d983a586c1e9bc2c722ccaca07a340a0a42cc98c36a72db22746",
+      "age": 0.13,
+      "index": 3,
+      "sha256": "4b49adeb40b7d983a586c1e9bc2c722ccaca07a340a0a42cc98c36a72db22746"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "8655daa1c07d0b62e2128538739930e43912d771a76f36661cf5eb10595a4dc9",
+      "age": 0.18,
+      "index": 4,
+      "sha256": "8655daa1c07d0b62e2128538739930e43912d771a76f36661cf5eb10595a4dc9"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "1e5a709240fa25118898deed342811788f1307b90df171717ab25092513347f1",
+      "age": 0.236,
+      "index": 5,
+      "sha256": "1e5a709240fa25118898deed342811788f1307b90df171717ab25092513347f1"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "f1f1cc61ba9be95343b3d3276a616e4fce85863da705e060a82e90e007c823c1",
+      "age": 0.29,
+      "index": 6,
+      "sha256": "f1f1cc61ba9be95343b3d3276a616e4fce85863da705e060a82e90e007c823c1"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "d4a1c7a08062d16a32d1075cf0084d39ee084e3566138f845d8b0bb49c260f8c",
+      "age": 0.345,
+      "index": 7,
+      "sha256": "d4a1c7a08062d16a32d1075cf0084d39ee084e3566138f845d8b0bb49c260f8c"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "e98b5a73e5583032d27116be05511c853555cff7142f93008c69f653ab029bc6",
+      "age": 0.404,
+      "index": 8,
+      "sha256": "e98b5a73e5583032d27116be05511c853555cff7142f93008c69f653ab029bc6"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "a9301221d66c3b4aeb3c572bcf01739291fb5491f25515697d74329f0ec0aadf",
+      "age": 0.46,
+      "index": 9,
+      "sha256": "9bb002c09c67c28bf9ec4ed0e439e915715212fd9084eb2de5a64899b8ce80be"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "36b8c6a497b2952e21f9ff4d448756483299d9ea9d01ff6d89e0ffd9d5262592",
+      "age": 0.516,
+      "index": 10,
+      "sha256": "bef484c7434005adebeff11b59f6d083082f03a3ff23c31fa5bda9d44f43fe4e"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "0a34805d1fbf001fef6b3a00d335d52d7f7ba76f0f8277ae5534c3bb58ecd960",
+      "age": 0.576,
+      "index": 11,
+      "sha256": "6a7d726eb38074b3bc163b4a6ac89ecd7730e1e05d6fb3cda0204db8182e6ee9"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "a1a348bb6f62d938312a8698c21b82cfd2266c8a47d0821eb6dd04b3090a6479",
+      "age": 0.635,
+      "index": 12,
+      "sha256": "fae022defe597418f685d4cf6dd951d67e06922d1ac7f23a90595e8679a53d94"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "838c88d83a916d56e83401352c26e90f5de57084a7578f20990ab1ec169d9391",
+      "age": 0.691,
+      "index": 13,
+      "sha256": "d38d58cff7c04902aef3d3b3132dc9be0010cf8f64f64d4df13bccec0c8f7f61"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "7287113676a1d556f8070d8cf363e9f9ac98fec00336dca2195b8303b06ed34f",
+      "age": 0.748,
+      "index": 14,
+      "sha256": "985387e4579ed04e70540e75b4fdd2ac71d5791034bf3e2681e2e68958a602ca"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "b470cd34e42f2210ded75533e3560a2773c87dc35458bb4a7e42723586575c39",
+      "age": 0.807,
+      "index": 15,
+      "sha256": "606ad7483c0c861d143883b69cccf834e18f3a8a2742e50851273e701a6a5565"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "f2bb629dc9e7761ee47b3764a0a0b75a747636dbf34d67870e597b099881dc6c",
+      "age": 0.86,
+      "index": 16,
+      "sha256": "f0d04ff9bc33a5fe20e7c39e823e53dfe5aaf5d0fa782e009fb98898dfcb9f48"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "4f572f486e4b1d2c1a7c47ac9412e81b374575c6c1ae81d6c8a7733f99033fbe",
+      "age": 0.906,
+      "index": 17,
+      "sha256": "1ce81e6e34028bfe34df825d5833112d9e099c0f237b345181b69393f7eba708"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "0a06dec42e011a476234ca34befad282fc3dc3b248072623da19109b8bdbb17c",
+      "age": 0.955,
+      "index": 18,
+      "sha256": "3fc7bbe01fed385e932127b8f5b93b98cc2fcbd999a0560df02211a4321ea3b4"
+    },
+    {
+      "actual_original_unchanged_prior_key_sha256": "2dab56df50d69e2cff2876a6b698b7008e77ef8ea12ebab34422debbb46cfc23",
+      "age": 1.0,
+      "index": 19,
+      "sha256": "d3b0f2de5dbb1a230d2e5ba860db27df1069e1d3cd16f3e8b9e60a8d71e46838"
+    }
+  ],
+  "actual_new_packed_physical_atlas": {
+    "actual_image": "Living scaly furrow relief | sweetgum",
+    "actual_native_packed_pixels_sha256": "940281792bc843a4da6c5680f82aa6b30a191c9ec52e3793251b5ec68ed47be5",
+    "map_bytes": 1530353,
+    "packed_file_sha256": "ced8118ee2d146364fc33e30cf2f1c2f7b082d36f235b606bbad702de0e6063e"
+  },
+  "actual_new_weathered_atlas_source_sha256": "fa4250930d0c7b82d77cd25bdd5d489a1e66e5fea6ca3e708302a15420f55e61",
+  "actual_original_prior_R9B_packed_atlas_retained": {
+    "actual_image": "Living longitudinal bark | sweetgum",
+    "actual_native_packed_pixels_sha256": "bfeb47eb23c665bbb4ed547e762d1fa649fe1b5b4fb96c984ff157cd7832617f",
+    "map_bytes": 1309735,
+    "packed_file_sha256": "295ac788f6f8fd4c21fc3295f9089df0c465659d89f390d8a50ac61922708681"
+  },
+  "actual_true_crest_source_proof_sha256": "9af05405dc53a71722024d3dc9583d0fb921b85b7fea588b6ddcc9ac48de8c5c",
+  "actual_true_existing_root_turf_source_sha256": "462e971fce027b9d9e03a5bfe80d47b055d662214d5caae5bb5b96c29db7fcad",
+  "edition": "native-v4.1r10C-rooted-weathered-bark-convergence",
+  "new_master": {
+    "bytes": 50692842,
+    "name": "American-Sweetgum-Rooted-Weathered-Bark-v4.1r10C.blend",
+    "sha256": "56137b8af1a4587d4fd2ce17edf62886e1aa7536b9fa86bd5782dd37185b3520"
+  },
+  "original_exact_scene_state": {
+    "native_mesh_topology": [
+      "2120599f1729e7de01f60d1f79d746af6be20cc70075e7af82fdd3c9635a9194",
+      "f6189c4c4e8ec0edca864ab35afb2d0dda0f3be71d8fd1b7e617663104a394ea",
+      "1bed50c02297737bfd4c43d9c69afdeab786312a945fb9d76eac6b13737dc886",
+      "4ff04bc5ebdb095ea653970377cc6475f60bde4de20eec25c5c1068f6350dee8"
+    ],
+    "old_meadow_fixed": {
+      "driver_sha256": "3c9bf5a196bcb38e3f46eff491927d32ddbf1fa384520b53e8c304980d9f0722",
+      "hide_render": false,
+      "material_slots": [
+        "Young meadow blade 0",
+        "Young meadow blade 1",
+        "Young meadow blade 2",
+        "Young meadow blade 3",
+        "Young meadow blade 4"
+      ],
+      "modifier_ids": [
+        [
+          "Rooted fine meadow | curved true blade tufts",
+          "NODES",
+          "Rooted fine meadow | curved true blade tufts"
+        ]
+      ],
+      "native_graph_sha256": "ceecb6d347349648707e471ab4ebf16188a44cea24da4cac8c65ba605cba0b6d",
+      "parent": null,
+      "transform": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "old_note_sha256": "fc1f4e3c231a10e72caff446d33f5d4d0a71e5040908e1073e01fd6ea42d45e5",
+    "original_basis_coords_sha256": "0d804ad248cb288e105f6412045b3ca44210549d3717bbf2ba70e168322be715",
+    "protected_scene": "2ca5b7beee94d5fefd070b2202a08a757eafc1995232b5bc13cd3c008348d732"
+  },
+  "prior_native_readback_sha256": "3066ea8f63b9feb91220cb7f71cb18092f50d22433e738ee87251ab4cf5b6de2",
+  "prior_native_sha256": "ee545dce64515b096e1752fa342c0db47d13c2d47f61c34c01ac447358610c49",
+  "schema": "anuxeve.rare-tree.r10C-rooted-weathered-bark-native-author.v1",
+  "scope": "Actual same current R9B tree, source-proven rounded exposed rooted crests preserving underground body and true root sockets, real updated physical tissue chart, separately sourced heterogeneous shorter species-specific scaly bark relief. Original packed atlas and prior master retained. No actual optical acceptance.",
+  "species": "sweetgum"
+}

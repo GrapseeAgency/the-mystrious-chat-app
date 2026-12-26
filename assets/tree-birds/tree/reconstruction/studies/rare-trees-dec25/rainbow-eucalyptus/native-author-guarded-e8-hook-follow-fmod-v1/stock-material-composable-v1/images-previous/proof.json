@@ -1,0 +1,20 @@
+{
+  "actual_artistic_acceptance": false,
+  "actual_scope": {
+    "actual_all_five_prior_native_packed_source_image_hashes": {
+      "E5 living cork \u00b7 first local exposed phase and torn margins": "34e7a24df9dcea06f5cd0b06d3796ba956dfd66f08a467de453b73468fad69ef",
+      "E5 neighbouring exposure phase \u00b7 natural weather and overlap": "9e84c378a64885e67ce93522f3b644759ebae15e165df3489739b6dcabae64ae",
+      "E6 actual phase one \u00b7 irregular feathered exposure": "1bdca16ed96f4ad26803cf75f308909eceedb41dba5cc7206169ea1774efd1ab",
+      "E6 actual phase two \u00b7 powdery margin and oxidation": "7a835f77563e0679490bf6b07b02d706cf60a42fdbc5cdc1d80bc47cae79fc54",
+      "E7 physical free-lip cortex mask": "5a32bbb837a5b890497e5924494455527f188674836ad95c0ef497cb75e757b9"
+    },
+    "actual_original_phase_bytes_and_48_physical_margin_mask_exact": true
+  },
+  "complete": true,
+  "mode": "images-previous",
+  "native_sha256": "99016f3cc54c7b8895e6fc1c5913015174a3d515136b4320c4a91febd3d2b378",
+  "previous_receipt_sha256": "77200d8024050bc51a55a7e9bc52d5b620e756dd6cbf5dfa8855cf870730819a",
+  "source_author_sha256": "83e8426b0cdde6d7fe72540af894eafc5ac51e6780e2dd46befdfa21bc318aed",
+  "source_exact_geometry_stock_sha256": "77200d8024050bc51a55a7e9bc52d5b620e756dd6cbf5dfa8855cf870730819a",
+  "source_previous_material_timeout_log_sha256": "518bcd850372a46979a3feb83073f1c8d825e7f846bf694c215aee33fc11de97"
+}

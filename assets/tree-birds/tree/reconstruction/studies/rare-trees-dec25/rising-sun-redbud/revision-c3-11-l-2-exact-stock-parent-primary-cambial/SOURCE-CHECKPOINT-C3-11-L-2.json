@@ -1,0 +1,86 @@
+{
+  "actualCompactPerDateFixtureSHA256": "f517180f1cdf9fb120da5a96d453d12fcb846303b9b207d7acd91ca4beb6a6ba",
+  "actualExactCurrentParentCompactSHA256": "41fad2313633724060819addee34bb98465ec9e756d54f676cb55f95bfb36c50",
+  "actualExactCurrentParentStockSHA256": "a6f3244bf70019987bb6789673b5ad154cba1e7a0d3707f1cfeb1aee2440b8bc",
+  "actualExactJuvenileSourceFixtureSHA256": "4d8e96b29825ba2075d38d7c7750c22b7b5840f036328a5216626b275893ba80",
+  "actualHistoricalC311SourceManifestSHA256": "ed225ae4e17d22a88a305592af67171487f0d6b0c24a8ddf777d1a3c7d973ec3",
+  "edition": "revision-c3-11-l-2-exact-stock-parent-primary-cambial",
+  "executionClosureSHA256": "fd0a5990646f810485d86f5c874a5912d3dfa158ace9755724bacfc3598d040e",
+  "files": {
+    "EXECUTION-PINS.json": {
+      "bytes": 1304,
+      "sha256": "fd0a5990646f810485d86f5c874a5912d3dfa158ace9755724bacfc3598d040e"
+    },
+    "README.md": {
+      "bytes": 965,
+      "sha256": "31bed1e7eef443c0796d66227c3e5645ed0ae22e6ae2bfe88208f23e93c0b26f"
+    },
+    "proof/compact_exact_per_date_primary_source_fixtures.py": {
+      "bytes": 3821,
+      "sha256": "f2dc816bdb4bc8328bae86b221c0e70ddc1c4c86a9dfa8ef46548b14273a799a"
+    },
+    "proof/derive_exact_actual_l2_root_parent_primary_wood_fascicle_fixtures.py": {
+      "bytes": 8900,
+      "sha256": "7161516de62222d857f4bcdf6e5f1255ce3cd9dacf4b29e21f0d2bf9e03237e3"
+    },
+    "proof/derive_exact_local_juvenile_material_leaf_fields.py": {
+      "bytes": 8817,
+      "sha256": "cae6b35405b935e498a4d3fbb256f506d91f69b0fc1aeb2ed51ce1714267d404"
+    },
+    "proof/verify_written_exact_per_date_primary_source_float32_v2.py": {
+      "bytes": 4060,
+      "sha256": "283ae27664a2da8b2bffbf4b1c50f54262989d1a355f760b530447c7a2de8ade"
+    },
+    "src/ACTUAL-C311-LOCAL-COMPACT-PER-DATE-FIXTURES.json": {
+      "bytes": 46100,
+      "sha256": "f517180f1cdf9fb120da5a96d453d12fcb846303b9b207d7acd91ca4beb6a6ba"
+    },
+    "src/ACTUAL-C311-LOCAL-JUVENILE-TRANSFER-RELATIVE-KEY-FIXTURES.json": {
+      "bytes": 19206,
+      "sha256": "4d8e96b29825ba2075d38d7c7750c22b7b5840f036328a5216626b275893ba80"
+    },
+    "src/PRIMARY-EXACT-JUVENILE-LEAF-MATERIAL-TRANSFER-ROWS.csv": {
+      "bytes": 5755,
+      "sha256": "538e49f6630802b6a1cc49c0c990fbe9e7b843c36d338563b3bc4c789bd86e9b"
+    },
+    "src/PRIMARY-EXACT-LOCAL-BARK-COORDINATES.csv": {
+      "bytes": 1869405,
+      "sha256": "2f6f20431b78268a847f910d8111c2c8f58db40588aa2b1878f192ba45607cb0"
+    },
+    "src/PRIMARY-EXACT-PER-DATE-WOOD-ROWS.csv": {
+      "bytes": 3414323,
+      "sha256": "7d00b8884a819135b76ef890ded9e2091d1e2be84dde30e2a3e6b13b045ae43b"
+    },
+    "src/PRIMARY-EXACT-flower-cluster-0.csv": {
+      "bytes": 774,
+      "sha256": "b5829445dbe9f432f8f9444b2a5dfdcda0e4abea00d3b71ac2845496589ecfec"
+    },
+    "src/PRIMARY-EXACT-flower-cluster-1.csv": {
+      "bytes": 532,
+      "sha256": "468933039810a1485a4dd9173a6bffbc5af83f984443f8a3f9a7120faa50acfd"
+    },
+    "src/PRIMARY-EXACT-flower-cluster-2.csv": {
+      "bytes": 701,
+      "sha256": "329368146c5ebe1e5db2231ac281c5da559f9db2b741ff51be93869f47ca028a"
+    },
+    "src/bounded_local_primary_cambial_entry.py": {
+      "bytes": 9681,
+      "sha256": "1fc5942f54065a04a5cfb83df9a9712069dfcf9d0439a31d4975f59d1b69dc01"
+    },
+    "src/offline_blender_child.py": {
+      "bytes": 4900,
+      "sha256": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7"
+    },
+    "src/parent_scene_source_inventory.py": {
+      "bytes": 8680,
+      "sha256": "f6eacf7376d53a4f5ad75788098d00aa57c1f36f6c1ce244ae698fc11debc804"
+    },
+    "src/patch_exact_primary_cambial_current_native.py": {
+      "bytes": 18077,
+      "sha256": "40ab3ff5fff7e57ac9a4cbe4def7d99fc037bdd8d21f8d2cc025ecbd56aa321c"
+    }
+  },
+  "kind": "Actual accepted native root stock exact historical primary material source local author closure; native pending",
+  "nativeGuardSHA256": "1fc5942f54065a04a5cfb83df9a9712069dfcf9d0439a31d4975f59d1b69dc01",
+  "nativeStarted": false
+}

@@ -1,0 +1,24 @@
+{
+  "actualCorrectExistingImmutablePolicyKey": "actualOriginalSourceLocalVertexIndicesByRoot",
+  "actualCorrectPolicyRootRoster": {
+    "root/01": 236,
+    "root/03": 236,
+    "root/04": 236
+  },
+  "actualCorrectPolicyVertexUnionMatchesOriginal708Exact": true,
+  "actualCorrectedPatchSourceSHA256": "51969caac2a467811c2a1e476f3acf969abcb3f2486e5f8a0d160a37ce3f1d7e",
+  "actualException": "KeyError: actualSourceLocalOriginalVertexIndicesByRoot",
+  "actualFailedExit": 19,
+  "actualGuardWallSeconds": 54.157,
+  "actualInheritedPhysicalPolicySHA256": "65e23145a80e0b91d4b8e0e8d22742eeb458547c1505f6c27d4942ff8ed2dbbf",
+  "actualInheritedSparseGeometrySHA256": "5e72b48cf2941c0cd64cb18f37b205393d3cbf097c6d8d9450fda6b74ba4b749",
+  "actualNativeOutputExists": false,
+  "actualOnlyReceiptLookupAndFreshEditionLineageChanged": true,
+  "actualOriginalGuardCapsUnchanged": true,
+  "actualPreviousPatchSourceSHA256": "4cb40704e18d26ff1914dd8d4e9eb85385271896dc5ee8d743d9a6b2746610ac",
+  "actualPriorFailedSourceManifestSHA256": "eb36249aa1ae410cdaa123a1eb81658fa158e664f4fb3aa600d4fe524dda1cf2",
+  "actualPrivateGuardLogBytes": 3653,
+  "actualPrivateGuardLogSHA256": "015c71687b85751dfaade4961b19c8cec3f491075db6ccf9c3109fb660513635",
+  "kind": "Actual failed native C2.11 author, precise receipt-only source-key correction; no output saved and no rerun",
+  "nativeStarted": false
+}

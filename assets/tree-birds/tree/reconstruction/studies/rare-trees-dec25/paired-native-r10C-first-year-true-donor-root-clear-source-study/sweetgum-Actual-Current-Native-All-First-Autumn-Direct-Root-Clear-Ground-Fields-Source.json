@@ -1,0 +1,104 @@
+{
+  "actual_R9B_native_master_sha256": "ee545dce64515b096e1752fa342c0db47d13c2d47f61c34c01ac447358610c49",
+  "actual_R9B_native_readback_sha256": "3066ea8f63b9feb91220cb7f71cb18092f50d22433e738ee87251ab4cf5b6de2",
+  "actual_current_and_proposed_full_root_sweep_intervals": 38,
+  "actual_current_original_native_R8L_key_source": {
+    "actual_R8L_native_master_sha256": "46d0b9c66021b3422f35726df83eb720ea9fc4a9ca2b8db4dacf960933746821",
+    "actual_R8L_native_readback_sha256": "0387e13656f9e1dcf2e03f63700df214edf96e92f0858803fa85f8940ce5a4c4",
+    "actual_exact_R8L_key_sha256": [
+      "0d804ad248cb288e105f6412045b3ca44210549d3717bbf2ba70e168322be715",
+      "a1981a5c3d5681a8a73eb77c336f376ec94c9746e89fdc9d4086e851f1177b2e",
+      "da2cb001ddd5773d36bd8a935143d03c16949a3f0ccbb9e15bface0acd6a7ca6",
+      "4b49adeb40b7d983a586c1e9bc2c722ccaca07a340a0a42cc98c36a72db22746",
+      "8655daa1c07d0b62e2128538739930e43912d771a76f36661cf5eb10595a4dc9",
+      "1e5a709240fa25118898deed342811788f1307b90df171717ab25092513347f1",
+      "f1f1cc61ba9be95343b3d3276a616e4fce85863da705e060a82e90e007c823c1",
+      "d4a1c7a08062d16a32d1075cf0084d39ee084e3566138f845d8b0bb49c260f8c",
+      "e98b5a73e5583032d27116be05511c853555cff7142f93008c69f653ab029bc6",
+      "a9301221d66c3b4aeb3c572bcf01739291fb5491f25515697d74329f0ec0aadf",
+      "36b8c6a497b2952e21f9ff4d448756483299d9ea9d01ff6d89e0ffd9d5262592",
+      "0a34805d1fbf001fef6b3a00d335d52d7f7ba76f0f8277ae5534c3bb58ecd960",
+      "a1a348bb6f62d938312a8698c21b82cfd2266c8a47d0821eb6dd04b3090a6479",
+      "838c88d83a916d56e83401352c26e90f5de57084a7578f20990ab1ec169d9391",
+      "7287113676a1d556f8070d8cf363e9f9ac98fec00336dca2195b8303b06ed34f",
+      "b470cd34e42f2210ded75533e3560a2773c87dc35458bb4a7e42723586575c39",
+      "f2bb629dc9e7761ee47b3764a0a0b75a747636dbf34d67870e597b099881dc6c",
+      "4f572f486e4b1d2c1a7c47ac9412e81b374575c6c1ae81d6c8a7733f99033fbe",
+      "0a06dec42e011a476234ca34befad282fc3dc3b248072623da19109b8bdbb17c",
+      "2dab56df50d69e2cff2876a6b698b7008e77ef8ea12ebab34422debbb46cfc23"
+    ],
+    "actual_native_frames_decoded": 143,
+    "actual_old_R6_named_key_readback_sha256": "6ab037fdd1edf648247c374b281b74039f0c71715fe6623e0cb309b303e961fa",
+    "actual_requested_original_key_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "source_scope": "Exact actual separate current R8L stock source data-addressed payloads, verified original unchanged names from actual earlier R6 stock."
+  },
+  "actual_future_or_ineligible_source_rows_no_historical_litter": 12316,
+  "actual_independent_native_clock_source_numeric_witness": {
+    "actual_independent_41_scalar_bezier_numeric_agreement": 2.220446049250313e-16,
+    "actual_original_native_evaluated_date_max_age_error": 3.621397204334187e-08,
+    "actual_original_native_evaluated_date_max_season_error": 1.7840001298452535e-07
+  },
+  "actual_native_clock_source_sha256": "977b8736b3b2ae70fae8826b1e924739440c01d66ab2c021254604e83922c2b9",
+  "actual_native_original_donor_mesh_source_sha256": "f767e76290aee731cc80a3abba531a76764d0da023b5d0e1cd3b57ecd87e5892",
+  "actual_original_actor_fields": [
+    {
+      "actual_first_year_rows": 140,
+      "actual_max_local_ground_shift_m": 0.5300000041802098,
+      "actual_max_true_donor_floor_gap_m": 0.0011563397987955724,
+      "bytes": 162798,
+      "file": "sweetgum-Actual-Current-Native-First-Autumn-Actor0-Direct-Root-Clear-Ground-Fields.json",
+      "sha256": "a64da58b49378283ef1d0a0a1415dc7bb5397df5c5427d56f61b51606ff1f295"
+    },
+    {
+      "actual_first_year_rows": 126,
+      "actual_max_local_ground_shift_m": 0.4200000050658162,
+      "actual_max_true_donor_floor_gap_m": 0.0012378515786451993,
+      "bytes": 146888,
+      "file": "sweetgum-Actual-Current-Native-First-Autumn-Actor1-Direct-Root-Clear-Ground-Fields.json",
+      "sha256": "c578603b498ec66116b99142af8cd69838b4cefc28de60db8385e5b4b8dd81e1"
+    },
+    {
+      "actual_first_year_rows": 156,
+      "actual_max_local_ground_shift_m": 0.5300000034242532,
+      "actual_max_true_donor_floor_gap_m": 0.001348585908494699,
+      "bytes": 181272,
+      "file": "sweetgum-Actual-Current-Native-First-Autumn-Actor2-Direct-Root-Clear-Ground-Fields.json",
+      "sha256": "da9ebcd9af3f59d58932387ca3bc0b18bef9899b1bad52c8cc4cbcd0d1287abb"
+    },
+    {
+      "actual_first_year_rows": 49,
+      "actual_max_local_ground_shift_m": 0.33000001144194435,
+      "actual_max_true_donor_floor_gap_m": 0.0010882411768690856,
+      "bytes": 57842,
+      "file": "sweetgum-Actual-Current-Native-First-Autumn-Actor3-Direct-Root-Clear-Ground-Fields.json",
+      "sha256": "82121388b82a46d096f28632177d6c966ed203ca1e9b444910c085141ecee8ce"
+    }
+  ],
+  "actual_original_unmodified_organ_cache_sha256": "60d923a1f78842a9836c2ac5b2e674d5fbfa324860c72443c0e8183d158bbd0d",
+  "actual_proved_R10C_current_root_source_sha256": "9af05405dc53a71722024d3dc9583d0fb921b85b7fea588b6ddcc9ac48de8c5c",
+  "actual_same_original_first_year_visible_mature_releases": 471,
+  "schema": "anuxeve.rare-tree.actual-current-R9B-proved-R10C-all-original-first-autumn-native-clock-direct-root-clear-ground-source.v3",
+  "scope": "Actual stored native clock and original leaf row fields/donor geometry, physical root-swept all first-year original mature-release rows. Source after release remains same frozen original enable/scale/ID, no prebirth phantom previous litter. Exact native author/reopen and flight visual proof not yet performed.",
+  "species": "sweetgum"
+}

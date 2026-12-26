@@ -1,0 +1,9 @@
+{
+  "src/EXACT-LOCAL-ROOT03-CREST-FIXTURES.json": "1f0a238c43471c679df489eb7217e8bb7546e52e8442fe55d552d5f257d4bd0c",
+  "src/ROOT03-EXACT-BARK-DIFFERENCES.csv": "4fba61ae6e26fc279b06a33e26dfd6d8919964d0e8e61a20edd56184d20ed249",
+  "src/ROOT03-EXACT-LOCAL-COORDINATES.csv": "7d5d045b74c5c8b2abd9f5f7be42a6211cc6596e61b7bf26c8d14921b5e10c76",
+  "src/actual_parent_binding.py": "7dc89dec5d4a9256a57479615b8c1ec9d05f26bb8d0d1e67822c72221b51e682",
+  "src/offline_blender_child.py": "83eac11fb896fd9a2d604b86608bbe79d339f776ea3799c91cfa00ce16ede6e7",
+  "src/parent_scene_source_inventory.py": "4fb6183c7fe59e0df0b807e2cb5a118b403a9003cc41dd0a3c1d81f4a5aa3650",
+  "src/patch_native_root03_crest.py": "fb9d360f36ba36fd9e390b1b89c77aa4df985e28bccb2303ece854017030b0a6"
+}

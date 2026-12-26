@@ -1,0 +1,91 @@
+{
+  "files": [
+    {
+      "bytes": 6473,
+      "path": "actual_current_first_cycle_native_host_clock_rebind.py",
+      "sha256": "345ded4a06b21c7c0bf5f6ad0e8398d0ec9cbfad92c3416f23a56048c06c32dd"
+    },
+    {
+      "bytes": 11115,
+      "path": "actual_first_cycle_native_clock_donor_ground_continuity.py",
+      "sha256": "b880f552770bcf53b1396e28a635ee89c37960c93ad46ad039991e8a11ee7f46"
+    },
+    {
+      "bytes": 5668,
+      "path": "first_cycle_native_ground_stock224_replay.py",
+      "sha256": "688aeaf957c0508fd484df463bf588b92bca9ca19c7b4e6ddc39a96c83535027"
+    },
+    {
+      "bytes": 7323,
+      "path": "first_cycle_native_ground_stock224_replay_v2.py",
+      "sha256": "fecf50dc13f0a4f37de3a78c422012a8aca420c0b4d7cd3a42badb83a076f5c8"
+    },
+    {
+      "bytes": 49783,
+      "path": "ginkgo-Actual-Current-R9B-And-Proved-R10C-First-Cycle-Actual-Clock-Host-Rebind-Source.json",
+      "sha256": "924d18b984414bc0a91e6c265a232a1719323852116f9eb5d45fc5cf8282aa36"
+    },
+    {
+      "bytes": 1223,
+      "path": "ginkgo-Actual-First-Cycle-Ground-Sweep-Stock224-Exact-Native-Fields-Replay.json",
+      "sha256": "0ee7c998797c4b3c5aeb305b7fd8749293429a43eaf34ca7f9d57fe08153e2dd"
+    },
+    {
+      "bytes": 45770,
+      "path": "ginkgo-Actual-R9B-And-Proved-R10C-First-Cycle-Ground-Sweep-Continuity-Source-Proof.json",
+      "sha256": "edda94bc3deadfe5dcec4e3fe349f0fb46d9e727dc76ea563af644909dd20ed3"
+    },
+    {
+      "bytes": 3660,
+      "path": "ginkgo-Actual-R9B-Native-First-Cycle-Donor-Geometry-Source.json",
+      "sha256": "023c859ee210bab6eddae95c04ba7487eaecea3c7aba5f5eae3d6eecfad25b48"
+    },
+    {
+      "bytes": 16624,
+      "path": "ginkgo-Actual-R9B-Native-Scene-Growth-Season-FCurves.json",
+      "sha256": "98eae8e2f52caa5d04001ef8b48bcfcd66e2b77740aa8e55a46f3d80bb687f8f"
+    },
+    {
+      "bytes": 1962,
+      "path": "native_actual_scene_clock_evaluate.py",
+      "sha256": "e7f2ede25f6a54fd61f2603e24dca1202fb16e5b508903a3e5260d8e39a684ec"
+    },
+    {
+      "bytes": 5112,
+      "path": "read_actual_r9B_first_cycle_donor_geometry.py",
+      "sha256": "f5cd2a3dca1d198abb3833445ff17a3b39a9bdea02d08bc70e3360bf43ca84a1"
+    },
+    {
+      "bytes": 4466,
+      "path": "read_actual_r9B_native_scene_clock_sdna.py",
+      "sha256": "dfd0b3c98d278a068620178cd3ea6c1d1bfe234b5fb705f85ad28d2c51f74ca5"
+    },
+    {
+      "bytes": 54471,
+      "path": "sweetgum-Actual-Current-R9B-And-Proved-R10C-First-Cycle-Actual-Clock-Host-Rebind-Source.json",
+      "sha256": "bab3dc14e3ba43a487469c41d9b01266ae8f04554a7c94aa3aa37f37ffc61727"
+    },
+    {
+      "bytes": 1225,
+      "path": "sweetgum-Actual-First-Cycle-Ground-Sweep-Stock224-Exact-Native-Fields-Replay.json",
+      "sha256": "d535b3c16995168d74b89ff181f533f76ea156909cb83b79076133a20dee5d9c"
+    },
+    {
+      "bytes": 52545,
+      "path": "sweetgum-Actual-R9B-And-Proved-R10C-First-Cycle-Ground-Sweep-Continuity-Source-Proof.json",
+      "sha256": "09560b8e74f30ed334490320be38097f4e8d45d5a2d8f989bb1cea928e76e34c"
+    },
+    {
+      "bytes": 6690,
+      "path": "sweetgum-Actual-R9B-Native-First-Cycle-Donor-Geometry-Source.json",
+      "sha256": "f767e76290aee731cc80a3abba531a76764d0da023b5d0e1cd3b57ecd87e5892"
+    },
+    {
+      "bytes": 16614,
+      "path": "sweetgum-Actual-R9B-Native-Scene-Growth-Season-FCurves.json",
+      "sha256": "977b8736b3b2ae70fae8826b1e924739440c01d66ab2c021254604e83922c2b9"
+    }
+  ],
+  "schema": "anuxeve.rare-tree.readable-source-handoff.v1",
+  "scope": "Exact two actual R9B native scene stored clocks and original first-cycle donor geometry, same true source first-cycle host addresses against actual current and verified R10C root key candidate, exact root-swept first winter physical soil contact. Strict stock exact canonical full-precision diagnostic proof mismatch retained in source verifier; independent stock F32-native exact fields and unchanged full physical inequalities passed, only nonzero diagnostic F64 roundoff <2e-18. No new native run, no optical acceptance, no opaque files."
+}

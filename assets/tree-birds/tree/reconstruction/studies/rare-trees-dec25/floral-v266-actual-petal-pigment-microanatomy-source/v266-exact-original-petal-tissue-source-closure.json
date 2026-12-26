@@ -1,0 +1,82 @@
+{
+  "actual_native_author_or_reopen_or_optic_claim": false,
+  "actual_native_original_source_readonly_pure": true,
+  "existing_source_dependencies": [
+    {
+      "bytes": 7779,
+      "path": "floral-v265-actual-leaf-surface-microanatomy-source/raw_native_leaf_surface_fields.py",
+      "sha256": "6affaf6d1a15acabd7fbc153c296dbe2c1ccac92cd59ef9882ddfa8eebfd3cf0"
+    },
+    {
+      "bytes": 10643,
+      "path": "floral-v264-rhodo-composable-young-proportion-source/audit_actual_legacy_action_roster.py",
+      "sha256": "bcd48fecacd5261d083d0b8e548dd091f152b37df084678aa24187dcd514ee71"
+    },
+    {
+      "bytes": 19768,
+      "path": "floral-v24-juvenile-persistence/organs_traced.py",
+      "sha256": "6d26086c2b5cb15784d08679ed10b87c14a9b49990d759fdb35cab5a14e3a6ff"
+    },
+    {
+      "bytes": 4499,
+      "path": "floral-v24-juvenile-persistence/source_only_juvenile_audit.py",
+      "sha256": "661201c7bbeb9ee6983f676d0cedc782ff6f9f408c434883d0277eda956b2c60"
+    },
+    {
+      "bytes": 1147,
+      "path": "floral-pair-engine-v2.3-root-ribs/plant_graph.py",
+      "sha256": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e"
+    }
+  ],
+  "scope": "V266 exact native raw finite original two-species floral tissue source checkpoint. Pure actual saved-native geometry/fold attribute proofs passed; native shader code only, not executed, no native result, no final optics. Retains original discrete material face assignments and whole old actor/support calendar identity; real tissue-derived optical correction replaces old coarse face flecks in mapped Rhodo only and adds subtle Camellia radial petal grain.",
+  "source_files": [
+    {
+      "bytes": 8713,
+      "path": "floral-v266-actual-petal-pigment-microanatomy-source/audit_actual_raw_native_petal_tissue.py",
+      "sha256": "edbb25be15bf94b4e0ba841eed6c6c919a9c1296d4bb930b5324b11d16300776"
+    },
+    {
+      "bytes": 5570,
+      "path": "floral-v266-actual-petal-pigment-microanatomy-source/native_exact_original_petal_field_scope.py",
+      "sha256": "5b5691057726166698de7673c28be1af186f085016d1b1c1577e64049cab6379"
+    },
+    {
+      "bytes": 10732,
+      "path": "floral-v266-actual-petal-pigment-microanatomy-source/native_petal_tissue_shader.py",
+      "sha256": "14e9e0fa244faecb8d67337aeea99b9c6c9ca2df50158e8a50b41345e127ef84"
+    },
+    {
+      "bytes": 5777,
+      "path": "floral-v266-actual-petal-pigment-microanatomy-source/petal_tissue_fields.py",
+      "sha256": "37999de180c3341ce9bbd5c43c18ed3e7d1b5c114ef9179a8c315b1f44c4afe8"
+    },
+    {
+      "bytes": 67442,
+      "path": "floral-v266-actual-petal-pigment-microanatomy-source/v266-actual-native-camellia-japonica-petal-tissue-source-proof.json",
+      "sha256": "e530a93c26c95d3480e6ee9a20fd893507388ecac28881627fdbcf086dad0600"
+    },
+    {
+      "bytes": 143304,
+      "path": "floral-v266-actual-petal-pigment-microanatomy-source/v266-actual-native-rhododendron-arboreum-petal-tissue-source-proof.json",
+      "sha256": "4b06c4d53cc1692e24b43f1881a95433f4e90d8687033053ebf801ba737559b1"
+    }
+  ],
+  "species_raw_source_proofs": [
+    {
+      "actual_original_corolla_points": 14976,
+      "actual_original_eight_blossom_donors": 8,
+      "actual_original_finite_corolla_shell_count": 52,
+      "actual_original_native_master_sha256": "41e311496bd821c4c3242a96f7fdef67cf10d58d40f708b47c80360544dc0128",
+      "actual_original_whole_face_coarse_fleck_polygons": 0,
+      "species": "camellia-japonica"
+    },
+    {
+      "actual_original_corolla_points": 121600,
+      "actual_original_eight_blossom_donors": 8,
+      "actual_original_finite_corolla_shell_count": 152,
+      "actual_original_native_master_sha256": "8915716d147a68f3860437f54f823e1d7f5904ecb45470811eb5743293695f4d",
+      "actual_original_whole_face_coarse_fleck_polygons": 1758,
+      "species": "rhododendron-arboreum"
+    }
+  ]
+}

@@ -1,0 +1,3734 @@
+{
+  "actual_native_original_exact_raw_geometry_and_fold_source": true,
+  "actual_old_geometry_material_actor_and_clock_unchanged": true,
+  "actual_original_corolla_points": 121600,
+  "actual_original_eight_blossom_donors": 8,
+  "actual_original_finite_corolla_shell_count": 152,
+  "actual_original_native_decoded_bytes": 176605415,
+  "actual_original_native_master_sha256": "8915716d147a68f3860437f54f823e1d7f5904ecb45470811eb5743293695f4d",
+  "actual_original_native_raw_sdna_sha256": "26245ba53e256375178f5cd806cdcfdbed9a3b1d40e3a5f7f525afefd6eeceaa",
+  "actual_original_whole_face_coarse_fleck_polygons": 1758,
+  "actual_primary_species_reference": {
+    "art": "Corolla five-lobed with basal black-blotched nectar pouches and dark spotting; continuous throat pigment and real clustered small flecks replace artificial whole-face spots.",
+    "primary": "Flora of China, Rhododendron arboreum species account",
+    "url": "https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200016337"
+  },
+  "actual_raw_named_flower_donor_and_field_ledger": [
+    {
+      "actual_metric_tissue_fields_sha256": {
+        "V266 finite radial transverse": "3d352c876b2724e0916fe7318df168d3296242d9e368658a7c664e9d18c040cf",
+        "V266 genuine petal tissue": "6d60e02b75aa9e4838ddbd1830eebcc8842030eeee1af832d1777290f63a84bf",
+        "V266 original open tissue metric": "2c880700952ee19595d66bc8b7faf4c2202467b616a7fa5458637869e4727336",
+        "V266 petal axial side lobe": "367e0ae99e77edd92fa2f195d663e195f89191d6672bd615321f5439ce3c71a8"
+      },
+      "actual_native_finite_shell_receipt": {
+        "actual_original_closed_shape_and_all_noncorolla_coordinates_exact": true,
+        "actual_original_corolla_face_count": 15200,
+        "actual_original_corolla_material_face_counts": {
+          "rho_fleck": 237,
+          "rho_petals": 6650,
+          "rho_petals_inside": 5559,
+          "rho_throat": 2754
+        },
+        "actual_original_corolla_vertex_count": 15200,
+        "actual_original_noncorolla_points_masked": 8626,
+        "real_native_shells": [
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.038524369895458224,
+            "actual_open_shell_thickness_range_m": [
+              0.00036270399316663484,
+              0.0003627118817434659
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008371462602763778,
+              0.04084290135880067
+            ],
+            "actual_original_max_fold_displacement_m": 0.01338967901618413,
+            "actual_shell_points": 800,
+            "real_shell_index": 0,
+            "source_vertex_range": [
+              33,
+              833
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03996118995378783,
+            "actual_open_shell_thickness_range_m": [
+              0.000376227773980184,
+              0.00037624077941130835
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008683689143739879,
+              0.04236618778569465
+            ],
+            "actual_original_max_fold_displacement_m": 0.015253940411572811,
+            "actual_shell_points": 800,
+            "real_shell_index": 1,
+            "source_vertex_range": [
+              1287,
+              2087
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03400135471794541,
+            "actual_open_shell_thickness_range_m": [
+              0.0003201191825146981,
+              0.00032012695508562935
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.0073885977245316745,
+              0.03604767056787281
+            ],
+            "actual_original_max_fold_displacement_m": 0.011900377094338666,
+            "actual_shell_points": 800,
+            "real_shell_index": 2,
+            "source_vertex_range": [
+              2541,
+              3341
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03545011778483536,
+            "actual_open_shell_thickness_range_m": [
+              0.0003337596670201129,
+              0.00033376766300129406
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.0077034183528036735,
+              0.037583626250771905
+            ],
+            "actual_original_max_fold_displacement_m": 0.012542200406105557,
+            "actual_shell_points": 800,
+            "real_shell_index": 3,
+            "source_vertex_range": [
+              3795,
+              4595
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03422571323063392,
+            "actual_open_shell_thickness_range_m": [
+              0.00032223133981112235,
+              0.00032223920799891257
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.0074373507386872794,
+              0.03628552976262735
+            ],
+            "actual_original_max_fold_displacement_m": 0.012910855308143246,
+            "actual_shell_points": 800,
+            "real_shell_index": 4,
+            "source_vertex_range": [
+              5049,
+              5849
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03902783777553134,
+            "actual_open_shell_thickness_range_m": [
+              0.0003674405551631163,
+              0.0003674526056774114
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00848086850403642,
+              0.04137666852054747
+            ],
+            "actual_original_max_fold_displacement_m": 0.013806273686718714,
+            "actual_shell_points": 800,
+            "real_shell_index": 5,
+            "source_vertex_range": [
+              6303,
+              7103
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.038017703388261014,
+            "actual_open_shell_thickness_range_m": [
+              0.0003579336158186255,
+              0.0003579408411536604
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00826136301068111,
+              0.04030574293549272
+            ],
+            "actual_original_max_fold_displacement_m": 0.013729265876057415,
+            "actual_shell_points": 800,
+            "real_shell_index": 6,
+            "source_vertex_range": [
+              7557,
+              8357
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03717863322274288,
+            "actual_open_shell_thickness_range_m": [
+              0.0003500302976745106,
+              0.00035004273636500365
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008079030035676643,
+              0.03941617344477667
+            ],
+            "actual_original_max_fold_displacement_m": 0.012968737245458986,
+            "actual_shell_points": 800,
+            "real_shell_index": 7,
+            "source_vertex_range": [
+              8811,
+              9611
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03978184471567938,
+            "actual_open_shell_thickness_range_m": [
+              0.0003745404582287752,
+              0.00037455076771434774
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008644715382645836,
+              0.042176045122912044
+            ],
+            "actual_original_max_fold_displacement_m": 0.014310979756492787,
+            "actual_shell_points": 800,
+            "real_shell_index": 8,
+            "source_vertex_range": [
+              10065,
+              10865
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03858555639236404,
+            "actual_open_shell_thickness_range_m": [
+              0.0003632790562426349,
+              0.00036328927775712826
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008384757834248885,
+              0.04090776366472525
+            ],
+            "actual_original_max_fold_displacement_m": 0.013809647005038823,
+            "actual_shell_points": 800,
+            "real_shell_index": 9,
+            "source_vertex_range": [
+              11319,
+              12119
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03491693632068427,
+            "actual_open_shell_thickness_range_m": [
+              0.0003287389498576107,
+              0.0003287483144747179
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007587556330451162,
+              0.037018359650644
+            ],
+            "actual_original_max_fold_displacement_m": 0.012495922158954379,
+            "actual_shell_points": 800,
+            "real_shell_index": 10,
+            "source_vertex_range": [
+              12573,
+              13373
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.0367322537609783,
+            "actual_open_shell_thickness_range_m": [
+              0.00034583080659162415,
+              0.00034583944094533983
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007982030706736547,
+              0.03894292712514277
+            ],
+            "actual_original_max_fold_displacement_m": 0.012795529654263525,
+            "actual_shell_points": 800,
+            "real_shell_index": 11,
+            "source_vertex_range": [
+              13827,
+              14627
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.039994398657067734,
+            "actual_open_shell_thickness_range_m": [
+              0.0003765428657072219,
+              0.00037655420738450115
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00869090391955239,
+              0.04240139723121779
+            ],
+            "actual_original_max_fold_displacement_m": 0.014424500130104642,
+            "actual_shell_points": 800,
+            "real_shell_index": 12,
+            "source_vertex_range": [
+              15081,
+              15881
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03735189419020709,
+            "actual_open_shell_thickness_range_m": [
+              0.0003516616233370372,
+              0.000351673344581459
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00811668021321365,
+              0.03959985803757698
+            ],
+            "actual_original_max_fold_displacement_m": 0.014078256162491226,
+            "actual_shell_points": 800,
+            "real_shell_index": 13,
+            "source_vertex_range": [
+              16335,
+              17135
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.035642494204919786,
+            "actual_open_shell_thickness_range_m": [
+              0.0003355699554063425,
+              0.00033557880442251705
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00774522177512509,
+              0.03778757877948098
+            ],
+            "actual_original_max_fold_displacement_m": 0.013468433089619808,
+            "actual_shell_points": 800,
+            "real_shell_index": 14,
+            "source_vertex_range": [
+              17589,
+              18389
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03401816373655508,
+            "actual_open_shell_thickness_range_m": [
+              0.0003202753398406378,
+              0.00032028534020240337
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007392250261844906,
+              0.036065499720949225
+            ],
+            "actual_original_max_fold_displacement_m": 0.013013377812977855,
+            "actual_shell_points": 800,
+            "real_shell_index": 15,
+            "source_vertex_range": [
+              18843,
+              19643
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03959533263077368,
+            "actual_open_shell_thickness_range_m": [
+              0.0003727852422519378,
+              0.00037279594732119977
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008604187037784412,
+              0.04197831515005987
+            ],
+            "actual_original_max_fold_displacement_m": 0.014086077548000913,
+            "actual_shell_points": 800,
+            "real_shell_index": 16,
+            "source_vertex_range": [
+              20097,
+              20897
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.036725772936233685,
+            "actual_open_shell_thickness_range_m": [
+              0.00034576749918818273,
+              0.00034577747161291215
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007980622755088792,
+              0.038936057893149786
+            ],
+            "actual_original_max_fold_displacement_m": 0.013265107446670898,
+            "actual_shell_points": 800,
+            "real_shell_index": 17,
+            "source_vertex_range": [
+              21351,
+              22151
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03757744016566217,
+            "actual_open_shell_thickness_range_m": [
+              0.0003537846724506584,
+              0.0003537957669857067
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00816569210945461,
+              0.03983897849137093
+            ],
+            "actual_original_max_fold_displacement_m": 0.0139688057807005,
+            "actual_shell_points": 800,
+            "real_shell_index": 18,
+            "source_vertex_range": [
+              22605,
+              23405
+            ]
+          }
+        ]
+      },
+      "actual_native_mesh_name": "rhododendron-arboreum | flower anatomy 0",
+      "actual_original_raw_geometry": {
+        "actual_native_corner_count": 93347,
+        "actual_native_face_count": 23959,
+        "actual_native_mesh_material_slots": [
+          "root_bark",
+          "rho_bark",
+          "rho_twig_brown",
+          "twig_rho",
+          "cam_bark",
+          "cam_twig_brown",
+          "twig_cam",
+          "leaf_dark",
+          "leaf_green",
+          "leaf_deep",
+          "leaf_new",
+          "rho_under",
+          "cam_under",
+          "vein_rho",
+          "vein_cam",
+          "leaf_vein_shadow",
+          "rho_petals",
+          "rho_petals_inside",
+          "rho_throat",
+          "rho_fleck",
+          "rho_filament",
+          "rho_anther",
+          "rho_stigma",
+          "rho_pedicel",
+          "sepal",
+          "bud_rho",
+          "cam_petal",
+          "cam_petal_light",
+          "cam_petal_back",
+          "cam_filament",
+          "cam_anther",
+          "cam_style",
+          "bud_cam",
+          "rho_capsule",
+          "cam_capsule",
+          "capsule_suture",
+          "soil",
+          "litter_deep",
+          "litter_tan",
+          "litter_decay",
+          "grass_light",
+          "grass_shadow",
+          "grass_dry",
+          "stone"
+        ],
+        "actual_native_raw_closed_bud_position_sha256": "78cecbe3ab48ec677e7071bdaffdf5418061dd86ce66a5065fe667614726a120",
+        "actual_native_raw_corner_vertex_sha256": "c967281d798da18cc30417cb57f1e3c3620cc6758f380cfc5211ca8774d8079d",
+        "actual_native_raw_material_index_sha256": "daa1bc0136f58ac51505ba31b3c824afc9fff96cb42183dbb11388bd98d03e33",
+        "actual_native_raw_polygon_offsets_sha256": "17a18179c1d37d27381baa8ccde13d1537792df57501331b8f68cc04508200ed",
+        "actual_native_raw_position_sha256": "7a18d144efae29c5d67fbd62ee361fc198dc1686a44efc4f4fddb13ce28736bc",
+        "actual_native_raw_sharp_face_sha256": "690daaaf78b3254e0e352df77132f7549eeb6f971840f24d4da7923a8acb5a0a",
+        "actual_native_vertex_count": 23826,
+        "source_actual_native_sharp_face_block_padding_bytes": 1
+      },
+      "diagnostic_original_pure_folded_coordinate_delta_m": 1.0110430136576642e-08,
+      "diagnostic_original_pure_open_coordinate_delta_m": 9.964594456234316e-09,
+      "original_variant": 0
+    },
+    {
+      "actual_metric_tissue_fields_sha256": {
+        "V266 finite radial transverse": "3d352c876b2724e0916fe7318df168d3296242d9e368658a7c664e9d18c040cf",
+        "V266 genuine petal tissue": "6d60e02b75aa9e4838ddbd1830eebcc8842030eeee1af832d1777290f63a84bf",
+        "V266 original open tissue metric": "8c87ffe32852e86e3de2d0e09dc32f0e52c24c689da2a7967cde63bc15c49a83",
+        "V266 petal axial side lobe": "367e0ae99e77edd92fa2f195d663e195f89191d6672bd615321f5439ce3c71a8"
+      },
+      "actual_native_finite_shell_receipt": {
+        "actual_original_closed_shape_and_all_noncorolla_coordinates_exact": true,
+        "actual_original_corolla_face_count": 15200,
+        "actual_original_corolla_material_face_counts": {
+          "rho_fleck": 218,
+          "rho_petals": 6650,
+          "rho_petals_inside": 5551,
+          "rho_throat": 2781
+        },
+        "actual_original_corolla_vertex_count": 15200,
+        "actual_original_noncorolla_points_masked": 8626,
+        "real_native_shells": [
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03382386565208436,
+            "actual_open_shell_thickness_range_m": [
+              0.00031844816042402816,
+              0.0003184556893626907
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007350029087119557,
+              0.035859503768606624
+            ],
+            "actual_original_max_fold_displacement_m": 0.011763243337623127,
+            "actual_shell_points": 800,
+            "real_shell_index": 0,
+            "source_vertex_range": [
+              33,
+              833
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03669188650847047,
+            "actual_open_shell_thickness_range_m": [
+              0.00034545024733124947,
+              0.0003454596111588193
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00797325829442768,
+              0.03890013040320519
+            ],
+            "actual_original_max_fold_displacement_m": 0.01407363130148264,
+            "actual_shell_points": 800,
+            "real_shell_index": 1,
+            "source_vertex_range": [
+              1287,
+              2087
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03567781860736137,
+            "actual_open_shell_thickness_range_m": [
+              0.0003359020655796062,
+              0.0003359114008799392
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007752898107940789,
+              0.03782503116338266
+            ],
+            "actual_original_max_fold_displacement_m": 0.013617459678839943,
+            "actual_shell_points": 800,
+            "real_shell_index": 2,
+            "source_vertex_range": [
+              2541,
+              3341
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03685688851595083,
+            "actual_open_shell_thickness_range_m": [
+              0.00034700455421388636,
+              0.00034701165840545265
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008009114391125796,
+              0.03907506077836288
+            ],
+            "actual_original_max_fold_displacement_m": 0.013764180582507592,
+            "actual_shell_points": 800,
+            "real_shell_index": 3,
+            "source_vertex_range": [
+              3795,
+              4595
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03853579028794373,
+            "actual_open_shell_thickness_range_m": [
+              0.00036280936810432124,
+              0.0003628199319189889
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008373944641678463,
+              0.0408550060428931
+            ],
+            "actual_original_max_fold_displacement_m": 0.013793156658271653,
+            "actual_shell_points": 800,
+            "real_shell_index": 4,
+            "source_vertex_range": [
+              5049,
+              5849
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04100105173044698,
+            "actual_open_shell_thickness_range_m": [
+              0.00038601978328830854,
+              0.00038603108997192943
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00890965440303442,
+              0.04346863788023522
+            ],
+            "actual_original_max_fold_displacement_m": 0.015212369315622244,
+            "actual_shell_points": 800,
+            "real_shell_index": 5,
+            "source_vertex_range": [
+              6303,
+              7103
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03593720743240664,
+            "actual_open_shell_thickness_range_m": [
+              0.0003383428855630338,
+              0.00033835490216283176
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.0078092642570001996,
+              0.03810003183084232
+            ],
+            "actual_original_max_fold_displacement_m": 0.012594741565953187,
+            "actual_shell_points": 800,
+            "real_shell_index": 6,
+            "source_vertex_range": [
+              7557,
+              8357
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03488345427184041,
+            "actual_open_shell_thickness_range_m": [
+              0.00032842382290336345,
+              0.0003284328568108433
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007580281378911903,
+              0.03698286327866078
+            ],
+            "actual_original_max_fold_displacement_m": 0.012337620023429023,
+            "actual_shell_points": 800,
+            "real_shell_index": 7,
+            "source_vertex_range": [
+              8811,
+              9611
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04087228632447856,
+            "actual_open_shell_thickness_range_m": [
+              0.00038480795184257793,
+              0.0003848177476179481
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008881672131814615,
+              0.04333211887023665
+            ],
+            "actual_original_max_fold_displacement_m": 0.014863689554488586,
+            "actual_shell_points": 800,
+            "real_shell_index": 8,
+            "source_vertex_range": [
+              10065,
+              10865
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03613038997696301,
+            "actual_open_shell_thickness_range_m": [
+              0.0003401636384795959,
+              0.0003401731030269467
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007851243239916848,
+              0.03830483841593523
+            ],
+            "actual_original_max_fold_displacement_m": 0.012829011468363927,
+            "actual_shell_points": 800,
+            "real_shell_index": 9,
+            "source_vertex_range": [
+              11319,
+              12119
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03919389234343119,
+            "actual_open_shell_thickness_range_m": [
+              0.0003690043402893118,
+              0.0003690155664962815
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008516951423618139,
+              0.04155271366647924
+            ],
+            "actual_original_max_fold_displacement_m": 0.013966446455342778,
+            "actual_shell_points": 800,
+            "real_shell_index": 10,
+            "source_vertex_range": [
+              12573,
+              13373
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03610135323259057,
+            "actual_open_shell_thickness_range_m": [
+              0.00033988951032986594,
+              0.00033989962174502835
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007844934137572514,
+              0.03827405949608495
+            ],
+            "actual_original_max_fold_displacement_m": 0.0129181589756208,
+            "actual_shell_points": 800,
+            "real_shell_index": 11,
+            "source_vertex_range": [
+              13827,
+              14627
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.0381871427885438,
+            "actual_open_shell_thickness_range_m": [
+              0.0003595277233482629,
+              0.00035953787059015617
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008298182294815645,
+              0.04048537413115727
+            ],
+            "actual_original_max_fold_displacement_m": 0.013302509750634467,
+            "actual_shell_points": 800,
+            "real_shell_index": 12,
+            "source_vertex_range": [
+              15081,
+              15881
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03884998853261667,
+            "actual_open_shell_thickness_range_m": [
+              0.0003657677138730947,
+              0.0003657767692761819
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008442220364499464,
+              0.041188116160081875
+            ],
+            "actual_original_max_fold_displacement_m": 0.01487737791287332,
+            "actual_shell_points": 800,
+            "real_shell_index": 13,
+            "source_vertex_range": [
+              16335,
+              17135
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03668303931187676,
+            "actual_open_shell_thickness_range_m": [
+              0.00034536679280864924,
+              0.0003453754106844152
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007971335511958211,
+              0.03889075109307091
+            ],
+            "actual_original_max_fold_displacement_m": 0.014033461750101377,
+            "actual_shell_points": 800,
+            "real_shell_index": 14,
+            "source_vertex_range": [
+              17589,
+              18389
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.039229556025910266,
+            "actual_open_shell_thickness_range_m": [
+              0.0003693412718808741,
+              0.00036935176631238174
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008524701587991448,
+              0.04159052482744647
+            ],
+            "actual_original_max_fold_displacement_m": 0.014097595948502354,
+            "actual_shell_points": 800,
+            "real_shell_index": 15,
+            "source_vertex_range": [
+              18843,
+              19643
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.038399759474901415,
+            "actual_open_shell_thickness_range_m": [
+              0.0003615297877520935,
+              0.00036153951248235475
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008344385249056433,
+              0.040710792070730265
+            ],
+            "actual_original_max_fold_displacement_m": 0.013285724868886786,
+            "actual_shell_points": 800,
+            "real_shell_index": 16,
+            "source_vertex_range": [
+              20097,
+              20897
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.041234193819378887,
+            "actual_open_shell_thickness_range_m": [
+              0.00038821604007957983,
+              0.0003882254085776127
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008960315782380478,
+              0.04371581406070138
+            ],
+            "actual_original_max_fold_displacement_m": 0.015209207240467008,
+            "actual_shell_points": 800,
+            "real_shell_index": 17,
+            "source_vertex_range": [
+              21351,
+              22151
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03886634059717445,
+            "actual_open_shell_thickness_range_m": [
+              0.00036592289095150715,
+              0.0003659327860585771
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008445774559567484,
+              0.04120545210953868
+            ],
+            "actual_original_max_fold_displacement_m": 0.013623918756638966,
+            "actual_shell_points": 800,
+            "real_shell_index": 18,
+            "source_vertex_range": [
+              22605,
+              23405
+            ]
+          }
+        ]
+      },
+      "actual_native_mesh_name": "rhododendron-arboreum | flower anatomy 1",
+      "actual_original_raw_geometry": {
+        "actual_native_corner_count": 93347,
+        "actual_native_face_count": 23959,
+        "actual_native_mesh_material_slots": [
+          "root_bark",
+          "rho_bark",
+          "rho_twig_brown",
+          "twig_rho",
+          "cam_bark",
+          "cam_twig_brown",
+          "twig_cam",
+          "leaf_dark",
+          "leaf_green",
+          "leaf_deep",
+          "leaf_new",
+          "rho_under",
+          "cam_under",
+          "vein_rho",
+          "vein_cam",
+          "leaf_vein_shadow",
+          "rho_petals",
+          "rho_petals_inside",
+          "rho_throat",
+          "rho_fleck",
+          "rho_filament",
+          "rho_anther",
+          "rho_stigma",
+          "rho_pedicel",
+          "sepal",
+          "bud_rho",
+          "cam_petal",
+          "cam_petal_light",
+          "cam_petal_back",
+          "cam_filament",
+          "cam_anther",
+          "cam_style",
+          "bud_cam",
+          "rho_capsule",
+          "cam_capsule",
+          "capsule_suture",
+          "soil",
+          "litter_deep",
+          "litter_tan",
+          "litter_decay",
+          "grass_light",
+          "grass_shadow",
+          "grass_dry",
+          "stone"
+        ],
+        "actual_native_raw_closed_bud_position_sha256": "9d7b865f85c4fbfe544aead92718e09035d8773a65cd5ad9495c058103017701",
+        "actual_native_raw_corner_vertex_sha256": "c967281d798da18cc30417cb57f1e3c3620cc6758f380cfc5211ca8774d8079d",
+        "actual_native_raw_material_index_sha256": "7e935ac200bf005f0162290e9ce035d1432140b4fbc9abdc3d30899b728c9d94",
+        "actual_native_raw_polygon_offsets_sha256": "17a18179c1d37d27381baa8ccde13d1537792df57501331b8f68cc04508200ed",
+        "actual_native_raw_position_sha256": "5df411372d4a7363bd754d49d6b8d092431f6c42a2945867c6e9818701667008",
+        "actual_native_raw_sharp_face_sha256": "690daaaf78b3254e0e352df77132f7549eeb6f971840f24d4da7923a8acb5a0a",
+        "actual_native_vertex_count": 23826,
+        "source_actual_native_sharp_face_block_padding_bytes": 1
+      },
+      "diagnostic_original_pure_folded_coordinate_delta_m": 1.0476764790842778e-08,
+      "diagnostic_original_pure_open_coordinate_delta_m": 1.0476764790842778e-08,
+      "original_variant": 1
+    },
+    {
+      "actual_metric_tissue_fields_sha256": {
+        "V266 finite radial transverse": "3d352c876b2724e0916fe7318df168d3296242d9e368658a7c664e9d18c040cf",
+        "V266 genuine petal tissue": "6d60e02b75aa9e4838ddbd1830eebcc8842030eeee1af832d1777290f63a84bf",
+        "V266 original open tissue metric": "f0a90698778528e1ef0458b89c30d64cc468b03f3fc24f37f8b90010bfba81ea",
+        "V266 petal axial side lobe": "367e0ae99e77edd92fa2f195d663e195f89191d6672bd615321f5439ce3c71a8"
+      },
+      "actual_native_finite_shell_receipt": {
+        "actual_original_closed_shape_and_all_noncorolla_coordinates_exact": true,
+        "actual_original_corolla_face_count": 15200,
+        "actual_original_corolla_material_face_counts": {
+          "rho_fleck": 216,
+          "rho_petals": 6650,
+          "rho_petals_inside": 5551,
+          "rho_throat": 2783
+        },
+        "actual_original_corolla_vertex_count": 15200,
+        "actual_original_noncorolla_points_masked": 8626,
+        "real_native_shells": [
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03958211429417136,
+            "actual_open_shell_thickness_range_m": [
+              0.0003726627443338115,
+              0.0003726696536793667
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008601313451932003,
+              0.0419643008017144
+            ],
+            "actual_original_max_fold_displacement_m": 0.014822548432712355,
+            "actual_shell_points": 800,
+            "real_shell_index": 0,
+            "source_vertex_range": [
+              33,
+              833
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.038422359727933675,
+            "actual_open_shell_thickness_range_m": [
+              0.000361740997894819,
+              0.00036175268655194373
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008349296158105606,
+              0.040734751500326516
+            ],
+            "actual_original_max_fold_displacement_m": 0.014650038770210259,
+            "actual_shell_points": 800,
+            "real_shell_index": 1,
+            "source_vertex_range": [
+              1287,
+              2087
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03573977907893925,
+            "actual_open_shell_thickness_range_m": [
+              0.00033648629630538365,
+              0.0003364954310282326
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007766362473884339,
+              0.03789072206147488
+            ],
+            "actual_original_max_fold_displacement_m": 0.013711815801815309,
+            "actual_shell_points": 800,
+            "real_shell_index": 2,
+            "source_vertex_range": [
+              2541,
+              3341
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03755791149503104,
+            "actual_open_shell_thickness_range_m": [
+              0.00035360321166741154,
+              0.0003536139093085304
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008161448440032654,
+              0.039818274468544454
+            ],
+            "actual_original_max_fold_displacement_m": 0.013220282357098613,
+            "actual_shell_points": 800,
+            "real_shell_index": 3,
+            "source_vertex_range": [
+              3795,
+              4595
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.041575145088241325,
+            "actual_open_shell_thickness_range_m": [
+              0.00039142460484326296,
+              0.0003914348356562679
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.009034405219610683,
+              0.04407728524407022
+            ],
+            "actual_original_max_fold_displacement_m": 0.01592897594802585,
+            "actual_shell_points": 800,
+            "real_shell_index": 4,
+            "source_vertex_range": [
+              5049,
+              5849
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03386643165211456,
+            "actual_open_shell_thickness_range_m": [
+              0.00031884815717974057,
+              0.0003188572195138773
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007359277897563835,
+              0.03590462746518044
+            ],
+            "actual_original_max_fold_displacement_m": 0.012286554582660803,
+            "actual_shell_points": 800,
+            "real_shell_index": 5,
+            "source_vertex_range": [
+              6303,
+              7103
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03620017480324735,
+            "actual_open_shell_thickness_range_m": [
+              0.0003408220459071666,
+              0.00034083068069444946
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007866408227214239,
+              0.03837882534561101
+            ],
+            "actual_original_max_fold_displacement_m": 0.012580370809227444,
+            "actual_shell_points": 800,
+            "real_shell_index": 6,
+            "source_vertex_range": [
+              7557,
+              8357
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03581658842518097,
+            "actual_open_shell_thickness_range_m": [
+              0.00033720819935431374,
+              0.00033721768324111376
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007783052774154063,
+              0.037972148143159454
+            ],
+            "actual_original_max_fold_displacement_m": 0.013214433006682336,
+            "actual_shell_points": 800,
+            "real_shell_index": 7,
+            "source_vertex_range": [
+              8811,
+              9611
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03844186240526189,
+            "actual_open_shell_thickness_range_m": [
+              0.0003619254152151986,
+              0.00036193581354983153
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008353533464433053,
+              0.04075542592087182
+            ],
+            "actual_original_max_fold_displacement_m": 0.01337575697437379,
+            "actual_shell_points": 800,
+            "real_shell_index": 8,
+            "source_vertex_range": [
+              10065,
+              10865
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04012950417890869,
+            "actual_open_shell_thickness_range_m": [
+              0.0003778135117693105,
+              0.00037782549862294435
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008720262485789942,
+              0.04254463206236185
+            ],
+            "actual_original_max_fold_displacement_m": 0.014335576783699325,
+            "actual_shell_points": 800,
+            "real_shell_index": 9,
+            "source_vertex_range": [
+              11319,
+              12119
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03781722905667211,
+            "actual_open_shell_thickness_range_m": [
+              0.00035604269420969623,
+              0.0003560562170332445
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008217799451585012,
+              0.040093202374106796
+            ],
+            "actual_original_max_fold_displacement_m": 0.013273757656716392,
+            "actual_shell_points": 800,
+            "real_shell_index": 10,
+            "source_vertex_range": [
+              12573,
+              13373
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03379484169268951,
+            "actual_open_shell_thickness_range_m": [
+              0.00031817506576935255,
+              0.0003181852700630038
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007343721739074989,
+              0.035828731968009
+            ],
+            "actual_original_max_fold_displacement_m": 0.011932792365477788,
+            "actual_shell_points": 800,
+            "real_shell_index": 11,
+            "source_vertex_range": [
+              13827,
+              14627
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03673431465380367,
+            "actual_open_shell_thickness_range_m": [
+              0.0003458486198700218,
+              0.000345858927340496
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007982478438585593,
+              0.038945111966653234
+            ],
+            "actual_original_max_fold_displacement_m": 0.012730560233513658,
+            "actual_shell_points": 800,
+            "real_shell_index": 12,
+            "source_vertex_range": [
+              15081,
+              15881
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03910481505015273,
+            "actual_open_shell_thickness_range_m": [
+              0.00036816596644784585,
+              0.00036817729965414603
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008497595159060503,
+              0.04145827846906457
+            ],
+            "actual_original_max_fold_displacement_m": 0.01498392803546972,
+            "actual_shell_points": 800,
+            "real_shell_index": 13,
+            "source_vertex_range": [
+              16335,
+              17135
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03840987532237058,
+            "actual_open_shell_thickness_range_m": [
+              0.00036162578479358295,
+              0.0003616338853893892
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00834658235769476,
+              0.040721509825124735
+            ],
+            "actual_original_max_fold_displacement_m": 0.013768448831222272,
+            "actual_shell_points": 800,
+            "real_shell_index": 14,
+            "source_vertex_range": [
+              17589,
+              18389
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03792128078456997,
+            "actual_open_shell_thickness_range_m": [
+              0.00035702423299646766,
+              0.0003570338120629919
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008240409704416451,
+              0.04020351404079132
+            ],
+            "actual_original_max_fold_displacement_m": 0.01425678116389393,
+            "actual_shell_points": 800,
+            "real_shell_index": 15,
+            "source_vertex_range": [
+              18843,
+              19643
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.036444668451968615,
+            "actual_open_shell_thickness_range_m": [
+              0.0003431196889157133,
+              0.0003431331811630985
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007919537415112048,
+              0.03863803133220371
+            ],
+            "actual_original_max_fold_displacement_m": 0.01327475578081215,
+            "actual_shell_points": 800,
+            "real_shell_index": 16,
+            "source_vertex_range": [
+              20097,
+              20897
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04101070435778384,
+            "actual_open_shell_thickness_range_m": [
+              0.0003861101085500185,
+              0.0003861211853876981
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008911749988728951,
+              0.04347886678416217
+            ],
+            "actual_original_max_fold_displacement_m": 0.014693666925432787,
+            "actual_shell_points": 800,
+            "real_shell_index": 17,
+            "source_vertex_range": [
+              21351,
+              22151
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04083055924207907,
+            "actual_open_shell_thickness_range_m": [
+              0.0003844146577717988,
+              0.00038442702202449113
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008872604265152514,
+              0.04328788041457809
+            ],
+            "actual_original_max_fold_displacement_m": 0.014836528559506337,
+            "actual_shell_points": 800,
+            "real_shell_index": 18,
+            "source_vertex_range": [
+              22605,
+              23405
+            ]
+          }
+        ]
+      },
+      "actual_native_mesh_name": "rhododendron-arboreum | flower anatomy 2",
+      "actual_original_raw_geometry": {
+        "actual_native_corner_count": 93347,
+        "actual_native_face_count": 23959,
+        "actual_native_mesh_material_slots": [
+          "root_bark",
+          "rho_bark",
+          "rho_twig_brown",
+          "twig_rho",
+          "cam_bark",
+          "cam_twig_brown",
+          "twig_cam",
+          "leaf_dark",
+          "leaf_green",
+          "leaf_deep",
+          "leaf_new",
+          "rho_under",
+          "cam_under",
+          "vein_rho",
+          "vein_cam",
+          "leaf_vein_shadow",
+          "rho_petals",
+          "rho_petals_inside",
+          "rho_throat",
+          "rho_fleck",
+          "rho_filament",
+          "rho_anther",
+          "rho_stigma",
+          "rho_pedicel",
+          "sepal",
+          "bud_rho",
+          "cam_petal",
+          "cam_petal_light",
+          "cam_petal_back",
+          "cam_filament",
+          "cam_anther",
+          "cam_style",
+          "bud_cam",
+          "rho_capsule",
+          "cam_capsule",
+          "capsule_suture",
+          "soil",
+          "litter_deep",
+          "litter_tan",
+          "litter_decay",
+          "grass_light",
+          "grass_shadow",
+          "grass_dry",
+          "stone"
+        ],
+        "actual_native_raw_closed_bud_position_sha256": "844bbe4972d0af8ea122cf0cd182381db16cdcb0a0cc9280a2e6be9b05bc4b67",
+        "actual_native_raw_corner_vertex_sha256": "c967281d798da18cc30417cb57f1e3c3620cc6758f380cfc5211ca8774d8079d",
+        "actual_native_raw_material_index_sha256": "ee3cb70d2b459c57118450d6e5bb856e637b6e53796bc0cb8e2cbef108021380",
+        "actual_native_raw_polygon_offsets_sha256": "17a18179c1d37d27381baa8ccde13d1537792df57501331b8f68cc04508200ed",
+        "actual_native_raw_position_sha256": "e3851d3ffb4aa40fbc1be623b9b5ec7f191557911e0c1f5bf8bbc81cfc5ae03e",
+        "actual_native_raw_sharp_face_sha256": "690daaaf78b3254e0e352df77132f7549eeb6f971840f24d4da7923a8acb5a0a",
+        "actual_native_vertex_count": 23826,
+        "source_actual_native_sharp_face_block_padding_bytes": 1
+      },
+      "diagnostic_original_pure_folded_coordinate_delta_m": 9.950647525687951e-09,
+      "diagnostic_original_pure_open_coordinate_delta_m": 1.1291972559531653e-08,
+      "original_variant": 2
+    },
+    {
+      "actual_metric_tissue_fields_sha256": {
+        "V266 finite radial transverse": "3d352c876b2724e0916fe7318df168d3296242d9e368658a7c664e9d18c040cf",
+        "V266 genuine petal tissue": "6d60e02b75aa9e4838ddbd1830eebcc8842030eeee1af832d1777290f63a84bf",
+        "V266 original open tissue metric": "73ea9bbed0b4335dda404c9a7bbeb6af0b1d5048ff4822f3f9ee9f2f0c533dc6",
+        "V266 petal axial side lobe": "367e0ae99e77edd92fa2f195d663e195f89191d6672bd615321f5439ce3c71a8"
+      },
+      "actual_native_finite_shell_receipt": {
+        "actual_original_closed_shape_and_all_noncorolla_coordinates_exact": true,
+        "actual_original_corolla_face_count": 15200,
+        "actual_original_corolla_material_face_counts": {
+          "rho_fleck": 202,
+          "rho_petals": 6650,
+          "rho_petals_inside": 5570,
+          "rho_throat": 2778
+        },
+        "actual_original_corolla_vertex_count": 15200,
+        "actual_original_noncorolla_points_masked": 8626,
+        "real_native_shells": [
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.037870609015226375,
+            "actual_open_shell_thickness_range_m": [
+              0.0003565471997794886,
+              0.00035655637812074425
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00822939855670124,
+              0.04014979306186166
+            ],
+            "actual_original_max_fold_displacement_m": 0.013111205447775706,
+            "actual_shell_points": 800,
+            "real_shell_index": 0,
+            "source_vertex_range": [
+              33,
+              833
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03764441389625746,
+            "actual_open_shell_thickness_range_m": [
+              0.0003544165179603055,
+              0.0003544279948301389
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008180246246424902,
+              0.039909984320569504
+            ],
+            "actual_original_max_fold_displacement_m": 0.014194693532648595,
+            "actual_shell_points": 800,
+            "real_shell_index": 1,
+            "source_vertex_range": [
+              1287,
+              2087
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03868526935699053,
+            "actual_open_shell_thickness_range_m": [
+              0.0003642170380603011,
+              0.0003642288621277982
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008406426446031387,
+              0.04101348263217784
+            ],
+            "actual_original_max_fold_displacement_m": 0.013400761692162385,
+            "actual_shell_points": 800,
+            "real_shell_index": 2,
+            "source_vertex_range": [
+              2541,
+              3341
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.038189524854426095,
+            "actual_open_shell_thickness_range_m": [
+              0.0003595511884100733,
+              0.00035955907292213097
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00829869865275621,
+              0.04048790091154326
+            ],
+            "actual_original_max_fold_displacement_m": 0.014310806527186954,
+            "actual_shell_points": 800,
+            "real_shell_index": 3,
+            "source_vertex_range": [
+              3795,
+              4595
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03420458498253004,
+            "actual_open_shell_thickness_range_m": [
+              0.0003220318289791891,
+              0.00032204196121315634
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007432759962759791,
+              0.036263133369381924
+            ],
+            "actual_original_max_fold_displacement_m": 0.012109117171060042,
+            "actual_shell_points": 800,
+            "real_shell_index": 4,
+            "source_vertex_range": [
+              5049,
+              5849
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.035010527284017746,
+            "actual_open_shell_thickness_range_m": [
+              0.0003296188102210638,
+              0.0003296297454208053
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007607894390800719,
+              0.037117584094579534
+            ],
+            "actual_original_max_fold_displacement_m": 0.01319058791804809,
+            "actual_shell_points": 800,
+            "real_shell_index": 5,
+            "source_vertex_range": [
+              6303,
+              7103
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03725244164770998,
+            "actual_open_shell_thickness_range_m": [
+              0.0003507254444046228,
+              0.00035073951113058006
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008095068894250391,
+              0.03949441833198489
+            ],
+            "actual_original_max_fold_displacement_m": 0.013271695157933245,
+            "actual_shell_points": 800,
+            "real_shell_index": 6,
+            "source_vertex_range": [
+              7557,
+              8357
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.038262927791108306,
+            "actual_open_shell_thickness_range_m": [
+              0.00036024056616674885,
+              0.0003602496336295013
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00831465075573336,
+              0.040565720781257524
+            ],
+            "actual_original_max_fold_displacement_m": 0.013474640289114046,
+            "actual_shell_points": 800,
+            "real_shell_index": 7,
+            "source_vertex_range": [
+              8811,
+              9611
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.034058923967233125,
+            "actual_open_shell_thickness_range_m": [
+              0.00032066109020269386,
+              0.00032066859987951116
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007401106664714515,
+              0.036108701862424555
+            ],
+            "actual_original_max_fold_displacement_m": 0.012741790161963312,
+            "actual_shell_points": 800,
+            "real_shell_index": 8,
+            "source_vertex_range": [
+              10065,
+              10865
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.033700853772745364,
+            "actual_open_shell_thickness_range_m": [
+              0.0003172892695461305,
+              0.0003172992009033139
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007323298738709715,
+              0.03572909225127209
+            ],
+            "actual_original_max_fold_displacement_m": 0.012857078908531038,
+            "actual_shell_points": 800,
+            "real_shell_index": 9,
+            "source_vertex_range": [
+              11319,
+              12119
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04169245180520414,
+            "actual_open_shell_thickness_range_m": [
+              0.0003925280444790565,
+              0.00039253998891215016
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00905989757348873,
+              0.04420164477370826
+            ],
+            "actual_original_max_fold_displacement_m": 0.01577684083315493,
+            "actual_shell_points": 800,
+            "real_shell_index": 10,
+            "source_vertex_range": [
+              12573,
+              13373
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03731344465272385,
+            "actual_open_shell_thickness_range_m": [
+              0.00035130076171107526,
+              0.0003513107743330517
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008108326339684798,
+              0.03955909826319149
+            ],
+            "actual_original_max_fold_displacement_m": 0.014238700851146563,
+            "actual_shell_points": 800,
+            "real_shell_index": 11,
+            "source_vertex_range": [
+              13827,
+              14627
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04072434482217249,
+            "actual_open_shell_thickness_range_m": [
+              0.0003834153995677699,
+              0.00038342706704317373
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008849523774104872,
+              0.043175272427560855
+            ],
+            "actual_original_max_fold_displacement_m": 0.014174196390539004,
+            "actual_shell_points": 800,
+            "real_shell_index": 12,
+            "source_vertex_range": [
+              15081,
+              15881
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.035286886681280695,
+            "actual_open_shell_thickness_range_m": [
+              0.00033222225923887794,
+              0.00033223116182159394
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007667948531948153,
+              0.03741057108029622
+            ],
+            "actual_original_max_fold_displacement_m": 0.012211525478332087,
+            "actual_shell_points": 800,
+            "real_shell_index": 13,
+            "source_vertex_range": [
+              16335,
+              17135
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.033464119054839724,
+            "actual_open_shell_thickness_range_m": [
+              0.0003150594883742549,
+              0.0003150694835215695
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007271854679598698,
+              0.03547810769478923
+            ],
+            "actual_original_max_fold_displacement_m": 0.011722785031163849,
+            "actual_shell_points": 800,
+            "real_shell_index": 14,
+            "source_vertex_range": [
+              17589,
+              18389
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.037783819208771295,
+            "actual_open_shell_thickness_range_m": [
+              0.00035573122109636835,
+              0.00035574086792095793
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008210538074346815,
+              0.040057780440916006
+            ],
+            "actual_original_max_fold_displacement_m": 0.013980978097802972,
+            "actual_shell_points": 800,
+            "real_shell_index": 15,
+            "source_vertex_range": [
+              18843,
+              19643
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03502808956214185,
+            "actual_open_shell_thickness_range_m": [
+              0.000329786799834174,
+              0.00032979507066338006
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007611709836553935,
+              0.03713620010268419
+            ],
+            "actual_original_max_fold_displacement_m": 0.012350865240548379,
+            "actual_shell_points": 800,
+            "real_shell_index": 16,
+            "source_vertex_range": [
+              20097,
+              20897
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03415714369878391,
+            "actual_open_shell_thickness_range_m": [
+              0.0003215855925783162,
+              0.00032159500743205897
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007422452317133525,
+              0.03621283803229481
+            ],
+            "actual_original_max_fold_displacement_m": 0.012971927702713167,
+            "actual_shell_points": 800,
+            "real_shell_index": 17,
+            "source_vertex_range": [
+              21351,
+              22151
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03853612515798116,
+            "actual_open_shell_thickness_range_m": [
+              0.0003628136847940324,
+              0.0003628229277787373
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008374017180992305,
+              0.04085536040556443
+            ],
+            "actual_original_max_fold_displacement_m": 0.014202495921676588,
+            "actual_shell_points": 800,
+            "real_shell_index": 18,
+            "source_vertex_range": [
+              22605,
+              23405
+            ]
+          }
+        ]
+      },
+      "actual_native_mesh_name": "rhododendron-arboreum | flower anatomy 3",
+      "actual_original_raw_geometry": {
+        "actual_native_corner_count": 93347,
+        "actual_native_face_count": 23959,
+        "actual_native_mesh_material_slots": [
+          "root_bark",
+          "rho_bark",
+          "rho_twig_brown",
+          "twig_rho",
+          "cam_bark",
+          "cam_twig_brown",
+          "twig_cam",
+          "leaf_dark",
+          "leaf_green",
+          "leaf_deep",
+          "leaf_new",
+          "rho_under",
+          "cam_under",
+          "vein_rho",
+          "vein_cam",
+          "leaf_vein_shadow",
+          "rho_petals",
+          "rho_petals_inside",
+          "rho_throat",
+          "rho_fleck",
+          "rho_filament",
+          "rho_anther",
+          "rho_stigma",
+          "rho_pedicel",
+          "sepal",
+          "bud_rho",
+          "cam_petal",
+          "cam_petal_light",
+          "cam_petal_back",
+          "cam_filament",
+          "cam_anther",
+          "cam_style",
+          "bud_cam",
+          "rho_capsule",
+          "cam_capsule",
+          "capsule_suture",
+          "soil",
+          "litter_deep",
+          "litter_tan",
+          "litter_decay",
+          "grass_light",
+          "grass_shadow",
+          "grass_dry",
+          "stone"
+        ],
+        "actual_native_raw_closed_bud_position_sha256": "9f8d0454421bea091eb006a3034a76c0d9f23f45448b0d6fc0531d6ab676bfbc",
+        "actual_native_raw_corner_vertex_sha256": "c967281d798da18cc30417cb57f1e3c3620cc6758f380cfc5211ca8774d8079d",
+        "actual_native_raw_material_index_sha256": "09d48516831a477208886052d2c11c555b987880666b13d2d86f2add650892d0",
+        "actual_native_raw_polygon_offsets_sha256": "17a18179c1d37d27381baa8ccde13d1537792df57501331b8f68cc04508200ed",
+        "actual_native_raw_position_sha256": "3e5a050e2d77ab1fe4c1aeb3e86b18b6c16443e2b155c1cabba36e7395767bfb",
+        "actual_native_raw_sharp_face_sha256": "690daaaf78b3254e0e352df77132f7549eeb6f971840f24d4da7923a8acb5a0a",
+        "actual_native_vertex_count": 23826,
+        "source_actual_native_sharp_face_block_padding_bytes": 1
+      },
+      "diagnostic_original_pure_folded_coordinate_delta_m": 9.19746485919224e-09,
+      "diagnostic_original_pure_open_coordinate_delta_m": 8.722667933550313e-09,
+      "original_variant": 3
+    },
+    {
+      "actual_metric_tissue_fields_sha256": {
+        "V266 finite radial transverse": "3d352c876b2724e0916fe7318df168d3296242d9e368658a7c664e9d18c040cf",
+        "V266 genuine petal tissue": "6d60e02b75aa9e4838ddbd1830eebcc8842030eeee1af832d1777290f63a84bf",
+        "V266 original open tissue metric": "e725749cff3255346f982116f79cf746f6ef55adf4715d2641a634b24dd6af14",
+        "V266 petal axial side lobe": "367e0ae99e77edd92fa2f195d663e195f89191d6672bd615321f5439ce3c71a8"
+      },
+      "actual_native_finite_shell_receipt": {
+        "actual_original_closed_shape_and_all_noncorolla_coordinates_exact": true,
+        "actual_original_corolla_face_count": 15200,
+        "actual_original_corolla_material_face_counts": {
+          "rho_fleck": 210,
+          "rho_petals": 6650,
+          "rho_petals_inside": 5567,
+          "rho_throat": 2773
+        },
+        "actual_original_corolla_vertex_count": 15200,
+        "actual_original_noncorolla_points_masked": 8626,
+        "real_native_shells": [
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03556627370417119,
+            "actual_open_shell_thickness_range_m": [
+              0.0003348531295655936,
+              0.00033486120130345843
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007728659439907758,
+              0.03770677569569096
+            ],
+            "actual_original_max_fold_displacement_m": 0.013316462772849178,
+            "actual_shell_points": 800,
+            "real_shell_index": 0,
+            "source_vertex_range": [
+              33,
+              833
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.036259227580260914,
+            "actual_open_shell_thickness_range_m": [
+              0.0003413764564003711,
+              0.0003413864505765108
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007879240550033223,
+              0.03844143689016281
+            ],
+            "actual_original_max_fold_displacement_m": 0.013914025938680914,
+            "actual_shell_points": 800,
+            "real_shell_index": 1,
+            "source_vertex_range": [
+              1287,
+              2087
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03704714766509462,
+            "actual_open_shell_thickness_range_m": [
+              0.00034879503402845654,
+              0.00034880713581567665
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008050458656134725,
+              0.03927677381520524
+            ],
+            "actual_original_max_fold_displacement_m": 0.014124433064834695,
+            "actual_shell_points": 800,
+            "real_shell_index": 2,
+            "source_vertex_range": [
+              2541,
+              3341
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.038463415618920006,
+            "actual_open_shell_thickness_range_m": [
+              0.00036212832407268847,
+              0.0003621399602429226
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00835821707407867,
+              0.04077827283118659
+            ],
+            "actual_original_max_fold_displacement_m": 0.013841875968315575,
+            "actual_shell_points": 800,
+            "real_shell_index": 3,
+            "source_vertex_range": [
+              3795,
+              4595
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03572937942061052,
+            "actual_open_shell_thickness_range_m": [
+              0.00033638520733602327,
+              0.00033639807823169067
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007764102372424693,
+              0.037879693889375426
+            ],
+            "actual_original_max_fold_displacement_m": 0.012569390769609693,
+            "actual_shell_points": 800,
+            "real_shell_index": 4,
+            "source_vertex_range": [
+              5049,
+              5849
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04169646995014755,
+            "actual_open_shell_thickness_range_m": [
+              0.00039256838675087827,
+              0.00039258205763206046
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.009060770387955858,
+              0.04420590845240634
+            ],
+            "actual_original_max_fold_displacement_m": 0.01597910714265644,
+            "actual_shell_points": 800,
+            "real_shell_index": 5,
+            "source_vertex_range": [
+              6303,
+              7103
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03409308466240839,
+            "actual_open_shell_thickness_range_m": [
+              0.0003209821923369343,
+              0.00032099166331303966
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007408531377609934,
+              0.036144922671118816
+            ],
+            "actual_original_max_fold_displacement_m": 0.0126744631275111,
+            "actual_shell_points": 800,
+            "real_shell_index": 6,
+            "source_vertex_range": [
+              7557,
+              8357
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03732211064161509,
+            "actual_open_shell_thickness_range_m": [
+              0.00035138283089051364,
+              0.0003513929447201814
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008110208082986686,
+              0.03956827917418587
+            ],
+            "actual_original_max_fold_displacement_m": 0.014220337980430927,
+            "actual_shell_points": 800,
+            "real_shell_index": 7,
+            "source_vertex_range": [
+              8811,
+              9611
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.0359539030866021,
+            "actual_open_shell_thickness_range_m": [
+              0.00033850246790132973,
+              0.00033851054946131806
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007812892607826243,
+              0.03811773376011534
+            ],
+            "actual_original_max_fold_displacement_m": 0.013785133166115706,
+            "actual_shell_points": 800,
+            "real_shell_index": 8,
+            "source_vertex_range": [
+              10065,
+              10865
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04157551668045544,
+            "actual_open_shell_thickness_range_m": [
+              0.0003914273134782013,
+              0.00039143813346860073
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.009034485029845187,
+              0.04407766954931489
+            ],
+            "actual_original_max_fold_displacement_m": 0.015855422547580437,
+            "actual_shell_points": 800,
+            "real_shell_index": 9,
+            "source_vertex_range": [
+              11319,
+              12119
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03457333191339957,
+            "actual_open_shell_thickness_range_m": [
+              0.0003255032871718427,
+              0.0003255150235104525
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.0075128898859867866,
+              0.03665407052281487
+            ],
+            "actual_original_max_fold_displacement_m": 0.012977421588258334,
+            "actual_shell_points": 800,
+            "real_shell_index": 10,
+            "source_vertex_range": [
+              12573,
+              13373
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04150381512110286,
+            "actual_open_shell_thickness_range_m": [
+              0.0003907541763391638,
+              0.00039076514807398184
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.009018905032664226,
+              0.044001659364412866
+            ],
+            "actual_original_max_fold_displacement_m": 0.015430381357061922,
+            "actual_shell_points": 800,
+            "real_shell_index": 11,
+            "source_vertex_range": [
+              13827,
+              14627
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03861215238362679,
+            "actual_open_shell_thickness_range_m": [
+              0.0003635280728168269,
+              0.00036353941386485397
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008390537836957795,
+              0.04093596040678747
+            ],
+            "actual_original_max_fold_displacement_m": 0.013516055828284326,
+            "actual_shell_points": 800,
+            "real_shell_index": 12,
+            "source_vertex_range": [
+              15081,
+              15881
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.040169421484092874,
+            "actual_open_shell_thickness_range_m": [
+              0.00037819099313163263,
+              0.00037820084166033483
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008728937721225297,
+              0.04258695540350951
+            ],
+            "actual_original_max_fold_displacement_m": 0.014308405549746292,
+            "actual_shell_points": 800,
+            "real_shell_index": 13,
+            "source_vertex_range": [
+              16335,
+              17135
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03661565934044702,
+            "actual_open_shell_thickness_range_m": [
+              0.00034473120364944293,
+              0.0003447419525605025
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007956693939788631,
+              0.03881931716528635
+            ],
+            "actual_original_max_fold_displacement_m": 0.013927130394573762,
+            "actual_shell_points": 800,
+            "real_shell_index": 14,
+            "source_vertex_range": [
+              17589,
+              18389
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03642237139624408,
+            "actual_open_shell_thickness_range_m": [
+              0.000342912325552232,
+              0.00034292050320954443
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007914692558317225,
+              0.03861439796274722
+            ],
+            "actual_original_max_fold_displacement_m": 0.013978244348837795,
+            "actual_shell_points": 800,
+            "real_shell_index": 15,
+            "source_vertex_range": [
+              18843,
+              19643
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04102858570238833,
+            "actual_open_shell_thickness_range_m": [
+              0.00038628093173924866,
+              0.0003862893423069467
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008915638073021235,
+              0.04349782945005084
+            ],
+            "actual_original_max_fold_displacement_m": 0.015591015698889779,
+            "actual_shell_points": 800,
+            "real_shell_index": 16,
+            "source_vertex_range": [
+              20097,
+              20897
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03932309504292586,
+            "actual_open_shell_thickness_range_m": [
+              0.00037022247704602743,
+              0.00037023569708841705
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008545029015073707,
+              0.04168969398314335
+            ],
+            "actual_original_max_fold_displacement_m": 0.014872367253081645,
+            "actual_shell_points": 800,
+            "real_shell_index": 17,
+            "source_vertex_range": [
+              21351,
+              22151
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03358819034086671,
+            "actual_open_shell_thickness_range_m": [
+              0.0003162278573801839,
+              0.000316236866745632
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007298815242263258,
+              0.035609637203215284
+            ],
+            "actual_original_max_fold_displacement_m": 0.012198700745984751,
+            "actual_shell_points": 800,
+            "real_shell_index": 18,
+            "source_vertex_range": [
+              22605,
+              23405
+            ]
+          }
+        ]
+      },
+      "actual_native_mesh_name": "rhododendron-arboreum | flower anatomy 4",
+      "actual_original_raw_geometry": {
+        "actual_native_corner_count": 93347,
+        "actual_native_face_count": 23959,
+        "actual_native_mesh_material_slots": [
+          "root_bark",
+          "rho_bark",
+          "rho_twig_brown",
+          "twig_rho",
+          "cam_bark",
+          "cam_twig_brown",
+          "twig_cam",
+          "leaf_dark",
+          "leaf_green",
+          "leaf_deep",
+          "leaf_new",
+          "rho_under",
+          "cam_under",
+          "vein_rho",
+          "vein_cam",
+          "leaf_vein_shadow",
+          "rho_petals",
+          "rho_petals_inside",
+          "rho_throat",
+          "rho_fleck",
+          "rho_filament",
+          "rho_anther",
+          "rho_stigma",
+          "rho_pedicel",
+          "sepal",
+          "bud_rho",
+          "cam_petal",
+          "cam_petal_light",
+          "cam_petal_back",
+          "cam_filament",
+          "cam_anther",
+          "cam_style",
+          "bud_cam",
+          "rho_capsule",
+          "cam_capsule",
+          "capsule_suture",
+          "soil",
+          "litter_deep",
+          "litter_tan",
+          "litter_decay",
+          "grass_light",
+          "grass_shadow",
+          "grass_dry",
+          "stone"
+        ],
+        "actual_native_raw_closed_bud_position_sha256": "a85cb27d5b7b0b5d7403c525898a7dacc1a8df40fd99f90fb7c037f77f5f5225",
+        "actual_native_raw_corner_vertex_sha256": "c967281d798da18cc30417cb57f1e3c3620cc6758f380cfc5211ca8774d8079d",
+        "actual_native_raw_material_index_sha256": "4206343df35dac170516e6d66814e781d10e98cf0d8fe0c3e284b8aa7780290c",
+        "actual_native_raw_polygon_offsets_sha256": "17a18179c1d37d27381baa8ccde13d1537792df57501331b8f68cc04508200ed",
+        "actual_native_raw_position_sha256": "2ec64856e731b919556881f942e7020ee2549cf4a890f587aff743372a61b23a",
+        "actual_native_raw_sharp_face_sha256": "690daaaf78b3254e0e352df77132f7549eeb6f971840f24d4da7923a8acb5a0a",
+        "actual_native_vertex_count": 23826,
+        "source_actual_native_sharp_face_block_padding_bytes": 1
+      },
+      "diagnostic_original_pure_folded_coordinate_delta_m": 9.745368169930285e-09,
+      "diagnostic_original_pure_open_coordinate_delta_m": 9.08928056277848e-09,
+      "original_variant": 4
+    },
+    {
+      "actual_metric_tissue_fields_sha256": {
+        "V266 finite radial transverse": "3d352c876b2724e0916fe7318df168d3296242d9e368658a7c664e9d18c040cf",
+        "V266 genuine petal tissue": "6d60e02b75aa9e4838ddbd1830eebcc8842030eeee1af832d1777290f63a84bf",
+        "V266 original open tissue metric": "081a90d2253d1bf9d0545a91fa31553e0a3791f27617bcb707145cfbdb293adc",
+        "V266 petal axial side lobe": "367e0ae99e77edd92fa2f195d663e195f89191d6672bd615321f5439ce3c71a8"
+      },
+      "actual_native_finite_shell_receipt": {
+        "actual_original_closed_shape_and_all_noncorolla_coordinates_exact": true,
+        "actual_original_corolla_face_count": 15200,
+        "actual_original_corolla_material_face_counts": {
+          "rho_fleck": 226,
+          "rho_petals": 6650,
+          "rho_petals_inside": 5550,
+          "rho_throat": 2774
+        },
+        "actual_original_corolla_vertex_count": 15200,
+        "actual_original_noncorolla_points_masked": 8626,
+        "real_native_shells": [
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03366967849433423,
+            "actual_open_shell_thickness_range_m": [
+              0.0003169959692292022,
+              0.0003170055222082643
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007316523449803243,
+              0.035696033375449965
+            ],
+            "actual_original_max_fold_displacement_m": 0.012252361767048829,
+            "actual_shell_points": 800,
+            "real_shell_index": 0,
+            "source_vertex_range": [
+              33,
+              833
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03803863191982248,
+            "actual_open_shell_thickness_range_m": [
+              0.0003581292898607031,
+              0.00035813938487677254
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008265910001371293,
+              0.04032792824662157
+            ],
+            "actual_original_max_fold_displacement_m": 0.013810413678841013,
+            "actual_shell_points": 800,
+            "real_shell_index": 1,
+            "source_vertex_range": [
+              1287,
+              2087
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03520762056182674,
+            "actual_open_shell_thickness_range_m": [
+              0.0003314761302840873,
+              0.0003314847522337157
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007650723276756437,
+              0.03732653506100225
+            ],
+            "actual_original_max_fold_displacement_m": 0.012677040440688436,
+            "actual_shell_points": 800,
+            "real_shell_index": 2,
+            "source_vertex_range": [
+              2541,
+              3341
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03851320823593835,
+            "actual_open_shell_thickness_range_m": [
+              0.000362597389778309,
+              0.0003626083593917797
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008369038314030526,
+              0.04083106465804387
+            ],
+            "actual_original_max_fold_displacement_m": 0.013522188466527432,
+            "actual_shell_points": 800,
+            "real_shell_index": 3,
+            "source_vertex_range": [
+              3795,
+              4595
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.040476683919654706,
+            "actual_open_shell_thickness_range_m": [
+              0.0003810821700962757,
+              0.0003810925925223811
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008795706999550224,
+              0.04291270873592348
+            ],
+            "actual_original_max_fold_displacement_m": 0.014067645492908998,
+            "actual_shell_points": 800,
+            "real_shell_index": 4,
+            "source_vertex_range": [
+              5049,
+              5849
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03874573025392415,
+            "actual_open_shell_thickness_range_m": [
+              0.0003647868175129628,
+              0.0003647957680449742
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008419564455646922,
+              0.041077578380243736
+            ],
+            "actual_original_max_fold_displacement_m": 0.013831680763675651,
+            "actual_shell_points": 800,
+            "real_shell_index": 5,
+            "source_vertex_range": [
+              6303,
+              7103
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03780675983391847,
+            "actual_open_shell_thickness_range_m": [
+              0.0003559440967197204,
+              0.000355955686323316
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008215523142304391,
+              0.040082099933464906
+            ],
+            "actual_original_max_fold_displacement_m": 0.01449132042974418,
+            "actual_shell_points": 800,
+            "real_shell_index": 6,
+            "source_vertex_range": [
+              7557,
+              8357
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.038749730511694114,
+            "actual_open_shell_thickness_range_m": [
+              0.00036482536450304016,
+              0.00036483373178802255
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.0084204340218692,
+              0.04108182232588006
+            ],
+            "actual_original_max_fold_displacement_m": 0.014872243821470845,
+            "actual_shell_points": 800,
+            "real_shell_index": 7,
+            "source_vertex_range": [
+              8811,
+              9611
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03529432468216908,
+            "actual_open_shell_thickness_range_m": [
+              0.00033229217885465335,
+              0.00033230058071365685
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007669563870113929,
+              0.03741845553656506
+            ],
+            "actual_original_max_fold_displacement_m": 0.012221800004754585,
+            "actual_shell_points": 800,
+            "real_shell_index": 8,
+            "source_vertex_range": [
+              10065,
+              10865
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03762912264787159,
+            "actual_open_shell_thickness_range_m": [
+              0.00035427318980916676,
+              0.00035428542513692217
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00817692291715778,
+              0.03989377524723973
+            ],
+            "actual_original_max_fold_displacement_m": 0.013300202289213086,
+            "actual_shell_points": 800,
+            "real_shell_index": 9,
+            "source_vertex_range": [
+              11319,
+              12119
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.039252183253332136,
+            "actual_open_shell_thickness_range_m": [
+              0.0003695546517496079,
+              0.00036956610884096585
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008529619163694975,
+              0.0416145120341953
+            ],
+            "actual_original_max_fold_displacement_m": 0.013650536153388914,
+            "actual_shell_points": 800,
+            "real_shell_index": 10,
+            "source_vertex_range": [
+              12573,
+              13373
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.040814026288767326,
+            "actual_open_shell_thickness_range_m": [
+              0.0003842599937578205,
+              0.00038426935072694826
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008869011851191416,
+              0.04327035481637214
+            ],
+            "actual_original_max_fold_displacement_m": 0.015116541166601388,
+            "actual_shell_points": 800,
+            "real_shell_index": 11,
+            "source_vertex_range": [
+              13827,
+              14627
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04092737514570696,
+            "actual_open_shell_thickness_range_m": [
+              0.00038532627906723185,
+              0.0003853366554319814
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008893641941409906,
+              0.04339052313911545
+            ],
+            "actual_original_max_fold_displacement_m": 0.014165555457030896,
+            "actual_shell_points": 800,
+            "real_shell_index": 12,
+            "source_vertex_range": [
+              15081,
+              15881
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03418169645901564,
+            "actual_open_shell_thickness_range_m": [
+              0.0003218153332240602,
+              0.00032182542897176737
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007427786543831716,
+              0.03623886619697112
+            ],
+            "actual_original_max_fold_displacement_m": 0.012589539915521556,
+            "actual_shell_points": 800,
+            "real_shell_index": 13,
+            "source_vertex_range": [
+              16335,
+              17135
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03762791021809087,
+            "actual_open_shell_thickness_range_m": [
+              0.0003542628551043584,
+              0.0003542721322620057
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008176660209129865,
+              0.03989248628778151
+            ],
+            "actual_original_max_fold_displacement_m": 0.014414224756783198,
+            "actual_shell_points": 800,
+            "real_shell_index": 14,
+            "source_vertex_range": [
+              17589,
+              18389
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03762546431658895,
+            "actual_open_shell_thickness_range_m": [
+              0.0003542391972124471,
+              0.0003542485885245317
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008176128142405125,
+              0.03988989221221773
+            ],
+            "actual_original_max_fold_displacement_m": 0.013166659060081748,
+            "actual_shell_points": 800,
+            "real_shell_index": 15,
+            "source_vertex_range": [
+              18843,
+              19643
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03988859776870845,
+            "actual_open_shell_thickness_range_m": [
+              0.000375545174536048,
+              0.0003755580983890381
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008667913078359204,
+              0.04228923028166058
+            ],
+            "actual_original_max_fold_displacement_m": 0.015107577015846672,
+            "actual_shell_points": 800,
+            "real_shell_index": 16,
+            "source_vertex_range": [
+              20097,
+              20897
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03509871592158549,
+            "actual_open_shell_thickness_range_m": [
+              0.0003304499697241544,
+              0.0003304594713269353
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007627056780590231,
+              0.03721107759563692
+            ],
+            "actual_original_max_fold_displacement_m": 0.012579562017687156,
+            "actual_shell_points": 800,
+            "real_shell_index": 17,
+            "source_vertex_range": [
+              21351,
+              22151
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04116997505063705,
+            "actual_open_shell_thickness_range_m": [
+              0.000387608392947583,
+              0.00038762136182862955
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008946361723527758,
+              0.04364772557797438
+            ],
+            "actual_original_max_fold_displacement_m": 0.015706902110681334,
+            "actual_shell_points": 800,
+            "real_shell_index": 18,
+            "source_vertex_range": [
+              22605,
+              23405
+            ]
+          }
+        ]
+      },
+      "actual_native_mesh_name": "rhododendron-arboreum | flower anatomy 5",
+      "actual_original_raw_geometry": {
+        "actual_native_corner_count": 93347,
+        "actual_native_face_count": 23959,
+        "actual_native_mesh_material_slots": [
+          "root_bark",
+          "rho_bark",
+          "rho_twig_brown",
+          "twig_rho",
+          "cam_bark",
+          "cam_twig_brown",
+          "twig_cam",
+          "leaf_dark",
+          "leaf_green",
+          "leaf_deep",
+          "leaf_new",
+          "rho_under",
+          "cam_under",
+          "vein_rho",
+          "vein_cam",
+          "leaf_vein_shadow",
+          "rho_petals",
+          "rho_petals_inside",
+          "rho_throat",
+          "rho_fleck",
+          "rho_filament",
+          "rho_anther",
+          "rho_stigma",
+          "rho_pedicel",
+          "sepal",
+          "bud_rho",
+          "cam_petal",
+          "cam_petal_light",
+          "cam_petal_back",
+          "cam_filament",
+          "cam_anther",
+          "cam_style",
+          "bud_cam",
+          "rho_capsule",
+          "cam_capsule",
+          "capsule_suture",
+          "soil",
+          "litter_deep",
+          "litter_tan",
+          "litter_decay",
+          "grass_light",
+          "grass_shadow",
+          "grass_dry",
+          "stone"
+        ],
+        "actual_native_raw_closed_bud_position_sha256": "070d43d8f44b7c467dbbf834b139d757920e556c0be230e72e5fa83ded047805",
+        "actual_native_raw_corner_vertex_sha256": "c967281d798da18cc30417cb57f1e3c3620cc6758f380cfc5211ca8774d8079d",
+        "actual_native_raw_material_index_sha256": "3bbba35bcb02aec0866fda772f48e751eb9219a2dac095ce494277f853fbaf89",
+        "actual_native_raw_polygon_offsets_sha256": "17a18179c1d37d27381baa8ccde13d1537792df57501331b8f68cc04508200ed",
+        "actual_native_raw_position_sha256": "8664fac44202eaa724d77bcd2557f34f18403d454b2c575362631f35ed678b59",
+        "actual_native_raw_sharp_face_sha256": "690daaaf78b3254e0e352df77132f7549eeb6f971840f24d4da7923a8acb5a0a",
+        "actual_native_vertex_count": 23826,
+        "source_actual_native_sharp_face_block_padding_bytes": 1
+      },
+      "diagnostic_original_pure_folded_coordinate_delta_m": 1.1360946723194733e-08,
+      "diagnostic_original_pure_open_coordinate_delta_m": 1.0299338122086705e-08,
+      "original_variant": 5
+    },
+    {
+      "actual_metric_tissue_fields_sha256": {
+        "V266 finite radial transverse": "3d352c876b2724e0916fe7318df168d3296242d9e368658a7c664e9d18c040cf",
+        "V266 genuine petal tissue": "6d60e02b75aa9e4838ddbd1830eebcc8842030eeee1af832d1777290f63a84bf",
+        "V266 original open tissue metric": "0469c3b6a9a4aceae2a08c77ca90d40f8aac8208f91bfca7ecaf03db2365cb15",
+        "V266 petal axial side lobe": "367e0ae99e77edd92fa2f195d663e195f89191d6672bd615321f5439ce3c71a8"
+      },
+      "actual_native_finite_shell_receipt": {
+        "actual_original_closed_shape_and_all_noncorolla_coordinates_exact": true,
+        "actual_original_corolla_face_count": 15200,
+        "actual_original_corolla_material_face_counts": {
+          "rho_fleck": 222,
+          "rho_petals": 6650,
+          "rho_petals_inside": 5547,
+          "rho_throat": 2781
+        },
+        "actual_original_corolla_vertex_count": 15200,
+        "actual_original_noncorolla_points_masked": 8626,
+        "real_native_shells": [
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03464528881013395,
+            "actual_open_shell_thickness_range_m": [
+              0.0003261820497558663,
+              0.00032618967660412034
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007528526635210128,
+              0.036730363714089526
+            ],
+            "actual_original_max_fold_displacement_m": 0.012227153256175944,
+            "actual_shell_points": 800,
+            "real_shell_index": 0,
+            "source_vertex_range": [
+              33,
+              833
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03993715817767434,
+            "actual_open_shell_thickness_range_m": [
+              0.00037600284326642783,
+              0.0003760146867390383
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008678465765701788,
+              0.0423407185262531
+            ],
+            "actual_original_max_fold_displacement_m": 0.01519301417362276,
+            "actual_shell_points": 800,
+            "real_shell_index": 1,
+            "source_vertex_range": [
+              1287,
+              2087
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03983701855693933,
+            "actual_open_shell_thickness_range_m": [
+              0.00037506238982932806,
+              0.00037507144333039343
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008656705457392375,
+              0.04223454993989756
+            ],
+            "actual_original_max_fold_displacement_m": 0.014041211083345093,
+            "actual_shell_points": 800,
+            "real_shell_index": 2,
+            "source_vertex_range": [
+              2541,
+              3341
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04076001425116786,
+            "actual_open_shell_thickness_range_m": [
+              0.0003837509610028102,
+              0.0003837601849902766
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008857275646730218,
+              0.043213091078491
+            ],
+            "actual_original_max_fold_displacement_m": 0.015572367311288166,
+            "actual_shell_points": 800,
+            "real_shell_index": 3,
+            "source_vertex_range": [
+              3795,
+              4595
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03350220264194087,
+            "actual_open_shell_thickness_range_m": [
+              0.0003154193649184177,
+              0.0003154293400515709
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007280131249834654,
+              0.03551848397799414
+            ],
+            "actual_original_max_fold_displacement_m": 0.011646002922739325,
+            "actual_shell_points": 800,
+            "real_shell_index": 4,
+            "source_vertex_range": [
+              5049,
+              5849
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03571699432815472,
+            "actual_open_shell_thickness_range_m": [
+              0.00033627035167265015,
+              0.0003362826590775975
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007761411974533838,
+              0.03786656860856688
+            ],
+            "actual_original_max_fold_displacement_m": 0.013656347159613485,
+            "actual_shell_points": 800,
+            "real_shell_index": 5,
+            "source_vertex_range": [
+              6303,
+              7103
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.034284246861610294,
+            "actual_open_shell_thickness_range_m": [
+              0.0003227825338814522,
+              0.0003227930971823146
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00745007100019541,
+              0.03634759121617777
+            ],
+            "actual_original_max_fold_displacement_m": 0.013151132384596196,
+            "actual_shell_points": 800,
+            "real_shell_index": 6,
+            "source_vertex_range": [
+              7557,
+              8357
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04043825796915981,
+            "actual_open_shell_thickness_range_m": [
+              0.0003807210401912817,
+              0.00038073188503616126
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008787357300722226,
+              0.04287197203161939
+            ],
+            "actual_original_max_fold_displacement_m": 0.01398991305995329,
+            "actual_shell_points": 800,
+            "real_shell_index": 7,
+            "source_vertex_range": [
+              8811,
+              9611
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03956180539045579,
+            "actual_open_shell_thickness_range_m": [
+              0.0003724695906167652,
+              0.00037248239760391425
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008596900683692362,
+              0.04194277011438671
+            ],
+            "actual_original_max_fold_displacement_m": 0.015058545988335214,
+            "actual_shell_points": 800,
+            "real_shell_index": 8,
+            "source_vertex_range": [
+              10065,
+              10865
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03632248648527301,
+            "actual_open_shell_thickness_range_m": [
+              0.00034197049071938584,
+              0.0003419819136412712
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007892987250054377,
+              0.038508495419431764
+            ],
+            "actual_original_max_fold_displacement_m": 0.012621064660841187,
+            "actual_shell_points": 800,
+            "real_shell_index": 9,
+            "source_vertex_range": [
+              11319,
+              12119
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.0393429222628016,
+            "actual_open_shell_thickness_range_m": [
+              0.0003704085981755068,
+              0.00037042142853951936
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00854933634537088,
+              0.04171071536709499
+            ],
+            "actual_original_max_fold_displacement_m": 0.01398048530028897,
+            "actual_shell_points": 800,
+            "real_shell_index": 10,
+            "source_vertex_range": [
+              12573,
+              13373
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03566780406617167,
+            "actual_open_shell_thickness_range_m": [
+              0.00033580837464931466,
+              0.00033581845443134085
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007750723302271164,
+              0.03781441473946559
+            ],
+            "actual_original_max_fold_displacement_m": 0.013635019669662183,
+            "actual_shell_points": 800,
+            "real_shell_index": 11,
+            "source_vertex_range": [
+              13827,
+              14627
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03376415794521143,
+            "actual_open_shell_thickness_range_m": [
+              0.00031788540653109287,
+              0.0003178960605034507
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007337054802784751,
+              0.03579620033146098
+            ],
+            "actual_original_max_fold_displacement_m": 0.011705827618121584,
+            "actual_shell_points": 800,
+            "real_shell_index": 12,
+            "source_vertex_range": [
+              15081,
+              15881
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.033657286029680406,
+            "actual_open_shell_thickness_range_m": [
+              0.0003168786924313666,
+              0.00031688768250921946
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007313830627381042,
+              0.035682896290771995
+            ],
+            "actual_original_max_fold_displacement_m": 0.012680414179773737,
+            "actual_shell_points": 800,
+            "real_shell_index": 13,
+            "source_vertex_range": [
+              16335,
+              17135
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04043305182315746,
+            "actual_open_shell_thickness_range_m": [
+              0.00038067352802276277,
+              0.0003806817794399929
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008786224781416262,
+              0.04286645768002942
+            ],
+            "actual_original_max_fold_displacement_m": 0.014154571405769582,
+            "actual_shell_points": 800,
+            "real_shell_index": 14,
+            "source_vertex_range": [
+              17589,
+              18389
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.0340806429549195,
+            "actual_open_shell_thickness_range_m": [
+              0.00032086388186692617,
+              0.00032087666690126
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007405827112823047,
+              0.0361317317878829
+            ],
+            "actual_original_max_fold_displacement_m": 0.012457520167255143,
+            "actual_shell_points": 800,
+            "real_shell_index": 15,
+            "source_vertex_range": [
+              18843,
+              19643
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.040883538721149956,
+            "actual_open_shell_thickness_range_m": [
+              0.00038491314944162245,
+              0.0003849239234214188
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008884117596024456,
+              0.04334405291841642
+            ],
+            "actual_original_max_fold_displacement_m": 0.014909317384324034,
+            "actual_shell_points": 800,
+            "real_shell_index": 16,
+            "source_vertex_range": [
+              20097,
+              20897
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03723534748274919,
+            "actual_open_shell_thickness_range_m": [
+              0.00035056680305231916,
+              0.0003505752363906433
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00809135380442245,
+              0.03947630099412792
+            ],
+            "actual_original_max_fold_displacement_m": 0.014156898779763014,
+            "actual_shell_points": 800,
+            "real_shell_index": 17,
+            "source_vertex_range": [
+              21351,
+              22151
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.0399784768340667,
+            "actual_open_shell_thickness_range_m": [
+              0.00037639117004410587,
+              0.0003764059272701039
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008687444925106504,
+              0.04238452090991007
+            ],
+            "actual_original_max_fold_displacement_m": 0.015043416973491645,
+            "actual_shell_points": 800,
+            "real_shell_index": 18,
+            "source_vertex_range": [
+              22605,
+              23405
+            ]
+          }
+        ]
+      },
+      "actual_native_mesh_name": "rhododendron-arboreum | flower anatomy 6",
+      "actual_original_raw_geometry": {
+        "actual_native_corner_count": 93347,
+        "actual_native_face_count": 23959,
+        "actual_native_mesh_material_slots": [
+          "root_bark",
+          "rho_bark",
+          "rho_twig_brown",
+          "twig_rho",
+          "cam_bark",
+          "cam_twig_brown",
+          "twig_cam",
+          "leaf_dark",
+          "leaf_green",
+          "leaf_deep",
+          "leaf_new",
+          "rho_under",
+          "cam_under",
+          "vein_rho",
+          "vein_cam",
+          "leaf_vein_shadow",
+          "rho_petals",
+          "rho_petals_inside",
+          "rho_throat",
+          "rho_fleck",
+          "rho_filament",
+          "rho_anther",
+          "rho_stigma",
+          "rho_pedicel",
+          "sepal",
+          "bud_rho",
+          "cam_petal",
+          "cam_petal_light",
+          "cam_petal_back",
+          "cam_filament",
+          "cam_anther",
+          "cam_style",
+          "bud_cam",
+          "rho_capsule",
+          "cam_capsule",
+          "capsule_suture",
+          "soil",
+          "litter_deep",
+          "litter_tan",
+          "litter_decay",
+          "grass_light",
+          "grass_shadow",
+          "grass_dry",
+          "stone"
+        ],
+        "actual_native_raw_closed_bud_position_sha256": "f0371bb7a119cc39a0f61d7b871fe43a91ce39f8ae4403c21e769c0ee32ad255",
+        "actual_native_raw_corner_vertex_sha256": "c967281d798da18cc30417cb57f1e3c3620cc6758f380cfc5211ca8774d8079d",
+        "actual_native_raw_material_index_sha256": "929af5c4e0c81368a47dc5f29f0da179d7327127568af125fd974492d451c59f",
+        "actual_native_raw_polygon_offsets_sha256": "17a18179c1d37d27381baa8ccde13d1537792df57501331b8f68cc04508200ed",
+        "actual_native_raw_position_sha256": "99a6b04d2ca05ba1ef2fba934a26b57301e2bed5bda940cb05fcdba2f73fcc6c",
+        "actual_native_raw_sharp_face_sha256": "690daaaf78b3254e0e352df77132f7549eeb6f971840f24d4da7923a8acb5a0a",
+        "actual_native_vertex_count": 23826,
+        "source_actual_native_sharp_face_block_padding_bytes": 1
+      },
+      "diagnostic_original_pure_folded_coordinate_delta_m": 9.104895199428525e-09,
+      "diagnostic_original_pure_open_coordinate_delta_m": 9.463009560854495e-09,
+      "original_variant": 6
+    },
+    {
+      "actual_metric_tissue_fields_sha256": {
+        "V266 finite radial transverse": "3d352c876b2724e0916fe7318df168d3296242d9e368658a7c664e9d18c040cf",
+        "V266 genuine petal tissue": "6d60e02b75aa9e4838ddbd1830eebcc8842030eeee1af832d1777290f63a84bf",
+        "V266 original open tissue metric": "0567d700f271fafc043779b303484b386c230bbde385872dcf11a7d4cab01449",
+        "V266 petal axial side lobe": "367e0ae99e77edd92fa2f195d663e195f89191d6672bd615321f5439ce3c71a8"
+      },
+      "actual_native_finite_shell_receipt": {
+        "actual_original_closed_shape_and_all_noncorolla_coordinates_exact": true,
+        "actual_original_corolla_face_count": 15200,
+        "actual_original_corolla_material_face_counts": {
+          "rho_fleck": 227,
+          "rho_petals": 6650,
+          "rho_petals_inside": 5549,
+          "rho_throat": 2774
+        },
+        "actual_original_corolla_vertex_count": 15200,
+        "actual_original_noncorolla_points_masked": 8626,
+        "real_native_shells": [
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04050396867096425,
+            "actual_open_shell_thickness_range_m": [
+              0.00038134159649544645,
+              0.0003813491440363958
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008801635061911641,
+              0.04294163545646101
+            ],
+            "actual_original_max_fold_displacement_m": 0.014409184849667854,
+            "actual_shell_points": 800,
+            "real_shell_index": 0,
+            "source_vertex_range": [
+              33,
+              833
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.040879161715313826,
+            "actual_open_shell_thickness_range_m": [
+              0.00038487346121783946,
+              0.0003848840986608299
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008883165852190237,
+              0.04333940912187332
+            ],
+            "actual_original_max_fold_displacement_m": 0.014869167959855455,
+            "actual_shell_points": 800,
+            "real_shell_index": 1,
+            "source_vertex_range": [
+              1287,
+              2087
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03578161638809531,
+            "actual_open_shell_thickness_range_m": [
+              0.0003368799599230448,
+              0.00033688794086538925
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007775454260803047,
+              0.03793507633002684
+            ],
+            "actual_original_max_fold_displacement_m": 0.012560689269701811,
+            "actual_shell_points": 800,
+            "real_shell_index": 2,
+            "source_vertex_range": [
+              2541,
+              3341
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.0393487222163803,
+            "actual_open_shell_thickness_range_m": [
+              0.00037046266745548233,
+              0.00037047358531273216
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.00855059650678185,
+              0.04171686424780542
+            ],
+            "actual_original_max_fold_displacement_m": 0.014664653584307035,
+            "actual_shell_points": 800,
+            "real_shell_index": 3,
+            "source_vertex_range": [
+              3795,
+              4595
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.039194164645926906,
+            "actual_open_shell_thickness_range_m": [
+              0.00036900882657086925,
+              0.00036901968332028154
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008517012044681324,
+              0.041553008081669666
+            ],
+            "actual_original_max_fold_displacement_m": 0.014227212299913961,
+            "actual_shell_points": 800,
+            "real_shell_index": 4,
+            "source_vertex_range": [
+              5049,
+              5849
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03633331559368466,
+            "actual_open_shell_thickness_range_m": [
+              0.00034207356035752023,
+              0.0003420838617964684
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007895339963347138,
+              0.03851998169842355
+            ],
+            "actual_original_max_fold_displacement_m": 0.013614219951404922,
+            "actual_shell_points": 800,
+            "real_shell_index": 5,
+            "source_vertex_range": [
+              6303,
+              7103
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04048952120011355,
+            "actual_open_shell_thickness_range_m": [
+              0.0003812035426870651,
+              0.0003812144989767618
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008798497337604684,
+              0.04292632263816109
+            ],
+            "actual_original_max_fold_displacement_m": 0.015098898819314388,
+            "actual_shell_points": 800,
+            "real_shell_index": 6,
+            "source_vertex_range": [
+              7557,
+              8357
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04063406795489333,
+            "actual_open_shell_thickness_range_m": [
+              0.00038256473352330157,
+              0.00038257594130437734
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008829906531961671,
+              0.043079560735207904
+            ],
+            "actual_original_max_fold_displacement_m": 0.01528787927871368,
+            "actual_shell_points": 800,
+            "real_shell_index": 7,
+            "source_vertex_range": [
+              8811,
+              9611
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.0417442104831128,
+            "actual_open_shell_thickness_range_m": [
+              0.0003930181430176038,
+              0.0003930270800989059
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.009071143660490229,
+              0.04425652325178437
+            ],
+            "actual_original_max_fold_displacement_m": 0.015915149220154995,
+            "actual_shell_points": 800,
+            "real_shell_index": 8,
+            "source_vertex_range": [
+              10065,
+              10865
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03815405120645742,
+            "actual_open_shell_thickness_range_m": [
+              0.0003592168473340776,
+              0.00035922439997887576
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008290991394787738,
+              0.04045029469712213
+            ],
+            "actual_original_max_fold_displacement_m": 0.014631722353914916,
+            "actual_shell_points": 800,
+            "real_shell_index": 9,
+            "source_vertex_range": [
+              11319,
+              12119
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.04046375657295446,
+            "actual_open_shell_thickness_range_m": [
+              0.000380958981987615,
+              0.00038097379386252764
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008792897431586523,
+              0.04289900596167829
+            ],
+            "actual_original_max_fold_displacement_m": 0.014787768578797966,
+            "actual_shell_points": 800,
+            "real_shell_index": 10,
+            "source_vertex_range": [
+              12573,
+              13373
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03359741952338428,
+            "actual_open_shell_thickness_range_m": [
+              0.0003163156848304619,
+              0.00031632479716711974
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007300821592305599,
+              0.03561942534697613
+            ],
+            "actual_original_max_fold_displacement_m": 0.011763406396978109,
+            "actual_shell_points": 800,
+            "real_shell_index": 11,
+            "source_vertex_range": [
+              13827,
+              14627
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.037899162198662864,
+            "actual_open_shell_thickness_range_m": [
+              0.0003568145423776542,
+              0.000356826181721384
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008235603808754734,
+              0.04018006648427732
+            ],
+            "actual_original_max_fold_displacement_m": 0.013244243060264884,
+            "actual_shell_points": 800,
+            "real_shell_index": 12,
+            "source_vertex_range": [
+              15081,
+              15881
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03740253159144613,
+            "actual_open_shell_thickness_range_m": [
+              0.00035213947619385877,
+              0.0003521493927632218
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008127684896944948,
+              0.039653539774326674
+            ],
+            "actual_original_max_fold_displacement_m": 0.0143489323460052,
+            "actual_shell_points": 800,
+            "real_shell_index": 13,
+            "source_vertex_range": [
+              16335,
+              17135
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03440718846945553,
+            "actual_open_shell_thickness_range_m": [
+              0.0003239399540882128,
+              0.000323947793092802
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007476786925345323,
+              0.036477932995182615
+            ],
+            "actual_original_max_fold_displacement_m": 0.01191978630505681,
+            "actual_shell_points": 800,
+            "real_shell_index": 14,
+            "source_vertex_range": [
+              17589,
+              18389
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03662716835894197,
+            "actual_open_shell_thickness_range_m": [
+              0.00034484166635156505,
+              0.00034485096511327896
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007959195179623691,
+              0.038831518321035145
+            ],
+            "actual_original_max_fold_displacement_m": 0.01400566422675231,
+            "actual_shell_points": 800,
+            "real_shell_index": 15,
+            "source_vertex_range": [
+              18843,
+              19643
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.039265595989116886,
+            "actual_open_shell_thickness_range_m": [
+              0.0003696796869496309,
+              0.00036969131742922126
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008532533066078403,
+              0.04162873019473943
+            ],
+            "actual_original_max_fold_displacement_m": 0.013667117274829589,
+            "actual_shell_points": 800,
+            "real_shell_index": 16,
+            "source_vertex_range": [
+              20097,
+              20897
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.03665733871286028,
+            "actual_open_shell_thickness_range_m": [
+              0.000345124098415092,
+              0.0003451334193013576
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.007965750997217613,
+              0.03886349980256749
+            ],
+            "actual_original_max_fold_displacement_m": 0.013901262692585433,
+            "actual_shell_points": 800,
+            "real_shell_index": 17,
+            "source_vertex_range": [
+              21351,
+              22151
+            ]
+          },
+          {
+            "actual_baseline_fold_closed_geometry_preserved": true,
+            "actual_moving_original_petal_points": 700,
+            "actual_open_central_axis_length_m": 0.039905352034001335,
+            "actual_open_shell_thickness_range_m": [
+              0.0003757025108817205,
+              0.0003757141961304104
+            ],
+            "actual_open_transverse_diameter_or_width_range_m": [
+              0.008671555117164767,
+              0.04230699185012191
+            ],
+            "actual_original_max_fold_displacement_m": 0.014555976161932806,
+            "actual_shell_points": 800,
+            "real_shell_index": 18,
+            "source_vertex_range": [
+              22605,
+              23405
+            ]
+          }
+        ]
+      },
+      "actual_native_mesh_name": "rhododendron-arboreum | flower anatomy 7",
+      "actual_original_raw_geometry": {
+        "actual_native_corner_count": 93347,
+        "actual_native_face_count": 23959,
+        "actual_native_mesh_material_slots": [
+          "root_bark",
+          "rho_bark",
+          "rho_twig_brown",
+          "twig_rho",
+          "cam_bark",
+          "cam_twig_brown",
+          "twig_cam",
+          "leaf_dark",
+          "leaf_green",
+          "leaf_deep",
+          "leaf_new",
+          "rho_under",
+          "cam_under",
+          "vein_rho",
+          "vein_cam",
+          "leaf_vein_shadow",
+          "rho_petals",
+          "rho_petals_inside",
+          "rho_throat",
+          "rho_fleck",
+          "rho_filament",
+          "rho_anther",
+          "rho_stigma",
+          "rho_pedicel",
+          "sepal",
+          "bud_rho",
+          "cam_petal",
+          "cam_petal_light",
+          "cam_petal_back",
+          "cam_filament",
+          "cam_anther",
+          "cam_style",
+          "bud_cam",
+          "rho_capsule",
+          "cam_capsule",
+          "capsule_suture",
+          "soil",
+          "litter_deep",
+          "litter_tan",
+          "litter_decay",
+          "grass_light",
+          "grass_shadow",
+          "grass_dry",
+          "stone"
+        ],
+        "actual_native_raw_closed_bud_position_sha256": "6a4125cba997b2b0e69c3342ee82bc4067cbfcff85902ee37ad377e6756098d1",
+        "actual_native_raw_corner_vertex_sha256": "c967281d798da18cc30417cb57f1e3c3620cc6758f380cfc5211ca8774d8079d",
+        "actual_native_raw_material_index_sha256": "a2c6945646f3fb6eb11d58f5cae2c4e6d95c2a8146b1eaf51af7cbc8673435f7",
+        "actual_native_raw_polygon_offsets_sha256": "17a18179c1d37d27381baa8ccde13d1537792df57501331b8f68cc04508200ed",
+        "actual_native_raw_position_sha256": "ffb473c3027807a991d4d6a79d396ce2d80cbb591a12dcd8b274f72d4bbee927",
+        "actual_native_raw_sharp_face_sha256": "690daaaf78b3254e0e352df77132f7549eeb6f971840f24d4da7923a8acb5a0a",
+        "actual_native_vertex_count": 23826,
+        "source_actual_native_sharp_face_block_padding_bytes": 1
+      },
+      "diagnostic_original_pure_folded_coordinate_delta_m": 1.0046133048156467e-08,
+      "diagnostic_original_pure_open_coordinate_delta_m": 8.212303427074533e-09,
+      "original_variant": 7
+    }
+  ],
+  "local_only": true,
+  "remote_readback_verified": false,
+  "scope": "Exact actual saved-original petal finite tissue coordinates, genuine original open and closed corolla, all noncorolla vertices unmodified. Original raw native geometry/material/smooth/closed attribute byte identities retained. New derived editable shader fields only; no native changes or final art claim.",
+  "species": "rhododendron-arboreum"
+}
