@@ -1,0 +1,26 @@
+{
+  "base_github_commit": "feec6fed69040ee585a6f072eb1e638821e55fb1",
+  "files": [
+    {
+      "bytes": 3602,
+      "path": "floral-v268r-grounded-young-reconstruction-source/README.md",
+      "sha256": "06fd674f7fae78344c3712f274def47cb7514860587445ca9205becae6832a54"
+    },
+    {
+      "bytes": 7600,
+      "path": "floral-v268r-grounded-young-reconstruction-source/plant_graph.py",
+      "sha256": "1ec68d8695914642f25a291b0b576987291e72470ab7ee045d6ff1c448dce4b1"
+    },
+    {
+      "bytes": 8705,
+      "path": "floral-v268r-grounded-young-reconstruction-source/prepare_recovery_engine.py",
+      "sha256": "c489c6b282829883991cfbc4ce40a501e49bab543d395d843cc28d2386e6bd47"
+    },
+    {
+      "bytes": 2938,
+      "path": "floral-v268r-grounded-young-reconstruction-source/prepared-source-hashes.json",
+      "sha256": "ef7a8b6f2eef9e53d5d84ac3941c06fb38ac61fc49ec83ed4ea7fdbd5b62fc3e"
+    }
+  ],
+  "scope": "New reproducible ordinary source. Exact baseline SHA pins; pure topology checked but no native launch or optical approval."
+}
