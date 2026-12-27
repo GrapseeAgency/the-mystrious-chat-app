@@ -1,0 +1,333 @@
+{
+  "scope": "Actual nine-actor new Silk juvenile compound-leaf complete interstitial half-date donor source contact check. Real fixed parent side-edge attachment, actual original donor topology/day expansion, true old wood and actual source owners, both face fans, exact closest diagnostic. Nontrivial leaf scale >=.03; smaller leaf primordia and original other organs/full between-date proof separate.",
+  "species": "silk",
+  "actual_source_plan_sha256": "7a373ecfb032719811520efa03d07e95409b58bdf3e81b0179064f87a71693ea",
+  "actual_source_donor_numeric_receipt_sha256": "055261f74962297983f1f8e93fd70f3ffffe64b8e1ee21707e913b20e50c6f23",
+  "actual_source_halfdate_range": [
+    220,
+    254
+  ],
+  "actual_source_halfdates": 35,
+  "actual_narrow_triangle_tests": 2278918,
+  "actual_source_exact_separated_conservative_pairs": 0,
+  "actual_source_intentional_parent_skin_contact_pairs": 4756,
+  "actual_source_held_contacts": [],
+  "actual_all_source_interstitial_donor_contact_gates_pass": true,
+  "rows": [
+    {
+      "frame": 220.5,
+      "actual_nontrivial_source_leaves": 7,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 102147,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 113,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 221.5,
+      "actual_nontrivial_source_leaves": 7,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 101893,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 111,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 222.5,
+      "actual_nontrivial_source_leaves": 7,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 101100,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 111,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 223.5,
+      "actual_nontrivial_source_leaves": 7,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 90369,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 111,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 224.5,
+      "actual_nontrivial_source_leaves": 7,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 76553,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 111,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 225.5,
+      "actual_nontrivial_source_leaves": 7,
+      "actual_small_leaf_primitives_scale_below_point03": 1,
+      "actual_narrow_triangle_tests": 66613,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 111,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 226.5,
+      "actual_nontrivial_source_leaves": 7,
+      "actual_small_leaf_primitives_scale_below_point03": 1,
+      "actual_narrow_triangle_tests": 57682,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 111,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 227.5,
+      "actual_nontrivial_source_leaves": 7,
+      "actual_small_leaf_primitives_scale_below_point03": 1,
+      "actual_narrow_triangle_tests": 53955,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 111,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 228.5,
+      "actual_nontrivial_source_leaves": 8,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 55053,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 130,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 229.5,
+      "actual_nontrivial_source_leaves": 8,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 47856,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 128,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 230.5,
+      "actual_nontrivial_source_leaves": 8,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 41902,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 128,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 231.5,
+      "actual_nontrivial_source_leaves": 8,
+      "actual_small_leaf_primitives_scale_below_point03": 1,
+      "actual_narrow_triangle_tests": 39386,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 126,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 232.5,
+      "actual_nontrivial_source_leaves": 8,
+      "actual_small_leaf_primitives_scale_below_point03": 1,
+      "actual_narrow_triangle_tests": 38467,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 126,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 233.5,
+      "actual_nontrivial_source_leaves": 8,
+      "actual_small_leaf_primitives_scale_below_point03": 1,
+      "actual_narrow_triangle_tests": 37860,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 126,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 234.5,
+      "actual_nontrivial_source_leaves": 8,
+      "actual_small_leaf_primitives_scale_below_point03": 1,
+      "actual_narrow_triangle_tests": 37565,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 126,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 235.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 51097,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 236.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 46439,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 237.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 46522,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 238.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 50098,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 239.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 64744,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 240.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 67048,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 241.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 68555,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 242.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 68943,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 243.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 69753,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 244.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 70669,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 245.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 71341,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 246.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 71860,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 247.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 72154,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 248.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 72454,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 249.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 72572,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 250.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 72767,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 251.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 73075,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 252.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 73290,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 149,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 253.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 73477,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 147,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 254.5,
+      "actual_nontrivial_source_leaves": 9,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 73659,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 147,
+      "actual_source_failures": []
+    }
+  ]
+}

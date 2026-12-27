@@ -1,0 +1,81 @@
+{
+  "files": [
+    {
+      "bytes": 6681,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/sweetgum_v33_rounded_root_cork_ridge_source.py",
+      "sha256": "db77c278bbc868266a4128dbe2cde959838e844e964e444b7a27c9a6e9c57fc6"
+    },
+    {
+      "bytes": 433118,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-V33-Rounded-Root-Physical-Cork-Ridge-Plan.json",
+      "sha256": "a54d15b66c01028c7030983c6c7c97fc616d4ad238bd58e7a45ae2674b63af36"
+    },
+    {
+      "bytes": 577,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-V33-Rounded-Root-Physical-Cork-Point-Support-Proof.json",
+      "sha256": "baab0667d8ae8d1c006ac9840b08b9b6a4da8304bbf612ee023ba028287bbfa5"
+    },
+    {
+      "bytes": 6865,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/audit_sweetgum_cork_interiors_v33.py",
+      "sha256": "98bfe081f55f4347a4097b1b54fb46178d4188546c5dab47d7a65628ac8b82b2"
+    },
+    {
+      "bytes": 9715,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-V33-Rounded-Root-Physical-Cork-Strict-Interiors-Proof.json",
+      "sha256": "1bdd8fbcbe4b587578f16e644ee75872b9361c676d12728fc9b735de4fce4669"
+    },
+    {
+      "bytes": 2796,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/filter_sweetgum_rounded_root_cork_v331.py",
+      "sha256": "7126da7ba4f64884c7dbd6293650f082eebf8b08fd3417d8072b89493f7f7eb6"
+    },
+    {
+      "bytes": 428203,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-V331-Rounded-Root-Physical-Cork-Filtered-Plan.json",
+      "sha256": "6cfd7af4fedc6b394274c0ab4af1760eafdc6822fc2d1e2724e4e92b2dc8131e"
+    },
+    {
+      "bytes": 6866,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/audit_sweetgum_cork_interiors_v331.py",
+      "sha256": "bb576af545093671423cc4e38ffd120c0fef20938bdc6bc6eed04928b27b26fe"
+    },
+    {
+      "bytes": 8034,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-V331-Rounded-Root-Physical-Cork-Strict-Interiors-Proof.json",
+      "sha256": "5111182702a8a66687a4ab3a29e323b42d990c52af8e5e0660a306530d4c794d"
+    },
+    {
+      "bytes": 255179,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-Trunk-Cork-Physical-Geometry-Plan-v31.json",
+      "sha256": "19e602f73ae7713969d71687af0d0791299f001a6af97838a727d8a26e792abc"
+    },
+    {
+      "bytes": 7805,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/trunk_cork_source.py",
+      "sha256": "4b9b79f809f3961e7bb1b48a6d1fd5dee3557458864f3954d33a419b29e0c5c5"
+    },
+    {
+      "bytes": 2927,
+      "path": "sweetgum-visible-root-taper-v2/Sweetgum-V22-Rounded-Root-Physical-Source-Closure.json",
+      "sha256": "6f3ef2c225e29f800b284583affc17b73327864659743a4b4387cd418608ff3e"
+    },
+    {
+      "bytes": 5624,
+      "path": "sweetgum-visible-root-taper-v2/sweetgum_v221_rounded_root_variable_contact_soil_source.py",
+      "sha256": "152cdb61b30aec1af7a9860e00d9cf82ce86fe1918f743a087eee1f96306aa87"
+    },
+    {
+      "bytes": 313281,
+      "path": "sweetgum-visible-root-taper-v2/Sweetgum-V221-Rounded-Root-Variable-Contact-Soil-Source-Proof.json",
+      "sha256": "034461b88c9283d28b9b46c02130cf58adc8631a97d876ca7025e6cecb7fd4ee"
+    },
+    {
+      "bytes": 6686,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v451_physical_root_soil_microterrain_source.py",
+      "sha256": "8ac60edeb587c0ee05bbd395386483f8f6a3c48ca83d31ebaa3782375075a57b"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.actual-rounded-root-cork-and-soil-readable-source-closure",
+  "scope": "Actual physical cork full strict screen after exact V33 negative one plate filter; true variable soil source both-diagonal root/grade checks; actual native new candidate and optics pending. Paths relative project root."
+}

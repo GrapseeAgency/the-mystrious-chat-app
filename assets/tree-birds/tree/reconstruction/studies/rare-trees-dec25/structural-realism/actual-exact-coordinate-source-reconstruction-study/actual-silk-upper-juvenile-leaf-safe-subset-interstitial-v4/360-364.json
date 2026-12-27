@@ -1,0 +1,63 @@
+{
+  "scope": "Actual nine-actor new Silk juvenile compound-leaf complete interstitial half-date donor source contact check. Real fixed parent side-edge attachment, actual original donor topology/day expansion, true old wood and actual source owners, both face fans, exact closest diagnostic. Nontrivial leaf scale >=.03; smaller leaf primordia and original other organs/full between-date proof separate.",
+  "species": "silk",
+  "actual_source_plan_sha256": "7a373ecfb032719811520efa03d07e95409b58bdf3e81b0179064f87a71693ea",
+  "actual_source_donor_numeric_receipt_sha256": "055261f74962297983f1f8e93fd70f3ffffe64b8e1ee21707e913b20e50c6f23",
+  "actual_source_halfdate_range": [
+    360,
+    364
+  ],
+  "actual_source_halfdates": 5,
+  "actual_narrow_triangle_tests": 84917,
+  "actual_source_exact_separated_conservative_pairs": 0,
+  "actual_source_intentional_parent_skin_contact_pairs": 17,
+  "actual_source_held_contacts": [],
+  "actual_all_source_interstitial_donor_contact_gates_pass": true,
+  "rows": [
+    {
+      "frame": 360.5,
+      "actual_nontrivial_source_leaves": 1,
+      "actual_small_leaf_primitives_scale_below_point03": 0,
+      "actual_narrow_triangle_tests": 84917,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 17,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 361.5,
+      "actual_nontrivial_source_leaves": 0,
+      "actual_small_leaf_primitives_scale_below_point03": 1,
+      "actual_narrow_triangle_tests": 0,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 0,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 362.5,
+      "actual_nontrivial_source_leaves": 0,
+      "actual_small_leaf_primitives_scale_below_point03": 1,
+      "actual_narrow_triangle_tests": 0,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 0,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 363.5,
+      "actual_nontrivial_source_leaves": 0,
+      "actual_small_leaf_primitives_scale_below_point03": 1,
+      "actual_narrow_triangle_tests": 0,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 0,
+      "actual_source_failures": []
+    },
+    {
+      "frame": 364.5,
+      "actual_nontrivial_source_leaves": 0,
+      "actual_small_leaf_primitives_scale_below_point03": 1,
+      "actual_narrow_triangle_tests": 0,
+      "actual_exact_separated_conservative_pairs": 0,
+      "actual_intentional_true_parent_skin_contacts": 0,
+      "actual_source_failures": []
+    }
+  ]
+}

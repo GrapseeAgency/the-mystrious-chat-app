@@ -1,0 +1,344 @@
+{
+  "actual_source_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "actual_source_plan_sha256": "a54d15b66c01028c7030983c6c7c97fc616d4ad238bd58e7a45ae2674b63af36",
+  "actual_source_plate_count": 215,
+  "elapsed_s": 54.935,
+  "failures": [
+    {
+      "age": 0.906,
+      "original_source_face": 133,
+      "plate": 19,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.906,
+      "original_source_face": 133,
+      "plate": 19,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 133,
+      "plate": 19,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9305,
+      "original_source_face": 133,
+      "plate": 19,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 133,
+      "plate": 19,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.955,
+      "original_source_face": 133,
+      "plate": 19,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 133,
+      "plate": 19,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 0.9775,
+      "original_source_face": 133,
+      "plate": 19,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 133,
+      "plate": 19,
+      "plate_diagonal": 0,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    },
+    {
+      "age": 1.0,
+      "original_source_face": 133,
+      "plate": 19,
+      "plate_diagonal": 1,
+      "strict_crossings": 2,
+      "wood_diagonal": 0
+    }
+  ],
+  "original_local_wood_faces": 2437,
+  "original_local_wood_triangles_each_diagonal": [
+    4804,
+    4804
+  ],
+  "samples": [
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.0,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.019,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.038,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.0605,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.083,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.10650000000000001,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.13,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.155,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.18,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.208,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.236,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.263,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 0,
+      "actual_cortex_alpha_zero_prebirth": true,
+      "age": 0.29,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 53717,
+      "age": 0.3175,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 53679,
+      "age": 0.345,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 53741,
+      "age": 0.3745,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 53948,
+      "age": 0.404,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 54348,
+      "age": 0.43200000000000005,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 54676,
+      "age": 0.46,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 55259,
+      "age": 0.488,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 55754,
+      "age": 0.516,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 56236,
+      "age": 0.546,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 56763,
+      "age": 0.576,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 57302,
+      "age": 0.6054999999999999,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 57806,
+      "age": 0.635,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 58268,
+      "age": 0.663,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 58710,
+      "age": 0.691,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 59101,
+      "age": 0.7195,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 59442,
+      "age": 0.748,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 59694,
+      "age": 0.7775000000000001,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 59973,
+      "age": 0.807,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 60076,
+      "age": 0.8335,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 60165,
+      "age": 0.86,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 60194,
+      "age": 0.883,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 0
+    },
+    {
+      "actual_broad_triangle_pairs": 60277,
+      "age": 0.906,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 4
+    },
+    {
+      "actual_broad_triangle_pairs": 60278,
+      "age": 0.9305,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 4
+    },
+    {
+      "actual_broad_triangle_pairs": 60260,
+      "age": 0.955,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 4
+    },
+    {
+      "actual_broad_triangle_pairs": 60273,
+      "age": 0.9775,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 4
+    },
+    {
+      "actual_broad_triangle_pairs": 60267,
+      "age": 1.0,
+      "strict_plate_vs_other_plate_crossings": 0,
+      "strict_plate_vs_wood_crossings": 4
+    }
+  ],
+  "schema": "anuxeve.sweetgum.physical-cork-v33-strict-interiors-source",
+  "scope": "Strict transverse plate-vs-original local wood and plate-vs-other-plate triangle crossing checks, both triangulations of source and plate faces, all actual visible key meshes and linear midpoints, dormant age <=.30 has alpha zero. Coplanar/tangency and arbitrary time not certified; native/optics separate."
+}

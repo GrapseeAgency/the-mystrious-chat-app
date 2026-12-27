@@ -1,0 +1,60 @@
+{
+  "scope": "Actual native diagnostic still at exact same prior/candidate camera, original actor scene; no source save, no production/full artistic acceptance.",
+  "species": "silk",
+  "mode": "baseline",
+  "view": "rootmacro",
+  "actual_native_source_sha256": "abd82ccf063a798f66661c07e641614886c835685df3062987fcd50b86183f5e",
+  "actual_native_author_sha256": "4a292b5ab8cf23f2430a334a275d4e2df8c8359244a40fc5bf78358635e9e543",
+  "actual_native_stock_receipt_sha256": "bdb12f917ecaf88e08c36dbb9eb902384211d2f3283ce03e0862128d60e05298",
+  "actual_native_png_sha256": "940cc93ef36e1836e577edd297cb3ed53b399e2e6e5adc96e3c727c765d73a5c",
+  "actual_native_png_bytes": 176496,
+  "actual_prior_native_optic_receipt_sha256": null,
+  "actual_original_fixed_macro_plan_sha256": "41d124ca8d379e390785a1af12c752af7b4e3ae5e4ed9cc26daedbdaeb6fb5f9",
+  "settings": {
+    "camera_name": "Temporary reconstructed Silk fixed root macro",
+    "camera_matrix": [
+      [
+        0.9975589513778687,
+        0.037003811448812485,
+        -0.059218477457761765,
+        -0.05393439158797264
+      ],
+      [
+        -0.06982915103435516,
+        0.5286257266998291,
+        -0.8459779620170593,
+        -2.400956630706787
+      ],
+      [
+        1.5373823325504077e-09,
+        0.8480480909347534,
+        0.5299192667007446,
+        1.6584110260009766
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_type": "ORTHO",
+    "lens_mm": 50.0,
+    "ortho_scale_m": 1.5625851154327393,
+    "clip_start": 0.004000000189989805,
+    "clip_end": 100.0,
+    "sensor_width": 36.0,
+    "sensor_height": 24.0,
+    "frame": 738,
+    "dimensions": [
+      384,
+      384
+    ],
+    "samples": 12,
+    "seed": 579,
+    "denoiser": "OPENIMAGEDENOISE",
+    "original_scene_actor_count": 5203,
+    "no_actor_omissions": true
+  },
+  "actual_no_native_source_saved": true
+}

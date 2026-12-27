@@ -1,0 +1,61 @@
+{
+  "files": [
+    {
+      "bytes": 2199,
+      "path": "sweetgum-visible-root-taper-v2/Sweetgum-V21-Repaired-Material-Parent-Root-Taper-Readable-Source-Closure.json",
+      "sha256": "a13d9113698c29828910e8f31c946b5a3f5e8702d5a10f3a46d54f2937bea55e"
+    },
+    {
+      "bytes": 8482,
+      "path": "sweetgum-visible-root-taper-v2/sweetgum_v22_rounded_root_shoulder_source.py",
+      "sha256": "13074e9ef6331168cdcc31c2b4ba9379f8072d3a13fd488546fef83746e390c8"
+    },
+    {
+      "bytes": 332134,
+      "path": "sweetgum-visible-root-taper-v2/Sweetgum-V22-Rounded-Root-Shoulder-Basal-Cambial-Source-Proof.json",
+      "sha256": "a016ebb876939f687cdbac58fb98b14452425b4349c871b685a383b090d2af7b"
+    },
+    {
+      "bytes": 3847,
+      "path": "sweetgum-visible-root-taper-v2/sweetgum_v22_recomputed_basal_chart.py",
+      "sha256": "674b9c54cdd8a73c4e4a5e4a066f8d3e714759b90abfd6451431cd3c0bbc924d"
+    },
+    {
+      "bytes": 1853,
+      "path": "sweetgum-visible-root-taper-v2/Sweetgum-V22-Rounded-Basal-Root-Recomputed-Physical-Chart-Proof.json",
+      "sha256": "1986eb3ed893f9bbc72de45b76d3848a38916be2fc8cce3e41127cacf12e73c1"
+    },
+    {
+      "bytes": 6120,
+      "path": "sweetgum-visible-root-taper-v2/apply_sweetgum_v22_rounded_root_native.py",
+      "sha256": "103bb1131f2b8b133de4d2c56d17e40db360d6b5175486c8a21603352ef8ca6f"
+    },
+    {
+      "bytes": 10104,
+      "path": "sweetgum-visible-root-taper-v2/stock_sweetgum_v22_rounded_root.py",
+      "sha256": "5a0adee9d0a14e2bd04763c5fdb77842d7aafb37e595d4da771978d0d9f91aba"
+    },
+    {
+      "bytes": 12220,
+      "path": "sweetgum-visible-root-taper-v2/guard_sweetgum_v22_rounded_root_exact_clean_stage_author_stock.py",
+      "sha256": "5093b1ade6493650d4675e0d83f532cf311b9a5ac52c2dd90f03990c82440104"
+    },
+    {
+      "bytes": 1607,
+      "path": "sweetgum-f506-visible-bark-material-v2/Sweetgum-V2-Actual-Native-Repaired-Bark-Optic-Readable-Receipt-Closure.json",
+      "sha256": "956b746e297734ee475e5c19f57e5acbd12ee7376c70a96ef263419f72478c30"
+    },
+    {
+      "bytes": 4918,
+      "path": "sweetgum-f506-visible-bark-material-v2/sweetgum_v31_interlaced_angular_cork_ridge_atlas.py",
+      "sha256": "beafe947cba73413ad928a1064e11c37c79364407d6f78d79fb85ff7b6d5c0ad"
+    },
+    {
+      "bytes": 28508,
+      "path": "sweetgum-f506-visible-bark-material-v2/Sweetgum-V31-Interlaced-Angular-Cork-Ridge-Material-Atlas-Source-Proof.json",
+      "sha256": "52689b92303d2b25accc34d791e84be7ed9e4eb7be18a67b6e335fa61d844256"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v22-rounded-root-source-closure",
+  "scope": "Actual source geometry and rederived physically grounded material charts. Exact native author/full stock guards after actual V2 independent stock. Native visual rejected V2 and V22 pending. Actual V31 atlas source physically calmer but physical cork source independent. All readable source relative project root; binary caches regenerated."
+}

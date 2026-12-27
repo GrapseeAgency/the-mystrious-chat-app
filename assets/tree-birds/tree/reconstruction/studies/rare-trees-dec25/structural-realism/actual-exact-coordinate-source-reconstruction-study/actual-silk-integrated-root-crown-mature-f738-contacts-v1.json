@@ -1,0 +1,33 @@
+{
+  "scope": "Independent actual mature source one connected integrated root crown. All nonadjacent triangle self pairs both original fans, refined roof projected orientation, exact previous upper trunk rings and changed source region against every actual old non-root wood source pose. Shared topology adjacent face boundaries excluded. No age/native/optic acceptance.",
+  "actual_source_plan_sha256": "5d8eddcf19cfc95c1828a536095870937107ef5a9b46f42b61542e3fd718fe65",
+  "actual_native_current_source_mature_frame": 738,
+  "actual_old_nonroot_wood_axes": 569,
+  "actual_all_actual_mature_geometry_contacts_pass": true,
+  "rows": [
+    {
+      "fan": 0,
+      "actual_triangle_count": 8446,
+      "actual_self_broad_triangle_pairs": 63030,
+      "actual_welded_shared_vertex_pairs_excluded": 59396,
+      "actual_strict_nonadjacent_self_narrow_checks": 3634,
+      "actual_self_hits": [],
+      "actual_roof_xy_projected_min_double_area": 0.0003011192472720525,
+      "actual_other_wood_broad_axes": 3,
+      "actual_other_wood_changed_triangle_narrow_checks": 42,
+      "actual_other_wood_held": []
+    },
+    {
+      "fan": 1,
+      "actual_triangle_count": 8446,
+      "actual_self_broad_triangle_pairs": 62484,
+      "actual_welded_shared_vertex_pairs_excluded": 59396,
+      "actual_strict_nonadjacent_self_narrow_checks": 3088,
+      "actual_self_hits": [],
+      "actual_roof_xy_projected_min_double_area": 0.0003025003593850606,
+      "actual_other_wood_broad_axes": 3,
+      "actual_other_wood_changed_triangle_narrow_checks": 44,
+      "actual_other_wood_held": []
+    }
+  ]
+}

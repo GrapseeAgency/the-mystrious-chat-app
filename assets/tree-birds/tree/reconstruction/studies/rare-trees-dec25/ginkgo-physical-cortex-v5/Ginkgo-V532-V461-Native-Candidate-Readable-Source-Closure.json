@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "bytes": 2926,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-V532-Actual-Rounded-Root-Physical-Cortex-Readable-Source-Closure.json",
+      "sha256": "7fc42f245fe1d0bafd6dda13b11017d31adc9504e8bcb17bef83994a89319616"
+    },
+    {
+      "bytes": 10021,
+      "path": "ginkgo-physical-cortex-v5/apply_ginkgo_physical_cortex_native_v532.py",
+      "sha256": "83b759003e2d11357bf7458bc94edd6b78f9910eefe1aabb986dc9a9c2c18a83"
+    },
+    {
+      "bytes": 10809,
+      "path": "ginkgo-physical-cortex-v5/stock_ginkgo_physical_cortex_v532.py",
+      "sha256": "35f3e9c87ed523bec58ed76e46d2532e2c94b547ad60714d6f390d2616c5bfe1"
+    },
+    {
+      "bytes": 10911,
+      "path": "ginkgo-physical-cortex-v5/guard_ginkgo_physical_cortex_v532_author_stock.py",
+      "sha256": "afc224e1fd771aa2bc3e025bd45413e9132fb796c3a2e9812e4303d1207d6c8c"
+    },
+    {
+      "bytes": 7584,
+      "path": "ginkgo-visible-root-taper-v4/apply_ginkgo_v461_rounded_root_variable_soil_native.py",
+      "sha256": "3386f11deeaf0081e51377bafe5b65031989e61351ccb72ecaf55b0bcf94d289"
+    },
+    {
+      "bytes": 6859,
+      "path": "ginkgo-visible-root-taper-v4/stock_ginkgo_v461_rounded_root_variable_soil.py",
+      "sha256": "23d075b70062bed142fef35c0e2e5d987e31608de888850a297e43ad06576ec8"
+    },
+    {
+      "bytes": 11670,
+      "path": "ginkgo-visible-root-taper-v4/guard_ginkgo_v461_rounded_root_variable_soil_author_stock.py",
+      "sha256": "bb76fa38e22ac664f76fbf22df1e88b7da3c0f5a06b832a76c2858fd002b49f6"
+    },
+    {
+      "bytes": 6686,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v451_physical_root_soil_microterrain_source.py",
+      "sha256": "8ac60edeb587c0ee05bbd395386483f8f6a3c48ca83d31ebaa3782375075a57b"
+    }
+  ],
+  "schema": "anuxeve.actual-physical-cortex-native-candidate-source-closure",
+  "scope": "Exact new physical cortex with restrained remaining material relief and separate variable soil native sources conditioned on future actual V46 full stock; no native launch or optics."
+}

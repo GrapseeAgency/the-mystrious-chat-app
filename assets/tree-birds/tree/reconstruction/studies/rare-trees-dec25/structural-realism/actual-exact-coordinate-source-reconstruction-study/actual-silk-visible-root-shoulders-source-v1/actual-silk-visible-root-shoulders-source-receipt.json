@@ -1,0 +1,73 @@
+{
+  "scope": "Unverified stronger physical Silk root visible shoulder source, motivated by actual baseline conical stump macro. Actual native earlier repaired physical source, no new separate decorative root toe. Distal/underside/root xy unchanged; original lower trunk z and upper rings stable; strict real contact and optics held.",
+  "actual_baseline_optic_receipt_sha256": "28607e05f14d1b585e96d311588eb3320fd1001d30f0b430ac80ba56113c8b8d",
+  "actual_physical_stock_sha256": "57375fc3b5254c006a4105d821c152f6dd9e3206d060af33f52eff36b4f90283",
+  "actual_new_source_numeric_sha256": "87ea14e25dfe6855758a8358d9863ad12cb572b63e467db50004710f7ff88a30",
+  "actual_new_source_numeric_bytes": 515033,
+  "actual_native_and_full_contacts_held": true,
+  "rows": [
+    {
+      "axis": 0,
+      "actual_native_keys": 55,
+      "actual_original_physical_geometry_sha256": "059ed4c2232a32d1f86f6be1c863f040b35181b1df26e96de36b161249a07ac8",
+      "actual_candidate_geometry_sha256": "d2d1d5f91d5fd7b9790e0bf8e159b85fe234a3dcf351aff1567d360233f88f06",
+      "actual_native_changed_key_count": 46,
+      "actual_max_change_m": 0.09680845874649659,
+      "actual_f738_max_change_m": 0.09680845874649659
+    },
+    {
+      "axis": 1,
+      "actual_native_keys": 55,
+      "actual_original_physical_geometry_sha256": "a79625b2ad6852afeaa7c2ece969fc1b6eaf0094816c53159f81dce67c1cf10f",
+      "actual_candidate_geometry_sha256": "83b4a223d3bbeffe8abc3a9e92f95d97215d08f23aeb539497f1364cfe481157",
+      "actual_native_changed_key_count": 46,
+      "actual_max_change_m": 0.016382699832320213,
+      "actual_f738_max_change_m": 0.016382697969675064
+    },
+    {
+      "axis": 2,
+      "actual_native_keys": 55,
+      "actual_original_physical_geometry_sha256": "55e10300190bbc8d7b45fe16734cdbe78f7b631d6cd75895a0698619bf8a86d0",
+      "actual_candidate_geometry_sha256": "3ca2d50b21e0c36fac4c211163822fe990e34227abe47b1ac20f3a623e42858f",
+      "actual_native_changed_key_count": 46,
+      "actual_max_change_m": 0.02045749733224511,
+      "actual_f738_max_change_m": 0.020457496866583824
+    },
+    {
+      "axis": 3,
+      "actual_native_keys": 55,
+      "actual_original_physical_geometry_sha256": "3e9bb71ea4aa1b000ae857d10a3efc040ea4a4950cdc9b895aa7e55961e955fe",
+      "actual_candidate_geometry_sha256": "3d8efbe6afbbe226d5e3476f17ea27b97256068e8dee88c4975957c1d699c7f8",
+      "actual_native_changed_key_count": 46,
+      "actual_max_change_m": 0.021327925845980644,
+      "actual_f738_max_change_m": 0.02132792118936777
+    },
+    {
+      "axis": 4,
+      "actual_native_keys": 55,
+      "actual_original_physical_geometry_sha256": "f43eedf17de84c3ce0cee73ac81b4b3b9f09969268199092b26627af3e7bc69c",
+      "actual_candidate_geometry_sha256": "23fb4591aeb504c949e7c1f6ff9d291476309808af03105497621c8893c83f16",
+      "actual_native_changed_key_count": 46,
+      "actual_max_change_m": 0.016062370035797358,
+      "actual_f738_max_change_m": 0.016062369802966714
+    },
+    {
+      "axis": 5,
+      "actual_native_keys": 55,
+      "actual_original_physical_geometry_sha256": "4b34a83cd9a1756c78f33dfd4db7f7edfa72e68be8f88fef327a664504d39ff7",
+      "actual_candidate_geometry_sha256": "c4447c471c31eab989d19300577cf4a4bbda752b29f27dd885c41b2c70eeb357",
+      "actual_native_changed_key_count": 46,
+      "actual_max_change_m": 0.021168955136090517,
+      "actual_f738_max_change_m": 0.0211689539719373
+    },
+    {
+      "axis": 6,
+      "actual_native_keys": 55,
+      "actual_original_physical_geometry_sha256": "a232414708c547b7ef0385e512e0b2db262dfe3aba6561230fa0aa79dd4ade78",
+      "actual_candidate_geometry_sha256": "3efa2b0efa06d0fc7d6ded040c1a1f9f93ade18df94769a7ebf5e30c4f06244f",
+      "actual_native_changed_key_count": 46,
+      "actual_max_change_m": 0.020461633801460266,
+      "actual_f738_max_change_m": 0.02046163217164576
+    }
+  ]
+}

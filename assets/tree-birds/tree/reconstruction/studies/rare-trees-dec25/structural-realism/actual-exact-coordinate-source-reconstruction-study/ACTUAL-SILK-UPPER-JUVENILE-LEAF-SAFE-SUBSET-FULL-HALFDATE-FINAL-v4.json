@@ -1,0 +1,24 @@
+{
+  "scope": "All 501 source integer/halfdate sample contact gates for nine new Silk juvenile upper stem compound leaves; real original daylit nursery donors, original old wood and old 3,081 leaf actors, both original face fans, >=.03 nontrivial donor scale. Below .03 primordia, other flower/fruit surfaces (not present in active young source range), sub-halfdate collision and native optical review not claimed. Three failed actors excluded.",
+  "actual_source_total_integer_and_interstitial_dates": 501,
+  "actual_source_all_wood_and_original_leaf_daylit_halfdates_pass": true,
+  "actual_source_new_leaf_count": 9,
+  "actual_source_narrow_triangle_tests": 25545451,
+  "actual_source_intentional_parent_skin_contact_pairs": 42378,
+  "actual_integer_wood_seal_sha256": "6f9df1e6eb1569494651700acfa45194274193e39f7c2f0d7f730bc9eee538b0",
+  "actual_interstitial_wood_source_receipts": {
+    "actual-silk-upper-juvenile-leaf-safe-subset-interstitial-v4/115-149.json": "ab92f42b44316f081fb231b122eb0f04c8806ace74e080fe0e3d3735695546ed",
+    "actual-silk-upper-juvenile-leaf-safe-subset-interstitial-v4/150-184.json": "901bfdc0341aa86bdecba4a3a13cc1f72ca6c19270987fa51811330c4cb79904",
+    "actual-silk-upper-juvenile-leaf-safe-subset-interstitial-v4/185-219.json": "e663644eb4c6e432fb3c548638881d5db52de8ee0c47348d61cbee3adba16da9",
+    "actual-silk-upper-juvenile-leaf-safe-subset-interstitial-v4/220-254.json": "fad0f1bf5607a4fbffa6863befa25866e18a382704e38432684f3c1879520a25",
+    "actual-silk-upper-juvenile-leaf-safe-subset-interstitial-v4/255-289.json": "f71654345fad3342f4150e5e5377420d98a294da5b10905b7d04a68f8010b0c9",
+    "actual-silk-upper-juvenile-leaf-safe-subset-interstitial-v4/290-324.json": "aac0ef21a4d3b3e7eebcaccff729b5f811ae176976f8cd5cd38ea8f279c4779a",
+    "actual-silk-upper-juvenile-leaf-safe-subset-interstitial-v4/325-359.json": "aa0dce6b60cbe1e0cd4fc1610461bbc74193138d8656904d92b2dd2816728a85",
+    "actual-silk-upper-juvenile-leaf-safe-subset-interstitial-v4/360-364.json": "18e81b3a8e86fdc5771d7247ea55901b79f852f6f87402642a1b0688a587ba1c"
+  },
+  "actual_original_old_leaf_source_receipts": {
+    "actual-silk-upper-juvenile-leaf-original-leaf-contact-all-integer-v2.json": "5e33eafa755121ad3fdb0bcc2e857b80cd2651bbbd51129e6150f87144706122",
+    "actual-silk-upper-juvenile-leaf-original-leaf-contact-interstitial-v3.json": "4eb926529238bba08d76d01a3fb349fd57cf41cbcd59ccf055020ddc1eb1c32c"
+  },
+  "actual_native_quaternion_source_receipt_sha256": "d49e718d06918f8eb7c3afaeb4af2e734439992cb9b155f26b369e284b2f3c0b"
+}

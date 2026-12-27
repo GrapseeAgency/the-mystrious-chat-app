@@ -1,0 +1,10 @@
+{
+  "actual_lower_trunk_plates": 140,
+  "actual_mature_relief_m": 0.011233065770853095,
+  "actual_minimum_visible_support_m": 7.998282402089604e-05,
+  "actual_new_exposed_root_plates": 75,
+  "actual_plan_sha256": "a54d15b66c01028c7030983c6c7c97fc616d4ad238bd58e7a45ae2674b63af36",
+  "schema": "anuxeve.sweetgum.v33-actual-rounded-root-physical-cork-point-support",
+  "scope": "Actual physical relief source point-support only; exact interior and native visual separate.",
+  "source_v22_rounded_root_sha256": "a016ebb876939f687cdbac58fb98b14452425b4349c871b685a383b090d2af7b"
+}
