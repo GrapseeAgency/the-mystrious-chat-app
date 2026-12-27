@@ -1,0 +1,9 @@
+{
+  "actual_candidate_ready": false,
+  "actual_failed_age": 2.4,
+  "actual_failing_geometry_error_m": 0.0019139474816712958,
+  "actual_process_exit": 1,
+  "actual_source_compiler_sha256": "00a705a063bc8169a0956bb5fe4ac290d9b0286b5f6754e30e7291c6ea074afe",
+  "actual_unchanged_source_tolerance_m": 0.00056,
+  "scope": "Initial V175 actual source age compiler halted before output due 2.4-year strict actual eligible source interpolation 1.9139474816712958mm. Biologically unchanged local root vertices at newly sampled age still had old native interpolation error; distinct V1752 compensates actual old source prediction across all affected vertices, no threshold waiver."
+}

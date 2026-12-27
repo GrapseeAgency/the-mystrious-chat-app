@@ -1,0 +1,43 @@
+{
+  "actual_mature_side_root_contact_points": 34,
+  "actual_max_shallow_soil_bank_m": 0.009014671417324748,
+  "actual_source_holds": 0,
+  "actual_source_interpolated_key_midpoints": 19,
+  "actual_source_keys": 20,
+  "actual_source_terrain_and_root_clearance_pass": true,
+  "actual_yx_source_grid_station_count": 271,
+  "files": [
+    {
+      "bytes": 2069,
+      "path": "Ginkgo-V47-V471-V551-Recessed-Root-Terrain-Cortex-Source-Draft-Readable-Closure.json",
+      "sha256": "033468d15726cbbf2d244e16901c0ad9185f82fd1e7fd1d38228affc501b2c11"
+    },
+    {
+      "bytes": 966,
+      "path": "Ginkgo-V47-Actual-Recessed-Root-Chart-Readable-Source-Closure.json",
+      "sha256": "43910f1228110f99d91449a285623a9236f94f8d4a9a7684cc8d7d9338c0b222"
+    },
+    {
+      "bytes": 5624,
+      "path": "ginkgo_v471_recessed_root_variable_contact_soil_source.py",
+      "sha256": "faaf9bdf19b7046983cd456f8f2ab719f9ff29f7fd09d9a373ce11fd945f47cb"
+    },
+    {
+      "bytes": 293967,
+      "path": "Ginkgo-V471-Recessed-Root-Variable-Contact-Soil-Source-Proof.json",
+      "sha256": "4e3b4435aa19033457ae948581c929da3ca6a3c77049e3a99a5d7df2e523bc32"
+    },
+    {
+      "bytes": 3147,
+      "path": "derive_ginkgo_v471_recessed_root_physical_soil_cache.py",
+      "sha256": "805ee1b005f569d4af9772a050b6a8c678cfc14adab63b09ecea4d12d26f7a49"
+    },
+    {
+      "bytes": 9842,
+      "path": "ginkgo_v58_actual_root_contact_crumbs_grass_source.py",
+      "sha256": "8e1a743fe10fc13bf637d9d39868a4ebda435fb576c13d265d826c90c2330384"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v471-actual-recessed-root-variable-physical-soil-readable-source-closure",
+  "scope": "Real variable physical fine terrain bank source tied to distinct exact recessed V47 root contact locations, all20 shape keys and19 midpoint both-diagonal root grade bounds pass; original XY terrain stations retained. Distinct V58 fine physical loam crumbs and irregular grass source draft included, its full source proof still pending along with cortex, native, optical review."
+}

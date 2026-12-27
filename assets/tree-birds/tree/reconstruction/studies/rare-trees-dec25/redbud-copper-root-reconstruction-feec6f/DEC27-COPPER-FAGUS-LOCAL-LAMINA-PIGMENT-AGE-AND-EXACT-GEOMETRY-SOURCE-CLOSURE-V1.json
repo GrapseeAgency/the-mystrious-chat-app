@@ -1,0 +1,41 @@
+{
+  "actualAll15OriginalLeafGroups49635StationsPreservationCandidatePrepared": true,
+  "actualIndependentPerInstancePigmentShaderAndOpticsPending": true,
+  "actualNativeGeometryAndMaterialStockReadbackPending": true,
+  "actualSourceOriginalIndexedDonorRosterPass": true,
+  "artAccepted": false,
+  "kind": "Copper Fagus actual original donor-indexed leaf pigment source checkpoint; geometry-identical additive source candidate, actual result native optics pending",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 4318,
+      "path": "fagus_purpurea_leaf_age_pigment_source_v1.py",
+      "sha256": "6ef1a4e5fd87819cb5217df196c9f6b31a16e57717b9fe712f35012fa800ee92"
+    },
+    {
+      "bytes": 8648,
+      "path": "build_fagus_lamina_pigment_source_roster_v1.py",
+      "sha256": "52783e6a144fd70e271a0496431d414b36bae2656bb0ca437490f033525cc60e"
+    },
+    {
+      "bytes": 285100,
+      "path": "COPPER-FAGUS-LOCAL-LAMINA-PIGMENT-SOURCE-V1-PROOF.json",
+      "sha256": "efb9d5a2b28dada922f28ba67da9836637753b358f907b1173b38640757d7530"
+    },
+    {
+      "bytes": 3098,
+      "path": "COPPER-FAGUS-LOCAL-LAMINA-PIGMENT-SOURCE-V1.svg",
+      "sha256": "5f8172aae2878496aca90b5bda8bf7afb1ab47c904886e7cd75348951c9cbfdf"
+    },
+    {
+      "bytes": 6973,
+      "path": "fagus_additive_lamina_pigment_graph_v1.py",
+      "sha256": "24273a4705b8706138231683d390163fb25ea2dd53dfc8e877d72e6885d522d1"
+    },
+    {
+      "bytes": 10239,
+      "path": "patch_fagus_lamina_additive_pigment_candidate_v1.py",
+      "sha256": "93fe7d5da374dbfda43d8e1be737434767950eeb293177a63afc585e93a44652"
+    }
+  ]
+}

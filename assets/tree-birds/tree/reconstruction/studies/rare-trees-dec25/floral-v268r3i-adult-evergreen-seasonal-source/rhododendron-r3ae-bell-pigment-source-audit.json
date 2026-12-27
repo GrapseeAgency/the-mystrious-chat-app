@@ -1,0 +1,57 @@
+{
+  "all_other_source_modules_exact": 24,
+  "changed_module_only": "rhododendron_flower_surface.py",
+  "max_masks": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_pigment_weights": [
+    0.48,
+    0.055,
+    0.54,
+    0.29
+  ],
+  "mean_masks": [
+    0.5410606615167011,
+    0.08817355076565753,
+    0.051374787991244446,
+    0.03699879236495964
+  ],
+  "native_material_or_optical_acceptance": false,
+  "prior_contact_hold_cleared": false,
+  "prior_native_age_branch_and_pedicel_byte_exact": true,
+  "prior_w5_actual_strict_interbell_residual_hold": 9194,
+  "prior_w5_contact_diagnostic_sha256": "efe6285373bf5407236d8db0281e1947007d185998e802c284aee3a0a77fce94",
+  "source_only": true,
+  "source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "e4c0e78763e4f898b2a9271c891b6fc9ad2542bc1bb410fdf97c1c07b312bb04",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "camellia_crown_orientation.py": "6046cede33f7bb55e4908e59921563fff1f2032ffdeeac88f910c04d9295ebc9",
+    "camellia_flower_surface.py": "6757644b5eece854b43f5fc35c5f5d1a17d63842692d677843b3d67fa9978746",
+    "camellia_forest_floor.py": "28db9906bd2d5f466fcab14add591df3b9bb7d9a13e5c813148a4180593627dc",
+    "camellia_leaf_surface.py": "623fc677633b612988db1b9579bbe5af73d682b5b81ee3eafe87ebf7e2376338",
+    "camellia_wood_surface.py": "d6f074050ff02bb81d1dcdd8fb0d34d632ca9a7f6162b12e25fb7339b533e63b",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "dfba12df4dddf09607a4f49b6aef438d7d9cd3a19da8f1f6c33fbe178397326d",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "c25c39a599c1924bebac3f138ff943167380669c09d9f4ea729bd1831fbedb5f",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_crown_orientation.py": "f2f2f72e244974dab17506114502e6e53b554f3665bc9870ea7f4ad51931b714",
+    "rhododendron_flower_surface.py": "ed86e016d542f0c5e7021d6edc5e569c678ce9ea65a4d4aeb88356416e3a12e8",
+    "rhododendron_forest_floor.py": "309b7857a3fe22cab8c0649e724ee1f76b8a8d4e8c0bbc38ea3ad2b6b489cec7",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "uv_periodic_mask_samples": 81191,
+  "w5_bell_geometry_and_anthesis_functions_AST_exact": true
+}

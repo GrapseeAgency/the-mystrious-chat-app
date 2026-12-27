@@ -1,0 +1,175 @@
+{
+  "files": [
+    {
+      "bytes": 20439,
+      "path": "japanese-maple-independent-reconstruction-r1/maple_source_age_pose_and_organ_clock_v175.py",
+      "sha256": "b48be0b2060b49699067755ec575969d00b402291f4b0dd31fc361a81d0133e3"
+    },
+    {
+      "bytes": 4043,
+      "path": "japanese-maple-independent-reconstruction-r1/screen_maple_v175_actual_low_root_collar_and_first_node.py",
+      "sha256": "784c8d089ad3191127503d7f0b2443ed2d7c7e8d06e471e2fede25baebd38904"
+    },
+    {
+      "bytes": 12874,
+      "path": "japanese-maple-independent-reconstruction-r1/v175-actual-low-root-collar-first-node-source-proof.json",
+      "sha256": "a3bfa9318683f8515fc8095b67e8f45fa2ef11799e3381c03dca573127e3b3ff"
+    },
+    {
+      "bytes": 5971,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v175_actual_curved_first_internode.py",
+      "sha256": "71513c80d5239e9e056b4098495c388bf46dbf8ea2854c1bc06eff431a7fbc6f"
+    },
+    {
+      "bytes": 6099,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v1751_actual_curved_first_internode.py",
+      "sha256": "495ff6f15966d89f05c609fd56f8c0a7d45c65cc50622a851b1783393cd4f750"
+    },
+    {
+      "bytes": 14070,
+      "path": "japanese-maple-independent-reconstruction-r1/v175-curved-internode-held-incorrect-screen-dict-proof.json",
+      "sha256": "ca9e8274e8132e6645abe77614ba5d58009b587a42409d7c059d565ec9cec3ac"
+    },
+    {
+      "bytes": 8119,
+      "path": "japanese-maple-independent-reconstruction-r1/v1751-actual-curved-first-internode-source-proof.json",
+      "sha256": "1f3714c3cdf8247d6296ab6d4e2109e6e459a98f20ed2b0079a0212f2e5fd3c8"
+    },
+    {
+      "bytes": 5655,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v175_actual_visible_apical_bud_source.py",
+      "sha256": "e4ea031043aeb2b0215178127cf4158fd5e9aa16530718c69cdcffb47b707f6d"
+    },
+    {
+      "bytes": 27569,
+      "path": "japanese-maple-independent-reconstruction-r1/v175-actual-visible-apical-bud-source-proof.json",
+      "sha256": "2e087c914ba3fd2e517485630825bfac80d201dbac3fe74d47170fd9c1cb6996"
+    },
+    {
+      "bytes": 6174,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v175_actual_seedling_microhabitat.py",
+      "sha256": "4e7920ba143e4a5e6bd2486d681096aa505054047a8c292e2eda065f508d30ce"
+    },
+    {
+      "bytes": 908,
+      "path": "japanese-maple-independent-reconstruction-r1/v175-actual-seedling-microhabitat-source-proof.json",
+      "sha256": "53e42b8ef9ea98883c64a6d0c497809cf5770923c975f7e6bd74c64a3d38f3f7"
+    },
+    {
+      "bytes": 2544,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v175_actual_curved_shade_grass.py",
+      "sha256": "990d38ca43eb294b8a86a38c669989a1c06374f2ceacd46446158b9b8ac4adad"
+    },
+    {
+      "bytes": 602,
+      "path": "japanese-maple-independent-reconstruction-r1/v175-actual-curved-shade-grass-source-proof.json",
+      "sha256": "9db0e727f76e60ef019085d10ddd94da8d7e51505d6ac098ba5ce7c9945a3bb4"
+    },
+    {
+      "bytes": 6169,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v175_sparse_low_root_on_actual_v174.py",
+      "sha256": "00a705a063bc8169a0956bb5fe4ac290d9b0286b5f6754e30e7291c6ea074afe"
+    },
+    {
+      "bytes": 674,
+      "path": "japanese-maple-independent-reconstruction-r1/v175-sparse-low-root-actual-prior-interpolation-held-readback.json",
+      "sha256": "48d44bd4d8d527852420b112c9d05f0ed36c56167b3cfbb902df71616f4a7cbf"
+    },
+    {
+      "bytes": 6402,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v1752_sparse_low_root_on_actual_v174.py",
+      "sha256": "cc9a14b5fd9957eae6a249bed019dab4460d556881dd9ca1073cc2be79f009e1"
+    },
+    {
+      "bytes": 24843,
+      "path": "japanese-maple-independent-reconstruction-r1/v1752-sparse-low-root-on-v174-source-proof.json",
+      "sha256": "88af8eddb8a73086629d4863c051e366971e74a0308d6d33d7b6724a4ac86a66"
+    },
+    {
+      "bytes": 6239,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_maple_v1752_continuous_native_source_microhabitat.py",
+      "sha256": "b366e032c3a4b51955033c591a1f200f95e14b01fc0cedb94ccc3d9c13027dc5"
+    },
+    {
+      "bytes": 1020,
+      "path": "japanese-maple-independent-reconstruction-r1/v1752-continuous-native-source-microhabitat-proof.json",
+      "sha256": "9dc1045ac85f14055050354d962a21689026feaac53bd1d08bd8e174440010ca"
+    },
+    {
+      "bytes": 2292,
+      "path": "japanese-maple-independent-reconstruction-r1/native_maple_v1752_additive_low_root_fields.py",
+      "sha256": "a0210e28dabb2eda173bf542fe2a3c087b9a38a6c5b93b79ed44a98eb495f03c"
+    },
+    {
+      "bytes": 5686,
+      "path": "japanese-maple-independent-reconstruction-r1/native_maple_v1751_actual_curved_first_internode_fields.py",
+      "sha256": "4e06191a2318ac194f06a29a4210c6960cd5427917f19e27ecdf74a3b833ef41"
+    },
+    {
+      "bytes": 4154,
+      "path": "japanese-maple-independent-reconstruction-r1/native_maple_v175_actual_apical_bud_fields.py",
+      "sha256": "1e0c1de8ed63e1a430c60c1a5c4b60b9e8e91f5b63baf2b5c3917c553794e902"
+    },
+    {
+      "bytes": 6687,
+      "path": "japanese-maple-independent-reconstruction-r1/native_maple_v175_physical_loam_grass_root_color.py",
+      "sha256": "ce5933a742f479035bf4d5a42ea5142d1d171c5da9f33cf0730fb8871b2421ee"
+    },
+    {
+      "bytes": 4303,
+      "path": "japanese-maple-independent-reconstruction-r1/native_author_maple_v1752_independent_patch.py",
+      "sha256": "d39621817589d5ca075f5603c1fa57b969dcd28411bfb828199e430668cc8d27"
+    },
+    {
+      "bytes": 4637,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v1751_actual_curved_internode.py",
+      "sha256": "e8ef3e5b742390795a9682b02abf705fcda99d2d4fc9ab7a439772d86a3a8f77"
+    },
+    {
+      "bytes": 2820,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v175_apical_bud_stock.py",
+      "sha256": "7f8a295d9845756a3bd4f8f88f5271819cd46f05423f309962dd4db990db33bb"
+    },
+    {
+      "bytes": 4991,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v175_actual_loam_grass.py",
+      "sha256": "f1efd3c6da4443bebffcde57e31e18ef56e5be58c69719e35115372dc271fdfb"
+    },
+    {
+      "bytes": 8486,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v1752_independent_patch.py",
+      "sha256": "5b6d3178e8ca19a977222c02c6d7ce5e8355695c25f559d326ad4731afb46abf"
+    },
+    {
+      "bytes": 8664,
+      "path": "japanese-maple-independent-reconstruction-r1/v174-physical-young-cambium-leaf-bud-native-source-checkpoint.json",
+      "sha256": "8188800fb11099b793a0d526a78d37a895525071c2cdf9fdb105d270778e77c9"
+    },
+    {
+      "bytes": 10812,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v1752_patch_guarded.sh",
+      "sha256": "09c7de1f8d7a02ece6631f1127289c4fc7238e48d41d85db652cd427405aee78"
+    },
+    {
+      "bytes": 5001,
+      "path": "fresh-replay-native-root-lane-v1/render_independent_maple_v1752_matched_f43.py",
+      "sha256": "cad363a08ecdb79b07e97ee2b10e51b86df2cd3b42be1041aae0e4e95441b66c"
+    },
+    {
+      "bytes": 2047,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v1752_matched_f43_guarded.sh",
+      "sha256": "3446c69744ed2ec1805d5f98e65b756e0dcd9431eb7fa9101c9844a63c27a731"
+    },
+    {
+      "bytes": 6081,
+      "path": "fresh-replay-native-root-lane-v1/independent-maple-v174-actual-native-author-static-date43-optic-readback.json",
+      "sha256": "c54f9e16a61ff54979aafdb313b039680e952e3651fdebee5f21a488cbcd382a"
+    },
+    {
+      "bytes": 1735,
+      "path": "fresh-replay-native-root-lane-v1/independent-maple-v174-actual-f43-basal-optic-receipt.json",
+      "sha256": "33962e6feb5cf70883ba77252b7af5a4cac7f293f73e9a89fb033806b906b126"
+    }
+  ],
+  "scope": "V1752 independently physical actual source root grade, curved internode, larger actual bud, continuous root-safe loam grains and curved meadow grass, exact previous actual V174 native source lineage. Native patch guard unrun by source worker; actual optic and art acceptance not claimed."
+}

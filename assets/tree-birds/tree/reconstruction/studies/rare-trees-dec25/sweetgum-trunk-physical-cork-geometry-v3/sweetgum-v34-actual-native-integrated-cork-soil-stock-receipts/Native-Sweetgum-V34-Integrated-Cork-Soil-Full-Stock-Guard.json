@@ -1,0 +1,26 @@
+{
+  "actual_full_stock_sha256": "f4bd091563db65f4c463fa7b53dc9793ef02909ef68ce8685f6ad12aa5e4a7f8",
+  "actual_parent_full_stock_sha256": "9a09577aa9a2b0675df6bc145d876b8bea2a7d3be80a995440aa53df08323231",
+  "actual_repaired_parent_sha256": "fa0a51c4111bed96ff4a51e4f46054cae2a513bbb813e9f906ac31dda45f3218",
+  "candidate_author_guard_sha256": "bc1798cfc582f91507b1fb57a233ffe448c8f98b664d76f0074c25cd277f8de0",
+  "candidate_author_sha256": "3cf4821195ea5df35bb2795924bc2adebeecac2ea69f3e007ad3d2b95ba5a512",
+  "candidate_sha256": "44cf603f242ba7646a1ee57d22f5af104ad9f99e5d83da70223d523155bc79f5",
+  "effective_guard": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "result": "success",
+  "sampled_peak_rss_kib": 696644,
+  "schema": "anuxeve.sweetgum.v34-integrated-cork-soil-native-bounded-full-stock-guard",
+  "scope": "Actual independently stocked mother and physical cortex geometry/age plus visible native strict collision probes; optics distinct.",
+  "source_stock_sha256": "a75209c37340a2ce84907d78e8464573e6d8a1ba410d5af1b9935c21bebc2eff",
+  "wall_s": 36.546
+}

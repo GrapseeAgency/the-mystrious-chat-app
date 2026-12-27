@@ -1,0 +1,61 @@
+{
+  "actual_all_native_cortex_shape_keys": 20,
+  "actual_cortex_native_visible_collision_probes": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      82,
+      0,
+      0,
+      0
+    ],
+    [
+      506,
+      60095,
+      0,
+      0
+    ],
+    [
+      615,
+      60081,
+      0,
+      0
+    ]
+  ],
+  "actual_independent_native_cortex_faces": 4280,
+  "actual_independent_native_cortex_vertices": 4494,
+  "actual_native_full_stock_pass": true,
+  "actual_native_master_sha256": "44cf603f242ba7646a1ee57d22f5af104ad9f99e5d83da70223d523155bc79f5",
+  "actual_native_optical_acceptance": false,
+  "actual_native_stock_sha256": "f4bd091563db65f4c463fa7b53dc9793ef02909ef68ce8685f6ad12aa5e4a7f8",
+  "actual_soil_native_source_max_error_m": 2.384185791015625e-07,
+  "actual_stock_guard_sha256": "149c0002d04421635b7fb601d9e866c5353a4314218a717c5bbaa945bdbd1175",
+  "files": [
+    {
+      "bytes": 1906,
+      "path": "Sweetgum-V34-Actual-Native-Integrated-Cork-Soil-Author-Readable-Receipt-Closure.json",
+      "sha256": "b4ea9003b9da8402c09a8f1ef146a0bc7eb29d4df17205da28ae4c6e44583fd0"
+    },
+    {
+      "bytes": 1321,
+      "path": "Sweetgum-V34-Integrated-Physical-Cork-Soil-Same-Ray-Optic-Readable-Source-Closure.json",
+      "sha256": "29c01767da0095b1576fb466ac47fc24163494abad024f707c9d205db565d8c5"
+    },
+    {
+      "bytes": 10946,
+      "path": "sweetgum-v34-actual-native-integrated-cork-soil-stock-receipts/Native-V34-Full-Readback.json",
+      "sha256": "f4bd091563db65f4c463fa7b53dc9793ef02909ef68ce8685f6ad12aa5e4a7f8"
+    },
+    {
+      "bytes": 1259,
+      "path": "sweetgum-v34-actual-native-integrated-cork-soil-stock-receipts/Native-Sweetgum-V34-Integrated-Cork-Soil-Full-Stock-Guard.json",
+      "sha256": "149c0002d04421635b7fb601d9e866c5353a4314218a717c5bbaa945bdbd1175"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v34-actual-native-integrated-cork-soil-full-stock-readable-receipt-closure",
+  "scope": "Actual independent reopened full V34 native stock with exact previous rounded mother, actual physical cork keys/chart fields, corrected material age, V31 artist atlas and real variable terrain shape/age. Actual native f506/f615 strict cork-vs-wood/other-cork zero. Actual same-ray optical art judgment remains distinct."
+}
