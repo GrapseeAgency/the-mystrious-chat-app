@@ -1,0 +1,123 @@
+# REVIEW-ONLY DRAFT. Do not place in .github/workflows or dispatch without
+# explicit root authorization. Exactly one workflow_dispatch; no schedules,
+# push triggers, deployment or external token. Use normal latest-main fast-forward, one bounded non-fast-forward reattempt.
+name: Rainbow Eucalyptus V42 cold ordinary-source replay
+on:
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Immutable verified main ancestor commit with exact source closure
+        required: true
+        type: string
+      publish_main:
+        description: Explicitly authorize additive publication after all gates
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: rare-tree-rainbow-eucalyptus-cold-native-v42
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      SOURCE_COMMIT: ${{ inputs.source_commit }}
+      RARE: assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25
+    steps:
+      - name: Checkout exact source commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # official v4.2.2
+        with:
+          ref: ${{ inputs.source_commit }}
+          fetch-depth: 1
+          persist-credentials: true
+          # No LFS checkout or historical native binary needed.
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rainbow-eucalyptus/revision-e5/Source/
+            /assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rainbow-eucalyptus/revision-e5/checks/source-checkpoint.json
+            /assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/rainbow-eucalyptus/revision-e5/checks/structural-source-proof.json
+            /assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/eucalyptus-github-reconstruction-r1/*.py
+            /assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/fresh-replay-native-root-lane-v1/*.py
+            /assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/fresh-replay-native-root-lane-v1/euc_v42_cold_replay_contract.json
+            /assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25/no_network_official_blender_432_exec.py
+      - name: Validate immutable main ancestry and source-only scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          git fetch --no-tags --depth=256 origin refs/heads/main:refs/remotes/origin/main
+          git merge-base --is-ancestor "$SOURCE_COMMIT" refs/remotes/origin/main
+          test -z "$(git status --porcelain)"
+          # Cold contract, runner and publication source pins validated here;
+          # review and set exact checksums before deploying this draft.
+          test "$(sha256sum "$RARE/fresh-replay-native-root-lane-v1/euc_v42_cold_replay_contract.json"|cut -d' ' -f1)" = 1d5b46ad1ec822479769927a353c76497ecad77e5e76ba86f8da5019e5418369
+          test "$(sha256sum "$RARE/fresh-replay-native-root-lane-v1/cold_replay_euc_v42_from_ordinary_sources.py"|cut -d' ' -f1)" = 575dce782a5f485a3c5c3f94ef619d4b6852d2e71d43c8f059943aac0daef663
+          test "$(sha256sum "$RARE/fresh-replay-native-root-lane-v1/publish_euc_v42_cold_replay_main_only_v2.py"|cut -d' ' -f1)" = 17f97802f31fab3eed1adfa67a3350be1b513e698bb4d557aedfe40d365fdcca
+      - name: Exact source replay runtime
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # official v5.6.0
+        with:
+          python-version: '3.12.16'
+      - name: Install exact scientific source runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+          python -c 'import platform,numpy,scipy; assert (platform.python_version(),numpy.__version__,scipy.__version__)==("3.12.16","2.3.5","1.17.0")'
+      - name: Install official pinned Blender runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          stem=blender-4.3.2-linux-x64
+          base=https://download.blender.org/release/Blender4.3
+          stage="$RUNNER_TEMP/blender-author-runtime"
+          mkdir -m 700 "$stage"
+          curl --proto '=https' --tlsv1.2 --fail --location --max-time 600 --output "$stage/$stem.tar.xz" "$base/$stem.tar.xz"
+          curl --proto '=https' --tlsv1.2 --fail --location --max-time 60 --output "$stage/blender-4.3.2.sha256" "$base/blender-4.3.2.sha256"
+          test "$(stat -c %s "$stage/$stem.tar.xz")" = 368852356
+          (cd "$stage"; awk -v f="$stem.tar.xz" '$2==f || $2=="*"f {print $1 "  " f}' blender-4.3.2.sha256 > SHA256SUMS; test "$(wc -l < SHA256SUMS)" = 1; sha256sum -c SHA256SUMS)
+          # Safe extraction to fresh runner-owned directory. Raw official
+          # executable and OIDN hashes still independently checked in the
+          # existing kernel network-denied guard before every native call.
+          target=/workspace/shared/magnolia-r10-f9645-f9671-native/runtime
+          sudo install -d -m 755 -o "$(id -u)" -g "$(id -g)" "$target"
+          python - "$stage/$stem.tar.xz" "$target" <<'PY'
+          import sys,tarfile
+          with tarfile.open(sys.argv[1])as f:f.extractall(sys.argv[2],filter='data')
+          PY
+          echo "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4  $target/$stem/blender" | sha256sum -c -
+          test -x "$target/$stem/blender"
+          ldconfig -p | grep libseccomp.so.2
+      - name: Cold source exact byte replay and native author + stock
+        shell: bash
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/euc-v42-native-result"
+          python -B "$RARE/fresh-replay-native-root-lane-v1/cold_replay_euc_v42_from_ordinary_sources.py" "$PWD/$RARE" "$O" "$SOURCE_COMMIT" --permit ROOT_COORDINATED_EUC_V42_GITHUB_COLD_REPLAY_ONLY
+      - name: Save actual fresh native and receipts to main, full remote readback
+        if: ${{ inputs.publish_main == true }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Sparse checkout allows ordinary source-only reconstruction. Add
+          # only the new native publication subtree to the sparse patterns.
+          outdir="$RARE/rainbow-eucalyptus/github-cold-native-v42-${SOURCE_COMMIT:0:12}"
+          printf '/%s/\n' "$outdir" | git sparse-checkout add --stdin
+          python -B "$RARE/fresh-replay-native-root-lane-v1/publish_euc_v42_cold_replay_main_only_v2.py" "$PWD" "$RUNNER_TEMP/euc-v42-native-result" "$RARE" "$RUNNER_TEMP/euc-v42-main-readback.json" --permit ROOT_APPROVED_GITHUB_ACTIONS_EUC_V42_ADDITIVE_PUBLICATION
+          cat "$RUNNER_TEMP/euc-v42-main-readback.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain native evidence inside this GitHub run only
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # official v4.6.2
+        with:
+          name: rainbow-euc-v42-run-evidence-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/euc-v42-native-result/Rainbow-Eucalyptus-Fresh-V42.blend
+            ${{ runner.temp }}/euc-v42-native-result/*.json
+            ${{ runner.temp }}/euc-v42-native-result/logs/*.log
+            ${{ runner.temp }}/euc-v42-main-readback.json
+          retention-days: 7
+          if-no-files-found: warn

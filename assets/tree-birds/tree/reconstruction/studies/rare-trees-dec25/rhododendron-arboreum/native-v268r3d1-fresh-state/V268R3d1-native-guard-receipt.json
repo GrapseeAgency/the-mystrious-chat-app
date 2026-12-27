@@ -1,0 +1,28 @@
+{
+  "guard_proof": {
+    "guard": {
+      "as_bytes": 6442450944,
+      "blocked_syscalls": 21,
+      "cpus": [
+        0,
+        1
+      ],
+      "file_bytes": 100663296,
+      "socket_eperm_proofs": 3
+    },
+    "min_host_kib": 6978664,
+    "peak_rss_kib": 1898604,
+    "rc": 0,
+    "seconds": 152.534
+  },
+  "native_receipt_sha256": "2c01bcbb6a4e0ef41b4ad73d3a428d7a8708c6c02292a82371dc16f2ca0bed3d",
+  "native_sha256": "48be416614f85107f785e3f4a536949b3e80206ba8a1dd3356e3e67d0b603b22",
+  "original_guard_sha256": "02e282fe77bd2e1321302e12dced1269819c5563d9867119e5cd8ca4dbed2b60",
+  "runtime_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+  "scope": "Actual bounded fresh native author only, not optical acceptance",
+  "source_botanical_audit_sha256": "b8e8cc2f7a95b608ceab89f4f6cd91d079be1ca1c783e57a113e9b09a79e6464",
+  "source_manifest_sha256": "421aba4083ca101580ba5f12f227c7d99d5b337b4b0363c9254cbaba3d090c8a",
+  "source_root_transfer_sha256": "839285557b7741803f70ee6cd85cc8e1b020ac74445002948def6c542dfb4eee",
+  "source_shade_audit_sha256": "be8af693d648ef1e60c83e0854a6cd300a5586b866c148f2ed1dd1fefd9f6eb2",
+  "species": "rhododendron-arboreum"
+}

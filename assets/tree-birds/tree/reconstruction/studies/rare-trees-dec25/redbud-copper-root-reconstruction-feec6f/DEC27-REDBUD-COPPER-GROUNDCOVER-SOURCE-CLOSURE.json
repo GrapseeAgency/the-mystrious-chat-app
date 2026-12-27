@@ -1,0 +1,44 @@
+{
+  "actualNewNativeStarted": false,
+  "kind": "Dec27 Redbud and Copper newly root-clear individual grass blade source addition; source proofs and author/stock prepared only",
+  "nativeOpticalAcceptancePending": true,
+  "root_contact_source_clearance_gate": true,
+  "source_cache_generated_not_published": true,
+  "source_members": [
+    {
+      "bytes": 11202,
+      "path": "redbud-copper-root-reconstruction-feec6f/build_root_clear_near_groundcover_source_v3.py",
+      "sha256": "6b6993326054388b6dc9fc4423fdc3addeaf994a4403d37c13174b64a76399b9"
+    },
+    {
+      "bytes": 6617,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_root_clear_groundcover.py",
+      "sha256": "692c3a42d78bed70f9102661a34b38d94bfdc8f3e5202f1ddfb968af5396126b"
+    },
+    {
+      "bytes": 4204,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_root_clear_groundcover.py",
+      "sha256": "f90e0c2d63fe152c4bd04dba423a5e67a2ad6bf67f9d43c816cf3b8852a9701c"
+    },
+    {
+      "bytes": 3417,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_root_clear_groundcover.py",
+      "sha256": "cdb51421e6a4ae648fd63438a2f60128a3cac2fe30854099b9929ee1002c28be"
+    },
+    {
+      "bytes": 3675,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_root_clear_groundcover_stock.py",
+      "sha256": "af06035cf4081d23948f46f44d8c347400f2378f8c059f057ecddae3cebcdb78"
+    },
+    {
+      "bytes": 5838,
+      "path": "rising-sun-redbud/root-clear-groundcover-source-dec27-v3/ROOT-CLEAR-GROUNDCOVER-SOURCE.json",
+      "sha256": "bb60d7dcfd7e3d33dd7c016447f1652e7d4a63e5ef8f9f79e732ad5351e35fa1"
+    },
+    {
+      "bytes": 4341,
+      "path": "copper-beech/root-clear-groundcover-source-dec27-v3/ROOT-CLEAR-GROUNDCOVER-SOURCE.json",
+      "sha256": "6c0b8ccee3b4ffe96a188b8b750772c911861cc2e8c5ee842a3a56e061623922"
+    }
+  ]
+}

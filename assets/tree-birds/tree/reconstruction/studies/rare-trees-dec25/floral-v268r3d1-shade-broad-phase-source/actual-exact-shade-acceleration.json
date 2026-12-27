@@ -1,0 +1,18 @@
+[
+  {
+    "actual_all_blade_rows_equal": true,
+    "canonical_rows_sha256": "789ad0aca7135b72936e354064a6d6e74ae21fb7f01ba4d7df8aefb985a8f00f",
+    "count": 5614,
+    "new_seconds": 3.9961718339909567,
+    "old_seconds": 13.10865743800241,
+    "species": "rhododendron-arboreum"
+  },
+  {
+    "actual_all_blade_rows_equal": true,
+    "canonical_rows_sha256": "802608bf9a70ef4c1c3434275ddedcec5fbe55188c33b0356808f1870e0aa8b9",
+    "count": 6645,
+    "new_seconds": 3.966294273996027,
+    "old_seconds": 11.599894407991087,
+    "species": "camellia-japonica"
+  }
+]
