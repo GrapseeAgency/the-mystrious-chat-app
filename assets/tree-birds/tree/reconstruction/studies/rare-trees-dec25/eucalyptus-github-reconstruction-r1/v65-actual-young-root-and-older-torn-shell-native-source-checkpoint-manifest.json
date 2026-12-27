@@ -1,0 +1,60 @@
+{
+  "paths": [
+    {
+      "bytes": 12166,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v631_v641_exact_inset_cortex_and_metric_fibres.py",
+      "sha256": "be5303cc12d8c10980a351a9454ab338e63de4c4fe1bacf444612fc7c80980c3"
+    },
+    {
+      "bytes": 3578,
+      "path": "eucalyptus-github-reconstruction-r1/native_patch_euc_v65_actual_young_root_and_torn_cortex.py",
+      "sha256": "499b00381e222cb84e28987d8d567962a35f29b34fd528cd03862dd2dc13d6f3"
+    },
+    {
+      "bytes": 9505,
+      "path": "eucalyptus-github-reconstruction-r1/verify_native_euc_v65_actual_refined_shell_stock.py",
+      "sha256": "22ef71b6104996f3693dbe035809749678e5ae6280bee78e031614241408c8f3"
+    },
+    {
+      "bytes": 5040,
+      "path": "eucalyptus-github-reconstruction-r1/verify_native_v65_preserved_old_shell_source.py",
+      "sha256": "a2892a8a89ce8cf5dc945f35667974ce62cdfc966246796e8d25fdaa674a6678"
+    },
+    {
+      "bytes": 5257,
+      "path": "eucalyptus-github-reconstruction-r1/verify_native_euc_v65_preserved_lineage_and_root.py",
+      "sha256": "d8de6f99a55fe705b0c69db5c5be937ee3b1d7a906a76589cf83c48d873aa705"
+    },
+    {
+      "bytes": 4242,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_v65_date_core.py",
+      "sha256": "48ec5cff0bdc8d07983d9ad107961a12676322a246f4b3b489fffc75c4c77449"
+    },
+    {
+      "bytes": 6434,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v65.py",
+      "sha256": "a6b6e95e9788f3122f66d16dc9751b380c4f7a585067d4983e68836e6605ed81"
+    },
+    {
+      "bytes": 4812,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v65_direct_source_author_guarded.sh",
+      "sha256": "a4be9e3164b210ec12d37a941d70c990292cb160cd2f6e65e7463d2abee1d6f6"
+    },
+    {
+      "bytes": 11790,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v65_independent_stock_guarded.sh",
+      "sha256": "b475738b1ae75dcbb805e775c0d882e5d4d3803eba20192611e2ed367861aa81"
+    },
+    {
+      "bytes": 5862,
+      "path": "fresh-replay-native-root-lane-v1/render_euc_v65_exact_stock_matched_scout.py",
+      "sha256": "9475b64d693f911800f4bcdc411e11398ef7822f2d41c48282ff103c2d358a89"
+    },
+    {
+      "bytes": 2080,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v65_exact_stock_scout_guarded.sh",
+      "sha256": "01866f9175dd2b147568957b640189b2637b19b0eb05932c9ab984d5a95723e9"
+    }
+  ],
+  "scope": "Actual young root and older physically cut retained cortex direct native source author and stock/scout guards, not executed by source worker; upstream V62/V631/V641 exact source proof closures required."
+}

@@ -1,0 +1,35 @@
+{
+  "paths": [
+    {
+      "bytes": 3851,
+      "path": "japanese-maple-independent-reconstruction-r1/audit_v1752_actual_native_sdna_text_receipt.py",
+      "sha256": "71eeed3dee440c3f1f5ebf6d1b319c695916230f62b6a7685a3f90cf7cc28b23"
+    },
+    {
+      "bytes": 8608,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v17522_independent_patch.py",
+      "sha256": "6adf20b99fb9171166efab441655bffbd03a423e803299dcf69695a464be9bd5"
+    },
+    {
+      "bytes": 39149,
+      "path": "fresh-replay-native-root-lane-v1/independent-maple-v1752-actual-native-sdna-text-exact.json",
+      "sha256": "7e084287006393e7882567adabd584860c8e462c9c26a5ace891a42fe1c475ed"
+    },
+    {
+      "bytes": 2945,
+      "path": "fresh-replay-native-root-lane-v1/independent-maple-v17521-static-native-sdna-text-name-failure-readback.json",
+      "sha256": "c1495393820b60e77eb8e734e3123427891a9a6e7a4a8fd806110de9b61e4653"
+    },
+    {
+      "bytes": 11061,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v17522_static_date_guarded.sh",
+      "sha256": "b7aa2bdc2fd682ba4a0f7e86cae53ee0173f54f6e389c3863bf9e2ef14b56b24"
+    },
+    {
+      "bytes": 2041,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v17522_matched_f43_guarded.sh",
+      "sha256": "c8edc6af14e68a59aca1f4451d84914e8555882d9f8dd83951c85ea4fd33be0d"
+    }
+  ],
+  "scope": "Actual saved native Text ID and TextLine payload hash, exact stock lookup repair with same prior predicates, no native retry by source worker."
+}

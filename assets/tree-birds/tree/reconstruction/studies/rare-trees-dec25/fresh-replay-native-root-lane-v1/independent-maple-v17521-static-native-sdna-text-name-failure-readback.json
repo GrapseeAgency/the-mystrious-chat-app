@@ -1,0 +1,16 @@
+{
+  "actual_exact_linked_text_payload_sha256": "7e084287006393e7882567adabd584860c8e462c9c26a5ace891a42fe1c475ed",
+  "actual_exact_ordinary_text_payload": "independent-maple-v1752-actual-native-sdna-text-exact.json",
+  "actual_failed_native_log": "Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)\nRead blend: \"/workspace/shared/rare-trees-dec25/fresh-replay-native-root-lane-v1/independent-maple-author-v1752/fresh-source-native.blend\"\nTraceback (most recent call last):\n  File \"/workspace/shared/rare-trees-dec25/japanese-maple-independent-reconstruction-r1/verify_native_maple_v17521_independent_patch.py\", line 69, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/workspace/shared/rare-trees-dec25/japanese-maple-independent-reconstruction-r1/verify_native_maple_v17521_independent_patch.py\", line 27, in main\n    old=q.old_static.read_bytes();assert H(old)=='ae7d6653cb6a748e9ea88623ede87abe221186c68e9a8a3b0412e7c377e08264';old=json.loads(old);prior=json.loads(bpy.data.texts['V1752 literal native lineage and physical artistic source receipt'].as_string());assert prior['actual_previous_native_master_sha256']=='cd3a56e50acc7ab2526b0f21afb18f0a6bc2caa529dfe47d0d6f68a62da09d7e';oldkeys=old['actual_native_shape_key_hashes']+old['actual_native_v173_sparse_key_hashes'];assert prior['actual_old_native560_shape_source_key_hashes']==oldkeys\n                                                                                                                                                         ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nKeyError: 'bpy_prop_collection[key]: key \"V1752 literal native lineage and physical artistic source receipt\" not found'\n\nError: script failed, file: '/workspace/shared/rare-trees-dec25/japanese-maple-independent-reconstruction-r1/verify_native_maple_v17521_independent_patch.py', exiting.\n\nBlender quit\n",
+  "actual_failed_native_log_sha256": "c0dd81948ba4194fcaabd2afbff0a0dead9f170f7e04674e19fdfeb8cd2040c6",
+  "actual_failed_native_static_exit17_root_confirmed": true,
+  "actual_linked_text_line_bytes": 39149,
+  "actual_native_master_sha256": "bc78c6a11e570484d96579e93e829c3fad9cd5678916bb0a58e7ff0e6d39e3ef",
+  "actual_original_failed_static_no_receipt": true,
+  "actual_original_old560_key_hashes_semantically_equal": true,
+  "actual_text_id_raw_block_sha256": "0985e99bd77a9d4d888767a6993d69e580528e87bf096e16093332e63ca80d03",
+  "actual_text_id_raw_name": "TXV1752 literal native lineage and physical artistic source recei",
+  "actual_text_line_block_sha256": "743c013b492d9dc75d4a4a9246ca2e61d08f13179a95cf92c152faafc9b6685c",
+  "actual_text_rna_exact_name": "V1752 literal native lineage and physical artistic source recei",
+  "scope": "Read actual compressed native Blender archive BHEAD/SDNA, Text ID, exact TextLine linked payload. No Blender launch or file modification."
+}

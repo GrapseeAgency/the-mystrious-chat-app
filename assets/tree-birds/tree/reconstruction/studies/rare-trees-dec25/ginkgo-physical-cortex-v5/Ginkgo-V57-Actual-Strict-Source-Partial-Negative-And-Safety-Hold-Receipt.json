@@ -1,0 +1,97 @@
+{
+  "actual_context": "One authorized low-priority strict scan, watchdog host memory floor. Tool stdout observation; not a full source strict proof. No output proof was written before process terminated.",
+  "actual_observed_visible_stdout_rows": [
+    {
+      "age": 0.3175,
+      "broad_pairs": 141373,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "age": 0.345,
+      "broad_pairs": 141296,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "age": 0.3745,
+      "broad_pairs": 140750,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "age": 0.404,
+      "broad_pairs": 140474,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "age": 0.432,
+      "broad_pairs": 140160,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "age": 0.46,
+      "broad_pairs": 139816,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "age": 0.488,
+      "broad_pairs": 139714,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "age": 0.516,
+      "broad_pairs": 139478,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "age": 0.546,
+      "broad_pairs": 139158,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "age": 0.576,
+      "broad_pairs": 139074,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 8
+    },
+    {
+      "age": 0.6054999999999999,
+      "broad_pairs": 138796,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 8
+    }
+  ],
+  "actual_process_exit_code": 6,
+  "actual_source_plan_sha256": "06a6bc0eb15a29236f14189348c1e448ce7ad0cbea86ef043b8ef3f4e49d0fce",
+  "actual_source_point_proof_sha256": "8b17f0aaec8e5e3edb31b3c789ff94bdeb8a747e3aca517e8434648add659e1c",
+  "actual_strict_full_proof_file_exists": false,
+  "actual_watchdog_final_mem_available_kib": 6708844,
+  "actual_watchdog_output": "strict source safety margin hold MemAvailable=6708844",
+  "schema": "anuxeve.ginkgo.v57.actual-partial-strict-source-negative-and-memory-safety-hold",
+  "source_dependencies": [
+    {
+      "path": "audit_pair_connected_physical_cortex_ribbon_interiors_source.py",
+      "sha256": "d3c2f1a3c27ae689eff1fbde3d0ca91335b9923ca796f3e630be64cd812a98db"
+    },
+    {
+      "path": "ginkgo_v57_connected_longitudinal_physical_cortex_ribbons_source.py",
+      "sha256": "9453da2fd356ccc4c5a2e5832f6478e09876590c8e1822f95a65af1b988499b1"
+    },
+    {
+      "path": "diagnose_ginkgo_v57_actual_held_connected_ribbon_wood_faces_source.py",
+      "sha256": "f09dc725a33e0500d8afa693c23bc19aae35fdfd079628f3dc0d154204043a6d"
+    },
+    {
+      "path": "Ginkgo-V57-Connected-Longitudinal-Physical-Cortex-Ribbons-Source-Proof.json",
+      "sha256": "8b17f0aaec8e5e3edb31b3c789ff94bdeb8a747e3aca517e8434648add659e1c"
+    }
+  ],
+  "status": "HELD: actual strict wood intersections at .576 and .6055, then safety watchdog stopped process. No acceptance. Forensic replay must isolate exact wood/ribbon face IDs under safe margin; source correction distinct, no blind rerun."
+}

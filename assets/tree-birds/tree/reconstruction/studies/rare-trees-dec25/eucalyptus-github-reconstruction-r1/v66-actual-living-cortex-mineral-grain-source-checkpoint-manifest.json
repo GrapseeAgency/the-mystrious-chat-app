@@ -1,0 +1,20 @@
+{
+  "paths": [
+    {
+      "bytes": 4832,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v66_actual_living_cortex_mineral_grain_source.py",
+      "sha256": "4874c0e375ac54b838db9c7dd3d5d6cc800dd3da0e53d21014df1a0da8cffe84"
+    },
+    {
+      "bytes": 5353,
+      "path": "eucalyptus-github-reconstruction-r1/v66-actual-living-cortex-mineral-grain-source-proof.json",
+      "sha256": "89577e0872bb733218b073d8622d77b297844cd879ad5bee43f4b274bb88f91f"
+    },
+    {
+      "bytes": 5037,
+      "path": "eucalyptus-github-reconstruction-r1/native_patch_euc_v66_actual_living_cortex_mineral_grain.py",
+      "sha256": "129676f5ceae76b7cbe84049a51e5afdbeb27bd3fe884a9e9fb5416d59a4b178"
+    }
+  ],
+  "scope": "Actual derivative literal source field older local living cortex weathering; distinct source material patch unexecuted."
+}

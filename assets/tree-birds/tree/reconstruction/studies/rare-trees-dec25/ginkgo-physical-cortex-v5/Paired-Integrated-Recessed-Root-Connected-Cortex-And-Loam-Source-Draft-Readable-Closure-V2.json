@@ -1,0 +1,84 @@
+{
+  "actual_source_files": [
+    {
+      "bytes": 5042,
+      "path": "ginkgo-visible-root-taper-v4/materialize_pair_interroot_bole_contact_soil_exact_cache.py",
+      "sha256": "9a79196533b56e43d27c09588df4001f7ede4d3a45dc92032db09107dadad6a2"
+    },
+    {
+      "bytes": 8442,
+      "path": "ginkgo-visible-root-taper-v4/apply_pair_actual_recessed_root_and_interroot_soil_native_source.py",
+      "sha256": "9007b150e8caf66bc2ba8c99eb38a5923aaca3cf8cf7831517cf283f611f889b"
+    },
+    {
+      "bytes": 8143,
+      "path": "ginkgo-visible-root-taper-v4/materialize_pair_recessed_root_chart_from_exact_prior_cache.py",
+      "sha256": "0ac5a43d6e1239aae8100309f7db468fe0127b8ba98d788c17d8982672ad478e"
+    },
+    {
+      "bytes": 7159,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v472_actual_interroot_bole_contact_soil_source.py",
+      "sha256": "263c1b3987be69485f0aa82cbfd33ef07f200bd463f8bba5c9925f725bd897e6"
+    },
+    {
+      "bytes": 7694,
+      "path": "sweetgum-visible-root-taper-v2/sweetgum_v232_actual_recessed_root_interroot_bole_contact_soil_source.py",
+      "sha256": "6d25a1073904864d47105d54c04c0883a4d0a7e5bbae03cfc5fb793bb0df7b4e"
+    },
+    {
+      "bytes": 10677,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v582_actual_root_and_bole_contact_earth_crumbs_grass_source.py",
+      "sha256": "8e61530c0ef5669113e54d6296dac573d61da24e88e83508393edae8825be6d6"
+    },
+    {
+      "bytes": 10796,
+      "path": "sweetgum-visible-root-taper-v2/sweetgum_v39_actual_root_bole_contact_loam_grass_source.py",
+      "sha256": "e8246dece8a200e520a9dff318db7db6f4c804e39baa5c49792a25d7d82b6dfe"
+    },
+    {
+      "bytes": 6751,
+      "path": "ginkgo-visible-root-taper-v4/paired_actual_ground_detail_native_source.py",
+      "sha256": "552ef1618d6b5a1d3386e200c076e94f6d43976fb63431073cebbd7aed1b4544"
+    },
+    {
+      "bytes": 5692,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v58_actual_root_contact_earth_material_source.py",
+      "sha256": "923e4bc7dc7cd866c32caaa379c3ee265f6245608558f98f3f095dd37402a9f5"
+    },
+    {
+      "bytes": 9243,
+      "path": "ginkgo-physical-cortex-v5/paired_recessed_root_connected_shallow_cortex_ribbons_source.py",
+      "sha256": "478f03aa8fb2e66d3bc760d4a07b9337f0df06d1333c9998264ba20518aea702"
+    },
+    {
+      "bytes": 5312,
+      "path": "ginkgo-physical-cortex-v5/audit_pair_connected_trunk_root_cortex_cross_interiors_source.py",
+      "sha256": "4d333130a44266e1d151828a830b951911e3d2421374cedee4793e872fca024c"
+    },
+    {
+      "bytes": 6414,
+      "path": "ginkgo-physical-cortex-v5/paired_connected_physical_cortex_real_living_bark_material_source_v2_exact_visibility.py",
+      "sha256": "9bfa921c29aa28a6568fdd1369c7ab2f427afa29d1eae315d46dd1eb8a1ec7e4"
+    },
+    {
+      "bytes": 7931,
+      "path": "ginkgo-physical-cortex-v5/attach_connected_physical_cortex_ribbon_skin_native_source_cache_v2.py",
+      "sha256": "fb0aba3ec3397a6a9874bb2977801a1ae3c5dfea1a2673d80a26b069ff58d55f"
+    },
+    {
+      "bytes": 4029,
+      "path": "ginkgo-physical-cortex-v5/materialize_pair_connected_cortex_exact_native_positions_cache.py",
+      "sha256": "3c1fbb5d6650cc1bee72cd3a16cd398a5a41ee4d5aee71ba69ee267e5efa5e77"
+    }
+  ],
+  "previous_actual_source_recessed_root_proof_sha256s": {
+    "ginkgo": "2dd6f05ac4e61fd26e6ffd3fcc4d89e7913cc16d88c358c42f94ab7e82df073f",
+    "sweetgum": "3162a30af83b102a113c8f4ea65d1c71f197089bc03f9b8120491aa86b803f6f"
+  },
+  "previous_integrated_full_stock_sha256s": {
+    "ginkgo": "46359c9922bff4e15362789adcaee1cbc26c8b9d77caed41e53de3198bc2be30",
+    "sweetgum": "f4bd091563db65f4c463fa7b53dc9793ef02909ef68ce8685f6ad12aa5e4a7f8"
+  },
+  "schema": "anuxeve.paired-integrated-recessed-root-connected-cortex-and-loam-source-draft-closure-v2",
+  "status": "READABLE SOURCE DRAFT ONLY. No new strict proof, native author/stock or optical acceptance implied. Actual prior V54/V34 native masters fully stocked but visually rejected; original native source/receipts preserved. Each independent positive source terrain/skin proof, exact position caches, combined skin cross proof and full native stock before optics required. The material V2 global visibility floor is exactly consistent with source strict prebirth invisibility <=.30."
+}

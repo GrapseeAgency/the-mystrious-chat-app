@@ -1,0 +1,40 @@
+{
+  "actualNativeAuthorAndStockHeldUntilExactDiagnosedProvenance": true,
+  "actualOriginalAll35GeometryAndSharedSocketProofRetained": true,
+  "actualOriginalOfficialSourceAxisHashMustBeExact": "112b1150d632ca2dabec619266e9c34fcf1172678e627105264f09bbf2a1e96e",
+  "actualPriorReadOnlyDiagnosticAndIndependentPureRecoveryRequired": true,
+  "kind": "Conditional distinct exact official source-axis repair after actual V10 native author hold; no geometry tolerance, no native execution",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 1740,
+      "path": "DEC27-REDBUD-V10-NATIVE-AXIS-GATE-HOLD-DISTINCT-PROVENANCE-SOURCE-CLOSURE.json",
+      "sha256": "a82c15f2d1d419fcd6b75fed106a4a158e5ab95522aeaed8b837afe2cd1f988d"
+    },
+    {
+      "bytes": 11179,
+      "path": "patch_reconstructed_redbud_physical_bark_relief_v10_1_exact_axis_fixture.py",
+      "sha256": "e2e26c4d732ad0183ae15e305fed85bf5b33046aae800593ce7b6e4e14d3751c"
+    },
+    {
+      "bytes": 6483,
+      "path": "run_reconstructed_redbud_physical_bark_relief_v10_1_exact_axis.py",
+      "sha256": "4d1cd757f96e598dab652d0cc84d60ab984ff498f551fbfadd13b7526e29f886"
+    },
+    {
+      "bytes": 6103,
+      "path": "probe_reconstructed_redbud_physical_bark_relief_v10_1_exact_axis.py",
+      "sha256": "67e7cb95c2a422eb941da98567ea7b629c8023465fd08a5cc3b9df43ca55c73f"
+    },
+    {
+      "bytes": 4213,
+      "path": "run_reconstructed_redbud_physical_bark_relief_v10_1_exact_axis_stock.py",
+      "sha256": "9709b5ddb353b6b15c81d19c8400315bec0fd6cbc79b7c3990cf429dd6d78b27"
+    },
+    {
+      "bytes": 7298,
+      "path": "compare_redbud_v10_axis_native_pure_provenance_v1.py",
+      "sha256": "6b7b1e4986ea343863ec901d803cb2547cc311d0b68d90a2ddedf2c46d6cbc06"
+    }
+  ]
+}

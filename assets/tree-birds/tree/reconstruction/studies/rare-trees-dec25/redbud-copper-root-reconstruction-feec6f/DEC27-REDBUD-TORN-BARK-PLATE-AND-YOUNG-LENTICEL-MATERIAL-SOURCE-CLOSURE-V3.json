@@ -1,0 +1,34 @@
+{
+  "actualOriginalLocalAgeAndRootGatesPreservedBySource": true,
+  "actualWoodGeometryAndLifecycleSourceNotEdited": true,
+  "artAccepted": false,
+  "kind": "Distinct Redbud species material-only torn plate and subtle young cane lenticel source preservation, native physical root/crotch stock required first",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 3303,
+      "path": "bark_redbud_plate_visibility_source_v2.py",
+      "sha256": "9dc9cb96f173a0b51c5f1750a6d7aeea3bfe3badb90fbfba3eddb28fc6dbe8d6"
+    },
+    {
+      "bytes": 1661,
+      "path": "REDBUD-BARK-PLATE-VISIBILITY-SOURCE-V2.json",
+      "sha256": "5aa5d0701496053976eeac7c2236a2768f1a4fe269fd2d655c4ce9461f52604a"
+    },
+    {
+      "bytes": 6211,
+      "path": "bark_redbud_torn_plate_lenticel_finish_v3.py",
+      "sha256": "4cfbb1ce05d7efa7aeab9e077259eddf3d9044b9e57c017b5f262ea8f81547ea"
+    },
+    {
+      "bytes": 1586,
+      "path": "REDBUD-TORN-PLATE-LENTICEL-SOURCE-V3-PROOF.json",
+      "sha256": "581bc45c4fdd9a95abb8f26e448b2d366503657430486d38abbbb00da2b92d39"
+    },
+    {
+      "bytes": 4878,
+      "path": "patch_redbud_torn_plate_lenticel_candidate_v3.py",
+      "sha256": "55b4e2715e6484b5d86e175137f4385c7af517cb4075a560f3358e3eb1f18150"
+    }
+  ]
+}

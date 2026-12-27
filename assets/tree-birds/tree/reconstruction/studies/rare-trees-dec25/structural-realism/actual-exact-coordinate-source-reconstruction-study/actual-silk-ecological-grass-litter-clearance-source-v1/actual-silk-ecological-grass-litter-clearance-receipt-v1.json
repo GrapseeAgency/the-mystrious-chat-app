@@ -1,0 +1,130 @@
+{
+  "scope": "Actual pure source prospective woody litter-safe organic blade directions, complete rooted bases/heights/other blades unchanged, conservative continuous twig and all-age source terrain/root/mineral envelope per changed quad. Native held.",
+  "actual_original_envelope_sha256": "4b0af76efcd9cb9686ce8abb4179a09f76ce3168bf64760878d4e82a1869f051",
+  "actual_original_grass_sha256": "adc9be9918318f44d911e8f20126a023abcb7236667bd5808079b4b9cce86f79",
+  "actual_new_numeric_sha256": "b6eedbb713a0d28b06a7249ff5f9f758b18472ab83c2cd65784f1b8d76ac59a7",
+  "actual_local_reoriented_blades": 10,
+  "actual_unchanged_proven_disjoint_blades": 1881,
+  "actual_all_root_triplets_and_vertex_heights_exact": true,
+  "actual_complete_contact_source_pass": false,
+  "actual_held_blades": [
+    116,
+    120,
+    793,
+    796,
+    797,
+    799
+  ],
+  "actual_rows": [
+    {
+      "blade": 65,
+      "actual_base_triplet_exact": true,
+      "actual_all_source_vertex_heights_exact": true,
+      "actual_local_bend_angle_deg": 0,
+      "actual_local_lean_factor": 0.82,
+      "actual_max_xy_shift_m": 0.003631069715443877,
+      "actual_terrain_min_m": -0.0003683092072606087,
+      "actual_terrain_max_m": 0.08768680226057768,
+      "actual_min_quad_area_m2": 1.2077459510673461e-06
+    },
+    {
+      "blade": 66,
+      "actual_base_triplet_exact": true,
+      "actual_all_source_vertex_heights_exact": true,
+      "actual_local_bend_angle_deg": 75,
+      "actual_local_lean_factor": 0.64,
+      "actual_max_xy_shift_m": 0.02492818041426719,
+      "actual_terrain_min_m": -0.0002241889014840126,
+      "actual_terrain_max_m": 0.07264954503625631,
+      "actual_min_quad_area_m2": 8.529970888777453e-07
+    },
+    {
+      "blade": 67,
+      "actual_base_triplet_exact": true,
+      "actual_all_source_vertex_heights_exact": true,
+      "actual_local_bend_angle_deg": -70,
+      "actual_local_lean_factor": 0.64,
+      "actual_max_xy_shift_m": 0.017238698723021542,
+      "actual_terrain_min_m": -0.0008122604340314865,
+      "actual_terrain_max_m": 0.08912818692624569,
+      "actual_min_quad_area_m2": 6.215995034044285e-07
+    },
+    {
+      "blade": 794,
+      "actual_base_triplet_exact": true,
+      "actual_all_source_vertex_heights_exact": true,
+      "actual_local_bend_angle_deg": 0,
+      "actual_local_lean_factor": 0.82,
+      "actual_max_xy_shift_m": 0.006996120655190879,
+      "actual_terrain_min_m": 0.0019023651257157326,
+      "actual_terrain_max_m": 0.07261310331523418,
+      "actual_min_quad_area_m2": 1.4380656694866337e-06
+    },
+    {
+      "blade": 801,
+      "actual_base_triplet_exact": true,
+      "actual_all_source_vertex_heights_exact": true,
+      "actual_local_bend_angle_deg": 155,
+      "actual_local_lean_factor": 1.45,
+      "actual_max_xy_shift_m": 0.08512069181356056,
+      "actual_terrain_min_m": 0.001691536046564579,
+      "actual_terrain_max_m": 0.06113175302743912,
+      "actual_min_quad_area_m2": 1.7299560425749475e-06
+    },
+    {
+      "blade": 802,
+      "actual_base_triplet_exact": true,
+      "actual_all_source_vertex_heights_exact": true,
+      "actual_local_bend_angle_deg": -40,
+      "actual_local_lean_factor": 0.64,
+      "actual_max_xy_shift_m": 0.0292198805305533,
+      "actual_terrain_min_m": 0.0016996944323182106,
+      "actual_terrain_max_m": 0.05515662068501115,
+      "actual_min_quad_area_m2": 5.886252004499878e-07
+    },
+    {
+      "blade": 983,
+      "actual_base_triplet_exact": true,
+      "actual_all_source_vertex_heights_exact": true,
+      "actual_local_bend_angle_deg": 0,
+      "actual_local_lean_factor": 0.82,
+      "actual_max_xy_shift_m": 0.003097430391549355,
+      "actual_terrain_min_m": -0.0006936993449926376,
+      "actual_terrain_max_m": 0.04432317428290844,
+      "actual_min_quad_area_m2": 6.316445188386505e-07
+    },
+    {
+      "blade": 987,
+      "actual_base_triplet_exact": true,
+      "actual_all_source_vertex_heights_exact": true,
+      "actual_local_bend_angle_deg": -15,
+      "actual_local_lean_factor": 0.64,
+      "actual_max_xy_shift_m": 0.00903308606374639,
+      "actual_terrain_min_m": -0.0006763497367501259,
+      "actual_terrain_max_m": 0.03699460718780756,
+      "actual_min_quad_area_m2": 8.554825675805192e-07
+    },
+    {
+      "blade": 1202,
+      "actual_base_triplet_exact": true,
+      "actual_all_source_vertex_heights_exact": true,
+      "actual_local_bend_angle_deg": 10,
+      "actual_local_lean_factor": 0.82,
+      "actual_max_xy_shift_m": 0.011021438110071426,
+      "actual_terrain_min_m": 0.0009910259395837784,
+      "actual_terrain_max_m": 0.06849362188950181,
+      "actual_min_quad_area_m2": 1.6094088759571929e-06
+    },
+    {
+      "blade": 1557,
+      "actual_base_triplet_exact": true,
+      "actual_all_source_vertex_heights_exact": true,
+      "actual_local_bend_angle_deg": 0,
+      "actual_local_lean_factor": 0.64,
+      "actual_max_xy_shift_m": 0.009469630626490942,
+      "actual_terrain_min_m": 0.0013022935017943382,
+      "actual_terrain_max_m": 0.06268000602722168,
+      "actual_min_quad_area_m2": 4.369931005161378e-07
+    }
+  ]
+}

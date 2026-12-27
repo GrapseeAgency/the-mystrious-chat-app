@@ -1,0 +1,45 @@
+{
+  "actualAllOriginalSourceGeometryProofRetained": true,
+  "actualNativeAuthorExit": 19,
+  "actualNativeAuthorOutputAbsent": true,
+  "actualPureAxisReplayPreparedNotRun": true,
+  "actualReadOnlyNativeDiagnosticPreparedNotRun": true,
+  "kind": "Actual Redbud V10 native author negative and strictly distinct read-only provenance source gate preparation",
+  "roster": [
+    {
+      "bytes": 4675,
+      "path": "../rising-sun-redbud/reconstructed-native-physical-bark-relief-v10/Redbud-Fresh-Physical-Bark-Relief.author.log",
+      "sha256": "6fd070ddc8a045d104428beac5aa1efd80635b894db83ce3f8d9f5bb31d40677"
+    },
+    {
+      "bytes": 8017,
+      "path": "patch_reconstructed_redbud_physical_bark_relief_v10.py",
+      "sha256": "20f0cdd0227857f67a68f519f0d2a0b8ddc95e4bbd00f74e47ac4b5b7d67b4f0"
+    },
+    {
+      "bytes": 165847,
+      "path": "REDBUD-PHYSICAL-BARK-RELIEF-AXIS-V10-PROOF.json",
+      "sha256": "d32264c9b643e853a9051b2cc985b38b6cec8b6bda5ca849358355093f2627b3"
+    },
+    {
+      "bytes": 1287,
+      "path": "redbud_v10_axis_float_provenance.py",
+      "sha256": "ab8231cef905a90f8ace47df4cb249a827fe579d38b98b4b6288ef5d8e6a1ff7"
+    },
+    {
+      "bytes": 7565,
+      "path": "diagnose_reconstructed_redbud_v10_native_axis_float_v1.py",
+      "sha256": "2a02b3ee6490a5a73b4fec90e6a16cf593b5228e8ca21e25067cf54405bac6e1"
+    },
+    {
+      "bytes": 5572,
+      "path": "run_reconstructed_redbud_v10_native_axis_float_diagnostic_v1.py",
+      "sha256": "ea3abe19408816b36a10351d66bee47978d47db51a650bc78a85b9aa7ca6900f"
+    },
+    {
+      "bytes": 7298,
+      "path": "compare_redbud_v10_axis_native_pure_provenance_v1.py",
+      "sha256": "6b7b1e4986ea343863ec901d803cb2547cc311d0b68d90a2ddedf2c46d6cbc06"
+    }
+  ]
+}

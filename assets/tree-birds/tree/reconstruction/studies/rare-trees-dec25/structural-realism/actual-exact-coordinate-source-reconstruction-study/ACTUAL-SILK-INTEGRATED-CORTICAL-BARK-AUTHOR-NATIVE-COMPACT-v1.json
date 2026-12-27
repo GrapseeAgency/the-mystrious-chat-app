@@ -1,0 +1,61 @@
+{
+  "scope": "Actual native artist cortex author pass, not independent stock or optics",
+  "exact_files": [
+    {
+      "path": "actual-silk-integrated-cortical-bark-native-v1/actual-integrated-cortical-bark-author-receipt.json",
+      "bytes": 240208,
+      "sha256": "1bfa552935da5f726a6005e5a6e020880fab5f7abadbeb245c54b385f9891ba1"
+    },
+    {
+      "path": "actual-silk-integrated-cortical-bark-native-v1/Persian-Silk-Integrated-Cortical-Bark-v1.author.json",
+      "bytes": 1183140,
+      "sha256": "a023d46ad16f34ff7e1169048b071632b1859f369112c1467d4283e69a899299"
+    },
+    {
+      "path": "actual-silk-integrated-cortical-bark-native-v1/Persian-Silk-Integrated-Cortical-Bark-v1.blend",
+      "bytes": 45092782,
+      "sha256": "8dff294415f66d28da8814182471750a8523138b4b9969bd93d7742e3c2dc9bd"
+    },
+    {
+      "path": "actual-silk-integrated-cortical-bark-native-v1-state/native.log",
+      "bytes": 359,
+      "sha256": "96712ebbcfcfb291ecf3ff9bd549ed746535ae0738a34b14967dc0a3747c26c2"
+    },
+    {
+      "path": "actual-silk-integrated-cortical-bark-native-v1-state/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "author_actual_silk_cortical_bark_v2.py",
+      "bytes": 10354,
+      "sha256": "220c58340d2f4a58893fd76024a195cd737a5fc214340ec4849dead7ee0e711a"
+    },
+    {
+      "path": "run_actual_silk_integrated_crown_cortical_bark_guarded_v2.sh",
+      "bytes": 2757,
+      "sha256": "c2a473df0516a6f403489641f96a4a14ee8ad7c34ebe6180e536ee19b6f3ac90"
+    }
+  ],
+  "actual_native_receipt_summary": {
+    "scope": "Actual species-specific integrated V5 Silk bark source, stable 4,225-point root crown material stations and exact old nonroot coordinates, age-only cortex transitions. Old archived roots and original stem mesh untouched; geometry/old organ stock preserved. Actual artistic optics separate.",
+    "actual_original_native_material_inventory_sha256": "4573fd705f93e6704db0034ca52244d03f3f3cb8b95d019ebe9b480a407585b6",
+    "actual_integrated_atlas_receipt_sha256": "a1125b5219ede2cc97193c72659370aaa54c2ceb6220d7be7f532ec638aa32bd",
+    "actual_original_cortical_atlas_receipt_sha256": "ecffd92f4c89b5d06673536f231bd169d486c4ef0bb5eb5f8dd367e63fe7972a",
+    "actual_visible_wood_actors": 570,
+    "actual_historical_red_color_channels_replaced": 48,
+    "actual_new_red_color_channels_added": 522,
+    "actual_original_noncolor_action_preserved": true,
+    "actual_archived_old_native_wood_keys_preserved": 22731,
+    "actual_original_organ_actions_preserved": 4607,
+    "actual_native_visible_age_color_checks": 1732,
+    "actual_max_native_age_color_residual": 0.0,
+    "actual_native_parent_sha256": "ddeb1baf2837ee63a5fab265731701d68e3772e0e80cc8bc2e28afc5cb2d3013",
+    "actual_parent_stock_sha256": "1b5c835f9487638559d4ba435de231a6182280d7a4616b1817761db4dc8f7ce3",
+    "actual_saved_master_sha256": "8dff294415f66d28da8814182471750a8523138b4b9969bd93d7742e3c2dc9bd",
+    "actual_saved_master_bytes": 45092782,
+    "actual_saved_author_sha256": "a023d46ad16f34ff7e1169048b071632b1859f369112c1467d4283e69a899299",
+    "actual_integrated_cortical_bark_author_pass": true
+  },
+  "actual_final_art_held": true
+}

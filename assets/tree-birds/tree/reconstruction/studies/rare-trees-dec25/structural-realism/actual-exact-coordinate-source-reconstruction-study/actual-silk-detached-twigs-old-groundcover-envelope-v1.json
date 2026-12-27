@@ -1,0 +1,67 @@
+{
+  "scope": "Continuous actual detached twig both triangle fans and exact old ground donor all shape-corner polygon envelope. Potential not exact intersection; no combined acceptance unless resolved.",
+  "actual_original_ground_source_sha256": "3dec1a25965445a7ed62f2def8a44ae1fe234d407c72488327d9f56e3b8873ef",
+  "actual_twig_source_sha256": "19dd5c15321b8cbcb7d078e767664902fdcd5594e177d8c9e145aadd4921469f",
+  "actual_old_original_shape_clock": [
+    [
+      1.0,
+      1.0
+    ],
+    [
+      108.0,
+      0.8600000143051147
+    ],
+    [
+      245.0,
+      0.550000011920929
+    ],
+    [
+      451.0,
+      0.0
+    ],
+    [
+      840.0,
+      0.0
+    ]
+  ],
+  "actual_complete_old_ground_faces": 1235,
+  "actual_envelope_comparisons": 27128,
+  "actual_potential_old_grass_faces": 21,
+  "actual_potential_old_mineral_faces": 0,
+  "actual_proven_disjoint_original_ground_faces": 1214,
+  "actual_rows": [
+    {
+      "axis": 451,
+      "actual_potential_original_grass_faces": [],
+      "actual_potential_original_mineral_faces": []
+    },
+    {
+      "axis": 453,
+      "actual_potential_original_grass_faces": [
+        515,
+        517,
+        700,
+        701,
+        702,
+        703,
+        740,
+        741,
+        742,
+        743,
+        930,
+        938,
+        939,
+        940,
+        941,
+        942,
+        943,
+        944,
+        1147,
+        1148,
+        1149
+      ],
+      "actual_potential_original_mineral_faces": []
+    }
+  ],
+  "actual_full_old_ground_donor_separation_pass": false
+}
