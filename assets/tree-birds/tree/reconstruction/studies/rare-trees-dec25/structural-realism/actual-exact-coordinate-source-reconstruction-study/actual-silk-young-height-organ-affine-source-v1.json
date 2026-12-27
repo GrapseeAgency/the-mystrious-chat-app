@@ -1,0 +1,423 @@
+{
+  "scope": "Actual all supported original Silk organ local action and gates/owner source, actual early visible positive body over both actual daylit/folding leaf donor targets in common positive affine map. All inactive flower/fruit clocks verified. Native/optical held.",
+  "actual_native_support_source_sha256": "ffe4c91aa0e418a1d836eb089d86cddb5bab88e7fd919119a64f6b00eda5d9eb",
+  "actual_growth_source_sha256": "0292e27ec3a0583055c4a11907e1b8beba7ede6e9cbbfaa7342840f8c05588a2",
+  "actual_wood_source_sha256": "ea306030d8bfbe9541121e8e312dae9f2e636b3f5bc2dca93fd569aa9387d527",
+  "actual_all_original_organ_clocks_checked": {
+    "leaf": 3081,
+    "flower": 1290,
+    "fruit": 236
+  },
+  "actual_early_positive_actor_counts": {
+    "leaf": 50,
+    "flower": 0,
+    "fruit": 0
+  },
+  "actual_donor_vertex_pose_checks": 56340432,
+  "actual_min_shared_affine_gap_m": 0.023310011491503392,
+  "actual_held_count": 0,
+  "actual_held_rows": [],
+  "actual_pass": true,
+  "rows": [
+    {
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "axis": 0,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 440,
+      "actual_min_common_affine_gap_m": 0.023310011491503392,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 0001 \u2022 000 axis actual station",
+      "axis": 0,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 440,
+      "actual_min_common_affine_gap_m": 0.03227080025563856,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 0002 \u2022 000 axis actual station",
+      "axis": 0,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 440,
+      "actual_min_common_affine_gap_m": 0.03805798776098218,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 0003 \u2022 000 axis actual station",
+      "axis": 0,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 440,
+      "actual_min_common_affine_gap_m": 0.045316769418998155,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 0004 \u2022 000 axis actual station",
+      "axis": 0,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 412,
+      "actual_min_common_affine_gap_m": 0.09167776952665932,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 0005 \u2022 000 axis actual station",
+      "axis": 0,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 382,
+      "actual_min_common_affine_gap_m": 0.17402956378986723,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 0006 \u2022 000 axis actual station",
+      "axis": 0,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 346,
+      "actual_min_common_affine_gap_m": 0.30576615523058015,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 0007 \u2022 000 axis actual station",
+      "axis": 0,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 346,
+      "actual_min_common_affine_gap_m": 0.30642584103047776,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 0008 \u2022 000 axis actual station",
+      "axis": 0,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 302,
+      "actual_min_common_affine_gap_m": 0.5215433780549908,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 0009 \u2022 000 axis actual station",
+      "axis": 0,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 262,
+      "actual_min_common_affine_gap_m": 0.7086339755193047,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 0010 \u2022 000 axis actual station",
+      "axis": 0,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 178,
+      "actual_min_common_affine_gap_m": 1.2146617601628904,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1269 \u2022 451 axis actual station",
+      "axis": 451,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 346,
+      "actual_min_common_affine_gap_m": 0.12002917825066278,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1270 \u2022 451 axis actual station",
+      "axis": 451,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 262,
+      "actual_min_common_affine_gap_m": 0.2996512569096156,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1271 \u2022 451 axis actual station",
+      "axis": 451,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 226,
+      "actual_min_common_affine_gap_m": 0.3712293920944225,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1272 \u2022 451 axis actual station",
+      "axis": 451,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 178,
+      "actual_min_common_affine_gap_m": 0.45385342130560635,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1273 \u2022 451 axis actual station",
+      "axis": 451,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 134,
+      "actual_min_common_affine_gap_m": 0.5207063157271911,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1274 \u2022 452 axis actual station",
+      "axis": 452,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 134,
+      "actual_min_common_affine_gap_m": 0.5412230485268802,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1275 \u2022 452 axis actual station",
+      "axis": 452,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 92,
+      "actual_min_common_affine_gap_m": 0.6419750595779495,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1276 \u2022 452 axis actual station",
+      "axis": 452,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 92,
+      "actual_min_common_affine_gap_m": 0.6428506208720168,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1277 \u2022 452 axis actual station",
+      "axis": 452,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 46,
+      "actual_min_common_affine_gap_m": 0.7225133510304581,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1278 \u2022 452 axis actual station",
+      "axis": 452,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 2,
+      "actual_min_common_affine_gap_m": 0.7770221372379118,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1279 \u2022 453 axis actual station",
+      "axis": 453,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 262,
+      "actual_min_common_affine_gap_m": 0.39024501760666297,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1280 \u2022 453 axis actual station",
+      "axis": 453,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 226,
+      "actual_min_common_affine_gap_m": 0.47673373004465563,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1281 \u2022 453 axis actual station",
+      "axis": 453,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 134,
+      "actual_min_common_affine_gap_m": 0.6739018990747829,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1282 \u2022 453 axis actual station",
+      "axis": 453,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 92,
+      "actual_min_common_affine_gap_m": 0.7565313134367603,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1283 \u2022 453 axis actual station",
+      "axis": 453,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 46,
+      "actual_min_common_affine_gap_m": 0.8083873087291268,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1284 \u2022 454 axis actual station",
+      "axis": 454,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 92,
+      "actual_min_common_affine_gap_m": 0.7931189351001302,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1285 \u2022 454 axis actual station",
+      "axis": 454,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 92,
+      "actual_min_common_affine_gap_m": 0.7952404803528196,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1286 \u2022 454 axis actual station",
+      "axis": 454,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 46,
+      "actual_min_common_affine_gap_m": 0.9202666091857723,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1287 \u2022 454 axis actual station",
+      "axis": 454,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 46,
+      "actual_min_common_affine_gap_m": 0.9217215310148026,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1288 \u2022 454 axis actual station",
+      "axis": 454,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 2,
+      "actual_min_common_affine_gap_m": 0.9979818373942169,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1289 \u2022 455 axis actual station",
+      "axis": 455,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 226,
+      "actual_min_common_affine_gap_m": 0.6380989210480515,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1290 \u2022 455 axis actual station",
+      "axis": 455,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 178,
+      "actual_min_common_affine_gap_m": 0.7938865172061452,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1291 \u2022 455 axis actual station",
+      "axis": 455,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 92,
+      "actual_min_common_affine_gap_m": 1.0093823972855749,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1292 \u2022 455 axis actual station",
+      "axis": 455,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 92,
+      "actual_min_common_affine_gap_m": 1.017445161663268,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1293 \u2022 455 axis actual station",
+      "axis": 455,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 46,
+      "actual_min_common_affine_gap_m": 1.0949472859380827,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1294 \u2022 456 axis actual station",
+      "axis": 456,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 86,
+      "actual_min_common_affine_gap_m": 1.021016568948905,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1295 \u2022 456 axis actual station",
+      "axis": 456,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 46,
+      "actual_min_common_affine_gap_m": 1.1487990844840779,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1296 \u2022 456 axis actual station",
+      "axis": 456,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 46,
+      "actual_min_common_affine_gap_m": 1.153293614694725,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1297 \u2022 456 axis actual station",
+      "axis": 456,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 2,
+      "actual_min_common_affine_gap_m": 1.2858307791118881,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1298 \u2022 456 axis actual station",
+      "axis": 456,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 2,
+      "actual_min_common_affine_gap_m": 1.2864538657971019,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1299 \u2022 457 axis actual station",
+      "axis": 457,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 178,
+      "actual_min_common_affine_gap_m": 1.0275263535791384,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1300 \u2022 457 axis actual station",
+      "axis": 457,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 134,
+      "actual_min_common_affine_gap_m": 1.2131744939950744,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1301 \u2022 457 axis actual station",
+      "axis": 457,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 92,
+      "actual_min_common_affine_gap_m": 1.3645387871299446,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1302 \u2022 457 axis actual station",
+      "axis": 457,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 46,
+      "actual_min_common_affine_gap_m": 1.4851268033041478,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1303 \u2022 457 axis actual station",
+      "axis": 457,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 46,
+      "actual_min_common_affine_gap_m": 1.4885479334734337,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1304 \u2022 459 axis actual station",
+      "axis": 459,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 134,
+      "actual_min_common_affine_gap_m": 1.311811257160063,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1305 \u2022 459 axis actual station",
+      "axis": 459,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 92,
+      "actual_min_common_affine_gap_m": 1.4762196428569248,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1306 \u2022 459 axis actual station",
+      "axis": 459,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 46,
+      "actual_min_common_affine_gap_m": 1.6314269085337905,
+      "actual_held_count": 0
+    },
+    {
+      "actor": "Leaf 1307 \u2022 459 axis actual station",
+      "axis": 459,
+      "kind": "leaf",
+      "actual_early_positive_native_halfdates": 2,
+      "actual_min_common_affine_gap_m": 1.7489115195663878,
+      "actual_held_count": 0
+    }
+  ]
+}

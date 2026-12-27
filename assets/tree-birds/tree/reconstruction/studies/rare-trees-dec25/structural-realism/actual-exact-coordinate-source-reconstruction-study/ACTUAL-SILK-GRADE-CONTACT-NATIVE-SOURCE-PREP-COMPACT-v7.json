@@ -1,0 +1,76 @@
+{
+  "scope": "Actual physical grade source delta old original grass contact inherited decreased, all new physical no new penetration proofs; native/optic held.",
+  "exact_files": [
+    {
+      "path": "derive_actual_silk_root_grade_contact_refinement_v6.py",
+      "sha256": "8ceee26ad0dc85aa3116887448d1da33c6569ee0779628c0ae667c2a864a93f4",
+      "bytes": 6912
+    },
+    {
+      "path": "derive_actual_silk_root_grade_contact_refinement_v7.py",
+      "sha256": "cf3d18b53b718033016cd2af88db95b9c0225150256c44d2d1185a74dbf50336",
+      "bytes": 7320
+    },
+    {
+      "path": "actual-silk-root-grade-contact-refinement-source-v7/actual-silk-root-grade-contact-refinement-source-v7.json",
+      "sha256": "75cb48739d271c75b00e2ad54f4b379e79fd5bb2a0c33b252289049b6f6bc19c",
+      "bytes": 151148
+    },
+    {
+      "path": "verify_actual_silk_root_grade_contact_incremental_source_v7.py",
+      "sha256": "83fdc4ca8945db625dbe0c9161f0eb3dd2d120dab436f926bf46eb5682bc4661",
+      "bytes": 7860
+    },
+    {
+      "path": "actual-silk-root-grade-contact-incremental-source-v7.json",
+      "sha256": "5a48dab194e10b6ee24ba4efe4b966cd399181e9516d1098698587dc5a337f97",
+      "bytes": 89226
+    },
+    {
+      "path": "verify_actual_silk_root_grade_contact_caps_and_old_grass_v8.py",
+      "sha256": "ba5f2685f01635ae9505dd483d70dfe32f1c2eb83298b0a0c212983d52be0eab",
+      "bytes": 6509
+    },
+    {
+      "path": "actual-silk-root-grade-contact-caps-and-old-grass-source-v7.json",
+      "sha256": "23dc379c1b96e958dcd378984b9e2768338bfbfe003b114231391daf58f08f22",
+      "bytes": 1990
+    },
+    {
+      "path": "export_actual_silk_physical_ground_ecology_sdna_v4.py",
+      "sha256": "f1a3ed97d05ebd2cb08ef73a1688fa902a68b4d4bd93f64378a5122101ea88e6",
+      "bytes": 6766
+    },
+    {
+      "path": "actual-silk-ground-ecology-native-pure-v4/actual-silk-ground-ecology-source-receipt-v4.json",
+      "sha256": "d8351838e852ee65ada88a16aff2bb50b35af93e6c23b986b18f0de711be2dd4",
+      "bytes": 6770
+    },
+    {
+      "path": "verify_actual_silk_root_grade_original_groundcover_monotone_v8.py",
+      "sha256": "909f7a808fc2b337bcefd230bce14b948841073872664fb5b4575d52ede9f418",
+      "bytes": 8740
+    },
+    {
+      "path": "actual-silk-root-grade-original-groundcover-monotone-source-v8.json",
+      "sha256": "4f8c04158181e2f74850c37658a3b95fec2a2b252b6c4adce005c8600661786f",
+      "bytes": 5584
+    },
+    {
+      "path": "ACTUAL-SILK-ROOT-GRADE-CONTACT-NO-NEW-PENETRATION-DELTA-SOURCE-SEAL-v7.json",
+      "sha256": "dfa9c64dc086915fb824451c30baaf6b17530c57dc9f63f0df06a1cf3c49eabc",
+      "bytes": 2518
+    },
+    {
+      "path": "native_actual_silk_root_grade_contact_refinement_v8.py",
+      "sha256": "971120c68de78c537d1000b05e62b796173b496ac747e32c002b9403afe77122",
+      "bytes": 10104
+    },
+    {
+      "path": "run_actual_silk_root_grade_contact_refinement_guarded_v8.sh",
+      "sha256": "f580d197de443384d18425423c05359da7a08439a65ec01bfc079523690eb079",
+      "bytes": 3393
+    }
+  ],
+  "actual_native_held": true
+}

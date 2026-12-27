@@ -1,0 +1,51 @@
+{
+  "scope": "Actual cumulative compatible mature source physical grade and two true detached low twig pairs, source young 59mm early safe apex positive growth; same old grade root and old original action preservation. Native schedule finegrain\u2192grade\u2192grade/litter\u2192young cumulative only after prior stocks.",
+  "exact_files": [
+    {
+      "path": "ACTUAL-SILK-GRADE-LITTER-SOURCE-COMPOSITION-SEAL-v7.json",
+      "sha256": "e5282369d3dd699645f5a47cf2f87ceea91608089a12136076384a9e7cf21410",
+      "bytes": 1167
+    },
+    {
+      "path": "verify_actual_silk_grade_litter_source_incremental_v7.py",
+      "sha256": "f8f828d07c8981eea0d06d1a284cf3990f4bbe147281a41d39c3d0c219d70f9e",
+      "bytes": 5211
+    },
+    {
+      "path": "actual-silk-grade-litter-source-composition-v7.json",
+      "sha256": "cd4464bc5c1a7285dd9060f2d4e60380beb76920fcbaf38c71b02ad5c3a0bee5",
+      "bytes": 1158
+    },
+    {
+      "path": "native_actual_silk_low_branch_self_pruning_v7.py",
+      "sha256": "11cacb3fcaa1808b5304a2bf03ef04f2c378a171285e5ef541cb4495dd365831",
+      "bytes": 13859
+    },
+    {
+      "path": "run_actual_silk_grade_litter_self_pruning_guarded_v7.sh",
+      "sha256": "be39caee098178aac6e9debb05672842dc7e4d299c627d1d3483f99c83e9cc5d",
+      "bytes": 3896
+    },
+    {
+      "path": "ACTUAL-SILK-YOUNG-APEX-HEIGHT-NATIVE-SOURCE-PREP-COMPACT-v1.json",
+      "sha256": "788224ec9ce696dbebbec5cf8ff31a3c3880df2c0699aec79f4abfaac51b606b",
+      "bytes": 2267
+    },
+    {
+      "path": "native_actual_silk_young_early_apex_height_v2.py",
+      "sha256": "93ead95cb47a17e7ef4b85c067ad7d525589017dd737d5edc50c17fee5935dcb",
+      "bytes": 12993
+    },
+    {
+      "path": "run_actual_silk_young_early_apex_height_after_grade_litter_guarded_v2.sh",
+      "sha256": "6635f9b50e0a0a99d5f91f83cf1b7e948420f9c5e79acd7ee24b1ef183fae381",
+      "bytes": 3699
+    },
+    {
+      "path": "ACTUAL-SILK-GRADE-CONTACT-NATIVE-SOURCE-PREP-COMPACT-v7.json",
+      "sha256": "e21db2f3a348ddf74e755d68fc78bfe7d2b62e2b3e995143df783de90720dffc",
+      "bytes": 3035
+    }
+  ],
+  "actual_native_held": true
+}

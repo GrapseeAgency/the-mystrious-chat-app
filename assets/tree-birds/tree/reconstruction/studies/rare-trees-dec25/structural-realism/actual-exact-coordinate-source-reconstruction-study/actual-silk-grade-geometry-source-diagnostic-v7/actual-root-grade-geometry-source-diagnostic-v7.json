@@ -1,0 +1,30 @@
+{
+  "scope": "Pure source geometry Z-buffer only, actual old/new root f738 + exact mature old terrain shape and exact original native macro camera. Neutral Lambert topology, no native/grass/branches/cortex/art. Red mask old exposed root pixels now terrain; green pixels newly visible root.",
+  "actual_grade_source_sha256": "75cb48739d271c75b00e2ad54f4b379e79fd5bb2a0c33b252289049b6f6bc19c",
+  "actual_old_root_source_sha256": "9fe76871b10e261839c0bcd5a2178e01e88bed0674906506da89b7d8be37179a",
+  "actual_mature_terrain_source_sha256": "20448fd302cd2aa0de44dceb1103298c34cbc2f42b66f2b8ee54135adeb516aa",
+  "actual_native_camera_plan_sha256": "41d124ca8d379e390785a1af12c752af7b4e3ae5e4ed9cc26daedbdaeb6fb5f9",
+  "actual_resolution": [
+    512,
+    512
+  ],
+  "actual_old_root_visible_pixels": 61896,
+  "actual_new_root_visible_pixels": 60517,
+  "actual_old_root_pixels_reburied_or_occluded": 1379,
+  "actual_newly_visible_root_pixels": 0,
+  "actual_geometry_source_pngs": [
+    {
+      "path": "old-root-geometry-source.png",
+      "sha256": "f5d58452b0aae42de47c180296af71d5cc6a789c337607f2715f6e8284b1c311"
+    },
+    {
+      "path": "new-root-geometry-source.png",
+      "sha256": "f2459c62b9e71e4245ef3db6d547114d3615436337582aa2fca318f4eaead8f6"
+    },
+    {
+      "path": "actual-root-projected-mask-difference.png",
+      "sha256": "1811e72c68f977baa5194e0966260dd27ffe22671a2765533d6b4fb561ef7093"
+    }
+  ],
+  "actual_native_art_held": true
+}

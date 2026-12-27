@@ -1,0 +1,181 @@
+{
+  "scope": "Actual current physical Silk local master existing ground/grass/pebble material slots, exact raw geometry/shape keys and action coordinate source. New ecological soil/ground details can preserve and avoid actual old geometry; native source edit held.",
+  "actual_master_sha256": "137f43a3983e083cdc1ebeed0465a2080de483329039561142a3e2048b80f43a",
+  "actual_stock_sha256": "57375fc3b5254c006a4105d821c152f6dd9e3206d060af33f52eff36b4f90283",
+  "actual_ecology_actor_count": 4,
+  "actual_numeric_archive_sha256": "25433a816e1775ce1949b3ca636b1b60956e6e3eb0b2f624ec7cc1dccf7eaa76",
+  "actual_numeric_archive_bytes": 294492,
+  "rows": [
+    {
+      "actor": "Continuous garden environment floor below local mineral soil",
+      "actual_native_local_location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_native_local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual_native_local_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_native_parent_none": true,
+      "mesh": "Extending background floor",
+      "archive_tag": "actor_00",
+      "actual_vertices": 4,
+      "actual_faces": 1,
+      "actual_positions_sha256": "a96f1f6edbb77d7e7cdd5f521c034103a9852e0e265205fbb415eab234ab5514",
+      "actual_corners_sha256": "baed642339816affb3fe8719792d0e4ce82f12db72b7373d244eaa65445800fe",
+      "actual_offsets_sha256": "1b03ab083d0fb41e44d480f48d5bba181c623c0594bda1aa8ea71a3b67dbf3b1",
+      "actual_material_names": [
+        "Humic mottled earth"
+      ],
+      "actual_material_index_sha256": null,
+      "actual_shape_keys": [],
+      "actual_shape_action_curves": []
+    },
+    {
+      "actor": "Ground ledge with actual root contact",
+      "actual_native_local_location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_native_local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual_native_local_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_native_parent_none": true,
+      "mesh": "Gently uneven topsoil surface",
+      "archive_tag": "actor_01",
+      "actual_vertices": 1521,
+      "actual_faces": 1444,
+      "actual_positions_sha256": "47a418d002557455052216302667ff3f1191ed4c762dba60850f5ff69946c95d",
+      "actual_corners_sha256": "9d462caefd4c70158247c4aecde2f9b300b4c63220b5e9a010f079e7787c93c2",
+      "actual_offsets_sha256": "c59066604abbfe7131a6d6f29e31fc87b70f2a3f4b6adc4fa6251e5c086a3f7b",
+      "actual_material_names": [
+        "Humic mottled earth"
+      ],
+      "actual_material_index_sha256": null,
+      "actual_shape_keys": [],
+      "actual_shape_action_curves": []
+    },
+    {
+      "actor": "Native uneven grass and shallow pebbles",
+      "actual_native_local_location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_native_local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual_native_local_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_native_parent_none": true,
+      "mesh": "Small ground plants + mineral fragments",
+      "archive_tag": "actor_02",
+      "actual_vertices": 5493,
+      "actual_faces": 1235,
+      "actual_positions_sha256": "47754678e47865df2e1f4e1630068dcb01a63b632009c628ae75b8cc46e73aca",
+      "actual_corners_sha256": "b7fa0a9be8f2c5c79cbb19855256db26cb0606cfe8fd71d3ef2b1d5dba17105e",
+      "actual_offsets_sha256": "f482960796307da793d9a300f2762029b0a7a5b06495a8b855cde5a21014a0d6",
+      "actual_material_names": [
+        "Dry ground blades, low saturation",
+        "Quartz and weathered small pebbles"
+      ],
+      "actual_material_index_sha256": "9f3585c43c7609f56a71273f71c6d570acf2de5a4232bdb1b7966cfd27ebf5be",
+      "actual_shape_keys": [
+        {
+          "name": "Rooted grass living texture • mature",
+          "archive": "actor_02_key_00",
+          "sha256": "47754678e47865df2e1f4e1630068dcb01a63b632009c628ae75b8cc46e73aca"
+        },
+        {
+          "name": "Short first-year understory beside the living stem",
+          "archive": "actor_02_key_01",
+          "sha256": "377ae059a7f4295573dfb6d4cf50616f2da7711b953589fd1ba4a70ec3d0b9a4"
+        }
+      ],
+      "actual_shape_action_curves": [
+        {
+          "path": "key_blocks[\"Short first-year understory beside the living stem\"].value",
+          "array": "actor_02_curve_00",
+          "sha256": "f35c9fbc33554ecce9d5e456da48386238acf9f1dd038a15f9b9ceb7d40beb7d",
+          "actual_interpolation_sha256": "7dfd2b6c5b422920757984cf2cbce642dca9a05207c57af24ad995b2d90fb4e9",
+          "actual_bezier_controls_sha256": "4f222ff5a11e009dae9525c7938afb96455feab9b6d33c054049c0be7d51eeb1",
+          "actual_bezier_controls_array": "actor_02_curve_00_bezier_controls",
+          "actual_keys": 5
+        }
+      ]
+    },
+    {
+      "actor": "Silk V3 • seamless planted bed",
+      "actual_native_local_location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_native_local_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actual_native_local_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_native_parent_none": true,
+      "mesh": "Silk V3 • continuous ground mesh",
+      "archive_tag": "actor_03",
+      "actual_vertices": 3937,
+      "actual_faces": 3936,
+      "actual_positions_sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7",
+      "actual_corners_sha256": "85f8b3a2b622ef99b23fd6b9e01b65a684b1c76220586e1cb84ea9130fb265e6",
+      "actual_offsets_sha256": "c4bad8c171119baeab00f3c5c56862ebf471afff61d8dac8d76d7501d901f345",
+      "actual_material_names": [
+        "Silk V3 • rooted seamless loam"
+      ],
+      "actual_material_index_sha256": null,
+      "actual_shape_keys": [
+        {
+          "name": "Original native planted loam",
+          "archive": "actor_03_key_00",
+          "sha256": "4ff49f43424f395fadb17106f3936a550aaba219cd6acb8f110b66617adb41b7"
+        },
+        {
+          "name": "Gradual soil relief beside expanding true roots",
+          "archive": "actor_03_key_01",
+          "sha256": "747d510cbfa7af06e7ec84f872e01e3479ab8f2b6143cdcdd4f3e28a4fb0baa0"
+        }
+      ],
+      "actual_shape_action_curves": [
+        {
+          "path": "key_blocks[\"Gradual soil relief beside expanding true roots\"].value",
+          "array": "actor_03_curve_00",
+          "sha256": "d2ec555a4a62c3ebb2dc359d71549bc2514a7cb715e446d8fe6456a9071f7e90",
+          "actual_interpolation_sha256": "7dfd2b6c5b422920757984cf2cbce642dca9a05207c57af24ad995b2d90fb4e9",
+          "actual_bezier_controls_sha256": "4c6c500258cc47978e1e119c0fce584d838e27bab7f6207279f042aaf11991e3",
+          "actual_bezier_controls_array": "actor_03_curve_00_bezier_controls",
+          "actual_keys": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3600 @@
+{
+  "scope": "Actual source young Silk vertical stem/branch growth field. Constant physical initial root ground plane, strict monotone continuous piecewise map, aboveground old geometry length contraction, cambial XY diameter/belowground unchanged. Source original all-age exact geometry remains on disk. Needs actual owner/organ group affine support proof, root mixed-triangle/soil and native/visual. Not a new finalized tree.",
+  "actual_integrated_root_source_sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+  "actual_fixed_initial_original_ground_plane_m": -0.012000000104308128,
+  "actual_positive_monotone_growth_clock": [
+    [
+      1.0,
+      0.14000000059604645
+    ],
+    [
+      15.0,
+      0.1899999976158142
+    ],
+    [
+      30.0,
+      0.30000001192092896
+    ],
+    [
+      48.0,
+      0.4000000059604645
+    ],
+    [
+      70.0,
+      0.550000011920929
+    ],
+    [
+      90.0,
+      0.6299999952316284
+    ],
+    [
+      108.0,
+      0.699999988079071
+    ],
+    [
+      115.0,
+      0.7400000095367432
+    ],
+    [
+      132.0,
+      0.800000011920929
+    ],
+    [
+      154.0,
+      0.8700000047683716
+    ],
+    [
+      170.0,
+      0.9200000166893005
+    ],
+    [
+      198.0,
+      0.9700000286102295
+    ],
+    [
+      221.0,
+      1.0
+    ],
+    [
+      840.0,
+      1.0
+    ]
+  ],
+  "actual_growth_clock_sha256": "5e25ba7daa7666793f1963d9a2fc87f2bc293ad4ef812ef585c4d426672d569a",
+  "actual_original_geometry_full_identity_from_frame": 221,
+  "actual_source_young_halfdates": 441,
+  "actual_old_root_source_f1_height_m": 0.41988045535981655,
+  "actual_new_root_source_f1_height_m": 0.05878326400064257,
+  "actual_new_source_f115_height_m": 1.0696956342852437,
+  "actual_new_source_f221_height_m": 2.8155712243169546,
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_aboveground_vertical_growth_scale": 0.14000000059604645,
+      "actual_old_stem_total_height_above_original_plane_m": 0.41988045535981655,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.05878326400064257,
+      "actual_unchanged_below_plane_vertices": 651,
+      "actual_max_coordinate_change_m": 0.36109719135917395
+    },
+    {
+      "frame": 1.5,
+      "actual_aboveground_vertical_growth_scale": 0.14178571477532387,
+      "actual_old_stem_total_height_above_original_plane_m": 0.4245185237377882,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.06019066232352759,
+      "actual_unchanged_below_plane_vertices": 650,
+      "actual_max_coordinate_change_m": 0.3643278614142606
+    },
+    {
+      "frame": 2.0,
+      "actual_aboveground_vertical_growth_scale": 0.1435714289546013,
+      "actual_old_stem_total_height_above_original_plane_m": 0.42915659211575985,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.06161462517534662,
+      "actual_unchanged_below_plane_vertices": 650,
+      "actual_max_coordinate_change_m": 0.36754196694041325
+    },
+    {
+      "frame": 2.5,
+      "actual_aboveground_vertical_growth_scale": 0.1453571431338787,
+      "actual_old_stem_total_height_above_original_plane_m": 0.4337946604937315,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.06305515255609964,
+      "actual_unchanged_below_plane_vertices": 650,
+      "actual_max_coordinate_change_m": 0.3707395079376319
+    },
+    {
+      "frame": 3.0,
+      "actual_aboveground_vertical_growth_scale": 0.14714285731315613,
+      "actual_old_stem_total_height_above_original_plane_m": 0.43843272887170315,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.06451224446578668,
+      "actual_unchanged_below_plane_vertices": 650,
+      "actual_max_coordinate_change_m": 0.37392048440591646
+    },
+    {
+      "frame": 3.5,
+      "actual_aboveground_vertical_growth_scale": 0.14892857149243355,
+      "actual_old_stem_total_height_above_original_plane_m": 0.4430707972496748,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.06598590090440773,
+      "actual_unchanged_below_plane_vertices": 653,
+      "actual_max_coordinate_change_m": 0.3770848963452671
+    },
+    {
+      "frame": 4.0,
+      "actual_aboveground_vertical_growth_scale": 0.15071428567171097,
+      "actual_old_stem_total_height_above_original_plane_m": 0.44770886562764645,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.06747612187196277,
+      "actual_unchanged_below_plane_vertices": 655,
+      "actual_max_coordinate_change_m": 0.38023274375568367
+    },
+    {
+      "frame": 4.5,
+      "actual_aboveground_vertical_growth_scale": 0.1524999998509884,
+      "actual_old_stem_total_height_above_original_plane_m": 0.4523469340056181,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.0689829073684518,
+      "actual_unchanged_below_plane_vertices": 655,
+      "actual_max_coordinate_change_m": 0.3833640266371663
+    },
+    {
+      "frame": 5.0,
+      "actual_aboveground_vertical_growth_scale": 0.1542857140302658,
+      "actual_old_stem_total_height_above_original_plane_m": 0.45698500238358974,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.07050625739387487,
+      "actual_unchanged_below_plane_vertices": 655,
+      "actual_max_coordinate_change_m": 0.3864787449897149
+    },
+    {
+      "frame": 5.5,
+      "actual_aboveground_vertical_growth_scale": 0.15607142820954323,
+      "actual_old_stem_total_height_above_original_plane_m": 0.4616230707615614,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.07204617194823193,
+      "actual_unchanged_below_plane_vertices": 656,
+      "actual_max_coordinate_change_m": 0.38957689881332946
+    },
+    {
+      "frame": 6.0,
+      "actual_aboveground_vertical_growth_scale": 0.15785714238882065,
+      "actual_old_stem_total_height_above_original_plane_m": 0.46626113913953304,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.07360265103152298,
+      "actual_unchanged_below_plane_vertices": 658,
+      "actual_max_coordinate_change_m": 0.3926584881080101
+    },
+    {
+      "frame": 6.5,
+      "actual_aboveground_vertical_growth_scale": 0.15964285656809807,
+      "actual_old_stem_total_height_above_original_plane_m": 0.4708992075175047,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.07517569464374804,
+      "actual_unchanged_below_plane_vertices": 657,
+      "actual_max_coordinate_change_m": 0.3957235128737566
+    },
+    {
+      "frame": 7.0,
+      "actual_aboveground_vertical_growth_scale": 0.1614285707473755,
+      "actual_old_stem_total_height_above_original_plane_m": 0.47553727589547634,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.07676530278490712,
+      "actual_unchanged_below_plane_vertices": 659,
+      "actual_max_coordinate_change_m": 0.3987719731105692
+    },
+    {
+      "frame": 7.5,
+      "actual_aboveground_vertical_growth_scale": 0.1632142849266529,
+      "actual_old_stem_total_height_above_original_plane_m": 0.480175344273448,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.0783714754550002,
+      "actual_unchanged_below_plane_vertices": 659,
+      "actual_max_coordinate_change_m": 0.40180386881844776
+    },
+    {
+      "frame": 8.0,
+      "actual_aboveground_vertical_growth_scale": 0.16499999910593033,
+      "actual_old_stem_total_height_above_original_plane_m": 0.48481341265141964,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.07999421265402727,
+      "actual_unchanged_below_plane_vertices": 661,
+      "actual_max_coordinate_change_m": 0.40481919999739235
+    },
+    {
+      "frame": 8.5,
+      "actual_aboveground_vertical_growth_scale": 0.16678571328520775,
+      "actual_old_stem_total_height_above_original_plane_m": 0.4894514810293913,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.08163351438198835,
+      "actual_unchanged_below_plane_vertices": 663,
+      "actual_max_coordinate_change_m": 0.40781796664740294
+    },
+    {
+      "frame": 9.0,
+      "actual_aboveground_vertical_growth_scale": 0.16857142746448517,
+      "actual_old_stem_total_height_above_original_plane_m": 0.49408954940736294,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.08328938063888344,
+      "actual_unchanged_below_plane_vertices": 665,
+      "actual_max_coordinate_change_m": 0.41080016876847947
+    },
+    {
+      "frame": 9.5,
+      "actual_aboveground_vertical_growth_scale": 0.1703571416437626,
+      "actual_old_stem_total_height_above_original_plane_m": 0.4987276177853346,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.08496181142471254,
+      "actual_unchanged_below_plane_vertices": 668,
+      "actual_max_coordinate_change_m": 0.41376580636062205
+    },
+    {
+      "frame": 10.0,
+      "actual_aboveground_vertical_growth_scale": 0.17214285582304,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5033656861633062,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.08665080673947563,
+      "actual_unchanged_below_plane_vertices": 672,
+      "actual_max_coordinate_change_m": 0.4167148794238306
+    },
+    {
+      "frame": 10.5,
+      "actual_aboveground_vertical_growth_scale": 0.17392857000231743,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5080037545412779,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.08835636658317272,
+      "actual_unchanged_below_plane_vertices": 672,
+      "actual_max_coordinate_change_m": 0.4196473879581052
+    },
+    {
+      "frame": 11.0,
+      "actual_aboveground_vertical_growth_scale": 0.17571428418159485,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5126418229192495,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.09007849095580384,
+      "actual_unchanged_below_plane_vertices": 676,
+      "actual_max_coordinate_change_m": 0.4225633319634457
+    },
+    {
+      "frame": 11.5,
+      "actual_aboveground_vertical_growth_scale": 0.17749999836087227,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5172798912972212,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.09181717985736895,
+      "actual_unchanged_below_plane_vertices": 677,
+      "actual_max_coordinate_change_m": 0.42546271143985226
+    },
+    {
+      "frame": 12.0,
+      "actual_aboveground_vertical_growth_scale": 0.1792857125401497,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5219179596751928,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.09357243328786806,
+      "actual_unchanged_below_plane_vertices": 677,
+      "actual_max_coordinate_change_m": 0.42834552638732476
+    },
+    {
+      "frame": 12.5,
+      "actual_aboveground_vertical_growth_scale": 0.1810714267194271,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5265560280531645,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.09534425124730117,
+      "actual_unchanged_below_plane_vertices": 679,
+      "actual_max_coordinate_change_m": 0.4312117768058633
+    },
+    {
+      "frame": 13.0,
+      "actual_aboveground_vertical_growth_scale": 0.18285714089870453,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5311940964311361,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.0971326337356683,
+      "actual_unchanged_below_plane_vertices": 681,
+      "actual_max_coordinate_change_m": 0.43406146269546786
+    },
+    {
+      "frame": 13.5,
+      "actual_aboveground_vertical_growth_scale": 0.18464285507798195,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5358321648091078,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.09893758075296943,
+      "actual_unchanged_below_plane_vertices": 682,
+      "actual_max_coordinate_change_m": 0.43689458405613835
+    },
+    {
+      "frame": 14.0,
+      "actual_aboveground_vertical_growth_scale": 0.18642856925725937,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5404702331870794,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.10075909229920456,
+      "actual_unchanged_below_plane_vertices": 686,
+      "actual_max_coordinate_change_m": 0.4397111408878749
+    },
+    {
+      "frame": 14.5,
+      "actual_aboveground_vertical_growth_scale": 0.1882142834365368,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5451083015650511,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.10259716837437369,
+      "actual_unchanged_below_plane_vertices": 689,
+      "actual_max_coordinate_change_m": 0.44251113319067736
+    },
+    {
+      "frame": 15.0,
+      "actual_aboveground_vertical_growth_scale": 0.1899999976158142,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5497463699430227,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.10445180897847683,
+      "actual_unchanged_below_plane_vertices": 690,
+      "actual_max_coordinate_change_m": 0.4452945609645459
+    },
+    {
+      "frame": 15.5,
+      "actual_aboveground_vertical_growth_scale": 0.19366666475931804,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5540923194338878,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.10730921147351571,
+      "actual_unchanged_below_plane_vertices": 691,
+      "actual_max_coordinate_change_m": 0.44678310796037213
+    },
+    {
+      "frame": 16.0,
+      "actual_aboveground_vertical_growth_scale": 0.19733333190282185,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5584382689247529,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.11019848426896554,
+      "actual_unchanged_below_plane_vertices": 693,
+      "actual_max_coordinate_change_m": 0.44823978465578734
+    },
+    {
+      "frame": 16.5,
+      "actual_aboveground_vertical_growth_scale": 0.20099999904632568,
+      "actual_old_stem_total_height_above_original_plane_m": 0.562784218415618,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.11311962736482636,
+      "actual_unchanged_below_plane_vertices": 693,
+      "actual_max_coordinate_change_m": 0.4496645910507916
+    },
+    {
+      "frame": 17.0,
+      "actual_aboveground_vertical_growth_scale": 0.2046666661898295,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5671301679064831,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.11607264076109813,
+      "actual_unchanged_below_plane_vertices": 693,
+      "actual_max_coordinate_change_m": 0.45105752714538494
+    },
+    {
+      "frame": 17.5,
+      "actual_aboveground_vertical_growth_scale": 0.20833333333333334,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5714761173973482,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.11905752445778087,
+      "actual_unchanged_below_plane_vertices": 693,
+      "actual_max_coordinate_change_m": 0.4524185929395673
+    },
+    {
+      "frame": 18.0,
+      "actual_aboveground_vertical_growth_scale": 0.21200000047683715,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5758220668882132,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.12207427845487456,
+      "actual_unchanged_below_plane_vertices": 693,
+      "actual_max_coordinate_change_m": 0.4537477884333387
+    },
+    {
+      "frame": 18.5,
+      "actual_aboveground_vertical_growth_scale": 0.21566666762034098,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5801680163790782,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.1251229027523792,
+      "actual_unchanged_below_plane_vertices": 693,
+      "actual_max_coordinate_change_m": 0.455045113626699
+    },
+    {
+      "frame": 19.0,
+      "actual_aboveground_vertical_growth_scale": 0.2193333347638448,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5845139658699433,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.12820339735029485,
+      "actual_unchanged_below_plane_vertices": 697,
+      "actual_max_coordinate_change_m": 0.45631056851964846
+    },
+    {
+      "frame": 19.5,
+      "actual_aboveground_vertical_growth_scale": 0.22300000190734864,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5888599153608083,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.1313157622486214,
+      "actual_unchanged_below_plane_vertices": 701,
+      "actual_max_coordinate_change_m": 0.4575441531121869
+    },
+    {
+      "frame": 20.0,
+      "actual_aboveground_vertical_growth_scale": 0.22666666905085245,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5932058648516735,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.13445999744735898,
+      "actual_unchanged_below_plane_vertices": 704,
+      "actual_max_coordinate_change_m": 0.4587458674043145
+    },
+    {
+      "frame": 20.5,
+      "actual_aboveground_vertical_growth_scale": 0.23033333619435628,
+      "actual_old_stem_total_height_above_original_plane_m": 0.5975518143425385,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.13763610294650747,
+      "actual_unchanged_below_plane_vertices": 706,
+      "actual_max_coordinate_change_m": 0.459915711396031
+    },
+    {
+      "frame": 21.0,
+      "actual_aboveground_vertical_growth_scale": 0.2340000033378601,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6018977638334035,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.14084407874606697,
+      "actual_unchanged_below_plane_vertices": 706,
+      "actual_max_coordinate_change_m": 0.4610536850873366
+    },
+    {
+      "frame": 21.5,
+      "actual_aboveground_vertical_growth_scale": 0.23766667048136392,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6062437133242686,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.1440839248460374,
+      "actual_unchanged_below_plane_vertices": 708,
+      "actual_max_coordinate_change_m": 0.46215978847823125
+    },
+    {
+      "frame": 22.0,
+      "actual_aboveground_vertical_growth_scale": 0.24133333762486775,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6105896628151337,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.1473556412464188,
+      "actual_unchanged_below_plane_vertices": 709,
+      "actual_max_coordinate_change_m": 0.4632340215687149
+    },
+    {
+      "frame": 22.5,
+      "actual_aboveground_vertical_growth_scale": 0.24500000476837158,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6149356123059988,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.1506592279472112,
+      "actual_unchanged_below_plane_vertices": 710,
+      "actual_max_coordinate_change_m": 0.4642763843587876
+    },
+    {
+      "frame": 23.0,
+      "actual_aboveground_vertical_growth_scale": 0.24866667191187541,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6192815617968639,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.15399468494841456,
+      "actual_unchanged_below_plane_vertices": 713,
+      "actual_max_coordinate_change_m": 0.4652868768484493
+    },
+    {
+      "frame": 23.5,
+      "actual_aboveground_vertical_growth_scale": 0.25233333905537925,
+      "actual_old_stem_total_height_above_original_plane_m": 0.623627511287729,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.15736201225002885,
+      "actual_unchanged_below_plane_vertices": 714,
+      "actual_max_coordinate_change_m": 0.4662654990377001
+    },
+    {
+      "frame": 24.0,
+      "actual_aboveground_vertical_growth_scale": 0.2560000061988831,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6279734607785941,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.16076120985205414,
+      "actual_unchanged_below_plane_vertices": 717,
+      "actual_max_coordinate_change_m": 0.46721225092653995
+    },
+    {
+      "frame": 24.5,
+      "actual_aboveground_vertical_growth_scale": 0.2596666733423869,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6323194102694591,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.16419227775449038,
+      "actual_unchanged_below_plane_vertices": 720,
+      "actual_max_coordinate_change_m": 0.46812713251496874
+    },
+    {
+      "frame": 25.0,
+      "actual_aboveground_vertical_growth_scale": 0.2633333404858907,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6366653597603242,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.16765521595733754,
+      "actual_unchanged_below_plane_vertices": 725,
+      "actual_max_coordinate_change_m": 0.46901014380298667
+    },
+    {
+      "frame": 25.5,
+      "actual_aboveground_vertical_growth_scale": 0.2670000076293945,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6410113092511892,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.17115002446059568,
+      "actual_unchanged_below_plane_vertices": 727,
+      "actual_max_coordinate_change_m": 0.4698612847905935
+    },
+    {
+      "frame": 26.0,
+      "actual_aboveground_vertical_growth_scale": 0.27066667477289835,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6453572587420543,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.17467670326426482,
+      "actual_unchanged_below_plane_vertices": 731,
+      "actual_max_coordinate_change_m": 0.4706805554777895
+    },
+    {
+      "frame": 26.5,
+      "actual_aboveground_vertical_growth_scale": 0.2743333419164022,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6497032082329194,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.17823525236834492,
+      "actual_unchanged_below_plane_vertices": 731,
+      "actual_max_coordinate_change_m": 0.47146795586457446
+    },
+    {
+      "frame": 27.0,
+      "actual_aboveground_vertical_growth_scale": 0.278000009059906,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6540491577237845,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.18182567177283598,
+      "actual_unchanged_below_plane_vertices": 735,
+      "actual_max_coordinate_change_m": 0.4722234859509485
+    },
+    {
+      "frame": 27.5,
+      "actual_aboveground_vertical_growth_scale": 0.28166667620340985,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6583951072146494,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.18544796147773798,
+      "actual_unchanged_below_plane_vertices": 739,
+      "actual_max_coordinate_change_m": 0.47294714573691143
+    },
+    {
+      "frame": 28.0,
+      "actual_aboveground_vertical_growth_scale": 0.2853333433469136,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6627410567055145,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.18910212148305094,
+      "actual_unchanged_below_plane_vertices": 741,
+      "actual_max_coordinate_change_m": 0.4736389352224636
+    },
+    {
+      "frame": 28.5,
+      "actual_aboveground_vertical_growth_scale": 0.28900001049041746,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6670870061963796,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.1927881517887749,
+      "actual_unchanged_below_plane_vertices": 747,
+      "actual_max_coordinate_change_m": 0.4742988544076047
+    },
+    {
+      "frame": 29.0,
+      "actual_aboveground_vertical_growth_scale": 0.2926666776339213,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6714329556872447,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.1965060523949098,
+      "actual_unchanged_below_plane_vertices": 750,
+      "actual_max_coordinate_change_m": 0.4749269032923349
+    },
+    {
+      "frame": 29.5,
+      "actual_aboveground_vertical_growth_scale": 0.2963333447774251,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6757789051781098,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.2002558233014557,
+      "actual_unchanged_below_plane_vertices": 755,
+      "actual_max_coordinate_change_m": 0.4755230818766541
+    },
+    {
+      "frame": 30.0,
+      "actual_aboveground_vertical_growth_scale": 0.30000001192092896,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6801248546689749,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.20403746450841254,
+      "actual_unchanged_below_plane_vertices": 760,
+      "actual_max_coordinate_change_m": 0.47608739016056234
+    },
+    {
+      "frame": 30.5,
+      "actual_aboveground_vertical_growth_scale": 0.3027777895331383,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6842381049775415,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.2071721009394434,
+      "actual_unchanged_below_plane_vertices": 760,
+      "actual_max_coordinate_change_m": 0.47706600403809807
+    },
+    {
+      "frame": 31.0,
+      "actual_aboveground_vertical_growth_scale": 0.3055555671453476,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6883513552861081,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.21032958875971544,
+      "actual_unchanged_below_plane_vertices": 763,
+      "actual_max_coordinate_change_m": 0.4780217665263927
+    },
+    {
+      "frame": 31.5,
+      "actual_aboveground_vertical_growth_scale": 0.3083333447575569,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6924646055946747,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.21350992796922852,
+      "actual_unchanged_below_plane_vertices": 762,
+      "actual_max_coordinate_change_m": 0.4789546776254462
+    },
+    {
+      "frame": 32.0,
+      "actual_aboveground_vertical_growth_scale": 0.31111112236976624,
+      "actual_old_stem_total_height_above_original_plane_m": 0.6965778559032414,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.21671311856798273,
+      "actual_unchanged_below_plane_vertices": 763,
+      "actual_max_coordinate_change_m": 0.4798647373352587
+    },
+    {
+      "frame": 32.5,
+      "actual_aboveground_vertical_growth_scale": 0.31388889998197556,
+      "actual_old_stem_total_height_above_original_plane_m": 0.700691106211808,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.219939160555978,
+      "actual_unchanged_below_plane_vertices": 763,
+      "actual_max_coordinate_change_m": 0.48075194565582996
+    },
+    {
+      "frame": 33.0,
+      "actual_aboveground_vertical_growth_scale": 0.3166666775941849,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7048043565203745,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.22318805393321436,
+      "actual_unchanged_below_plane_vertices": 762,
+      "actual_max_coordinate_change_m": 0.48161630258716015
+    },
+    {
+      "frame": 33.5,
+      "actual_aboveground_vertical_growth_scale": 0.3194444552063942,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7089176068289412,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.22645979869969188,
+      "actual_unchanged_below_plane_vertices": 761,
+      "actual_max_coordinate_change_m": 0.4824578081292493
+    },
+    {
+      "frame": 34.0,
+      "actual_aboveground_vertical_growth_scale": 0.3222222328186035,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7130308571375079,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.2297543948554105,
+      "actual_unchanged_below_plane_vertices": 762,
+      "actual_max_coordinate_change_m": 0.4832764622820974
+    },
+    {
+      "frame": 34.5,
+      "actual_aboveground_vertical_growth_scale": 0.32500001043081284,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7171441074460745,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.23307184240037015,
+      "actual_unchanged_below_plane_vertices": 763,
+      "actual_max_coordinate_change_m": 0.48407226504570433
+    },
+    {
+      "frame": 35.0,
+      "actual_aboveground_vertical_growth_scale": 0.32777778804302216,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7212573577546411,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.23641214133457095,
+      "actual_unchanged_below_plane_vertices": 765,
+      "actual_max_coordinate_change_m": 0.4848452164200701
+    },
+    {
+      "frame": 35.5,
+      "actual_aboveground_vertical_growth_scale": 0.3305555656552315,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7253706080632077,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.23977529165801284,
+      "actual_unchanged_below_plane_vertices": 766,
+      "actual_max_coordinate_change_m": 0.48559531640519493
+    },
+    {
+      "frame": 36.0,
+      "actual_aboveground_vertical_growth_scale": 0.3333333432674408,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7294838583717744,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.24316129337069586,
+      "actual_unchanged_below_plane_vertices": 767,
+      "actual_max_coordinate_change_m": 0.48632256500107857
+    },
+    {
+      "frame": 36.5,
+      "actual_aboveground_vertical_growth_scale": 0.3361111208796501,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7335971086803409,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.24657014647261988,
+      "actual_unchanged_below_plane_vertices": 770,
+      "actual_max_coordinate_change_m": 0.487026962207721
+    },
+    {
+      "frame": 37.0,
+      "actual_aboveground_vertical_growth_scale": 0.33888889849185944,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7377103589889077,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.25000185096378513,
+      "actual_unchanged_below_plane_vertices": 771,
+      "actual_max_coordinate_change_m": 0.48770850802512256
+    },
+    {
+      "frame": 37.5,
+      "actual_aboveground_vertical_growth_scale": 0.34166667610406876,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7418236092974742,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.25345640684419135,
+      "actual_unchanged_below_plane_vertices": 774,
+      "actual_max_coordinate_change_m": 0.4883672024532828
+    },
+    {
+      "frame": 38.0,
+      "actual_aboveground_vertical_growth_scale": 0.3444444537162781,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7459368596060408,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.25693381411383875,
+      "actual_unchanged_below_plane_vertices": 775,
+      "actual_max_coordinate_change_m": 0.4890030454922021
+    },
+    {
+      "frame": 38.5,
+      "actual_aboveground_vertical_growth_scale": 0.3472222313284874,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7500501099146075,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.26043407277272723,
+      "actual_unchanged_below_plane_vertices": 780,
+      "actual_max_coordinate_change_m": 0.4896160371418803
+    },
+    {
+      "frame": 39.0,
+      "actual_aboveground_vertical_growth_scale": 0.3500000089406967,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7541633602231741,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.2639571828208568,
+      "actual_unchanged_below_plane_vertices": 782,
+      "actual_max_coordinate_change_m": 0.4902061774023173
+    },
+    {
+      "frame": 39.5,
+      "actual_aboveground_vertical_growth_scale": 0.35277778655290604,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7582766105317407,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.26750314425822747,
+      "actual_unchanged_below_plane_vertices": 783,
+      "actual_max_coordinate_change_m": 0.4907734662735132
+    },
+    {
+      "frame": 40.0,
+      "actual_aboveground_vertical_growth_scale": 0.35555556416511536,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7623898608403074,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.2710719570848393,
+      "actual_unchanged_below_plane_vertices": 782,
+      "actual_max_coordinate_change_m": 0.4913179037554681
+    },
+    {
+      "frame": 40.5,
+      "actual_aboveground_vertical_growth_scale": 0.3583333417773247,
+      "actual_old_stem_total_height_above_original_plane_m": 0.766503111148874,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.27466362130069216,
+      "actual_unchanged_below_plane_vertices": 783,
+      "actual_max_coordinate_change_m": 0.4918394898481819
+    },
+    {
+      "frame": 41.0,
+      "actual_aboveground_vertical_growth_scale": 0.361111119389534,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7706163614574406,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.2782781369057861,
+      "actual_unchanged_below_plane_vertices": 787,
+      "actual_max_coordinate_change_m": 0.4923382245516545
+    },
+    {
+      "frame": 41.5,
+      "actual_aboveground_vertical_growth_scale": 0.3638888970017433,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7747296117660072,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.28191550390012116,
+      "actual_unchanged_below_plane_vertices": 790,
+      "actual_max_coordinate_change_m": 0.49281410786588603
+    },
+    {
+      "frame": 42.0,
+      "actual_aboveground_vertical_growth_scale": 0.36666667461395264,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7788428620745738,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.2855757222836973,
+      "actual_unchanged_below_plane_vertices": 794,
+      "actual_max_coordinate_change_m": 0.49326713979087644
+    },
+    {
+      "frame": 42.5,
+      "actual_aboveground_vertical_growth_scale": 0.36944445222616196,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7829561123831404,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.2892587920565146,
+      "actual_unchanged_below_plane_vertices": 797,
+      "actual_max_coordinate_change_m": 0.49369732032662583
+    },
+    {
+      "frame": 43.0,
+      "actual_aboveground_vertical_growth_scale": 0.3722222298383713,
+      "actual_old_stem_total_height_above_original_plane_m": 0.787069362691707,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.292964713218573,
+      "actual_unchanged_below_plane_vertices": 798,
+      "actual_max_coordinate_change_m": 0.49410464947313404
+    },
+    {
+      "frame": 43.5,
+      "actual_aboveground_vertical_growth_scale": 0.3750000074505806,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7911826130002737,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.2966934857698725,
+      "actual_unchanged_below_plane_vertices": 799,
+      "actual_max_coordinate_change_m": 0.4944891272304012
+    },
+    {
+      "frame": 44.0,
+      "actual_aboveground_vertical_growth_scale": 0.3777777850627899,
+      "actual_old_stem_total_height_above_original_plane_m": 0.7952958633088404,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.30044510971041305,
+      "actual_unchanged_below_plane_vertices": 802,
+      "actual_max_coordinate_change_m": 0.49485075359842734
+    },
+    {
+      "frame": 44.5,
+      "actual_aboveground_vertical_growth_scale": 0.38055556267499924,
+      "actual_old_stem_total_height_above_original_plane_m": 0.799409113617407,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.3042195850401947,
+      "actual_unchanged_below_plane_vertices": 807,
+      "actual_max_coordinate_change_m": 0.49518952857721227
+    },
+    {
+      "frame": 45.0,
+      "actual_aboveground_vertical_growth_scale": 0.38333334028720856,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8035223639259736,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.30801691175921747,
+      "actual_unchanged_below_plane_vertices": 811,
+      "actual_max_coordinate_change_m": 0.4955054521667562
+    },
+    {
+      "frame": 45.5,
+      "actual_aboveground_vertical_growth_scale": 0.3861111178994179,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8076356142345402,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.3118370898674813,
+      "actual_unchanged_below_plane_vertices": 812,
+      "actual_max_coordinate_change_m": 0.4957985243670589
+    },
+    {
+      "frame": 46.0,
+      "actual_aboveground_vertical_growth_scale": 0.3888888955116272,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8117488645431068,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.3156801193649863,
+      "actual_unchanged_below_plane_vertices": 814,
+      "actual_max_coordinate_change_m": 0.4960687451781205
+    },
+    {
+      "frame": 46.5,
+      "actual_aboveground_vertical_growth_scale": 0.3916666731238365,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8158621148516734,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.3195460002517323,
+      "actual_unchanged_below_plane_vertices": 818,
+      "actual_max_coordinate_change_m": 0.49631611459994107
+    },
+    {
+      "frame": 47.0,
+      "actual_aboveground_vertical_growth_scale": 0.39444445073604584,
+      "actual_old_stem_total_height_above_original_plane_m": 0.81997536516024,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.3234347325277195,
+      "actual_unchanged_below_plane_vertices": 822,
+      "actual_max_coordinate_change_m": 0.4965406326325206
+    },
+    {
+      "frame": 47.5,
+      "actual_aboveground_vertical_growth_scale": 0.39722222834825516,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8240886154688066,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.32734631619294774,
+      "actual_unchanged_below_plane_vertices": 828,
+      "actual_max_coordinate_change_m": 0.4967422992758589
+    },
+    {
+      "frame": 48.0,
+      "actual_aboveground_vertical_growth_scale": 0.4000000059604645,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8282018657773733,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.3312807512474171,
+      "actual_unchanged_below_plane_vertices": 832,
+      "actual_max_coordinate_change_m": 0.4969211145299562
+    },
+    {
+      "frame": 48.5,
+      "actual_aboveground_vertical_growth_scale": 0.4034090970050205,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8329347427934408,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.33601345245441094,
+      "actual_unchanged_below_plane_vertices": 832,
+      "actual_max_coordinate_change_m": 0.4969212903390299
+    },
+    {
+      "frame": 49.0,
+      "actual_aboveground_vertical_growth_scale": 0.4068181880495765,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8376689907163383,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.34077898098853826,
+      "actual_unchanged_below_plane_vertices": 833,
+      "actual_max_coordinate_change_m": 0.4968900097278
+    },
+    {
+      "frame": 49.5,
+      "actual_aboveground_vertical_growth_scale": 0.41022727909413254,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8424032386392356,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.34557678848705886,
+      "actual_unchanged_below_plane_vertices": 833,
+      "actual_max_coordinate_change_m": 0.49682645015217675
+    },
+    {
+      "frame": 50.0,
+      "actual_aboveground_vertical_growth_scale": 0.41363637013868854,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8471374865621328,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.3504068749499727,
+      "actual_unchanged_below_plane_vertices": 833,
+      "actual_max_coordinate_change_m": 0.49673061161216014
+    },
+    {
+      "frame": 50.5,
+      "actual_aboveground_vertical_growth_scale": 0.41704546118324454,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8518717344850302,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.35526924037727986,
+      "actual_unchanged_below_plane_vertices": 833,
+      "actual_max_coordinate_change_m": 0.4966024941077503
+    },
+    {
+      "frame": 51.0,
+      "actual_aboveground_vertical_growth_scale": 0.42045455222780054,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8566059824079275,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.36016388476898037,
+      "actual_unchanged_below_plane_vertices": 833,
+      "actual_max_coordinate_change_m": 0.49644209763894714
+    },
+    {
+      "frame": 51.5,
+      "actual_aboveground_vertical_growth_scale": 0.42386364327235654,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8613402303308249,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.36509080812507416,
+      "actual_unchanged_below_plane_vertices": 835,
+      "actual_max_coordinate_change_m": 0.4962494222057507
+    },
+    {
+      "frame": 52.0,
+      "actual_aboveground_vertical_growth_scale": 0.42727273431691254,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8660744782537221,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.37005001044556124,
+      "actual_unchanged_below_plane_vertices": 835,
+      "actual_max_coordinate_change_m": 0.49602446780816084
+    },
+    {
+      "frame": 52.5,
+      "actual_aboveground_vertical_growth_scale": 0.4306818253614686,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8708087261766195,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.37504149173044177,
+      "actual_unchanged_below_plane_vertices": 836,
+      "actual_max_coordinate_change_m": 0.49576723444617776
+    },
+    {
+      "frame": 53.0,
+      "actual_aboveground_vertical_growth_scale": 0.4340909164060246,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8755429740995169,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.3800652519797155,
+      "actual_unchanged_below_plane_vertices": 836,
+      "actual_max_coordinate_change_m": 0.49547772211980134
+    },
+    {
+      "frame": 53.5,
+      "actual_aboveground_vertical_growth_scale": 0.4375000074505806,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8802772220224142,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.3851212911933826,
+      "actual_unchanged_below_plane_vertices": 836,
+      "actual_max_coordinate_change_m": 0.4951559308290316
+    },
+    {
+      "frame": 54.0,
+      "actual_aboveground_vertical_growth_scale": 0.4409090984951366,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8850114699453115,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.390209609371443,
+      "actual_unchanged_below_plane_vertices": 834,
+      "actual_max_coordinate_change_m": 0.49480186057386855
+    },
+    {
+      "frame": 54.5,
+      "actual_aboveground_vertical_growth_scale": 0.4443181895396926,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8897457178682089,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.39533020651389666,
+      "actual_unchanged_below_plane_vertices": 834,
+      "actual_max_coordinate_change_m": 0.4944155113543122
+    },
+    {
+      "frame": 55.0,
+      "actual_aboveground_vertical_growth_scale": 0.4477272805842486,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8944799657911063,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.4004830826207438,
+      "actual_unchanged_below_plane_vertices": 834,
+      "actual_max_coordinate_change_m": 0.49399688317036256
+    },
+    {
+      "frame": 55.5,
+      "actual_aboveground_vertical_growth_scale": 0.45113637162880466,
+      "actual_old_stem_total_height_above_original_plane_m": 0.8992142137140037,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.4056682376919841,
+      "actual_unchanged_below_plane_vertices": 835,
+      "actual_max_coordinate_change_m": 0.49354597602201955
+    },
+    {
+      "frame": 56.0,
+      "actual_aboveground_vertical_growth_scale": 0.45454546267336066,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9039484616369009,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.41088567172761775,
+      "actual_unchanged_below_plane_vertices": 836,
+      "actual_max_coordinate_change_m": 0.49306278990928315
+    },
+    {
+      "frame": 56.5,
+      "actual_aboveground_vertical_growth_scale": 0.45795455371791666,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9086827095597982,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.41613538472764466,
+      "actual_unchanged_below_plane_vertices": 837,
+      "actual_max_coordinate_change_m": 0.4925473248321536
+    },
+    {
+      "frame": 57.0,
+      "actual_aboveground_vertical_growth_scale": 0.46136364476247266,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9134169574826956,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.42141737669206497,
+      "actual_unchanged_below_plane_vertices": 836,
+      "actual_max_coordinate_change_m": 0.4919995807906306
+    },
+    {
+      "frame": 57.5,
+      "actual_aboveground_vertical_growth_scale": 0.4647727358070287,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9181512054055929,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.4267316476208786,
+      "actual_unchanged_below_plane_vertices": 836,
+      "actual_max_coordinate_change_m": 0.4914195577847143
+    },
+    {
+      "frame": 58.0,
+      "actual_aboveground_vertical_growth_scale": 0.4681818268515847,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9228854533284903,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.4320781975140855,
+      "actual_unchanged_below_plane_vertices": 836,
+      "actual_max_coordinate_change_m": 0.49080725581440476
+    },
+    {
+      "frame": 58.5,
+      "actual_aboveground_vertical_growth_scale": 0.4715909178961407,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9276197012513876,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.4374570263716857,
+      "actual_unchanged_below_plane_vertices": 837,
+      "actual_max_coordinate_change_m": 0.4901626748797019
+    },
+    {
+      "frame": 59.0,
+      "actual_aboveground_vertical_growth_scale": 0.4750000089406967,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9323539491742849,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.4428681341936792,
+      "actual_unchanged_below_plane_vertices": 837,
+      "actual_max_coordinate_change_m": 0.4894858149806057
+    },
+    {
+      "frame": 59.5,
+      "actual_aboveground_vertical_growth_scale": 0.4784090999852527,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9370881970971823,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.4483115209800661,
+      "actual_unchanged_below_plane_vertices": 837,
+      "actual_max_coordinate_change_m": 0.48877667611711617
+    },
+    {
+      "frame": 60.0,
+      "actual_aboveground_vertical_growth_scale": 0.4818181910298087,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9418224450200796,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.4537871867308462,
+      "actual_unchanged_below_plane_vertices": 838,
+      "actual_max_coordinate_change_m": 0.4880352582892334
+    },
+    {
+      "frame": 60.5,
+      "actual_aboveground_vertical_growth_scale": 0.4852272820743647,
+      "actual_old_stem_total_height_above_original_plane_m": 0.946556692942977,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.4592951314460197,
+      "actual_unchanged_below_plane_vertices": 839,
+      "actual_max_coordinate_change_m": 0.48726156149695726
+    },
+    {
+      "frame": 61.0,
+      "actual_aboveground_vertical_growth_scale": 0.4886363731189208,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9512909408658743,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.46483535512558655,
+      "actual_unchanged_below_plane_vertices": 839,
+      "actual_max_coordinate_change_m": 0.48645558574028774
+    },
+    {
+      "frame": 61.5,
+      "actual_aboveground_vertical_growth_scale": 0.4920454641634768,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9560251887887716,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.47040785776954663,
+      "actual_unchanged_below_plane_vertices": 840,
+      "actual_max_coordinate_change_m": 0.485617331019225
+    },
+    {
+      "frame": 62.0,
+      "actual_aboveground_vertical_growth_scale": 0.4954545552080328,
+      "actual_old_stem_total_height_above_original_plane_m": 0.960759436711669,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.47601263937790006,
+      "actual_unchanged_below_plane_vertices": 842,
+      "actual_max_coordinate_change_m": 0.4847467973337689
+    },
+    {
+      "frame": 62.5,
+      "actual_aboveground_vertical_growth_scale": 0.4988636462525888,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9654936846345663,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.48164969995064677,
+      "actual_unchanged_below_plane_vertices": 844,
+      "actual_max_coordinate_change_m": 0.48384398468391954
+    },
+    {
+      "frame": 63.0,
+      "actual_aboveground_vertical_growth_scale": 0.5022727372971448,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9702279325574636,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.4873190394877869,
+      "actual_unchanged_below_plane_vertices": 844,
+      "actual_max_coordinate_change_m": 0.48290889306967677
+    },
+    {
+      "frame": 63.5,
+      "actual_aboveground_vertical_growth_scale": 0.5056818283417008,
+      "actual_old_stem_total_height_above_original_plane_m": 0.974962180480361,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.49302065798932027,
+      "actual_unchanged_below_plane_vertices": 844,
+      "actual_max_coordinate_change_m": 0.4819415224910407
+    },
+    {
+      "frame": 64.0,
+      "actual_aboveground_vertical_growth_scale": 0.5090909193862568,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9796964284032583,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.49875455545524694,
+      "actual_unchanged_below_plane_vertices": 844,
+      "actual_max_coordinate_change_m": 0.4809418729480114
+    },
+    {
+      "frame": 64.5,
+      "actual_aboveground_vertical_growth_scale": 0.5125000104308128,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9844306763261557,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5045207318855669,
+      "actual_unchanged_below_plane_vertices": 844,
+      "actual_max_coordinate_change_m": 0.47990994444058876
+    },
+    {
+      "frame": 65.0,
+      "actual_aboveground_vertical_growth_scale": 0.5159091014753688,
+      "actual_old_stem_total_height_above_original_plane_m": 0.989164924249053,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5103191872802803,
+      "actual_unchanged_below_plane_vertices": 843,
+      "actual_max_coordinate_change_m": 0.47884573696877275
+    },
+    {
+      "frame": 65.5,
+      "actual_aboveground_vertical_growth_scale": 0.5193181925199248,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9938991721719503,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5161499216393868,
+      "actual_unchanged_below_plane_vertices": 844,
+      "actual_max_coordinate_change_m": 0.47774925053256356
+    },
+    {
+      "frame": 66.0,
+      "actual_aboveground_vertical_growth_scale": 0.5227272835644808,
+      "actual_old_stem_total_height_above_original_plane_m": 0.9986334200948477,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5220129349628868,
+      "actual_unchanged_below_plane_vertices": 844,
+      "actual_max_coordinate_change_m": 0.47662048513196087
+    },
+    {
+      "frame": 66.5,
+      "actual_aboveground_vertical_growth_scale": 0.5261363746090368,
+      "actual_old_stem_total_height_above_original_plane_m": 1.003367668017745,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.52790822725078,
+      "actual_unchanged_below_plane_vertices": 845,
+      "actual_max_coordinate_change_m": 0.475459440766965
+    },
+    {
+      "frame": 67.0,
+      "actual_aboveground_vertical_growth_scale": 0.529545465653593,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0081019159406424,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5338357985030667,
+      "actual_unchanged_below_plane_vertices": 846,
+      "actual_max_coordinate_change_m": 0.47426611743757563
+    },
+    {
+      "frame": 67.5,
+      "actual_aboveground_vertical_growth_scale": 0.5329545566981488,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0128361638635397,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5397956487197464,
+      "actual_unchanged_below_plane_vertices": 846,
+      "actual_max_coordinate_change_m": 0.4730405151437933
+    },
+    {
+      "frame": 68.0,
+      "actual_aboveground_vertical_growth_scale": 0.536363647742705,
+      "actual_old_stem_total_height_above_original_plane_m": 1.017570411786437,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5457877779008198,
+      "actual_unchanged_below_plane_vertices": 846,
+      "actual_max_coordinate_change_m": 0.47178263388561725
+    },
+    {
+      "frame": 68.5,
+      "actual_aboveground_vertical_growth_scale": 0.539772738787261,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0223046597093344,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5518121860462862,
+      "actual_unchanged_below_plane_vertices": 846,
+      "actual_max_coordinate_change_m": 0.47049247366304814
+    },
+    {
+      "frame": 69.0,
+      "actual_aboveground_vertical_growth_scale": 0.543181829831817,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0270389076322317,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5578688731561461,
+      "actual_unchanged_below_plane_vertices": 846,
+      "actual_max_coordinate_change_m": 0.46917003447608563
+    },
+    {
+      "frame": 69.5,
+      "actual_aboveground_vertical_growth_scale": 0.546590920876373,
+      "actual_old_stem_total_height_above_original_plane_m": 1.031773155555129,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5639578392303992,
+      "actual_unchanged_below_plane_vertices": 845,
+      "actual_max_coordinate_change_m": 0.46781531632472984
+    },
+    {
+      "frame": 70.0,
+      "actual_aboveground_vertical_growth_scale": 0.550000011920929,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0365074034780264,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5700790842690456,
+      "actual_unchanged_below_plane_vertices": 847,
+      "actual_max_coordinate_change_m": 0.46642831920898076
+    },
+    {
+      "frame": 70.5,
+      "actual_aboveground_vertical_growth_scale": 0.5520000115036965,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0409943725913762,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.574628905645723,
+      "actual_unchanged_below_plane_vertices": 851,
+      "actual_max_coordinate_change_m": 0.4663654669456532
+    },
+    {
+      "frame": 71.0,
+      "actual_aboveground_vertical_growth_scale": 0.5540000110864639,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0454899247735738,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5792014299153462,
+      "actual_unchanged_below_plane_vertices": 852,
+      "actual_max_coordinate_change_m": 0.46628849485822765
+    },
+    {
+      "frame": 71.5,
+      "actual_aboveground_vertical_growth_scale": 0.5560000106692314,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0499854769557715,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.583791936389947,
+      "actual_unchanged_below_plane_vertices": 855,
+      "actual_max_coordinate_change_m": 0.4661935405658245
+    },
+    {
+      "frame": 72.0,
+      "actual_aboveground_vertical_growth_scale": 0.5580000102519989,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0544810291379692,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5884004250695251,
+      "actual_unchanged_below_plane_vertices": 856,
+      "actual_max_coordinate_change_m": 0.4660806040684441
+    },
+    {
+      "frame": 72.5,
+      "actual_aboveground_vertical_growth_scale": 0.5600000098347664,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0589765813201666,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5930268959540805,
+      "actual_unchanged_below_plane_vertices": 858,
+      "actual_max_coordinate_change_m": 0.46594968536608605
+    },
+    {
+      "frame": 73.0,
+      "actual_aboveground_vertical_growth_scale": 0.5620000094175339,
+      "actual_old_stem_total_height_above_original_plane_m": 1.063472133502364,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.5976713490436135,
+      "actual_unchanged_below_plane_vertices": 859,
+      "actual_max_coordinate_change_m": 0.4658007844587505
+    },
+    {
+      "frame": 73.5,
+      "actual_aboveground_vertical_growth_scale": 0.5640000090003013,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0679676856845617,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6023337843381238,
+      "actual_unchanged_below_plane_vertices": 858,
+      "actual_max_coordinate_change_m": 0.4656339013464379
+    },
+    {
+      "frame": 74.0,
+      "actual_aboveground_vertical_growth_scale": 0.5660000085830689,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0724632378667593,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6070142018376116,
+      "actual_unchanged_below_plane_vertices": 861,
+      "actual_max_coordinate_change_m": 0.4654490360291478
+    },
+    {
+      "frame": 74.5,
+      "actual_aboveground_vertical_growth_scale": 0.5680000081658363,
+      "actual_old_stem_total_height_above_original_plane_m": 1.076958790048957,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6117126015420767,
+      "actual_unchanged_below_plane_vertices": 862,
+      "actual_max_coordinate_change_m": 0.46524618850688026
+    },
+    {
+      "frame": 75.0,
+      "actual_aboveground_vertical_growth_scale": 0.5700000077486038,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0814543422311544,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6164289834515193,
+      "actual_unchanged_below_plane_vertices": 864,
+      "actual_max_coordinate_change_m": 0.46502535877963513
+    },
+    {
+      "frame": 75.5,
+      "actual_aboveground_vertical_growth_scale": 0.5720000073313714,
+      "actual_old_stem_total_height_above_original_plane_m": 1.085949894413352,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6211633475659394,
+      "actual_unchanged_below_plane_vertices": 870,
+      "actual_max_coordinate_change_m": 0.4647865468474127
+    },
+    {
+      "frame": 76.0,
+      "actual_aboveground_vertical_growth_scale": 0.5740000069141388,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0904454465955495,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6259156938853365,
+      "actual_unchanged_below_plane_vertices": 871,
+      "actual_max_coordinate_change_m": 0.464529752710213
+    },
+    {
+      "frame": 76.5,
+      "actual_aboveground_vertical_growth_scale": 0.5760000064969063,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0949409987777472,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6306860224097115,
+      "actual_unchanged_below_plane_vertices": 872,
+      "actual_max_coordinate_change_m": 0.4642549763680357
+    },
+    {
+      "frame": 77.0,
+      "actual_aboveground_vertical_growth_scale": 0.5780000060796737,
+      "actual_old_stem_total_height_above_original_plane_m": 1.0994365509599446,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6354743331390635,
+      "actual_unchanged_below_plane_vertices": 874,
+      "actual_max_coordinate_change_m": 0.4639622178208811
+    },
+    {
+      "frame": 77.5,
+      "actual_aboveground_vertical_growth_scale": 0.5800000056624413,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1039321031421423,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6402806260733932,
+      "actual_unchanged_below_plane_vertices": 874,
+      "actual_max_coordinate_change_m": 0.4636514770687491
+    },
+    {
+      "frame": 78.0,
+      "actual_aboveground_vertical_growth_scale": 0.5820000052452088,
+      "actual_old_stem_total_height_above_original_plane_m": 1.10842765532434,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6451049012127004,
+      "actual_unchanged_below_plane_vertices": 874,
+      "actual_max_coordinate_change_m": 0.4633227541116396
+    },
+    {
+      "frame": 78.5,
+      "actual_aboveground_vertical_growth_scale": 0.5840000048279762,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1129232075065374,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6499471585569846,
+      "actual_unchanged_below_plane_vertices": 875,
+      "actual_max_coordinate_change_m": 0.4629760489495528
+    },
+    {
+      "frame": 79.0,
+      "actual_aboveground_vertical_growth_scale": 0.5860000044107437,
+      "actual_old_stem_total_height_above_original_plane_m": 1.117418759688735,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6548073981062466,
+      "actual_unchanged_below_plane_vertices": 879,
+      "actual_max_coordinate_change_m": 0.4626113615824885
+    },
+    {
+      "frame": 79.5,
+      "actual_aboveground_vertical_growth_scale": 0.5880000039935112,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1219143118709325,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6596856198604856,
+      "actual_unchanged_below_plane_vertices": 880,
+      "actual_max_coordinate_change_m": 0.4622286920104469
+    },
+    {
+      "frame": 80.0,
+      "actual_aboveground_vertical_growth_scale": 0.5900000035762787,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1264098640531301,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6645818238197023,
+      "actual_unchanged_below_plane_vertices": 881,
+      "actual_max_coordinate_change_m": 0.46182804023342783
+    },
+    {
+      "frame": 80.5,
+      "actual_aboveground_vertical_growth_scale": 0.5920000031590462,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1309054162353278,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6694960099838966,
+      "actual_unchanged_below_plane_vertices": 883,
+      "actual_max_coordinate_change_m": 0.46140940625143123
+    },
+    {
+      "frame": 81.0,
+      "actual_aboveground_vertical_growth_scale": 0.5940000027418136,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1354009684175255,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.674428178353068,
+      "actual_unchanged_below_plane_vertices": 887,
+      "actual_max_coordinate_change_m": 0.46097279006445746
+    },
+    {
+      "frame": 81.5,
+      "actual_aboveground_vertical_growth_scale": 0.5960000023245812,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1398965205997227,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6793783289272167,
+      "actual_unchanged_below_plane_vertices": 889,
+      "actual_max_coordinate_change_m": 0.46051819167250596
+    },
+    {
+      "frame": 82.0,
+      "actual_aboveground_vertical_growth_scale": 0.5980000019073486,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1443920727819203,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.684346461706343,
+      "actual_unchanged_below_plane_vertices": 892,
+      "actual_max_coordinate_change_m": 0.4600456110755774
+    },
+    {
+      "frame": 82.5,
+      "actual_aboveground_vertical_growth_scale": 0.6000000014901161,
+      "actual_old_stem_total_height_above_original_plane_m": 1.148887624964118,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6893325766904468,
+      "actual_unchanged_below_plane_vertices": 897,
+      "actual_max_coordinate_change_m": 0.4595550482736712
+    },
+    {
+      "frame": 83.0,
+      "actual_aboveground_vertical_growth_scale": 0.6020000010728837,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1533831771463157,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.694336673879528,
+      "actual_unchanged_below_plane_vertices": 899,
+      "actual_max_coordinate_change_m": 0.45904650326678764
+    },
+    {
+      "frame": 83.5,
+      "actual_aboveground_vertical_growth_scale": 0.6040000006556511,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1578787293285133,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.6993587532735864,
+      "actual_unchanged_below_plane_vertices": 902,
+      "actual_max_coordinate_change_m": 0.4585199760549269
+    },
+    {
+      "frame": 84.0,
+      "actual_aboveground_vertical_growth_scale": 0.6060000002384186,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1623742815107105,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7043988148726222,
+      "actual_unchanged_below_plane_vertices": 903,
+      "actual_max_coordinate_change_m": 0.4579754666380883
+    },
+    {
+      "frame": 84.5,
+      "actual_aboveground_vertical_growth_scale": 0.607999999821186,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1668698336929082,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7094568586766355,
+      "actual_unchanged_below_plane_vertices": 905,
+      "actual_max_coordinate_change_m": 0.45741297501627265
+    },
+    {
+      "frame": 85.0,
+      "actual_aboveground_vertical_growth_scale": 0.6099999994039536,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1713653858751059,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7145328846856264,
+      "actual_unchanged_below_plane_vertices": 905,
+      "actual_max_coordinate_change_m": 0.4568325011894795
+    },
+    {
+      "frame": 85.5,
+      "actual_aboveground_vertical_growth_scale": 0.6119999989867211,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1758609380573035,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7196268928995947,
+      "actual_unchanged_below_plane_vertices": 906,
+      "actual_max_coordinate_change_m": 0.4562340451577088
+    },
+    {
+      "frame": 86.0,
+      "actual_aboveground_vertical_growth_scale": 0.6139999985694885,
+      "actual_old_stem_total_height_above_original_plane_m": 1.180356490239501,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7247388833185401,
+      "actual_unchanged_below_plane_vertices": 908,
+      "actual_max_coordinate_change_m": 0.45561760692096087
+    },
+    {
+      "frame": 86.5,
+      "actual_aboveground_vertical_growth_scale": 0.615999998152256,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1848520424216986,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7298688559424631,
+      "actual_unchanged_below_plane_vertices": 909,
+      "actual_max_coordinate_change_m": 0.4549831864792355
+    },
+    {
+      "frame": 87.0,
+      "actual_aboveground_vertical_growth_scale": 0.6179999977350235,
+      "actual_old_stem_total_height_above_original_plane_m": 1.189347594603896,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7350168107713634,
+      "actual_unchanged_below_plane_vertices": 912,
+      "actual_max_coordinate_change_m": 0.45433078383253267
+    },
+    {
+      "frame": 87.5,
+      "actual_aboveground_vertical_growth_scale": 0.619999997317791,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1938431467860937,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7401827478052413,
+      "actual_unchanged_below_plane_vertices": 914,
+      "actual_max_coordinate_change_m": 0.4536603989808524
+    },
+    {
+      "frame": 88.0,
+      "actual_aboveground_vertical_growth_scale": 0.6219999969005585,
+      "actual_old_stem_total_height_above_original_plane_m": 1.1983386989682914,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7453666670440966,
+      "actual_unchanged_below_plane_vertices": 916,
+      "actual_max_coordinate_change_m": 0.4529720319241948
+    },
+    {
+      "frame": 88.5,
+      "actual_aboveground_vertical_growth_scale": 0.6239999964833259,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2028342511504888,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.750568568487929,
+      "actual_unchanged_below_plane_vertices": 921,
+      "actual_max_coordinate_change_m": 0.45226568266255984
+    },
+    {
+      "frame": 89.0,
+      "actual_aboveground_vertical_growth_scale": 0.6259999960660935,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2073298033326865,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7557884521367392,
+      "actual_unchanged_below_plane_vertices": 922,
+      "actual_max_coordinate_change_m": 0.4515413511959473
+    },
+    {
+      "frame": 89.5,
+      "actual_aboveground_vertical_growth_scale": 0.6279999956488609,
+      "actual_old_stem_total_height_above_original_plane_m": 1.211825355514884,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7610263179905263,
+      "actual_unchanged_below_plane_vertices": 924,
+      "actual_max_coordinate_change_m": 0.45079903752435757
+    },
+    {
+      "frame": 90.0,
+      "actual_aboveground_vertical_growth_scale": 0.6299999952316284,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2163209076970816,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7662821660492913,
+      "actual_unchanged_below_plane_vertices": 925,
+      "actual_max_coordinate_change_m": 0.45003874164779023
+    },
+    {
+      "frame": 90.5,
+      "actual_aboveground_vertical_growth_scale": 0.6319444394773908,
+      "actual_old_stem_total_height_above_original_plane_m": 1.220656350875894,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7713869934487841,
+      "actual_unchanged_below_plane_vertices": 926,
+      "actual_max_coordinate_change_m": 0.44926935742710994
+    },
+    {
+      "frame": 91.0,
+      "actual_aboveground_vertical_growth_scale": 0.633888883723153,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2249917940547068,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7765086809033607,
+      "actual_unchanged_below_plane_vertices": 926,
+      "actual_max_coordinate_change_m": 0.44848311315134615
+    },
+    {
+      "frame": 91.5,
+      "actual_aboveground_vertical_growth_scale": 0.6358333279689153,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2293272372335196,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.781647228413021,
+      "actual_unchanged_below_plane_vertices": 927,
+      "actual_max_coordinate_change_m": 0.4476800088204985
+    },
+    {
+      "frame": 92.0,
+      "actual_aboveground_vertical_growth_scale": 0.6377777722146776,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2336626804123323,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.786802635977765,
+      "actual_unchanged_below_plane_vertices": 928,
+      "actual_max_coordinate_change_m": 0.4468600444345673
+    },
+    {
+      "frame": 92.5,
+      "actual_aboveground_vertical_growth_scale": 0.6397222164604399,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2379981235911448,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7919749035975928,
+      "actual_unchanged_below_plane_vertices": 930,
+      "actual_max_coordinate_change_m": 0.446023219993552
+    },
+    {
+      "frame": 93.0,
+      "actual_aboveground_vertical_growth_scale": 0.6416666607062022,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2423335667699575,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.7971640312725042,
+      "actual_unchanged_below_plane_vertices": 930,
+      "actual_max_coordinate_change_m": 0.4451695354974533
+    },
+    {
+      "frame": 93.5,
+      "actual_aboveground_vertical_growth_scale": 0.6436111049519645,
+      "actual_old_stem_total_height_above_original_plane_m": 1.24666900994877,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8023700190024995,
+      "actual_unchanged_below_plane_vertices": 931,
+      "actual_max_coordinate_change_m": 0.44429899094627057
+    },
+    {
+      "frame": 94.0,
+      "actual_aboveground_vertical_growth_scale": 0.6455555491977267,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2510044531275828,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8075928667875785,
+      "actual_unchanged_below_plane_vertices": 933,
+      "actual_max_coordinate_change_m": 0.4434115863400043
+    },
+    {
+      "frame": 94.5,
+      "actual_aboveground_vertical_growth_scale": 0.6474999934434891,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2553398963063955,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8128325746277414,
+      "actual_unchanged_below_plane_vertices": 935,
+      "actual_max_coordinate_change_m": 0.44250732167865414
+    },
+    {
+      "frame": 95.0,
+      "actual_aboveground_vertical_growth_scale": 0.6494444376892514,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2596753394852083,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8180891425229879,
+      "actual_unchanged_below_plane_vertices": 934,
+      "actual_max_coordinate_change_m": 0.44158619696222035
+    },
+    {
+      "frame": 95.5,
+      "actual_aboveground_vertical_growth_scale": 0.6513888819350137,
+      "actual_old_stem_total_height_above_original_plane_m": 1.264010782664021,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8233625704733182,
+      "actual_unchanged_below_plane_vertices": 935,
+      "actual_max_coordinate_change_m": 0.4406482121907028
+    },
+    {
+      "frame": 96.0,
+      "actual_aboveground_vertical_growth_scale": 0.653333326180776,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2683462258428335,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8286528584787322,
+      "actual_unchanged_below_plane_vertices": 936,
+      "actual_max_coordinate_change_m": 0.43969336736410136
+    },
+    {
+      "frame": 96.5,
+      "actual_aboveground_vertical_growth_scale": 0.6552777704265382,
+      "actual_old_stem_total_height_above_original_plane_m": 1.272681669021646,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8339600065392296,
+      "actual_unchanged_below_plane_vertices": 938,
+      "actual_max_coordinate_change_m": 0.4387216624824164
+    },
+    {
+      "frame": 97.0,
+      "actual_aboveground_vertical_growth_scale": 0.6572222146723006,
+      "actual_old_stem_total_height_above_original_plane_m": 1.277017112200459,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8392840146548114,
+      "actual_unchanged_below_plane_vertices": 938,
+      "actual_max_coordinate_change_m": 0.4377330975456476
+    },
+    {
+      "frame": 97.5,
+      "actual_aboveground_vertical_growth_scale": 0.6591666589180628,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2813525553792715,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8446248828254764,
+      "actual_unchanged_below_plane_vertices": 938,
+      "actual_max_coordinate_change_m": 0.4367276725537951
+    },
+    {
+      "frame": 98.0,
+      "actual_aboveground_vertical_growth_scale": 0.6611111031638252,
+      "actual_old_stem_total_height_above_original_plane_m": 1.285687998558084,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8499826110512254,
+      "actual_unchanged_below_plane_vertices": 938,
+      "actual_max_coordinate_change_m": 0.4357053875068586
+    },
+    {
+      "frame": 98.5,
+      "actual_aboveground_vertical_growth_scale": 0.6630555474095874,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2900234417368968,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.855357199332058,
+      "actual_unchanged_below_plane_vertices": 939,
+      "actual_max_coordinate_change_m": 0.43466624240483875
+    },
+    {
+      "frame": 99.0,
+      "actual_aboveground_vertical_growth_scale": 0.6649999916553497,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2943588849157095,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8607486476679747,
+      "actual_unchanged_below_plane_vertices": 943,
+      "actual_max_coordinate_change_m": 0.43361023724773484
+    },
+    {
+      "frame": 99.5,
+      "actual_aboveground_vertical_growth_scale": 0.6669444359011121,
+      "actual_old_stem_total_height_above_original_plane_m": 1.2986943280945222,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8661569560589749,
+      "actual_unchanged_below_plane_vertices": 944,
+      "actual_max_coordinate_change_m": 0.4325373720355473
+    },
+    {
+      "frame": 100.0,
+      "actual_aboveground_vertical_growth_scale": 0.6688888801468743,
+      "actual_old_stem_total_height_above_original_plane_m": 1.303029771273335,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8715821245050588,
+      "actual_unchanged_below_plane_vertices": 944,
+      "actual_max_coordinate_change_m": 0.4314476467682762
+    },
+    {
+      "frame": 100.5,
+      "actual_aboveground_vertical_growth_scale": 0.6708333243926367,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3073652144521475,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8770241530062265,
+      "actual_unchanged_below_plane_vertices": 944,
+      "actual_max_coordinate_change_m": 0.430341061445921
+    },
+    {
+      "frame": 101.0,
+      "actual_aboveground_vertical_growth_scale": 0.6727777686383989,
+      "actual_old_stem_total_height_above_original_plane_m": 1.31170065763096,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8824830415624777,
+      "actual_unchanged_below_plane_vertices": 947,
+      "actual_max_coordinate_change_m": 0.4292176160684823
+    },
+    {
+      "frame": 101.5,
+      "actual_aboveground_vertical_growth_scale": 0.6747222128841612,
+      "actual_old_stem_total_height_above_original_plane_m": 1.316036100809773,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8879587901738131,
+      "actual_unchanged_below_plane_vertices": 949,
+      "actual_max_coordinate_change_m": 0.4280773106359599
+    },
+    {
+      "frame": 102.0,
+      "actual_aboveground_vertical_growth_scale": 0.6766666571299235,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3203715439885855,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8934513988402318,
+      "actual_unchanged_below_plane_vertices": 950,
+      "actual_max_coordinate_change_m": 0.42692014514835364
+    },
+    {
+      "frame": 102.5,
+      "actual_aboveground_vertical_growth_scale": 0.6786111013756858,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3247069871673982,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.8989608675617345,
+      "actual_unchanged_below_plane_vertices": 951,
+      "actual_max_coordinate_change_m": 0.42574611960566366
+    },
+    {
+      "frame": 103.0,
+      "actual_aboveground_vertical_growth_scale": 0.680555545621448,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3290424303462107,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9044871963383208,
+      "actual_unchanged_below_plane_vertices": 949,
+      "actual_max_coordinate_change_m": 0.42455523400788997
+    },
+    {
+      "frame": 103.5,
+      "actual_aboveground_vertical_growth_scale": 0.6824999898672104,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3333778735250235,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.910030385169991,
+      "actual_unchanged_below_plane_vertices": 949,
+      "actual_max_coordinate_change_m": 0.42334748835503244
+    },
+    {
+      "frame": 104.0,
+      "actual_aboveground_vertical_growth_scale": 0.6844444341129727,
+      "actual_old_stem_total_height_above_original_plane_m": 1.337713316703836,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9155904340567449,
+      "actual_unchanged_below_plane_vertices": 949,
+      "actual_max_coordinate_change_m": 0.4221228826470911
+    },
+    {
+      "frame": 104.5,
+      "actual_aboveground_vertical_growth_scale": 0.686388878358735,
+      "actual_old_stem_total_height_above_original_plane_m": 1.342048759882649,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9211673429985826,
+      "actual_unchanged_below_plane_vertices": 950,
+      "actual_max_coordinate_change_m": 0.42088141688406633
+    },
+    {
+      "frame": 105.0,
+      "actual_aboveground_vertical_growth_scale": 0.6883333226044973,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3463842030614614,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9267611119955039,
+      "actual_unchanged_below_plane_vertices": 950,
+      "actual_max_coordinate_change_m": 0.4196230910659575
+    },
+    {
+      "frame": 105.5,
+      "actual_aboveground_vertical_growth_scale": 0.6902777668502595,
+      "actual_old_stem_total_height_above_original_plane_m": 1.350719646240274,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9323717410475089,
+      "actual_unchanged_below_plane_vertices": 953,
+      "actual_max_coordinate_change_m": 0.4183479051927651
+    },
+    {
+      "frame": 106.0,
+      "actual_aboveground_vertical_growth_scale": 0.6922222110960219,
+      "actual_old_stem_total_height_above_original_plane_m": 1.355055089419087,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.937999230154598,
+      "actual_unchanged_below_plane_vertices": 953,
+      "actual_max_coordinate_change_m": 0.41705585926448896
+    },
+    {
+      "frame": 106.5,
+      "actual_aboveground_vertical_growth_scale": 0.6941666553417841,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3593905325978994,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9436435793167705,
+      "actual_unchanged_below_plane_vertices": 954,
+      "actual_max_coordinate_change_m": 0.415746953281129
+    },
+    {
+      "frame": 107.0,
+      "actual_aboveground_vertical_growth_scale": 0.6961110995875465,
+      "actual_old_stem_total_height_above_original_plane_m": 1.363725975776712,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9493047885340267,
+      "actual_unchanged_below_plane_vertices": 956,
+      "actual_max_coordinate_change_m": 0.4144211872426853
+    },
+    {
+      "frame": 107.5,
+      "actual_aboveground_vertical_growth_scale": 0.6980555438333087,
+      "actual_old_stem_total_height_above_original_plane_m": 1.368061418955525,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9549828578063669,
+      "actual_unchanged_below_plane_vertices": 956,
+      "actual_max_coordinate_change_m": 0.413078561149158
+    },
+    {
+      "frame": 108.0,
+      "actual_aboveground_vertical_growth_scale": 0.699999988079071,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3723968621343374,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9606777871337907,
+      "actual_unchanged_below_plane_vertices": 957,
+      "actual_max_coordinate_change_m": 0.4117190750005467
+    },
+    {
+      "frame": 108.5,
+      "actual_aboveground_vertical_growth_scale": 0.7028571324689048,
+      "actual_old_stem_total_height_above_original_plane_m": 1.377612796479038,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9682649797857256,
+      "actual_unchanged_below_plane_vertices": 958,
+      "actual_max_coordinate_change_m": 0.4093478166933123
+    },
+    {
+      "frame": 109.0,
+      "actual_aboveground_vertical_growth_scale": 0.7057142768587384,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3828375523111651,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9758882032423818,
+      "actual_unchanged_below_plane_vertices": 962,
+      "actual_max_coordinate_change_m": 0.40694934906878333
+    },
+    {
+      "frame": 109.5,
+      "actual_aboveground_vertical_growth_scale": 0.7085714212485722,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3880623081432921,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.983541282462666,
+      "actual_unchanged_below_plane_vertices": 964,
+      "actual_max_coordinate_change_m": 0.4045210256806261
+    },
+    {
+      "frame": 110.0,
+      "actual_aboveground_vertical_growth_scale": 0.711428565638406,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3932870639754193,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9912242174465785,
+      "actual_unchanged_below_plane_vertices": 966,
+      "actual_max_coordinate_change_m": 0.40206284652884083
+    },
+    {
+      "frame": 110.5,
+      "actual_aboveground_vertical_growth_scale": 0.7142857100282397,
+      "actual_old_stem_total_height_above_original_plane_m": 1.3985118198075464,
+      "actual_candidate_total_stem_height_above_original_plane_m": 0.9989370081941189,
+      "actual_unchanged_below_plane_vertices": 965,
+      "actual_max_coordinate_change_m": 0.39957481161342745
+    },
+    {
+      "frame": 111.0,
+      "actual_aboveground_vertical_growth_scale": 0.7171428544180733,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4037365756396736,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.0066796547052872,
+      "actual_unchanged_below_plane_vertices": 968,
+      "actual_max_coordinate_change_m": 0.3970569209343864
+    },
+    {
+      "frame": 111.5,
+      "actual_aboveground_vertical_growth_scale": 0.7199999988079071,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4089613314718008,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.0144521569800837,
+      "actual_unchanged_below_plane_vertices": 967,
+      "actual_max_coordinate_change_m": 0.3945091744917171
+    },
+    {
+      "frame": 112.0,
+      "actual_aboveground_vertical_growth_scale": 0.7228571431977409,
+      "actual_old_stem_total_height_above_original_plane_m": 1.414186087303928,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.0222545150185083,
+      "actual_unchanged_below_plane_vertices": 969,
+      "actual_max_coordinate_change_m": 0.39193157228541975
+    },
+    {
+      "frame": 112.5,
+      "actual_aboveground_vertical_growth_scale": 0.7257142875875745,
+      "actual_old_stem_total_height_above_original_plane_m": 1.419410843136055,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.0300867288205606,
+      "actual_unchanged_below_plane_vertices": 972,
+      "actual_max_coordinate_change_m": 0.3893241143154944
+    },
+    {
+      "frame": 113.0,
+      "actual_aboveground_vertical_growth_scale": 0.7285714319774083,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4246355989681825,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.0379487983862414,
+      "actual_unchanged_below_plane_vertices": 973,
+      "actual_max_coordinate_change_m": 0.38668680058194105
+    },
+    {
+      "frame": 113.5,
+      "actual_aboveground_vertical_growth_scale": 0.731428576367242,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4298603548003093,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.0458407237155498,
+      "actual_unchanged_below_plane_vertices": 975,
+      "actual_max_coordinate_change_m": 0.38401963108475945
+    },
+    {
+      "frame": 114.0,
+      "actual_aboveground_vertical_growth_scale": 0.7342857207570758,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4350851106324365,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.0537625048084864,
+      "actual_unchanged_below_plane_vertices": 979,
+      "actual_max_coordinate_change_m": 0.38132260582395006
+    },
+    {
+      "frame": 114.5,
+      "actual_aboveground_vertical_growth_scale": 0.7371428651469094,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4403098664645637,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.061714141665051,
+      "actual_unchanged_below_plane_vertices": 1004,
+      "actual_max_coordinate_change_m": 0.37859572479951265
+    },
+    {
+      "frame": 115.0,
+      "actual_aboveground_vertical_growth_scale": 0.7400000095367432,
+      "actual_old_stem_total_height_above_original_plane_m": 1.445534622296691,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.0696956342852437,
+      "actual_unchanged_below_plane_vertices": 1020,
+      "actual_max_coordinate_change_m": 0.3758389880114472
+    },
+    {
+      "frame": 115.5,
+      "actual_aboveground_vertical_growth_scale": 0.7417647154892192,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4507593796314562,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.0761221184756433,
+      "actual_unchanged_below_plane_vertices": 1030,
+      "actual_max_coordinate_change_m": 0.37463726115581286
+    },
+    {
+      "frame": 116.0,
+      "actual_aboveground_vertical_growth_scale": 0.7435294214416953,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4559841369662214,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.0825670429867806,
+      "actual_unchanged_below_plane_vertices": 1039,
+      "actual_max_coordinate_change_m": 0.3734170939794408
+    },
+    {
+      "frame": 116.5,
+      "actual_aboveground_vertical_growth_scale": 0.7452941273941713,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4612088943009867,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.089030407818656,
+      "actual_unchanged_below_plane_vertices": 1040,
+      "actual_max_coordinate_change_m": 0.37217848648233076
+    },
+    {
+      "frame": 117.0,
+      "actual_aboveground_vertical_growth_scale": 0.7470588333466474,
+      "actual_old_stem_total_height_above_original_plane_m": 1.466433651635752,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.0955122129712687,
+      "actual_unchanged_below_plane_vertices": 1041,
+      "actual_max_coordinate_change_m": 0.37092143866448324
+    },
+    {
+      "frame": 117.5,
+      "actual_aboveground_vertical_growth_scale": 0.7488235392991234,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4716584089705171,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.1020124584446194,
+      "actual_unchanged_below_plane_vertices": 1041,
+      "actual_max_coordinate_change_m": 0.36964595052589777
+    },
+    {
+      "frame": 118.0,
+      "actual_aboveground_vertical_growth_scale": 0.7505882452515995,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4768831663052824,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.108531144238708,
+      "actual_unchanged_below_plane_vertices": 1042,
+      "actual_max_coordinate_change_m": 0.36835202206657436
+    },
+    {
+      "frame": 118.5,
+      "actual_aboveground_vertical_growth_scale": 0.7523529512040755,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4821079236400478,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.1150682703535346,
+      "actual_unchanged_below_plane_vertices": 1042,
+      "actual_max_coordinate_change_m": 0.3670396532865132
+    },
+    {
+      "frame": 119.0,
+      "actual_aboveground_vertical_growth_scale": 0.7541176571565515,
+      "actual_old_stem_total_height_above_original_plane_m": 1.487332680974813,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.1216238367890987,
+      "actual_unchanged_below_plane_vertices": 1043,
+      "actual_max_coordinate_change_m": 0.36570884418571437
+    },
+    {
+      "frame": 119.5,
+      "actual_aboveground_vertical_growth_scale": 0.7558823631090277,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4925574383095783,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.1281978435454008,
+      "actual_unchanged_below_plane_vertices": 1044,
+      "actual_max_coordinate_change_m": 0.36435959476417756
+    },
+    {
+      "frame": 120.0,
+      "actual_aboveground_vertical_growth_scale": 0.7576470690615037,
+      "actual_old_stem_total_height_above_original_plane_m": 1.4977821956443436,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.1347902906224405,
+      "actual_unchanged_below_plane_vertices": 1046,
+      "actual_max_coordinate_change_m": 0.36299190502190304
+    },
+    {
+      "frame": 120.5,
+      "actual_aboveground_vertical_growth_scale": 0.7594117750139797,
+      "actual_old_stem_total_height_above_original_plane_m": 1.503006952979109,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.1414011780202182,
+      "actual_unchanged_below_plane_vertices": 1046,
+      "actual_max_coordinate_change_m": 0.3616057749588908
+    },
+    {
+      "frame": 121.0,
+      "actual_aboveground_vertical_growth_scale": 0.7611764809664558,
+      "actual_old_stem_total_height_above_original_plane_m": 1.508231710313874,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.1480305057387337,
+      "actual_unchanged_below_plane_vertices": 1047,
+      "actual_max_coordinate_change_m": 0.3602012045751404
+    },
+    {
+      "frame": 121.5,
+      "actual_aboveground_vertical_growth_scale": 0.7629411869189319,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5134564676486395,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.154678273777987,
+      "actual_unchanged_below_plane_vertices": 1048,
+      "actual_max_coordinate_change_m": 0.35877819387065246
+    },
+    {
+      "frame": 122.0,
+      "actual_aboveground_vertical_growth_scale": 0.7647058928714079,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5186812249834047,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.161344482137978,
+      "actual_unchanged_below_plane_vertices": 1050,
+      "actual_max_coordinate_change_m": 0.3573367428454268
+    },
+    {
+      "frame": 122.5,
+      "actual_aboveground_vertical_growth_scale": 0.7664705988238839,
+      "actual_old_stem_total_height_above_original_plane_m": 1.52390598231817,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.1680291308187067,
+      "actual_unchanged_below_plane_vertices": 1052,
+      "actual_max_coordinate_change_m": 0.35587685149946324
+    },
+    {
+      "frame": 123.0,
+      "actual_aboveground_vertical_growth_scale": 0.76823530477636,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5291307396529352,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.1747322198201735,
+      "actual_unchanged_below_plane_vertices": 1053,
+      "actual_max_coordinate_change_m": 0.3543985198327617
+    },
+    {
+      "frame": 123.5,
+      "actual_aboveground_vertical_growth_scale": 0.7700000107288361,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5343554969877005,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.181453749142378,
+      "actual_unchanged_below_plane_vertices": 1054,
+      "actual_max_coordinate_change_m": 0.35290174784532247
+    },
+    {
+      "frame": 124.0,
+      "actual_aboveground_vertical_growth_scale": 0.7717647166813121,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5395802543224657,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.1881937187853202,
+      "actual_unchanged_below_plane_vertices": 1054,
+      "actual_max_coordinate_change_m": 0.3513865355371455
+    },
+    {
+      "frame": 124.5,
+      "actual_aboveground_vertical_growth_scale": 0.7735294226337882,
+      "actual_old_stem_total_height_above_original_plane_m": 1.544805011657231,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.1949521287490004,
+      "actual_unchanged_below_plane_vertices": 1054,
+      "actual_max_coordinate_change_m": 0.3498528829082306
+    },
+    {
+      "frame": 125.0,
+      "actual_aboveground_vertical_growth_scale": 0.7752941285862642,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5500297689919962,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.201728979033418,
+      "actual_unchanged_below_plane_vertices": 1055,
+      "actual_max_coordinate_change_m": 0.34830078995857816
+    },
+    {
+      "frame": 125.5,
+      "actual_aboveground_vertical_growth_scale": 0.7770588345387403,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5552545263267614,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2085242696385738,
+      "actual_unchanged_below_plane_vertices": 1056,
+      "actual_max_coordinate_change_m": 0.3467302566881876
+    },
+    {
+      "frame": 126.0,
+      "actual_aboveground_vertical_growth_scale": 0.7788235404912163,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5604792836615267,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2153380005644672,
+      "actual_unchanged_below_plane_vertices": 1056,
+      "actual_max_coordinate_change_m": 0.3451412830970595
+    },
+    {
+      "frame": 126.5,
+      "actual_aboveground_vertical_growth_scale": 0.7805882464436924,
+      "actual_old_stem_total_height_above_original_plane_m": 1.565704040996292,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2221701718110987,
+      "actual_unchanged_below_plane_vertices": 1059,
+      "actual_max_coordinate_change_m": 0.34353386918519324
+    },
+    {
+      "frame": 127.0,
+      "actual_aboveground_vertical_growth_scale": 0.7823529523961684,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5709287983310571,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2290207833784677,
+      "actual_unchanged_below_plane_vertices": 1061,
+      "actual_max_coordinate_change_m": 0.3419080149525895
+    },
+    {
+      "frame": 127.5,
+      "actual_aboveground_vertical_growth_scale": 0.7841176583486444,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5761535556658224,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2358898352665744,
+      "actual_unchanged_below_plane_vertices": 1063,
+      "actual_max_coordinate_change_m": 0.340263720399248
+    },
+    {
+      "frame": 128.0,
+      "actual_aboveground_vertical_growth_scale": 0.7858823643011206,
+      "actual_old_stem_total_height_above_original_plane_m": 1.581378313000588,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2427773274754197,
+      "actual_unchanged_below_plane_vertices": 1065,
+      "actual_max_coordinate_change_m": 0.3386009855251684
+    },
+    {
+      "frame": 128.5,
+      "actual_aboveground_vertical_growth_scale": 0.7876470702535966,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5866030703353533,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.249683260005002,
+      "actual_unchanged_below_plane_vertices": 1065,
+      "actual_max_coordinate_change_m": 0.33691981033035123
+    },
+    {
+      "frame": 129.0,
+      "actual_aboveground_vertical_growth_scale": 0.7894117762060726,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5918278276701185,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2566076328553224,
+      "actual_unchanged_below_plane_vertices": 1067,
+      "actual_max_coordinate_change_m": 0.33522019481479615
+    },
+    {
+      "frame": 129.5,
+      "actual_aboveground_vertical_growth_scale": 0.7911764821585487,
+      "actual_old_stem_total_height_above_original_plane_m": 1.5970525850048838,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2635504460263807,
+      "actual_unchanged_below_plane_vertices": 1068,
+      "actual_max_coordinate_change_m": 0.3335021389785031
+    },
+    {
+      "frame": 130.0,
+      "actual_aboveground_vertical_growth_scale": 0.7929411881110248,
+      "actual_old_stem_total_height_above_original_plane_m": 1.602277342339649,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2705116995181764,
+      "actual_unchanged_below_plane_vertices": 1069,
+      "actual_max_coordinate_change_m": 0.3317656428214726
+    },
+    {
+      "frame": 130.5,
+      "actual_aboveground_vertical_growth_scale": 0.7947058940635008,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6075020996744143,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2774913933307102,
+      "actual_unchanged_below_plane_vertices": 1071,
+      "actual_max_coordinate_change_m": 0.3300107063437041
+    },
+    {
+      "frame": 131.0,
+      "actual_aboveground_vertical_growth_scale": 0.7964706000159768,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6127268570091795,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2844895274639816,
+      "actual_unchanged_below_plane_vertices": 1072,
+      "actual_max_coordinate_change_m": 0.3282373295451979
+    },
+    {
+      "frame": 131.5,
+      "actual_aboveground_vertical_growth_scale": 0.7982353059684529,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6179516143439447,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2915061019179912,
+      "actual_unchanged_below_plane_vertices": 1074,
+      "actual_max_coordinate_change_m": 0.32644551242595354
+    },
+    {
+      "frame": 132.0,
+      "actual_aboveground_vertical_growth_scale": 0.800000011920929,
+      "actual_old_stem_total_height_above_original_plane_m": 1.62317637167871,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.2985411166927383,
+      "actual_unchanged_below_plane_vertices": 1076,
+      "actual_max_coordinate_change_m": 0.3246352549859717
+    },
+    {
+      "frame": 132.5,
+      "actual_aboveground_vertical_growth_scale": 0.80159092084928,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6281947332688353,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3051461155629136,
+      "actual_unchanged_below_plane_vertices": 1076,
+      "actual_max_coordinate_change_m": 0.32304861770592175
+    },
+    {
+      "frame": 133.0,
+      "actual_aboveground_vertical_growth_scale": 0.8031818297776309,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6332130948589607,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3117670819456075,
+      "actual_unchanged_below_plane_vertices": 1079,
+      "actual_max_coordinate_change_m": 0.3214460129133532
+    },
+    {
+      "frame": 133.5,
+      "actual_aboveground_vertical_growth_scale": 0.8047727387059819,
+      "actual_old_stem_total_height_above_original_plane_m": 1.638231456449086,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3184040158408206,
+      "actual_unchanged_below_plane_vertices": 1080,
+      "actual_max_coordinate_change_m": 0.3198274406082655
+    },
+    {
+      "frame": 134.0,
+      "actual_aboveground_vertical_growth_scale": 0.8063636476343329,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6432498180392112,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3250569172485522,
+      "actual_unchanged_below_plane_vertices": 1081,
+      "actual_max_coordinate_change_m": 0.318192900790659
+    },
+    {
+      "frame": 134.5,
+      "actual_aboveground_vertical_growth_scale": 0.8079545565626838,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6482681796293366,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3317257861688025,
+      "actual_unchanged_below_plane_vertices": 1082,
+      "actual_max_coordinate_change_m": 0.31654239346053403
+    },
+    {
+      "frame": 135.0,
+      "actual_aboveground_vertical_growth_scale": 0.8095454654910348,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6532865412194622,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3384106226015724,
+      "actual_unchanged_below_plane_vertices": 1082,
+      "actual_max_coordinate_change_m": 0.31487591861788977
+    },
+    {
+      "frame": 135.5,
+      "actual_aboveground_vertical_growth_scale": 0.8111363744193857,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6583049028095875,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3451114265468607,
+      "actual_unchanged_below_plane_vertices": 1081,
+      "actual_max_coordinate_change_m": 0.31319347626272687
+    },
+    {
+      "frame": 136.0,
+      "actual_aboveground_vertical_growth_scale": 0.8127272833477367,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6633232643997125,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3518281980046674,
+      "actual_unchanged_below_plane_vertices": 1082,
+      "actual_max_coordinate_change_m": 0.3114950663950451
+    },
+    {
+      "frame": 136.5,
+      "actual_aboveground_vertical_growth_scale": 0.8143181922760877,
+      "actual_old_stem_total_height_above_original_plane_m": 1.668341625989838,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3585609369749938,
+      "actual_unchanged_below_plane_vertices": 1082,
+      "actual_max_coordinate_change_m": 0.30978068901484423
+    },
+    {
+      "frame": 137.0,
+      "actual_aboveground_vertical_growth_scale": 0.8159091012044386,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6733599875799634,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3653096434578385,
+      "actual_unchanged_below_plane_vertices": 1081,
+      "actual_max_coordinate_change_m": 0.30805034412212495
+    },
+    {
+      "frame": 137.5,
+      "actual_aboveground_vertical_growth_scale": 0.8175000101327896,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6783783491700888,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3720743174532022,
+      "actual_unchanged_below_plane_vertices": 1082,
+      "actual_max_coordinate_change_m": 0.3063040317168866
+    },
+    {
+      "frame": 138.0,
+      "actual_aboveground_vertical_growth_scale": 0.8190909190611406,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6833967107602141,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.378854958961085,
+      "actual_unchanged_below_plane_vertices": 1083,
+      "actual_max_coordinate_change_m": 0.3045417517991291
+    },
+    {
+      "frame": 138.5,
+      "actual_aboveground_vertical_growth_scale": 0.8206818279894915,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6884150723503395,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3856515679814863,
+      "actual_unchanged_below_plane_vertices": 1083,
+      "actual_max_coordinate_change_m": 0.30276350436885324
+    },
+    {
+      "frame": 139.0,
+      "actual_aboveground_vertical_growth_scale": 0.8222727369178425,
+      "actual_old_stem_total_height_above_original_plane_m": 1.693433433940465,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3924641445144068,
+      "actual_unchanged_below_plane_vertices": 1084,
+      "actual_max_coordinate_change_m": 0.3009692894260583
+    },
+    {
+      "frame": 139.5,
+      "actual_aboveground_vertical_growth_scale": 0.8238636458461935,
+      "actual_old_stem_total_height_above_original_plane_m": 1.6984517955305902,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.3992926885598458,
+      "actual_unchanged_below_plane_vertices": 1084,
+      "actual_max_coordinate_change_m": 0.29915910697074444
+    },
+    {
+      "frame": 140.0,
+      "actual_aboveground_vertical_growth_scale": 0.8254545547745444,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7034701571207154,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4061372001178034,
+      "actual_unchanged_below_plane_vertices": 1084,
+      "actual_max_coordinate_change_m": 0.29733295700291196
+    },
+    {
+      "frame": 140.5,
+      "actual_aboveground_vertical_growth_scale": 0.8270454637028954,
+      "actual_old_stem_total_height_above_original_plane_m": 1.708488518710841,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4129976791882803,
+      "actual_unchanged_below_plane_vertices": 1084,
+      "actual_max_coordinate_change_m": 0.2954908395225606
+    },
+    {
+      "frame": 141.0,
+      "actual_aboveground_vertical_growth_scale": 0.8286363726312463,
+      "actual_old_stem_total_height_above_original_plane_m": 1.713506880300966,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4198741257712757,
+      "actual_unchanged_below_plane_vertices": 1085,
+      "actual_max_coordinate_change_m": 0.2936327545296904
+    },
+    {
+      "frame": 141.5,
+      "actual_aboveground_vertical_growth_scale": 0.8302272815595974,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7185252418910915,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4267665398667904,
+      "actual_unchanged_below_plane_vertices": 1085,
+      "actual_max_coordinate_change_m": 0.2917587020243011
+    },
+    {
+      "frame": 142.0,
+      "actual_aboveground_vertical_growth_scale": 0.8318181904879484,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7235436034812168,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4336749214748237,
+      "actual_unchanged_below_plane_vertices": 1086,
+      "actual_max_coordinate_change_m": 0.28986868200639315
+    },
+    {
+      "frame": 142.5,
+      "actual_aboveground_vertical_growth_scale": 0.8334090994162993,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7285619650713424,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.440599270595376,
+      "actual_unchanged_below_plane_vertices": 1086,
+      "actual_max_coordinate_change_m": 0.28796269447596634
+    },
+    {
+      "frame": 143.0,
+      "actual_aboveground_vertical_growth_scale": 0.8350000083446503,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7335803266614676,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.447539587228447,
+      "actual_unchanged_below_plane_vertices": 1088,
+      "actual_max_coordinate_change_m": 0.28604073943302066
+    },
+    {
+      "frame": 143.5,
+      "actual_aboveground_vertical_growth_scale": 0.8365909172730013,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7385986882515927,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4544958713740368,
+      "actual_unchanged_below_plane_vertices": 1090,
+      "actual_max_coordinate_change_m": 0.2841028168775559
+    },
+    {
+      "frame": 144.0,
+      "actual_aboveground_vertical_growth_scale": 0.8381818262013522,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7436170498417183,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4614681230321456,
+      "actual_unchanged_below_plane_vertices": 1095,
+      "actual_max_coordinate_change_m": 0.2821489268095727
+    },
+    {
+      "frame": 144.5,
+      "actual_aboveground_vertical_growth_scale": 0.8397727351297032,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7486354114318436,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4684563422027732,
+      "actual_unchanged_below_plane_vertices": 1095,
+      "actual_max_coordinate_change_m": 0.28017906922907043
+    },
+    {
+      "frame": 145.0,
+      "actual_aboveground_vertical_growth_scale": 0.8413636440580542,
+      "actual_old_stem_total_height_above_original_plane_m": 1.753653773021969,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4754605288859197,
+      "actual_unchanged_below_plane_vertices": 1095,
+      "actual_max_coordinate_change_m": 0.2781932441360493
+    },
+    {
+      "frame": 145.5,
+      "actual_aboveground_vertical_growth_scale": 0.8429545529864051,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7586721346120942,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4824806830815846,
+      "actual_unchanged_below_plane_vertices": 1095,
+      "actual_max_coordinate_change_m": 0.2761914515305095
+    },
+    {
+      "frame": 146.0,
+      "actual_aboveground_vertical_growth_scale": 0.8445454619147561,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7636904962022197,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4895168047897691,
+      "actual_unchanged_below_plane_vertices": 1095,
+      "actual_max_coordinate_change_m": 0.2741736914124506
+    },
+    {
+      "frame": 146.5,
+      "actual_aboveground_vertical_growth_scale": 0.846136370843107,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7687088577923449,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.4965688940104718,
+      "actual_unchanged_below_plane_vertices": 1098,
+      "actual_max_coordinate_change_m": 0.2721399637818731
+    },
+    {
+      "frame": 147.0,
+      "actual_aboveground_vertical_growth_scale": 0.847727279771458,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7737272193824702,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5036369507436935,
+      "actual_unchanged_below_plane_vertices": 1098,
+      "actual_max_coordinate_change_m": 0.2700902686387767
+    },
+    {
+      "frame": 147.5,
+      "actual_aboveground_vertical_growth_scale": 0.849318188699809,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7787455809725956,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5107209749894344,
+      "actual_unchanged_below_plane_vertices": 1098,
+      "actual_max_coordinate_change_m": 0.26802460598316125
+    },
+    {
+      "frame": 148.0,
+      "actual_aboveground_vertical_growth_scale": 0.8509090976281599,
+      "actual_old_stem_total_height_above_original_plane_m": 1.783763942562721,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5178209667476938,
+      "actual_unchanged_below_plane_vertices": 1099,
+      "actual_max_coordinate_change_m": 0.2659429758150271
+    },
+    {
+      "frame": 148.5,
+      "actual_aboveground_vertical_growth_scale": 0.8525000065565109,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7887823041528463,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5249369260184722,
+      "actual_unchanged_below_plane_vertices": 1099,
+      "actual_max_coordinate_change_m": 0.26384537813437414
+    },
+    {
+      "frame": 149.0,
+      "actual_aboveground_vertical_growth_scale": 0.8540909154848619,
+      "actual_old_stem_total_height_above_original_plane_m": 1.7938006657429717,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5320688528017694,
+      "actual_unchanged_below_plane_vertices": 1099,
+      "actual_max_coordinate_change_m": 0.2617318129412023
+    },
+    {
+      "frame": 149.5,
+      "actual_aboveground_vertical_growth_scale": 0.8556818244132128,
+      "actual_old_stem_total_height_above_original_plane_m": 1.798819027333097,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5392167470975855,
+      "actual_unchanged_below_plane_vertices": 1099,
+      "actual_max_coordinate_change_m": 0.2596022802355116
+    },
+    {
+      "frame": 150.0,
+      "actual_aboveground_vertical_growth_scale": 0.8572727333415638,
+      "actual_old_stem_total_height_above_original_plane_m": 1.8038373889232224,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5463806089059204,
+      "actual_unchanged_below_plane_vertices": 1101,
+      "actual_max_coordinate_change_m": 0.257456780017302
+    },
+    {
+      "frame": 150.5,
+      "actual_aboveground_vertical_growth_scale": 0.8588636422699149,
+      "actual_old_stem_total_height_above_original_plane_m": 1.8088557505133478,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5535604382267743,
+      "actual_unchanged_below_plane_vertices": 1102,
+      "actual_max_coordinate_change_m": 0.25529531228657354
+    },
+    {
+      "frame": 151.0,
+      "actual_aboveground_vertical_growth_scale": 0.8604545511982657,
+      "actual_old_stem_total_height_above_original_plane_m": 1.813874112103473,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5607562350601465,
+      "actual_unchanged_below_plane_vertices": 1102,
+      "actual_max_coordinate_change_m": 0.25311787704332644
+    },
+    {
+      "frame": 151.5,
+      "actual_aboveground_vertical_growth_scale": 0.8620454601266168,
+      "actual_old_stem_total_height_above_original_plane_m": 1.8188924736935985,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5679679994060383,
+      "actual_unchanged_below_plane_vertices": 1103,
+      "actual_max_coordinate_change_m": 0.25092447428756026
+    },
+    {
+      "frame": 152.0,
+      "actual_aboveground_vertical_growth_scale": 0.8636363690549678,
+      "actual_old_stem_total_height_above_original_plane_m": 1.8239108352837237,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5751957312644485,
+      "actual_unchanged_below_plane_vertices": 1104,
+      "actual_max_coordinate_change_m": 0.2487151040192752
+    },
+    {
+      "frame": 152.5,
+      "actual_aboveground_vertical_growth_scale": 0.8652272779833187,
+      "actual_old_stem_total_height_above_original_plane_m": 1.828929196873849,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5824394306353775,
+      "actual_unchanged_below_plane_vertices": 1105,
+      "actual_max_coordinate_change_m": 0.24648976623847152
+    },
+    {
+      "frame": 153.0,
+      "actual_aboveground_vertical_growth_scale": 0.8668181869116697,
+      "actual_old_stem_total_height_above_original_plane_m": 1.8339475584639744,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5896990975188257,
+      "actual_unchanged_below_plane_vertices": 1105,
+      "actual_max_coordinate_change_m": 0.24424846094514874
+    },
+    {
+      "frame": 153.5,
+      "actual_aboveground_vertical_growth_scale": 0.8684090958400206,
+      "actual_old_stem_total_height_above_original_plane_m": 1.8389659200540998,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.5969747319147922,
+      "actual_unchanged_below_plane_vertices": 1107,
+      "actual_max_coordinate_change_m": 0.24199118813930753
+    },
+    {
+      "frame": 154.0,
+      "actual_aboveground_vertical_growth_scale": 0.8700000047683716,
+      "actual_old_stem_total_height_above_original_plane_m": 1.8439842816442251,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.604266333823278,
+      "actual_unchanged_below_plane_vertices": 1108,
+      "actual_max_coordinate_change_m": 0.23971794782094702
+    },
+    {
+      "frame": 154.5,
+      "actual_aboveground_vertical_growth_scale": 0.8715625051409006,
+      "actual_old_stem_total_height_above_original_plane_m": 1.848855523392558,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.611393151611609,
+      "actual_unchanged_below_plane_vertices": 1109,
+      "actual_max_coordinate_change_m": 0.2374623717809492
+    },
+    {
+      "frame": 155.0,
+      "actual_aboveground_vertical_growth_scale": 0.8731250055134296,
+      "actual_old_stem_total_height_above_original_plane_m": 1.853726765140891,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.6185351920340325,
+      "actual_unchanged_below_plane_vertices": 1110,
+      "actual_max_coordinate_change_m": 0.23519157310685856
+    },
+    {
+      "frame": 155.5,
+      "actual_aboveground_vertical_growth_scale": 0.8746875058859587,
+      "actual_old_stem_total_height_above_original_plane_m": 1.858598006889224,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.6256924550905492,
+      "actual_unchanged_below_plane_vertices": 1111,
+      "actual_max_coordinate_change_m": 0.2329055517986749
+    },
+    {
+      "frame": 156.0,
+      "actual_aboveground_vertical_growth_scale": 0.8762500062584877,
+      "actual_old_stem_total_height_above_original_plane_m": 1.863469248637557,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.6328649407811586,
+      "actual_unchanged_below_plane_vertices": 1113,
+      "actual_max_coordinate_change_m": 0.2306043078563984
+    },
+    {
+      "frame": 156.5,
+      "actual_aboveground_vertical_growth_scale": 0.8778125066310167,
+      "actual_old_stem_total_height_above_original_plane_m": 1.86834049038589,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.6400526491058611,
+      "actual_unchanged_below_plane_vertices": 1115,
+      "actual_max_coordinate_change_m": 0.22828784128002888
+    },
+    {
+      "frame": 157.0,
+      "actual_aboveground_vertical_growth_scale": 0.8793750070035458,
+      "actual_old_stem_total_height_above_original_plane_m": 1.873211732134223,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.6472555800646564,
+      "actual_unchanged_below_plane_vertices": 1115,
+      "actual_max_coordinate_change_m": 0.22595615206956654
+    },
+    {
+      "frame": 157.5,
+      "actual_aboveground_vertical_growth_scale": 0.8809375073760748,
+      "actual_old_stem_total_height_above_original_plane_m": 1.878082973882556,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.6544737336575446,
+      "actual_unchanged_below_plane_vertices": 1116,
+      "actual_max_coordinate_change_m": 0.22360924022501139
+    },
+    {
+      "frame": 158.0,
+      "actual_aboveground_vertical_growth_scale": 0.8825000077486038,
+      "actual_old_stem_total_height_above_original_plane_m": 1.882954215630889,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.6617071098845257,
+      "actual_unchanged_below_plane_vertices": 1117,
+      "actual_max_coordinate_change_m": 0.2212471057463632
+    },
+    {
+      "frame": 158.5,
+      "actual_aboveground_vertical_growth_scale": 0.8840625081211329,
+      "actual_old_stem_total_height_above_original_plane_m": 1.887825457379222,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.6689557087455997,
+      "actual_unchanged_below_plane_vertices": 1118,
+      "actual_max_coordinate_change_m": 0.21886974863362219
+    },
+    {
+      "frame": 159.0,
+      "actual_aboveground_vertical_growth_scale": 0.8856250084936619,
+      "actual_old_stem_total_height_above_original_plane_m": 1.892696699127555,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.6762195302407665,
+      "actual_unchanged_below_plane_vertices": 1118,
+      "actual_max_coordinate_change_m": 0.21647716888678836
+    },
+    {
+      "frame": 159.5,
+      "actual_aboveground_vertical_growth_scale": 0.8871875088661909,
+      "actual_old_stem_total_height_above_original_plane_m": 1.8975679408758879,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.6834985743700264,
+      "actual_unchanged_below_plane_vertices": 1118,
+      "actual_max_coordinate_change_m": 0.2140693665058615
+    },
+    {
+      "frame": 160.0,
+      "actual_aboveground_vertical_growth_scale": 0.8887500092387199,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9024391826242208,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.690792841133379,
+      "actual_unchanged_below_plane_vertices": 1119,
+      "actual_max_coordinate_change_m": 0.21164634149084183
+    },
+    {
+      "frame": 160.5,
+      "actual_aboveground_vertical_growth_scale": 0.890312509611249,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9073104243725538,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.6981023305308247,
+      "actual_unchanged_below_plane_vertices": 1121,
+      "actual_max_coordinate_change_m": 0.20920809384172911
+    },
+    {
+      "frame": 161.0,
+      "actual_aboveground_vertical_growth_scale": 0.891875009983778,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9121816661208868,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.7054270425623632,
+      "actual_unchanged_below_plane_vertices": 1121,
+      "actual_max_coordinate_change_m": 0.2067546235585236
+    },
+    {
+      "frame": 161.5,
+      "actual_aboveground_vertical_growth_scale": 0.893437510356307,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9170529078692198,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.7127669772279945,
+      "actual_unchanged_below_plane_vertices": 1122,
+      "actual_max_coordinate_change_m": 0.20428593064122524
+    },
+    {
+      "frame": 162.0,
+      "actual_aboveground_vertical_growth_scale": 0.8950000107288361,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9219241496175528,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.720122134527719,
+      "actual_unchanged_below_plane_vertices": 1124,
+      "actual_max_coordinate_change_m": 0.20180201508983386
+    },
+    {
+      "frame": 162.5,
+      "actual_aboveground_vertical_growth_scale": 0.8965625111013651,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9267953913658857,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.727492514461536,
+      "actual_unchanged_below_plane_vertices": 1126,
+      "actual_max_coordinate_change_m": 0.19930287690434967
+    },
+    {
+      "frame": 163.0,
+      "actual_aboveground_vertical_growth_scale": 0.8981250114738941,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9316666331142187,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.734878117029446,
+      "actual_unchanged_below_plane_vertices": 1129,
+      "actual_max_coordinate_change_m": 0.19678851608477266
+    },
+    {
+      "frame": 163.5,
+      "actual_aboveground_vertical_growth_scale": 0.8996875118464231,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9365378748625517,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.742278942231449,
+      "actual_unchanged_below_plane_vertices": 1129,
+      "actual_max_coordinate_change_m": 0.1942589326311026
+    },
+    {
+      "frame": 164.0,
+      "actual_aboveground_vertical_growth_scale": 0.9012500122189522,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9414091166108847,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.749694990067545,
+      "actual_unchanged_below_plane_vertices": 1131,
+      "actual_max_coordinate_change_m": 0.19171412654333975
+    },
+    {
+      "frame": 164.5,
+      "actual_aboveground_vertical_growth_scale": 0.9028125125914812,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9462803583592176,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.7571262605377338,
+      "actual_unchanged_below_plane_vertices": 1133,
+      "actual_max_coordinate_change_m": 0.18915409782148385
+    },
+    {
+      "frame": 165.0,
+      "actual_aboveground_vertical_growth_scale": 0.9043750129640102,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9511516001075506,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.7645727536420155,
+      "actual_unchanged_below_plane_vertices": 1133,
+      "actual_max_coordinate_change_m": 0.18657884646553513
+    },
+    {
+      "frame": 165.5,
+      "actual_aboveground_vertical_growth_scale": 0.9059375133365393,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9560228418558836,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.77203446938039,
+      "actual_unchanged_below_plane_vertices": 1134,
+      "actual_max_coordinate_change_m": 0.1839883724754936
+    },
+    {
+      "frame": 166.0,
+      "actual_aboveground_vertical_growth_scale": 0.9075000137090683,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9608940836042166,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.7795114077528575,
+      "actual_unchanged_below_plane_vertices": 1134,
+      "actual_max_coordinate_change_m": 0.18138267585135903
+    },
+    {
+      "frame": 166.5,
+      "actual_aboveground_vertical_growth_scale": 0.9090625140815973,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9657653253525496,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.787003568759418,
+      "actual_unchanged_below_plane_vertices": 1135,
+      "actual_max_coordinate_change_m": 0.17876175659313165
+    },
+    {
+      "frame": 167.0,
+      "actual_aboveground_vertical_growth_scale": 0.9106250144541264,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9706365671008825,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.794510952400071,
+      "actual_unchanged_below_plane_vertices": 1138,
+      "actual_max_coordinate_change_m": 0.17612561470081145
+    },
+    {
+      "frame": 167.5,
+      "actual_aboveground_vertical_growth_scale": 0.9121875148266554,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9755078088492155,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8020335586748173,
+      "actual_unchanged_below_plane_vertices": 1141,
+      "actual_max_coordinate_change_m": 0.17347425017439821
+    },
+    {
+      "frame": 168.0,
+      "actual_aboveground_vertical_growth_scale": 0.9137500151991844,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9803790505975485,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8095713875836563,
+      "actual_unchanged_below_plane_vertices": 1143,
+      "actual_max_coordinate_change_m": 0.17080766301389216
+    },
+    {
+      "frame": 168.5,
+      "actual_aboveground_vertical_growth_scale": 0.9153125155717134,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9852502923458815,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8171244391265884,
+      "actual_unchanged_below_plane_vertices": 1143,
+      "actual_max_coordinate_change_m": 0.16812585321929308
+    },
+    {
+      "frame": 169.0,
+      "actual_aboveground_vertical_growth_scale": 0.9168750159442425,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9901215340942144,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8246927133036133,
+      "actual_unchanged_below_plane_vertices": 1144,
+      "actual_max_coordinate_change_m": 0.16542882079060117
+    },
+    {
+      "frame": 169.5,
+      "actual_aboveground_vertical_growth_scale": 0.9184375163167715,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9949927758425474,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.832276210114731,
+      "actual_unchanged_below_plane_vertices": 1145,
+      "actual_max_coordinate_change_m": 0.16271656572781645
+    },
+    {
+      "frame": 170.0,
+      "actual_aboveground_vertical_growth_scale": 0.9200000166893005,
+      "actual_old_stem_total_height_above_original_plane_m": 1.9998640175908804,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8398749295599415,
+      "actual_unchanged_below_plane_vertices": 1146,
+      "actual_max_coordinate_change_m": 0.15998908803093892
+    },
+    {
+      "frame": 170.5,
+      "actual_aboveground_vertical_growth_scale": 0.9208928740450314,
+      "actual_old_stem_total_height_above_original_plane_m": 2.004735266789794,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8461464215334862,
+      "actual_unchanged_below_plane_vertices": 1149,
+      "actual_max_coordinate_change_m": 0.1585888452563078
+    },
+    {
+      "frame": 171.0,
+      "actual_aboveground_vertical_growth_scale": 0.9217857314007623,
+      "actual_old_stem_total_height_above_original_plane_m": 2.0096065159887075,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8524266121683883,
+      "actual_unchanged_below_plane_vertices": 1149,
+      "actual_max_coordinate_change_m": 0.15717990382031943
+    },
+    {
+      "frame": 171.5,
+      "actual_aboveground_vertical_growth_scale": 0.9226785887564931,
+      "actual_old_stem_total_height_above_original_plane_m": 2.014477765187621,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8587155014646484,
+      "actual_unchanged_below_plane_vertices": 1150,
+      "actual_max_coordinate_change_m": 0.15576226372297275
+    },
+    {
+      "frame": 172.0,
+      "actual_aboveground_vertical_growth_scale": 0.9235714461122241,
+      "actual_old_stem_total_height_above_original_plane_m": 2.0193490143865347,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8650130894222663,
+      "actual_unchanged_below_plane_vertices": 1152,
+      "actual_max_coordinate_change_m": 0.1543359249642684
+    },
+    {
+      "frame": 172.5,
+      "actual_aboveground_vertical_growth_scale": 0.9244643034679549,
+      "actual_old_stem_total_height_above_original_plane_m": 2.0242202635854483,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8713193760412417,
+      "actual_unchanged_below_plane_vertices": 1154,
+      "actual_max_coordinate_change_m": 0.1529008875442066
+    },
+    {
+      "frame": 173.0,
+      "actual_aboveground_vertical_growth_scale": 0.9253571608236858,
+      "actual_old_stem_total_height_above_original_plane_m": 2.029091512784362,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8776343613215747,
+      "actual_unchanged_below_plane_vertices": 1155,
+      "actual_max_coordinate_change_m": 0.15145715146278715
+    },
+    {
+      "frame": 173.5,
+      "actual_aboveground_vertical_growth_scale": 0.9262500181794167,
+      "actual_old_stem_total_height_above_original_plane_m": 2.0339627619832754,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8839580452632654,
+      "actual_unchanged_below_plane_vertices": 1159,
+      "actual_max_coordinate_change_m": 0.15000471672001003
+    },
+    {
+      "frame": 174.0,
+      "actual_aboveground_vertical_growth_scale": 0.9271428755351475,
+      "actual_old_stem_total_height_above_original_plane_m": 2.038834011182189,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.8902904278663137,
+      "actual_unchanged_below_plane_vertices": 1159,
+      "actual_max_coordinate_change_m": 0.14854358331587525
+    },
+    {
+      "frame": 174.5,
+      "actual_aboveground_vertical_growth_scale": 0.9280357328908784,
+      "actual_old_stem_total_height_above_original_plane_m": 2.0437052603811026,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.89663150913072,
+      "actual_unchanged_below_plane_vertices": 1163,
+      "actual_max_coordinate_change_m": 0.14707375125038258
+    },
+    {
+      "frame": 175.0,
+      "actual_aboveground_vertical_growth_scale": 0.9289285902466092,
+      "actual_old_stem_total_height_above_original_plane_m": 2.048576509580016,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.9029812890564837,
+      "actual_unchanged_below_plane_vertices": 1168,
+      "actual_max_coordinate_change_m": 0.14559522052353246
+    },
+    {
+      "frame": 175.5,
+      "actual_aboveground_vertical_growth_scale": 0.9298214476023402,
+      "actual_old_stem_total_height_above_original_plane_m": 2.057099673168167,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.912735395967526,
+      "actual_unchanged_below_plane_vertices": 1167,
+      "actual_max_coordinate_change_m": 0.14436427720064104
+    },
+    {
+      "frame": 176.0,
+      "actual_aboveground_vertical_growth_scale": 0.9307143049580711,
+      "actual_old_stem_total_height_above_original_plane_m": 2.065622836756318,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.9225047228171754,
+      "actual_unchanged_below_plane_vertices": 1168,
+      "actual_max_coordinate_change_m": 0.14311811393914242
+    },
+    {
+      "frame": 176.5,
+      "actual_aboveground_vertical_growth_scale": 0.9316071623138019,
+      "actual_old_stem_total_height_above_original_plane_m": 2.0741460003444683,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.9322892696054321,
+      "actual_unchanged_below_plane_vertices": 1168,
+      "actual_max_coordinate_change_m": 0.14185673073903615
+    },
+    {
+      "frame": 177.0,
+      "actual_aboveground_vertical_growth_scale": 0.9325000196695328,
+      "actual_old_stem_total_height_above_original_plane_m": 2.082669163932619,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.9420890363322967,
+      "actual_unchanged_below_plane_vertices": 1172,
+      "actual_max_coordinate_change_m": 0.14058012760032246
+    },
+    {
+      "frame": 177.5,
+      "actual_aboveground_vertical_growth_scale": 0.9333928770252636,
+      "actual_old_stem_total_height_above_original_plane_m": 2.0911923275207696,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.9519040229977684,
+      "actual_unchanged_below_plane_vertices": 1169,
+      "actual_max_coordinate_change_m": 0.13928830452300112
+    },
+    {
+      "frame": 178.0,
+      "actual_aboveground_vertical_growth_scale": 0.9342857343809945,
+      "actual_old_stem_total_height_above_original_plane_m": 2.0997154911089204,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.9617342296018483,
+      "actual_unchanged_below_plane_vertices": 1169,
+      "actual_max_coordinate_change_m": 0.13798126150707213
+    },
+    {
+      "frame": 178.5,
+      "actual_aboveground_vertical_growth_scale": 0.9351785917367254,
+      "actual_old_stem_total_height_above_original_plane_m": 2.108238654697071,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.9715796561445351,
+      "actual_unchanged_below_plane_vertices": 1172,
+      "actual_max_coordinate_change_m": 0.13665899855253572
+    },
+    {
+      "frame": 179.0,
+      "actual_aboveground_vertical_growth_scale": 0.9360714490924563,
+      "actual_old_stem_total_height_above_original_plane_m": 2.1167618182852217,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.9814403026258303,
+      "actual_unchanged_below_plane_vertices": 1175,
+      "actual_max_coordinate_change_m": 0.13532151565939143
+    },
+    {
+      "frame": 179.5,
+      "actual_aboveground_vertical_growth_scale": 0.9369643064481872,
+      "actual_old_stem_total_height_above_original_plane_m": 2.1252849818733726,
+      "actual_candidate_total_stem_height_above_original_plane_m": 1.9913161690457326,
+      "actual_unchanged_below_plane_vertices": 1175,
+      "actual_max_coordinate_change_m": 0.13396881282763995
+    },
+    {
+      "frame": 180.0,
+      "actual_aboveground_vertical_growth_scale": 0.937857163803918,
+      "actual_old_stem_total_height_above_original_plane_m": 2.133808145461523,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.001207255404242,
+      "actual_unchanged_below_plane_vertices": 1177,
+      "actual_max_coordinate_change_m": 0.13260089005728082
+    },
+    {
+      "frame": 180.5,
+      "actual_aboveground_vertical_growth_scale": 0.9387500211596489,
+      "actual_old_stem_total_height_above_original_plane_m": 2.142331309049674,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.0111135617013596,
+      "actual_unchanged_below_plane_vertices": 1178,
+      "actual_max_coordinate_change_m": 0.13121774734831426
+    },
+    {
+      "frame": 181.0,
+      "actual_aboveground_vertical_growth_scale": 0.9396428785153798,
+      "actual_old_stem_total_height_above_original_plane_m": 2.1508544726378243,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.021035087937084,
+      "actual_unchanged_below_plane_vertices": 1181,
+      "actual_max_coordinate_change_m": 0.12981938470074006
+    },
+    {
+      "frame": 181.5,
+      "actual_aboveground_vertical_growth_scale": 0.9405357358711106,
+      "actual_old_stem_total_height_above_original_plane_m": 2.159377636225975,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.030971834111417,
+      "actual_unchanged_below_plane_vertices": 1183,
+      "actual_max_coordinate_change_m": 0.1284058021145582
+    },
+    {
+      "frame": 182.0,
+      "actual_aboveground_vertical_growth_scale": 0.9414285932268415,
+      "actual_old_stem_total_height_above_original_plane_m": 2.1679007998141255,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.040923800224357,
+      "actual_unchanged_below_plane_vertices": 1185,
+      "actual_max_coordinate_change_m": 0.1269769995897687
+    },
+    {
+      "frame": 182.5,
+      "actual_aboveground_vertical_growth_scale": 0.9423214505825724,
+      "actual_old_stem_total_height_above_original_plane_m": 2.1764239634022764,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.050890986275905,
+      "actual_unchanged_below_plane_vertices": 1190,
+      "actual_max_coordinate_change_m": 0.12553297712637157
+    },
+    {
+      "frame": 183.0,
+      "actual_aboveground_vertical_growth_scale": 0.9432143079383033,
+      "actual_old_stem_total_height_above_original_plane_m": 2.1849471269904273,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.06087339226606,
+      "actual_unchanged_below_plane_vertices": 1191,
+      "actual_max_coordinate_change_m": 0.12407373472436722
+    },
+    {
+      "frame": 183.5,
+      "actual_aboveground_vertical_growth_scale": 0.9441071652940342,
+      "actual_old_stem_total_height_above_original_plane_m": 2.1934702905785777,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.0708710181948224,
+      "actual_unchanged_below_plane_vertices": 1191,
+      "actual_max_coordinate_change_m": 0.12259927238375523
+    },
+    {
+      "frame": 184.0,
+      "actual_aboveground_vertical_growth_scale": 0.945000022649765,
+      "actual_old_stem_total_height_above_original_plane_m": 2.2019934541667285,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.080883864062193,
+      "actual_unchanged_below_plane_vertices": 1194,
+      "actual_max_coordinate_change_m": 0.12110959010453559
+    },
+    {
+      "frame": 184.5,
+      "actual_aboveground_vertical_growth_scale": 0.9458928800054959,
+      "actual_old_stem_total_height_above_original_plane_m": 2.2105166177548794,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.0909119298681706,
+      "actual_unchanged_below_plane_vertices": 1195,
+      "actual_max_coordinate_change_m": 0.11960468788670875
+    },
+    {
+      "frame": 185.0,
+      "actual_aboveground_vertical_growth_scale": 0.9467857373612267,
+      "actual_old_stem_total_height_above_original_plane_m": 2.21903978134303,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.100955215612756,
+      "actual_unchanged_below_plane_vertices": 1196,
+      "actual_max_coordinate_change_m": 0.11808456573027382
+    },
+    {
+      "frame": 185.5,
+      "actual_aboveground_vertical_growth_scale": 0.9476785947169576,
+      "actual_old_stem_total_height_above_original_plane_m": 2.2275629449311802,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.1110137212959486,
+      "actual_unchanged_below_plane_vertices": 1196,
+      "actual_max_coordinate_change_m": 0.11654922363523168
+    },
+    {
+      "frame": 186.0,
+      "actual_aboveground_vertical_growth_scale": 0.9485714520726886,
+      "actual_old_stem_total_height_above_original_plane_m": 2.2360861085193315,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.1210874469177496,
+      "actual_unchanged_below_plane_vertices": 1198,
+      "actual_max_coordinate_change_m": 0.1149986616015819
+    },
+    {
+      "frame": 186.5,
+      "actual_aboveground_vertical_growth_scale": 0.9494643094284194,
+      "actual_old_stem_total_height_above_original_plane_m": 2.244609272107482,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.1311763924781575,
+      "actual_unchanged_below_plane_vertices": 1198,
+      "actual_max_coordinate_change_m": 0.11343287962932447
+    },
+    {
+      "frame": 187.0,
+      "actual_aboveground_vertical_growth_scale": 0.9503571667841503,
+      "actual_old_stem_total_height_above_original_plane_m": 2.253132435695633,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.1412805579771734,
+      "actual_unchanged_below_plane_vertices": 1194,
+      "actual_max_coordinate_change_m": 0.11185187771845939
+    },
+    {
+      "frame": 187.5,
+      "actual_aboveground_vertical_growth_scale": 0.9512500241398811,
+      "actual_old_stem_total_height_above_original_plane_m": 2.2616555992837832,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.151399943414796,
+      "actual_unchanged_below_plane_vertices": 1192,
+      "actual_max_coordinate_change_m": 0.11025565586898711
+    },
+    {
+      "frame": 188.0,
+      "actual_aboveground_vertical_growth_scale": 0.952142881495612,
+      "actual_old_stem_total_height_above_original_plane_m": 2.270178762871934,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.161534548791027,
+      "actual_unchanged_below_plane_vertices": 1187,
+      "actual_max_coordinate_change_m": 0.10864421408090719
+    },
+    {
+      "frame": 188.5,
+      "actual_aboveground_vertical_growth_scale": 0.9530357388513429,
+      "actual_old_stem_total_height_above_original_plane_m": 2.2787019264600845,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.171684374105865,
+      "actual_unchanged_below_plane_vertices": 1195,
+      "actual_max_coordinate_change_m": 0.10701755235421961
+    },
+    {
+      "frame": 189.0,
+      "actual_aboveground_vertical_growth_scale": 0.9539285962070737,
+      "actual_old_stem_total_height_above_original_plane_m": 2.2872250900482354,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.181849419359311,
+      "actual_unchanged_below_plane_vertices": 1202,
+      "actual_max_coordinate_change_m": 0.1053756706889244
+    },
+    {
+      "frame": 189.5,
+      "actual_aboveground_vertical_growth_scale": 0.9548214535628047,
+      "actual_old_stem_total_height_above_original_plane_m": 2.2957482536363862,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.1920296845513647,
+      "actual_unchanged_below_plane_vertices": 1209,
+      "actual_max_coordinate_change_m": 0.10371856908502153
+    },
+    {
+      "frame": 190.0,
+      "actual_aboveground_vertical_growth_scale": 0.9557143109185355,
+      "actual_old_stem_total_height_above_original_plane_m": 2.3042714172245367,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.202225169682025,
+      "actual_unchanged_below_plane_vertices": 1207,
+      "actual_max_coordinate_change_m": 0.10204624754251146
+    },
+    {
+      "frame": 190.5,
+      "actual_aboveground_vertical_growth_scale": 0.9566071682742664,
+      "actual_old_stem_total_height_above_original_plane_m": 2.3127945808126875,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.2124358747512938,
+      "actual_unchanged_below_plane_vertices": 1210,
+      "actual_max_coordinate_change_m": 0.10035870606139374
+    },
+    {
+      "frame": 191.0,
+      "actual_aboveground_vertical_growth_scale": 0.9575000256299973,
+      "actual_old_stem_total_height_above_original_plane_m": 2.321317744400838,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.2226617997591696,
+      "actual_unchanged_below_plane_vertices": 1212,
+      "actual_max_coordinate_change_m": 0.09865594464166838
+    },
+    {
+      "frame": 191.5,
+      "actual_aboveground_vertical_growth_scale": 0.9583928829857281,
+      "actual_old_stem_total_height_above_original_plane_m": 2.329840907988989,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.2329029447056534,
+      "actual_unchanged_below_plane_vertices": 1212,
+      "actual_max_coordinate_change_m": 0.09693796328333537
+    },
+    {
+      "frame": 192.0,
+      "actual_aboveground_vertical_growth_scale": 0.959285740341459,
+      "actual_old_stem_total_height_above_original_plane_m": 2.3383640715771397,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.243159309590745,
+      "actual_unchanged_below_plane_vertices": 1219,
+      "actual_max_coordinate_change_m": 0.09520476198639471
+    },
+    {
+      "frame": 192.5,
+      "actual_aboveground_vertical_growth_scale": 0.9601785976971898,
+      "actual_old_stem_total_height_above_original_plane_m": 2.34688723516529,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.253430894414443,
+      "actual_unchanged_below_plane_vertices": 1224,
+      "actual_max_coordinate_change_m": 0.09345634075084686
+    },
+    {
+      "frame": 193.0,
+      "actual_aboveground_vertical_growth_scale": 0.9610714550529208,
+      "actual_old_stem_total_height_above_original_plane_m": 2.355410398753441,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.26371769917675,
+      "actual_unchanged_below_plane_vertices": 1223,
+      "actual_max_coordinate_change_m": 0.0916926995766909
+    },
+    {
+      "frame": 193.5,
+      "actual_aboveground_vertical_growth_scale": 0.9619643124086517,
+      "actual_old_stem_total_height_above_original_plane_m": 2.363933562341592,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.274019723877664,
+      "actual_unchanged_below_plane_vertices": 1227,
+      "actual_max_coordinate_change_m": 0.08991383846392775
+    },
+    {
+      "frame": 194.0,
+      "actual_aboveground_vertical_growth_scale": 0.9628571697643825,
+      "actual_old_stem_total_height_above_original_plane_m": 2.372456725929742,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.284336968517185,
+      "actual_unchanged_below_plane_vertices": 1229,
+      "actual_max_coordinate_change_m": 0.0881197574125574
+    },
+    {
+      "frame": 194.5,
+      "actual_aboveground_vertical_growth_scale": 0.9637500271201134,
+      "actual_old_stem_total_height_above_original_plane_m": 2.3809798895178926,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.2946694330953137,
+      "actual_unchanged_below_plane_vertices": 1226,
+      "actual_max_coordinate_change_m": 0.08631045642257895
+    },
+    {
+      "frame": 195.0,
+      "actual_aboveground_vertical_growth_scale": 0.9646428844758442,
+      "actual_old_stem_total_height_above_original_plane_m": 2.389503053106044,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.3050171176120506,
+      "actual_unchanged_below_plane_vertices": 1226,
+      "actual_max_coordinate_change_m": 0.0844859354939933
+    },
+    {
+      "frame": 195.5,
+      "actual_aboveground_vertical_growth_scale": 0.9655357418315751,
+      "actual_old_stem_total_height_above_original_plane_m": 2.3980262166941944,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.3153800220673943,
+      "actual_unchanged_below_plane_vertices": 1226,
+      "actual_max_coordinate_change_m": 0.08264619462680001
+    },
+    {
+      "frame": 196.0,
+      "actual_aboveground_vertical_growth_scale": 0.966428599187306,
+      "actual_old_stem_total_height_above_original_plane_m": 2.406549380282345,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.325758146461346,
+      "actual_unchanged_below_plane_vertices": 1228,
+      "actual_max_coordinate_change_m": 0.08079123382099906
+    },
+    {
+      "frame": 196.5,
+      "actual_aboveground_vertical_growth_scale": 0.9673214565430369,
+      "actual_old_stem_total_height_above_original_plane_m": 2.415072543870496,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.3361514907939056,
+      "actual_unchanged_below_plane_vertices": 1229,
+      "actual_max_coordinate_change_m": 0.07892105307659047
+    },
+    {
+      "frame": 197.0,
+      "actual_aboveground_vertical_growth_scale": 0.9682143138987678,
+      "actual_old_stem_total_height_above_original_plane_m": 2.4235957074586465,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.3465600550650723,
+      "actual_unchanged_below_plane_vertices": 1228,
+      "actual_max_coordinate_change_m": 0.07703565239357424
+    },
+    {
+      "frame": 197.5,
+      "actual_aboveground_vertical_growth_scale": 0.9691071712544986,
+      "actual_old_stem_total_height_above_original_plane_m": 2.4321188710467974,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.3569838392748466,
+      "actual_unchanged_below_plane_vertices": 1230,
+      "actual_max_coordinate_change_m": 0.0751350317719508
+    },
+    {
+      "frame": 198.0,
+      "actual_aboveground_vertical_growth_scale": 0.9700000286102295,
+      "actual_old_stem_total_height_above_original_plane_m": 2.4406420346349478,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.367422843423228,
+      "actual_unchanged_below_plane_vertices": 1230,
+      "actual_max_coordinate_change_m": 0.07321919121171971
+    },
+    {
+      "frame": 198.5,
+      "actual_aboveground_vertical_growth_scale": 0.9706522019013114,
+      "actual_old_stem_total_height_above_original_plane_m": 2.4487726825543423,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.3769065962771534,
+      "actual_unchanged_below_plane_vertices": 1231,
+      "actual_max_coordinate_change_m": 0.07186608627718893
+    },
+    {
+      "frame": 199.0,
+      "actual_aboveground_vertical_growth_scale": 0.9713043751923934,
+      "actual_old_stem_total_height_above_original_plane_m": 2.456937662749128,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.386434301403201,
+      "actual_unchanged_below_plane_vertices": 1230,
+      "actual_max_coordinate_change_m": 0.07050336134592694
+    },
+    {
+      "frame": 199.5,
+      "actual_aboveground_vertical_growth_scale": 0.9719565484834753,
+      "actual_old_stem_total_height_above_original_plane_m": 2.465102642943913,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.395972656493259,
+      "actual_unchanged_below_plane_vertices": 1228,
+      "actual_max_coordinate_change_m": 0.06912998645065427
+    },
+    {
+      "frame": 200.0,
+      "actual_aboveground_vertical_growth_scale": 0.9726087217745574,
+      "actual_old_stem_total_height_above_original_plane_m": 2.4732676231386987,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.4055216615473274,
+      "actual_unchanged_below_plane_vertices": 1227,
+      "actual_max_coordinate_change_m": 0.06774596159137136
+    },
+    {
+      "frame": 200.5,
+      "actual_aboveground_vertical_growth_scale": 0.9732608950656393,
+      "actual_old_stem_total_height_above_original_plane_m": 2.481432603333484,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.415081316565406,
+      "actual_unchanged_below_plane_vertices": 1225,
+      "actual_max_coordinate_change_m": 0.06635128676807778
+    },
+    {
+      "frame": 201.0,
+      "actual_aboveground_vertical_growth_scale": 0.9739130683567213,
+      "actual_old_stem_total_height_above_original_plane_m": 2.4895975835282695,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.4246516215474956,
+      "actual_unchanged_below_plane_vertices": 1226,
+      "actual_max_coordinate_change_m": 0.06494596198077396
+    },
+    {
+      "frame": 201.5,
+      "actual_aboveground_vertical_growth_scale": 0.9745652416478032,
+      "actual_old_stem_total_height_above_original_plane_m": 2.4977625637230547,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.4342325764935953,
+      "actual_unchanged_below_plane_vertices": 1227,
+      "actual_max_coordinate_change_m": 0.06352998722945946
+    },
+    {
+      "frame": 202.0,
+      "actual_aboveground_vertical_growth_scale": 0.9752174149388853,
+      "actual_old_stem_total_height_above_original_plane_m": 2.50592754391784,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.4438241814037056,
+      "actual_unchanged_below_plane_vertices": 1227,
+      "actual_max_coordinate_change_m": 0.062103362514134286
+    },
+    {
+      "frame": 202.5,
+      "actual_aboveground_vertical_growth_scale": 0.9758695882299672,
+      "actual_old_stem_total_height_above_original_plane_m": 2.5140925241126255,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.4534264362778266,
+      "actual_unchanged_below_plane_vertices": 1227,
+      "actual_max_coordinate_change_m": 0.060666087834798876
+    },
+    {
+      "frame": 203.0,
+      "actual_aboveground_vertical_growth_scale": 0.9765217615210492,
+      "actual_old_stem_total_height_above_original_plane_m": 2.5222575043074107,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.463039341115958,
+      "actual_unchanged_below_plane_vertices": 1230,
+      "actual_max_coordinate_change_m": 0.05921816319145279
+    },
+    {
+      "frame": 203.5,
+      "actual_aboveground_vertical_growth_scale": 0.9771739348121311,
+      "actual_old_stem_total_height_above_original_plane_m": 2.5304224845021963,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.4726628959181,
+      "actual_unchanged_below_plane_vertices": 1230,
+      "actual_max_coordinate_change_m": 0.057759588584096466
+    },
+    {
+      "frame": 204.0,
+      "actual_aboveground_vertical_growth_scale": 0.9778261081032131,
+      "actual_old_stem_total_height_above_original_plane_m": 2.5385874646969815,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.4822971006842525,
+      "actual_unchanged_below_plane_vertices": 1228,
+      "actual_max_coordinate_change_m": 0.05629036401272902
+    },
+    {
+      "frame": 204.5,
+      "actual_aboveground_vertical_growth_scale": 0.978478281394295,
+      "actual_old_stem_total_height_above_original_plane_m": 2.546752444891767,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.4919419554144153,
+      "actual_unchanged_below_plane_vertices": 1226,
+      "actual_max_coordinate_change_m": 0.05481048947735179
+    },
+    {
+      "frame": 205.0,
+      "actual_aboveground_vertical_growth_scale": 0.9791304546853771,
+      "actual_old_stem_total_height_above_original_plane_m": 2.5549174250865527,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.5015974601085893,
+      "actual_unchanged_below_plane_vertices": 1227,
+      "actual_max_coordinate_change_m": 0.05331996497796343
+    },
+    {
+      "frame": 205.5,
+      "actual_aboveground_vertical_growth_scale": 0.979782627976459,
+      "actual_old_stem_total_height_above_original_plane_m": 2.563082405281338,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.5112636147667726,
+      "actual_unchanged_below_plane_vertices": 1226,
+      "actual_max_coordinate_change_m": 0.05181879051456528
+    },
+    {
+      "frame": 206.0,
+      "actual_aboveground_vertical_growth_scale": 0.980434801267541,
+      "actual_old_stem_total_height_above_original_plane_m": 2.5712473854761235,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.5209404193889675,
+      "actual_unchanged_below_plane_vertices": 1228,
+      "actual_max_coordinate_change_m": 0.05030696608715601
+    },
+    {
+      "frame": 206.5,
+      "actual_aboveground_vertical_growth_scale": 0.9810869745586229,
+      "actual_old_stem_total_height_above_original_plane_m": 2.5794123656709083,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.5306278739751717,
+      "actual_unchanged_below_plane_vertices": 1225,
+      "actual_max_coordinate_change_m": 0.04878449169573651
+    },
+    {
+      "frame": 207.0,
+      "actual_aboveground_vertical_growth_scale": 0.981739147849705,
+      "actual_old_stem_total_height_above_original_plane_m": 2.587577345865694,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.5403259785253876,
+      "actual_unchanged_below_plane_vertices": 1224,
+      "actual_max_coordinate_change_m": 0.04725136734030633
+    },
+    {
+      "frame": 207.5,
+      "actual_aboveground_vertical_growth_scale": 0.9823913211407869,
+      "actual_old_stem_total_height_above_original_plane_m": 2.595742326060479,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.550034733039613,
+      "actual_unchanged_below_plane_vertices": 1221,
+      "actual_max_coordinate_change_m": 0.04570759302086591
+    },
+    {
+      "frame": 208.0,
+      "actual_aboveground_vertical_growth_scale": 0.9830434944318689,
+      "actual_old_stem_total_height_above_original_plane_m": 2.6039073062552647,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.55975413751785,
+      "actual_unchanged_below_plane_vertices": 1218,
+      "actual_max_coordinate_change_m": 0.044153168737414816
+    },
+    {
+      "frame": 208.5,
+      "actual_aboveground_vertical_growth_scale": 0.9836956677229508,
+      "actual_old_stem_total_height_above_original_plane_m": 2.61207228645005,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.569484191960097,
+      "actual_unchanged_below_plane_vertices": 1220,
+      "actual_max_coordinate_change_m": 0.04258809448995304
+    },
+    {
+      "frame": 209.0,
+      "actual_aboveground_vertical_growth_scale": 0.9843478410140328,
+      "actual_old_stem_total_height_above_original_plane_m": 2.6202372666448355,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.5792248963663544,
+      "actual_unchanged_below_plane_vertices": 1220,
+      "actual_max_coordinate_change_m": 0.041012370278481036
+    },
+    {
+      "frame": 209.5,
+      "actual_aboveground_vertical_growth_scale": 0.9850000143051147,
+      "actual_old_stem_total_height_above_original_plane_m": 2.628402246839621,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.5889762507366223,
+      "actual_unchanged_below_plane_vertices": 1220,
+      "actual_max_coordinate_change_m": 0.039425996102998795
+    },
+    {
+      "frame": 210.0,
+      "actual_aboveground_vertical_growth_scale": 0.9856521875961968,
+      "actual_old_stem_total_height_above_original_plane_m": 2.636567227034406,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.5987382550709004,
+      "actual_unchanged_below_plane_vertices": 1217,
+      "actual_max_coordinate_change_m": 0.03782897196350543
+    },
+    {
+      "frame": 210.5,
+      "actual_aboveground_vertical_growth_scale": 0.9863043608872787,
+      "actual_old_stem_total_height_above_original_plane_m": 2.6447322072291914,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.6085109093691896,
+      "actual_unchanged_below_plane_vertices": 1214,
+      "actual_max_coordinate_change_m": 0.03622129786000183
+    },
+    {
+      "frame": 211.0,
+      "actual_aboveground_vertical_growth_scale": 0.9869565341783606,
+      "actual_old_stem_total_height_above_original_plane_m": 2.652897187423977,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.618294213631489,
+      "actual_unchanged_below_plane_vertices": 1214,
+      "actual_max_coordinate_change_m": 0.034602973792488
+    },
+    {
+      "frame": 211.5,
+      "actual_aboveground_vertical_growth_scale": 0.9876087074694426,
+      "actual_old_stem_total_height_above_original_plane_m": 2.6610621676187627,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.6280881678577996,
+      "actual_unchanged_below_plane_vertices": 1215,
+      "actual_max_coordinate_change_m": 0.032973999760963046
+    },
+    {
+      "frame": 212.0,
+      "actual_aboveground_vertical_growth_scale": 0.9882608807605245,
+      "actual_old_stem_total_height_above_original_plane_m": 2.6692271478135474,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.637892772048119,
+      "actual_unchanged_below_plane_vertices": 1214,
+      "actual_max_coordinate_change_m": 0.0313343757654283
+    },
+    {
+      "frame": 212.5,
+      "actual_aboveground_vertical_growth_scale": 0.9889130540516066,
+      "actual_old_stem_total_height_above_original_plane_m": 2.677392128008333,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.6477080262024506,
+      "actual_unchanged_below_plane_vertices": 1214,
+      "actual_max_coordinate_change_m": 0.029684101805882435
+    },
+    {
+      "frame": 213.0,
+      "actual_aboveground_vertical_growth_scale": 0.9895652273426885,
+      "actual_old_stem_total_height_above_original_plane_m": 2.6855571082031187,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.6575339303207923,
+      "actual_unchanged_below_plane_vertices": 1211,
+      "actual_max_coordinate_change_m": 0.028023177882326333
+    },
+    {
+      "frame": 213.5,
+      "actual_aboveground_vertical_growth_scale": 0.9902174006337705,
+      "actual_old_stem_total_height_above_original_plane_m": 2.693722088397904,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.6673704844031443,
+      "actual_unchanged_below_plane_vertices": 1215,
+      "actual_max_coordinate_change_m": 0.026351603994759554
+    },
+    {
+      "frame": 214.0,
+      "actual_aboveground_vertical_growth_scale": 0.9908695739248524,
+      "actual_old_stem_total_height_above_original_plane_m": 2.7018870685926895,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.677217688449507,
+      "actual_unchanged_below_plane_vertices": 1215,
+      "actual_max_coordinate_change_m": 0.02466938014318254
+    },
+    {
+      "frame": 214.5,
+      "actual_aboveground_vertical_growth_scale": 0.9915217472159344,
+      "actual_old_stem_total_height_above_original_plane_m": 2.7100520487874746,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.68707554245988,
+      "actual_unchanged_below_plane_vertices": 1217,
+      "actual_max_coordinate_change_m": 0.022976506327594848
+    },
+    {
+      "frame": 215.0,
+      "actual_aboveground_vertical_growth_scale": 0.9921739205070164,
+      "actual_old_stem_total_height_above_original_plane_m": 2.71821702898226,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.696944046434263,
+      "actual_unchanged_below_plane_vertices": 1216,
+      "actual_max_coordinate_change_m": 0.02127298254799692
+    },
+    {
+      "frame": 215.5,
+      "actual_aboveground_vertical_growth_scale": 0.9928260937980984,
+      "actual_old_stem_total_height_above_original_plane_m": 2.7263820091770454,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.706823200372657,
+      "actual_unchanged_below_plane_vertices": 1216,
+      "actual_max_coordinate_change_m": 0.019558808804388317
+    },
+    {
+      "frame": 216.0,
+      "actual_aboveground_vertical_growth_scale": 0.9934782670891803,
+      "actual_old_stem_total_height_above_original_plane_m": 2.734546989371831,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.716713004275062,
+      "actual_unchanged_below_plane_vertices": 1214,
+      "actual_max_coordinate_change_m": 0.017833985096769034
+    },
+    {
+      "frame": 216.5,
+      "actual_aboveground_vertical_growth_scale": 0.9941304403802623,
+      "actual_old_stem_total_height_above_original_plane_m": 2.7427119695666162,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.7266134581414767,
+      "actual_unchanged_below_plane_vertices": 1219,
+      "actual_max_coordinate_change_m": 0.016098511425139517
+    },
+    {
+      "frame": 217.0,
+      "actual_aboveground_vertical_growth_scale": 0.9947826136713442,
+      "actual_old_stem_total_height_above_original_plane_m": 2.7508769497614014,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.736524561971902,
+      "actual_unchanged_below_plane_vertices": 1217,
+      "actual_max_coordinate_change_m": 0.014352387789499321
+    },
+    {
+      "frame": 217.5,
+      "actual_aboveground_vertical_growth_scale": 0.9954347869624263,
+      "actual_old_stem_total_height_above_original_plane_m": 2.759041929956187,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.7464463157663386,
+      "actual_unchanged_below_plane_vertices": 1219,
+      "actual_max_coordinate_change_m": 0.012595614189848447
+    },
+    {
+      "frame": 218.0,
+      "actual_aboveground_vertical_growth_scale": 0.9960869602535082,
+      "actual_old_stem_total_height_above_original_plane_m": 2.767206910150972,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.7563787195247844,
+      "actual_unchanged_below_plane_vertices": 1220,
+      "actual_max_coordinate_change_m": 0.010828190626187784
+    },
+    {
+      "frame": 218.5,
+      "actual_aboveground_vertical_growth_scale": 0.9967391335445902,
+      "actual_old_stem_total_height_above_original_plane_m": 2.7753718903457574,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.766321773247242,
+      "actual_unchanged_below_plane_vertices": 1220,
+      "actual_max_coordinate_change_m": 0.009050117098515553
+    },
+    {
+      "frame": 219.0,
+      "actual_aboveground_vertical_growth_scale": 0.9973913068356721,
+      "actual_old_stem_total_height_above_original_plane_m": 2.783536870540543,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.7762754769337095,
+      "actual_unchanged_below_plane_vertices": 1221,
+      "actual_max_coordinate_change_m": 0.007261393606833533
+    },
+    {
+      "frame": 219.5,
+      "actual_aboveground_vertical_growth_scale": 0.9980434801267541,
+      "actual_old_stem_total_height_above_original_plane_m": 2.7917018507353286,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.786239830584188,
+      "actual_unchanged_below_plane_vertices": 1220,
+      "actual_max_coordinate_change_m": 0.005462020151140834
+    },
+    {
+      "frame": 220.0,
+      "actual_aboveground_vertical_growth_scale": 0.9986956534178361,
+      "actual_old_stem_total_height_above_original_plane_m": 2.799866830930114,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.796214834198676,
+      "actual_unchanged_below_plane_vertices": 1220,
+      "actual_max_coordinate_change_m": 0.003651996731437901
+    },
+    {
+      "frame": 220.5,
+      "actual_aboveground_vertical_growth_scale": 0.9993478267089181,
+      "actual_old_stem_total_height_above_original_plane_m": 2.8076953049749136,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.805864201087513,
+      "actual_unchanged_below_plane_vertices": 1219,
+      "actual_max_coordinate_change_m": 0.001831103887400598
+    },
+    {
+      "frame": 221.0,
+      "actual_aboveground_vertical_growth_scale": 1.0,
+      "actual_old_stem_total_height_above_original_plane_m": 2.8155712243169546,
+      "actual_candidate_total_stem_height_above_original_plane_m": 2.8155712243169546,
+      "actual_unchanged_below_plane_vertices": 1217,
+      "actual_max_coordinate_change_m": 0.0
+    }
+  ]
+}

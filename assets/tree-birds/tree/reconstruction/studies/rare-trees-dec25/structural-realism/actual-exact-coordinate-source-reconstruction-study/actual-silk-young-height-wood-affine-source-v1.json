@@ -1,0 +1,3541 @@
+{
+  "scope": "Silk actual young abovegrade affine source wood map. All active nonroot physical original wood vertices above all mixed-plane root triangles, both polygon fans, so any possible source wood/root overlap lies exclusively in one injective common affine map. Source old contacts not increased; native/organ/optical held.",
+  "actual_growth_clock_source_sha256": "0292e27ec3a0583055c4a11907e1b8beba7ede6e9cbbfaa7342840f8c05588a2",
+  "actual_early_halfdates": 441,
+  "actual_possible_early_wood_axes": 13,
+  "actual_active_wood_axis_halfdate_poses": 2006,
+  "actual_shared_affine_min_conservative_gap_m": 0.07496130209854797,
+  "actual_held_count": 0,
+  "actual_held_rows": [],
+  "actual_pass": true,
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06782970577478409,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 1.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06780810600944928,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 2.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06778650624411448,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 2.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06776490647877967,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 3.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06774330671344485,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 3.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06772170694811003,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 4.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06770010718277522,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 4.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06767850741744041,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 5.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06765690765210561,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 5.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.0676353078867708,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 6.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06761370812143598,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 6.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06759210835610117,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 7.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06757050859076635,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 7.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06754890882543155,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 8.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06752730906009674,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 8.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06750570929476193,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 9.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06748410952942711,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 9.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06746250976409231,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 10.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.0674409099987575,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 10.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.0674193102334227,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 11.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06739771046808787,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 11.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06737611070275307,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 12.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06735451093741826,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 12.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06733291117208344,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 13.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06731131140674863,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 13.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06728971164141383,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 14.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06726811187607902,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 14.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.0672465121107442,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 15.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.0672249123454094,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 15.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.0661607990662257,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 16.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06509668578704197,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 16.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06403257250785828,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 17.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06296845922867457,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 17.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06190434594949087,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 18.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06084023267030716,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 18.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.059776119391123456,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 19.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.058712006111939746,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 19.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06804055273532868,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 20.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06701894849538803,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 20.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06599734425544738,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 21.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06497574001550674,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 21.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.0639541357755661,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 22.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06293253153562546,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 22.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.061910927295684814,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 23.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06088932305574417,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 23.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.05986771881580352,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 24.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.05884611457586288,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 24.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.057824510335922244,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 25.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.05694109573960304,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 25.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.05677610635757446,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 26.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.05661111697554588,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 26.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.0564461275935173,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 27.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06309734880924225,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 27.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.06214930738011996,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 28.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.061201265950997674,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 28.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.060253224521875384,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 29.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.05930518309275309,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 29.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.058357141663630804,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 30.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.057431723922491074,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 30.5,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.057394545939233564,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 31.0,
+      "actual_active_old_wood_axes": 0,
+      "actual_highest_mixed_root_triangle_z": 0.05745811098151737,
+      "actual_min_old_wood_z": null,
+      "actual_conservative_shared_affine_source_gap_m": null,
+      "actual_held": []
+    },
+    {
+      "frame": 31.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05752167602380116,
+      "actual_min_old_wood_z": 0.3006394035517472,
+      "actual_conservative_shared_affine_source_gap_m": 0.07496130209854797,
+      "actual_held": []
+    },
+    {
+      "frame": 32.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.057585241066084966,
+      "actual_min_old_wood_z": 0.3006352391619447,
+      "actual_conservative_shared_affine_source_gap_m": 0.07561555769957246,
+      "actual_held": []
+    },
+    {
+      "frame": 32.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05764880610836877,
+      "actual_min_old_wood_z": 0.3006308259209618,
+      "actual_conservative_shared_affine_source_gap_m": 0.07626935891437342,
+      "actual_held": []
+    },
+    {
+      "frame": 33.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05771237115065257,
+      "actual_min_old_wood_z": 0.30062598779279015,
+      "actual_conservative_shared_affine_source_gap_m": 0.07692264792445319,
+      "actual_held": []
+    },
+    {
+      "frame": 33.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05777593619293637,
+      "actual_min_old_wood_z": 0.3006208186611501,
+      "actual_conservative_shared_affine_source_gap_m": 0.07757545117971937,
+      "actual_held": []
+    },
+    {
+      "frame": 34.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.057839501235220164,
+      "actual_min_old_wood_z": 0.3006150076786677,
+      "actual_conservative_shared_affine_source_gap_m": 0.07822766575987494,
+      "actual_held": []
+    },
+    {
+      "frame": 34.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05790306627750397,
+      "actual_min_old_wood_z": 0.3006088792080309,
+      "actual_conservative_shared_affine_source_gap_m": 0.07887939173404017,
+      "actual_held": []
+    },
+    {
+      "frame": 35.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05796663131978777,
+      "actual_min_old_wood_z": 0.3006019461638408,
+      "actual_conservative_shared_affine_source_gap_m": 0.07953046680070595,
+      "actual_held": []
+    },
+    {
+      "frame": 35.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.058030196362071566,
+      "actual_min_old_wood_z": 0.3005947399985732,
+      "actual_conservative_shared_affine_source_gap_m": 0.08018105992966688,
+      "actual_held": []
+    },
+    {
+      "frame": 36.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05809376140435537,
+      "actual_min_old_wood_z": 0.30058662077786735,
+      "actual_conservative_shared_affine_source_gap_m": 0.08083095553345411,
+      "actual_held": []
+    },
+    {
+      "frame": 36.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.058157326446639165,
+      "actual_min_old_wood_z": 0.3005783513299828,
+      "actual_conservative_shared_affine_source_gap_m": 0.08148040239833416,
+      "actual_held": []
+    },
+    {
+      "frame": 37.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05822089148892297,
+      "actual_min_old_wood_z": 0.30056911458571756,
+      "actual_conservative_shared_affine_source_gap_m": 0.08212912237673213,
+      "actual_held": []
+    },
+    {
+      "frame": 37.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.058284456531206764,
+      "actual_min_old_wood_z": 0.30055988284583934,
+      "actual_conservative_shared_affine_source_gap_m": 0.08277743961061675,
+      "actual_held": []
+    },
+    {
+      "frame": 38.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05834802157349057,
+      "actual_min_old_wood_z": 0.3005496838095804,
+      "actual_conservative_shared_affine_source_gap_m": 0.08342501923808447,
+      "actual_held": []
+    },
+    {
+      "frame": 38.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.058411586615774364,
+      "actual_min_old_wood_z": 0.30053969522060897,
+      "actual_conservative_shared_affine_source_gap_m": 0.08407226213711701,
+      "actual_held": []
+    },
+    {
+      "frame": 39.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.058475151658058167,
+      "actual_min_old_wood_z": 0.30052879357643203,
+      "actual_conservative_shared_affine_source_gap_m": 0.08471877683555905,
+      "actual_held": []
+    },
+    {
+      "frame": 39.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05853871670034197,
+      "actual_min_old_wood_z": 0.30051839346243175,
+      "actual_conservative_shared_affine_source_gap_m": 0.0853650547589177,
+      "actual_held": []
+    },
+    {
+      "frame": 40.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.058602281742625766,
+      "actual_min_old_wood_z": 0.3005071887746453,
+      "actual_conservative_shared_affine_source_gap_m": 0.08601063569407948,
+      "actual_held": []
+    },
+    {
+      "frame": 40.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05866584678490957,
+      "actual_min_old_wood_z": 0.3004967896204256,
+      "actual_conservative_shared_affine_source_gap_m": 0.08665608989141163,
+      "actual_held": []
+    },
+    {
+      "frame": 41.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.058729411827193365,
+      "actual_min_old_wood_z": 0.30048574861547994,
+      "actual_conservative_shared_affine_source_gap_m": 0.08730090139713134,
+      "actual_held": []
+    },
+    {
+      "frame": 41.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05879297686947717,
+      "actual_min_old_wood_z": 0.30047590475684655,
+      "actual_conservative_shared_affine_source_gap_m": 0.08794573405308671,
+      "actual_held": []
+    },
+    {
+      "frame": 42.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.058856541911760964,
+      "actual_min_old_wood_z": 0.30046563601079157,
+      "actual_conservative_shared_affine_source_gap_m": 0.08859000308978113,
+      "actual_held": []
+    },
+    {
+      "frame": 42.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05892010695404477,
+      "actual_min_old_wood_z": 0.3004569819856047,
+      "actual_conservative_shared_affine_source_gap_m": 0.0892344584884536,
+      "actual_held": []
+    },
+    {
+      "frame": 43.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05898367199632856,
+      "actual_min_old_wood_z": 0.30044817427794135,
+      "actual_conservative_shared_affine_source_gap_m": 0.0898784554660744,
+      "actual_held": []
+    },
+    {
+      "frame": 43.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.059047237038612366,
+      "actual_min_old_wood_z": 0.30044036358594894,
+      "actual_conservative_shared_affine_source_gap_m": 0.09052242425377016,
+      "actual_held": []
+    },
+    {
+      "frame": 44.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05911080208089617,
+      "actual_min_old_wood_z": 0.30043255289395654,
+      "actual_conservative_shared_affine_source_gap_m": 0.09116599650963247,
+      "actual_held": []
+    },
+    {
+      "frame": 44.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.059174367123179965,
+      "actual_min_old_wood_z": 0.3004247422019641,
+      "actual_conservative_shared_affine_source_gap_m": 0.0918091722336613,
+      "actual_held": []
+    },
+    {
+      "frame": 45.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05923793216546377,
+      "actual_min_old_wood_z": 0.3004169315099716,
+      "actual_conservative_shared_affine_source_gap_m": 0.09245195142585667,
+      "actual_held": []
+    },
+    {
+      "frame": 45.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.059301497207747564,
+      "actual_min_old_wood_z": 0.30040912081797916,
+      "actual_conservative_shared_affine_source_gap_m": 0.09309433408621859,
+      "actual_held": []
+    },
+    {
+      "frame": 46.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05936506225003137,
+      "actual_min_old_wood_z": 0.30040131012598675,
+      "actual_conservative_shared_affine_source_gap_m": 0.0937363202147471,
+      "actual_held": []
+    },
+    {
+      "frame": 46.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05942862729231516,
+      "actual_min_old_wood_z": 0.3003934994339943,
+      "actual_conservative_shared_affine_source_gap_m": 0.0943779098114421,
+      "actual_held": []
+    },
+    {
+      "frame": 47.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.059492192334598966,
+      "actual_min_old_wood_z": 0.30038568874200183,
+      "actual_conservative_shared_affine_source_gap_m": 0.09501910287630366,
+      "actual_held": []
+    },
+    {
+      "frame": 47.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05955575737688276,
+      "actual_min_old_wood_z": 0.30037787805000943,
+      "actual_conservative_shared_affine_source_gap_m": 0.09565989940933178,
+      "actual_held": []
+    },
+    {
+      "frame": 48.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.059619322419166565,
+      "actual_min_old_wood_z": 0.30037006735801697,
+      "actual_conservative_shared_affine_source_gap_m": 0.09630029941052642,
+      "actual_held": []
+    },
+    {
+      "frame": 48.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.059023753316564995,
+      "actual_min_old_wood_z": 0.3003481457179243,
+      "actual_conservative_shared_affine_source_gap_m": 0.09735245522391757,
+      "actual_held": []
+    },
+    {
+      "frame": 49.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.058428184213963424,
+      "actual_min_old_wood_z": 0.3003262240778316,
+      "actual_conservative_shared_affine_source_gap_m": 0.09840852227016307,
+      "actual_held": []
+    },
+    {
+      "frame": 49.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.057832615111361854,
+      "actual_min_old_wood_z": 0.300304302437739,
+      "actual_conservative_shared_affine_source_gap_m": 0.09946850054926296,
+      "actual_held": []
+    },
+    {
+      "frame": 50.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05723704600876028,
+      "actual_min_old_wood_z": 0.30028238079764624,
+      "actual_conservative_shared_affine_source_gap_m": 0.1005323900612171,
+      "actual_held": []
+    },
+    {
+      "frame": 50.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05664147690615871,
+      "actual_min_old_wood_z": 0.30026045915755356,
+      "actual_conservative_shared_affine_source_gap_m": 0.10160019080602564,
+      "actual_held": []
+    },
+    {
+      "frame": 51.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.056045907803557136,
+      "actual_min_old_wood_z": 0.30023853751746093,
+      "actual_conservative_shared_affine_source_gap_m": 0.10267190278368851,
+      "actual_held": []
+    },
+    {
+      "frame": 51.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.055450338700955566,
+      "actual_min_old_wood_z": 0.30021661587736825,
+      "actual_conservative_shared_affine_source_gap_m": 0.10374752599420574,
+      "actual_held": []
+    },
+    {
+      "frame": 52.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05485476959835399,
+      "actual_min_old_wood_z": 0.3001946942372755,
+      "actual_conservative_shared_affine_source_gap_m": 0.10482706043757725,
+      "actual_held": []
+    },
+    {
+      "frame": 52.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05425920049575242,
+      "actual_min_old_wood_z": 0.3001727725971829,
+      "actual_conservative_shared_affine_source_gap_m": 0.10591050611380319,
+      "actual_held": []
+    },
+    {
+      "frame": 53.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05366363139315085,
+      "actual_min_old_wood_z": 0.3001508509570902,
+      "actual_conservative_shared_affine_source_gap_m": 0.10699786302288344,
+      "actual_held": []
+    },
+    {
+      "frame": 53.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05306806229054928,
+      "actual_min_old_wood_z": 0.30012892931699753,
+      "actual_conservative_shared_affine_source_gap_m": 0.10808913116481801,
+      "actual_held": []
+    },
+    {
+      "frame": 54.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05247249318794771,
+      "actual_min_old_wood_z": 0.30010700767690485,
+      "actual_conservative_shared_affine_source_gap_m": 0.10918431053960692,
+      "actual_held": []
+    },
+    {
+      "frame": 54.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05187692408534614,
+      "actual_min_old_wood_z": 0.30008508603681217,
+      "actual_conservative_shared_affine_source_gap_m": 0.1102834011472502,
+      "actual_held": []
+    },
+    {
+      "frame": 55.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.05128135498274457,
+      "actual_min_old_wood_z": 0.30006316439671954,
+      "actual_conservative_shared_affine_source_gap_m": 0.11138640298774784,
+      "actual_held": []
+    },
+    {
+      "frame": 55.5,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.06381195665083149,
+      "actual_min_old_wood_z": 0.3000412427566268,
+      "actual_conservative_shared_affine_source_gap_m": 0.10657162300623128,
+      "actual_held": []
+    },
+    {
+      "frame": 56.0,
+      "actual_active_old_wood_axes": 1,
+      "actual_highest_mixed_root_triangle_z": 0.06386275860396298,
+      "actual_min_old_wood_z": 0.3000193211165342,
+      "actual_conservative_shared_affine_source_gap_m": 0.10734389397062709,
+      "actual_held": []
+    },
+    {
+      "frame": 56.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06391356055709449,
+      "actual_min_old_wood_z": 0.29999739947644144,
+      "actual_conservative_shared_affine_source_gap_m": 0.10811566909232205,
+      "actual_held": []
+    },
+    {
+      "frame": 57.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06396436251022598,
+      "actual_min_old_wood_z": 0.2999754778363488,
+      "actual_conservative_shared_affine_source_gap_m": 0.10888694837131631,
+      "actual_held": []
+    },
+    {
+      "frame": 57.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06401516446335749,
+      "actual_min_old_wood_z": 0.2999535561962561,
+      "actual_conservative_shared_affine_source_gap_m": 0.10965773180760972,
+      "actual_held": []
+    },
+    {
+      "frame": 58.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06406596641648898,
+      "actual_min_old_wood_z": 0.29993163455616345,
+      "actual_conservative_shared_affine_source_gap_m": 0.1104280194012024,
+      "actual_held": []
+    },
+    {
+      "frame": 58.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06411676836962049,
+      "actual_min_old_wood_z": 0.29990971291607077,
+      "actual_conservative_shared_affine_source_gap_m": 0.11119781115209429,
+      "actual_held": []
+    },
+    {
+      "frame": 59.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.064167570322752,
+      "actual_min_old_wood_z": 0.2998877912759781,
+      "actual_conservative_shared_affine_source_gap_m": 0.1119671070602854,
+      "actual_held": []
+    },
+    {
+      "frame": 59.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.0642183722758835,
+      "actual_min_old_wood_z": 0.2998658696358854,
+      "actual_conservative_shared_affine_source_gap_m": 0.11273590712577572,
+      "actual_held": []
+    },
+    {
+      "frame": 60.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06426917422901501,
+      "actual_min_old_wood_z": 0.2998439479957927,
+      "actual_conservative_shared_affine_source_gap_m": 0.11350421134856528,
+      "actual_held": []
+    },
+    {
+      "frame": 60.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06431997618214651,
+      "actual_min_old_wood_z": 0.2998220263557001,
+      "actual_conservative_shared_affine_source_gap_m": 0.11427201972865407,
+      "actual_held": []
+    },
+    {
+      "frame": 61.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.064370778135278,
+      "actual_min_old_wood_z": 0.29980010471560736,
+      "actual_conservative_shared_affine_source_gap_m": 0.11503933226604207,
+      "actual_held": []
+    },
+    {
+      "frame": 61.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06442158008840951,
+      "actual_min_old_wood_z": 0.29977818307551474,
+      "actual_conservative_shared_affine_source_gap_m": 0.11580614896072931,
+      "actual_held": []
+    },
+    {
+      "frame": 62.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06447238204154102,
+      "actual_min_old_wood_z": 0.299756261435422,
+      "actual_conservative_shared_affine_source_gap_m": 0.11657246981271573,
+      "actual_held": []
+    },
+    {
+      "frame": 62.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06452318399467252,
+      "actual_min_old_wood_z": 0.2997343397953294,
+      "actual_conservative_shared_affine_source_gap_m": 0.11733829482200142,
+      "actual_held": []
+    },
+    {
+      "frame": 63.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06457398594780402,
+      "actual_min_old_wood_z": 0.29971241815523664,
+      "actual_conservative_shared_affine_source_gap_m": 0.11810362398858631,
+      "actual_held": []
+    },
+    {
+      "frame": 63.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06462478790093551,
+      "actual_min_old_wood_z": 0.299690496515144,
+      "actual_conservative_shared_affine_source_gap_m": 0.11886845731247045,
+      "actual_held": []
+    },
+    {
+      "frame": 64.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06467558985406702,
+      "actual_min_old_wood_z": 0.29966857487505133,
+      "actual_conservative_shared_affine_source_gap_m": 0.11963279479365378,
+      "actual_held": []
+    },
+    {
+      "frame": 64.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06472639180719852,
+      "actual_min_old_wood_z": 0.29964665323495865,
+      "actual_conservative_shared_affine_source_gap_m": 0.12039663643213634,
+      "actual_held": []
+    },
+    {
+      "frame": 65.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06477719376033003,
+      "actual_min_old_wood_z": 0.29962473159486597,
+      "actual_conservative_shared_affine_source_gap_m": 0.12115998222791813,
+      "actual_held": []
+    },
+    {
+      "frame": 65.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06482799571346154,
+      "actual_min_old_wood_z": 0.2996028099547733,
+      "actual_conservative_shared_affine_source_gap_m": 0.12192283218099913,
+      "actual_held": []
+    },
+    {
+      "frame": 66.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06487879766659303,
+      "actual_min_old_wood_z": 0.29958088831468066,
+      "actual_conservative_shared_affine_source_gap_m": 0.12268518629137938,
+      "actual_held": []
+    },
+    {
+      "frame": 66.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06492959961972453,
+      "actual_min_old_wood_z": 0.2995589666745879,
+      "actual_conservative_shared_affine_source_gap_m": 0.12344704455905882,
+      "actual_held": []
+    },
+    {
+      "frame": 67.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06498040157285603,
+      "actual_min_old_wood_z": 0.2995370450344953,
+      "actual_conservative_shared_affine_source_gap_m": 0.12420840698403754,
+      "actual_held": []
+    },
+    {
+      "frame": 67.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06503120352598754,
+      "actual_min_old_wood_z": 0.29951512339440256,
+      "actual_conservative_shared_affine_source_gap_m": 0.12496927356631538,
+      "actual_held": []
+    },
+    {
+      "frame": 68.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06508200547911905,
+      "actual_min_old_wood_z": 0.29949320175430993,
+      "actual_conservative_shared_affine_source_gap_m": 0.12572964430589256,
+      "actual_held": []
+    },
+    {
+      "frame": 68.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06513280743225054,
+      "actual_min_old_wood_z": 0.29947128011421725,
+      "actual_conservative_shared_affine_source_gap_m": 0.1264895192027689,
+      "actual_held": []
+    },
+    {
+      "frame": 69.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06518360938538204,
+      "actual_min_old_wood_z": 0.29944935847412457,
+      "actual_conservative_shared_affine_source_gap_m": 0.12724889825694446,
+      "actual_held": []
+    },
+    {
+      "frame": 69.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06523441133851354,
+      "actual_min_old_wood_z": 0.2994274368340319,
+      "actual_conservative_shared_affine_source_gap_m": 0.12800778146841926,
+      "actual_held": []
+    },
+    {
+      "frame": 70.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06528521329164505,
+      "actual_min_old_wood_z": 0.2994055151939392,
+      "actual_conservative_shared_affine_source_gap_m": 0.12876616883719327,
+      "actual_held": []
+    },
+    {
+      "frame": 70.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06532255075871944,
+      "actual_min_old_wood_z": 0.29938602223992344,
+      "actual_conservative_shared_affine_source_gap_m": 0.12920303895021973,
+      "actual_held": []
+    },
+    {
+      "frame": 71.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06535988822579383,
+      "actual_min_old_wood_z": 0.29936652928590773,
+      "actual_conservative_shared_affine_source_gap_m": 0.12963968174160928,
+      "actual_held": []
+    },
+    {
+      "frame": 71.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06539722569286824,
+      "actual_min_old_wood_z": 0.299347036331892,
+      "actual_conservative_shared_affine_source_gap_m": 0.1300760972113619,
+      "actual_held": []
+    },
+    {
+      "frame": 72.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06543456315994263,
+      "actual_min_old_wood_z": 0.2993275433778763,
+      "actual_conservative_shared_affine_source_gap_m": 0.13051228535947756,
+      "actual_held": []
+    },
+    {
+      "frame": 72.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06547190062701702,
+      "actual_min_old_wood_z": 0.29930805042386055,
+      "actual_conservative_shared_affine_source_gap_m": 0.1309482461859563,
+      "actual_held": []
+    },
+    {
+      "frame": 73.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06550923809409141,
+      "actual_min_old_wood_z": 0.2992885574698448,
+      "actual_conservative_shared_affine_source_gap_m": 0.13138397969079807,
+      "actual_held": []
+    },
+    {
+      "frame": 73.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.0655465755611658,
+      "actual_min_old_wood_z": 0.2992690645158291,
+      "actual_conservative_shared_affine_source_gap_m": 0.1318194858740029,
+      "actual_held": []
+    },
+    {
+      "frame": 74.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06558391302824021,
+      "actual_min_old_wood_z": 0.29924957156181337,
+      "actual_conservative_shared_affine_source_gap_m": 0.13225476473557085,
+      "actual_held": []
+    },
+    {
+      "frame": 74.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.0656212504953146,
+      "actual_min_old_wood_z": 0.2992300786077976,
+      "actual_conservative_shared_affine_source_gap_m": 0.1326898162755018,
+      "actual_held": []
+    },
+    {
+      "frame": 75.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06565858796238899,
+      "actual_min_old_wood_z": 0.2992105856537819,
+      "actual_conservative_shared_affine_source_gap_m": 0.13312464049379585,
+      "actual_held": []
+    },
+    {
+      "frame": 75.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06569592542946338,
+      "actual_min_old_wood_z": 0.2991910926997662,
+      "actual_conservative_shared_affine_source_gap_m": 0.13355923739045297,
+      "actual_held": []
+    },
+    {
+      "frame": 76.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06573326289653778,
+      "actual_min_old_wood_z": 0.2991715997457504,
+      "actual_conservative_shared_affine_source_gap_m": 0.1339936069654731,
+      "actual_held": []
+    },
+    {
+      "frame": 76.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06577060036361218,
+      "actual_min_old_wood_z": 0.2991521067917347,
+      "actual_conservative_shared_affine_source_gap_m": 0.13442774921885636,
+      "actual_held": []
+    },
+    {
+      "frame": 77.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06580793783068657,
+      "actual_min_old_wood_z": 0.29913261383771894,
+      "actual_conservative_shared_affine_source_gap_m": 0.1348616641506026,
+      "actual_held": []
+    },
+    {
+      "frame": 77.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06584527529776096,
+      "actual_min_old_wood_z": 0.29911312088370323,
+      "actual_conservative_shared_affine_source_gap_m": 0.135295351760712,
+      "actual_held": []
+    },
+    {
+      "frame": 78.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06588261276483535,
+      "actual_min_old_wood_z": 0.2990936279296875,
+      "actual_conservative_shared_affine_source_gap_m": 0.1357288120491844,
+      "actual_held": []
+    },
+    {
+      "frame": 78.5,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06591995023190975,
+      "actual_min_old_wood_z": 0.29907413497567176,
+      "actual_conservative_shared_affine_source_gap_m": 0.13616204501601986,
+      "actual_held": []
+    },
+    {
+      "frame": 79.0,
+      "actual_active_old_wood_axes": 2,
+      "actual_highest_mixed_root_triangle_z": 0.06595728769898415,
+      "actual_min_old_wood_z": 0.29905464202165605,
+      "actual_conservative_shared_affine_source_gap_m": 0.13659505066121844,
+      "actual_held": []
+    },
+    {
+      "frame": 79.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06599462516605854,
+      "actual_min_old_wood_z": 0.2990351490676403,
+      "actual_conservative_shared_affine_source_gap_m": 0.13702782898478,
+      "actual_held": []
+    },
+    {
+      "frame": 80.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06603196263313293,
+      "actual_min_old_wood_z": 0.2990156561136246,
+      "actual_conservative_shared_affine_source_gap_m": 0.13746037998670468,
+      "actual_held": []
+    },
+    {
+      "frame": 80.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06606930010020733,
+      "actual_min_old_wood_z": 0.29899616315960886,
+      "actual_conservative_shared_affine_source_gap_m": 0.13789270366699244,
+      "actual_held": []
+    },
+    {
+      "frame": 81.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06610663756728172,
+      "actual_min_old_wood_z": 0.2989766702055931,
+      "actual_conservative_shared_affine_source_gap_m": 0.13832480002564318,
+      "actual_held": []
+    },
+    {
+      "frame": 81.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06614397503435612,
+      "actual_min_old_wood_z": 0.2989571772515774,
+      "actual_conservative_shared_affine_source_gap_m": 0.13875666906265707,
+      "actual_held": []
+    },
+    {
+      "frame": 82.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06618131250143051,
+      "actual_min_old_wood_z": 0.2989376842975616,
+      "actual_conservative_shared_affine_source_gap_m": 0.13918831077803395,
+      "actual_held": []
+    },
+    {
+      "frame": 82.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.0662186499685049,
+      "actual_min_old_wood_z": 0.2989181913435459,
+      "actual_conservative_shared_affine_source_gap_m": 0.13961972517177396,
+      "actual_held": []
+    },
+    {
+      "frame": 83.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.0662559874355793,
+      "actual_min_old_wood_z": 0.2988986983895302,
+      "actual_conservative_shared_affine_source_gap_m": 0.140050912243877,
+      "actual_held": []
+    },
+    {
+      "frame": 83.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06629332490265369,
+      "actual_min_old_wood_z": 0.29887920543551444,
+      "actual_conservative_shared_affine_source_gap_m": 0.1404818719943431,
+      "actual_held": []
+    },
+    {
+      "frame": 84.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.0663306623697281,
+      "actual_min_old_wood_z": 0.29885971248149873,
+      "actual_conservative_shared_affine_source_gap_m": 0.14091260442317224,
+      "actual_held": []
+    },
+    {
+      "frame": 84.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06636799983680249,
+      "actual_min_old_wood_z": 0.29884021952748296,
+      "actual_conservative_shared_affine_source_gap_m": 0.14134310953036447,
+      "actual_held": []
+    },
+    {
+      "frame": 85.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06640533730387688,
+      "actual_min_old_wood_z": 0.29882072657346725,
+      "actual_conservative_shared_affine_source_gap_m": 0.14177338731591976,
+      "actual_held": []
+    },
+    {
+      "frame": 85.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06644267477095127,
+      "actual_min_old_wood_z": 0.29880123361945155,
+      "actual_conservative_shared_affine_source_gap_m": 0.14220343777983813,
+      "actual_held": []
+    },
+    {
+      "frame": 86.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06648001223802566,
+      "actual_min_old_wood_z": 0.2987817406654358,
+      "actual_conservative_shared_affine_source_gap_m": 0.14263326092211953,
+      "actual_held": []
+    },
+    {
+      "frame": 86.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06651734970510007,
+      "actual_min_old_wood_z": 0.29876224771142007,
+      "actual_conservative_shared_affine_source_gap_m": 0.143062856742764,
+      "actual_held": []
+    },
+    {
+      "frame": 87.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06655468717217446,
+      "actual_min_old_wood_z": 0.29874275475740436,
+      "actual_conservative_shared_affine_source_gap_m": 0.14349222524177155,
+      "actual_held": []
+    },
+    {
+      "frame": 87.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06659202463924885,
+      "actual_min_old_wood_z": 0.2987232618033886,
+      "actual_conservative_shared_affine_source_gap_m": 0.14392136641914216,
+      "actual_held": []
+    },
+    {
+      "frame": 88.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06662936210632324,
+      "actual_min_old_wood_z": 0.29870376884937283,
+      "actual_conservative_shared_affine_source_gap_m": 0.1443502802748758,
+      "actual_held": []
+    },
+    {
+      "frame": 88.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06666669957339763,
+      "actual_min_old_wood_z": 0.2986842758953572,
+      "actual_conservative_shared_affine_source_gap_m": 0.14477896680897256,
+      "actual_held": []
+    },
+    {
+      "frame": 89.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06670403704047204,
+      "actual_min_old_wood_z": 0.29866478294134136,
+      "actual_conservative_shared_affine_source_gap_m": 0.1452074260214323,
+      "actual_held": []
+    },
+    {
+      "frame": 89.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06674137450754641,
+      "actual_min_old_wood_z": 0.2986452899873257,
+      "actual_conservative_shared_affine_source_gap_m": 0.1456356579122552,
+      "actual_held": []
+    },
+    {
+      "frame": 90.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06677871197462082,
+      "actual_min_old_wood_z": 0.29862579703330994,
+      "actual_conservative_shared_affine_source_gap_m": 0.1460636624814411,
+      "actual_held": []
+    },
+    {
+      "frame": 90.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06668556005590491,
+      "actual_min_old_wood_z": 0.29860550744666,
+      "actual_conservative_shared_affine_source_gap_m": 0.14656052115747667,
+      "actual_held": []
+    },
+    {
+      "frame": 91.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06659240813718902,
+      "actual_min_old_wood_z": 0.2985852178600099,
+      "actual_conservative_shared_affine_source_gap_m": 0.14705766318699676,
+      "actual_held": []
+    },
+    {
+      "frame": 91.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06649925621847312,
+      "actual_min_old_wood_z": 0.29856492827335995,
+      "actual_conservative_shared_affine_source_gap_m": 0.1475550885700016,
+      "actual_held": []
+    },
+    {
+      "frame": 92.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06640610429975721,
+      "actual_min_old_wood_z": 0.2985446386867099,
+      "actual_conservative_shared_affine_source_gap_m": 0.14805279730649099,
+      "actual_held": []
+    },
+    {
+      "frame": 92.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06631295238104132,
+      "actual_min_old_wood_z": 0.29852434910006,
+      "actual_conservative_shared_affine_source_gap_m": 0.14855078939646515,
+      "actual_held": []
+    },
+    {
+      "frame": 93.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06621980046232541,
+      "actual_min_old_wood_z": 0.2985040595134099,
+      "actual_conservative_shared_affine_source_gap_m": 0.1490490648399238,
+      "actual_held": []
+    },
+    {
+      "frame": 93.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06612664854360951,
+      "actual_min_old_wood_z": 0.29848376992675996,
+      "actual_conservative_shared_affine_source_gap_m": 0.1495476236368672,
+      "actual_held": []
+    },
+    {
+      "frame": 94.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.0660334966248936,
+      "actual_min_old_wood_z": 0.29846348034010994,
+      "actual_conservative_shared_affine_source_gap_m": 0.15004646578729516,
+      "actual_held": []
+    },
+    {
+      "frame": 94.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06594034470617771,
+      "actual_min_old_wood_z": 0.29844319075345993,
+      "actual_conservative_shared_affine_source_gap_m": 0.1505455912912078,
+      "actual_held": []
+    },
+    {
+      "frame": 95.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06584719278746182,
+      "actual_min_old_wood_z": 0.2984229011668099,
+      "actual_conservative_shared_affine_source_gap_m": 0.15104500014860506,
+      "actual_held": []
+    },
+    {
+      "frame": 95.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06575404086874591,
+      "actual_min_old_wood_z": 0.2984026115801599,
+      "actual_conservative_shared_affine_source_gap_m": 0.15154469235948692,
+      "actual_held": []
+    },
+    {
+      "frame": 96.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06566088895003001,
+      "actual_min_old_wood_z": 0.29838232199350995,
+      "actual_conservative_shared_affine_source_gap_m": 0.1520446679238535,
+      "actual_held": []
+    },
+    {
+      "frame": 96.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.0655677370313141,
+      "actual_min_old_wood_z": 0.29836203240685993,
+      "actual_conservative_shared_affine_source_gap_m": 0.15254492684170465,
+      "actual_held": []
+    },
+    {
+      "frame": 97.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06547458511259821,
+      "actual_min_old_wood_z": 0.2983417428202099,
+      "actual_conservative_shared_affine_source_gap_m": 0.15304546911304046,
+      "actual_held": []
+    },
+    {
+      "frame": 97.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.0653814331938823,
+      "actual_min_old_wood_z": 0.2983214532335599,
+      "actual_conservative_shared_affine_source_gap_m": 0.15354629473786088,
+      "actual_held": []
+    },
+    {
+      "frame": 98.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06528828127516641,
+      "actual_min_old_wood_z": 0.29830116364690995,
+      "actual_conservative_shared_affine_source_gap_m": 0.15404740371616601,
+      "actual_held": []
+    },
+    {
+      "frame": 98.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.0651951293564505,
+      "actual_min_old_wood_z": 0.29828087406025994,
+      "actual_conservative_shared_affine_source_gap_m": 0.1545487960479557,
+      "actual_held": []
+    },
+    {
+      "frame": 99.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.0651019774377346,
+      "actual_min_old_wood_z": 0.2982605844736099,
+      "actual_conservative_shared_affine_source_gap_m": 0.15505047173323006,
+      "actual_held": []
+    },
+    {
+      "frame": 99.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.06500882551901871,
+      "actual_min_old_wood_z": 0.2982402948869599,
+      "actual_conservative_shared_affine_source_gap_m": 0.15555243077198905,
+      "actual_held": []
+    },
+    {
+      "frame": 100.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.0649156736003028,
+      "actual_min_old_wood_z": 0.2982200053003099,
+      "actual_conservative_shared_affine_source_gap_m": 0.15605467316423266,
+      "actual_held": []
+    },
+    {
+      "frame": 100.5,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.0648225216815869,
+      "actual_min_old_wood_z": 0.29819971571365994,
+      "actual_conservative_shared_affine_source_gap_m": 0.15655719890996095,
+      "actual_held": []
+    },
+    {
+      "frame": 101.0,
+      "actual_active_old_wood_axes": 3,
+      "actual_highest_mixed_root_triangle_z": 0.064729369762871,
+      "actual_min_old_wood_z": 0.29817942612700993,
+      "actual_conservative_shared_affine_source_gap_m": 0.15706000800917383,
+      "actual_held": []
+    },
+    {
+      "frame": 101.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.0646362178441551,
+      "actual_min_old_wood_z": 0.2981591365403599,
+      "actual_conservative_shared_affine_source_gap_m": 0.15756310046187139,
+      "actual_held": []
+    },
+    {
+      "frame": 102.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.0645430659254392,
+      "actual_min_old_wood_z": 0.2981388469537099,
+      "actual_conservative_shared_affine_source_gap_m": 0.15806647626805354,
+      "actual_held": []
+    },
+    {
+      "frame": 102.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.0644499140067233,
+      "actual_min_old_wood_z": 0.29811855736705994,
+      "actual_conservative_shared_affine_source_gap_m": 0.1585701354277204,
+      "actual_held": []
+    },
+    {
+      "frame": 103.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.06435676208800739,
+      "actual_min_old_wood_z": 0.29809826778040993,
+      "actual_conservative_shared_affine_source_gap_m": 0.1590740779408718,
+      "actual_held": []
+    },
+    {
+      "frame": 103.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.0642636101692915,
+      "actual_min_old_wood_z": 0.2980779781937599,
+      "actual_conservative_shared_affine_source_gap_m": 0.1595783038075079,
+      "actual_held": []
+    },
+    {
+      "frame": 104.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.0641704582505756,
+      "actual_min_old_wood_z": 0.2980576886071099,
+      "actual_conservative_shared_affine_source_gap_m": 0.1600828130276286,
+      "actual_held": []
+    },
+    {
+      "frame": 104.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.06407730633185969,
+      "actual_min_old_wood_z": 0.2980373990204599,
+      "actual_conservative_shared_affine_source_gap_m": 0.16058760560123395,
+      "actual_held": []
+    },
+    {
+      "frame": 105.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.0639841544131438,
+      "actual_min_old_wood_z": 0.29801710943380993,
+      "actual_conservative_shared_affine_source_gap_m": 0.16109268152832398,
+      "actual_held": []
+    },
+    {
+      "frame": 105.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.06389100249442789,
+      "actual_min_old_wood_z": 0.29799681984715987,
+      "actual_conservative_shared_affine_source_gap_m": 0.16159804080889856,
+      "actual_held": []
+    },
+    {
+      "frame": 106.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.063797850575712,
+      "actual_min_old_wood_z": 0.29797653026050996,
+      "actual_conservative_shared_affine_source_gap_m": 0.16210368344295792,
+      "actual_held": []
+    },
+    {
+      "frame": 106.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.06370469865699609,
+      "actual_min_old_wood_z": 0.2979562406738599,
+      "actual_conservative_shared_affine_source_gap_m": 0.16260960943050176,
+      "actual_held": []
+    },
+    {
+      "frame": 107.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.06361154673828019,
+      "actual_min_old_wood_z": 0.29793595108720994,
+      "actual_conservative_shared_affine_source_gap_m": 0.16311581877153036,
+      "actual_held": []
+    },
+    {
+      "frame": 107.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.06351839481956428,
+      "actual_min_old_wood_z": 0.29791566150055987,
+      "actual_conservative_shared_affine_source_gap_m": 0.16362231146604347,
+      "actual_held": []
+    },
+    {
+      "frame": 108.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.06342524290084839,
+      "actual_min_old_wood_z": 0.2978953719139099,
+      "actual_conservative_shared_affine_source_gap_m": 0.16412908751404132,
+      "actual_held": []
+    },
+    {
+      "frame": 108.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.06219342829925674,
+      "actual_min_old_wood_z": 0.2978663264463345,
+      "actual_conservative_shared_affine_source_gap_m": 0.16564437739229135,
+      "actual_held": []
+    },
+    {
+      "frame": 109.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.060961613697665076,
+      "actual_min_old_wood_z": 0.29783728097875917,
+      "actual_conservative_shared_affine_source_gap_m": 0.16716654024070846,
+      "actual_held": []
+    },
+    {
+      "frame": 109.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05972979909607342,
+      "actual_min_old_wood_z": 0.29780823551118374,
+      "actual_conservative_shared_affine_source_gap_m": 0.16869557605929253,
+      "actual_held": []
+    },
+    {
+      "frame": 110.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05849798449448177,
+      "actual_min_old_wood_z": 0.2977791900436083,
+      "actual_conservative_shared_affine_source_gap_m": 0.17023148484804368,
+      "actual_held": []
+    },
+    {
+      "frame": 110.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.057266169892890115,
+      "actual_min_old_wood_z": 0.297750144576033,
+      "actual_conservative_shared_affine_source_gap_m": 0.17177426660696193,
+      "actual_held": []
+    },
+    {
+      "frame": 111.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05603435529129845,
+      "actual_min_old_wood_z": 0.29772109910845757,
+      "actual_conservative_shared_affine_source_gap_m": 0.17332392133604713,
+      "actual_held": []
+    },
+    {
+      "frame": 111.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05599082447588444,
+      "actual_min_old_wood_z": 0.29769205364088214,
+      "actual_conservative_shared_affine_source_gap_m": 0.17402488471066802,
+      "actual_held": []
+    },
+    {
+      "frame": 112.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05609643193227905,
+      "actual_min_old_wood_z": 0.2976630081733068,
+      "actual_conservative_shared_affine_source_gap_m": 0.1746181251936486,
+      "actual_held": []
+    },
+    {
+      "frame": 112.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.056202039388673644,
+      "actual_min_old_wood_z": 0.2976339627057314,
+      "actual_conservative_shared_affine_source_gap_m": 0.1752105962309365,
+      "actual_held": []
+    },
+    {
+      "frame": 113.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.056307646845068254,
+      "actual_min_old_wood_z": 0.29760491723815596,
+      "actual_conservative_shared_affine_source_gap_m": 0.1758022978225318,
+      "actual_held": []
+    },
+    {
+      "frame": 113.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05641325430146285,
+      "actual_min_old_wood_z": 0.29757587177058065,
+      "actual_conservative_shared_affine_source_gap_m": 0.1763932299684346,
+      "actual_held": []
+    },
+    {
+      "frame": 114.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05651886175785746,
+      "actual_min_old_wood_z": 0.2975468263030052,
+      "actual_conservative_shared_affine_source_gap_m": 0.1769833926686447,
+      "actual_held": []
+    },
+    {
+      "frame": 114.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.056624469214252064,
+      "actual_min_old_wood_z": 0.29751778083542985,
+      "actual_conservative_shared_affine_source_gap_m": 0.17757278592316228,
+      "actual_held": []
+    },
+    {
+      "frame": 115.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05673007667064667,
+      "actual_min_old_wood_z": 0.2974887353678544,
+      "actual_conservative_shared_affine_source_gap_m": 0.17816140973198724,
+      "actual_held": []
+    },
+    {
+      "frame": 115.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05668783319347045,
+      "actual_min_old_wood_z": 0.29745968990027905,
+      "actual_conservative_shared_affine_source_gap_m": 0.17859606778793694,
+      "actual_held": []
+    },
+    {
+      "frame": 116.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05664558971629423,
+      "actual_min_old_wood_z": 0.2974306444327037,
+      "actual_conservative_shared_affine_source_gap_m": 0.17903077242509885,
+      "actual_held": []
+    },
+    {
+      "frame": 116.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.056603346239118016,
+      "actual_min_old_wood_z": 0.29740159896512824,
+      "actual_conservative_shared_affine_source_gap_m": 0.17946552364347293,
+      "actual_held": []
+    },
+    {
+      "frame": 117.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.056561102761941796,
+      "actual_min_old_wood_z": 0.29737255349755287,
+      "actual_conservative_shared_affine_source_gap_m": 0.17990032144305926,
+      "actual_held": []
+    },
+    {
+      "frame": 117.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05651885928476558,
+      "actual_min_old_wood_z": 0.2973435080299775,
+      "actual_conservative_shared_affine_source_gap_m": 0.18033516582385778,
+      "actual_held": []
+    },
+    {
+      "frame": 118.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05647661580758936,
+      "actual_min_old_wood_z": 0.29731446256240207,
+      "actual_conservative_shared_affine_source_gap_m": 0.1807700567858685,
+      "actual_held": []
+    },
+    {
+      "frame": 118.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.056434372330413145,
+      "actual_min_old_wood_z": 0.2972854170948267,
+      "actual_conservative_shared_affine_source_gap_m": 0.18120499432909143,
+      "actual_held": []
+    },
+    {
+      "frame": 119.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.056392128853236925,
+      "actual_min_old_wood_z": 0.29725637162725127,
+      "actual_conservative_shared_affine_source_gap_m": 0.18163997845352656,
+      "actual_held": []
+    },
+    {
+      "frame": 119.5,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05634988537606071,
+      "actual_min_old_wood_z": 0.29722732615967595,
+      "actual_conservative_shared_affine_source_gap_m": 0.18207500915917396,
+      "actual_held": []
+    },
+    {
+      "frame": 120.0,
+      "actual_active_old_wood_axes": 4,
+      "actual_highest_mixed_root_triangle_z": 0.05630764189888449,
+      "actual_min_old_wood_z": 0.2971982806921005,
+      "actual_conservative_shared_affine_source_gap_m": 0.1825100864460335,
+      "actual_held": []
+    },
+    {
+      "frame": 120.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05626539842170828,
+      "actual_min_old_wood_z": 0.2971692352245251,
+      "actual_conservative_shared_affine_source_gap_m": 0.1829452103141052,
+      "actual_held": []
+    },
+    {
+      "frame": 121.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05622315494453206,
+      "actual_min_old_wood_z": 0.2971401897569498,
+      "actual_conservative_shared_affine_source_gap_m": 0.18338038076338925,
+      "actual_held": []
+    },
+    {
+      "frame": 121.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05618091146735584,
+      "actual_min_old_wood_z": 0.29711114428937435,
+      "actual_conservative_shared_affine_source_gap_m": 0.1838155977938854,
+      "actual_held": []
+    },
+    {
+      "frame": 122.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05613866799017962,
+      "actual_min_old_wood_z": 0.297082098821799,
+      "actual_conservative_shared_affine_source_gap_m": 0.18425086140559377,
+      "actual_held": []
+    },
+    {
+      "frame": 122.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05609642451300341,
+      "actual_min_old_wood_z": 0.29705305335422355,
+      "actual_conservative_shared_affine_source_gap_m": 0.18468617159851436,
+      "actual_held": []
+    },
+    {
+      "frame": 123.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05605418103582719,
+      "actual_min_old_wood_z": 0.2970240078866482,
+      "actual_conservative_shared_affine_source_gap_m": 0.18512152837264717,
+      "actual_held": []
+    },
+    {
+      "frame": 123.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05601193755865097,
+      "actual_min_old_wood_z": 0.2969949624190728,
+      "actual_conservative_shared_affine_source_gap_m": 0.18555693172799217,
+      "actual_held": []
+    },
+    {
+      "frame": 124.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05596969408147475,
+      "actual_min_old_wood_z": 0.2969659169514974,
+      "actual_conservative_shared_affine_source_gap_m": 0.18599238166454934,
+      "actual_held": []
+    },
+    {
+      "frame": 124.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05592745060429853,
+      "actual_min_old_wood_z": 0.296936871483922,
+      "actual_conservative_shared_affine_source_gap_m": 0.1864278781823188,
+      "actual_held": []
+    },
+    {
+      "frame": 125.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05588520712712232,
+      "actual_min_old_wood_z": 0.29690782601634663,
+      "actual_conservative_shared_affine_source_gap_m": 0.18686342128130046,
+      "actual_held": []
+    },
+    {
+      "frame": 125.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.055842963649946106,
+      "actual_min_old_wood_z": 0.2968787805487712,
+      "actual_conservative_shared_affine_source_gap_m": 0.1872990109614942,
+      "actual_held": []
+    },
+    {
+      "frame": 126.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05580072017276988,
+      "actual_min_old_wood_z": 0.29684973508119583,
+      "actual_conservative_shared_affine_source_gap_m": 0.18773464722290029,
+      "actual_held": []
+    },
+    {
+      "frame": 126.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05575847669559367,
+      "actual_min_old_wood_z": 0.29682068961362046,
+      "actual_conservative_shared_affine_source_gap_m": 0.18817033006551856,
+      "actual_held": []
+    },
+    {
+      "frame": 127.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.055716233218417455,
+      "actual_min_old_wood_z": 0.29679164414604503,
+      "actual_conservative_shared_affine_source_gap_m": 0.18860605948934897,
+      "actual_held": []
+    },
+    {
+      "frame": 127.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05567398974124123,
+      "actual_min_old_wood_z": 0.29676259867846966,
+      "actual_conservative_shared_affine_source_gap_m": 0.18904183549439163,
+      "actual_held": []
+    },
+    {
+      "frame": 128.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.055631746264065016,
+      "actual_min_old_wood_z": 0.2967335532108943,
+      "actual_conservative_shared_affine_source_gap_m": 0.1894776580806465,
+      "actual_held": []
+    },
+    {
+      "frame": 128.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05558950278688879,
+      "actual_min_old_wood_z": 0.29670450774331886,
+      "actual_conservative_shared_affine_source_gap_m": 0.18991352724811356,
+      "actual_held": []
+    },
+    {
+      "frame": 129.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05554725930971258,
+      "actual_min_old_wood_z": 0.2966754622757435,
+      "actual_conservative_shared_affine_source_gap_m": 0.19034944299679285,
+      "actual_held": []
+    },
+    {
+      "frame": 129.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.055505015832536364,
+      "actual_min_old_wood_z": 0.2966464168081681,
+      "actual_conservative_shared_affine_source_gap_m": 0.19078540532668437,
+      "actual_held": []
+    },
+    {
+      "frame": 130.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.055462772355360145,
+      "actual_min_old_wood_z": 0.2966173713405927,
+      "actual_conservative_shared_affine_source_gap_m": 0.19122141423778802,
+      "actual_held": []
+    },
+    {
+      "frame": 130.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.055420528878183925,
+      "actual_min_old_wood_z": 0.2965883258730173,
+      "actual_conservative_shared_affine_source_gap_m": 0.19165746973010392,
+      "actual_held": []
+    },
+    {
+      "frame": 131.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.05544221598435851,
+      "actual_min_old_wood_z": 0.29655928040544194,
+      "actual_conservative_shared_affine_source_gap_m": 0.19204265297355125,
+      "actual_held": []
+    },
+    {
+      "frame": 131.5,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.055534771698362684,
+      "actual_min_old_wood_z": 0.2965302349378665,
+      "actual_conservative_shared_affine_source_gap_m": 0.1923710873359944,
+      "actual_held": []
+    },
+    {
+      "frame": 132.0,
+      "actual_active_old_wood_axes": 5,
+      "actual_highest_mixed_root_triangle_z": 0.07137560844421387,
+      "actual_min_old_wood_z": 0.29650118947029114,
+      "actual_conservative_shared_affine_source_gap_m": 0.18010046750456787,
+      "actual_held": []
+    },
+    {
+      "frame": 132.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.07128744657066735,
+      "actual_min_old_wood_z": 0.29646705294197256,
+      "actual_conservative_shared_affine_source_gap_m": 0.18050192802765294,
+      "actual_held": []
+    },
+    {
+      "frame": 133.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.07119928469712085,
+      "actual_min_old_wood_z": 0.296432916413654,
+      "actual_conservative_shared_affine_source_gap_m": 0.18090356044954614,
+      "actual_held": []
+    },
+    {
+      "frame": 133.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.07111112282357433,
+      "actual_min_old_wood_z": 0.2963987798853354,
+      "actual_conservative_shared_affine_source_gap_m": 0.1813053647702475,
+      "actual_held": []
+    },
+    {
+      "frame": 134.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.0710229609500278,
+      "actual_min_old_wood_z": 0.2963646433570168,
+      "actual_conservative_shared_affine_source_gap_m": 0.18170734098975702,
+      "actual_held": []
+    },
+    {
+      "frame": 134.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.0709347990764813,
+      "actual_min_old_wood_z": 0.29633050682869827,
+      "actual_conservative_shared_affine_source_gap_m": 0.18210948910807473,
+      "actual_held": []
+    },
+    {
+      "frame": 135.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.07084663720293478,
+      "actual_min_old_wood_z": 0.29629637030037964,
+      "actual_conservative_shared_affine_source_gap_m": 0.18251180912520057,
+      "actual_held": []
+    },
+    {
+      "frame": 135.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.07075847532938828,
+      "actual_min_old_wood_z": 0.29626223377206107,
+      "actual_conservative_shared_affine_source_gap_m": 0.18291430104113454,
+      "actual_held": []
+    },
+    {
+      "frame": 136.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.07067031345584175,
+      "actual_min_old_wood_z": 0.2962280972437425,
+      "actual_conservative_shared_affine_source_gap_m": 0.18331696485587676,
+      "actual_held": []
+    },
+    {
+      "frame": 136.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.07058215158229524,
+      "actual_min_old_wood_z": 0.2961939607154239,
+      "actual_conservative_shared_affine_source_gap_m": 0.18371980056942708,
+      "actual_held": []
+    },
+    {
+      "frame": 137.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.07049398970874873,
+      "actual_min_old_wood_z": 0.29615982418710535,
+      "actual_conservative_shared_affine_source_gap_m": 0.18412280818178556,
+      "actual_held": []
+    },
+    {
+      "frame": 137.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.07040582783520222,
+      "actual_min_old_wood_z": 0.2961256876587868,
+      "actual_conservative_shared_affine_source_gap_m": 0.18452598769295223,
+      "actual_held": []
+    },
+    {
+      "frame": 138.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.0703176659616557,
+      "actual_min_old_wood_z": 0.2960915511304682,
+      "actual_conservative_shared_affine_source_gap_m": 0.18492933910292705,
+      "actual_held": []
+    },
+    {
+      "frame": 138.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.0702295040881092,
+      "actual_min_old_wood_z": 0.2960574146021496,
+      "actual_conservative_shared_affine_source_gap_m": 0.18533286241171001,
+      "actual_held": []
+    },
+    {
+      "frame": 139.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.07014134221456268,
+      "actual_min_old_wood_z": 0.29602327807383105,
+      "actual_conservative_shared_affine_source_gap_m": 0.18573655761930116,
+      "actual_held": []
+    },
+    {
+      "frame": 139.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.07005318034101617,
+      "actual_min_old_wood_z": 0.2959891415455125,
+      "actual_conservative_shared_affine_source_gap_m": 0.1861404247257005,
+      "actual_held": []
+    },
+    {
+      "frame": 140.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06996501846746965,
+      "actual_min_old_wood_z": 0.2959550050171939,
+      "actual_conservative_shared_affine_source_gap_m": 0.1865444637309079,
+      "actual_held": []
+    },
+    {
+      "frame": 140.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06987685659392313,
+      "actual_min_old_wood_z": 0.2959208684888753,
+      "actual_conservative_shared_affine_source_gap_m": 0.1869486746349235,
+      "actual_held": []
+    },
+    {
+      "frame": 141.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06978869472037662,
+      "actual_min_old_wood_z": 0.2958867319605567,
+      "actual_conservative_shared_affine_source_gap_m": 0.18735305743774727,
+      "actual_held": []
+    },
+    {
+      "frame": 141.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.0697005328468301,
+      "actual_min_old_wood_z": 0.29585259543223813,
+      "actual_conservative_shared_affine_source_gap_m": 0.18775761213937925,
+      "actual_held": []
+    },
+    {
+      "frame": 142.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06961237097328359,
+      "actual_min_old_wood_z": 0.29581845890391956,
+      "actual_conservative_shared_affine_source_gap_m": 0.18816233873981933,
+      "actual_held": []
+    },
+    {
+      "frame": 142.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06952420909973708,
+      "actual_min_old_wood_z": 0.295784322375601,
+      "actual_conservative_shared_affine_source_gap_m": 0.1885672372390676,
+      "actual_held": []
+    },
+    {
+      "frame": 143.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06943604722619057,
+      "actual_min_old_wood_z": 0.2957501858472824,
+      "actual_conservative_shared_affine_source_gap_m": 0.18897230763712403,
+      "actual_held": []
+    },
+    {
+      "frame": 143.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06934788535264405,
+      "actual_min_old_wood_z": 0.29571604931896384,
+      "actual_conservative_shared_affine_source_gap_m": 0.18937754993398861,
+      "actual_held": []
+    },
+    {
+      "frame": 144.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06925972347909753,
+      "actual_min_old_wood_z": 0.29568191279064526,
+      "actual_conservative_shared_affine_source_gap_m": 0.18978296412966136,
+      "actual_held": []
+    },
+    {
+      "frame": 144.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06917156160555103,
+      "actual_min_old_wood_z": 0.2956477762623267,
+      "actual_conservative_shared_affine_source_gap_m": 0.19018855022414224,
+      "actual_held": []
+    },
+    {
+      "frame": 145.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.0690833997320045,
+      "actual_min_old_wood_z": 0.2956136397340081,
+      "actual_conservative_shared_affine_source_gap_m": 0.19059430821743137,
+      "actual_held": []
+    },
+    {
+      "frame": 145.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.068995237858458,
+      "actual_min_old_wood_z": 0.29557950320568954,
+      "actual_conservative_shared_affine_source_gap_m": 0.19100023810952854,
+      "actual_held": []
+    },
+    {
+      "frame": 146.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06890707598491148,
+      "actual_min_old_wood_z": 0.2955453666773709,
+      "actual_conservative_shared_affine_source_gap_m": 0.19140633990043393,
+      "actual_held": []
+    },
+    {
+      "frame": 146.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06881891411136498,
+      "actual_min_old_wood_z": 0.29551123014905234,
+      "actual_conservative_shared_affine_source_gap_m": 0.19181261359014745,
+      "actual_held": []
+    },
+    {
+      "frame": 147.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06873075223781845,
+      "actual_min_old_wood_z": 0.29547709362073377,
+      "actual_conservative_shared_affine_source_gap_m": 0.1922190591786692,
+      "actual_held": []
+    },
+    {
+      "frame": 147.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06864259036427195,
+      "actual_min_old_wood_z": 0.2954429570924152,
+      "actual_conservative_shared_affine_source_gap_m": 0.19262567666599906,
+      "actual_held": []
+    },
+    {
+      "frame": 148.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06855442849072543,
+      "actual_min_old_wood_z": 0.2954088205640966,
+      "actual_conservative_shared_affine_source_gap_m": 0.19303246605213706,
+      "actual_held": []
+    },
+    {
+      "frame": 148.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06846626661717892,
+      "actual_min_old_wood_z": 0.29537468403577805,
+      "actual_conservative_shared_affine_source_gap_m": 0.19343942733708328,
+      "actual_held": []
+    },
+    {
+      "frame": 149.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.0683781047436324,
+      "actual_min_old_wood_z": 0.29534054750745947,
+      "actual_conservative_shared_affine_source_gap_m": 0.19384656052083765,
+      "actual_held": []
+    },
+    {
+      "frame": 149.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06828994287008588,
+      "actual_min_old_wood_z": 0.2953064109791409,
+      "actual_conservative_shared_affine_source_gap_m": 0.19425386560340013,
+      "actual_held": []
+    },
+    {
+      "frame": 150.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06820178099653938,
+      "actual_min_old_wood_z": 0.2952722744508223,
+      "actual_conservative_shared_affine_source_gap_m": 0.1946613425847708,
+      "actual_held": []
+    },
+    {
+      "frame": 150.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06811361912299287,
+      "actual_min_old_wood_z": 0.29523813792250375,
+      "actual_conservative_shared_affine_source_gap_m": 0.1950689914649497,
+      "actual_held": []
+    },
+    {
+      "frame": 151.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06802545724944635,
+      "actual_min_old_wood_z": 0.2952040013941852,
+      "actual_conservative_shared_affine_source_gap_m": 0.19547681224393665,
+      "actual_held": []
+    },
+    {
+      "frame": 151.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06793729537589983,
+      "actual_min_old_wood_z": 0.29516986486586655,
+      "actual_conservative_shared_affine_source_gap_m": 0.1958848049217318,
+      "actual_held": []
+    },
+    {
+      "frame": 152.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06784913350235332,
+      "actual_min_old_wood_z": 0.29513572833754803,
+      "actual_conservative_shared_affine_source_gap_m": 0.19629296949833513,
+      "actual_held": []
+    },
+    {
+      "frame": 152.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06776097162880682,
+      "actual_min_old_wood_z": 0.2951015918092294,
+      "actual_conservative_shared_affine_source_gap_m": 0.19670130597374655,
+      "actual_held": []
+    },
+    {
+      "frame": 153.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06767280975526029,
+      "actual_min_old_wood_z": 0.29506745528091083,
+      "actual_conservative_shared_affine_source_gap_m": 0.1971098143479662,
+      "actual_held": []
+    },
+    {
+      "frame": 153.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06758464788171378,
+      "actual_min_old_wood_z": 0.2950333187525923,
+      "actual_conservative_shared_affine_source_gap_m": 0.19751849462099405,
+      "actual_held": []
+    },
+    {
+      "frame": 154.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06749648600816727,
+      "actual_min_old_wood_z": 0.2949991822242737,
+      "actual_conservative_shared_affine_source_gap_m": 0.19792734679282997,
+      "actual_held": []
+    },
+    {
+      "frame": 154.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06741570541635156,
+      "actual_min_old_wood_z": 0.29496089830285027,
+      "actual_conservative_shared_affine_source_gap_m": 0.19831985834492627,
+      "actual_held": []
+    },
+    {
+      "frame": 155.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06733492482453585,
+      "actual_min_old_wood_z": 0.2949226143814268,
+      "actual_conservative_shared_affine_source_gap_m": 0.19871250269914914,
+      "actual_held": []
+    },
+    {
+      "frame": 155.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06725414423272014,
+      "actual_min_old_wood_z": 0.29488433046000345,
+      "actual_conservative_shared_affine_source_gap_m": 0.19910527985549875,
+      "actual_held": []
+    },
+    {
+      "frame": 156.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06717336364090443,
+      "actual_min_old_wood_z": 0.29484604653858,
+      "actual_conservative_shared_affine_source_gap_m": 0.1994981898139749,
+      "actual_held": []
+    },
+    {
+      "frame": 156.5,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.06709258304908872,
+      "actual_min_old_wood_z": 0.2948077626171566,
+      "actual_conservative_shared_affine_source_gap_m": 0.19989123257457772,
+      "actual_held": []
+    },
+    {
+      "frame": 157.0,
+      "actual_active_old_wood_axes": 6,
+      "actual_highest_mixed_root_triangle_z": 0.067011802457273,
+      "actual_min_old_wood_z": 0.2947694786957332,
+      "actual_conservative_shared_affine_source_gap_m": 0.20028440813730727,
+      "actual_held": []
+    },
+    {
+      "frame": 157.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.0669310218654573,
+      "actual_min_old_wood_z": 0.2947311947743098,
+      "actual_conservative_shared_affine_source_gap_m": 0.20067771650216337,
+      "actual_held": []
+    },
+    {
+      "frame": 158.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06974108703434467,
+      "actual_min_old_wood_z": 0.2946929108528864,
+      "actual_conservative_shared_affine_source_gap_m": 0.19851998626292564,
+      "actual_held": []
+    },
+    {
+      "frame": 158.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06947787688113749,
+      "actual_min_old_wood_z": 0.29465462693146294,
+      "actual_conservative_shared_affine_source_gap_m": 0.19907032242005615,
+      "actual_held": []
+    },
+    {
+      "frame": 159.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06921466672793031,
+      "actual_min_old_wood_z": 0.2946163430100396,
+      "actual_conservative_shared_affine_source_gap_m": 0.19962136147182866,
+      "actual_held": []
+    },
+    {
+      "frame": 159.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06895145657472312,
+      "actual_min_old_wood_z": 0.2945780590886161,
+      "actual_conservative_shared_affine_source_gap_m": 0.20017310341824296,
+      "actual_held": []
+    },
+    {
+      "frame": 160.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06868824642151594,
+      "actual_min_old_wood_z": 0.29453977516719276,
+      "actual_conservative_shared_affine_source_gap_m": 0.2007255482592993,
+      "actual_held": []
+    },
+    {
+      "frame": 160.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06842503626830876,
+      "actual_min_old_wood_z": 0.2945014912457693,
+      "actual_conservative_shared_affine_source_gap_m": 0.20127869599499743,
+      "actual_held": []
+    },
+    {
+      "frame": 161.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06816182611510158,
+      "actual_min_old_wood_z": 0.29446320732434594,
+      "actual_conservative_shared_affine_source_gap_m": 0.20183254662533756,
+      "actual_held": []
+    },
+    {
+      "frame": 161.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06789861596189439,
+      "actual_min_old_wood_z": 0.2944249234029225,
+      "actual_conservative_shared_affine_source_gap_m": 0.20238710015031952,
+      "actual_held": []
+    },
+    {
+      "frame": 162.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06763540580868721,
+      "actual_min_old_wood_z": 0.2943866394814991,
+      "actual_conservative_shared_affine_source_gap_m": 0.20294235656994347,
+      "actual_held": []
+    },
+    {
+      "frame": 162.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06737219565548003,
+      "actual_min_old_wood_z": 0.29434835556007566,
+      "actual_conservative_shared_affine_source_gap_m": 0.20349831588420925,
+      "actual_held": []
+    },
+    {
+      "frame": 163.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06710898550227284,
+      "actual_min_old_wood_z": 0.29431007163865225,
+      "actual_conservative_shared_affine_source_gap_m": 0.20405497809311696,
+      "actual_held": []
+    },
+    {
+      "frame": 163.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06684577534906566,
+      "actual_min_old_wood_z": 0.29427178771722884,
+      "actual_conservative_shared_affine_source_gap_m": 0.20461234319666657,
+      "actual_held": []
+    },
+    {
+      "frame": 164.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06658256519585848,
+      "actual_min_old_wood_z": 0.2942335037958055,
+      "actual_conservative_shared_affine_source_gap_m": 0.20517041119485818,
+      "actual_held": []
+    },
+    {
+      "frame": 164.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.0663193550426513,
+      "actual_min_old_wood_z": 0.294195219874382,
+      "actual_conservative_shared_affine_source_gap_m": 0.20572918208769156,
+      "actual_held": []
+    },
+    {
+      "frame": 165.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06605614488944411,
+      "actual_min_old_wood_z": 0.29415693595295855,
+      "actual_conservative_shared_affine_source_gap_m": 0.20628865587516687,
+      "actual_held": []
+    },
+    {
+      "frame": 165.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06579293473623693,
+      "actual_min_old_wood_z": 0.2941186520315352,
+      "actual_conservative_shared_affine_source_gap_m": 0.20684883255728417,
+      "actual_held": []
+    },
+    {
+      "frame": 166.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06555775180459023,
+      "actual_min_old_wood_z": 0.29408036811011173,
+      "actual_conservative_shared_affine_source_gap_m": 0.2073842774300929,
+      "actual_held": []
+    },
+    {
+      "frame": 166.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06547697121277452,
+      "actual_min_old_wood_z": 0.2940420841886884,
+      "actual_conservative_shared_affine_source_gap_m": 0.20777997623322858,
+      "actual_held": []
+    },
+    {
+      "frame": 167.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.0653961906209588,
+      "actual_min_old_wood_z": 0.29400380026726497,
+      "actual_conservative_shared_affine_source_gap_m": 0.20817580783849082,
+      "actual_held": []
+    },
+    {
+      "frame": 167.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.0653154100291431,
+      "actual_min_old_wood_z": 0.29396551634584156,
+      "actual_conservative_shared_affine_source_gap_m": 0.20857177224587972,
+      "actual_held": []
+    },
+    {
+      "frame": 168.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06523462943732738,
+      "actual_min_old_wood_z": 0.29392723242441815,
+      "actual_conservative_shared_affine_source_gap_m": 0.20896786945539522,
+      "actual_held": []
+    },
+    {
+      "frame": 168.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06515384884551167,
+      "actual_min_old_wood_z": 0.29388894850299474,
+      "actual_conservative_shared_affine_source_gap_m": 0.2093640994670374,
+      "actual_held": []
+    },
+    {
+      "frame": 169.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06507306825369596,
+      "actual_min_old_wood_z": 0.29385066458157133,
+      "actual_conservative_shared_affine_source_gap_m": 0.2097604622808062,
+      "actual_held": []
+    },
+    {
+      "frame": 169.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06499228766188025,
+      "actual_min_old_wood_z": 0.29381238066014786,
+      "actual_conservative_shared_affine_source_gap_m": 0.21015695789670158,
+      "actual_held": []
+    },
+    {
+      "frame": 170.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06491150707006454,
+      "actual_min_old_wood_z": 0.2937740967387245,
+      "actual_conservative_shared_affine_source_gap_m": 0.2105535863147237,
+      "actual_held": []
+    },
+    {
+      "frame": 170.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06380591355264187,
+      "actual_min_old_wood_z": 0.29373581281730105,
+      "actual_conservative_shared_affine_source_gap_m": 0.21174080576271653,
+      "actual_held": []
+    },
+    {
+      "frame": 171.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06317972242832184,
+      "actual_min_old_wood_z": 0.2936975288958777,
+      "actual_conservative_shared_affine_source_gap_m": 0.21248802483559534,
+      "actual_held": []
+    },
+    {
+      "frame": 171.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06303952410817146,
+      "actual_min_old_wood_z": 0.2936592449744542,
+      "actual_conservative_shared_affine_source_gap_m": 0.21278787858831816,
+      "actual_held": []
+    },
+    {
+      "frame": 172.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06289932578802108,
+      "actual_min_old_wood_z": 0.2936209610530308,
+      "actual_conservative_shared_affine_source_gap_m": 0.21308791433108215,
+      "actual_held": []
+    },
+    {
+      "frame": 172.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06275912746787071,
+      "actual_min_old_wood_z": 0.2935826771316074,
+      "actual_conservative_shared_affine_source_gap_m": 0.21338813206388724,
+      "actual_held": []
+    },
+    {
+      "frame": 173.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06261892914772034,
+      "actual_min_old_wood_z": 0.29354439321018405,
+      "actual_conservative_shared_affine_source_gap_m": 0.21368853178673353,
+      "actual_held": []
+    },
+    {
+      "frame": 173.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06247873082756996,
+      "actual_min_old_wood_z": 0.2935061092887606,
+      "actual_conservative_shared_affine_source_gap_m": 0.21398911349962077,
+      "actual_held": []
+    },
+    {
+      "frame": 174.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06233853250741959,
+      "actual_min_old_wood_z": 0.29346782536733723,
+      "actual_conservative_shared_affine_source_gap_m": 0.2142898772025493,
+      "actual_held": []
+    },
+    {
+      "frame": 174.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06219833418726921,
+      "actual_min_old_wood_z": 0.29342954144591377,
+      "actual_conservative_shared_affine_source_gap_m": 0.21459082289551878,
+      "actual_held": []
+    },
+    {
+      "frame": 175.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.062058135867118835,
+      "actual_min_old_wood_z": 0.29339125752449036,
+      "actual_conservative_shared_affine_source_gap_m": 0.21489195057852947,
+      "actual_held": []
+    },
+    {
+      "frame": 175.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06173839047551155,
+      "actual_min_old_wood_z": 0.2933131851579832,
+      "actual_conservative_shared_affine_source_gap_m": 0.21532321081987052,
+      "actual_held": []
+    },
+    {
+      "frame": 176.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06145227700471878,
+      "actual_min_old_wood_z": 0.29323511279147607,
+      "actual_conservative_shared_affine_source_gap_m": 0.21572360091048254,
+      "actual_held": []
+    },
+    {
+      "frame": 176.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06116616353392602,
+      "actual_min_old_wood_z": 0.29315704042496893,
+      "actual_conservative_shared_affine_source_gap_m": 0.21612436250315506,
+      "actual_held": []
+    },
+    {
+      "frame": 177.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06088005006313325,
+      "actual_min_old_wood_z": 0.29307896805846173,
+      "actual_conservative_shared_affine_source_gap_m": 0.21652549559788806,
+      "actual_held": []
+    },
+    {
+      "frame": 177.5,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.06059393659234047,
+      "actual_min_old_wood_z": 0.29300089569195453,
+      "actual_conservative_shared_affine_source_gap_m": 0.21692700019468156,
+      "actual_held": []
+    },
+    {
+      "frame": 178.0,
+      "actual_active_old_wood_axes": 7,
+      "actual_highest_mixed_root_triangle_z": 0.0603078231215477,
+      "actual_min_old_wood_z": 0.2929228233254474,
+      "actual_conservative_shared_affine_source_gap_m": 0.21732887629353562,
+      "actual_held": []
+    },
+    {
+      "frame": 178.5,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.06329966352685638,
+      "actual_min_old_wood_z": 0.29284475095894025,
+      "actual_conservative_shared_affine_source_gap_m": 0.21466565160481968,
+      "actual_held": []
+    },
+    {
+      "frame": 179.0,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.06307615890451099,
+      "actual_min_old_wood_z": 0.2927666785924331,
+      "actual_conservative_shared_affine_source_gap_m": 0.21500673760707262,
+      "actual_held": []
+    },
+    {
+      "frame": 179.5,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.0628526542821656,
+      "actual_min_old_wood_z": 0.29268860622592596,
+      "actual_conservative_shared_affine_source_gap_m": 0.2153480833098443,
+      "actual_held": []
+    },
+    {
+      "frame": 180.0,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.06262914965982022,
+      "actual_min_old_wood_z": 0.2926105338594188,
+      "actual_conservative_shared_affine_source_gap_m": 0.21568968871313476,
+      "actual_held": []
+    },
+    {
+      "frame": 180.5,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.06240564503747484,
+      "actual_min_old_wood_z": 0.2925324614929117,
+      "actual_conservative_shared_affine_source_gap_m": 0.21603155381694397,
+      "actual_held": []
+    },
+    {
+      "frame": 181.0,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.062182140415129455,
+      "actual_min_old_wood_z": 0.2924543891264044,
+      "actual_conservative_shared_affine_source_gap_m": 0.21637367862127185,
+      "actual_held": []
+    },
+    {
+      "frame": 181.5,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.06195863579278407,
+      "actual_min_old_wood_z": 0.29237631675989734,
+      "actual_conservative_shared_affine_source_gap_m": 0.21671606312611869,
+      "actual_held": []
+    },
+    {
+      "frame": 182.0,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.06173513117043869,
+      "actual_min_old_wood_z": 0.29229824439339014,
+      "actual_conservative_shared_affine_source_gap_m": 0.21705870733148416,
+      "actual_held": []
+    },
+    {
+      "frame": 182.5,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.0615116265480933,
+      "actual_min_old_wood_z": 0.292220172026883,
+      "actual_conservative_shared_affine_source_gap_m": 0.21740161123736848,
+      "actual_held": []
+    },
+    {
+      "frame": 183.0,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.06128812192574792,
+      "actual_min_old_wood_z": 0.29214209966037585,
+      "actual_conservative_shared_affine_source_gap_m": 0.21774477484377155,
+      "actual_held": []
+    },
+    {
+      "frame": 183.5,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.06106461730340253,
+      "actual_min_old_wood_z": 0.2920640272938687,
+      "actual_conservative_shared_affine_source_gap_m": 0.21808819815069344,
+      "actual_held": []
+    },
+    {
+      "frame": 184.0,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.060841112681057144,
+      "actual_min_old_wood_z": 0.29198595492736157,
+      "actual_conservative_shared_affine_source_gap_m": 0.21843188115813406,
+      "actual_held": []
+    },
+    {
+      "frame": 184.5,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.06061760805871175,
+      "actual_min_old_wood_z": 0.29190788256085437,
+      "actual_conservative_shared_affine_source_gap_m": 0.2187758238660934,
+      "actual_held": []
+    },
+    {
+      "frame": 185.0,
+      "actual_active_old_wood_axes": 8,
+      "actual_highest_mixed_root_triangle_z": 0.06039410343636638,
+      "actual_min_old_wood_z": 0.29182981019434723,
+      "actual_conservative_shared_affine_source_gap_m": 0.21912002627457156,
+      "actual_held": []
+    },
+    {
+      "frame": 185.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.06017059881402098,
+      "actual_min_old_wood_z": 0.29175173782784003,
+      "actual_conservative_shared_affine_source_gap_m": 0.21946448838356844,
+      "actual_held": []
+    },
+    {
+      "frame": 186.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.0599470941916756,
+      "actual_min_old_wood_z": 0.2916736654613329,
+      "actual_conservative_shared_affine_source_gap_m": 0.21980921019308416,
+      "actual_held": []
+    },
+    {
+      "frame": 186.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.059723589569330215,
+      "actual_min_old_wood_z": 0.29159559309482574,
+      "actual_conservative_shared_affine_source_gap_m": 0.22015419170311865,
+      "actual_held": []
+    },
+    {
+      "frame": 187.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.05950008494698483,
+      "actual_min_old_wood_z": 0.2915175207283186,
+      "actual_conservative_shared_affine_source_gap_m": 0.22049943291367188,
+      "actual_held": []
+    },
+    {
+      "frame": 187.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.05927658032463945,
+      "actual_min_old_wood_z": 0.29143944836181146,
+      "actual_conservative_shared_affine_source_gap_m": 0.2208449338247439,
+      "actual_held": []
+    },
+    {
+      "frame": 188.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.0770965325443641,
+      "actual_min_old_wood_z": 0.29136137599530426,
+      "actual_conservative_shared_affine_source_gap_m": 0.20401074544658437,
+      "actual_held": []
+    },
+    {
+      "frame": 188.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07679029489340988,
+      "actual_min_old_wood_z": 0.2912833036287971,
+      "actual_conservative_shared_affine_source_gap_m": 0.2044195030585773,
+      "actual_held": []
+    },
+    {
+      "frame": 189.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07648405724245569,
+      "actual_min_old_wood_z": 0.2912052312622899,
+      "actual_conservative_shared_affine_source_gap_m": 0.20482866810867525,
+      "actual_held": []
+    },
+    {
+      "frame": 189.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.0761778195915015,
+      "actual_min_old_wood_z": 0.2911271588957828,
+      "actual_conservative_shared_affine_source_gap_m": 0.20523824059687837,
+      "actual_held": []
+    },
+    {
+      "frame": 190.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07587158194054727,
+      "actual_min_old_wood_z": 0.29104908652927564,
+      "actual_conservative_shared_affine_source_gap_m": 0.20564822052318654,
+      "actual_held": []
+    },
+    {
+      "frame": 190.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07556534428959308,
+      "actual_min_old_wood_z": 0.2909710141627685,
+      "actual_conservative_shared_affine_source_gap_m": 0.20605860788759978,
+      "actual_held": []
+    },
+    {
+      "frame": 191.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07525910663863887,
+      "actual_min_old_wood_z": 0.29089294179626135,
+      "actual_conservative_shared_affine_source_gap_m": 0.20646940269011813,
+      "actual_held": []
+    },
+    {
+      "frame": 191.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07495286898768466,
+      "actual_min_old_wood_z": 0.2908148694297542,
+      "actual_conservative_shared_affine_source_gap_m": 0.20688060493074154,
+      "actual_held": []
+    },
+    {
+      "frame": 192.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07464663133673047,
+      "actual_min_old_wood_z": 0.290736797063247,
+      "actual_conservative_shared_affine_source_gap_m": 0.20729221460946998,
+      "actual_held": []
+    },
+    {
+      "frame": 192.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07434039368577625,
+      "actual_min_old_wood_z": 0.29065872469673987,
+      "actual_conservative_shared_affine_source_gap_m": 0.2077042317263036,
+      "actual_held": []
+    },
+    {
+      "frame": 193.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07403415603482205,
+      "actual_min_old_wood_z": 0.29058065233023267,
+      "actual_conservative_shared_affine_source_gap_m": 0.2081166562812422,
+      "actual_held": []
+    },
+    {
+      "frame": 193.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07372791838386784,
+      "actual_min_old_wood_z": 0.2905025799637255,
+      "actual_conservative_shared_affine_source_gap_m": 0.20852948827428597,
+      "actual_held": []
+    },
+    {
+      "frame": 194.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07342168073291364,
+      "actual_min_old_wood_z": 0.2904245075972184,
+      "actual_conservative_shared_affine_source_gap_m": 0.2089427277054348,
+      "actual_held": []
+    },
+    {
+      "frame": 194.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07311544308195944,
+      "actual_min_old_wood_z": 0.29034643523071124,
+      "actual_conservative_shared_affine_source_gap_m": 0.20935637457468867,
+      "actual_held": []
+    },
+    {
+      "frame": 195.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07280920543100523,
+      "actual_min_old_wood_z": 0.2902683628642041,
+      "actual_conservative_shared_affine_source_gap_m": 0.2097704288820477,
+      "actual_held": []
+    },
+    {
+      "frame": 195.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07250296778005103,
+      "actual_min_old_wood_z": 0.2901902904976969,
+      "actual_conservative_shared_affine_source_gap_m": 0.2101848906275117,
+      "actual_held": []
+    },
+    {
+      "frame": 196.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07219673012909682,
+      "actual_min_old_wood_z": 0.2901122181311898,
+      "actual_conservative_shared_affine_source_gap_m": 0.2105997598110809,
+      "actual_held": []
+    },
+    {
+      "frame": 196.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07189049247814261,
+      "actual_min_old_wood_z": 0.29003414576468256,
+      "actual_conservative_shared_affine_source_gap_m": 0.21101503643275507,
+      "actual_held": []
+    },
+    {
+      "frame": 197.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.0715842548271884,
+      "actual_min_old_wood_z": 0.2899560733981755,
+      "actual_conservative_shared_affine_source_gap_m": 0.21143072049253445,
+      "actual_held": []
+    },
+    {
+      "frame": 197.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07555235468822977,
+      "actual_min_old_wood_z": 0.2898780010316683,
+      "actual_conservative_shared_affine_source_gap_m": 0.20770452085518176,
+      "actual_held": []
+    },
+    {
+      "frame": 198.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07482895255088806,
+      "actual_min_old_wood_z": 0.28979992866516113,
+      "actual_conservative_shared_affine_source_gap_m": 0.20852185298121384,
+      "actual_held": []
+    },
+    {
+      "frame": 198.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07464229840446601,
+      "actual_min_old_wood_z": 0.2896989008242434,
+      "actual_conservative_shared_affine_source_gap_m": 0.2087451646721718,
+      "actual_held": []
+    },
+    {
+      "frame": 199.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07445564425804399,
+      "actual_min_old_wood_z": 0.2895978729833256,
+      "actual_conservative_shared_affine_source_gap_m": 0.20896858804950869,
+      "actual_held": []
+    },
+    {
+      "frame": 199.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07426899011162194,
+      "actual_min_old_wood_z": 0.28949684514240787,
+      "actual_conservative_shared_affine_source_gap_m": 0.2091921231132245,
+      "actual_held": []
+    },
+    {
+      "frame": 200.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.0740823359651999,
+      "actual_min_old_wood_z": 0.2893958173014901,
+      "actual_conservative_shared_affine_source_gap_m": 0.20941576986331922,
+      "actual_held": []
+    },
+    {
+      "frame": 200.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07389568181877786,
+      "actual_min_old_wood_z": 0.28929478946057235,
+      "actual_conservative_shared_affine_source_gap_m": 0.20963952829979288,
+      "actual_held": []
+    },
+    {
+      "frame": 201.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07370902767235583,
+      "actual_min_old_wood_z": 0.28919376161965454,
+      "actual_conservative_shared_affine_source_gap_m": 0.20986339842264545,
+      "actual_held": []
+    },
+    {
+      "frame": 201.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07352237352593378,
+      "actual_min_old_wood_z": 0.28909273377873684,
+      "actual_conservative_shared_affine_source_gap_m": 0.21008738023187704,
+      "actual_held": []
+    },
+    {
+      "frame": 202.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07333571937951175,
+      "actual_min_old_wood_z": 0.28899170593781903,
+      "actual_conservative_shared_affine_source_gap_m": 0.2103114737274874,
+      "actual_held": []
+    },
+    {
+      "frame": 202.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.0731490652330897,
+      "actual_min_old_wood_z": 0.2888906780969013,
+      "actual_conservative_shared_affine_source_gap_m": 0.2105356789094768,
+      "actual_held": []
+    },
+    {
+      "frame": 203.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07296241108666766,
+      "actual_min_old_wood_z": 0.2887896502559835,
+      "actual_conservative_shared_affine_source_gap_m": 0.2107599957778451,
+      "actual_held": []
+    },
+    {
+      "frame": 203.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07277575694024563,
+      "actual_min_old_wood_z": 0.28868862241506577,
+      "actual_conservative_shared_affine_source_gap_m": 0.21098442433259232,
+      "actual_held": []
+    },
+    {
+      "frame": 204.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07258910279382359,
+      "actual_min_old_wood_z": 0.288587594574148,
+      "actual_conservative_shared_affine_source_gap_m": 0.21120896457371852,
+      "actual_held": []
+    },
+    {
+      "frame": 204.5,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07240244864740156,
+      "actual_min_old_wood_z": 0.28848656673323025,
+      "actual_conservative_shared_affine_source_gap_m": 0.21143361650122358,
+      "actual_held": []
+    },
+    {
+      "frame": 205.0,
+      "actual_active_old_wood_axes": 9,
+      "actual_highest_mixed_root_triangle_z": 0.07221579450097951,
+      "actual_min_old_wood_z": 0.2883855388923125,
+      "actual_conservative_shared_affine_source_gap_m": 0.21165838011510762,
+      "actual_held": []
+    },
+    {
+      "frame": 205.5,
+      "actual_active_old_wood_axes": 10,
+      "actual_highest_mixed_root_triangle_z": 0.07202914035455747,
+      "actual_min_old_wood_z": 0.28828451105139474,
+      "actual_conservative_shared_affine_source_gap_m": 0.21188325541537054,
+      "actual_held": []
+    },
+    {
+      "frame": 206.0,
+      "actual_active_old_wood_axes": 10,
+      "actual_highest_mixed_root_triangle_z": 0.07184248620813544,
+      "actual_min_old_wood_z": 0.288183483210477,
+      "actual_conservative_shared_affine_source_gap_m": 0.21210824240201243,
+      "actual_held": []
+    },
+    {
+      "frame": 206.5,
+      "actual_active_old_wood_axes": 11,
+      "actual_highest_mixed_root_triangle_z": 0.07165583206171339,
+      "actual_min_old_wood_z": 0.2880824553695592,
+      "actual_conservative_shared_affine_source_gap_m": 0.21233334107503318,
+      "actual_held": []
+    },
+    {
+      "frame": 207.0,
+      "actual_active_old_wood_axes": 11,
+      "actual_highest_mixed_root_triangle_z": 0.07146917791529135,
+      "actual_min_old_wood_z": 0.2879814275286414,
+      "actual_conservative_shared_affine_source_gap_m": 0.21255855143443292,
+      "actual_held": []
+    },
+    {
+      "frame": 207.5,
+      "actual_active_old_wood_axes": 11,
+      "actual_highest_mixed_root_triangle_z": 0.07128252376886932,
+      "actual_min_old_wood_z": 0.28788039968772366,
+      "actual_conservative_shared_affine_source_gap_m": 0.21278387348021155,
+      "actual_held": []
+    },
+    {
+      "frame": 208.0,
+      "actual_active_old_wood_axes": 11,
+      "actual_highest_mixed_root_triangle_z": 0.07109586962244727,
+      "actual_min_old_wood_z": 0.2877793718468059,
+      "actual_conservative_shared_affine_source_gap_m": 0.21300930721236916,
+      "actual_held": []
+    },
+    {
+      "frame": 208.5,
+      "actual_active_old_wood_axes": 11,
+      "actual_highest_mixed_root_triangle_z": 0.07090921547602523,
+      "actual_min_old_wood_z": 0.28767834400588815,
+      "actual_conservative_shared_affine_source_gap_m": 0.21323485263090564,
+      "actual_held": []
+    },
+    {
+      "frame": 209.0,
+      "actual_active_old_wood_axes": 11,
+      "actual_highest_mixed_root_triangle_z": 0.0707225613296032,
+      "actual_min_old_wood_z": 0.2875773161649704,
+      "actual_conservative_shared_affine_source_gap_m": 0.2134605097358211,
+      "actual_held": []
+    },
+    {
+      "frame": 209.5,
+      "actual_active_old_wood_axes": 12,
+      "actual_highest_mixed_root_triangle_z": 0.07053590718318116,
+      "actual_min_old_wood_z": 0.28747628832405264,
+      "actual_conservative_shared_affine_source_gap_m": 0.21368627852711547,
+      "actual_held": []
+    },
+    {
+      "frame": 210.0,
+      "actual_active_old_wood_axes": 12,
+      "actual_highest_mixed_root_triangle_z": 0.07034925303675912,
+      "actual_min_old_wood_z": 0.2873752604831349,
+      "actual_conservative_shared_affine_source_gap_m": 0.21391215900478877,
+      "actual_held": []
+    },
+    {
+      "frame": 210.5,
+      "actual_active_old_wood_axes": 12,
+      "actual_highest_mixed_root_triangle_z": 0.07016259889033707,
+      "actual_min_old_wood_z": 0.28727423264221713,
+      "actual_conservative_shared_affine_source_gap_m": 0.214138151168841,
+      "actual_held": []
+    },
+    {
+      "frame": 211.0,
+      "actual_active_old_wood_axes": 12,
+      "actual_highest_mixed_root_triangle_z": 0.06997594474391504,
+      "actual_min_old_wood_z": 0.2871732048012994,
+      "actual_conservative_shared_affine_source_gap_m": 0.21436425501927212,
+      "actual_held": []
+    },
+    {
+      "frame": 211.5,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.069789290597493,
+      "actual_min_old_wood_z": 0.28707217696038156,
+      "actual_conservative_shared_affine_source_gap_m": 0.21459047055608216,
+      "actual_held": []
+    },
+    {
+      "frame": 212.0,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06960263645107095,
+      "actual_min_old_wood_z": 0.28697114911946386,
+      "actual_conservative_shared_affine_source_gap_m": 0.2148167977792712,
+      "actual_held": []
+    },
+    {
+      "frame": 212.5,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06941598230464892,
+      "actual_min_old_wood_z": 0.28687012127854605,
+      "actual_conservative_shared_affine_source_gap_m": 0.21504323668883912,
+      "actual_held": []
+    },
+    {
+      "frame": 213.0,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06922932815822688,
+      "actual_min_old_wood_z": 0.2867690934376283,
+      "actual_conservative_shared_affine_source_gap_m": 0.21526978728478596,
+      "actual_held": []
+    },
+    {
+      "frame": 213.5,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06904267401180485,
+      "actual_min_old_wood_z": 0.28666806559671054,
+      "actual_conservative_shared_affine_source_gap_m": 0.21549644956711173,
+      "actual_held": []
+    },
+    {
+      "frame": 214.0,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.0688560198653828,
+      "actual_min_old_wood_z": 0.2865670377557928,
+      "actual_conservative_shared_affine_source_gap_m": 0.21572322353581647,
+      "actual_held": []
+    },
+    {
+      "frame": 214.5,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06878078542649746,
+      "actual_min_old_wood_z": 0.28646600991487503,
+      "actual_conservative_shared_affine_source_gap_m": 0.21583963412780904,
+      "actual_held": []
+    },
+    {
+      "frame": 215.0,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06855699318376454,
+      "actual_min_old_wood_z": 0.2863649820739573,
+      "actual_conservative_shared_affine_source_gap_m": 0.21610340625493119,
+      "actual_held": []
+    },
+    {
+      "frame": 215.5,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06833320094103162,
+      "actual_min_old_wood_z": 0.2862639542330395,
+      "actual_conservative_shared_affine_source_gap_m": 0.21636733850938128,
+      "actual_held": []
+    },
+    {
+      "frame": 216.0,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.0681094086982987,
+      "actual_min_old_wood_z": 0.28616292639212176,
+      "actual_conservative_shared_affine_source_gap_m": 0.21663143089115924,
+      "actual_held": []
+    },
+    {
+      "frame": 216.5,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.0679227491332726,
+      "actual_min_old_wood_z": 0.286061898551204,
+      "actual_conservative_shared_affine_source_gap_m": 0.216858768675024,
+      "actual_held": []
+    },
+    {
+      "frame": 217.0,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06773609498685057,
+      "actual_min_old_wood_z": 0.2859608707102862,
+      "actual_conservative_shared_affine_source_gap_m": 0.2170862127620022,
+      "actual_held": []
+    },
+    {
+      "frame": 217.5,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06754944084042852,
+      "actual_min_old_wood_z": 0.28585984286936844,
+      "actual_conservative_shared_affine_source_gap_m": 0.21731376853535944,
+      "actual_held": []
+    },
+    {
+      "frame": 218.0,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06736278669400649,
+      "actual_min_old_wood_z": 0.2857588150284507,
+      "actual_conservative_shared_affine_source_gap_m": 0.21754143599509557,
+      "actual_held": []
+    },
+    {
+      "frame": 218.5,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06717613254758445,
+      "actual_min_old_wood_z": 0.285657787187533,
+      "actual_conservative_shared_affine_source_gap_m": 0.2177692151412107,
+      "actual_held": []
+    },
+    {
+      "frame": 219.0,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.0669894784011624,
+      "actual_min_old_wood_z": 0.2855567593466152,
+      "actual_conservative_shared_affine_source_gap_m": 0.21799710597370464,
+      "actual_held": []
+    },
+    {
+      "frame": 219.5,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06680282425474038,
+      "actual_min_old_wood_z": 0.2854557315056974,
+      "actual_conservative_shared_affine_source_gap_m": 0.21822510849257756,
+      "actual_held": []
+    },
+    {
+      "frame": 220.0,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06661617010831833,
+      "actual_min_old_wood_z": 0.28535470366477966,
+      "actual_conservative_shared_affine_source_gap_m": 0.2184532226978294,
+      "actual_held": []
+    },
+    {
+      "frame": 220.5,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.0664866678416729,
+      "actual_min_old_wood_z": 0.2852260100841522,
+      "actual_conservative_shared_affine_source_gap_m": 0.21859668628575996,
+      "actual_held": []
+    },
+    {
+      "frame": 221.0,
+      "actual_active_old_wood_axes": 13,
+      "actual_highest_mixed_root_triangle_z": 0.06635716557502747,
+      "actual_min_old_wood_z": 0.28509731650352477,
+      "actual_conservative_shared_affine_source_gap_m": 0.2187401509284973,
+      "actual_held": []
+    }
+  ]
+}

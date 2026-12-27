@@ -1,0 +1,3542 @@
+{
+  "scope": "Actual early Silk root soil/height source. All fixed XY, below-plane geometry unchanged and no vertex raised. Actual ground triangles ray collar connector remains above true soil, distal root skirt below both fan ground envelope; all bridge triangles above common affine plane and nondegenerate. Root-old self contacts preserved, no new native art acceptance.",
+  "actual_young_growth_source_sha256": "0292e27ec3a0583055c4a11907e1b8beba7ede6e9cbbfaa7342840f8c05588a2",
+  "actual_early_halfdates": 441,
+  "actual_min_true_collar_clearance_m": 0.02119095651141642,
+  "actual_min_true_distal_burial_m": 0.0025371788069605827,
+  "actual_min_bridge_affine_plane_clearance_m": 0.14764337800443172,
+  "actual_min_changed_face_area_m2": 8.863099474837208e-11,
+  "actual_held_count": 0,
+  "actual_held_rows": [],
+  "actual_pass": true,
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.02119095651141642,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0025371788069605827,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15136397443711758,
+      "actual_new_min_changed_face_area_m2": 8.863099474837208e-11,
+      "actual_pass": true
+    },
+    {
+      "frame": 1.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.021461073353609632,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0025686651469826616,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15136278866531555,
+      "actual_new_min_changed_face_area_m2": 9.13781825079575e-11,
+      "actual_pass": true
+    },
+    {
+      "frame": 2.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.02173116912358125,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0026001686093381146,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15136159458677334,
+      "actual_new_min_changed_face_area_m2": 9.416586243662996e-11,
+      "actual_pass": true
+    },
+    {
+      "frame": 2.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.02200124613227218,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0026316909685273355,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.151360408295924,
+      "actual_new_min_changed_face_area_m2": 9.699405561464383e-11,
+      "actual_pass": true
+    },
+    {
+      "frame": 3.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.022271303444251794,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0026632316291627205,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513592230431693,
+      "actual_new_min_changed_face_area_m2": 9.986275471762768e-11,
+      "actual_pass": true
+    },
+    {
+      "frame": 3.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.02254133953477558,
+      "actual_min_distal_skirt_under_true_soil_m": 0.002694789593592893,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15135802844557977,
+      "actual_new_min_changed_face_area_m2": 1.0277194483628112e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 4.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.022811357030139735,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00272636680806064,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15135684215473044,
+      "actual_new_min_changed_face_area_m2": 1.0572165099804173e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 4.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.023081354724084444,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0027579625042857617,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513556558638811,
+      "actual_new_min_changed_face_area_m2": 1.087118624349373e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 5.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.02335133295295795,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0027895770100363378,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.151354471649221,
+      "actual_new_min_changed_face_area_m2": 1.1174258383446614e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 5.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.02362129077180758,
+      "actual_min_distal_skirt_under_true_soil_m": 0.002821209733865576,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15135328328218245,
+      "actual_new_min_changed_face_area_m2": 1.1481380295320756e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 6.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.023891228174105873,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0028528608259356797,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15135209076078215,
+      "actual_new_min_changed_face_area_m2": 1.1792552509363968e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 6.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.024161146480060423,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0028845311976364273,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513509023937436,
+      "actual_new_min_changed_face_area_m2": 1.2107775767995508e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 7.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.024431044386700566,
+      "actual_min_distal_skirt_under_true_soil_m": 0.002916220132258165,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513497098723433,
+      "actual_new_min_changed_face_area_m2": 1.2427049411219585e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 7.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.024700923243916463,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0029479285408082635,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15134852150530476,
+      "actual_new_min_changed_face_area_m2": 1.275037420121049e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 8.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.024970783089683878,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0029796565726882725,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15134733729064465,
+      "actual_new_min_changed_face_area_m2": 1.3077750744936427e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 8.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.025240622577185286,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003011403405532114,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513461489236061,
+      "actual_new_min_changed_face_area_m2": 1.3409177268678657e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 9.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.025510442399869715,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0030431696478749794,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15134496055458424,
+      "actual_new_min_changed_face_area_m2": 1.3744655282985853e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 9.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.025780242574463205,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0030749552909195843,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513437721875457,
+      "actual_new_min_changed_face_area_m2": 1.4084183722925894e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 10.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.026050023116699638,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0031067604832994717,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15134258382050714,
+      "actual_new_min_changed_face_area_m2": 1.4427763188258109e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 10.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.02631978404264816,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003138585320915658,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15134139545346859,
+      "actual_new_min_changed_face_area_m2": 1.4775393726293427e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 11.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.026589525368033416,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0031704299520236394,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15134020708444673,
+      "actual_new_min_changed_face_area_m2": 1.512707597062295e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 11.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.026859247109627126,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003202294367049146,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15133901871740818,
+      "actual_new_min_changed_face_area_m2": 1.548280880331527e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 12.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.027128949283166084,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0032341787138625306,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15133783035036963,
+      "actual_new_min_changed_face_area_m2": 1.5842592851571427e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 12.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.027398631904377087,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0032660831401477852,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15133664198134777,
+      "actual_new_min_changed_face_area_m2": 1.620642876956193e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 13.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.027668294990066167,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0032980076357465183,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15133545361430922,
+      "actual_new_min_changed_face_area_m2": 1.6574315399586308e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 13.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.027937938555972278,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0033299523479573823,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15133426524727067,
+      "actual_new_min_changed_face_area_m2": 1.6946253389417801e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 14.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.028207562618194588,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0033619173713379195,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15133307688023212,
+      "actual_new_min_changed_face_area_m2": 1.7322242787437652e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 14.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.02847716719246273,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003393902852811043,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15133188851121027,
+      "actual_new_min_changed_face_area_m2": 1.770228427522705e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 15.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.02874675229562855,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00342590856528531,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15133070014417171,
+      "actual_new_min_changed_face_area_m2": 1.8086376642058893e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 15.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.029301050818845174,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0034496268670702324,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513299723143688,
+      "actual_new_min_changed_face_area_m2": 1.8442704711398842e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 16.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.029855330447107264,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003473366405703889,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132925278932274,
+      "actual_new_min_changed_face_area_m2": 1.8802320058749006e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 16.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.030409587845004367,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00349712558502842,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132852444055345,
+      "actual_new_min_changed_face_area_m2": 1.916521898179336e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 17.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.030963826649591998,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003520906509125593,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132780543447377,
+      "actual_new_min_changed_face_area_m2": 1.9531407272644655e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 17.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.03151804308692402,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0035447071851932247,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132707708570448,
+      "actual_new_min_changed_face_area_m2": 1.9900880569163773e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 18.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.032072240811555235,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003568529656943554,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132635704169206,
+      "actual_new_min_changed_face_area_m2": 2.0273644538165183e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 18.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.03262641634879972,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0035923721713350294,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132562869292276,
+      "actual_new_min_changed_face_area_m2": 2.064969541856512e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 19.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.033180573721705006,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00361623689183109,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132491072477583,
+      "actual_new_min_changed_face_area_m2": 2.1029039324795658e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 19.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.033734708430791835,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003640121584696369,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132418237600653,
+      "actual_new_min_changed_face_area_m2": 2.1411670888167534e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 20.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0342888227308992,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0036640274939008424,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132345402723724,
+      "actual_new_min_changed_face_area_m2": 2.1797593902721752e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 20.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0348429185509789,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003687955623111798,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132273398322482,
+      "actual_new_min_changed_face_area_m2": 2.2186811493043216e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 21.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.03539699405517034,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0037119051374960507,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513220139392124,
+      "actual_new_min_changed_face_area_m2": 2.257932202732132e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 21.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0359510472858149,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003735875202010245,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513212855904431,
+      "actual_new_min_changed_face_area_m2": 2.297512377452776e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 22.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.036505080171877535,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0037598668197838386,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132055724167381,
+      "actual_new_min_changed_face_area_m2": 2.337421982163653e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 22.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.03705909476413004,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0037838809937994853,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513198371976614,
+      "actual_new_min_changed_face_area_m2": 2.377661333077599e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 23.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.03761308807220916,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0038079164496189217,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131911300062306,
+      "actual_new_min_changed_face_area_m2": 2.418230164173951e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 23.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.03816706111740068,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0038319736680188787,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513183888048797,
+      "actual_new_min_changed_face_area_m2": 2.4591285572552346e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 24.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.03872101391629591,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0038560528152372132,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131766460784135,
+      "actual_new_min_changed_face_area_m2": 2.500356720576333e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 24.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.03927494648252726,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0038801538913393833,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131694041209798,
+      "actual_new_min_changed_face_area_m2": 2.541914573551089e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 25.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.039828858831572604,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0039042770622165594,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131621621505964,
+      "actual_new_min_changed_face_area_m2": 2.5838023246664693e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 25.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04038275098026632,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003928422327563529,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131549201931627,
+      "actual_new_min_changed_face_area_m2": 2.6260198891444035e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 26.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04093662294407575,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003952589852925311,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131476782227793,
+      "actual_new_min_changed_face_area_m2": 2.668567475833918e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 26.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04149047473986328,
+      "actual_min_distal_skirt_under_true_soil_m": 0.003976779637625463,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131404362653456,
+      "actual_new_min_changed_face_area_m2": 2.7114449958832383e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 27.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04204430638308567,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00400099184686338,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131331942949622,
+      "actual_new_min_changed_face_area_m2": 2.75465265862737e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 27.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04259811789063338,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0040252137352910795,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131259523375284,
+      "actual_new_min_changed_face_area_m2": 2.7981903712554415e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 28.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04315190927795255,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004049473452913574,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513118710367145,
+      "actual_new_min_changed_face_area_m2": 2.8420583436949037e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 28.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.043705680561961724,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004073755687661737,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131114684097113,
+      "actual_new_min_changed_face_area_m2": 2.8862564792854833e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 29.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04425943175809645,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004098060628772989,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513104226439328,
+      "actual_new_min_changed_face_area_m2": 2.930784988648777e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 29.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04481316288330333,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004122388298746336,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130969844818942,
+      "actual_new_min_changed_face_area_m2": 2.975643771373128e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 30.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.045366873953007286,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004146738631923604,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130897425115108,
+      "actual_new_min_changed_face_area_m2": 3.02083303887228e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 30.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04578655374345161,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00416669087539356,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130985243112807,
+      "actual_new_min_changed_face_area_m2": 3.064905564271389e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 31.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04620622369498728,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004186664207850762,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131073061110506,
+      "actual_new_min_changed_face_area_m2": 3.1092691368551006e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 31.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0466258864639289,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004206661398211679,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131161735408616,
+      "actual_new_min_changed_face_area_m2": 3.1539241587043093e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 32.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04704553672889124,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004226680559089514,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131249527452095,
+      "actual_new_min_changed_face_area_m2": 3.198869872028936e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 32.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04746517752758413,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004246722967265465,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131337423312452,
+      "actual_new_min_changed_face_area_m2": 3.244106748335179e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 33.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04788480822723637,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004266788500157884,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131425215355931,
+      "actual_new_min_changed_face_area_m2": 3.2896346891222624e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 33.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04830443181939906,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004286878371474135,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131513837745603,
+      "actual_new_min_changed_face_area_m2": 3.3354541493884834e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 34.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04872404303826208,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004306990786634797,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131601629789082,
+      "actual_new_min_changed_face_area_m2": 3.381564391833758e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 34.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.049143644529337054,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00432712683362615,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131689421832561,
+      "actual_new_min_changed_face_area_m2": 3.427965809847336e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 35.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04956323698929549,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004347286889661042,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131777421509796,
+      "actual_new_min_changed_face_area_m2": 3.474658541706222e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 35.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.04998281839252261,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004367470330009091,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513186500591952,
+      "actual_new_min_changed_face_area_m2": 3.521642239928776e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 36.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.050402391488952196,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004387678282642433,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131953005596754,
+      "actual_new_min_changed_face_area_m2": 3.568917407834845e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 36.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.050821956328672056,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00440791083286864,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513204142035267,
+      "actual_new_min_changed_face_area_m2": 3.6164839658801924e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 37.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05124151014908792,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00442816718619248,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132129420029905,
+      "actual_new_min_changed_face_area_m2": 3.66434163627238e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 37.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05166099548680723,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004448448388381508,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.151322102600552,
+      "actual_new_min_changed_face_area_m2": 3.712490729831355e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 38.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05208025699621644,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004468753644424594,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132219904459143,
+      "actual_new_min_changed_face_area_m2": 3.7609309640007973e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 38.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0524995030659938,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004489083038543307,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132228636902845,
+      "actual_new_min_changed_face_area_m2": 3.8096622475744047e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 39.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05291873658386119,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004509437697270096,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132237784564495,
+      "actual_new_min_changed_face_area_m2": 3.8586851017641163e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 39.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05333795613546321,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00452981724419119,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132246932226145,
+      "actual_new_min_changed_face_area_m2": 3.907999288177961e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 40.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.053757161736632655,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004550221803529509,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132256079887796,
+      "actual_new_min_changed_face_area_m2": 3.9576048207132866e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 40.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05417635340314418,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0045706514584469855,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132265227529818,
+      "actual_new_min_changed_face_area_m2": 4.007501607789128e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 41.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05459553115096715,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0045911064142524025,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132274375191468,
+      "actual_new_min_changed_face_area_m2": 4.057689872603896e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 41.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05501469499588695,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004611586753602634,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132283522853118,
+      "actual_new_min_changed_face_area_m2": 4.108169523665598e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 42.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05543384495375711,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0046320925996932005,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513229267051477,
+      "actual_new_min_changed_face_area_m2": 4.1589405738468376e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 42.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05585298104037152,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004652624034623078,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513230181815679,
+      "actual_new_min_changed_face_area_m2": 4.2100029281607285e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 43.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05627210327172323,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004673181262744391,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513231096581844,
+      "actual_new_min_changed_face_area_m2": 4.26135681363596e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 43.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05669121166361689,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004693764365651432,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513232011348009,
+      "actual_new_min_changed_face_area_m2": 4.313002135419258e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 44.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.057110306231926714,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004714373465512366,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132329261141741,
+      "actual_new_min_changed_face_area_m2": 4.3649389054479906e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 44.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.057529386992532135,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004735008684238443,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132338408803392,
+      "actual_new_min_changed_face_area_m2": 4.4171671354385963e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 45.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05794845396125118,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004755670102597564,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132347556445414,
+      "actual_new_min_changed_face_area_m2": 4.4696867262685325e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 45.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05836750715410637,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004776357923750757,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132356704107064,
+      "actual_new_min_changed_face_area_m2": 4.5224979098717953e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 46.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.058786546586926496,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004797072227961746,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132365851768714,
+      "actual_new_min_changed_face_area_m2": 4.575600587308924e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 46.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.05920557227561165,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004817813136114447,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132374999430365,
+      "actual_new_min_changed_face_area_m2": 4.6289947694602336e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 47.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.059624584235999256,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004838580727909986,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132384147072386,
+      "actual_new_min_changed_face_area_m2": 4.682680353981429e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 47.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06004358248413534,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004859375205560236,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132393294734037,
+      "actual_new_min_changed_face_area_m2": 4.736657576814406e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 48.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.060462567035867956,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004880196367335865,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132402442395687,
+      "actual_new_min_changed_face_area_m2": 4.790926335833074e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 48.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.060976934197535144,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004901569336645815,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132378099159893,
+      "actual_new_min_changed_face_area_m2": 4.858630234854271e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 49.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06149128208400255,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00492296756554245,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132352925488202,
+      "actual_new_min_changed_face_area_m2": 4.926757640770143e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 49.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06200561743858997,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0049443937595746446,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132328582252408,
+      "actual_new_min_changed_face_area_m2": 4.995309764819707e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 50.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06251993349132995,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00496584601375597,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132303408580716,
+      "actual_new_min_changed_face_area_m2": 5.064285500221838e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 50.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06303423709879402,
+      "actual_min_distal_skirt_under_true_soil_m": 0.004987326433994615,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132279065344922,
+      "actual_new_min_changed_face_area_m2": 5.133686073448214e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 51.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.063548524869352,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005008834117595829,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132254722109129,
+      "actual_new_min_changed_face_area_m2": 5.203510955872189e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 51.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0640627963780664,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0050303690326425135,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513223027507693,
+      "actual_new_min_changed_face_area_m2": 5.273760104174197e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 52.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06457704941161543,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0050519306711233666,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132205205201643,
+      "actual_new_min_changed_face_area_m2": 5.344433260691943e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 52.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06509128928620792,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005073520611237855,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132180758169445,
+      "actual_new_min_changed_face_area_m2": 5.415531290996987e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 53.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06560551067322357,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005095137473323016,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132155688294158,
+      "actual_new_min_changed_face_area_m2": 5.487053429580911e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 53.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06611971897381586,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005116782835235999,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513213124126196,
+      "actual_new_min_changed_face_area_m2": 5.559000552277677e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 54.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06663391243586539,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005138456319891498,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513210700182257,
+      "actual_new_min_changed_face_area_m2": 5.631372501804476e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 54.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06714808832858889,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005160157234938869,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132082347197562,
+      "actual_new_min_changed_face_area_m2": 5.704168724309958e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 55.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06766224662427345,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005181885729940409,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132057277322275,
+      "actual_new_min_changed_face_area_m2": 5.777389450602851e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 55.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0681763891688457,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005203642378851046,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15132032207446988,
+      "actual_new_min_changed_face_area_m2": 5.85103494808718e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 56.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06869051975203293,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005225428282807084,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.151320079680076,
+      "actual_new_min_changed_face_area_m2": 5.925105903535315e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 56.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06920463276955373,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0052472420088160495,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513198331338259,
+      "actual_new_min_changed_face_area_m2": 5.99960132092743e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 57.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.06971873202498674,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0052690847089799705,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131959073943202,
+      "actual_new_min_changed_face_area_m2": 6.074522078912648e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 57.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07023281178667094,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005290954949667732,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131934004067915,
+      "actual_new_min_changed_face_area_m2": 6.149867162438824e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 58.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07074687587267049,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005312853831156861,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131908934192628,
+      "actual_new_min_changed_face_area_m2": 6.225637260643163e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 58.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07126092625635715,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005334781926185821,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513188427956762,
+      "actual_new_min_changed_face_area_m2": 6.301832652160589e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 59.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0717749629949805,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005356739382744535,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513186004012823,
+      "actual_new_min_changed_face_area_m2": 6.378453585158502e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 59.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07228898217363366,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005378725242076244,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131835385503223,
+      "actual_new_min_changed_face_area_m2": 6.455499250193527e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 60.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07280298576504363,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005400740179189397,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131810730813555,
+      "actual_new_min_changed_face_area_m2": 6.532970318826333e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 60.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07331697378501476,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005422784186911552,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131786076188547,
+      "actual_new_min_changed_face_area_m2": 6.610866440602499e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 61.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0738309462483537,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0054448574122971,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513176142156354,
+      "actual_new_min_changed_face_area_m2": 6.689187858552846e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 61.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07434490316986342,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005466960002229713,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513173676687387,
+      "actual_new_min_changed_face_area_m2": 6.767934819569332e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 62.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07485884456538475,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005489091948778328,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131712112248863,
+      "actual_new_min_changed_face_area_m2": 6.847106965742501e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 62.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07537277044938728,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005511253449924244,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131687457559195,
+      "actual_new_min_changed_face_area_m2": 6.926704746149479e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 63.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0758866808377362,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005533444497229508,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131662802934187,
+      "actual_new_min_changed_face_area_m2": 7.006727797937383e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 63.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07640057574525932,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005555665236689876,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513163814830918,
+      "actual_new_min_changed_face_area_m2": 7.087176367667959e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 64.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07691445518678096,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005577915814132443,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513161349361951,
+      "actual_new_min_changed_face_area_m2": 7.168050705805108e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 64.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07742831917820274,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005600196220357446,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131588838994503,
+      "actual_new_min_changed_face_area_m2": 7.249350442147763e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 65.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07794216773436527,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005622506600726693,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131564184369495,
+      "actual_new_min_changed_face_area_m2": 7.331075825463949e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 65.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07845600087010554,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005644847100434593,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131539529679827,
+      "actual_new_min_changed_face_area_m2": 7.413227108444002e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 66.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07896981860136171,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005667217709517674,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513151487505482,
+      "actual_new_min_changed_face_area_m2": 7.495803913596778e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 66.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07948362094298717,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005689618572704752,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513149022042981,
+      "actual_new_min_changed_face_area_m2": 7.578806491960851e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 67.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.07999740790983159,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005712049834558457,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131465565740143,
+      "actual_new_min_changed_face_area_m2": 7.662235098516038e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 67.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08051117951786967,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005734511484349815,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131440911115135,
+      "actual_new_min_changed_face_area_m2": 7.746089348538982e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 68.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08102493578158859,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00575700371789962,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131416256425467,
+      "actual_new_min_changed_face_area_m2": 7.830369711008539e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 68.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08153867671698753,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005779526523967366,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513139160180046,
+      "actual_new_min_changed_face_area_m2": 7.915075796395337e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 69.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08205240233894101,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005802080046228968,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513136694717545,
+      "actual_new_min_changed_face_area_m2": 8.000207859646597e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 69.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08256611266231975,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005824664428196267,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131342292485783,
+      "actual_new_min_changed_face_area_m2": 8.085766159674899e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 70.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08307980770315969,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005847278687927945,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131317637860775,
+      "actual_new_min_changed_face_area_m2": 8.171750299819283e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 70.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08338000656141478,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0058668000442577625,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131244847749442,
+      "actual_new_min_changed_face_area_m2": 8.283669513386933e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 71.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08368018429592781,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005886349744883099,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513117122726687,
+      "actual_new_min_changed_face_area_m2": 8.377726564000887e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 71.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08398035024949659,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00590593099096662,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513109846309919,
+      "actual_new_min_changed_face_area_m2": 8.468893198524477e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 72.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08428049478741263,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005925541650192861,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15131024816672967,
+      "actual_new_min_changed_face_area_m2": 8.560489848569523e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 72.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08458062746211621,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0059451839879012015,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513095200061798,
+      "actual_new_min_changed_face_area_m2": 8.652518598059747e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 73.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08488074425496907,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005964857167775421,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130879288337606,
+      "actual_new_min_changed_face_area_m2": 8.744978623277016e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 73.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08518083874814633,
+      "actual_min_distal_skirt_under_true_soil_m": 0.005984559804722513,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513080553813677,
+      "actual_new_min_changed_face_area_m2": 8.837868465075515e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 74.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0854809226432213,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0060042946436588245,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130732825856397,
+      "actual_new_min_changed_face_area_m2": 8.931190780312065e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 74.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08578098422696934,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0060240591049327795,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130659075655561,
+      "actual_new_min_changed_face_area_m2": 9.024942930774784e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 75.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08608103528400347,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006043855933410171,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130586363375187,
+      "actual_new_min_changed_face_area_m2": 9.119127601688288e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 75.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08638106995481576,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006063683880104731,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130513651094812,
+      "actual_new_min_changed_face_area_m2": 9.213743478627862e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 76.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08668108348816964,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006083541969709326,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.151304401084432,
+      "actual_new_min_changed_face_area_m2": 9.308789535317331e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 76.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08698108302393467,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006103431849916723,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1513036698106438,
+      "actual_new_min_changed_face_area_m2": 9.404267231948138e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 77.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08728106380154364,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006123352584757097,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130293438412767,
+      "actual_new_min_changed_face_area_m2": 9.500175763271398e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 77.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08758103303560476,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0061433058218399676,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130220726132393,
+      "actual_new_min_changed_face_area_m2": 9.596516614640295e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 78.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08788098595830642,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006163290584935057,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130148013852018,
+      "actual_new_min_changed_face_area_m2": 9.693288754333461e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 78.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08818091773542223,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0061833058972986955,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130074471200405,
+      "actual_new_min_changed_face_area_m2": 9.790491128727857e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 79.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08848083563141222,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006203353406085427,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15130001343821586,
+      "actual_new_min_changed_face_area_m2": 9.888125236638684e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 79.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08878073480269925,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006223432173961563,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15129927801169973,
+      "actual_new_min_changed_face_area_m2": 9.986190250460462e-10,
+      "actual_pass": true
+    },
+    {
+      "frame": 80.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08908062258848184,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006243543848008381,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.151298550888896,
+      "actual_new_min_changed_face_area_m2": 1.0084687694197062e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 80.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08938049168067513,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006263686901606518,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1512978196151078,
+      "actual_new_min_changed_face_area_m2": 1.0183615846634168e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 81.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08968034453391326,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006283862003416376,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1512970883395761,
+      "actual_new_min_changed_face_area_m2": 1.028297561320565e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 81.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.08998018116539627,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0063040691532181,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15129635706578792,
+      "actual_new_min_changed_face_area_m2": 1.0382766544959618e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 82.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09028000158800628,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006324308510347284,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15129562579025624,
+      "actual_new_min_changed_face_area_m2": 1.0482989125943131e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 82.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09057980581897487,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00634458007409801,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15129489451646805,
+      "actual_new_min_changed_face_area_m2": 1.0583642903204305e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 83.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09087959387228076,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0063648839634394706,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15129416324267986,
+      "actual_new_min_changed_face_area_m2": 1.0684728127563584e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 83.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0911793657618942,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006385220297190923,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15129343196714817,
+      "actual_new_min_changed_face_area_m2": 1.078624505384591e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 84.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09147912150509403,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006405589073916229,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15129270069335998,
+      "actual_new_min_changed_face_area_m2": 1.0888193223133237e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 84.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09177886111476,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006425990452045954,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1512919694178283,
+      "actual_new_min_changed_face_area_m2": 1.0990573129523844e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 85.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09207858460820241,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006446424429656296,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15129114873707294,
+      "actual_new_min_changed_face_area_m2": 1.1093384310116302e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 85.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09237826191978764,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00646689112473345,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15128970444347978,
+      "actual_new_min_changed_face_area_m2": 1.1196627020770833e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 86.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09267729065232289,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006487390655115593,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1512880083164383,
+      "actual_new_min_changed_face_area_m2": 1.1300301521352267e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 86.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09297624014953984,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006507923018146141,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15128609351905098,
+      "actual_new_min_changed_face_area_m2": 1.1404407342998955e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 87.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09327516893008735,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006529327314670541,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15128417871709843,
+      "actual_new_min_changed_face_area_m2": 1.1508944989843867e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 87.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09357407701520837,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0065509534779936394,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1512822639197111,
+      "actual_new_min_changed_face_area_m2": 1.1613913989035813e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 88.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09387296441756751,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006572599126792563,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1512803491223238,
+      "actual_new_min_changed_face_area_m2": 1.171931460148724e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 88.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09417183114979745,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006594264276549534,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15127843432037125,
+      "actual_new_min_changed_face_area_m2": 1.1825147092097186e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 89.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09447067723321961,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006615948814905504,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15127651952298393,
+      "actual_new_min_changed_face_area_m2": 1.193141098205429e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 89.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09476950267757352,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006637652799948173,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15127460472103138,
+      "actual_new_min_changed_face_area_m2": 1.2038106785539015e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 90.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09506830750423274,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006659374459362887,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15127268992364407,
+      "actual_new_min_changed_face_area_m2": 1.2145234019750235e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 90.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09535800555147313,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0066779990555704445,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15126969876920865,
+      "actual_new_min_changed_face_area_m2": 1.2258822541670692e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 91.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09564767899139752,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006696672252632881,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15126670761477323,
+      "actual_new_min_changed_face_area_m2": 1.2372870413830836e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 91.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09593733328207177,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0067153938959881275,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15126372502085217,
+      "actual_new_min_changed_face_area_m2": 1.248737917754642e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 92.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09622695740442726,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006734121574903183,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1512607336072016,
+      "actual_new_min_changed_face_area_m2": 1.2602345761869133e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 92.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09651655762747406,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006752898471177967,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15125774323041163,
+      "actual_new_min_changed_face_area_m2": 1.271777196996306e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 93.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09680613264195778,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00677172451421185,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15125475181676107,
+      "actual_new_min_changed_face_area_m2": 1.2833657390730566e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 93.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0970956884669726,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0067906011550232966,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1512517687044097,
+      "actual_new_min_changed_face_area_m2": 1.2950003754359692e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 94.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09738521444879476,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006809526408795346,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15124877729075914,
+      "actual_new_min_changed_face_area_m2": 1.306680809527437e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 94.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09767471592914295,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006828501584182845,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15124578587710857,
+      "actual_new_min_changed_face_area_m2": 1.3184071922023317e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 95.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09796419427000311,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006847527174219305,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1512427965371792,
+      "actual_new_min_changed_face_area_m2": 1.3301795695410628e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 95.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09825364544660165,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0068666025401247135,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15123980304980744,
+      "actual_new_min_changed_face_area_m2": 1.341997811094857e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 96.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09854307486907761,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0068857290225046094,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15123681370987807,
+      "actual_new_min_changed_face_area_m2": 1.3538620957360704e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 96.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.0988323666422932,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0069049067969141845,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15123379706595763,
+      "actual_new_min_changed_face_area_m2": 1.3657724014344946e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 97.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09912069716312917,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006924135006693919,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1512300560448807,
+      "actual_new_min_changed_face_area_m2": 1.3777286018704912e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 97.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09940899972712557,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006943414924568439,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15122591436453403,
+      "actual_new_min_changed_face_area_m2": 1.389730827862589e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 98.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09969726887798003,
+      "actual_min_distal_skirt_under_true_soil_m": 0.006962745692907316,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15122134632860762,
+      "actual_new_min_changed_face_area_m2": 1.4017789519055633e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 98.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.09998550461266506,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0069821274850700825,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15121677414628465,
+      "actual_new_min_changed_face_area_m2": 1.4138729495230879e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 99.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10027371243596826,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007001561639228989,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15121220611035824,
+      "actual_new_min_changed_face_area_m2": 1.4260130043031807e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 99.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10056188962151298,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007021047795349664,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15120763807443183,
+      "actual_new_min_changed_face_area_m2": 1.4381990275842187e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 100.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10085003618396916,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007040586158810851,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15120307003850542,
+      "actual_new_min_changed_face_area_m2": 1.4504310213227792e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 100.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10113815214466568,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007060176900897124,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15119850201238094,
+      "actual_new_min_changed_face_area_m2": 1.462708961553031e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 101.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10142623750501087,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007079820293208193,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15119393397645453,
+      "actual_new_min_changed_face_area_m2": 1.4750329019896964e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 101.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1017142922863319,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007099516506102212,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15118936594052812,
+      "actual_new_min_changed_face_area_m2": 1.4874028187653587e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 102.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10200231650333505,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007119265743028879,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1511847979046017,
+      "actual_new_min_changed_face_area_m2": 1.499818713839863e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 102.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10229031017746457,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007139068173190467,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15118022987847723,
+      "actual_new_min_changed_face_area_m2": 1.512280562870306e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 103.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10257827331000677,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0071589240665639545,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15117566184255082,
+      "actual_new_min_changed_face_area_m2": 1.5247884203406688e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 103.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10286620592240431,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007178833591425697,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1511710938066244,
+      "actual_new_min_changed_face_area_m2": 1.5373422620020353e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 104.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10315410802939963,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007198796949296591,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.151166525770698,
+      "actual_new_min_changed_face_area_m2": 1.5499420898227393e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 104.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10344197964574434,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0072188143412151625,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1511619577347716,
+      "actual_new_min_changed_face_area_m2": 1.56258790576764e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 105.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10372982079302703,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007238885933777122,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15115738970864712,
+      "actual_new_min_changed_face_area_m2": 1.575279685020725e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 105.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10401763147238141,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007259011994938279,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1511528216727207,
+      "actual_new_min_changed_face_area_m2": 1.5880174830267922e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 106.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1043054117053944,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007279192690369283,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1511482536367943,
+      "actual_new_min_changed_face_area_m2": 1.600801275065254e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 106.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10459316150685384,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007299428219179739,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15114368560086788,
+      "actual_new_min_changed_face_area_m2": 1.613631063108847e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 107.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10488088089846374,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007319718745877292,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1511391175747434,
+      "actual_new_min_changed_face_area_m2": 1.6265068219592204e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 107.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10516856988123573,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0073400645368065665,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.151134549538817,
+      "actual_new_min_changed_face_area_m2": 1.6394286078320078e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 108.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1054562284768722,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0073604645020018365,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1511299815028906,
+      "actual_new_min_changed_face_area_m2": 1.652396395629678e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 108.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1058793725564877,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007383614946668103,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15112199882091715,
+      "actual_new_min_changed_face_area_m2": 1.670296662025778e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 109.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10630246398969188,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007408087312296448,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15111402443173683,
+      "actual_new_min_changed_face_area_m2": 1.688281390223957e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 109.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10672549037570177,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007431943584619835,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15110604071399658,
+      "actual_new_min_changed_face_area_m2": 1.7063501578015532e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 110.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10714846565663672,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007455832144495387,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15109806736058307,
+      "actual_new_min_changed_face_area_m2": 1.7245034464669793e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 110.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10757137512951491,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007479750196968778,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15109008364284282,
+      "actual_new_min_changed_face_area_m2": 1.7427407485131689e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 111.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1079942261507588,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007504466887228349,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15108209992510258,
+      "actual_new_min_changed_face_area_m2": 1.76106231960772e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 111.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1084170247038627,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007530474830004115,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15107412450015545,
+      "actual_new_min_changed_face_area_m2": 1.7794683660030875e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 112.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10883976187963494,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007556498995460917,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15106614492548243,
+      "actual_new_min_changed_face_area_m2": 1.797958591686224e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 112.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10926244067188523,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0075825399022406825,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15105816535746808,
+      "actual_new_min_changed_face_area_m2": 1.8165330773382536e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 113.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.10968506108407944,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007608597551006397,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15105018578279505,
+      "actual_new_min_changed_face_area_m2": 1.8351918549870859e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 113.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11010762313922742,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007634671871126429,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1510422062147807,
+      "actual_new_min_changed_face_area_m2": 1.8539348957768343e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 114.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11053012684074265,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00766076286328839,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15103422664010768,
+      "actual_new_min_changed_face_area_m2": 1.8727622320017575e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 114.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11095257221173828,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007686870456888708,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15102624707209333,
+      "actual_new_min_changed_face_area_m2": 1.891673834531539e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 115.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11137495925557557,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007712994406689169,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1510182674974203,
+      "actual_new_min_changed_face_area_m2": 1.910669735924501e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 115.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11163242246840352,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007735377299073006,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15101042735555542,
+      "actual_new_min_changed_face_area_m2": 1.9312813301084888e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 116.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11188985180319133,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0077578001758360216,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15100259549982498,
+      "actual_new_min_changed_face_area_m2": 1.951998833476311e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 116.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11214723528949158,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007780262532329694,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15099475561640552,
+      "actual_new_min_changed_face_area_m2": 1.9728218115264425e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 117.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11240458425874159,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007802766683489157,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15098692350222964,
+      "actual_new_min_changed_face_area_m2": 1.993750716610439e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 117.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11266188751803342,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007825310655750213,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15097908413570105,
+      "actual_new_min_changed_face_area_m2": 2.014785152270536e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 118.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11291915592847834,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007847896577304156,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15097125202152517,
+      "actual_new_min_changed_face_area_m2": 2.0359255326158323e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 118.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11317637785261969,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007870522399065437,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15096341162121485,
+      "actual_new_min_changed_face_area_m2": 2.057171439090008e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 119.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11343356575629929,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007893190547258377,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15095557950703897,
+      "actual_new_min_changed_face_area_m2": 2.0785233596654775e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 119.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1136907087340559,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007915899121136175,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1509477411742921,
+      "actual_new_min_changed_face_area_m2": 2.099980907021867e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 120.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11394780991123708,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007938648793270369,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15093990077398178,
+      "actual_new_min_changed_face_area_m2": 2.1215441933189265e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 120.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11420487715231956,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007961441131519734,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1509320686598059,
+      "actual_new_min_changed_face_area_m2": 2.143213546479611e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 121.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1144619042081057,
+      "actual_min_distal_skirt_under_true_soil_m": 0.007984275091970866,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15092423654563003,
+      "actual_new_min_changed_face_area_m2": 2.1649887439513853e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 121.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11471888477093997,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00800714963006306,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1509163961453197,
+      "actual_new_min_changed_face_area_m2": 2.186869558230332e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 122.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11497582514633697,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008030066014324662,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1509085557450094,
+      "actual_new_min_changed_face_area_m2": 2.208856247163357e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 122.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11523273169829408,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008053025513319788,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1509007236308335,
+      "actual_new_min_changed_face_area_m2": 2.2309490735879383e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 123.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11548959811919329,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008076027081566878,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15089289151665763,
+      "actual_new_min_changed_face_area_m2": 2.25314781006198e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 123.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11574641804295883,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008099069672932467,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1508850511163473,
+      "actual_new_min_changed_face_area_m2": 2.2754522241898344e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 124.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11600320102456715,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008122155152441657,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1508772148511639,
+      "actual_new_min_changed_face_area_m2": 2.2978627264132838e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 124.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11625994391371117,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008145282995632412,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15086937860186111,
+      "actual_new_min_changed_face_area_m2": 2.3203791420030126e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 125.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11651664669918804,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008168453387702163,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1508615423366777,
+      "actual_new_min_changed_face_area_m2": 2.3430015776355405e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 125.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11677330941952808,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008191666363239768,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15085370608737492,
+      "actual_new_min_changed_face_area_m2": 2.365729959333868e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 126.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11702993206343704,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00821492210693857,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1508458698221915,
+      "actual_new_min_changed_face_area_m2": 2.3885643946556543e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 126.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11728651466958671,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008238220652663344,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15083803357288872,
+      "actual_new_min_changed_face_area_m2": 2.411504808826906e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 127.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11754305722659121,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008261562184604221,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1508301973077053,
+      "actual_new_min_changed_face_area_m2": 2.4345513102911654e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 127.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1177995597732641,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008284946735900883,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15082236105840252,
+      "actual_new_min_changed_face_area_m2": 2.4577038234769784e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 128.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11805602229812777,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00830837449024111,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1508145247932191,
+      "actual_new_min_changed_face_area_m2": 2.480962457713561e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 128.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11831244484013738,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008331845480038916,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15080668854391632,
+      "actual_new_min_changed_face_area_m2": 2.504327136629392e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 129.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11856882738772379,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008355359888480175,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1507988522787329,
+      "actual_new_min_changed_face_area_m2": 2.5277979704452053e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 129.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1188251699799838,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008378917747252636,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15079101602943012,
+      "actual_new_min_changed_face_area_m2": 2.5513748819898474e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 130.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11908147260525652,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008402519239041143,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1507831797642467,
+      "actual_new_min_changed_face_area_m2": 2.5750579823711832e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 130.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11933773530278055,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008426164394806172,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15077534351494393,
+      "actual_new_min_changed_face_area_m2": 2.5988471936218823e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 131.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1195939580608032,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008449853396732397,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1507675072497605,
+      "actual_new_min_changed_face_area_m2": 2.6227426277386833e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 131.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.11985014091870488,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008473586275052394,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15075967100045773,
+      "actual_new_min_changed_face_area_m2": 2.6467442059585074e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 132.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12010628386464114,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008497361570158627,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15075183473527431,
+      "actual_new_min_changed_face_area_m2": 2.6708520411655067e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 132.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12033521661555922,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008509674960152118,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15074279892743503,
+      "actual_new_min_changed_face_area_m2": 2.7071153357670715e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 133.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12056410161836383,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008522003148705472,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15073375484934193,
+      "actual_new_min_changed_face_area_m2": 2.743624764593676e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 133.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12079295215627885,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008534348649569342,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15072471904150264,
+      "actual_new_min_changed_face_area_m2": 2.7803810600149278e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 134.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12102175494615998,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008546709039724333,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15071567496340954,
+      "actual_new_min_changed_face_area_m2": 2.8173836637168106e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 134.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12125052332386177,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00855908667987582,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15070663915557025,
+      "actual_new_min_changed_face_area_m2": 2.8546333172603352e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 135.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12147925064786347,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008571480342949531,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15069760334773097,
+      "actual_new_min_changed_face_area_m2": 2.8921297855718682e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 135.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12170793609542072,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008583889846040346,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15068856650907314,
+      "actual_new_min_changed_face_area_m2": 2.929873104722978e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 136.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12193657546723974,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008596314417405286,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15067952346179858,
+      "actual_new_min_changed_face_area_m2": 2.9678631913047935e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 136.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12216517885722235,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008608755810670887,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15067048662314075,
+      "actual_new_min_changed_face_area_m2": 3.0061005885292333e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 137.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1223937361782704,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008621212209964925,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1506614435758662,
+      "actual_new_min_changed_face_area_m2": 3.0445849316600544e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 137.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12262225756380496,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008633685368910411,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15065240673720837,
+      "actual_new_min_changed_face_area_m2": 3.0833167702986936e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 138.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12285073966036589,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008646174667546315,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15064337196018762,
+      "actual_new_min_changed_face_area_m2": 3.122296078798983e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 138.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12307917741620722,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008658679164190252,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1506343330598927,
+      "actual_new_min_changed_face_area_m2": 3.1602937362172615e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 139.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12330757080524668,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008671198845958177,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15062529001261815,
+      "actual_new_min_changed_face_area_m2": 3.1976428708165223e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 139.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12353592323722383,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008683734270589875,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1506162469653436,
+      "actual_new_min_changed_face_area_m2": 3.235214941895349e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 140.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12376424155120724,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00869628660286005,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15060721218832285,
+      "actual_new_min_changed_face_area_m2": 3.2730103775365905e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 140.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12399251555168446,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008708854008768642,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15059817328802794,
+      "actual_new_min_changed_face_area_m2": 3.3110286737098893e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 141.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1242207520644747,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00872143767130735,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1505891385110072,
+      "actual_new_min_changed_face_area_m2": 3.349270358709795e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 141.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12444894083489724,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008734035756508085,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15058009546373263,
+      "actual_new_min_changed_face_area_m2": 3.3877349198596116e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 142.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12467708871522701,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00875716758080207,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15057105241645807,
+      "actual_new_min_changed_face_area_m2": 3.426422788094843e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 142.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12490519917464228,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008788861581639192,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15056201351616316,
+      "actual_new_min_changed_face_area_m2": 3.465334169798702e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 143.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12513327222630802,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008820564321184608,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15055297873914242,
+      "actual_new_min_changed_face_area_m2": 3.5044692440611862e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 143.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12536130100570883,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008852274133991745,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1505439398388475,
+      "actual_new_min_changed_face_area_m2": 3.54382761856801e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 144.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12558928894188595,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00888399182661717,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15053490091484711,
+      "actual_new_min_changed_face_area_m2": 3.583409704752831e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 144.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1258172360885897,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008915717199894691,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1505258620145522,
+      "actual_new_min_changed_face_area_m2": 3.623215372478857e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 145.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12604514243921677,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008947450259294039,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1505168231142573,
+      "actual_new_min_changed_face_area_m2": 3.6632447999437883e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 145.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1262730079870199,
+      "actual_min_distal_skirt_under_true_soil_m": 0.008979191010323934,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1505077841902569,
+      "actual_new_min_changed_face_area_m2": 3.7034981678482363e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 146.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1265008327860288,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009010939254128552,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.150498745289962,
+      "actual_new_min_changed_face_area_m2": 3.743975343188215e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 146.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1267286168092169,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009042695064515228,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1504897063659616,
+      "actual_new_min_changed_face_area_m2": 3.784676612437663e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 147.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12695636011080036,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009074458242835294,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15048066746566668,
+      "actual_new_min_changed_face_area_m2": 3.825601840688101e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 147.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12718406268404828,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009106228794914935,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15047162856537177,
+      "actual_new_min_changed_face_area_m2": 3.866751209980017e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 148.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1274117245220856,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009138006726618726,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15046258964137138,
+      "actual_new_min_changed_face_area_m2": 3.908124904855947e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 148.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12763934567940788,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009169791839609311,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15045355074107647,
+      "actual_new_min_changed_face_area_m2": 3.949722787521794e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 149.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1278669261492076,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009201584139926387,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15044451184078156,
+      "actual_new_min_changed_face_area_m2": 3.9915450423304384e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 149.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12809446592453308,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009233383633647695,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15043547291678117,
+      "actual_new_min_changed_face_area_m2": 4.0335918561326845e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 150.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12832196506015944,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00926519012274766,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15042643401648625,
+      "actual_new_min_changed_face_area_m2": 4.075863088258841e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 150.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12854942354920257,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00929700361347924,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15041739511619134,
+      "actual_new_min_changed_face_area_m2": 4.118358925366259e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 151.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12877684138463402,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009328824112133066,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15040835619219095,
+      "actual_new_min_changed_face_area_m2": 4.16107955661115e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 151.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12900421862150863,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009360651420995883,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15039931729189604,
+      "actual_new_min_changed_face_area_m2": 4.2040248384479045e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 152.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12923155523208335,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00939248561453631,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15039027836789565,
+      "actual_new_min_changed_face_area_m2": 4.2471950721472555e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 152.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12945885127159953,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009424326495249578,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15038123946760074,
+      "actual_new_min_changed_face_area_m2": 4.290590112243643e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 153.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12968610673304531,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009456174069743304,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15037220056730582,
+      "actual_new_min_changed_face_area_m2": 4.334210149236784e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 153.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.12991332160926414,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009488028344662563,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15036316164330543,
+      "actual_new_min_changed_face_area_m2": 4.378055376127093e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 154.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13014049595577723,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009519888221276808,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15035412274301052,
+      "actual_new_min_changed_face_area_m2": 4.4221256445651655e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 154.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13036249109475367,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009542287057304139,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15034410310909152,
+      "actual_new_min_changed_face_area_m2": 4.4836668669139504e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 155.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13058444300396072,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009565007105940822,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15033408347517252,
+      "actual_new_min_changed_face_area_m2": 4.545621199766547e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 155.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13080635169661153,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009588085724390306,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15032406384125352,
+      "actual_new_min_changed_face_area_m2": 4.607988828263581e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 156.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1310282171859347,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009611192171751649,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15031404420733452,
+      "actual_new_min_changed_face_area_m2": 4.670769938051312e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 156.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13125003948517433,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009634311294634544,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15030402457341552,
+      "actual_new_min_changed_face_area_m2": 4.733964715274383e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 157.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13147181860759022,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009657314918595493,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15029400493949652,
+      "actual_new_min_changed_face_area_m2": 4.797573346577705e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 157.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13169355456645737,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009680358437080459,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15028398530557752,
+      "actual_new_min_changed_face_area_m2": 4.8615960191052535e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 158.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1319152473750665,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009703441923424653,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15027396567165852,
+      "actual_new_min_changed_face_area_m2": 4.926032920495956e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 158.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13213689704672385,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00972656545071304,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15026394603773952,
+      "actual_new_min_changed_face_area_m2": 4.990884238891805e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 159.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.132358503594751,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0097497290917805,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15025392640382051,
+      "actual_new_min_changed_face_area_m2": 5.056150162927726e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 159.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13258006703248518,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009772932919211514,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15024390676990151,
+      "actual_new_min_changed_face_area_m2": 5.121830881730431e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 160.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13280158737327916,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009796177005340316,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1502338871359825,
+      "actual_new_min_changed_face_area_m2": 5.187926584926913e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 160.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13302306463050104,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009819461422251064,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1502238675020635,
+      "actual_new_min_changed_face_area_m2": 5.254437462630959e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 161.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13324449881753464,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009842786241777444,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1502138478681445,
+      "actual_new_min_changed_face_area_m2": 5.321363705454832e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 161.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1334658899477791,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009866151535503137,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1502038282342255,
+      "actual_new_min_changed_face_area_m2": 5.388705504498998e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 162.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1336872380346492,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009889557374761392,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1501938086003065,
+      "actual_new_min_changed_face_area_m2": 5.456463051354331e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 162.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13390854309157524,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009913003830635238,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1501837889663875,
+      "actual_new_min_changed_face_area_m2": 5.524636538101338e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 163.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13412980513200287,
+      "actual_min_distal_skirt_under_true_soil_m": 0.00993649097395761,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1501737693324685,
+      "actual_new_min_changed_face_area_m2": 5.593226157306033e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 163.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13435102416939337,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009960018875311042,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1501637496985495,
+      "actual_new_min_changed_face_area_m2": 5.66223210202563e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 164.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13457220021722363,
+      "actual_min_distal_skirt_under_true_soil_m": 0.009983587605027823,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1501537300646305,
+      "actual_new_min_changed_face_area_m2": 5.73165456580802e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 164.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13479333328898577,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010007197233190164,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1501437104307115,
+      "actual_new_min_changed_face_area_m2": 5.8014937426842165e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 165.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13501442339818767,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010030847829629872,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1501336907967925,
+      "actual_new_min_changed_face_area_m2": 5.871749827171046e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 165.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13523547055835267,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0100545394639285,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1501236711628735,
+      "actual_new_min_changed_face_area_m2": 5.942423014270326e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 166.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13545647478301948,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010078272205417536,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1501136515289545,
+      "actual_new_min_changed_face_area_m2": 6.0135134994647675e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 166.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13567743608574243,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010102046123178051,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1501036318950355,
+      "actual_new_min_changed_face_area_m2": 6.085021478727559e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 167.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13589835448009144,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010125861286040875,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1500936122611165,
+      "actual_new_min_changed_face_area_m2": 6.156947148511461e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 167.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1361192299796517,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010149717762586767,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1500835926271975,
+      "actual_new_min_changed_face_area_m2": 6.229290705747973e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 168.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1363400625980242,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010173615621146005,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1500735729932785,
+      "actual_new_min_changed_face_area_m2": 6.302052347857261e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 168.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13656085234882515,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01019755492979887,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1500635533593595,
+      "actual_new_min_changed_face_area_m2": 6.375232272733464e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 169.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13678159924568647,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01022153575637521,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1500535337254405,
+      "actual_new_min_changed_face_area_m2": 6.448830678758132e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 169.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1370023033022556,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01024555816845464,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1500435140915215,
+      "actual_new_min_changed_face_area_m2": 6.522847764789113e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 170.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1372229645321953,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010269621268605453,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1500334944576025,
+      "actual_new_min_changed_face_area_m2": 6.597283730163367e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 170.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13734322628184314,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010285724626698918,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15002358657032033,
+      "actual_new_min_changed_face_area_m2": 6.684114931687524e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 171.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13746346646099852,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01030185064887479,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.15001368691047556,
+      "actual_new_min_changed_face_area_m2": 6.771471150881657e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 171.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13758367087521853,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010317997605206377,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1500037800508851,
+      "actual_new_min_changed_face_area_m2": 6.859351058169227e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 172.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13770385186534645,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01033416761524421,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14999387936334863,
+      "actual_new_min_changed_face_area_m2": 6.947756084830687e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 172.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13782399615374546,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01035035838367383,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14998397044837475,
+      "actual_new_min_changed_face_area_m2": 7.036684987234455e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 173.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13794411514612878,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010377508638941322,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1499740656441677,
+      "actual_new_min_changed_face_area_m2": 7.126139156805354e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 173.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1380642050664855,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010405778966706265,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1499641608458644,
+      "actual_new_min_changed_face_area_m2": 7.216118264775181e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 174.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13818426591756808,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010434056695475081,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14995425604165735,
+      "actual_new_min_changed_face_area_m2": 7.306622573036592e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 174.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13830429772440853,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010462341746759578,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14994435124335403,
+      "actual_new_min_changed_face_area_m2": 7.397652130058191e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 175.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13842430048976664,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010490634028497798,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.149934446439147,
+      "actual_new_min_changed_face_area_m2": 7.489207200080698e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 175.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13853237346184652,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010502665876621993,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14991195714605762,
+      "actual_new_min_changed_face_area_m2": 7.665601642291188e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 176.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13864039283256288,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01051476549654683,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14988946785296825,
+      "actual_new_min_changed_face_area_m2": 7.8439878301577e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 176.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1387483583545635,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010526933215448444,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14986697830488294,
+      "actual_new_min_changed_face_area_m2": 8.02436619571157e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 177.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1388562707302969,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010539169327193036,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1498444892667895,
+      "actual_new_min_changed_face_area_m2": 8.206737349316344e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 177.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1389641285238107,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010551473760075238,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1498219992087123,
+      "actual_new_min_changed_face_area_m2": 8.391101499826474e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 178.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13907193362753237,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010563847010943287,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14979951017061888,
+      "actual_new_min_changed_face_area_m2": 8.57745948714153e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 178.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1391796841274399,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01057628892670044,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14977702011254168,
+      "actual_new_min_changed_face_area_m2": 8.765811426053655e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 179.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1392873751804663,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010588798883620229,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14975452387289834,
+      "actual_new_min_changed_face_area_m2": 8.956157376830509e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 179.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.139395018340817,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01060137896943688,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14973203381482114,
+      "actual_new_min_changed_face_area_m2": 9.148499017972804e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 180.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1395026078193308,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010614028397855583,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14970954375674395,
+      "actual_new_min_changed_face_area_m2": 9.342836236413763e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 180.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1396101455202651,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010626747665643163,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14968705573863428,
+      "actual_new_min_changed_face_area_m2": 9.539169902061961e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 181.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.13971762760731427,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010643046479522243,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14966456568055708,
+      "actual_new_min_changed_face_area_m2": 9.737499729045503e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 181.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1398250559829268,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010670185322711124,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1496420756224799,
+      "actual_new_min_changed_face_area_m2": 9.937826584906312e-09,
+      "actual_pass": true
+    },
+    {
+      "frame": 182.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1399324306372443,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010697386589304338,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1496195855644027,
+      "actual_new_min_changed_face_area_m2": 1.014015095512232e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 182.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14003974765843316,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010724649800905471,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14959709136472688,
+      "actual_new_min_changed_face_area_m2": 1.0344473081328664e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 183.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14014701483690734,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010751976358178346,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14957460130664968,
+      "actual_new_min_changed_face_area_m2": 1.0550793937368587e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 183.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1402542282645354,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010779365782615149,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14955211124857248,
+      "actual_new_min_changed_face_area_m2": 1.0759113769020366e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 184.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14036138793147504,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010806818222035604,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1495296211904953,
+      "actual_new_min_changed_face_area_m2": 1.0969433064970032e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 184.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14046849382788815,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010834333824209301,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1495071311324181,
+      "actual_new_min_changed_face_area_m2": 1.1181752314700149e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 185.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14057554594394048,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01086191273685593,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1494846410743409,
+      "actual_new_min_changed_face_area_m2": 1.1396072008488153e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 185.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14068254813439385,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010889555791142438,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14946215509619876,
+      "actual_new_min_changed_face_area_m2": 1.1612393490857669e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 186.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14078949266387186,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010917261767750215,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14943966503812156,
+      "actual_new_min_changed_face_area_m2": 1.1830715554742593e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 186.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14089638338351088,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010945031497689252,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14941717498004436,
+      "actual_new_min_changed_face_area_m2": 1.2051039538269995e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 187.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14100322028349288,
+      "actual_min_distal_skirt_under_true_soil_m": 0.010972865128478962,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14939468492196717,
+      "actual_new_min_changed_face_area_m2": 1.2273365934879509e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 187.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14111000335400406,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011000762807588521,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14937219486388997,
+      "actual_new_min_changed_face_area_m2": 1.2497695238792532e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 188.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14121673258523446,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011028724682437093,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14934970480581278,
+      "actual_new_min_changed_face_area_m2": 1.272402794503069e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 188.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1413234079673783,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01105675090039377,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14932721474773558,
+      "actual_new_min_changed_face_area_m2": 1.2952364549379984e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 189.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14143002949063382,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011084841608777578,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14930472468965839,
+      "actual_new_min_changed_face_area_m2": 1.318270554842925e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 189.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1415365970851662,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011112997012608256,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14928223456991763,
+      "actual_new_min_changed_face_area_m2": 1.3415052076679656e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 190.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1416431108611952,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011141217143672683,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14925974451184043,
+      "actual_new_min_changed_face_area_m2": 1.3649403363429615e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 190.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14174957074895475,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011169502206821091,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14923725445376324,
+      "actual_new_min_changed_face_area_m2": 1.3885760539292652e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 191.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14185597673865938,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011197852349172168,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14921476439568604,
+      "actual_new_min_changed_face_area_m2": 1.4124124103973246e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 191.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14196232882052745,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011226243898795198,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14919227433760884,
+      "actual_new_min_changed_face_area_m2": 1.436449455795354e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 192.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14206862698478157,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011319919879042807,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14916978427953165,
+      "actual_new_min_changed_face_area_m2": 1.4606872402471032e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 192.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14217487122164826,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011413561685035762,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14914729422145445,
+      "actual_new_min_changed_face_area_m2": 1.4851258139576377e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 193.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14228106152135817,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011507169170710362,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14912480416337726,
+      "actual_new_min_changed_face_area_m2": 1.509520873585903e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 193.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14238719787414594,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011600742190050261,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14910231410530006,
+      "actual_new_min_changed_face_area_m2": 1.5339857945126587e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 194.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14249328027025024,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01169428059708669,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14907982404722286,
+      "actual_new_min_changed_face_area_m2": 1.558646359087029e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 194.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1425993086999139,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011787784245898063,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14905733398914567,
+      "actual_new_min_changed_face_area_m2": 1.5835026161780465e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 195.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14270528315338377,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011881252990610318,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14903484393106847,
+      "actual_new_min_changed_face_area_m2": 1.6085546147273152e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 195.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14281120356014473,
+      "actual_min_distal_skirt_under_true_soil_m": 0.011974686921792026,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1490123538113277,
+      "actual_new_min_changed_face_area_m2": 1.6338024729158993e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 196.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1429170700319227,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012068085420806295,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14898986375325052,
+      "actual_new_min_changed_face_area_m2": 1.659246102038231e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 196.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14302288249827153,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01216144857838365,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14896737369517332,
+      "actual_new_min_changed_face_area_m2": 1.684885619890652e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 197.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14312864094945427,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012254776248839666,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14894488363709613,
+      "actual_new_min_changed_face_area_m2": 1.710721075710392e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 197.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14323434537573795,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012348068286537332,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14892239357901893,
+      "actual_new_min_changed_face_area_m2": 1.7367525188070416e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 198.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14333999576739367,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012441323282961542,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14889990352094173,
+      "actual_new_min_changed_face_area_m2": 1.762979998564851e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 198.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14340520046512395,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012483387191695238,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14887282202630225,
+      "actual_new_min_changed_face_area_m2": 1.8069719823142474e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 199.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.143470347078659,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012525462558740649,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14884573237179266,
+      "actual_new_min_changed_face_area_m2": 1.8514471499401114e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 199.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.143535451433181,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012567552771012236,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14881865087715318,
+      "actual_new_min_changed_face_area_m2": 1.895274005814639e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 200.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1436004976680711,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012609655063143928,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1487915612226436,
+      "actual_new_min_changed_face_area_m2": 1.9388671389494436e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 200.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14366550162972933,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012651772190194994,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1487644797280041,
+      "actual_new_min_changed_face_area_m2": 1.9829143972537016e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 201.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14373045537899826,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01269390276691186,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14873739823336463,
+      "actual_new_min_changed_face_area_m2": 2.0274156514149045e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 201.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14379535791882644,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01273604660426032,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1487103157276204,
+      "actual_new_min_changed_face_area_m2": 2.072370948003864e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 202.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14386020423751358,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012778202868677058,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14868322708421555,
+      "actual_new_min_changed_face_area_m2": 2.1177802769810435e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 202.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1439250062839736,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012820373579632395,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14865614457847132,
+      "actual_new_min_changed_face_area_m2": 2.1636440148789123e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 203.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14398975207653994,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012862556707372881,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14862905593506648,
+      "actual_new_min_changed_face_area_m2": 2.209961966163482e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 203.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14405445358009508,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012904754271354653,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14860197342932224,
+      "actual_new_min_changed_face_area_m2": 2.2567345153164697e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 204.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14411910677149403,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012946965621898591,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14857489294578752,
+      "actual_new_min_changed_face_area_m2": 2.3039617027597108e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 204.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14418370571077146,
+      "actual_min_distal_skirt_under_true_soil_m": 0.012989189650559613,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14854780841783377,
+      "actual_new_min_changed_face_area_m2": 2.3516433495025208e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 205.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14424825030657515,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013031426443213237,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14852071977442893,
+      "actual_new_min_changed_face_area_m2": 2.399779671826847e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 205.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14431274456928506,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013073676639240804,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1484936311310241,
+      "actual_new_min_changed_face_area_m2": 2.4483708240513453e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 206.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14437719648222344,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013115941613536665,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14846655064748937,
+      "actual_new_min_changed_face_area_m2": 2.497417153594727e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 206.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14444159408311594,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013158219245393484,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14843946611953562,
+      "actual_new_min_changed_face_area_m2": 2.54691832004105e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 207.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14450594528669647,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01320051100071148,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1484123856360009,
+      "actual_new_min_changed_face_area_m2": 2.596874802598787e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 207.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14457023810681732,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013242814758808352,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14838529699259606,
+      "actual_new_min_changed_face_area_m2": 2.647286251165872e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 208.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1446344805321218,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013285131894575428,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14835820834919122,
+      "actual_new_min_changed_face_area_m2": 2.698153017760413e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 208.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14469867659711658,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013327463047376049,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14833112382123748,
+      "actual_new_min_changed_face_area_m2": 2.7494752658224604e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 209.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14476282622596676,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013369808303067774,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14830404333770275,
+      "actual_new_min_changed_face_area_m2": 2.8012532328505334e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 209.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14482692145303366,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013412166185502884,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.148276958809749,
+      "actual_new_min_changed_face_area_m2": 2.8534866187530286e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 210.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14489096616970096,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0134545375160517,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1482498742107632,
+      "actual_new_min_changed_face_area_m2": 2.9061758613371912e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 210.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.1449549605069033,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013496922107573604,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14822278968280944,
+      "actual_new_min_changed_face_area_m2": 2.9593207859011643e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 211.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14501890438074017,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013539320045934444,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1481957051548557,
+      "actual_new_min_changed_face_area_m2": 3.0129216307237525e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 211.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14508279770710217,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013581731416997601,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14816862055586988,
+      "actual_new_min_changed_face_area_m2": 3.066978639187888e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 212.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14514664061725954,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01362415603362867,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14814153602791613,
+      "actual_new_min_changed_face_area_m2": 3.121491630557431e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 212.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14521043295525005,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013666594072690375,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14811445142893032,
+      "actual_new_min_changed_face_area_m2": 3.176460991964834e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 213.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14527417485256763,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013709045347052548,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14808736690097657,
+      "actual_new_min_changed_face_area_m2": 3.231886538585007e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 213.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14533786622506925,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01375150994257997,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14806028237302282,
+      "actual_new_min_changed_face_area_m2": 3.287768516300924e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 214.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14540150698840285,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01379398794513474,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.148033197774037,
+      "actual_new_min_changed_face_area_m2": 3.3441071760451987e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 214.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14546509727439833,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013836479167593077,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14800611324608326,
+      "actual_new_min_changed_face_area_m2": 3.4009023267730804e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 215.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.145528636998767,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013878983695818903,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1479790287181295,
+      "actual_new_min_changed_face_area_m2": 3.4581542188061085e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 215.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14559212607701102,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013921501615673636,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1479519441191437,
+      "actual_new_min_changed_face_area_m2": 3.515863107481448e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 216.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14565556464129628,
+      "actual_min_distal_skirt_under_true_soil_m": 0.013964032740039958,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14792485959118995,
+      "actual_new_min_changed_face_area_m2": 3.574028795457153e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 216.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14571895260718848,
+      "actual_min_distal_skirt_under_true_soil_m": 0.014006577154780986,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1478977750632362,
+      "actual_new_min_changed_face_area_m2": 3.632651537411699e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 217.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14578228989004383,
+      "actual_min_distal_skirt_under_true_soil_m": 0.014049134945757375,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.1478706904642504,
+      "actual_new_min_changed_face_area_m2": 3.691731593025152e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 217.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14584557662236458,
+      "actual_min_distal_skirt_under_true_soil_m": 0.014091705925858181,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14784360593629664,
+      "actual_new_min_changed_face_area_m2": 3.751268758580896e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 218.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14590881264706498,
+      "actual_min_distal_skirt_under_true_soil_m": 0.014142146639333244,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14781652133731082,
+      "actual_new_min_changed_face_area_m2": 3.811263450374613e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 218.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14597199809687172,
+      "actual_min_distal_skirt_under_true_soil_m": 0.014201533100464963,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14778943680935708,
+      "actual_new_min_changed_face_area_m2": 3.871715460408557e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 219.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14603513288710723,
+      "actual_min_distal_skirt_under_true_soil_m": 0.0142609254435374,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14776235228140333,
+      "actual_new_min_changed_face_area_m2": 3.9326250504929116e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 219.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14609821693288425,
+      "actual_min_distal_skirt_under_true_soil_m": 0.01432032377902577,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14773526768241751,
+      "actual_new_min_changed_face_area_m2": 3.993992487413976e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 220.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14616125036726615,
+      "actual_min_distal_skirt_under_true_soil_m": 0.014379726016844688,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14770818315446377,
+      "actual_new_min_changed_face_area_m2": 4.0558175567098165e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 220.5,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14621873909373626,
+      "actual_min_distal_skirt_under_true_soil_m": 0.014431381266396549,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14767578057944775,
+      "actual_new_min_changed_face_area_m2": 4.139719054850551e-08,
+      "actual_pass": true
+    },
+    {
+      "frame": 221.0,
+      "actual_min_live_collar_connector_above_true_soil_m": 0.14627616869482105,
+      "actual_min_distal_skirt_under_true_soil_m": 0.014483065637191022,
+      "actual_old_bridge_min_above_shared_affine_plane_m": 0.14764337800443172,
+      "actual_new_min_changed_face_area_m2": 4.2244307046532965e-08,
+      "actual_pass": true
+    }
+  ]
+}

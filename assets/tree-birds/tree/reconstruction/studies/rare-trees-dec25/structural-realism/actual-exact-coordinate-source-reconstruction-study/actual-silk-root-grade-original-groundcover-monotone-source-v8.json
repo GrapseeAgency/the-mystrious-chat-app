@@ -1,0 +1,229 @@
+{
+  "scope": "Exact whole-time geometric solid-inclusion proof (same rooted roof XY homeomorphism, all source Z displacements nonpositive, linear interval and barycentric convex preservation, exact surrounding surface/positive under clearance). No new physical penetration into legacy old grass/mineral under any original shape weight; old retained legacy surface contacts remain explicit, not a full disjoint claim. Five actual old native Bezier poses and strict both-fan source contact witnesses independently compared. Native/optic held.",
+  "actual_grade_source_sha256": "75cb48739d271c75b00e2ad54f4b379e79fd5bb2a0c33b252289049b6f6bc19c",
+  "actual_incremental_source_sha256": "5a48dab194e10b6ee24ba4efe4b966cd399181e9516d1098698587dc5a337f97",
+  "actual_old_original_grass_potential_receipt_sha256": "23dc379c1b96e958dcd378984b9e2768338bfbfe003b114231391daf58f08f22",
+  "actual_old_native_grass_bezier_source_sha256": "d8351838e852ee65ada88a16aff2bb50b35af93e6c23b986b18f0de711be2dd4",
+  "actual_original_v3_geometry_and_clock_arrays_exact_in_v4": true,
+  "actual_new_root_closed_solid_subset_of_original_all_source_times": true,
+  "actual_all_original_legacy_donor_vertices_no_new_penetration": true,
+  "actual_original_old_legacy_grass_surface_contacts_disjoint_claimed": false,
+  "actual_representative_native_source_pose_count": 5,
+  "actual_rows": [
+    {
+      "frame": 221.0,
+      "actual_old_grass_native_shape_weight": 0.6185450647139104,
+      "actual_old_new_strict_changed_root_surface_contact_pairs": [
+        0,
+        0
+      ],
+      "actual_old_new_contacting_grass_faces": [
+        [],
+        []
+      ],
+      "actual_old_new_contacting_mineral_faces": [
+        [],
+        []
+      ],
+      "actual_old_new_inside_agreed_source_vertex_count": [
+        0,
+        0
+      ],
+      "actual_new_interior_vertices": 0,
+      "actual_ambiguous_old_new_ray_points": [
+        0,
+        0
+      ],
+      "actual_narrow_pairs": [
+        2521,
+        2521
+      ]
+    },
+    {
+      "frame": 338.0,
+      "actual_old_grass_native_shape_weight": 0.22924191224895757,
+      "actual_old_new_strict_changed_root_surface_contact_pairs": [
+        40,
+        40
+      ],
+      "actual_old_new_contacting_grass_faces": [
+        [
+          385,
+          841,
+          842
+        ],
+        [
+          385,
+          841,
+          842
+        ]
+      ],
+      "actual_old_new_contacting_mineral_faces": [
+        [],
+        []
+      ],
+      "actual_old_new_inside_agreed_source_vertex_count": [
+        4,
+        3
+      ],
+      "actual_new_interior_vertices": 0,
+      "actual_ambiguous_old_new_ray_points": [
+        0,
+        1
+      ],
+      "actual_narrow_pairs": [
+        1236,
+        1236
+      ]
+    },
+    {
+      "frame": 451.0,
+      "actual_old_grass_native_shape_weight": 0.0,
+      "actual_old_new_strict_changed_root_surface_contact_pairs": [
+        171,
+        126
+      ],
+      "actual_old_new_contacting_grass_faces": [
+        [
+          385,
+          481,
+          843,
+          846,
+          1174,
+          1196,
+          1198
+        ],
+        [
+          385,
+          481,
+          843,
+          846,
+          1174,
+          1196,
+          1198
+        ]
+      ],
+      "actual_old_new_contacting_mineral_faces": [
+        [
+          1010,
+          1011,
+          1014
+        ],
+        []
+      ],
+      "actual_old_new_inside_agreed_source_vertex_count": [
+        28,
+        24
+      ],
+      "actual_new_interior_vertices": 0,
+      "actual_ambiguous_old_new_ray_points": [
+        2,
+        0
+      ],
+      "actual_narrow_pairs": [
+        2609,
+        2122
+      ]
+    },
+    {
+      "frame": 738.0,
+      "actual_old_grass_native_shape_weight": 0.0,
+      "actual_old_new_strict_changed_root_surface_contact_pairs": [
+        169,
+        124
+      ],
+      "actual_old_new_contacting_grass_faces": [
+        [
+          385,
+          481,
+          843,
+          846,
+          1174,
+          1196,
+          1198
+        ],
+        [
+          385,
+          481,
+          843,
+          846,
+          1174,
+          1196,
+          1198
+        ]
+      ],
+      "actual_old_new_contacting_mineral_faces": [
+        [
+          1010,
+          1011,
+          1014
+        ],
+        []
+      ],
+      "actual_old_new_inside_agreed_source_vertex_count": [
+        28,
+        24
+      ],
+      "actual_new_interior_vertices": 0,
+      "actual_ambiguous_old_new_ray_points": [
+        2,
+        0
+      ],
+      "actual_narrow_pairs": [
+        2601,
+        2114
+      ]
+    },
+    {
+      "frame": 840.0,
+      "actual_old_grass_native_shape_weight": 0.0,
+      "actual_old_new_strict_changed_root_surface_contact_pairs": [
+        169,
+        124
+      ],
+      "actual_old_new_contacting_grass_faces": [
+        [
+          385,
+          481,
+          843,
+          846,
+          1174,
+          1196,
+          1198
+        ],
+        [
+          385,
+          481,
+          843,
+          846,
+          1174,
+          1196,
+          1198
+        ]
+      ],
+      "actual_old_new_contacting_mineral_faces": [
+        [
+          1010,
+          1011,
+          1014
+        ],
+        []
+      ],
+      "actual_old_new_inside_agreed_source_vertex_count": [
+        28,
+        24
+      ],
+      "actual_new_interior_vertices": 0,
+      "actual_ambiguous_old_new_ray_points": [
+        2,
+        0
+      ],
+      "actual_narrow_pairs": [
+        2593,
+        2114
+      ]
+    }
+  ],
+  "actual_new_physical_penetration_count": 0,
+  "actual_native_and_optical_held": true
+}

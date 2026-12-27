@@ -1,0 +1,357 @@
+{
+  "scope": "Actual source Silk safe early apical microtip positive height owner composition. All1081 inherited original apex contact IDs affected by new previously strict safe source; all altered tip vertices share same strictly positive invertible affine field. Full actual early root plane/wood/50 visible leaf donor anatomy, all4607 original clocks, six original root toes and later source V7 grade identity during young dates. Not native/final art.",
+  "actual_source_young_and_safe_apex_composition_pass": true,
+  "actual_original_additive_basal_source_exact_all_43_halfdates": true,
+  "actual_previous_v1_target_representation_negative_preserved": true,
+  "actual_original_inherited_contact_identities_affected": 1081,
+  "actual_old_new_apex_vertices_min_above_shared_plane_m": 0.4197778757661581,
+  "actual_young_root_first_actual_bud_height_m": 0.05898992761007346,
+  "actual_all_early_source_halfdates": 441,
+  "actual_all_original_visible_early_leaf_actors": 50,
+  "actual_all_original_organ_clock_count": 4607,
+  "actual_early_donor_vertex_pose_count": 56340432,
+  "actual_min_common_affine_leaf_body_gap_m": 0.023310011491503392,
+  "actual_original_grade_source_unchanged_until_221": true,
+  "actual_source_receipts": [
+    {
+      "path": "actual-silk-young-vertical-growth-field-v1.json",
+      "sha256": "0292e27ec3a0583055c4a11907e1b8beba7ede6e9cbbfaa7342840f8c05588a2"
+    },
+    {
+      "path": "actual-silk-young-height-wood-affine-source-v1.json",
+      "sha256": "ea306030d8bfbe9541121e8e312dae9f2e636b3f5bc2dca93fd569aa9387d527"
+    },
+    {
+      "path": "actual-silk-young-height-root-ground-source-v1.json",
+      "sha256": "0d268fb08c44a7e6f6cec35d3c91640b300941ac443f6b7e5bbd39853c0694dd"
+    },
+    {
+      "path": "actual-silk-young-height-organ-affine-source-v1.json",
+      "sha256": "8827773317c4e948f6b5173623865705047cc3e2e705f3666e05a2e4c05f4cbf"
+    },
+    {
+      "path": "actual-silk-early-apical-bud-seat-safe-halfdate-contacts-v2.json",
+      "sha256": "dfd04ee6a4b76d952a30d59aab9e300ff21f4a863e2f4c6df8f4c02200fa380a"
+    },
+    {
+      "path": "actual-silk-early-apical-bud-local-delta-v2/actual-silk-early-apical-bud-local-delta-v2-receipt.json",
+      "sha256": "a7a6b8cd334cd40bbe49b2703f94f5a9661a1526d1b80388f9b62982941a6810"
+    },
+    {
+      "path": "actual-silk-integrated-root-crown-all-halfdate-transition-self-v1/0-199.json",
+      "sha256": "20f26948f715c3232691e446d38eae2e35d87f8636f5a04662e8f733807de2e7"
+    },
+    {
+      "path": "actual-silk-integrated-root-crown-early-old-transition-contact-diagnostic-v2.json",
+      "sha256": "8e04382b8767b1eb7e7b7369477552ec4837a72c4d905e728af9db43ecc75702"
+    },
+    {
+      "path": "actual-silk-root-grade-contact-refinement-source-v7/actual-silk-root-grade-contact-refinement-source-v7.json",
+      "sha256": "75cb48739d271c75b00e2ad54f4b379e79fd5bb2a0c33b252289049b6f6bc19c"
+    }
+  ],
+  "actual_native_and_optical_held": true,
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_young_root_bud_top_height_m": 0.05898992761007346,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 1.5,
+      "actual_young_root_bud_top_height_m": 0.06040503461670889,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 2.0,
+      "actual_young_root_bud_top_height_m": 0.06183683042421612,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 2.5,
+      "actual_young_root_bud_top_height_m": 0.06328532170265279,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 3.0,
+      "actual_young_root_bud_top_height_m": 0.06475050587010042,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 3.5,
+      "actual_young_root_bud_top_height_m": 0.06623237811546047,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 4.0,
+      "actual_young_root_bud_top_height_m": 0.06773094624780439,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 4.5,
+      "actual_young_root_bud_top_height_m": 0.06924620667691178,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 5.0,
+      "actual_young_root_bud_top_height_m": 0.07077816064477742,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 5.5,
+      "actual_young_root_bud_top_height_m": 0.072326804425417,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 6.0,
+      "actual_young_root_bud_top_height_m": 0.07389213916391525,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 6.5,
+      "actual_young_root_bud_top_height_m": 0.07547416746576127,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 7.0,
+      "actual_young_root_bud_top_height_m": 0.07707288669582443,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 7.5,
+      "actual_young_root_bud_top_height_m": 0.0786882995188769,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 8.0,
+      "actual_young_root_bud_top_height_m": 0.08032040726643173,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 8.5,
+      "actual_young_root_bud_top_height_m": 0.08196920465426127,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 9.0,
+      "actual_young_root_bud_top_height_m": 0.08363469562501344,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 9.5,
+      "actual_young_root_bud_top_height_m": 0.08531687756279929,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 10.0,
+      "actual_young_root_bud_top_height_m": 0.08701575176859874,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 10.5,
+      "actual_young_root_bud_top_height_m": 0.08873131824241177,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 11.0,
+      "actual_young_root_bud_top_height_m": 0.09046357835486395,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 11.5,
+      "actual_young_root_bud_top_height_m": 0.0922125293786333,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 12.0,
+      "actual_young_root_bud_top_height_m": 0.09397817267041625,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 12.5,
+      "actual_young_root_bud_top_height_m": 0.0957605096426257,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 13.0,
+      "actual_young_root_bud_top_height_m": 0.09755953748436495,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 13.5,
+      "actual_young_root_bud_top_height_m": 0.09937525759411782,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 14.0,
+      "actual_young_root_bud_top_height_m": 0.10120766997188428,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 14.5,
+      "actual_young_root_bud_top_height_m": 0.10305677608579371,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 15.0,
+      "actual_young_root_bud_top_height_m": 0.10492257301351648,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 0.0,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 15.5,
+      "actual_young_root_bud_top_height_m": 0.1077605949234252,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 2.1743464362344866e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 16.0,
+      "actual_young_root_bud_top_height_m": 0.11062941559084559,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 1.2024996109971653e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 16.5,
+      "actual_young_root_bud_top_height_m": 0.11352902198309475,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 3.5667153674978636e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 17.0,
+      "actual_young_root_bud_top_height_m": 0.11645942836846523,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 2.4049992219943306e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 17.5,
+      "actual_young_root_bud_top_height_m": 0.11939865292995604,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 3.274562487831645e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 18.0,
+      "actual_young_root_bud_top_height_m": 0.12236790346951588,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 2.1727764476509037e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 18.5,
+      "actual_young_root_bud_top_height_m": 0.12536716651454455,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 4.2761833185522846e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 19.0,
+      "actual_young_root_bud_top_height_m": 0.12839645795633564,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 2.9760265363165672e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 19.5,
+      "actual_young_root_bud_top_height_m": 0.13146949331084912,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 4.1478411816342486e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 20.0,
+      "actual_young_root_bud_top_height_m": 0.13457299948275545,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 5.555829041270499e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 20.5,
+      "actual_young_root_bud_top_height_m": 0.13770698385474056,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 3.758638200679343e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 21.0,
+      "actual_young_root_bud_top_height_m": 0.14087143927916795,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 2.872413595866874e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 21.5,
+      "actual_young_root_bud_top_height_m": 0.14409777132638982,
+      "actual_source_apex_active_changed_vertices": 121,
+      "actual_full_target_float32_representation_residual_m": 2.8333573709460325e-08,
+      "actual_additive_original_basal_source_exact": true
+    },
+    {
+      "frame": 22.0,
+      "actual_young_root_bud_top_height_m": 0.14735563744130356,
+      "actual_source_apex_active_changed_vertices": 0,
+      "actual_full_target_float32_representation_residual_m": 2.7943018565679267e-08,
+      "actual_additive_original_basal_source_exact": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Actual grade V7 and genuine litter V5 source composition; new root closed solid subset original, exact original cut/scar host triangles and old true detached geometry/clock. Full actual changed root triangle vs detached twig both source fans across 685 halfdates; no new contact allowed. Native/optics held.",
+  "actual_grade_source_sha256": "75cb48739d271c75b00e2ad54f4b379e79fd5bb2a0c33b252289049b6f6bc19c",
+  "actual_litter_full_source_seal_sha256": "d881b48faf9da30defccfb937e0fe32e434c29032005504fe66e16061fac5fc7",
+  "actual_original_source_scar_sha256": "20597fe3a729bd78f50a9f67e3d87741e60b0870d30a2cb8244e5f9b1cf9ab9f",
+  "actual_cut_host_original_geometry_exact": [
+    {
+      "axis": 451,
+      "actual_original_cut_host_source_vertices": 3,
+      "actual_all_cut_host_triangles_exact": true
+    },
+    {
+      "axis": 453,
+      "actual_original_cut_host_source_vertices": 4,
+      "actual_all_cut_host_triangles_exact": true
+    }
+  ],
+  "actual_source_halfdates": 685,
+  "actual_new_changed_roof_twig_triangle_pairs": 0,
+  "actual_held_count": 0,
+  "actual_held_rows": [],
+  "actual_grade_litter_source_composition_pass": true
+}
