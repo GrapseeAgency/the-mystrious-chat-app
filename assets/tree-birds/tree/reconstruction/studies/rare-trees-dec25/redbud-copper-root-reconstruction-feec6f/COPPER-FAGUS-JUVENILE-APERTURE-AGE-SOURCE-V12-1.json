@@ -1,0 +1,1021 @@
+{
+  "actualAllOriginalRootAndBasalStemCoordinatesExact": true,
+  "actualAllOriginalRouteIDsExact": true,
+  "actualBirthInputModes": [
+    {
+      "actualExactSelectedBirthGeometrySHA256": "ce8b44fd9b3a8c0ff9ba2646007671f85fb1d78c3cabccc0b2eb6417fe7eb3fc",
+      "actualOriginalBirthGeometrySHA256": "a480a77a65368b3530f9012ee9d411f7db07f9e08c7c007923b8bd3cca9611d5",
+      "actualOriginalBirthInputMode": "actual_evaluated_source_key",
+      "actualStoredShapeKeySHA256": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+      "branch": "arm/00",
+      "frame": 96
+    },
+    {
+      "actualExactSelectedBirthGeometrySHA256": "c80b3513939d4b3c3e27ea2ad6da61653988cc1a08d14f77b0660a9e797cb4b7",
+      "actualOriginalBirthGeometrySHA256": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+      "actualOriginalBirthInputMode": "actual_stored_shape_key",
+      "actualStoredShapeKeySHA256": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+      "branch": "arm/01",
+      "frame": 111
+    },
+    {
+      "actualExactSelectedBirthGeometrySHA256": "2421878abdefc8b711abfffe7289e47b296126ae3abb7b206ff5a26e42c9bc4a",
+      "actualOriginalBirthGeometrySHA256": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+      "actualOriginalBirthInputMode": "actual_stored_shape_key",
+      "actualStoredShapeKeySHA256": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+      "branch": "arm/02",
+      "frame": 117
+    },
+    {
+      "actualExactSelectedBirthGeometrySHA256": "3eb97246768aff446074b11d7df666f72be894fdb840d5af400bd4186b6647fc",
+      "actualOriginalBirthGeometrySHA256": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c",
+      "actualOriginalBirthInputMode": "actual_stored_shape_key",
+      "actualStoredShapeKeySHA256": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c",
+      "branch": "arm/03",
+      "frame": 129
+    },
+    {
+      "actualExactSelectedBirthGeometrySHA256": "e90c97eb583ecb55c5c8a7a32f65e072d2b0b04195c4fe51dbd29dcfcbfa1117",
+      "actualOriginalBirthGeometrySHA256": "04775755219b16c4459a62618583480e9385d7320af1cc67ca5e77f5db7fe7ad",
+      "actualOriginalBirthInputMode": "actual_evaluated_source_key",
+      "actualStoredShapeKeySHA256": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d",
+      "branch": "arm/04",
+      "frame": 138
+    }
+  ],
+  "actualFullWorldContactAndActorTransferPending": true,
+  "actualNewAgeSourceKeys": [
+    {
+      "actualBranchMeasurements": [],
+      "actualChangedVertices": 0,
+      "actualNewWindControlSHA256": "c16dd3dcafe6b35815161d539932a68cd38ca0d4a479345d6047b446bea77a1d",
+      "actualOriginalWindControlSHA256": "c16dd3dcafe6b35815161d539932a68cd38ca0d4a479345d6047b446bea77a1d",
+      "frame": 1,
+      "new": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+      "old": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0"
+    },
+    {
+      "actualBranchMeasurements": [],
+      "actualChangedVertices": 0,
+      "actualNewWindControlSHA256": "9493c8d8f1918273804b4fe30cf0ff492e4271686d1db3094538d8ab31756242",
+      "actualOriginalWindControlSHA256": "9493c8d8f1918273804b4fe30cf0ff492e4271686d1db3094538d8ab31756242",
+      "frame": 9,
+      "new": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+      "old": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56"
+    },
+    {
+      "actualBranchMeasurements": [],
+      "actualChangedVertices": 0,
+      "actualNewWindControlSHA256": "04f9437299638812cc06b73e3f0642ef29b1ba4acbb6dbcc2e5934511c6c0683",
+      "actualOriginalWindControlSHA256": "04f9437299638812cc06b73e3f0642ef29b1ba4acbb6dbcc2e5934511c6c0683",
+      "frame": 18,
+      "new": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+      "old": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f"
+    },
+    {
+      "actualBranchMeasurements": [],
+      "actualChangedVertices": 0,
+      "actualNewWindControlSHA256": "8a81c272d76193c824ad5ca2e08d7befef394e18064288e1500d251eb9170721",
+      "actualOriginalWindControlSHA256": "8a81c272d76193c824ad5ca2e08d7befef394e18064288e1500d251eb9170721",
+      "frame": 28,
+      "new": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+      "old": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73"
+    },
+    {
+      "actualBranchMeasurements": [],
+      "actualChangedVertices": 0,
+      "actualNewWindControlSHA256": "59747b346083faa0cf2279462e66eda26cd6d218ec2e56a0e5652644f4b578b9",
+      "actualOriginalWindControlSHA256": "59747b346083faa0cf2279462e66eda26cd6d218ec2e56a0e5652644f4b578b9",
+      "frame": 38,
+      "new": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+      "old": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8"
+    },
+    {
+      "actualBranchMeasurements": [],
+      "actualChangedVertices": 0,
+      "actualNewWindControlSHA256": "fa72dd864f901e7d9c2f976a81345e647f13750fd2fd87ad4d427d7a7c0cb74c",
+      "actualOriginalWindControlSHA256": "fa72dd864f901e7d9c2f976a81345e647f13750fd2fd87ad4d427d7a7c0cb74c",
+      "frame": 48,
+      "new": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+      "old": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5"
+    },
+    {
+      "actualBranchMeasurements": [],
+      "actualChangedVertices": 0,
+      "actualNewWindControlSHA256": "3672f7cfe394a0535d4d386d9d33d1ecf40b406c116a2152e5c5f8b229e37088",
+      "actualOriginalWindControlSHA256": "3672f7cfe394a0535d4d386d9d33d1ecf40b406c116a2152e5c5f8b229e37088",
+      "frame": 58,
+      "new": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+      "old": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc"
+    },
+    {
+      "actualBranchMeasurements": [],
+      "actualChangedVertices": 0,
+      "actualNewWindControlSHA256": "c8fb4557ee63ec4e51e1b8ac439cd2dd984dcbea571afc8866f5f6c2161eee18",
+      "actualOriginalWindControlSHA256": "c8fb4557ee63ec4e51e1b8ac439cd2dd984dcbea571afc8866f5f6c2161eee18",
+      "frame": 70,
+      "new": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+      "old": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 96,
+          "actualChangedVertices": 17204,
+          "actualClosedHostPrebirth": true,
+          "actualCoherentSubtreeShiftWorldM": [
+            0.0018269148610687014,
+            0.001191876355040332,
+            0.04243154505332214
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.3682596654842807,
+          "actualNominalHostApertureScale": [
+            0.011209490247514201,
+            0.471516097566652
+          ],
+          "actualOldShoulderToShaftRatio": 63.90403765553543,
+          "branch": "arm/00"
+        }
+      ],
+      "actualChangedVertices": 17204,
+      "actualNewWindControlSHA256": "0726de43172dcb2a987a3c2b83dde057203926cabc2492c4adbe9a120c5f2c94",
+      "actualOriginalWindControlSHA256": "0726de43172dcb2a987a3c2b83dde057203926cabc2492c4adbe9a120c5f2c94",
+      "frame": 82,
+      "new": "1e9a41c08e92a44e76b229c113f823850f3cb741049b962fb7bbdb16a8d1e760",
+      "old": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 96,
+          "actualChangedVertices": 17204,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            0.0019738363856981883,
+            0.00041983563626184217,
+            -0.0030017793539194315
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.2608604246766235,
+          "actualNominalHostApertureScale": [
+            0.016136598950259335,
+            0.3998503874327545
+          ],
+          "actualOldShoulderToShaftRatio": 44.081564142402115,
+          "branch": "arm/00"
+        }
+      ],
+      "actualChangedVertices": 17204,
+      "actualNewWindControlSHA256": "a18a2631ab838c9765ff11cd198c25be1c7a941d332d40a676deded6a4582c9f",
+      "actualOriginalWindControlSHA256": "a18a2631ab838c9765ff11cd198c25be1c7a941d332d40a676deded6a4582c9f",
+      "frame": 96,
+      "new": "0166fe2a127cbb88f4502b51b484ca0183927d290a8cd63a76bdf01699534396",
+      "old": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 96,
+          "actualChangedVertices": 17204,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.012991727359397812,
+            0.012736256423010281,
+            0.00023106054655208652
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.0712604819692582,
+          "actualNominalHostApertureScale": [
+            0.10390261472719767,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 7.179249269327086,
+          "branch": "arm/00"
+        },
+        {
+          "actualBirth": 111,
+          "actualChangedVertices": 16930,
+          "actualClosedHostPrebirth": true,
+          "actualCoherentSubtreeShiftWorldM": [
+            0.0034380489294642824,
+            -0.002175979640045393,
+            -0.00226984541487818
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.3553243082862778,
+          "actualNominalHostApertureScale": [
+            0.012699519692219727,
+            0.274832769578616
+          ],
+          "actualOldShoulderToShaftRatio": 60.032457174988984,
+          "branch": "arm/01"
+        }
+      ],
+      "actualChangedVertices": 34134,
+      "actualNewWindControlSHA256": "49d1555745380bb95ac36da5a5bed3441287e27eb0944aadc2a11d40beaea669",
+      "actualOriginalWindControlSHA256": "49d1555745380bb95ac36da5a5bed3441287e27eb0944aadc2a11d40beaea669",
+      "frame": 106,
+      "new": "a6aae0c6cf1ccf4b4309da14692d79f4e533557fdec7b66ac2821046046906a2",
+      "old": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 96,
+          "actualChangedVertices": 17204,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.02303750612460701,
+            0.021114584519115104,
+            0.0015711534603926047
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.0340124079289097,
+          "actualNominalHostApertureScale": [
+            0.1652417827176432,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 4.603810888755176,
+          "branch": "arm/00"
+        },
+        {
+          "actualBirth": 111,
+          "actualChangedVertices": 16930,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            0.005040881089768551,
+            -0.0036908738814817876,
+            -0.00014234428122117393
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.3453145244090665,
+          "actualNominalHostApertureScale": [
+            0.021991813926406617,
+            0.38971930572385005
+          ],
+          "actualOldShoulderToShaftRatio": 36.1867025587047,
+          "branch": "arm/01"
+        },
+        {
+          "actualBirth": 117,
+          "actualChangedVertices": 17050,
+          "actualClosedHostPrebirth": true,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.0003843689647470977,
+            -0.00446782297683887,
+            0.0015626703545033038
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.545162388566712,
+          "actualNominalHostApertureScale": [
+            0.017514142266213468,
+            0.22904614131770376
+          ],
+          "actualOldShoulderToShaftRatio": 58.94661635549844,
+          "branch": "arm/02"
+        }
+      ],
+      "actualChangedVertices": 51184,
+      "actualNewWindControlSHA256": "7ccaad10e6e4281ae787c6f2882ac09b4f30c8b7c7b3d8582748f7194bb2ec76",
+      "actualOriginalWindControlSHA256": "7ccaad10e6e4281ae787c6f2882ac09b4f30c8b7c7b3d8582748f7194bb2ec76",
+      "frame": 111,
+      "new": "82168d6ebcedbaae372a51fd9fc09c1b28e4fe9ab1ed06e65ac0a021f00b9419",
+      "old": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 96,
+          "actualChangedVertices": 17204,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.027796162991845424,
+            0.02465237786517209,
+            0.002933441852684127
+          ],
+          "actualCorrectionWeight": 0.8020242385641825,
+          "actualNewShoulderToShaftRatio": 1.4420570327921025,
+          "actualNominalHostApertureScale": [
+            0.2385362024032686,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 3.27200132622143,
+          "branch": "arm/00"
+        },
+        {
+          "actualBirth": 111,
+          "actualChangedVertices": 16930,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            0.020031527433749752,
+            -0.015963192174607746,
+            0.010200665107048756
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.1814213791889678,
+          "actualNominalHostApertureScale": [
+            0.07943958986112783,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 9.585061399336455,
+          "branch": "arm/01"
+        },
+        {
+          "actualBirth": 117,
+          "actualChangedVertices": 17050,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.0005680115310430223,
+            -0.004793396602587527,
+            0.004896312051450913
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.758699688143555,
+          "actualNominalHostApertureScale": [
+            0.03807361769078992,
+            0.3136682029637913
+          ],
+          "actualOldShoulderToShaftRatio": 34.59763404297411,
+          "branch": "arm/02"
+        },
+        {
+          "actualBirth": 129,
+          "actualChangedVertices": 17044,
+          "actualClosedHostPrebirth": true,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.006807170876005936,
+            0.0020788177604151303,
+            0.050376236143441666
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 2.7535122722958505,
+          "actualNominalHostApertureScale": [
+            0.02693189390618363,
+            0.7356355763713645
+          ],
+          "actualOldShoulderToShaftRatio": 61.24080880337178,
+          "branch": "arm/03"
+        }
+      ],
+      "actualChangedVertices": 68228,
+      "actualNewWindControlSHA256": "332603dd148839854d373845c5355503d23480ad09ecbd86230c3d3a43baf9ca",
+      "actualOriginalWindControlSHA256": "203b431852e8584ecb5816a39dc570f8f5763d410238af3cc2382b138cdb2db0",
+      "frame": 117,
+      "new": "1ddffd35bc6e5f4ae162eda1bbf2efa27d4b986f7348b85b860c29912153f0a2",
+      "old": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 96,
+          "actualChangedVertices": 17204,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.019792382739900385,
+            0.01713971516534326,
+            0.0031270093952197315
+          ],
+          "actualCorrectionWeight": 0.4404670877418567,
+          "actualNewShoulderToShaftRatio": 1.906534225420599,
+          "actualNominalHostApertureScale": [
+            0.30878939182681825,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 2.6235801409857884,
+          "branch": "arm/00"
+        },
+        {
+          "actualBirth": 111,
+          "actualChangedVertices": 16930,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            0.04226788649003057,
+            -0.03549038260277578,
+            0.03215907128801988
+          ],
+          "actualCorrectionWeight": 0.6851148418899471,
+          "actualNewShoulderToShaftRatio": 1.6602439025299789,
+          "actualNominalHostApertureScale": [
+            0.2651765612720982,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 3.046509844268547,
+          "branch": "arm/01"
+        },
+        {
+          "actualBirth": 117,
+          "actualChangedVertices": 17042,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.007132650677576159,
+            -0.0453371621966038,
+            0.04924161167761998
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.2591902889487718,
+          "actualNominalHostApertureScale": [
+            0.21763430223046554,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 4.408313111072227,
+          "branch": "arm/02"
+        },
+        {
+          "actualBirth": 129,
+          "actualChangedVertices": 17044,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.006220646650731465,
+            -0.0006063244389544198,
+            -0.009064291175374883
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 2.7369402688139504,
+          "actualNominalHostApertureScale": [
+            0.04683020178315133,
+            0.7564792380708235
+          ],
+          "actualOldShoulderToShaftRatio": 39.71634101911,
+          "branch": "arm/03"
+        }
+      ],
+      "actualChangedVertices": 68220,
+      "actualNewWindControlSHA256": "95613083bf2f682fad405ff40d96d71953c0263d5a83b15ef05bc9912d255203",
+      "actualOriginalWindControlSHA256": "bbe855f5e37d2e5e1d07f9fbabe12eb89d7deaaaeb5daf8bd009467620a3cab6",
+      "frame": 129,
+      "new": "cbcf04c68822efa5b1185458e8cd30d9d9de660cf7ee7746fc8bf7c1e28ce173",
+      "old": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 96,
+          "actualChangedVertices": 17204,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.01752628252471739,
+            0.015096311461103629,
+            0.00298579052041515
+          ],
+          "actualCorrectionWeight": 0.3686277640167771,
+          "actualNewShoulderToShaftRatio": 1.9469855466324446,
+          "actualNominalHostApertureScale": [
+            0.3274229997556695,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 2.499310004993755,
+          "branch": "arm/00"
+        },
+        {
+          "actualBirth": 111,
+          "actualChangedVertices": 16930,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            0.038380383211552946,
+            -0.03245324989234128,
+            0.030170338074543272
+          ],
+          "actualCorrectionWeight": 0.5924180631391702,
+          "actualNewShoulderToShaftRatio": 1.7817595846097454,
+          "actualNominalHostApertureScale": [
+            0.2829139987095367,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 2.8829182308664643,
+          "branch": "arm/01"
+        },
+        {
+          "actualBirth": 117,
+          "actualChangedVertices": 17042,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.008193730238347238,
+            -0.050323416353754986,
+            0.05727317367376091
+          ],
+          "actualCorrectionWeight": 0.8838495613972199,
+          "actualNewShoulderToShaftRatio": 1.4939171256070087,
+          "actualNominalHostApertureScale": [
+            0.2835209912944421,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 3.4584473688123554,
+          "branch": "arm/02"
+        },
+        {
+          "actualBirth": 129,
+          "actualChangedVertices": 17044,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.007545829128140016,
+            0.007141799295545093,
+            -0.0044512715667668346
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 2.038322728011509,
+          "actualNominalHostApertureScale": [
+            0.08269885779235053,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 17.386168963017422,
+          "branch": "arm/03"
+        },
+        {
+          "actualBirth": 138,
+          "actualChangedVertices": 17394,
+          "actualClosedHostPrebirth": true,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.004509823912840716,
+            -0.0010146795762271121,
+            -0.002694455701058196
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.4126369926696463,
+          "actualNominalHostApertureScale": [
+            0.010845941886696658,
+            0.1952502202965462
+          ],
+          "actualOldShoulderToShaftRatio": 83.16925713357823,
+          "branch": "arm/04"
+        }
+      ],
+      "actualChangedVertices": 85614,
+      "actualNewWindControlSHA256": "fdb330d96a2b4ad17f69b2eb07615fb4d69bb4cc244553f362bf677afb7c00c8",
+      "actualOriginalWindControlSHA256": "b19457dfe4175a57d9448ee6b79144a944f1b8e64ba806379933d6ce3b87d417",
+      "frame": 132,
+      "new": "dd95065f3e724d6cee004cd78cb34f2a8a2a6ee38fc60c4e639687776e3a4932",
+      "old": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 96,
+          "actualChangedVertices": 17204,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.013058877704693593,
+            0.011130028630418795,
+            0.0025488444388010647
+          ],
+          "actualCorrectionWeight": 0.24624482831299171,
+          "actualNewShoulderToShaftRatio": 1.9647399024145078,
+          "actualNominalHostApertureScale": [
+            0.3676616217904467,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 2.274921279266354,
+          "branch": "arm/00"
+        },
+        {
+          "actualBirth": 111,
+          "actualChangedVertices": 16930,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            0.030088756408733822,
+            -0.025798473661204413,
+            0.025167581242097514
+          ],
+          "actualCorrectionWeight": 0.42276806339186485,
+          "actualNewShoulderToShaftRatio": 1.9333141313052926,
+          "actualNominalHostApertureScale": [
+            0.320970482537967,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 2.5932366326102634,
+          "branch": "arm/01"
+        },
+        {
+          "actualBirth": 117,
+          "actualChangedVertices": 17042,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.004393660801031406,
+            -0.02546585184794747,
+            0.031251924929566265
+          ],
+          "actualCorrectionWeight": 0.3174308492785567,
+          "actualNewShoulderToShaftRatio": 2.034320006536364,
+          "actualNominalHostApertureScale": [
+            0.4271992592841887,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 2.4081072200110953,
+          "branch": "arm/02"
+        },
+        {
+          "actualBirth": 129,
+          "actualChangedVertices": 17044,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.009764236985378177,
+            0.02233245968804154,
+            -5.4961264866371096e-05
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 2.020641820976349,
+          "actualNominalHostApertureScale": [
+            0.2467656389890688,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 6.641784691901867,
+          "branch": "arm/03"
+        },
+        {
+          "actualBirth": 138,
+          "actualChangedVertices": 17394,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.004899577029458785,
+            -0.0019041020977068335,
+            0.00019643539757208117
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.4772560693338945,
+          "actualNominalHostApertureScale": [
+            0.022470283913159646,
+            0.26865750956104006
+          ],
+          "actualOldShoulderToShaftRatio": 45.91822476477878,
+          "branch": "arm/04"
+        }
+      ],
+      "actualChangedVertices": 85614,
+      "actualNewWindControlSHA256": "9fd928613ed5214a750a6c8868678a29dc885b97016ce268547a11385c2d62db",
+      "actualOriginalWindControlSHA256": "495917abcda1bede601dacf07f9e9f79b079c6d0b9b996da5f587def938182d2",
+      "frame": 138,
+      "new": "1cc24db2cd10e7bbe72176ac1bd4bf6cafc074edb63a0045b4968f3e91abcba7",
+      "old": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 96,
+          "actualChangedVertices": 17204,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.006588870927382906,
+            0.00551763510806583,
+            0.0015578113641043323
+          ],
+          "actualCorrectionWeight": 0.10452611268991491,
+          "actualNewShoulderToShaftRatio": 1.8655239109950088,
+          "actualNominalHostApertureScale": [
+            0.44461970919699,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 1.9613960546392093,
+          "branch": "arm/00"
+        },
+        {
+          "actualBirth": 111,
+          "actualChangedVertices": 16930,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            0.017205111539836344,
+            -0.015094967254171783,
+            0.015835538432538394
+          ],
+          "actualCorrectionWeight": 0.208662992144733,
+          "actualNewShoulderToShaftRatio": 1.9611953172659748,
+          "actualNominalHostApertureScale": [
+            0.3928873619286772,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 2.2000671984136115,
+          "branch": "arm/01"
+        },
+        {
+          "actualBirth": 117,
+          "actualChangedVertices": 17042,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.0010670214503467356,
+            -0.0057843487103127495,
+            0.007709441683748732
+          ],
+          "actualCorrectionWeight": 0.05522940678575067,
+          "actualNewShoulderToShaftRatio": 1.7836549201108447,
+          "actualNominalHostApertureScale": [
+            0.6066340715251468,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 1.8137155036059958,
+          "branch": "arm/02"
+        },
+        {
+          "actualBirth": 129,
+          "actualChangedVertices": 17044,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.009713595437364601,
+            0.03394027456192339,
+            0.0065377555322404905
+          ],
+          "actualCorrectionWeight": 0.6695200086888564,
+          "actualNewShoulderToShaftRatio": 2.4395682156790803,
+          "actualNominalHostApertureScale": [
+            0.6157270534913222,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 3.0183608562857094,
+          "branch": "arm/03"
+        },
+        {
+          "actualBirth": 138,
+          "actualChangedVertices": 17386,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.012778752014177205,
+            -0.03357609873154474,
+            0.029836339893660302
+          ],
+          "actualCorrectionWeight": 1.0,
+          "actualNewShoulderToShaftRatio": 1.2500074876473466,
+          "actualNominalHostApertureScale": [
+            0.13458099125870637,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 6.658004093367111,
+          "branch": "arm/04"
+        }
+      ],
+      "actualChangedVertices": 85606,
+      "actualNewWindControlSHA256": "2cbca18d881593be8dba39c212821f83007adb504462aea87e9b97f79a963001",
+      "actualOriginalWindControlSHA256": "13f3fb2cc3ca98c3432ad98ce9a204cd8c027fb34c01961d3569bc5fdf30a22a",
+      "frame": 148,
+      "new": "44c54efcba64d23a18967a4da55ba6ff75120adbb0e31aded16e9b9bca78da7e",
+      "old": "83b4273a0de495f1f0368fdca6b1ab1888553562d27b2c6c906f18093018d350"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 96,
+          "actualChangedVertices": 17204,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.0014972161323563117,
+            0.0012258498646273944,
+            0.0004270733626547309
+          ],
+          "actualCorrectionWeight": 0.01949579485305382,
+          "actualNewShoulderToShaftRatio": 1.6502226755746368,
+          "actualNominalHostApertureScale": [
+            0.5575369680347402,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 1.6614956578792173,
+          "branch": "arm/00"
+        },
+        {
+          "actualBirth": 111,
+          "actualChangedVertices": 16930,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            0.006009511088519086,
+            -0.005420413399548354,
+            0.00614250890412538
+          ],
+          "actualCorrectionWeight": 0.06172295500492894,
+          "actualNewShoulderToShaftRatio": 1.7896956541100513,
+          "actualNominalHostApertureScale": [
+            0.49647931273767804,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 1.8357319522314701,
+          "branch": "arm/01"
+        },
+        {
+          "actualBirth": 117,
+          "actualChangedVertices": 17042,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -2.3370080387880493e-05,
+            -0.0001190034645498001,
+            0.0001708598314461014
+          ],
+          "actualCorrectionWeight": 0.0009442984119678961,
+          "actualNewShoulderToShaftRatio": 1.495343883516955,
+          "actualNominalHostApertureScale": [
+            0.7925399437569293,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 1.4955127903457632,
+          "branch": "arm/02"
+        },
+        {
+          "actualBirth": 129,
+          "actualChangedVertices": 17044,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.0044923120574424606,
+            0.017721836219604693,
+            0.005326338102780801
+          ],
+          "actualCorrectionWeight": 0.2877009379095525,
+          "actualNewShoulderToShaftRatio": 2.3674208002022508,
+          "actualNominalHostApertureScale": [
+            0.9093064755765321,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 2.353585668153283,
+          "branch": "arm/03"
+        },
+        {
+          "actualBirth": 138,
+          "actualChangedVertices": 17386,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.012311968069605713,
+            -0.03954849116359987,
+            0.04470511994052828
+          ],
+          "actualCorrectionWeight": 0.48947531825415647,
+          "actualNewShoulderToShaftRatio": 1.9715124808177487,
+          "actualNominalHostApertureScale": [
+            0.36529296610460227,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 2.7071068663574263,
+          "branch": "arm/04"
+        }
+      ],
+      "actualChangedVertices": 85606,
+      "actualNewWindControlSHA256": "efd539ad31c9ba2ca0ed128e8acadb5e29ba748228b39c703ce016275b9f7710",
+      "actualOriginalWindControlSHA256": "406362390b804fe2a38dd203f9723a1ef38934c5c8130751edeb1ecadb37790c",
+      "frame": 161,
+      "new": "06ea8bdac1c5b64785201be2fbe332fb27474e06babc70e98085d8542457b584",
+      "old": "190bf4f2b73d098767dd353920655a8c062a1bf732ddc8df3494f4563f3ae8b6"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 96,
+          "actualChangedVertices": 17204,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.0002261692028327377,
+            0.00018270299193990825,
+            7.033892081430655e-05
+          ],
+          "actualCorrectionWeight": 0.002653922258827573,
+          "actualNewShoulderToShaftRatio": 1.5254974978296811,
+          "actualNominalHostApertureScale": [
+            0.6302442264759539,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 1.5266156184276616,
+          "branch": "arm/00"
+        },
+        {
+          "actualBirth": 111,
+          "actualChangedVertices": 16930,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            0.0023434987914253895,
+            -0.0021458599476310925,
+            0.0025253769368784713
+          ],
+          "actualCorrectionWeight": 0.022065313407412426,
+          "actualNewShoulderToShaftRatio": 1.6629558236889936,
+          "actualNominalHostApertureScale": [
+            0.5620440973450739,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 1.6754371270294335,
+          "branch": "arm/01"
+        },
+        {
+          "actualBirth": 129,
+          "actualChangedVertices": 17012,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.002507664084966686,
+            0.010547510904151241,
+            0.0036876877098778473
+          ],
+          "actualCorrectionWeight": 0.15525704046390515,
+          "actualNewShoulderToShaftRatio": 2.1206234666023893,
+          "actualNominalHostApertureScale": [
+            1.0,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 2.085246633604319,
+          "branch": "arm/03"
+        },
+        {
+          "actualBirth": 138,
+          "actualChangedVertices": 17386,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.004134561706929327,
+            -0.013793074967522807,
+            0.017148697340684887
+          ],
+          "actualCorrectionWeight": 0.13002577460663217,
+          "actualNewShoulderToShaftRatio": 1.9235319163702969,
+          "actualNominalHostApertureScale": [
+            0.5200785019127655,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 2.0260184222137068,
+          "branch": "arm/04"
+        }
+      ],
+      "actualChangedVertices": 68532,
+      "actualNewWindControlSHA256": "0798968bfd85d309a4ccc45c83da308e65ee7d18ac4b0cf33f97c01c0b7c0db5",
+      "actualOriginalWindControlSHA256": "0fb576afe7f5695f43ff0c9de8346448f8c082e849759c90473de581f290495c",
+      "frame": 169,
+      "new": "ed56c198519d0441cd1773469b7f7e354e8fca0d5876c6c2f875eb09d64baea4",
+      "old": "d9a6d93181000abb2aee9e78991ea56aea3b4c9a11f277bc9ae2433a0b7e3c94"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 129,
+          "actualChangedVertices": 17012,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -0.00025839362024102677,
+            0.0012605085769490597,
+            0.0005541402426099718
+          ],
+          "actualCorrectionWeight": 0.014963501359516362,
+          "actualNewShoulderToShaftRatio": 1.6370147023256438,
+          "actualNominalHostApertureScale": [
+            1.0,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 1.6346024583937246,
+          "branch": "arm/03"
+        }
+      ],
+      "actualChangedVertices": 17012,
+      "actualNewWindControlSHA256": "d699c257fac4af3214d42983019f3c61db1621c446c7a2aaf25194fb9a1aee03",
+      "actualOriginalWindControlSHA256": "59a2c88de0d2dd47866e004cac2a2ed031d7b2f4eb41e8b5454de154579f881c",
+      "frame": 193,
+      "new": "0ba1f5c929032813c1b105a739317e62877286f0dcfa61a0d49abcba68a472ea",
+      "old": "c51ae8655c366364168c5dc0beb56d08e0bd7fb8723754c3b597d9f0ecc55c05"
+    },
+    {
+      "actualBranchMeasurements": [],
+      "actualChangedVertices": 0,
+      "actualNewWindControlSHA256": "8effb5c11e8c4756a61d68c3fb97f2454f213a31e851573e797a75803b3d91e3",
+      "actualOriginalWindControlSHA256": "8effb5c11e8c4756a61d68c3fb97f2454f213a31e851573e797a75803b3d91e3",
+      "frame": 226,
+      "new": "1ce2973b22cd6f3a66c536a4cb3f02a4d1b1df019c2e286f81751ae632c7007e",
+      "old": "1ce2973b22cd6f3a66c536a4cb3f02a4d1b1df019c2e286f81751ae632c7007e"
+    },
+    {
+      "actualBranchMeasurements": [],
+      "actualChangedVertices": 0,
+      "actualNewWindControlSHA256": "618f881c30d60aa238527db6bb028fe50df1ea43bf8c30f401b6012544d1043e",
+      "actualOriginalWindControlSHA256": "618f881c30d60aa238527db6bb028fe50df1ea43bf8c30f401b6012544d1043e",
+      "frame": 254,
+      "new": "8be24296f0e28edfe89fb1f676e01bf573de6a4ccffafc19e913416df939cab7",
+      "old": "8be24296f0e28edfe89fb1f676e01bf573de6a4ccffafc19e913416df939cab7"
+    },
+    {
+      "actualBranchMeasurements": [
+        {
+          "actualBirth": 138,
+          "actualChangedVertices": 17386,
+          "actualClosedHostPrebirth": false,
+          "actualCoherentSubtreeShiftWorldM": [
+            -2.961753837542536e-07,
+            -1.0134927186153446e-06,
+            1.652458651776254e-06
+          ],
+          "actualCorrectionWeight": 7.353996856327511e-06,
+          "actualNewShoulderToShaftRatio": 1.453994596255031,
+          "actualNominalHostApertureScale": [
+            0.9052348063271274,
+            1.0
+          ],
+          "actualOldShoulderToShaftRatio": 1.4539945527844886,
+          "branch": "arm/04"
+        }
+      ],
+      "actualChangedVertices": 17386,
+      "actualNewWindControlSHA256": "7dc84a349c74c7edecec9b92cf282891ea2af08ca9e56ef237e8e1a791ea1bd5",
+      "actualOriginalWindControlSHA256": "7dc84a349c74c7edecec9b92cf282891ea2af08ca9e56ef237e8e1a791ea1bd5",
+      "frame": 282,
+      "new": "9de94675c9204e2aefb54f5fb5b81f90e3649dba4908ae116d7b425f3b619ac1",
+      "old": "6f829fc33fe6d8e6ce78d7d1967e5161ba85f87a5612be20269a2eb1f831694a"
+    }
+  ],
+  "actualPriorStoredEvaluatedMismatchLogSHA256": "256085389d6c1ff329da06506f3cec1e1a7515645e16475f650ffe386232d0db",
+  "actualSelectedBranches": [
+    "arm/00",
+    "arm/01",
+    "arm/02",
+    "arm/03",
+    "arm/04"
+  ],
+  "actualUniqueChangedVertices": 85622,
+  "actualV11BirthSourceSHA256": "13de166844005d72b6af2de5b23e42833dcfe2ae541ea686227b9abb5552d325",
+  "actualV4ParentSourceSHA256": "45136eb5b9eaf26983469c263163035e3ff96ee04fa3ace59f923f7195726b56",
+  "kind": "Actual Fagus juvenile V12.1 additive source age deck with exact distinct stored/evaluated birth numeric input provenance from measured locally accepted V11 true small active birth aperture, original complete roots and owner roles preserved; whole-world/contact/actor/optics proof still needed",
+  "nativeStarted": false,
+  "wallSeconds": 262.354
+}

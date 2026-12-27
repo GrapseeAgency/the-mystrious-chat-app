@@ -1,0 +1,80 @@
+{
+  "kind": "Actual five juvenile primary local birth corrections and exact source matched visual projection; age V12.1 source held mature reactivation; V12.2 monotone source/actor/contact audits prepared and running. Actual mature crown cross-contact hold preserved. No native or photorealism claim",
+  "members": [
+    {
+      "bytes": 1608,
+      "path": "DEC27-COPPER-FAGUS-TRUE-JUVENILE-BIRTH-LOCAL-PASS-AGE-TRANSFER-SOURCE-CLOSURE.json",
+      "sha256": "2bc8b07fd5105b9c552e6707394b71d06fd6bafd5908561796b405d4a97ea9db"
+    },
+    {
+      "bytes": 7095,
+      "path": "COPPER-FAGUS-TRUE-JUVENILE-APERTURE-SEARCH-V11-1-FIRST-ADDITIONAL.json",
+      "sha256": "8e70e5e162ca274c24297f592a0c4b027f2b0ed2b5107920d254843bf72184fa"
+    },
+    {
+      "bytes": 12675,
+      "path": "COPPER-FAGUS-TRUE-JUVENILE-APERTURE-FIVE-ACCEPTED-BIRTH-SUBSET-V11-2.json",
+      "sha256": "13de166844005d72b6af2de5b23e42833dcfe2ae541ea686227b9abb5552d325"
+    },
+    {
+      "bytes": 39748,
+      "path": "COPPER-FAGUS-JUVENILE-APERTURE-AGE-SOURCE-V12-1.json",
+      "sha256": "1ed141d923598dc6379cde8540203824967d2280def5bf1bcec8d2f450035f65"
+    },
+    {
+      "bytes": 1104,
+      "path": "copper-fagus-juvenile-aperture-age-source-v12.log",
+      "sha256": "256085389d6c1ff329da06506f3cec1e1a7515645e16475f650ffe386232d0db"
+    },
+    {
+      "bytes": 8308,
+      "path": "copper_fagus_juvenile_aperture_age_source_v12_1.py",
+      "sha256": "7138250798c0eba92320846950763e4c27f0ba8dc0827335c96a1e726e181aa0"
+    },
+    {
+      "bytes": 10000,
+      "path": "copper_fagus_juvenile_aperture_age_source_v12_2.py",
+      "sha256": "521cbc61e8bd79c0abab722b9ecae6e5f6dc47a21687c9cfb0e8ac0d5fa595a2"
+    },
+    {
+      "bytes": 7703,
+      "path": "audit_copper_fagus_juvenile_age_local_contact_v12_2.py",
+      "sha256": "8206c122d9e0e8968728c5f8fcb6b69c950a11f842b6c04cb9b330bedbfef320"
+    },
+    {
+      "bytes": 8864,
+      "path": "audit_copper_fagus_juvenile_age_actual_owner_transfer_v12_2.py",
+      "sha256": "3749893c20af9393da0ff980116a15a0e578cfe26cb62e6deeb2275b88748c4a"
+    },
+    {
+      "bytes": 3513,
+      "path": "COPPER-FAGUS-JUVENILE-SOURCE-MATCHED-PROJECTION-V1.json",
+      "sha256": "7e6aa1dabdf995567a2890665f41369375e7fa4054c3ea98a4ab0e31edbd21d4"
+    },
+    {
+      "bytes": 1419799,
+      "path": "COPPER-FAGUS-JUVENILE-SOURCE-MATCHED-PROJECTION-V1.svg",
+      "sha256": "4e6c2499c3850db211c480aeaab2bae7b67bd6e630844c8a1aa0d3ad111b8951"
+    },
+    {
+      "bytes": 6271,
+      "path": "copper_fagus_juvenile_arm05_neighbor_aware_search_v11_3.py",
+      "sha256": "16f66caa1f77b915e8c75e0bbbe9a5bb400e7aac9d1d3047fab7a7ba46c4c0e9"
+    },
+    {
+      "bytes": 215005,
+      "path": "COPPER-FAGUS-V10-GLOBAL-NEW-PAIR-OWNER-DIAGNOSTIC.json",
+      "sha256": "5edfc437db04b8e42a9b30b725c9f1d92c2d551c747ef7c8a13b2d3638ebdb98"
+    },
+    {
+      "bytes": 2963,
+      "path": "diagnose_copper_fagus_v10_global_new_pair_owners.py",
+      "sha256": "f1a48dcdc7046fba83051777f88b9c3dc1472d4a842b050160bf5b35826934c3"
+    },
+    {
+      "bytes": 10138,
+      "path": "copper_fagus_mature_distributed_primary_anchor_search_v13.py",
+      "sha256": "a262aa636f1451466dade5d98ff3d726bf520a871ccdce5a432fd1c35c40dd3d"
+    }
+  ]
+}

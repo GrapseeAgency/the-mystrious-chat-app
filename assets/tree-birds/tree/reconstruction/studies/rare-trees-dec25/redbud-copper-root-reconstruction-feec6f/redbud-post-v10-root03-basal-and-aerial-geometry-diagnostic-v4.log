@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/audit_redbud_post_v10_root03_basal_and_aerial_geometry_v4.py", line 57, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/audit_redbud_post_v10_root03_basal_and_aerial_geometry_v4.py", line 28, in main
+    p10=HERE/'REDBUD-PHYSICAL-BARK-RELIEF-SOURCE-V10-COLLAR-CANDIDATE.json';need(H(p10)=='0dae6a148a2d722a1777c4f27a504d633b550b2886ac1deaac23658be7a784cd','actual full V10 source');q=J(p10);v=PhysicalRelief(tree,L,org,base,cw);old={};exp={r['frame']:r['new'] for r in q['newShapeKeyHashes']}
+                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/redbud_physical_bark_relief_source_v10_collar_candidate.py", line 48, in __init__
+    from primary_attachment_material import material_seat
+ModuleNotFoundError: No module named 'primary_attachment_material'

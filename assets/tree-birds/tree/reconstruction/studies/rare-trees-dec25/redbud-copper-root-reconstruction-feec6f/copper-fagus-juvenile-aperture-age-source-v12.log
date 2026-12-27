@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/copper_fagus_juvenile_aperture_age_source_v12.py", line 79, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/copper_fagus_juvenile_aperture_age_source_v12.py", line 63, in main
+    fr=r['frame'];x=interp(old,fr);y,_=JuvenileSocket(x,L,tree,k).make(x,r['actualSelectedParameters']);need(F(y)==r['actualSelectedGeometrySHA256'],'actual selected birth source shape re-derived '+k)
+                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/copper_fagus_juvenile_aperture_age_source_v12.py", line 17, in need
+    if not c:raise RuntimeError(m)
+             ^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: actual selected birth source shape re-derived arm/01

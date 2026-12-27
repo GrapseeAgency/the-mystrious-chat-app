@@ -1,0 +1,3857 @@
+{
+  "actual_native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "actual_new_final_seating_source_proof_sha256": "f646fe7b5fe79a199966722b6fcc55939e296def9daefddd24d074aa510ae0b0",
+  "actual_new_physical_soil_envelope_sha256": "f3342cdc2d07c9e79b94f8b9f111752d8f4f53a9f29c01b7d5ae20622922ecc3",
+  "actual_new_physical_soil_source_proof_sha256": "034461b88c9283d28b9b46c02130cf58adc8631a97d876ca7025e6cecb7fd4ee",
+  "actual_original_root_and_low_trunk_triangles": 3954,
+  "actual_rigorous_analytic_grade_gradient_bound": 0.021,
+  "actual_rows": 478,
+  "actual_saved_soil_mesh": {
+    "actual_native_corner_sha256": "f1e81b515a1838d6f147156d4a68e21511f8febc3a93da7cc0c8380eaf3c3ed5",
+    "actual_native_face_offset_sha256": "5fb58a72c1aaae94ccdf1dfd2cbd7a89a654a2dc4d36b2748bebfd62950db513",
+    "actual_native_position_sha256": "4c9ae827affb6054442a1b6626462917890a527244bbaa5467080ae95ce97fdd",
+    "actual_native_quads": 13225,
+    "actual_native_vertices": 13456,
+    "float32_actual_soil_vertex_vs_analytic_max_error_m": 3.6323351132461212e-09,
+    "grid_station_count": 116,
+    "near_grid_spacing_m": 0.11578989028930664
+  },
+  "all_continuous_early_root_terrain_clear": true,
+  "conservative_numeric_headroom_m": 5e-05,
+  "elapsed_s": 77.429,
+  "held_rows": [],
+  "max_adaptive_depth": 10,
+  "prospective_v22_root_source_audit_sha256": "a016ebb876939f687cdbac58fb98b14452425b4349c871b685a383b090d2af7b",
+  "proved_adaptive_intervals": 2624,
+  "row_results": [
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.5601752492120771,
+      "stable_id": 11,
+      "terrain_min_interval_clearance_m": 0.13154645297913006
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.30655822602862803,
+      "stable_id": 13,
+      "terrain_min_interval_clearance_m": 0.12219920634548394
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.3969349766870436,
+      "stable_id": 15,
+      "terrain_min_interval_clearance_m": 0.06715781694771382
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.25572153834359823,
+      "stable_id": 17,
+      "terrain_min_interval_clearance_m": 0.008887271935351769
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.16578118515063078,
+      "stable_id": 20,
+      "terrain_min_interval_clearance_m": 0.16765896561548488
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.1940252884036524,
+      "stable_id": 26,
+      "terrain_min_interval_clearance_m": 0.12926424013400006
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.24913041571133032,
+      "stable_id": 32,
+      "terrain_min_interval_clearance_m": 0.0666002299237442
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.044721894803295914,
+      "stable_id": 41,
+      "terrain_min_interval_clearance_m": 0.05037695193230194
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.36897561311525373,
+      "stable_id": 45,
+      "terrain_min_interval_clearance_m": 0.06885971610625527
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.1719429908745806,
+      "stable_id": 47,
+      "terrain_min_interval_clearance_m": 0.18991083882470808
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2136573964234625,
+      "stable_id": 50,
+      "terrain_min_interval_clearance_m": 0.21170129147837688
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 9,
+      "root_min_interval_clearance_m": 0.05310877396104541,
+      "stable_id": 57,
+      "terrain_min_interval_clearance_m": 0.11200828032104113
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 25,
+      "root_min_interval_clearance_m": 0.0009107695920160808,
+      "stable_id": 65,
+      "terrain_min_interval_clearance_m": 0.135198022215451
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.09671083316787965,
+      "stable_id": 66,
+      "terrain_min_interval_clearance_m": 0.07393352148407452
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 9,
+      "root_min_interval_clearance_m": 0.055014084193758084,
+      "stable_id": 67,
+      "terrain_min_interval_clearance_m": 0.06632022618494333
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.0768135185277794,
+      "stable_id": 68,
+      "terrain_min_interval_clearance_m": 0.07909593890981956
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.17876976645313136,
+      "stable_id": 71,
+      "terrain_min_interval_clearance_m": 0.18133937198950212
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.1695995177738534,
+      "stable_id": 85,
+      "terrain_min_interval_clearance_m": 0.20182881059478733
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.3238324321169925,
+      "stable_id": 90,
+      "terrain_min_interval_clearance_m": 0.3051961168878019
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.081341288431597,
+      "stable_id": 93,
+      "terrain_min_interval_clearance_m": 0.08854932764834286
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.41701226509087497,
+      "stable_id": 95,
+      "terrain_min_interval_clearance_m": 0.008733910135549614
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.0521848379245138,
+      "stable_id": 99,
+      "terrain_min_interval_clearance_m": 0.05434908085098145
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.0647502979885648,
+      "stable_id": 100,
+      "terrain_min_interval_clearance_m": 0.06698839283705314
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.3575202763614127,
+      "stable_id": 101,
+      "terrain_min_interval_clearance_m": 0.07519629133450983
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.5005078127358666,
+      "stable_id": 116,
+      "terrain_min_interval_clearance_m": 0.08131571623591725
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.22300824950061648,
+      "stable_id": 124,
+      "terrain_min_interval_clearance_m": 0.004444344142109226
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.8499615522175152,
+      "stable_id": 133,
+      "terrain_min_interval_clearance_m": 0.06028653427226258
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.9711736908802397,
+      "stable_id": 142,
+      "terrain_min_interval_clearance_m": 0.27129509076258457
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.1096416307317554,
+      "stable_id": 143,
+      "terrain_min_interval_clearance_m": 0.12201627541641083
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.9228490683804382,
+      "stable_id": 146,
+      "terrain_min_interval_clearance_m": 0.2328769339710791
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.0557572742011034,
+      "stable_id": 151,
+      "terrain_min_interval_clearance_m": 0.23724357151994557
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.1597206391225505,
+      "stable_id": 155,
+      "terrain_min_interval_clearance_m": 0.1767402511511577
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.1647921294350572,
+      "stable_id": 163,
+      "terrain_min_interval_clearance_m": 0.17763167239550368
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.16920547621960802,
+      "stable_id": 170,
+      "terrain_min_interval_clearance_m": 0.08844853235926291
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.1127125624344294,
+      "stable_id": 172,
+      "terrain_min_interval_clearance_m": 0.2291731023305035
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.08379891429656994,
+      "stable_id": 173,
+      "terrain_min_interval_clearance_m": 0.0874208143053923
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.03206555409271039,
+      "stable_id": 174,
+      "terrain_min_interval_clearance_m": 0.13923962707452062
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 9,
+      "root_min_interval_clearance_m": 0.0640958582208273,
+      "stable_id": 178,
+      "terrain_min_interval_clearance_m": 0.10413138101221954
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 9,
+      "root_min_interval_clearance_m": 0.049853032641799855,
+      "stable_id": 183,
+      "terrain_min_interval_clearance_m": 0.07532635312858613
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.09347110965077365,
+      "stable_id": 184,
+      "terrain_min_interval_clearance_m": 0.1532300758027453
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.08968850038485976,
+      "stable_id": 185,
+      "terrain_min_interval_clearance_m": 0.16328719990920015
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.1894145667679077,
+      "stable_id": 192,
+      "terrain_min_interval_clearance_m": 0.3343144683970546
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.16657015872789604,
+      "stable_id": 196,
+      "terrain_min_interval_clearance_m": 0.27233451918711005
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.16588292848724984,
+      "stable_id": 214,
+      "terrain_min_interval_clearance_m": 0.04709943151625804
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.0496897633538724,
+      "stable_id": 216,
+      "terrain_min_interval_clearance_m": 0.06182108249375423
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.1862970515539757,
+      "stable_id": 221,
+      "terrain_min_interval_clearance_m": 0.19240350116259272
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.0706935089653358,
+      "stable_id": 222,
+      "terrain_min_interval_clearance_m": 0.07362441474222385
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.227661198541964,
+      "stable_id": 224,
+      "terrain_min_interval_clearance_m": 0.24327627068190466
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.012620155947082212,
+      "stable_id": 249,
+      "terrain_min_interval_clearance_m": 0.210813977488433
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.1386630166876366,
+      "stable_id": 255,
+      "terrain_min_interval_clearance_m": 0.23055104605176743
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.5408120805629841,
+      "stable_id": 257,
+      "terrain_min_interval_clearance_m": 0.033136850370670726
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.12531562127295626,
+      "stable_id": 260,
+      "terrain_min_interval_clearance_m": 0.1807111688365122
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.20699768410173403,
+      "stable_id": 268,
+      "terrain_min_interval_clearance_m": 0.0830211875815282
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 13,
+      "root_min_interval_clearance_m": 0.008227592214349544,
+      "stable_id": 272,
+      "terrain_min_interval_clearance_m": 0.37529236648868186
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.2006046883504207,
+      "stable_id": 305,
+      "terrain_min_interval_clearance_m": 0.19541197755326592
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.3067206487921301,
+      "stable_id": 332,
+      "terrain_min_interval_clearance_m": 0.18645396908903
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.6023388380579426,
+      "stable_id": 369,
+      "terrain_min_interval_clearance_m": 0.10979298030287425
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.18964929022249954,
+      "stable_id": 372,
+      "terrain_min_interval_clearance_m": 0.1502203438043467
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.09264742588099817,
+      "stable_id": 1155,
+      "terrain_min_interval_clearance_m": 0.05471656109010076
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.24401985708787832,
+      "stable_id": 1157,
+      "terrain_min_interval_clearance_m": 0.01798463209445554
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.37410608342288343,
+      "stable_id": 1158,
+      "terrain_min_interval_clearance_m": 0.1527056128067304
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.055166837108576394,
+      "stable_id": 1161,
+      "terrain_min_interval_clearance_m": 0.0608101604854631
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.6070951178710013,
+      "stable_id": 1163,
+      "terrain_min_interval_clearance_m": 0.05907275221036259
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.7301410034109374,
+      "stable_id": 1169,
+      "terrain_min_interval_clearance_m": 0.02941141677643609
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.8133807748820819,
+      "stable_id": 1179,
+      "terrain_min_interval_clearance_m": 0.025252108821574405
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.2032791735086312,
+      "stable_id": 1186,
+      "terrain_min_interval_clearance_m": 0.20660448283249355
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.39447230964879554,
+      "stable_id": 1187,
+      "terrain_min_interval_clearance_m": 0.07805996256079062
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.5013027432324632,
+      "stable_id": 1188,
+      "terrain_min_interval_clearance_m": 0.19118651471316195
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.29860563441072574,
+      "stable_id": 1189,
+      "terrain_min_interval_clearance_m": 0.12421404954153413
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.7417025155618996,
+      "stable_id": 1193,
+      "terrain_min_interval_clearance_m": 0.07245826353834105
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.6995210224431864,
+      "stable_id": 1194,
+      "terrain_min_interval_clearance_m": 0.02537517197448594
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.2787879980331731,
+      "stable_id": 1209,
+      "terrain_min_interval_clearance_m": 0.17661283762785387
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2779070776042638,
+      "stable_id": 1215,
+      "terrain_min_interval_clearance_m": 0.2698298441657191
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.272262828410681,
+      "stable_id": 1221,
+      "terrain_min_interval_clearance_m": 0.26863603878116793
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 40,
+      "root_min_interval_clearance_m": 0.05997755913121017,
+      "stable_id": 1382,
+      "terrain_min_interval_clearance_m": 0.30420138218611864
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.06652712040507147,
+      "stable_id": 1383,
+      "terrain_min_interval_clearance_m": 0.1207605927765269
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.2729977919030573,
+      "stable_id": 1388,
+      "terrain_min_interval_clearance_m": 0.2925631770124105
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 15,
+      "root_min_interval_clearance_m": 0.19959265900780754,
+      "stable_id": 1393,
+      "terrain_min_interval_clearance_m": 0.27385588880692247
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 14,
+      "root_min_interval_clearance_m": 0.004292622420925651,
+      "stable_id": 1397,
+      "terrain_min_interval_clearance_m": 0.2957392094985399
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 62,
+      "root_min_interval_clearance_m": 0.010905010088711697,
+      "stable_id": 1398,
+      "terrain_min_interval_clearance_m": 0.3410005459450448
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.4074739106946138,
+      "stable_id": 1407,
+      "terrain_min_interval_clearance_m": 0.3179986577230993
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.2720550048741003,
+      "stable_id": 1409,
+      "terrain_min_interval_clearance_m": 0.3162026211063409
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 21,
+      "root_min_interval_clearance_m": 0.0028616800394847264,
+      "stable_id": 1413,
+      "terrain_min_interval_clearance_m": 0.35945427873553765
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.03623375993756761,
+      "stable_id": 1420,
+      "terrain_min_interval_clearance_m": 0.07210249915680965
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.4242655792210732,
+      "stable_id": 1422,
+      "terrain_min_interval_clearance_m": 0.028492741931667027
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.5998926441293401,
+      "stable_id": 1423,
+      "terrain_min_interval_clearance_m": 0.061212771839490795
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.22124499159304134,
+      "stable_id": 1432,
+      "terrain_min_interval_clearance_m": 0.2619520899441125
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.29330434036832453,
+      "stable_id": 1438,
+      "terrain_min_interval_clearance_m": 0.25978508433714687
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.1639169387377465,
+      "stable_id": 1471,
+      "terrain_min_interval_clearance_m": 0.20234505371334918
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.8542951024716374,
+      "stable_id": 1629,
+      "terrain_min_interval_clearance_m": 0.16532267076495288
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.1809967136851132,
+      "stable_id": 1638,
+      "terrain_min_interval_clearance_m": 0.187457906688693
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.2575371219493523,
+      "stable_id": 1640,
+      "terrain_min_interval_clearance_m": 0.27126577341594665
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.8350060832303965,
+      "stable_id": 1650,
+      "terrain_min_interval_clearance_m": 0.20652217681455845
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.1755158493825313,
+      "stable_id": 1653,
+      "terrain_min_interval_clearance_m": 0.17479434551529519
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.019590637343341877,
+      "stable_id": 1665,
+      "terrain_min_interval_clearance_m": 0.00870868832707699
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.20566666625131,
+      "stable_id": 1667,
+      "terrain_min_interval_clearance_m": 0.2019586308507958
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2879758895226043,
+      "stable_id": 1686,
+      "terrain_min_interval_clearance_m": 0.2786241584111036
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.1045798670635427,
+      "stable_id": 1723,
+      "terrain_min_interval_clearance_m": 0.09081593682730996
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.083516647009768,
+      "stable_id": 1731,
+      "terrain_min_interval_clearance_m": 0.06817436964455004
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2322214807074612,
+      "stable_id": 1732,
+      "terrain_min_interval_clearance_m": 0.22238069714941394
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.1914403686448132,
+      "stable_id": 1736,
+      "terrain_min_interval_clearance_m": 0.18782464994650294
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.1974391053017583,
+      "stable_id": 1784,
+      "terrain_min_interval_clearance_m": 0.18919315488423086
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.05635560875003209,
+      "stable_id": 1928,
+      "terrain_min_interval_clearance_m": 0.004197921034015917
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.1004568933029115,
+      "stable_id": 1930,
+      "terrain_min_interval_clearance_m": 0.1065874168232867
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.0297213353554113,
+      "stable_id": 1931,
+      "terrain_min_interval_clearance_m": 0.017281203750820085
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.2725138977930336,
+      "stable_id": 2160,
+      "terrain_min_interval_clearance_m": 0.28580100856362445
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.5532328785237323,
+      "stable_id": 9589,
+      "terrain_min_interval_clearance_m": 0.20795121535515387
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.05451607682233761,
+      "stable_id": 9591,
+      "terrain_min_interval_clearance_m": 0.06376721711846352
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.6192950250923984,
+      "stable_id": 9592,
+      "terrain_min_interval_clearance_m": 0.07682807942269027
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.3409942067748837,
+      "stable_id": 9593,
+      "terrain_min_interval_clearance_m": 0.08655888798457442
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.203433765512869,
+      "stable_id": 9597,
+      "terrain_min_interval_clearance_m": 0.2108994683764512
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.2655923329215568,
+      "stable_id": 9598,
+      "terrain_min_interval_clearance_m": 0.01119850645483218
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.5037222320898259,
+      "stable_id": 9599,
+      "terrain_min_interval_clearance_m": 0.05776627431072264
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.5118082801840201,
+      "stable_id": 9601,
+      "terrain_min_interval_clearance_m": 0.19520762855338175
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.28746459300053595,
+      "stable_id": 9608,
+      "terrain_min_interval_clearance_m": 0.07623653606714659
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.32033041672517704,
+      "stable_id": 9609,
+      "terrain_min_interval_clearance_m": 0.09772170718668365
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.07506042129090273,
+      "stable_id": 9612,
+      "terrain_min_interval_clearance_m": 0.03356545740022206
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 17,
+      "root_min_interval_clearance_m": 0.007580115575934077,
+      "stable_id": 9664,
+      "terrain_min_interval_clearance_m": 0.3189737277373745
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.058412234541811214,
+      "stable_id": 9667,
+      "terrain_min_interval_clearance_m": 0.28873135325400107
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.028913557146198254,
+      "stable_id": 9668,
+      "terrain_min_interval_clearance_m": 0.27221611792183237
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 10,
+      "root_min_interval_clearance_m": 0.3630615167256796,
+      "stable_id": 9670,
+      "terrain_min_interval_clearance_m": 0.3711111148335598
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2519225554070896,
+      "stable_id": 9677,
+      "terrain_min_interval_clearance_m": 0.2430521743077064
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.7776017511993676,
+      "stable_id": 9732,
+      "terrain_min_interval_clearance_m": 0.07721015137147762
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.248371007278625,
+      "stable_id": 9735,
+      "terrain_min_interval_clearance_m": 0.25536621397266357
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.1122825284975044,
+      "stable_id": 9743,
+      "terrain_min_interval_clearance_m": 0.10695092089937516
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.9613820322878658,
+      "stable_id": 9755,
+      "terrain_min_interval_clearance_m": 0.13449177228332634
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.5047518437430552,
+      "stable_id": 50098,
+      "terrain_min_interval_clearance_m": 0.019447950537809858
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.446604627137022,
+      "stable_id": 50102,
+      "terrain_min_interval_clearance_m": 0.03143037788357629
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.3665409166735165,
+      "stable_id": 50103,
+      "terrain_min_interval_clearance_m": 0.11528070887366174
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.17794721326600083,
+      "stable_id": 50107,
+      "terrain_min_interval_clearance_m": 0.2161128628309775
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.03846832692820501,
+      "stable_id": 50108,
+      "terrain_min_interval_clearance_m": 0.038136897392838896
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.5941122476486156,
+      "stable_id": 50112,
+      "terrain_min_interval_clearance_m": 0.029286745734801587
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.8544271296129775,
+      "stable_id": 50113,
+      "terrain_min_interval_clearance_m": 0.042063819188182604
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.184658554395853,
+      "stable_id": 50117,
+      "terrain_min_interval_clearance_m": 0.19457973194088513
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.053486540805458116,
+      "stable_id": 50118,
+      "terrain_min_interval_clearance_m": 0.01739491243663177
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 21,
+      "root_min_interval_clearance_m": 0.005694136451654286,
+      "stable_id": 50122,
+      "terrain_min_interval_clearance_m": 0.29059129874531325
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.050007935736712,
+      "stable_id": 50123,
+      "terrain_min_interval_clearance_m": 0.06457578653995433
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.1713969222335807,
+      "stable_id": 50127,
+      "terrain_min_interval_clearance_m": 0.187159908890768
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.16739284255527442,
+      "stable_id": 50128,
+      "terrain_min_interval_clearance_m": 0.04085673062867586
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.3382791531980681,
+      "stable_id": 50132,
+      "terrain_min_interval_clearance_m": 0.1529513494396216
+    },
+    {
+      "actor": "Nursery form 0",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.5430896429564422,
+      "stable_id": 0,
+      "terrain_min_interval_clearance_m": 0.36016897774765305
+    },
+    {
+      "actor": "Nursery form 0",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.27745828748512036,
+      "stable_id": 8,
+      "terrain_min_interval_clearance_m": 0.32701267355472136
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.36313321074985105,
+      "stable_id": 18,
+      "terrain_min_interval_clearance_m": 0.02889624435833115
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 9,
+      "root_min_interval_clearance_m": 0.7838509851796943,
+      "stable_id": 22,
+      "terrain_min_interval_clearance_m": 0.11051457823796691
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.9841234195100044,
+      "stable_id": 23,
+      "terrain_min_interval_clearance_m": 0.0031412318108921264
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.4458614169166979,
+      "stable_id": 24,
+      "terrain_min_interval_clearance_m": 0.08773765108713077
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.2831370703813001,
+      "stable_id": 25,
+      "terrain_min_interval_clearance_m": 0.015560501386476982
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.08628662498184547,
+      "stable_id": 36,
+      "terrain_min_interval_clearance_m": 0.07251379414310327
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.1657173535495633,
+      "stable_id": 42,
+      "terrain_min_interval_clearance_m": 0.09965194883852617
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.140525013249564,
+      "stable_id": 49,
+      "terrain_min_interval_clearance_m": 0.1455233240978871
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.03889024814598063,
+      "stable_id": 62,
+      "terrain_min_interval_clearance_m": 0.004522903310685375
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.2365809160277778,
+      "stable_id": 64,
+      "terrain_min_interval_clearance_m": 0.17696279917417654
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.07041155537703803,
+      "stable_id": 70,
+      "terrain_min_interval_clearance_m": 0.10028066277486188
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.20380141869944607,
+      "stable_id": 74,
+      "terrain_min_interval_clearance_m": 0.16957060205057117
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 26,
+      "root_min_interval_clearance_m": 0.09934621969535429,
+      "stable_id": 75,
+      "terrain_min_interval_clearance_m": 0.2934886448370999
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 27,
+      "root_min_interval_clearance_m": 0.06096641883598841,
+      "stable_id": 76,
+      "terrain_min_interval_clearance_m": 0.37249353678410296
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.023648706439370448,
+      "stable_id": 79,
+      "terrain_min_interval_clearance_m": 0.07612977115926868
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.06963883488394906,
+      "stable_id": 80,
+      "terrain_min_interval_clearance_m": 0.07200535356649429
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.07188419152326841,
+      "stable_id": 82,
+      "terrain_min_interval_clearance_m": 0.08513278635982201
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.11953253545621634,
+      "stable_id": 84,
+      "terrain_min_interval_clearance_m": 0.191018705916967
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.15486929193971988,
+      "stable_id": 86,
+      "terrain_min_interval_clearance_m": 0.1072750730627309
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.13094332556474642,
+      "stable_id": 88,
+      "terrain_min_interval_clearance_m": 0.0560162648114822
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.5630235822242868,
+      "stable_id": 92,
+      "terrain_min_interval_clearance_m": 0.08687804749925739
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 1.1251409904960472,
+      "stable_id": 96,
+      "terrain_min_interval_clearance_m": 0.13152596941305225
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.7037132058379311,
+      "stable_id": 97,
+      "terrain_min_interval_clearance_m": 0.06681970455857465
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.0213738724587025,
+      "stable_id": 105,
+      "terrain_min_interval_clearance_m": 0.026652891489478088
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.5215866277382493,
+      "stable_id": 112,
+      "terrain_min_interval_clearance_m": 0.09611006851571925
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.7356596107043907,
+      "stable_id": 115,
+      "terrain_min_interval_clearance_m": 0.08278169617457654
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.3157919065335597,
+      "stable_id": 118,
+      "terrain_min_interval_clearance_m": 0.03817430960938364
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.4515601759093,
+      "stable_id": 119,
+      "terrain_min_interval_clearance_m": 0.013686327565455226
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.48279537389220506,
+      "stable_id": 120,
+      "terrain_min_interval_clearance_m": 0.08600032267968566
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.2485890035680252,
+      "stable_id": 126,
+      "terrain_min_interval_clearance_m": 0.256904371180069
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.269476809612383,
+      "stable_id": 127,
+      "terrain_min_interval_clearance_m": 0.2765305287288031
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.9934517015132002,
+      "stable_id": 136,
+      "terrain_min_interval_clearance_m": 0.0051807492411124825
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.31602121698772767,
+      "stable_id": 137,
+      "terrain_min_interval_clearance_m": 0.0779092153532851
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.6836456909708881,
+      "stable_id": 140,
+      "terrain_min_interval_clearance_m": 0.04696161622903291
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.830684536571269,
+      "stable_id": 141,
+      "terrain_min_interval_clearance_m": 0.03881108753775958
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.1161339976028881,
+      "stable_id": 152,
+      "terrain_min_interval_clearance_m": 0.10983825651295838
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.1873386579318153,
+      "stable_id": 154,
+      "terrain_min_interval_clearance_m": 0.2070717058471022
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.195816163528934,
+      "stable_id": 164,
+      "terrain_min_interval_clearance_m": 0.21560135269485758
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.031125776166497143,
+      "stable_id": 169,
+      "terrain_min_interval_clearance_m": 0.12694150394661613
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 11,
+      "root_min_interval_clearance_m": 0.10294689454495942,
+      "stable_id": 186,
+      "terrain_min_interval_clearance_m": 0.22377194690263033
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.3135116189501739,
+      "stable_id": 188,
+      "terrain_min_interval_clearance_m": 0.28789929881026505
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.10947183780993841,
+      "stable_id": 200,
+      "terrain_min_interval_clearance_m": 0.2072923888961286
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2853685859637112,
+      "stable_id": 217,
+      "terrain_min_interval_clearance_m": 0.2663184736206334
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.2251750212295813,
+      "stable_id": 218,
+      "terrain_min_interval_clearance_m": 0.2391999233762936
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.0923459620412697,
+      "stable_id": 219,
+      "terrain_min_interval_clearance_m": 0.09616370922839683
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.417199463301388,
+      "stable_id": 250,
+      "terrain_min_interval_clearance_m": 0.3672507307257131
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.2692625927231458,
+      "stable_id": 284,
+      "terrain_min_interval_clearance_m": 0.30518140162626695
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.0976742773470296,
+      "stable_id": 329,
+      "terrain_min_interval_clearance_m": 0.10654135604807527
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.3588409474005527,
+      "stable_id": 333,
+      "terrain_min_interval_clearance_m": 0.15588948074429806
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.825196586003508,
+      "stable_id": 371,
+      "terrain_min_interval_clearance_m": 0.29446646709190516
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.476730554915887,
+      "stable_id": 1156,
+      "terrain_min_interval_clearance_m": 0.030740201873791527
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.36642852797542547,
+      "stable_id": 1159,
+      "terrain_min_interval_clearance_m": 0.07580547662407613
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.23979268101971607,
+      "stable_id": 1162,
+      "terrain_min_interval_clearance_m": 0.04912452138350695
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.4615885755894895,
+      "stable_id": 1164,
+      "terrain_min_interval_clearance_m": 0.09089322192539406
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.09752448301903649,
+      "stable_id": 1165,
+      "terrain_min_interval_clearance_m": 0.13066185430654365
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.78079947930366,
+      "stable_id": 1171,
+      "terrain_min_interval_clearance_m": 0.07432484593985936
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2960345160183748,
+      "stable_id": 1174,
+      "terrain_min_interval_clearance_m": 0.28720520198060984
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.7085963250935478,
+      "stable_id": 1180,
+      "terrain_min_interval_clearance_m": 0.24410371899220554
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.13117436267664928,
+      "stable_id": 1184,
+      "terrain_min_interval_clearance_m": 0.037975767151792
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.3076757266166601,
+      "stable_id": 1190,
+      "terrain_min_interval_clearance_m": 0.11795724743298826
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.8276828856167572,
+      "stable_id": 1212,
+      "terrain_min_interval_clearance_m": 0.2752357308033219
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.286362942692341,
+      "stable_id": 1222,
+      "terrain_min_interval_clearance_m": 0.2850214122492356
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.0303612202838512,
+      "stable_id": 1240,
+      "terrain_min_interval_clearance_m": 0.03555975653385874
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.1438723915576468,
+      "stable_id": 1243,
+      "terrain_min_interval_clearance_m": 0.13325369617264293
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 12,
+      "root_min_interval_clearance_m": 0.028225789419150438,
+      "stable_id": 1385,
+      "terrain_min_interval_clearance_m": 0.20397617016763564
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 9,
+      "root_min_interval_clearance_m": 0.0972783340841144,
+      "stable_id": 1386,
+      "terrain_min_interval_clearance_m": 0.16276437837181426
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 33,
+      "root_min_interval_clearance_m": 0.00233284134240197,
+      "stable_id": 1391,
+      "terrain_min_interval_clearance_m": 0.3272845645051256
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 19,
+      "root_min_interval_clearance_m": 0.0028332260038617108,
+      "stable_id": 1395,
+      "terrain_min_interval_clearance_m": 0.10401713290453943
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 25,
+      "root_min_interval_clearance_m": 0.010179577775004667,
+      "stable_id": 1403,
+      "terrain_min_interval_clearance_m": 0.26262085108993144
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 11,
+      "root_min_interval_clearance_m": 0.02744800024393068,
+      "stable_id": 1404,
+      "terrain_min_interval_clearance_m": 0.09062309941290592
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 14,
+      "root_min_interval_clearance_m": 0.0011711905049600624,
+      "stable_id": 1405,
+      "terrain_min_interval_clearance_m": 0.3133940589586485
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 12,
+      "root_min_interval_clearance_m": 0.06862527233367532,
+      "stable_id": 1406,
+      "terrain_min_interval_clearance_m": 0.2917394918832571
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 14,
+      "root_min_interval_clearance_m": 0.04198046119833232,
+      "stable_id": 1412,
+      "terrain_min_interval_clearance_m": 0.22271762119781421
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.00028577818642605557,
+      "stable_id": 1415,
+      "terrain_min_interval_clearance_m": 0.19382579568465455
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.15062243547848447,
+      "stable_id": 1416,
+      "terrain_min_interval_clearance_m": 0.19515568545453005
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.6412232363343363,
+      "stable_id": 1419,
+      "terrain_min_interval_clearance_m": 0.18031524442962787
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.13029221514395878,
+      "stable_id": 1425,
+      "terrain_min_interval_clearance_m": 0.16087520986699472
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.23098764565798158,
+      "stable_id": 1430,
+      "terrain_min_interval_clearance_m": 0.21929641233063038
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.3514513380804698,
+      "stable_id": 1435,
+      "terrain_min_interval_clearance_m": 0.26323131051566984
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.21630077711801377,
+      "stable_id": 1474,
+      "terrain_min_interval_clearance_m": 0.26860290518289737
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.19859876449735858,
+      "stable_id": 1475,
+      "terrain_min_interval_clearance_m": 0.22553408113950235
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.26420904753162144,
+      "stable_id": 1481,
+      "terrain_min_interval_clearance_m": 0.28655090558120183
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.0431420086019185,
+      "stable_id": 1633,
+      "terrain_min_interval_clearance_m": 0.04015494329095528
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.9992783405166585,
+      "stable_id": 1636,
+      "terrain_min_interval_clearance_m": 0.2000105714984689
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.0920542903728165,
+      "stable_id": 1641,
+      "terrain_min_interval_clearance_m": 0.09241936033041583
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.2783379310001182,
+      "stable_id": 1651,
+      "terrain_min_interval_clearance_m": 0.2846849577495845
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.114189963502665,
+      "stable_id": 1666,
+      "terrain_min_interval_clearance_m": 0.10845843047284626
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.9030816440391856,
+      "stable_id": 1701,
+      "terrain_min_interval_clearance_m": 0.11240393113358241
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.1640394876038185,
+      "stable_id": 1703,
+      "terrain_min_interval_clearance_m": 0.17731875544520642
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.8777431989001903,
+      "stable_id": 1704,
+      "terrain_min_interval_clearance_m": 0.2439368624167206
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.9431942505543278,
+      "stable_id": 1705,
+      "terrain_min_interval_clearance_m": 0.25332596571798716
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.0697154337043764,
+      "stable_id": 1706,
+      "terrain_min_interval_clearance_m": 0.06021551518633813
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.1424815799886563,
+      "stable_id": 1874,
+      "terrain_min_interval_clearance_m": 0.18351322469171275
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.3217257026444142,
+      "stable_id": 1878,
+      "terrain_min_interval_clearance_m": 0.31858078346761953
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.3222883686424974,
+      "stable_id": 2713,
+      "terrain_min_interval_clearance_m": 0.4041184538846388
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.3036156653903145,
+      "stable_id": 2724,
+      "terrain_min_interval_clearance_m": 0.39198646467105136
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.47201518269451914,
+      "stable_id": 9587,
+      "terrain_min_interval_clearance_m": 0.05420857160913427
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.45250745152840144,
+      "stable_id": 9590,
+      "terrain_min_interval_clearance_m": 0.05317629619501668
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.5815005370152736,
+      "stable_id": 9600,
+      "terrain_min_interval_clearance_m": 0.20738671024396207
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.33196803698400346,
+      "stable_id": 9602,
+      "terrain_min_interval_clearance_m": 0.10919466103812343
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.14309480858141754,
+      "stable_id": 9610,
+      "terrain_min_interval_clearance_m": 0.03868924290508604
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.6382095023930221,
+      "stable_id": 9611,
+      "terrain_min_interval_clearance_m": 0.046947202125301395
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.308672416367335,
+      "stable_id": 9615,
+      "terrain_min_interval_clearance_m": 0.30727262522265664
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.190186275981555,
+      "stable_id": 9638,
+      "terrain_min_interval_clearance_m": 0.20308710856559045
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 13,
+      "root_min_interval_clearance_m": 0.014042442601629901,
+      "stable_id": 9663,
+      "terrain_min_interval_clearance_m": 0.15059363737877543
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.006744009412924634,
+      "stable_id": 9666,
+      "terrain_min_interval_clearance_m": 0.3008488432966038
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.280248377714419,
+      "stable_id": 9671,
+      "terrain_min_interval_clearance_m": 0.31857665209948827
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.27733071340977455,
+      "stable_id": 9673,
+      "terrain_min_interval_clearance_m": 0.21073829357091087
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.1531517867774166,
+      "stable_id": 9676,
+      "terrain_min_interval_clearance_m": 0.15366306785659062
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.3388562107762255,
+      "stable_id": 9686,
+      "terrain_min_interval_clearance_m": 0.3702738795745525
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.15053821757140606,
+      "stable_id": 9687,
+      "terrain_min_interval_clearance_m": 0.09646169806936462
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.02586739508809721,
+      "stable_id": 9688,
+      "terrain_min_interval_clearance_m": 0.005448220299026954
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.8468310332040739,
+      "stable_id": 9734,
+      "terrain_min_interval_clearance_m": 0.20848893071079003
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.9011164219301506,
+      "stable_id": 9738,
+      "terrain_min_interval_clearance_m": 0.21503469362500227
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.8665389042686993,
+      "stable_id": 9753,
+      "terrain_min_interval_clearance_m": 0.017903055075844602
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.148680770666728,
+      "stable_id": 9757,
+      "terrain_min_interval_clearance_m": 0.15818507747712898
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.1195445449234551,
+      "stable_id": 9758,
+      "terrain_min_interval_clearance_m": 0.10334664149134397
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.3133953691542493,
+      "stable_id": 9827,
+      "terrain_min_interval_clearance_m": 0.31177227246081907
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.10632091882099992,
+      "stable_id": 12762,
+      "terrain_min_interval_clearance_m": 0.2575625735675211
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.16416057941208673,
+      "stable_id": 50099,
+      "terrain_min_interval_clearance_m": 0.12528480425934355
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.0006217165265960389,
+      "stable_id": 50104,
+      "terrain_min_interval_clearance_m": 0.09884358756219068
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.0072175465285302,
+      "stable_id": 50109,
+      "terrain_min_interval_clearance_m": 0.007212127535635993
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.0065495890967018,
+      "stable_id": 50114,
+      "terrain_min_interval_clearance_m": 0.014041022202832265
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 12,
+      "root_min_interval_clearance_m": 0.06505482161186094,
+      "stable_id": 50119,
+      "terrain_min_interval_clearance_m": 0.17852227708750323
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.1761994474019661,
+      "stable_id": 50124,
+      "terrain_min_interval_clearance_m": 0.19392563160499607
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "held_intervals": 0,
+      "proved_intervals": 11,
+      "root_min_interval_clearance_m": 0.04261161935173874,
+      "stable_id": 50129,
+      "terrain_min_interval_clearance_m": 0.1281272043661197
+    },
+    {
+      "actor": "Nursery form 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.5342891046970122,
+      "stable_id": 1,
+      "terrain_min_interval_clearance_m": 0.3117146324284344
+    },
+    {
+      "actor": "Nursery form 1",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.2726435787591148,
+      "stable_id": 5,
+      "terrain_min_interval_clearance_m": 0.32673591811719344
+    },
+    {
+      "actor": "Nursery form 1",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.2707136972201536,
+      "stable_id": 9,
+      "terrain_min_interval_clearance_m": 0.26999849295407696
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.32656132220725387,
+      "stable_id": 10,
+      "terrain_min_interval_clearance_m": 0.020375756866927087
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.2759026803935509,
+      "stable_id": 12,
+      "terrain_min_interval_clearance_m": 0.019268412180100225
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 1.0529464439527452,
+      "stable_id": 14,
+      "terrain_min_interval_clearance_m": 0.08536122059524456
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.43725212263953095,
+      "stable_id": 16,
+      "terrain_min_interval_clearance_m": 0.05368589329274946
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.9719825210766329,
+      "stable_id": 19,
+      "terrain_min_interval_clearance_m": 0.07369258547187926
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.8192101891651312,
+      "stable_id": 21,
+      "terrain_min_interval_clearance_m": 0.17408224255000324
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.22687903784675068,
+      "stable_id": 27,
+      "terrain_min_interval_clearance_m": 0.16717515511294354
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.11512892602764535,
+      "stable_id": 28,
+      "terrain_min_interval_clearance_m": 0.12390554446712819
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.12861179289774727,
+      "stable_id": 31,
+      "terrain_min_interval_clearance_m": 0.079280405482867
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.08076615848255408,
+      "stable_id": 33,
+      "terrain_min_interval_clearance_m": 0.07805755723100036
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.2599500920042508,
+      "stable_id": 34,
+      "terrain_min_interval_clearance_m": 0.17434065512025765
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.3665733156083171,
+      "stable_id": 35,
+      "terrain_min_interval_clearance_m": 0.11504839256769402
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.29589573483143516,
+      "stable_id": 39,
+      "terrain_min_interval_clearance_m": 0.021349632792804097
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.29723300026499677,
+      "stable_id": 43,
+      "terrain_min_interval_clearance_m": 0.16619608882826611
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 1.0513567711805445,
+      "stable_id": 44,
+      "terrain_min_interval_clearance_m": 0.05587708000492407
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.24946164458545583,
+      "stable_id": 46,
+      "terrain_min_interval_clearance_m": 0.18091030878676156
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 1.053841489954391,
+      "stable_id": 48,
+      "terrain_min_interval_clearance_m": 0.0643377616012654
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.3664092715908951,
+      "stable_id": 51,
+      "terrain_min_interval_clearance_m": 0.07969036657392418
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.099750962063424,
+      "stable_id": 52,
+      "terrain_min_interval_clearance_m": 0.1064870720884303
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 16,
+      "root_min_interval_clearance_m": 0.09059824796419563,
+      "stable_id": 56,
+      "terrain_min_interval_clearance_m": 0.11855499024024016
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 13,
+      "root_min_interval_clearance_m": 0.049763172556023916,
+      "stable_id": 59,
+      "terrain_min_interval_clearance_m": 0.17249491968806274
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.04603418408797055,
+      "stable_id": 60,
+      "terrain_min_interval_clearance_m": 0.07474023101255826
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.39386803760343325,
+      "stable_id": 61,
+      "terrain_min_interval_clearance_m": 0.1815134068320412
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.46030287008237625,
+      "stable_id": 63,
+      "terrain_min_interval_clearance_m": 0.07415953151355521
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.10287443366543625,
+      "stable_id": 69,
+      "terrain_min_interval_clearance_m": 0.064484156117254
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 26,
+      "root_min_interval_clearance_m": 0.031571422576419206,
+      "stable_id": 72,
+      "terrain_min_interval_clearance_m": 0.32720771454317393
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.20971779278405328,
+      "stable_id": 81,
+      "terrain_min_interval_clearance_m": 0.16149234659769027
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.23550614627854216,
+      "stable_id": 83,
+      "terrain_min_interval_clearance_m": 0.28742944009292754
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.18711014403198506,
+      "stable_id": 89,
+      "terrain_min_interval_clearance_m": 0.18468016479677113
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.46323052438502454,
+      "stable_id": 91,
+      "terrain_min_interval_clearance_m": 0.17211131135230173
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.7757758323530325,
+      "stable_id": 94,
+      "terrain_min_interval_clearance_m": 0.1709978618086002
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 1.1850275955046494,
+      "stable_id": 98,
+      "terrain_min_interval_clearance_m": 0.19021392394496253
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.6486953764250549,
+      "stable_id": 104,
+      "terrain_min_interval_clearance_m": 0.045781701296598955
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.8772523474312685,
+      "stable_id": 106,
+      "terrain_min_interval_clearance_m": 0.08406448511762984
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 1.1505287266640263,
+      "stable_id": 107,
+      "terrain_min_interval_clearance_m": 0.15624906763252724
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.0072013734897238,
+      "stable_id": 108,
+      "terrain_min_interval_clearance_m": 0.004998123096333138
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.19066099357170052,
+      "stable_id": 109,
+      "terrain_min_interval_clearance_m": 0.12225241362436749
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 1.1719856903346937,
+      "stable_id": 110,
+      "terrain_min_interval_clearance_m": 0.17706469737555267
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.5656228054890244,
+      "stable_id": 111,
+      "terrain_min_interval_clearance_m": 0.13557757587519179
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.3095686301026217,
+      "stable_id": 114,
+      "terrain_min_interval_clearance_m": 0.09547554472232056
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.6493626371704924,
+      "stable_id": 117,
+      "terrain_min_interval_clearance_m": 0.04769352974756735
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.3956828533760739,
+      "stable_id": 121,
+      "terrain_min_interval_clearance_m": 0.1337719863709409
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.7001392396318091,
+      "stable_id": 122,
+      "terrain_min_interval_clearance_m": 0.23133242396116133
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.0552694443501676,
+      "stable_id": 125,
+      "terrain_min_interval_clearance_m": 0.049983887949147134
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.171366703237434,
+      "stable_id": 128,
+      "terrain_min_interval_clearance_m": 0.17918328694803867
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 1.1873362180289737,
+      "stable_id": 134,
+      "terrain_min_interval_clearance_m": 0.2001473027129298
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.7829096711740682,
+      "stable_id": 144,
+      "terrain_min_interval_clearance_m": 0.15811021398748554
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.888275736140826,
+      "stable_id": 147,
+      "terrain_min_interval_clearance_m": 0.1894184310194911
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.824383784736163,
+      "stable_id": 148,
+      "terrain_min_interval_clearance_m": 0.13024270382128603
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.0299161975084237,
+      "stable_id": 149,
+      "terrain_min_interval_clearance_m": 0.03383554074981838
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.8825256942524511,
+      "stable_id": 150,
+      "terrain_min_interval_clearance_m": 0.03570448224745222
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.1878386033737254,
+      "stable_id": 153,
+      "terrain_min_interval_clearance_m": 0.2076281072005616
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.26488899886923,
+      "stable_id": 156,
+      "terrain_min_interval_clearance_m": 0.2864098036475121
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.1991937210860335,
+      "stable_id": 160,
+      "terrain_min_interval_clearance_m": 0.1961059229820989
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.1665864485743935,
+      "stable_id": 162,
+      "terrain_min_interval_clearance_m": 0.17774638459255634
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.192314920287076,
+      "stable_id": 165,
+      "terrain_min_interval_clearance_m": 0.20815510670670542
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.32029011896785,
+      "stable_id": 168,
+      "terrain_min_interval_clearance_m": 0.33063126288028516
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.42136569568733384,
+      "stable_id": 171,
+      "terrain_min_interval_clearance_m": 0.3700584461361526
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 10,
+      "root_min_interval_clearance_m": 0.1619989715588181,
+      "stable_id": 176,
+      "terrain_min_interval_clearance_m": 0.17908490030223098
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.06335830455397806,
+      "stable_id": 177,
+      "terrain_min_interval_clearance_m": 0.12923462885996911
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 11,
+      "root_min_interval_clearance_m": 0.21785425346780596,
+      "stable_id": 180,
+      "terrain_min_interval_clearance_m": 0.2632178367204668
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 11,
+      "root_min_interval_clearance_m": 0.2737689871357677,
+      "stable_id": 181,
+      "terrain_min_interval_clearance_m": 0.26858217392025363
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 10,
+      "root_min_interval_clearance_m": 0.028880642232612552,
+      "stable_id": 182,
+      "terrain_min_interval_clearance_m": 0.08815079972170556
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 24,
+      "root_min_interval_clearance_m": 0.05338241961866075,
+      "stable_id": 187,
+      "terrain_min_interval_clearance_m": 0.3398476456533085
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.3097269918088662,
+      "stable_id": 190,
+      "terrain_min_interval_clearance_m": 0.3480182176304043
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.3044455722912959,
+      "stable_id": 194,
+      "terrain_min_interval_clearance_m": 0.3478671418852981
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.12048195970184761,
+      "stable_id": 197,
+      "terrain_min_interval_clearance_m": 0.2438430464931729
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.054288276783625466,
+      "stable_id": 198,
+      "terrain_min_interval_clearance_m": 0.17784390728723998
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.23165441143137122,
+      "stable_id": 213,
+      "terrain_min_interval_clearance_m": 0.1555815751537679
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.1059628569351736,
+      "stable_id": 215,
+      "terrain_min_interval_clearance_m": 0.11344695528498988
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.1370896420548133,
+      "stable_id": 220,
+      "terrain_min_interval_clearance_m": 0.13618354902443108
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.1711883214442962,
+      "stable_id": 248,
+      "terrain_min_interval_clearance_m": 0.2361308007643684
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.12048147227067918,
+      "stable_id": 251,
+      "terrain_min_interval_clearance_m": 0.13623511895027574
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.08970654925136734,
+      "stable_id": 254,
+      "terrain_min_interval_clearance_m": 0.1260788777078531
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 10,
+      "root_min_interval_clearance_m": 0.30402349052526273,
+      "stable_id": 256,
+      "terrain_min_interval_clearance_m": 0.29291696162616576
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 9,
+      "root_min_interval_clearance_m": 0.1907986738162415,
+      "stable_id": 259,
+      "terrain_min_interval_clearance_m": 0.22962641743639714
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 13,
+      "root_min_interval_clearance_m": 0.04934975339626546,
+      "stable_id": 261,
+      "terrain_min_interval_clearance_m": 0.3486876604875523
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.40685595735099267,
+      "stable_id": 264,
+      "terrain_min_interval_clearance_m": 0.3088027906863441
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.1817187855568951,
+      "stable_id": 277,
+      "terrain_min_interval_clearance_m": 0.1733644975038196
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.8754594148355799,
+      "stable_id": 297,
+      "terrain_min_interval_clearance_m": 0.21654783684542342
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.2121129484046429,
+      "stable_id": 331,
+      "terrain_min_interval_clearance_m": 0.11882276820403302
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.2038605495407435,
+      "stable_id": 367,
+      "terrain_min_interval_clearance_m": 0.19001056597322327
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.3814674883451403,
+      "stable_id": 368,
+      "terrain_min_interval_clearance_m": 0.2529815078520889
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.4205537668256667,
+      "stable_id": 370,
+      "terrain_min_interval_clearance_m": 0.2221412264003906
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.3422944456618742,
+      "stable_id": 376,
+      "terrain_min_interval_clearance_m": 0.3421572765701583
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.34029404571284183,
+      "stable_id": 1160,
+      "terrain_min_interval_clearance_m": 0.08822644808953194
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.15407179503574353,
+      "stable_id": 1166,
+      "terrain_min_interval_clearance_m": 0.1524312571374505
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.27190255124428164,
+      "stable_id": 1170,
+      "terrain_min_interval_clearance_m": 0.19661039484438186
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.8018476158430561,
+      "stable_id": 1175,
+      "terrain_min_interval_clearance_m": 0.27351516499407647
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.212767667980152,
+      "stable_id": 1177,
+      "terrain_min_interval_clearance_m": 0.09943173433178774
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.5782111106464176,
+      "stable_id": 1181,
+      "terrain_min_interval_clearance_m": 0.2304286631994705
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.6384805632219882,
+      "stable_id": 1191,
+      "terrain_min_interval_clearance_m": 0.02688169028825694
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.7138352715846309,
+      "stable_id": 1192,
+      "terrain_min_interval_clearance_m": 0.07296678737375067
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2257053575925838,
+      "stable_id": 1219,
+      "terrain_min_interval_clearance_m": 0.22140676222141914
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.1740251723814956,
+      "stable_id": 1239,
+      "terrain_min_interval_clearance_m": 0.16798044623360317
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.1036284616572747,
+      "stable_id": 1297,
+      "terrain_min_interval_clearance_m": 0.09922436167014659
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 31,
+      "root_min_interval_clearance_m": 0.008424007246872867,
+      "stable_id": 1379,
+      "terrain_min_interval_clearance_m": 0.29259225533363253
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 9,
+      "root_min_interval_clearance_m": 0.017495478615786042,
+      "stable_id": 1380,
+      "terrain_min_interval_clearance_m": 0.02700346574353671
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 11,
+      "root_min_interval_clearance_m": 0.02291564266785806,
+      "stable_id": 1381,
+      "terrain_min_interval_clearance_m": 0.11057717743312341
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 37,
+      "root_min_interval_clearance_m": 0.014541333543642843,
+      "stable_id": 1384,
+      "terrain_min_interval_clearance_m": 0.25926862827662067
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 34,
+      "root_min_interval_clearance_m": 0.004147885965894327,
+      "stable_id": 1389,
+      "terrain_min_interval_clearance_m": 0.3106035432463936
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 17,
+      "root_min_interval_clearance_m": 0.061787061621925154,
+      "stable_id": 1396,
+      "terrain_min_interval_clearance_m": 0.3021643212234677
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 22,
+      "root_min_interval_clearance_m": 0.0008071160144984546,
+      "stable_id": 1399,
+      "terrain_min_interval_clearance_m": 0.30280438539566107
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 10,
+      "root_min_interval_clearance_m": 0.13912686380464284,
+      "stable_id": 1400,
+      "terrain_min_interval_clearance_m": 0.2222465209952209
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 23,
+      "root_min_interval_clearance_m": 0.004145908331725456,
+      "stable_id": 1401,
+      "terrain_min_interval_clearance_m": 0.2977618846034146
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 15,
+      "root_min_interval_clearance_m": 0.014526022368486657,
+      "stable_id": 1402,
+      "terrain_min_interval_clearance_m": 0.31812382524925376
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.26116176781135314,
+      "stable_id": 1411,
+      "terrain_min_interval_clearance_m": 0.24123549926488588
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.027121748399236534,
+      "stable_id": 1417,
+      "terrain_min_interval_clearance_m": 0.38377656121115855
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.26576464525882937,
+      "stable_id": 1421,
+      "terrain_min_interval_clearance_m": 0.2290606094827551
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.03171098926886773,
+      "stable_id": 1424,
+      "terrain_min_interval_clearance_m": 0.053963455421202795
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.19615797687534664,
+      "stable_id": 1428,
+      "terrain_min_interval_clearance_m": 0.20045808305776128
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.2684124230977768,
+      "stable_id": 1433,
+      "terrain_min_interval_clearance_m": 0.29573935882059266
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.3630617347874663,
+      "stable_id": 1434,
+      "terrain_min_interval_clearance_m": 0.265374109691088
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.1105060063550436,
+      "stable_id": 1437,
+      "terrain_min_interval_clearance_m": 0.1383313761753913
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.21641502002663726,
+      "stable_id": 1439,
+      "terrain_min_interval_clearance_m": 0.18427555336335671
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.3396896479788618,
+      "stable_id": 1441,
+      "terrain_min_interval_clearance_m": 0.31373186107253603
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.07486448774716081,
+      "stable_id": 1472,
+      "terrain_min_interval_clearance_m": 0.06306367379978603
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.28164327399822825,
+      "stable_id": 1476,
+      "terrain_min_interval_clearance_m": 0.2055401491968704
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.6306325876031889,
+      "stable_id": 1632,
+      "terrain_min_interval_clearance_m": 0.06995675815944281
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.0774107029539453,
+      "stable_id": 1635,
+      "terrain_min_interval_clearance_m": 0.10400309875078893
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.539567366996267,
+      "stable_id": 1637,
+      "terrain_min_interval_clearance_m": 0.07959548805487529
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.0528871880393174,
+      "stable_id": 1639,
+      "terrain_min_interval_clearance_m": 0.06238056784536924
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.9222331192555459,
+      "stable_id": 1643,
+      "terrain_min_interval_clearance_m": 0.2787430217959047
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 1.206839269179331,
+      "stable_id": 1645,
+      "terrain_min_interval_clearance_m": 0.21199988049026758
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.3195082347050318,
+      "stable_id": 1646,
+      "terrain_min_interval_clearance_m": 0.30574606572634594
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.0143551195323957,
+      "stable_id": 1647,
+      "terrain_min_interval_clearance_m": 0.01036076324203591
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.1472271322320402,
+      "stable_id": 1649,
+      "terrain_min_interval_clearance_m": 0.12796779533268565
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.206260480989402,
+      "stable_id": 1655,
+      "terrain_min_interval_clearance_m": 0.21129741679834999
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.13239291638365014,
+      "stable_id": 1684,
+      "terrain_min_interval_clearance_m": 0.040652040069993164
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.9029933242320579,
+      "stable_id": 1702,
+      "terrain_min_interval_clearance_m": 0.1586238257323584
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.0265643694548257,
+      "stable_id": 1716,
+      "terrain_min_interval_clearance_m": 0.00917908148960657
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.13293816752201626,
+      "stable_id": 1932,
+      "terrain_min_interval_clearance_m": 0.021226379218522586
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2407060145587365,
+      "stable_id": 1934,
+      "terrain_min_interval_clearance_m": 0.23536319717427567
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.2564512701677806,
+      "stable_id": 2617,
+      "terrain_min_interval_clearance_m": 0.23533037217722702
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.4502593947893838,
+      "stable_id": 9588,
+      "terrain_min_interval_clearance_m": 0.04298234266178967
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.1062182144071697,
+      "stable_id": 9596,
+      "terrain_min_interval_clearance_m": 0.09134591002464801
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.2339936003337897,
+      "stable_id": 9603,
+      "terrain_min_interval_clearance_m": 0.049541905117982496
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.6366161492592926,
+      "stable_id": 9604,
+      "terrain_min_interval_clearance_m": 0.21882006424976777
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.1752903443658238,
+      "stable_id": 9614,
+      "terrain_min_interval_clearance_m": 0.1836769832956509
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.3321785013070584,
+      "stable_id": 9649,
+      "terrain_min_interval_clearance_m": 0.3343801168180466
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 12,
+      "root_min_interval_clearance_m": 0.0397982264150607,
+      "stable_id": 9665,
+      "terrain_min_interval_clearance_m": 0.3186769603657693
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.031397881819373974,
+      "stable_id": 9674,
+      "terrain_min_interval_clearance_m": 0.052443798339105056
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.28872005044493365,
+      "stable_id": 9691,
+      "terrain_min_interval_clearance_m": 0.24633143771881427
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.9737107492701604,
+      "stable_id": 9733,
+      "terrain_min_interval_clearance_m": 0.09597763030665502
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 1.0330157375817404,
+      "stable_id": 9752,
+      "terrain_min_interval_clearance_m": 0.030917573153292893
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.9354798932869306,
+      "stable_id": 9754,
+      "terrain_min_interval_clearance_m": 0.2734046586748779
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.10541180387077187,
+      "stable_id": 9809,
+      "terrain_min_interval_clearance_m": 0.036476367927538784
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.017691942938383942,
+      "stable_id": 10051,
+      "terrain_min_interval_clearance_m": 0.3397489743109546
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.31075491538431077,
+      "stable_id": 12800,
+      "terrain_min_interval_clearance_m": 0.36412688838111085
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.23134908170246582,
+      "stable_id": 50100,
+      "terrain_min_interval_clearance_m": 0.13972037185079259
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.004823019571406184,
+      "stable_id": 50105,
+      "terrain_min_interval_clearance_m": 0.033863443802865954
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.8898034880442977,
+      "stable_id": 50110,
+      "terrain_min_interval_clearance_m": 0.007819222799368501
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.7241115431728258,
+      "stable_id": 50115,
+      "terrain_min_interval_clearance_m": 0.22380295204345815
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 14,
+      "root_min_interval_clearance_m": 0.04904653096482714,
+      "stable_id": 50120,
+      "terrain_min_interval_clearance_m": 0.17224320602258827
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.885718750128357,
+      "stable_id": 50125,
+      "terrain_min_interval_clearance_m": 0.14755281245822924
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "held_intervals": 0,
+      "proved_intervals": 9,
+      "root_min_interval_clearance_m": 0.12035998736779563,
+      "stable_id": 50130,
+      "terrain_min_interval_clearance_m": 0.09930160398400384
+    },
+    {
+      "actor": "Nursery form 2",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.6647870122796622,
+      "stable_id": 2,
+      "terrain_min_interval_clearance_m": 0.2802243962130127
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.2934490931792686,
+      "stable_id": 40,
+      "terrain_min_interval_clearance_m": 0.06464675577186324
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 22,
+      "root_min_interval_clearance_m": 0.03757351449723334,
+      "stable_id": 58,
+      "terrain_min_interval_clearance_m": 0.3217456396366328
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.10017143097200676,
+      "stable_id": 73,
+      "terrain_min_interval_clearance_m": 0.1659476996071958
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.20665950481394812,
+      "stable_id": 87,
+      "terrain_min_interval_clearance_m": 0.12146151334829809
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.5336717167684902,
+      "stable_id": 113,
+      "terrain_min_interval_clearance_m": 0.18387397366480876
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.2790113666533938,
+      "stable_id": 123,
+      "terrain_min_interval_clearance_m": 0.28499018829917877
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.6977843936907653,
+      "stable_id": 135,
+      "terrain_min_interval_clearance_m": 0.009365187725026066
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.15062736628065443,
+      "stable_id": 145,
+      "terrain_min_interval_clearance_m": 0.09956021480948438
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.11662908396285565,
+      "stable_id": 175,
+      "terrain_min_interval_clearance_m": 0.15446712659277395
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.0490439147526347,
+      "stable_id": 179,
+      "terrain_min_interval_clearance_m": 0.205390388979514
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.06310466391767577,
+      "stable_id": 247,
+      "terrain_min_interval_clearance_m": 0.15591499544655804
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.04009259780559349,
+      "stable_id": 258,
+      "terrain_min_interval_clearance_m": 0.16279072169004866
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.07906768482358895,
+      "stable_id": 269,
+      "terrain_min_interval_clearance_m": 0.024226162330559207
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.0323065554794173,
+      "stable_id": 270,
+      "terrain_min_interval_clearance_m": 0.13639173490290812
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.1638836081365158,
+      "stable_id": 271,
+      "terrain_min_interval_clearance_m": 0.2567939264728902
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.2692027815126625,
+      "stable_id": 330,
+      "terrain_min_interval_clearance_m": 0.2870767890890289
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.44375195288571523,
+      "stable_id": 398,
+      "terrain_min_interval_clearance_m": 0.3820232509216079
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.6050962838876965,
+      "stable_id": 1168,
+      "terrain_min_interval_clearance_m": 0.055652749112784186
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2749693594591327,
+      "stable_id": 1236,
+      "terrain_min_interval_clearance_m": 0.2743485914438007
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 17,
+      "root_min_interval_clearance_m": 0.02012249153150769,
+      "stable_id": 1387,
+      "terrain_min_interval_clearance_m": 0.3050972189526774
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 8,
+      "root_min_interval_clearance_m": 0.07945042706783562,
+      "stable_id": 1390,
+      "terrain_min_interval_clearance_m": 0.0992952660391704
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 28,
+      "root_min_interval_clearance_m": 0.004441727819376906,
+      "stable_id": 1392,
+      "terrain_min_interval_clearance_m": 0.3291086888262163
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 10,
+      "root_min_interval_clearance_m": 0.07002380957653065,
+      "stable_id": 1394,
+      "terrain_min_interval_clearance_m": 0.1727184430932533
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.23621982425374816,
+      "stable_id": 1408,
+      "terrain_min_interval_clearance_m": 0.2518303048986692
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.15367299506634724,
+      "stable_id": 1429,
+      "terrain_min_interval_clearance_m": 0.06635892107965649
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.4095184558600128,
+      "stable_id": 1473,
+      "terrain_min_interval_clearance_m": 0.25294981682102535
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.30481405692579266,
+      "stable_id": 1479,
+      "terrain_min_interval_clearance_m": 0.21150102909822352
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 0.8768923847220217,
+      "stable_id": 1630,
+      "terrain_min_interval_clearance_m": 0.10681375413772248
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.9583326342483395,
+      "stable_id": 1631,
+      "terrain_min_interval_clearance_m": 0.2695229494311658
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.10874557999243506,
+      "stable_id": 1644,
+      "terrain_min_interval_clearance_m": 0.0516157643000197
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.0909900552618397,
+      "stable_id": 1648,
+      "terrain_min_interval_clearance_m": 0.0890056642660819
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.2375150573321476,
+      "stable_id": 1652,
+      "terrain_min_interval_clearance_m": 0.24421552520992337
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.3331882212742094,
+      "stable_id": 1692,
+      "terrain_min_interval_clearance_m": 0.32042446859508433
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2562549949624304,
+      "stable_id": 1725,
+      "terrain_min_interval_clearance_m": 0.23736589926429344
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 1.2844613093362236,
+      "stable_id": 1938,
+      "terrain_min_interval_clearance_m": 0.2816765188502601
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 1,
+      "root_min_interval_clearance_m": 0.22718092885486052,
+      "stable_id": 2712,
+      "terrain_min_interval_clearance_m": 0.2744685929093403
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.1415608913792913,
+      "stable_id": 9669,
+      "terrain_min_interval_clearance_m": 0.16778065679323323
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.23819027802401044,
+      "stable_id": 9672,
+      "terrain_min_interval_clearance_m": 0.19287856761061709
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.9029987774157922,
+      "stable_id": 9736,
+      "terrain_min_interval_clearance_m": 0.2536351384585227
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 1.0337159783834846,
+      "stable_id": 9737,
+      "terrain_min_interval_clearance_m": 0.24765706552114697
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 0.25096451993929714,
+      "stable_id": 12827,
+      "terrain_min_interval_clearance_m": 0.40094682660226366
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 4,
+      "root_min_interval_clearance_m": 0.3527653195647279,
+      "stable_id": 40765,
+      "terrain_min_interval_clearance_m": 0.3840500548803763
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.3339876073724457,
+      "stable_id": 50101,
+      "terrain_min_interval_clearance_m": 0.08499351887816214
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 6,
+      "root_min_interval_clearance_m": 0.34995370343039983,
+      "stable_id": 50106,
+      "terrain_min_interval_clearance_m": 0.09021036042490521
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.40889344575727815,
+      "stable_id": 50111,
+      "terrain_min_interval_clearance_m": 0.020159137927270795
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 5,
+      "root_min_interval_clearance_m": 1.0174342008954715,
+      "stable_id": 50116,
+      "terrain_min_interval_clearance_m": 0.03114040619818335
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 12,
+      "root_min_interval_clearance_m": 0.027411335292741645,
+      "stable_id": 50121,
+      "terrain_min_interval_clearance_m": 0.17325394046010295
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 3,
+      "root_min_interval_clearance_m": 0.9995817527236156,
+      "stable_id": 50126,
+      "terrain_min_interval_clearance_m": 0.01023408404013047
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "held_intervals": 0,
+      "proved_intervals": 7,
+      "root_min_interval_clearance_m": 0.3637577437276972,
+      "stable_id": 50131,
+      "terrain_min_interval_clearance_m": 0.12427470847542652
+    },
+    {
+      "actor": "Nursery form 3",
+      "held_intervals": 0,
+      "proved_intervals": 2,
+      "root_min_interval_clearance_m": 1.2406239778976735,
+      "stable_id": 7,
+      "terrain_min_interval_clearance_m": 0.24352388241760178
+    }
+  ],
+  "schema": "anuxeve.sweetgum.first-autumn-v451-actual-rounded-root-v22-v221-physical-soil-continuous-early-source",
+  "scope": "Continuous mathematical source bound on original actual prospective V21 root tapered source and low-trunk swept triangle AABBs, full true donor triangles and both native terrain triangulations, exact V42 source early path. Whole bole/branches, native GN float execution and optics remain separate.",
+  "source_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "source_finite_proof_sha256": "5ae5904367e5d972848d711f2e1aa9e82d9f24b35268008849b2176f41c20102",
+  "source_plan_sha256": "d9faaa4d36c1aac93aff39b2123602f7e5892b564fd5380f36342d16c50828b4"
+}

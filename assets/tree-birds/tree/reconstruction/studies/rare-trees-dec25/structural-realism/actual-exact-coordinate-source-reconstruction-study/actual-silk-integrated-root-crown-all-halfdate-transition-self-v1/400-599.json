@@ -1,0 +1,1017 @@
+{
+  "scope": "Actual integrated root crown transition nonadjacent strict source halfdate self contacts, both source fans. Continuous root roof XY embedding and positive linear vertical separations from old upper and buried underside independently bound. No final native/optic acceptance.",
+  "actual_age_source_sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+  "actual_source_continuous_xy_receipt_sha256": "885ff791053ba101d63c67693c363793e8f4b083e72da2ec5ff7d1c4f43a679a",
+  "actual_continuous_linear_old_upper_above_roof_lower_m": 0.26842549443244934,
+  "actual_continuous_linear_roof_above_buried_under_lower_m": 0.036933320574462414,
+  "actual_halfdate_index_range": [
+    400,
+    599
+  ],
+  "actual_halfdate_count": 200,
+  "actual_transition_nonadjacent_narrow_checks": 474745,
+  "actual_all_source_transition_halfdate_self_pass": true,
+  "actual_held_contact_rows": [],
+  "rows": [
+    {
+      "frame": 201.0,
+      "actual_transition_nonadjacent_narrow_checks": 5645,
+      "actual_held": []
+    },
+    {
+      "frame": 201.5,
+      "actual_transition_nonadjacent_narrow_checks": 5611,
+      "actual_held": []
+    },
+    {
+      "frame": 202.0,
+      "actual_transition_nonadjacent_narrow_checks": 5507,
+      "actual_held": []
+    },
+    {
+      "frame": 202.5,
+      "actual_transition_nonadjacent_narrow_checks": 5491,
+      "actual_held": []
+    },
+    {
+      "frame": 203.0,
+      "actual_transition_nonadjacent_narrow_checks": 5375,
+      "actual_held": []
+    },
+    {
+      "frame": 203.5,
+      "actual_transition_nonadjacent_narrow_checks": 5253,
+      "actual_held": []
+    },
+    {
+      "frame": 204.0,
+      "actual_transition_nonadjacent_narrow_checks": 5249,
+      "actual_held": []
+    },
+    {
+      "frame": 204.5,
+      "actual_transition_nonadjacent_narrow_checks": 5223,
+      "actual_held": []
+    },
+    {
+      "frame": 205.0,
+      "actual_transition_nonadjacent_narrow_checks": 5119,
+      "actual_held": []
+    },
+    {
+      "frame": 205.5,
+      "actual_transition_nonadjacent_narrow_checks": 5080,
+      "actual_held": []
+    },
+    {
+      "frame": 206.0,
+      "actual_transition_nonadjacent_narrow_checks": 5056,
+      "actual_held": []
+    },
+    {
+      "frame": 206.5,
+      "actual_transition_nonadjacent_narrow_checks": 4926,
+      "actual_held": []
+    },
+    {
+      "frame": 207.0,
+      "actual_transition_nonadjacent_narrow_checks": 4896,
+      "actual_held": []
+    },
+    {
+      "frame": 207.5,
+      "actual_transition_nonadjacent_narrow_checks": 4896,
+      "actual_held": []
+    },
+    {
+      "frame": 208.0,
+      "actual_transition_nonadjacent_narrow_checks": 4896,
+      "actual_held": []
+    },
+    {
+      "frame": 208.5,
+      "actual_transition_nonadjacent_narrow_checks": 4818,
+      "actual_held": []
+    },
+    {
+      "frame": 209.0,
+      "actual_transition_nonadjacent_narrow_checks": 4714,
+      "actual_held": []
+    },
+    {
+      "frame": 209.5,
+      "actual_transition_nonadjacent_narrow_checks": 4658,
+      "actual_held": []
+    },
+    {
+      "frame": 210.0,
+      "actual_transition_nonadjacent_narrow_checks": 4506,
+      "actual_held": []
+    },
+    {
+      "frame": 210.5,
+      "actual_transition_nonadjacent_narrow_checks": 4402,
+      "actual_held": []
+    },
+    {
+      "frame": 211.0,
+      "actual_transition_nonadjacent_narrow_checks": 4374,
+      "actual_held": []
+    },
+    {
+      "frame": 211.5,
+      "actual_transition_nonadjacent_narrow_checks": 4348,
+      "actual_held": []
+    },
+    {
+      "frame": 212.0,
+      "actual_transition_nonadjacent_narrow_checks": 4322,
+      "actual_held": []
+    },
+    {
+      "frame": 212.5,
+      "actual_transition_nonadjacent_narrow_checks": 4293,
+      "actual_held": []
+    },
+    {
+      "frame": 213.0,
+      "actual_transition_nonadjacent_narrow_checks": 4241,
+      "actual_held": []
+    },
+    {
+      "frame": 213.5,
+      "actual_transition_nonadjacent_narrow_checks": 4186,
+      "actual_held": []
+    },
+    {
+      "frame": 214.0,
+      "actual_transition_nonadjacent_narrow_checks": 4118,
+      "actual_held": []
+    },
+    {
+      "frame": 214.5,
+      "actual_transition_nonadjacent_narrow_checks": 4040,
+      "actual_held": []
+    },
+    {
+      "frame": 215.0,
+      "actual_transition_nonadjacent_narrow_checks": 3990,
+      "actual_held": []
+    },
+    {
+      "frame": 215.5,
+      "actual_transition_nonadjacent_narrow_checks": 3975,
+      "actual_held": []
+    },
+    {
+      "frame": 216.0,
+      "actual_transition_nonadjacent_narrow_checks": 3944,
+      "actual_held": []
+    },
+    {
+      "frame": 216.5,
+      "actual_transition_nonadjacent_narrow_checks": 3889,
+      "actual_held": []
+    },
+    {
+      "frame": 217.0,
+      "actual_transition_nonadjacent_narrow_checks": 3855,
+      "actual_held": []
+    },
+    {
+      "frame": 217.5,
+      "actual_transition_nonadjacent_narrow_checks": 3751,
+      "actual_held": []
+    },
+    {
+      "frame": 218.0,
+      "actual_transition_nonadjacent_narrow_checks": 3725,
+      "actual_held": []
+    },
+    {
+      "frame": 218.5,
+      "actual_transition_nonadjacent_narrow_checks": 3671,
+      "actual_held": []
+    },
+    {
+      "frame": 219.0,
+      "actual_transition_nonadjacent_narrow_checks": 3633,
+      "actual_held": []
+    },
+    {
+      "frame": 219.5,
+      "actual_transition_nonadjacent_narrow_checks": 3581,
+      "actual_held": []
+    },
+    {
+      "frame": 220.0,
+      "actual_transition_nonadjacent_narrow_checks": 3520,
+      "actual_held": []
+    },
+    {
+      "frame": 220.5,
+      "actual_transition_nonadjacent_narrow_checks": 3488,
+      "actual_held": []
+    },
+    {
+      "frame": 221.0,
+      "actual_transition_nonadjacent_narrow_checks": 3436,
+      "actual_held": []
+    },
+    {
+      "frame": 221.5,
+      "actual_transition_nonadjacent_narrow_checks": 3403,
+      "actual_held": []
+    },
+    {
+      "frame": 222.0,
+      "actual_transition_nonadjacent_narrow_checks": 3377,
+      "actual_held": []
+    },
+    {
+      "frame": 222.5,
+      "actual_transition_nonadjacent_narrow_checks": 3325,
+      "actual_held": []
+    },
+    {
+      "frame": 223.0,
+      "actual_transition_nonadjacent_narrow_checks": 3299,
+      "actual_held": []
+    },
+    {
+      "frame": 223.5,
+      "actual_transition_nonadjacent_narrow_checks": 3234,
+      "actual_held": []
+    },
+    {
+      "frame": 224.0,
+      "actual_transition_nonadjacent_narrow_checks": 3174,
+      "actual_held": []
+    },
+    {
+      "frame": 224.5,
+      "actual_transition_nonadjacent_narrow_checks": 3104,
+      "actual_held": []
+    },
+    {
+      "frame": 225.0,
+      "actual_transition_nonadjacent_narrow_checks": 3075,
+      "actual_held": []
+    },
+    {
+      "frame": 225.5,
+      "actual_transition_nonadjacent_narrow_checks": 3071,
+      "actual_held": []
+    },
+    {
+      "frame": 226.0,
+      "actual_transition_nonadjacent_narrow_checks": 2990,
+      "actual_held": []
+    },
+    {
+      "frame": 226.5,
+      "actual_transition_nonadjacent_narrow_checks": 2940,
+      "actual_held": []
+    },
+    {
+      "frame": 227.0,
+      "actual_transition_nonadjacent_narrow_checks": 2937,
+      "actual_held": []
+    },
+    {
+      "frame": 227.5,
+      "actual_transition_nonadjacent_narrow_checks": 2908,
+      "actual_held": []
+    },
+    {
+      "frame": 228.0,
+      "actual_transition_nonadjacent_narrow_checks": 2878,
+      "actual_held": []
+    },
+    {
+      "frame": 228.5,
+      "actual_transition_nonadjacent_narrow_checks": 2800,
+      "actual_held": []
+    },
+    {
+      "frame": 229.0,
+      "actual_transition_nonadjacent_narrow_checks": 2700,
+      "actual_held": []
+    },
+    {
+      "frame": 229.5,
+      "actual_transition_nonadjacent_narrow_checks": 2692,
+      "actual_held": []
+    },
+    {
+      "frame": 230.0,
+      "actual_transition_nonadjacent_narrow_checks": 2660,
+      "actual_held": []
+    },
+    {
+      "frame": 230.5,
+      "actual_transition_nonadjacent_narrow_checks": 2632,
+      "actual_held": []
+    },
+    {
+      "frame": 231.0,
+      "actual_transition_nonadjacent_narrow_checks": 2598,
+      "actual_held": []
+    },
+    {
+      "frame": 231.5,
+      "actual_transition_nonadjacent_narrow_checks": 2586,
+      "actual_held": []
+    },
+    {
+      "frame": 232.0,
+      "actual_transition_nonadjacent_narrow_checks": 2576,
+      "actual_held": []
+    },
+    {
+      "frame": 232.5,
+      "actual_transition_nonadjacent_narrow_checks": 2523,
+      "actual_held": []
+    },
+    {
+      "frame": 233.0,
+      "actual_transition_nonadjacent_narrow_checks": 2470,
+      "actual_held": []
+    },
+    {
+      "frame": 233.5,
+      "actual_transition_nonadjacent_narrow_checks": 2444,
+      "actual_held": []
+    },
+    {
+      "frame": 234.0,
+      "actual_transition_nonadjacent_narrow_checks": 2444,
+      "actual_held": []
+    },
+    {
+      "frame": 234.5,
+      "actual_transition_nonadjacent_narrow_checks": 2398,
+      "actual_held": []
+    },
+    {
+      "frame": 235.0,
+      "actual_transition_nonadjacent_narrow_checks": 2394,
+      "actual_held": []
+    },
+    {
+      "frame": 235.5,
+      "actual_transition_nonadjacent_narrow_checks": 2367,
+      "actual_held": []
+    },
+    {
+      "frame": 236.0,
+      "actual_transition_nonadjacent_narrow_checks": 2365,
+      "actual_held": []
+    },
+    {
+      "frame": 236.5,
+      "actual_transition_nonadjacent_narrow_checks": 2362,
+      "actual_held": []
+    },
+    {
+      "frame": 237.0,
+      "actual_transition_nonadjacent_narrow_checks": 2315,
+      "actual_held": []
+    },
+    {
+      "frame": 237.5,
+      "actual_transition_nonadjacent_narrow_checks": 2304,
+      "actual_held": []
+    },
+    {
+      "frame": 238.0,
+      "actual_transition_nonadjacent_narrow_checks": 2275,
+      "actual_held": []
+    },
+    {
+      "frame": 238.5,
+      "actual_transition_nonadjacent_narrow_checks": 2275,
+      "actual_held": []
+    },
+    {
+      "frame": 239.0,
+      "actual_transition_nonadjacent_narrow_checks": 2279,
+      "actual_held": []
+    },
+    {
+      "frame": 239.5,
+      "actual_transition_nonadjacent_narrow_checks": 2249,
+      "actual_held": []
+    },
+    {
+      "frame": 240.0,
+      "actual_transition_nonadjacent_narrow_checks": 2190,
+      "actual_held": []
+    },
+    {
+      "frame": 240.5,
+      "actual_transition_nonadjacent_narrow_checks": 2190,
+      "actual_held": []
+    },
+    {
+      "frame": 241.0,
+      "actual_transition_nonadjacent_narrow_checks": 2176,
+      "actual_held": []
+    },
+    {
+      "frame": 241.5,
+      "actual_transition_nonadjacent_narrow_checks": 2176,
+      "actual_held": []
+    },
+    {
+      "frame": 242.0,
+      "actual_transition_nonadjacent_narrow_checks": 2148,
+      "actual_held": []
+    },
+    {
+      "frame": 242.5,
+      "actual_transition_nonadjacent_narrow_checks": 2145,
+      "actual_held": []
+    },
+    {
+      "frame": 243.0,
+      "actual_transition_nonadjacent_narrow_checks": 2122,
+      "actual_held": []
+    },
+    {
+      "frame": 243.5,
+      "actual_transition_nonadjacent_narrow_checks": 2122,
+      "actual_held": []
+    },
+    {
+      "frame": 244.0,
+      "actual_transition_nonadjacent_narrow_checks": 2096,
+      "actual_held": []
+    },
+    {
+      "frame": 244.5,
+      "actual_transition_nonadjacent_narrow_checks": 2070,
+      "actual_held": []
+    },
+    {
+      "frame": 245.0,
+      "actual_transition_nonadjacent_narrow_checks": 2045,
+      "actual_held": []
+    },
+    {
+      "frame": 245.5,
+      "actual_transition_nonadjacent_narrow_checks": 2049,
+      "actual_held": []
+    },
+    {
+      "frame": 246.0,
+      "actual_transition_nonadjacent_narrow_checks": 2035,
+      "actual_held": []
+    },
+    {
+      "frame": 246.5,
+      "actual_transition_nonadjacent_narrow_checks": 1997,
+      "actual_held": []
+    },
+    {
+      "frame": 247.0,
+      "actual_transition_nonadjacent_narrow_checks": 1989,
+      "actual_held": []
+    },
+    {
+      "frame": 247.5,
+      "actual_transition_nonadjacent_narrow_checks": 1931,
+      "actual_held": []
+    },
+    {
+      "frame": 248.0,
+      "actual_transition_nonadjacent_narrow_checks": 1925,
+      "actual_held": []
+    },
+    {
+      "frame": 248.5,
+      "actual_transition_nonadjacent_narrow_checks": 1890,
+      "actual_held": []
+    },
+    {
+      "frame": 249.0,
+      "actual_transition_nonadjacent_narrow_checks": 1838,
+      "actual_held": []
+    },
+    {
+      "frame": 249.5,
+      "actual_transition_nonadjacent_narrow_checks": 1838,
+      "actual_held": []
+    },
+    {
+      "frame": 250.0,
+      "actual_transition_nonadjacent_narrow_checks": 1822,
+      "actual_held": []
+    },
+    {
+      "frame": 250.5,
+      "actual_transition_nonadjacent_narrow_checks": 1796,
+      "actual_held": []
+    },
+    {
+      "frame": 251.0,
+      "actual_transition_nonadjacent_narrow_checks": 1795,
+      "actual_held": []
+    },
+    {
+      "frame": 251.5,
+      "actual_transition_nonadjacent_narrow_checks": 1779,
+      "actual_held": []
+    },
+    {
+      "frame": 252.0,
+      "actual_transition_nonadjacent_narrow_checks": 1727,
+      "actual_held": []
+    },
+    {
+      "frame": 252.5,
+      "actual_transition_nonadjacent_narrow_checks": 1727,
+      "actual_held": []
+    },
+    {
+      "frame": 253.0,
+      "actual_transition_nonadjacent_narrow_checks": 1706,
+      "actual_held": []
+    },
+    {
+      "frame": 253.5,
+      "actual_transition_nonadjacent_narrow_checks": 1690,
+      "actual_held": []
+    },
+    {
+      "frame": 254.0,
+      "actual_transition_nonadjacent_narrow_checks": 1717,
+      "actual_held": []
+    },
+    {
+      "frame": 254.5,
+      "actual_transition_nonadjacent_narrow_checks": 1726,
+      "actual_held": []
+    },
+    {
+      "frame": 255.0,
+      "actual_transition_nonadjacent_narrow_checks": 1716,
+      "actual_held": []
+    },
+    {
+      "frame": 255.5,
+      "actual_transition_nonadjacent_narrow_checks": 1661,
+      "actual_held": []
+    },
+    {
+      "frame": 256.0,
+      "actual_transition_nonadjacent_narrow_checks": 1657,
+      "actual_held": []
+    },
+    {
+      "frame": 256.5,
+      "actual_transition_nonadjacent_narrow_checks": 1654,
+      "actual_held": []
+    },
+    {
+      "frame": 257.0,
+      "actual_transition_nonadjacent_narrow_checks": 1654,
+      "actual_held": []
+    },
+    {
+      "frame": 257.5,
+      "actual_transition_nonadjacent_narrow_checks": 1645,
+      "actual_held": []
+    },
+    {
+      "frame": 258.0,
+      "actual_transition_nonadjacent_narrow_checks": 1631,
+      "actual_held": []
+    },
+    {
+      "frame": 258.5,
+      "actual_transition_nonadjacent_narrow_checks": 1628,
+      "actual_held": []
+    },
+    {
+      "frame": 259.0,
+      "actual_transition_nonadjacent_narrow_checks": 1623,
+      "actual_held": []
+    },
+    {
+      "frame": 259.5,
+      "actual_transition_nonadjacent_narrow_checks": 1623,
+      "actual_held": []
+    },
+    {
+      "frame": 260.0,
+      "actual_transition_nonadjacent_narrow_checks": 1621,
+      "actual_held": []
+    },
+    {
+      "frame": 260.5,
+      "actual_transition_nonadjacent_narrow_checks": 1599,
+      "actual_held": []
+    },
+    {
+      "frame": 261.0,
+      "actual_transition_nonadjacent_narrow_checks": 1573,
+      "actual_held": []
+    },
+    {
+      "frame": 261.5,
+      "actual_transition_nonadjacent_narrow_checks": 1555,
+      "actual_held": []
+    },
+    {
+      "frame": 262.0,
+      "actual_transition_nonadjacent_narrow_checks": 1555,
+      "actual_held": []
+    },
+    {
+      "frame": 262.5,
+      "actual_transition_nonadjacent_narrow_checks": 1555,
+      "actual_held": []
+    },
+    {
+      "frame": 263.0,
+      "actual_transition_nonadjacent_narrow_checks": 1536,
+      "actual_held": []
+    },
+    {
+      "frame": 263.5,
+      "actual_transition_nonadjacent_narrow_checks": 1550,
+      "actual_held": []
+    },
+    {
+      "frame": 264.0,
+      "actual_transition_nonadjacent_narrow_checks": 1570,
+      "actual_held": []
+    },
+    {
+      "frame": 264.5,
+      "actual_transition_nonadjacent_narrow_checks": 1548,
+      "actual_held": []
+    },
+    {
+      "frame": 265.0,
+      "actual_transition_nonadjacent_narrow_checks": 1548,
+      "actual_held": []
+    },
+    {
+      "frame": 265.5,
+      "actual_transition_nonadjacent_narrow_checks": 1500,
+      "actual_held": []
+    },
+    {
+      "frame": 266.0,
+      "actual_transition_nonadjacent_narrow_checks": 1497,
+      "actual_held": []
+    },
+    {
+      "frame": 266.5,
+      "actual_transition_nonadjacent_narrow_checks": 1495,
+      "actual_held": []
+    },
+    {
+      "frame": 267.0,
+      "actual_transition_nonadjacent_narrow_checks": 1507,
+      "actual_held": []
+    },
+    {
+      "frame": 267.5,
+      "actual_transition_nonadjacent_narrow_checks": 1512,
+      "actual_held": []
+    },
+    {
+      "frame": 268.0,
+      "actual_transition_nonadjacent_narrow_checks": 1511,
+      "actual_held": []
+    },
+    {
+      "frame": 268.5,
+      "actual_transition_nonadjacent_narrow_checks": 1511,
+      "actual_held": []
+    },
+    {
+      "frame": 269.0,
+      "actual_transition_nonadjacent_narrow_checks": 1507,
+      "actual_held": []
+    },
+    {
+      "frame": 269.5,
+      "actual_transition_nonadjacent_narrow_checks": 1504,
+      "actual_held": []
+    },
+    {
+      "frame": 270.0,
+      "actual_transition_nonadjacent_narrow_checks": 1501,
+      "actual_held": []
+    },
+    {
+      "frame": 270.5,
+      "actual_transition_nonadjacent_narrow_checks": 1474,
+      "actual_held": []
+    },
+    {
+      "frame": 271.0,
+      "actual_transition_nonadjacent_narrow_checks": 1474,
+      "actual_held": []
+    },
+    {
+      "frame": 271.5,
+      "actual_transition_nonadjacent_narrow_checks": 1448,
+      "actual_held": []
+    },
+    {
+      "frame": 272.0,
+      "actual_transition_nonadjacent_narrow_checks": 1451,
+      "actual_held": []
+    },
+    {
+      "frame": 272.5,
+      "actual_transition_nonadjacent_narrow_checks": 1449,
+      "actual_held": []
+    },
+    {
+      "frame": 273.0,
+      "actual_transition_nonadjacent_narrow_checks": 1449,
+      "actual_held": []
+    },
+    {
+      "frame": 273.5,
+      "actual_transition_nonadjacent_narrow_checks": 1449,
+      "actual_held": []
+    },
+    {
+      "frame": 274.0,
+      "actual_transition_nonadjacent_narrow_checks": 1449,
+      "actual_held": []
+    },
+    {
+      "frame": 274.5,
+      "actual_transition_nonadjacent_narrow_checks": 1455,
+      "actual_held": []
+    },
+    {
+      "frame": 275.0,
+      "actual_transition_nonadjacent_narrow_checks": 1447,
+      "actual_held": []
+    },
+    {
+      "frame": 275.5,
+      "actual_transition_nonadjacent_narrow_checks": 1472,
+      "actual_held": []
+    },
+    {
+      "frame": 276.0,
+      "actual_transition_nonadjacent_narrow_checks": 1466,
+      "actual_held": []
+    },
+    {
+      "frame": 276.5,
+      "actual_transition_nonadjacent_narrow_checks": 1466,
+      "actual_held": []
+    },
+    {
+      "frame": 277.0,
+      "actual_transition_nonadjacent_narrow_checks": 1433,
+      "actual_held": []
+    },
+    {
+      "frame": 277.5,
+      "actual_transition_nonadjacent_narrow_checks": 1405,
+      "actual_held": []
+    },
+    {
+      "frame": 278.0,
+      "actual_transition_nonadjacent_narrow_checks": 1376,
+      "actual_held": []
+    },
+    {
+      "frame": 278.5,
+      "actual_transition_nonadjacent_narrow_checks": 1381,
+      "actual_held": []
+    },
+    {
+      "frame": 279.0,
+      "actual_transition_nonadjacent_narrow_checks": 1381,
+      "actual_held": []
+    },
+    {
+      "frame": 279.5,
+      "actual_transition_nonadjacent_narrow_checks": 1381,
+      "actual_held": []
+    },
+    {
+      "frame": 280.0,
+      "actual_transition_nonadjacent_narrow_checks": 1377,
+      "actual_held": []
+    },
+    {
+      "frame": 280.5,
+      "actual_transition_nonadjacent_narrow_checks": 1379,
+      "actual_held": []
+    },
+    {
+      "frame": 281.0,
+      "actual_transition_nonadjacent_narrow_checks": 1378,
+      "actual_held": []
+    },
+    {
+      "frame": 281.5,
+      "actual_transition_nonadjacent_narrow_checks": 1375,
+      "actual_held": []
+    },
+    {
+      "frame": 282.0,
+      "actual_transition_nonadjacent_narrow_checks": 1388,
+      "actual_held": []
+    },
+    {
+      "frame": 282.5,
+      "actual_transition_nonadjacent_narrow_checks": 1388,
+      "actual_held": []
+    },
+    {
+      "frame": 283.0,
+      "actual_transition_nonadjacent_narrow_checks": 1378,
+      "actual_held": []
+    },
+    {
+      "frame": 283.5,
+      "actual_transition_nonadjacent_narrow_checks": 1375,
+      "actual_held": []
+    },
+    {
+      "frame": 284.0,
+      "actual_transition_nonadjacent_narrow_checks": 1355,
+      "actual_held": []
+    },
+    {
+      "frame": 284.5,
+      "actual_transition_nonadjacent_narrow_checks": 1355,
+      "actual_held": []
+    },
+    {
+      "frame": 285.0,
+      "actual_transition_nonadjacent_narrow_checks": 1355,
+      "actual_held": []
+    },
+    {
+      "frame": 285.5,
+      "actual_transition_nonadjacent_narrow_checks": 1352,
+      "actual_held": []
+    },
+    {
+      "frame": 286.0,
+      "actual_transition_nonadjacent_narrow_checks": 1352,
+      "actual_held": []
+    },
+    {
+      "frame": 286.5,
+      "actual_transition_nonadjacent_narrow_checks": 1341,
+      "actual_held": []
+    },
+    {
+      "frame": 287.0,
+      "actual_transition_nonadjacent_narrow_checks": 1337,
+      "actual_held": []
+    },
+    {
+      "frame": 287.5,
+      "actual_transition_nonadjacent_narrow_checks": 1348,
+      "actual_held": []
+    },
+    {
+      "frame": 288.0,
+      "actual_transition_nonadjacent_narrow_checks": 1348,
+      "actual_held": []
+    },
+    {
+      "frame": 288.5,
+      "actual_transition_nonadjacent_narrow_checks": 1347,
+      "actual_held": []
+    },
+    {
+      "frame": 289.0,
+      "actual_transition_nonadjacent_narrow_checks": 1358,
+      "actual_held": []
+    },
+    {
+      "frame": 289.5,
+      "actual_transition_nonadjacent_narrow_checks": 1384,
+      "actual_held": []
+    },
+    {
+      "frame": 290.0,
+      "actual_transition_nonadjacent_narrow_checks": 1414,
+      "actual_held": []
+    },
+    {
+      "frame": 290.5,
+      "actual_transition_nonadjacent_narrow_checks": 1411,
+      "actual_held": []
+    },
+    {
+      "frame": 291.0,
+      "actual_transition_nonadjacent_narrow_checks": 1408,
+      "actual_held": []
+    },
+    {
+      "frame": 291.5,
+      "actual_transition_nonadjacent_narrow_checks": 1382,
+      "actual_held": []
+    },
+    {
+      "frame": 292.0,
+      "actual_transition_nonadjacent_narrow_checks": 1378,
+      "actual_held": []
+    },
+    {
+      "frame": 292.5,
+      "actual_transition_nonadjacent_narrow_checks": 1352,
+      "actual_held": []
+    },
+    {
+      "frame": 293.0,
+      "actual_transition_nonadjacent_narrow_checks": 1352,
+      "actual_held": []
+    },
+    {
+      "frame": 293.5,
+      "actual_transition_nonadjacent_narrow_checks": 1352,
+      "actual_held": []
+    },
+    {
+      "frame": 294.0,
+      "actual_transition_nonadjacent_narrow_checks": 1352,
+      "actual_held": []
+    },
+    {
+      "frame": 294.5,
+      "actual_transition_nonadjacent_narrow_checks": 1329,
+      "actual_held": []
+    },
+    {
+      "frame": 295.0,
+      "actual_transition_nonadjacent_narrow_checks": 1303,
+      "actual_held": []
+    },
+    {
+      "frame": 295.5,
+      "actual_transition_nonadjacent_narrow_checks": 1293,
+      "actual_held": []
+    },
+    {
+      "frame": 296.0,
+      "actual_transition_nonadjacent_narrow_checks": 1289,
+      "actual_held": []
+    },
+    {
+      "frame": 296.5,
+      "actual_transition_nonadjacent_narrow_checks": 1284,
+      "actual_held": []
+    },
+    {
+      "frame": 297.0,
+      "actual_transition_nonadjacent_narrow_checks": 1279,
+      "actual_held": []
+    },
+    {
+      "frame": 297.5,
+      "actual_transition_nonadjacent_narrow_checks": 1273,
+      "actual_held": []
+    },
+    {
+      "frame": 298.0,
+      "actual_transition_nonadjacent_narrow_checks": 1267,
+      "actual_held": []
+    },
+    {
+      "frame": 298.5,
+      "actual_transition_nonadjacent_narrow_checks": 1253,
+      "actual_held": []
+    },
+    {
+      "frame": 299.0,
+      "actual_transition_nonadjacent_narrow_checks": 1241,
+      "actual_held": []
+    },
+    {
+      "frame": 299.5,
+      "actual_transition_nonadjacent_narrow_checks": 1209,
+      "actual_held": []
+    },
+    {
+      "frame": 300.0,
+      "actual_transition_nonadjacent_narrow_checks": 1206,
+      "actual_held": []
+    },
+    {
+      "frame": 300.5,
+      "actual_transition_nonadjacent_narrow_checks": 1214,
+      "actual_held": []
+    }
+  ]
+}

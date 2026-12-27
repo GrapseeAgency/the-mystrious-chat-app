@@ -1,0 +1,116 @@
+{
+  "actualPanels": [
+    {
+      "actualCameraAimM": [
+        0.14509384334087372,
+        0.03452094970270991,
+        3.7861406803131104
+      ],
+      "actualExtentM": 0.5609813344102018,
+      "actualGeometrySHA256": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+      "actualProjectionTriangleCount": 2090,
+      "actualView": [
+        0.9737851804038037,
+        0.10079880337305971,
+        0.20391670766391623
+      ],
+      "branch": "arm/01",
+      "frame": 111,
+      "role": "Original measured source"
+    },
+    {
+      "actualCameraAimM": [
+        0.14509384334087372,
+        0.03452094970270991,
+        3.7861406803131104
+      ],
+      "actualExtentM": 0.5609813344102018,
+      "actualGeometrySHA256": "c80b3513939d4b3c3e27ea2ad6da61653988cc1a08d14f77b0660a9e797cb4b7",
+      "actualProjectionTriangleCount": 2090,
+      "actualView": [
+        0.9737851804038037,
+        0.10079880337305971,
+        0.20391670766391623
+      ],
+      "branch": "arm/01",
+      "frame": 111,
+      "role": "Small juvenile aperture candidate"
+    },
+    {
+      "actualCameraAimM": [
+        0.0134392105974257,
+        0.06878223642706871,
+        4.615617752075195
+      ],
+      "actualExtentM": 0.3906956353878745,
+      "actualGeometrySHA256": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+      "actualProjectionTriangleCount": 1851,
+      "actualView": [
+        0.6921003725890976,
+        -0.695442525720313,
+        0.19327898924038306
+      ],
+      "branch": "arm/02",
+      "frame": 117,
+      "role": "Original measured source"
+    },
+    {
+      "actualCameraAimM": [
+        0.0134392105974257,
+        0.06878223642706871,
+        4.615617752075195
+      ],
+      "actualExtentM": 0.3906956353878745,
+      "actualGeometrySHA256": "2421878abdefc8b711abfffe7289e47b296126ae3abb7b206ff5a26e42c9bc4a",
+      "actualProjectionTriangleCount": 1851,
+      "actualView": [
+        0.6921003725890976,
+        -0.695442525720313,
+        0.19327898924038306
+      ],
+      "branch": "arm/02",
+      "frame": 117,
+      "role": "Small juvenile aperture candidate"
+    },
+    {
+      "actualCameraAimM": [
+        -0.08538873307406902,
+        0.2983247637748718,
+        5.833525061607361
+      ],
+      "actualExtentM": 0.6213542336164872,
+      "actualGeometrySHA256": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c",
+      "actualProjectionTriangleCount": 2016,
+      "actualView": [
+        -0.8087711676007421,
+        0.5824781016113806,
+        0.08129243261789186
+      ],
+      "branch": "arm/03",
+      "frame": 129,
+      "role": "Original measured source"
+    },
+    {
+      "actualCameraAimM": [
+        -0.08538873307406902,
+        0.2983247637748718,
+        5.833525061607361
+      ],
+      "actualExtentM": 0.6213542336164872,
+      "actualGeometrySHA256": "3eb97246768aff446074b11d7df666f72be894fdb840d5af400bd4186b6647fc",
+      "actualProjectionTriangleCount": 2016,
+      "actualView": [
+        -0.8087711676007421,
+        0.5824781016113806,
+        0.08129243261789186
+      ],
+      "branch": "arm/03",
+      "frame": 129,
+      "role": "Small juvenile aperture candidate"
+    }
+  ],
+  "actualSVGSourceSHA256": "4e6c2499c3850db211c480aeaab2bae7b67bd6e630844c8a1aa0d3ad111b8951",
+  "actualSourceProofSHA256": "f4491aaed2d49122273f236fb4a33dd8816860dda140a72d67a77cbadb263534",
+  "kind": "Actual source geometric projection on identical camera; no native or optical art acceptance",
+  "nativeStarted": false
+}
