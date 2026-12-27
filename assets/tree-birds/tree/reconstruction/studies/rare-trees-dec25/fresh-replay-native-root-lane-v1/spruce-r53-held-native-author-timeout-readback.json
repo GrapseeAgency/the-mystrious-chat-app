@@ -1,0 +1,9 @@
+{
+  "actual_native_last_log": "R21 native source-preserving repair {\"actual_all_native_non_direction_exact_preserved\": 10416, \"actual_candidate_float32_directions_exact_count\": 744, \"actual_direction_external_double_max_error\": 2.5438405243138006e-16, \"actual_native_direction_pitch_deg\": [18.201941230118834, 28.172073796746332, 38.2790197576392], \"actual_native_original_rows_sha256\": \"c295b4ede32d4e9fb5150617ccd237279d5357fb98925e42523e697a57075dbd\", \"actual_preflight_diagnostic_sha256\": \"c564b1e167e3fc88603d2e9802c6b8f5d78915cd832787250ea488d8a838a0d3\", \"actual_repaired_native_rows_sha256\": \"65f15c4d951d38d79d54df75b62843d91f6ff6a1180bfe4079193713f6dc11d3\"}\n",
+  "actual_native_log_bytes": 636,
+  "actual_native_log_sha256": "eccdde22415791d709680abb9edbff116196c83352899e47f5611983b63cdf4a",
+  "actual_native_master_exists": false,
+  "actual_original_wall_cap_seconds": 480,
+  "actual_root_reported_exit": 124,
+  "scope": "Actual native R53 author held, root reported wall timeout exit124; no master; final logged event preserved. No exact stalled line known."
+}

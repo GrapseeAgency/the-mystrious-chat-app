@@ -1,0 +1,233 @@
+{
+  "actual_candidate_ready": false,
+  "actual_original_109_shape_and_clock_source_unchanged": true,
+  "actual_prior_camera_receipt_sha256": "b31d78f4daa1c551806b4408754cdb4c23995427cf6c39103e08e77ccb24da6f",
+  "actual_source_bole_silhouette_pixels": 159559,
+  "actual_source_central_half_bole_pixels": 142857,
+  "actual_source_parent_cache_sha256": "89cab99c9e275e21aa06fce865107c757fd8229bc1d36f28fc801c52808e7d2a",
+  "actual_v49_old": {
+    "actual_all_paper_coverage_pixels": 9246,
+    "actual_central_half_pixels": 143655,
+    "actual_central_paper_coverage_pixels": 5623,
+    "actual_central_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 1331,
+      "3": 1133,
+      "4": 3159,
+      "5": 0
+    },
+    "actual_existing_original_48_visible_sheet_clock_rows": [
+      {
+        "actual_existing_curl_fraction": 0.7814273147475534,
+        "actual_local_day": 350.5742027733385,
+        "actual_retained_alpha": 1.0,
+        "sheet": 0
+      },
+      {
+        "actual_existing_curl_fraction": 0.009535754875828974,
+        "actual_local_day": 299.6293598218047,
+        "actual_retained_alpha": 1.0,
+        "sheet": 13
+      },
+      {
+        "actual_existing_curl_fraction": 0.9716991926616984,
+        "actual_local_day": 363.1321467156721,
+        "actual_retained_alpha": 1.0,
+        "sheet": 17
+      },
+      {
+        "actual_existing_curl_fraction": 0.5181383916089517,
+        "actual_local_day": 333.1971338461908,
+        "actual_retained_alpha": 1.0,
+        "sheet": 20
+      },
+      {
+        "actual_existing_curl_fraction": 0.5063842207042273,
+        "actual_local_day": 332.421358566479,
+        "actual_retained_alpha": 1.0,
+        "sheet": 21
+      },
+      {
+        "actual_existing_curl_fraction": 0.8766282793080628,
+        "actual_local_day": 356.85746643433214,
+        "actual_retained_alpha": 1.0,
+        "sheet": 30
+      },
+      {
+        "actual_existing_curl_fraction": 0.6856555975476881,
+        "actual_local_day": 344.2532694381474,
+        "actual_retained_alpha": 1.0,
+        "sheet": 31
+      },
+      {
+        "actual_existing_curl_fraction": 0.619392951099131,
+        "actual_local_day": 339.87993477254264,
+        "actual_retained_alpha": 1.0,
+        "sheet": 39
+      },
+      {
+        "actual_existing_curl_fraction": 0.9352966273289546,
+        "actual_local_day": 360.729577403711,
+        "actual_retained_alpha": 1.0,
+        "sheet": 47
+      }
+    ],
+    "actual_projected_bole_and_paper_pixels": 161337,
+    "actual_v59_active_host_shell_rows": [],
+    "actual_visible_each_sheet_pixels": {
+      "212": 1331,
+      "213": 1122,
+      "302": 268,
+      "305": 426,
+      "314": 254,
+      "330": 746,
+      "402": 1940,
+      "407": 1626,
+      "409": 622,
+      "410": 385,
+      "411": 526
+    },
+    "actual_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 2453,
+      "3": 1694,
+      "4": 5099,
+      "5": 0
+    }
+  },
+  "actual_v59_host_shells": {
+    "actual_all_paper_coverage_pixels": 11436,
+    "actual_central_half_pixels": 143655,
+    "actual_central_paper_coverage_pixels": 7813,
+    "actual_central_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 1331,
+      "3": 1133,
+      "4": 3159,
+      "5": 2190
+    },
+    "actual_existing_original_48_visible_sheet_clock_rows": [
+      {
+        "actual_existing_curl_fraction": 0.7814273147475534,
+        "actual_local_day": 350.5742027733385,
+        "actual_retained_alpha": 1.0,
+        "sheet": 0
+      },
+      {
+        "actual_existing_curl_fraction": 0.009535754875828974,
+        "actual_local_day": 299.6293598218047,
+        "actual_retained_alpha": 1.0,
+        "sheet": 13
+      },
+      {
+        "actual_existing_curl_fraction": 0.9716991926616984,
+        "actual_local_day": 363.1321467156721,
+        "actual_retained_alpha": 1.0,
+        "sheet": 17
+      },
+      {
+        "actual_existing_curl_fraction": 0.5181383916089517,
+        "actual_local_day": 333.1971338461908,
+        "actual_retained_alpha": 1.0,
+        "sheet": 20
+      },
+      {
+        "actual_existing_curl_fraction": 0.5063842207042273,
+        "actual_local_day": 332.421358566479,
+        "actual_retained_alpha": 1.0,
+        "sheet": 21
+      },
+      {
+        "actual_existing_curl_fraction": 0.8766282793080628,
+        "actual_local_day": 356.85746643433214,
+        "actual_retained_alpha": 1.0,
+        "sheet": 30
+      },
+      {
+        "actual_existing_curl_fraction": 0.6856555975476881,
+        "actual_local_day": 344.2532694381474,
+        "actual_retained_alpha": 1.0,
+        "sheet": 31
+      },
+      {
+        "actual_existing_curl_fraction": 0.619392951099131,
+        "actual_local_day": 339.87993477254264,
+        "actual_retained_alpha": 1.0,
+        "sheet": 39
+      },
+      {
+        "actual_existing_curl_fraction": 0.9352966273289546,
+        "actual_local_day": 360.729577403711,
+        "actual_retained_alpha": 1.0,
+        "sheet": 47
+      }
+    ],
+    "actual_projected_bole_and_paper_pixels": 161337,
+    "actual_v59_active_host_shell_rows": [
+      {
+        "actual_source_alpha": 1,
+        "id": 1001875
+      },
+      {
+        "actual_source_alpha": 1,
+        "id": 1001424
+      },
+      {
+        "actual_source_alpha": 1,
+        "id": 1000928
+      },
+      {
+        "actual_source_alpha": 1,
+        "id": 1004161
+      },
+      {
+        "actual_source_alpha": 1,
+        "id": 1003234
+      },
+      {
+        "actual_source_alpha": 0.8869161660565601,
+        "id": 1000884
+      },
+      {
+        "actual_source_alpha": 1,
+        "id": 1000690
+      },
+      {
+        "actual_source_alpha": 1,
+        "id": 1001761
+      },
+      {
+        "actual_source_alpha": 1,
+        "id": 1001296
+      },
+      {
+        "actual_source_alpha": 1,
+        "id": 1002483
+      }
+    ],
+    "actual_visible_each_sheet_pixels": {
+      "1001424": 978,
+      "1001875": 1212,
+      "212": 1331,
+      "213": 1122,
+      "302": 268,
+      "305": 426,
+      "314": 254,
+      "330": 746,
+      "402": 1940,
+      "407": 1626,
+      "409": 622,
+      "410": 385,
+      "411": 526
+    },
+    "actual_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 2453,
+      "3": 1694,
+      "4": 5099,
+      "5": 2190
+    }
+  },
+  "actual_v59_source_geometry_sha256": "2f632e0290a8017f2349cbbcfe2971ac88df7f437782b06fc45868abf34b7d17",
+  "scope": "Actual V59 additional physical host-bound lower bole cortical shells on same actual V49 source f423 camera, old109 sheets/body clocks and geometry unchanged. Source rest-depth mathematical coverage only, not RGB or native optical acceptance."
+}

@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "bytes": 1158,
+      "path": "Ginkgo-V47-Actual-Gradual-Root-Grade-Recession-Readable-Source-Closure.json",
+      "sha256": "fc2426f33715bcda59f7abb4294da04140079129d89fe4b104b2547ed4d538b0"
+    },
+    {
+      "bytes": 4295,
+      "path": "ginkgo_v47_recomputed_recessed_root_chart.py",
+      "sha256": "6e542720b4d4e5e3d6356b1ef6c13d942da0e19663b37041a634da78e10ee95d"
+    },
+    {
+      "bytes": 1879,
+      "path": "Ginkgo-V47-Recessed-Root-Recomputed-Physical-Chart-Proof.json",
+      "sha256": "9c01abf390c1b4a6f2a7d4223dba879673bde8a72c0755e240652050f35fbd73"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v47-actual-recessed-root-physical-material-chart-readable-source-closure",
+  "scope": "Actual V47 adult physical bark flow, birth, radial and axial chart recomputed from exact recessed root source and verified existing V46 chart. All nonbasal original material chart rows byte-exact. Soil/cortex/native/optical separately pending."
+}

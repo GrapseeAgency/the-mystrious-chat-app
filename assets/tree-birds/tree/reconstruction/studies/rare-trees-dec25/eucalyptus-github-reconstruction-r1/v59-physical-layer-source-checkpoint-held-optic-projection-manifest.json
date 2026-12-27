@@ -1,0 +1,105 @@
+{
+  "files": [
+    {
+      "bytes": 14540,
+      "path": "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v50.py",
+      "sha256": "4ac5d99260b2e6cd42ec22301b40b9e7361dd55e371fc1f929e17d933617c4ed"
+    },
+    {
+      "bytes": 4749,
+      "path": "eucalyptus-github-reconstruction-r1/audit_v50_real_exposed_cortex_pigment_v2.py",
+      "sha256": "86b3048fd31ab4ba5730bd098efc09a4eeb98efcc4ab98df215ccc89bc17e337"
+    },
+    {
+      "bytes": 9337,
+      "path": "eucalyptus-github-reconstruction-r1/v50-real-exposed-cortex-pigment-source-proof.json",
+      "sha256": "d7f477f6fbac817570faa848a6fe82008cf4cc532b6b9a3470a60d200ffaad4c"
+    },
+    {
+      "bytes": 11071,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v50_real_adherent_weathered_cortex_laminae.py",
+      "sha256": "2ad4d0471f3fe5cf15d9d8ee49d7af6d977be393509a309460a8ea98f1649f06"
+    },
+    {
+      "bytes": 5885,
+      "path": "eucalyptus-github-reconstruction-r1/v50-real-adherent-weathered-lamina-held-source-proof.json",
+      "sha256": "fe2c624abac896ad65125142de43eb7e817452241812a829c17df6e6a378e091"
+    },
+    {
+      "bytes": 9122,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v57_host_bound_weathered_cortex_shells.py",
+      "sha256": "9b35b14e323bf66f464c75fe38f9ede58e2bd72f4a187de3b926830faeaf9ff5"
+    },
+    {
+      "bytes": 12081,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v58_temporally_separated_host_bound_cortex.py",
+      "sha256": "e2705bdd1e2e666f0b99dc0d9dae939e7c78fcf64b08370a3553c2543c1adcde"
+    },
+    {
+      "bytes": 6277,
+      "path": "eucalyptus-github-reconstruction-r1/verify_v58_actual_swept_host_source_and_visibility.py",
+      "sha256": "dcc9168da991201c7929a9fa800d3c941890baa710e4ce3760304753436619a0"
+    },
+    {
+      "bytes": 8114,
+      "path": "eucalyptus-github-reconstruction-r1/forecast_v58_actual_host_shell_source_projection.py",
+      "sha256": "3e589c3cd5b93aeb9d6ca0a9428960cad17ec6f3260b72eb9c2a9cff20bcc491"
+    },
+    {
+      "bytes": 14269,
+      "path": "eucalyptus-github-reconstruction-r1/v58-temporally-separated-host-bound-cortex-source-proof.json",
+      "sha256": "0ed057dbc0dd7452478225d6cc3206a505fb5de34efffb5b2d6f82a0623e0a6d"
+    },
+    {
+      "bytes": 10379,
+      "path": "eucalyptus-github-reconstruction-r1/v58-actual-swept-host-source-and-visibility-proof.json",
+      "sha256": "e4eb647a531f555cbd70b5852938e9d57b66c433415178fbebbd85f48527a137"
+    },
+    {
+      "bytes": 6195,
+      "path": "eucalyptus-github-reconstruction-r1/v58-actual-host-shell-source-projection-held-proof.json",
+      "sha256": "d47df7fd0eebe9dc0eb6e5fde2bee3a622527a52cd570f488a1c161912d141bb"
+    },
+    {
+      "bytes": 12081,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v59_temporally_separated_host_bound_cortex.py",
+      "sha256": "c576c5130354e35c80b050bad8b00b673251261033792e388a6875a5ddf693cb"
+    },
+    {
+      "bytes": 6274,
+      "path": "eucalyptus-github-reconstruction-r1/verify_v59_actual_swept_host_source_and_visibility.py",
+      "sha256": "4d9d60781bd5e3d046fa12babb436bc8c030a70c1de3c17eb948bf4f8f2676d2"
+    },
+    {
+      "bytes": 8114,
+      "path": "eucalyptus-github-reconstruction-r1/forecast_v59_actual_host_shell_source_projection.py",
+      "sha256": "0374c8778e7f77be74e889d192c3ca3a81e3798e71f90b27b84c046c176b72e5"
+    },
+    {
+      "bytes": 22376,
+      "path": "eucalyptus-github-reconstruction-r1/v59-temporally-separated-host-bound-cortex-source-proof.json",
+      "sha256": "f880007f542ca4bced8bb1f9a116223203ac18047af6e3542380f11671c1f03e"
+    },
+    {
+      "bytes": 16158,
+      "path": "eucalyptus-github-reconstruction-r1/v59-actual-swept-host-source-and-visibility-proof.json",
+      "sha256": "7ec1cc662039318ba6688db42ebc37762252c8312b8363c7c14a0ad5b9fccee2"
+    },
+    {
+      "bytes": 6577,
+      "path": "eucalyptus-github-reconstruction-r1/v59-actual-host-shell-source-projection-held-proof.json",
+      "sha256": "6fdb09ca74e2562015de0d0f046096d308e8a95b1990bbdf46fade70563e1b14"
+    },
+    {
+      "bytes": 2175,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v49-actual-f423-optic-receipt.json",
+      "sha256": "b31d78f4daa1c551806b4408754cdb4c23995427cf6c39103e08e77ccb24da6f"
+    },
+    {
+      "bytes": 2773,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v49-actual-native-author-static-date423-optic-readback.json",
+      "sha256": "1602806dba082683aa09b33a4faaffd372dc286c88ca44e4a29fc75618517f10"
+    }
+  ],
+  "scope": "V50 pigmentation and V58/V59 actual geometry source passes, exact V58/V59 original-camera source coverage negatives preserved; do not invoke native on held optical projection. Prior actual V49 art rejected. Ordinary source only."
+}

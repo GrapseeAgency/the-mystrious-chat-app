@@ -1,0 +1,34 @@
+{
+  "actual_charts": {
+    "Axial.f32le": {
+      "actual_changed_basal_chart_rows": 1470,
+      "actual_nonbasal_chart_rows_unchanged": 528520,
+      "new_v47_sha256": "acba4f3e361702131680680a2f61d9483292ba3400e6ce8c3435a72ad07807e6",
+      "old_v46_sha256": "0f137c8bda305db2dac3e20492aca63bb8bce0365f34f35867587f10b573cdc3"
+    },
+    "Birth.f32le": {
+      "actual_changed_basal_chart_rows": 0,
+      "actual_nonbasal_chart_rows_unchanged": 528520,
+      "new_v47_sha256": "718e7bdf05181483677aa0ab36bd01e9c35f5272e94661afae39f1050bb463fc",
+      "old_v46_sha256": "718e7bdf05181483677aa0ab36bd01e9c35f5272e94661afae39f1050bb463fc"
+    },
+    "Flow.f32le": {
+      "actual_changed_basal_chart_rows": 980,
+      "actual_nonbasal_chart_rows_unchanged": 528520,
+      "new_v47_sha256": "26623322a0c79747e19b2ecb8fbe00c42441c0e8ca1d16388e5a39b338013ab0",
+      "old_v46_sha256": "76b6a396a3c4a62a2415bd12adc6a52e21f1a9c266357e60ab606de0be8d916b"
+    },
+    "Radial.f32le": {
+      "actual_changed_basal_chart_rows": 980,
+      "actual_nonbasal_chart_rows_unchanged": 528520,
+      "new_v47_sha256": "c3e98dbcc49a0a99bdc827ac8a3b8fd5a8b58f18dc3ae89d441de6f4575c35be",
+      "old_v46_sha256": "e07de3e9df07907ced63d89a10ac209906eb4d7b23672d7ea9b7aab251011fb2"
+    }
+  },
+  "actual_new_v47_adult_sha256": "5ac98ae8a9d65eb403e811e9eb9bd8fd27a732062d41ecc17277cc79c6a17868",
+  "actual_nonbasal_chart_rows_unchanged": 528520,
+  "schema": "anuxeve.ginkgo.v47-recessed-root-physical-chart-source",
+  "scope": "Exact actual V46 root and bole flare material chart recalc; all other original chart rows retained byte-identical. Native/optics separate.",
+  "source_actual_v47_root_geometry_proof_sha256": "2dd6f05ac4e61fd26e6ffd3fcc4d89e7913cc16d88c358c42f94ab7e82df073f",
+  "source_prior_actual_v46_chart_proof_sha256": "5a3c48ff635474246cbe81d087644894e85fbbeeaa757a89ea8626d73fc41339"
+}

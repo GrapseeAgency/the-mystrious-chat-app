@@ -1,0 +1,65 @@
+{
+  "files": [
+    {
+      "bytes": 4824,
+      "path": "spruce-github-reconstruction-r1/audit_d6_r54_packed_exact_cambium_age_field.py",
+      "sha256": "cb1832161e2d6475cb60a14c85cd92e8cb0e3da9ca199bb56d6a2c3a9f34308e"
+    },
+    {
+      "bytes": 48871,
+      "path": "spruce-github-reconstruction-r1/d6-r54-packed-exact-cambium-age-field-source-proof.json",
+      "sha256": "01065f3fccb6b4b33659efcf18e69fa3ba522a5fa5f57da8f928746d9b7b61b6"
+    },
+    {
+      "bytes": 8447,
+      "path": "spruce-github-reconstruction-r1/native_install_spruce_r54_packed_cambium_age_field.py",
+      "sha256": "f79f90c7b76be8e0aeea3ef5a9dbfd8a78478abce4d852073e272662324bd06c"
+    },
+    {
+      "bytes": 7944,
+      "path": "spruce-github-reconstruction-r1/native_rebuild_replayed_spruce_source_r54.py",
+      "sha256": "a99d90f0e6d6de7a52fda7229d52534a09883ae382f06b56601482f11fb09783"
+    },
+    {
+      "bytes": 9721,
+      "path": "spruce-github-reconstruction-r1/verify_native_spruce_r54_actual_cambium_stock.py",
+      "sha256": "e0b159e3e64db89e051a8c8fca179485fed5b9abe51777a7570e7bff2456c2f1"
+    },
+    {
+      "bytes": 9024,
+      "path": "spruce-github-reconstruction-r1/verify_fresh_replayed_spruce_native_r54_core.py",
+      "sha256": "cb31744b3e43ead3880c8fc3140b52162043fba731f6d93a3493e0e90abc7200"
+    },
+    {
+      "bytes": 9569,
+      "path": "spruce-github-reconstruction-r1/verify_fresh_replayed_spruce_native_r54.py",
+      "sha256": "5de299a8c215ae7a0262ea58e6d795cd469f8a35179f4fe122c8856aa4dadb40"
+    },
+    {
+      "bytes": 6896,
+      "path": "spruce-github-reconstruction-r1/d6-r53-integrated-physical-juvenile-source-checkpoint-manifest.json",
+      "sha256": "c3767ac60843d5180e8d2dbedd8550192eb01e4beee3789b3bf784b943cdd287"
+    },
+    {
+      "bytes": 8066,
+      "path": "fresh-replay-native-root-lane-v1/run_fresh_spruce_r54_guarded.sh",
+      "sha256": "21f74628b21bd0636520307b47828f977c1b5bfd7d630d2dffbf45114882ef7b"
+    },
+    {
+      "bytes": 5671,
+      "path": "fresh-replay-native-root-lane-v1/render_spruce_r54_actual_matched_f43.py",
+      "sha256": "ce55adb8eb52121d709b0c4868d8716a2866fb68b3c7de2d628aa0a920f74334"
+    },
+    {
+      "bytes": 2443,
+      "path": "fresh-replay-native-root-lane-v1/run_spruce_r54_actual_matched_f43_guarded.sh",
+      "sha256": "9747d30143dc4d88bc8039ca704196339e675148b9fddd7d40694d06a15ba519"
+    },
+    {
+      "bytes": 1094,
+      "path": "fresh-replay-native-root-lane-v1/spruce-r53-held-native-author-timeout-readback.json",
+      "sha256": "d8d1c2fe1216548f419e68ee9e1b42f2b5aaa4562f8bc6e23f2e8936989aee28"
+    }
+  ],
+  "scope": "Distinct R54 editable packed GN native representation, source arithmetic pass only; prior R53 actual timeout held preserved; source-only until actual guarded native stock and optics pass."
+}

@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "bytes": 1992,
+      "path": "Ginkgo-V46-Actual-Native-Rounded-Root-Optic-Readable-Receipt-Closure.json",
+      "sha256": "edc0c5cb68364e44c7fe4add1b66565f1ef5d6da737b9fc393b0fd5652d54766"
+    },
+    {
+      "bytes": 3287,
+      "path": "Ginkgo-V46-V461-Rounded-Root-Physical-Source-Closure.json",
+      "sha256": "2c2faecc1857b44948fefbb6d40fda98684ec2019308d2eb917a049a283519e1"
+    },
+    {
+      "bytes": 5869,
+      "path": "ginkgo_v47_gradual_root_grade_recession_source.py",
+      "sha256": "0c1151f428d4ac57ac23bc32fc8fca1a4ced77e4a341ea8888d7298bccc41152"
+    },
+    {
+      "bytes": 651257,
+      "path": "Ginkgo-V47-Gradual-Root-Grade-Recession-Source-Proof.json",
+      "sha256": "2dd6f05ac4e61fd26e6ffd3fcc4d89e7913cc16d88c358c42f94ab7e82df073f"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v47-actual-root-grade-recession-readable-source-closure",
+  "scope": "Actual geometric V47 recession source all20 exact keys and19 interpolation midpoints with no new root intersections/floating. Parent V46 exact native visual rejection and V46 source closure retained. Physical chart/soil/plate/native/optics separately pending."
+}
