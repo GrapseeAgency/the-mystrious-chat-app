@@ -1,0 +1,9 @@
+{
+  "scope": "Independent mathematical envelope self-test only, not tree source geometry.",
+  "deterministic_scalar_samples": 3665664,
+  "random_cases": 256,
+  "minimum_sample_margin": 2.255973186038318e-13,
+  "smallest_width_reduction_vs_interval_product": 0.0008919161224003602,
+  "interior_extremum_verified": true,
+  "pass_": true
+}

@@ -1,0 +1,58 @@
+{
+  "actualSyntaxParsed": true,
+  "kind": "New species-specific editable mature exterior shader source policy; not native or visual acceptance",
+  "nativeStarted": false,
+  "noMeshDisplacement": true,
+  "requiresMeasuredMatureAxialField": true,
+  "source_sha256": "2f209604f01dea07bf4916f4a7bef5d390d093431b124cb542be91d502b81a28",
+  "speciesPolicy": {
+    "copper-beech": {
+      "broad_scale": [
+        3.5,
+        3.5,
+        3.5
+      ],
+      "bump": 0.12,
+      "bump_m": 0.0002,
+      "color_strength": 0.3,
+      "description": "Smooth silver-gray exterior, low-contrast weather mottling and sparse shallow horizontal lenticel-like marks; no deep cork scales.",
+      "edge_scale": [
+        57.0,
+        57.0,
+        225.0
+      ],
+      "existing_mature_bump_scale": 0.3,
+      "palette": [
+        "656964",
+        "898d86",
+        "b2b3aa"
+      ],
+      "root_color_scale": 0.5,
+      "warp_m": 0.002
+    },
+    "rising-sun-redbud": {
+      "broad_scale": [
+        20.0,
+        20.0,
+        6.0
+      ],
+      "bump": 0.27,
+      "bump_m": 0.0016,
+      "color_strength": 0.46,
+      "description": "Longitudinally elongated, irregular shallow mature scales over muted gray-brown cortex; younger cane remains smooth.",
+      "edge_scale": [
+        110.0,
+        110.0,
+        23.0
+      ],
+      "existing_mature_bump_scale": 0.45,
+      "palette": [
+        "51463e",
+        "7c6a5b",
+        "aa9681"
+      ],
+      "root_color_scale": 0.65,
+      "warp_m": 0.0065
+    }
+  }
+}

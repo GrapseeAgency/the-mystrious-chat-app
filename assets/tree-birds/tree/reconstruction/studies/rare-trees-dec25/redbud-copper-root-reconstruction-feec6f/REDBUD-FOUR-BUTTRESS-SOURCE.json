@@ -1,0 +1,1776 @@
+{
+  "actualAllAffectedHalfFrameNoNewContactsOrGradeLoss": false,
+  "actualAllScheduledIntervals": [
+    [
+      90,
+      106
+    ],
+    [
+      106,
+      119
+    ],
+    [
+      119,
+      125
+    ],
+    [
+      125,
+      132
+    ],
+    [
+      132,
+      135
+    ],
+    [
+      135,
+      143
+    ],
+    [
+      143,
+      152
+    ],
+    [
+      152,
+      161
+    ],
+    [
+      161,
+      173
+    ],
+    [
+      173,
+      183
+    ],
+    [
+      183,
+      192
+    ],
+    [
+      192,
+      193
+    ],
+    [
+      193,
+      205
+    ],
+    [
+      205,
+      216
+    ],
+    [
+      216,
+      225
+    ],
+    [
+      225,
+      226
+    ],
+    [
+      226,
+      233
+    ],
+    [
+      233,
+      240
+    ],
+    [
+      240,
+      248
+    ],
+    [
+      248,
+      254
+    ],
+    [
+      254,
+      263
+    ],
+    [
+      263,
+      270
+    ],
+    [
+      270,
+      275
+    ],
+    [
+      275,
+      282
+    ],
+    [
+      282,
+      672
+    ]
+  ],
+  "actualHalfFrameSamples": 243,
+  "actualLowStemLivingReleaseLastFrame": 54.0,
+  "actualMatureSharedRootCollarCandidateMetrics": {
+    "root/00": {
+      "allLocalSharedEdgeDihedralDegrees": {
+        "max": 174.55356085708675,
+        "mean": 29.71430916651829,
+        "median": 18.812315967525794,
+        "n": 178,
+        "over120": 7,
+        "over90": 8
+      },
+      "minimumRealLocalFaceAreaM2": 2.339767028163501e-05,
+      "shaftBoundaryDihedralDegrees": {
+        "max": 69.37128644847213,
+        "mean": 31.223805683695826,
+        "median": 32.307995503613505,
+        "n": 24,
+        "over120": 0,
+        "over90": 0
+      },
+      "sharedHostBoundaryDihedralDegrees": {
+        "max": 63.25944338710459,
+        "mean": 36.57948096726529,
+        "median": 40.205821813440316,
+        "n": 22,
+        "over120": 0,
+        "over90": 0
+      },
+      "zeroLocalFaces": 0
+    },
+    "root/01": {
+      "allLocalSharedEdgeDihedralDegrees": {
+        "max": 87.70749178872946,
+        "mean": 20.700855266602826,
+        "median": 11.498920577895946,
+        "n": 178,
+        "over120": 0,
+        "over90": 0
+      },
+      "minimumRealLocalFaceAreaM2": 1.0898483378941149e-05,
+      "shaftBoundaryDihedralDegrees": {
+        "max": 38.71484416611496,
+        "mean": 13.830846640437954,
+        "median": 8.805747562872131,
+        "n": 24,
+        "over120": 0,
+        "over90": 0
+      },
+      "sharedHostBoundaryDihedralDegrees": {
+        "max": 54.54858787082064,
+        "mean": 20.28814861614472,
+        "median": 11.827119527270572,
+        "n": 22,
+        "over120": 0,
+        "over90": 0
+      },
+      "zeroLocalFaces": 0
+    },
+    "root/02": {
+      "allLocalSharedEdgeDihedralDegrees": {
+        "max": 99.29157745619435,
+        "mean": 20.328342065617804,
+        "median": 11.301678911511363,
+        "n": 178,
+        "over120": 0,
+        "over90": 8
+      },
+      "minimumRealLocalFaceAreaM2": 1.0534859873165301e-06,
+      "shaftBoundaryDihedralDegrees": {
+        "max": 38.31709629384721,
+        "mean": 12.475314179299502,
+        "median": 7.657281079018304,
+        "n": 24,
+        "over120": 0,
+        "over90": 0
+      },
+      "sharedHostBoundaryDihedralDegrees": {
+        "max": 77.31070758947173,
+        "mean": 26.65003276624481,
+        "median": 19.051913912145217,
+        "n": 22,
+        "over120": 0,
+        "over90": 0
+      },
+      "zeroLocalFaces": 0
+    },
+    "root/03": {
+      "allLocalSharedEdgeDihedralDegrees": {
+        "max": 164.9875918663181,
+        "mean": 31.35638074400114,
+        "median": 20.682516079287144,
+        "n": 178,
+        "over120": 7,
+        "over90": 12
+      },
+      "minimumRealLocalFaceAreaM2": 4.324234782884791e-05,
+      "shaftBoundaryDihedralDegrees": {
+        "max": 71.7617575760691,
+        "mean": 32.186634032064816,
+        "median": 30.60852944039953,
+        "n": 24,
+        "over120": 0,
+        "over90": 0
+      },
+      "sharedHostBoundaryDihedralDegrees": {
+        "max": 76.63020259115648,
+        "mean": 34.45556324413872,
+        "median": 36.2252540627845,
+        "n": 22,
+        "over120": 0,
+        "over90": 0
+      },
+      "zeroLocalFaces": 0
+    }
+  },
+  "actualMatureSharedRootCollarOriginalMetrics": {
+    "root/00": {
+      "allLocalSharedEdgeDihedralDegrees": {
+        "max": 143.27187538163312,
+        "mean": 29.461370448835755,
+        "median": 18.591751682514683,
+        "n": 178,
+        "over120": 4,
+        "over90": 7
+      },
+      "minimumRealLocalFaceAreaM2": 2.105403132529232e-05,
+      "shaftBoundaryDihedralDegrees": {
+        "max": 70.88242411258973,
+        "mean": 32.75789859701286,
+        "median": 38.18298180532621,
+        "n": 24,
+        "over120": 0,
+        "over90": 0
+      },
+      "sharedHostBoundaryDihedralDegrees": {
+        "max": 75.45165250748168,
+        "mean": 40.965249179212876,
+        "median": 45.59677976898718,
+        "n": 22,
+        "over120": 0,
+        "over90": 0
+      },
+      "zeroLocalFaces": 0
+    },
+    "root/01": {
+      "allLocalSharedEdgeDihedralDegrees": {
+        "max": 100.47539897394735,
+        "mean": 23.52143045052443,
+        "median": 9.45847821468034,
+        "n": 178,
+        "over120": 0,
+        "over90": 5
+      },
+      "minimumRealLocalFaceAreaM2": 1.0898483378941149e-05,
+      "shaftBoundaryDihedralDegrees": {
+        "max": 38.71484416611496,
+        "mean": 14.922658509727464,
+        "median": 6.998865070246779,
+        "n": 24,
+        "over120": 0,
+        "over90": 0
+      },
+      "sharedHostBoundaryDihedralDegrees": {
+        "max": 100.47539897394735,
+        "mean": 48.85525259396336,
+        "median": 53.244215547954596,
+        "n": 22,
+        "over120": 0,
+        "over90": 2
+      },
+      "zeroLocalFaces": 0
+    },
+    "root/02": {
+      "allLocalSharedEdgeDihedralDegrees": {
+        "max": 108.85284409775662,
+        "mean": 23.442701151566034,
+        "median": 12.051515900267248,
+        "n": 178,
+        "over120": 0,
+        "over90": 9
+      },
+      "minimumRealLocalFaceAreaM2": 1.0534859873165301e-06,
+      "shaftBoundaryDihedralDegrees": {
+        "max": 43.227393073584444,
+        "mean": 14.824730669533615,
+        "median": 7.066327310128397,
+        "n": 24,
+        "over120": 0,
+        "over90": 0
+      },
+      "sharedHostBoundaryDihedralDegrees": {
+        "max": 90.88593939511374,
+        "mean": 51.12801553923457,
+        "median": 48.0940330553405,
+        "n": 22,
+        "over120": 0,
+        "over90": 1
+      },
+      "zeroLocalFaces": 0
+    },
+    "root/03": {
+      "allLocalSharedEdgeDihedralDegrees": {
+        "max": 132.234166718293,
+        "mean": 30.347599663436345,
+        "median": 21.797680743519013,
+        "n": 178,
+        "over120": 1,
+        "over90": 6
+      },
+      "minimumRealLocalFaceAreaM2": 1.2691482883201958e-05,
+      "shaftBoundaryDihedralDegrees": {
+        "max": 81.32406246323484,
+        "mean": 38.7379534776403,
+        "median": 32.73016898099095,
+        "n": 24,
+        "over120": 0,
+        "over90": 0
+      },
+      "sharedHostBoundaryDihedralDegrees": {
+        "max": 85.14385313448182,
+        "mean": 46.05854568876706,
+        "median": 46.79697797960121,
+        "n": 22,
+        "over120": 0,
+        "over90": 0
+      },
+      "zeroLocalFaces": 0
+    }
+  },
+  "actualUniqueChangedVertices": 832,
+  "bodyShapeDates": [
+    {
+      "changed": 0,
+      "frame": 1,
+      "new": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16",
+      "old": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16",
+      "physical_source": {
+        "old_shape_exact": true,
+        "weight": 0.0
+      }
+    },
+    {
+      "changed": 0,
+      "frame": 9,
+      "new": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488",
+      "old": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488",
+      "physical_source": {
+        "old_shape_exact": true,
+        "weight": 0.0
+      }
+    },
+    {
+      "changed": 0,
+      "frame": 18,
+      "new": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610",
+      "old": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610",
+      "physical_source": {
+        "old_shape_exact": true,
+        "weight": 0.0
+      }
+    },
+    {
+      "changed": 0,
+      "frame": 28,
+      "new": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4",
+      "old": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4",
+      "physical_source": {
+        "old_shape_exact": true,
+        "weight": 0.0
+      }
+    },
+    {
+      "changed": 0,
+      "frame": 37,
+      "new": "147214c93a526500f1ea0333adecc61e1fddb5e87e1cf1a0a47f1eedd31bb846",
+      "old": "147214c93a526500f1ea0333adecc61e1fddb5e87e1cf1a0a47f1eedd31bb846",
+      "physical_source": {
+        "old_shape_exact": true,
+        "weight": 0.0
+      }
+    },
+    {
+      "changed": 0,
+      "frame": 38,
+      "new": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa",
+      "old": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa",
+      "physical_source": {
+        "old_shape_exact": true,
+        "weight": 0.0
+      }
+    },
+    {
+      "changed": 0,
+      "frame": 48,
+      "new": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd",
+      "old": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd",
+      "physical_source": {
+        "old_shape_exact": true,
+        "weight": 0.0
+      }
+    },
+    {
+      "changed": 0,
+      "frame": 58,
+      "new": "66b4a0082331b559d639cb9ef714d6aa3ac993d32198994435a3de98aee88f22",
+      "old": "66b4a0082331b559d639cb9ef714d6aa3ac993d32198994435a3de98aee88f22",
+      "physical_source": {
+        "old_shape_exact": true,
+        "weight": 0.0
+      }
+    },
+    {
+      "changed": 0,
+      "frame": 70,
+      "new": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568",
+      "old": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568",
+      "physical_source": {
+        "old_shape_exact": true,
+        "weight": 0.0
+      }
+    },
+    {
+      "changed": 0,
+      "frame": 82,
+      "new": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e",
+      "old": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e",
+      "physical_source": {
+        "old_shape_exact": true,
+        "weight": 0.0
+      }
+    },
+    {
+      "changed": 0,
+      "frame": 90,
+      "new": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7",
+      "old": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7",
+      "physical_source": {
+        "old_shape_exact": true,
+        "weight": 0.0
+      }
+    },
+    {
+      "changed": 824,
+      "frame": 106,
+      "new": "0c4610fb6a4ed4e9d76af66a9b9c3aa5626304b4b9136dfe4f9c37eedf03c55c",
+      "old": "3cb914380ef8a740d4ce06e990b35e01fb3fd24bfe284d2bd7a8fd7ae713e768",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.00852740928530693,
+            "old_host_aperture_height_m": 0.008381793275475502,
+            "physical_root_first_shaft_height_m": 0.035412002354860306,
+            "true_radial_rib_peak_m": 5.899631256131978e-05
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.009457990527153015,
+            "old_host_aperture_height_m": 0.009324818849563599,
+            "physical_root_first_shaft_height_m": 0.03890809789299965,
+            "true_radial_rib_peak_m": 5.899631256131978e-05
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.008561672642827034,
+            "old_host_aperture_height_m": 0.008419577032327652,
+            "physical_root_first_shaft_height_m": 0.04097019135951996,
+            "true_radial_rib_peak_m": 5.899631256131978e-05
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.009689657017588615,
+            "old_host_aperture_height_m": 0.00955970585346222,
+            "physical_root_first_shaft_height_m": 0.03583730384707451,
+            "true_radial_rib_peak_m": 5.899631256131978e-05
+          }
+        },
+        "weight": 0.014938938250456595
+      }
+    },
+    {
+      "changed": 829,
+      "frame": 119,
+      "new": "30eda1f3b720c8d4137c86c80c2b2df1f5ef18ae2d7e82bf64e8bfdcefd37c50",
+      "old": "98524fe9a8b37b1ad98a7524fbe8d3371da0667c483478c59bacdafbbb5b0c86",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.009092825464904308,
+            "old_host_aperture_height_m": 0.008472885005176067,
+            "physical_root_first_shaft_height_m": 0.040741294622421265,
+            "true_radial_rib_peak_m": 0.0002512889586127658
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.010207773186266422,
+            "old_host_aperture_height_m": 0.009639897383749485,
+            "physical_root_first_shaft_height_m": 0.04385130852460861,
+            "true_radial_rib_peak_m": 0.0002512889586127658
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.009152175858616829,
+            "old_host_aperture_height_m": 0.008546937257051468,
+            "physical_root_first_shaft_height_m": 0.045912571251392365,
+            "true_radial_rib_peak_m": 0.0002512889586127658
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.010464616119861603,
+            "old_host_aperture_height_m": 0.00991077721118927,
+            "physical_root_first_shaft_height_m": 0.041477471590042114,
+            "true_radial_rib_peak_m": 0.0002512889586127658
+          }
+        },
+        "weight": 0.05225308078465622
+      }
+    },
+    {
+      "changed": 831,
+      "frame": 125,
+      "new": "b49980a0c68492f532b0c26ff5e258f9724e910c328990323bf17af9db3af2c2",
+      "old": "22b3aa2034035ae245c997c9892505f3846c7441c67e6893c71dd66b766d6535",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.009523807093501091,
+            "old_host_aperture_height_m": 0.008518852293491364,
+            "physical_root_first_shaft_height_m": 0.04318732023239136,
+            "true_radial_rib_peak_m": 0.00040745352263795576
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.010717532597482204,
+            "old_host_aperture_height_m": 0.009796343743801117,
+            "physical_root_first_shaft_height_m": 0.0461435429751873,
+            "true_radial_rib_peak_m": 0.00040745352263795576
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.009592908434569836,
+            "old_host_aperture_height_m": 0.008611541241407394,
+            "physical_root_first_shaft_height_m": 0.04851793125271797,
+            "true_radial_rib_peak_m": 0.00040745352263795576
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.01098276861011982,
+            "old_host_aperture_height_m": 0.010084576904773712,
+            "physical_root_first_shaft_height_m": 0.044104479253292084,
+            "true_radial_rib_peak_m": 0.00040745352263795576
+          }
+        },
+        "weight": 0.07786185289513203
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 132,
+      "new": "16084119502ffdb40a1c8ef580758d8591147eaa6b1fa99884422b9cb769d698",
+      "old": "ed86ada8ee02f0af13140323e425997a41a602051560de9300532079993a1cc5",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.0101994089782238,
+            "old_host_aperture_height_m": 0.008575606159865856,
+            "physical_root_first_shaft_height_m": 0.04602068290114403,
+            "true_radial_rib_peak_m": 0.0006585658265409629
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.011476878076791763,
+            "old_host_aperture_height_m": 0.009987279772758484,
+            "physical_root_first_shaft_height_m": 0.0490088015794754,
+            "true_radial_rib_peak_m": 0.0006585658265409629
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.010277707129716873,
+            "old_host_aperture_height_m": 0.00869152694940567,
+            "physical_root_first_shaft_height_m": 0.051482535898685455,
+            "true_radial_rib_peak_m": 0.0006585658265409629
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.01174826268106699,
+            "old_host_aperture_height_m": 0.010296272113919258,
+            "physical_root_first_shaft_height_m": 0.0471731573343277,
+            "true_radial_rib_peak_m": 0.0006585658265409629
+          }
+        },
+        "weight": 0.11457470982689485
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 135,
+      "new": "c7b7cb13a46a95fbff368f85671984041e34e0407ca6c8451465397d2be953cf",
+      "old": "e3b37f4d0fcd0a566609caa8d9f6d5b1dc775f788c9c34a3a9a60882bfb1a0f0",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.010561889037489891,
+            "old_host_aperture_height_m": 0.00860152393579483,
+            "physical_root_first_shaft_height_m": 0.047224827110767365,
+            "true_radial_rib_peak_m": 0.0007951775226296074
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.011872685514390469,
+            "old_host_aperture_height_m": 0.010073753073811531,
+            "physical_root_first_shaft_height_m": 0.05021759122610092,
+            "true_radial_rib_peak_m": 0.0007951775226296074
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.010643314570188522,
+            "old_host_aperture_height_m": 0.00872809998691082,
+            "physical_root_first_shaft_height_m": 0.05272700637578964,
+            "true_radial_rib_peak_m": 0.0007951775226296074
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.012145292945206165,
+            "old_host_aperture_height_m": 0.010391999036073685,
+            "physical_root_first_shaft_height_m": 0.048485465347766876,
+            "true_radial_rib_peak_m": 0.0007951775226296074
+          }
+        },
+        "weight": 0.13296799984980734
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 143,
+      "new": "070008af3a713f6e60e967b46f322efb0b9e9aa417259b806c73c2e459c331d6",
+      "old": "c3096da16857e11557bd6d5b39bab5328cda9bf5b7cc9a2ca0f888960d697e5c",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.011842184700071812,
+            "old_host_aperture_height_m": 0.008678598329424858,
+            "physical_root_first_shaft_height_m": 0.05039165914058685,
+            "true_radial_rib_peak_m": 0.0012837744016699995
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.013234369456768036,
+            "old_host_aperture_height_m": 0.01032867468893528,
+            "physical_root_first_shaft_height_m": 0.05329219251871109,
+            "true_radial_rib_peak_m": 0.0012837744016699995
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.011928887106478214,
+            "old_host_aperture_height_m": 0.008836870081722736,
+            "physical_root_first_shaft_height_m": 0.05594330281019211,
+            "true_radial_rib_peak_m": 0.0012837744016699995
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.013504642993211746,
+            "old_host_aperture_height_m": 0.010673672892153263,
+            "physical_root_first_shaft_height_m": 0.05196040868759155,
+            "true_radial_rib_peak_m": 0.0012837744016699995
+          }
+        },
+        "weight": 0.19270246079783462
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 152,
+      "new": "400604d8a2ee7727b929925f9ee12a9e83979d7a819d2a0633d7176eda3af2da",
+      "old": "f03d0c494db0592984e3a70eb3d13969d6bb7918734b133b4d4f09e50c4b4398",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.013906672596931458,
+            "old_host_aperture_height_m": 0.00877698976546526,
+            "physical_root_first_shaft_height_m": 0.05476055294275284,
+            "true_radial_rib_peak_m": 0.002082715303071803
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.01536561083048582,
+            "old_host_aperture_height_m": 0.01064921636134386,
+            "physical_root_first_shaft_height_m": 0.0565430149435997,
+            "true_radial_rib_peak_m": 0.002082715303071803
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.013992110267281532,
+            "old_host_aperture_height_m": 0.008975813165307045,
+            "physical_root_first_shaft_height_m": 0.059238165616989136,
+            "true_radial_rib_peak_m": 0.002082715303071803
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.01562002394348383,
+            "old_host_aperture_height_m": 0.011026828549802303,
+            "physical_root_first_shaft_height_m": 0.05578165501356125,
+            "true_radial_rib_peak_m": 0.002082715303071803
+          }
+        },
+        "weight": 0.2772164369638827
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 161,
+      "new": "fdea7815dd8566cdfd5c983c7920d7c4cdefe9e16d2fc21844c4a3999a08c4d3",
+      "old": "ef2bfc7416515c1960e50f51ce6efdc9307565b9424da20c6524130acb0b922e",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.016667654737830162,
+            "old_host_aperture_height_m": 0.008884274400770664,
+            "physical_root_first_shaft_height_m": 0.05904465913772583,
+            "true_radial_rib_peak_m": 0.0031619628399754806
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.018156245350837708,
+            "old_host_aperture_height_m": 0.010992664843797684,
+            "physical_root_first_shaft_height_m": 0.05956202745437622,
+            "true_radial_rib_peak_m": 0.0031619628399754806
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.016743198037147522,
+            "old_host_aperture_height_m": 0.009127494879066944,
+            "physical_root_first_shaft_height_m": 0.06218525022268295,
+            "true_radial_rib_peak_m": 0.0031619628399754806
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.018377680331468582,
+            "old_host_aperture_height_m": 0.011404082179069519,
+            "physical_root_first_shaft_height_m": 0.05943906679749489,
+            "true_radial_rib_peak_m": 0.0031619628399754806
+          }
+        },
+        "weight": 0.3756372962208786
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 173,
+      "new": "d2c52e1f51f6685659bc4ae942df2abdd03345f99595d118700129ac2b69c5c5",
+      "old": "ab31d9bf9fbc24173419c334cff8b722e4c423cd734a03fc703ba7962df6d062",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.021253032609820366,
+            "old_host_aperture_height_m": 0.009033522568643093,
+            "physical_root_first_shaft_height_m": 0.06432798504829407,
+            "true_radial_rib_peak_m": 0.004968041408612513
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.022721227258443832,
+            "old_host_aperture_height_m": 0.011460385285317898,
+            "physical_root_first_shaft_height_m": 0.063080795109272,
+            "true_radial_rib_peak_m": 0.004968041408612513
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.02130468189716339,
+            "old_host_aperture_height_m": 0.009338973090052605,
+            "physical_root_first_shaft_height_m": 0.06574974954128265,
+            "true_radial_rib_peak_m": 0.004968041408612513
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.02287283167243004,
+            "old_host_aperture_height_m": 0.01191615592688322,
+            "physical_root_first_shaft_height_m": 0.0638609305024147,
+            "true_radial_rib_peak_m": 0.004968041408612513
+          }
+        },
+        "weight": 0.5154380131414699
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 183,
+      "new": "f8fa680c729f625529a0f79e6ee577dae18b53c6867a4717add83d681296e3c2",
+      "old": "850651b9d384f805d6c055a608b3ec113b8736e148a4bc76d343628febfd3ec0",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.025454770773649216,
+            "old_host_aperture_height_m": 0.009155046194791794,
+            "physical_root_first_shaft_height_m": 0.06815128028392792,
+            "true_radial_rib_peak_m": 0.006631138524991204
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.026867950335144997,
+            "old_host_aperture_height_m": 0.011832676827907562,
+            "physical_root_first_shaft_height_m": 0.06564292311668396,
+            "true_radial_rib_peak_m": 0.006631138524991204
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.02548317424952984,
+            "old_host_aperture_height_m": 0.009511835873126984,
+            "physical_root_first_shaft_height_m": 0.06839637458324432,
+            "true_radial_rib_peak_m": 0.006631138524991204
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.026946421712636948,
+            "old_host_aperture_height_m": 0.012322548776865005,
+            "physical_root_first_shaft_height_m": 0.06661862134933472,
+            "true_radial_rib_peak_m": 0.006631138524991204
+          }
+        },
+        "weight": 0.6254715620293463
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 192,
+      "new": "aa8d9db87847e2a79a579dc114c4f144c920fa0c8520185a5f9a739b1757a22b",
+      "old": "2a9651ddff7c7cd933bc5548f01cdaade1adedae94b23fc0cba738fa88e5258c",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.029079297557473183,
+            "old_host_aperture_height_m": 0.009254787117242813,
+            "physical_root_first_shaft_height_m": 0.07102609425783157,
+            "true_radial_rib_peak_m": 0.008069301527268442
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.030432166531682014,
+            "old_host_aperture_height_m": 0.012132056057453156,
+            "physical_root_first_shaft_height_m": 0.06764647364616394,
+            "true_radial_rib_peak_m": 0.008069301527268442
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.02908976376056671,
+            "old_host_aperture_height_m": 0.009654556401073933,
+            "physical_root_first_shaft_height_m": 0.0704868882894516,
+            "true_radial_rib_peak_m": 0.008069301527268442
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.030443372204899788,
+            "old_host_aperture_height_m": 0.012648722156882286,
+            "physical_root_first_shaft_height_m": 0.06869742274284363,
+            "true_radial_rib_peak_m": 0.008069301527268442
+          }
+        },
+        "weight": 0.7096104704730372
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 193,
+      "new": "9a063dde1dda979c21f696954107f66e8c63c2387274bcd0803efe3564530041",
+      "old": "4298f051bef7bbb850a24e7328d013c3d86934cf9c721a355ea975dad1abb8f2",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.029454313218593597,
+            "old_host_aperture_height_m": 0.009265001863241196,
+            "physical_root_first_shaft_height_m": 0.07131320983171463,
+            "true_radial_rib_peak_m": 0.008218225765564547
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.030800584703683853,
+            "old_host_aperture_height_m": 0.012162354774773121,
+            "physical_root_first_shaft_height_m": 0.0678497850894928,
+            "true_radial_rib_peak_m": 0.008218225765564547
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.029463140293955803,
+            "old_host_aperture_height_m": 0.009669242426753044,
+            "physical_root_first_shaft_height_m": 0.07069988548755646,
+            "true_radial_rib_peak_m": 0.008218225765564547
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.030804678797721863,
+            "old_host_aperture_height_m": 0.012681707739830017,
+            "physical_root_first_shaft_height_m": 0.06890466809272766,
+            "true_radial_rib_peak_m": 0.008218225765564547
+          }
+        },
+        "weight": 0.7178051142606113
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 205,
+      "new": "37e16cd2b22abdbf1945f7c539f7b9ee9923ac11f55b380bec49e66737ea8f72",
+      "old": "4f03be94b0ccf5fdca4c5b8436d9b236bac737f953445ab2d5cc13c06adce6c8",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.03403361514210701,
+            "old_host_aperture_height_m": 0.009389454498887062,
+            "physical_root_first_shaft_height_m": 0.07419649511575699,
+            "true_radial_rib_peak_m": 0.010038059430461956
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.035298753529787064,
+            "old_host_aperture_height_m": 0.012528164312243462,
+            "physical_root_first_shaft_height_m": 0.06993146985769272,
+            "true_radial_rib_peak_m": 0.010038059430461956
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.034025438129901886,
+            "old_host_aperture_height_m": 0.009848404675722122,
+            "physical_root_first_shaft_height_m": 0.07289978861808777,
+            "true_radial_rib_peak_m": 0.010038059430461956
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.035214055329561234,
+            "old_host_aperture_height_m": 0.01307949610054493,
+            "physical_root_first_shaft_height_m": 0.07087184488773346,
+            "true_radial_rib_peak_m": 0.010038059430461956
+          }
+        },
+        "weight": 0.8106163488254714
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 216,
+      "new": "183fd5486ef2521d299a988031e02621c29b2c398af433305ac70cd15926e7e8",
+      "old": "fdcb1368ae4839c4f2a1aecc85c65bdb1b1c16d9d97b658f74dea10f03990ac0",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.03816724196076393,
+            "old_host_aperture_height_m": 0.009504791349172592,
+            "physical_root_first_shaft_height_m": 0.07584138214588165,
+            "true_radial_rib_peak_m": 0.011681650570819924
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.039365362375974655,
+            "old_host_aperture_height_m": 0.012861769646406174,
+            "physical_root_first_shaft_height_m": 0.0711999386548996,
+            "true_radial_rib_peak_m": 0.011681650570819924
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.038150615990161896,
+            "old_host_aperture_height_m": 0.010014932602643967,
+            "physical_root_first_shaft_height_m": 0.07426871359348297,
+            "true_radial_rib_peak_m": 0.011681650570819924
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.03919846937060356,
+            "old_host_aperture_height_m": 0.013441553339362144,
+            "physical_root_first_shaft_height_m": 0.07179930806159973,
+            "true_radial_rib_peak_m": 0.011681650570819924
+          }
+        },
+        "weight": 0.8829754071396599
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 225,
+      "new": "8ec6cf04d4aaca6b37ab11890c3ec0d1c519cfe486963f26a8baa7cec64b2246",
+      "old": "16d2aa3e5f4d9e4065be87705811690034eecc9f1fdb2207a8043e80562e1e43",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.04122178256511688,
+            "old_host_aperture_height_m": 0.009595506824553013,
+            "physical_root_first_shaft_height_m": 0.07657210528850555,
+            "true_radial_rib_peak_m": 0.012895490832646673
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.04238110035657883,
+            "old_host_aperture_height_m": 0.013120065443217754,
+            "physical_root_first_shaft_height_m": 0.07172362506389618,
+            "true_radial_rib_peak_m": 0.012895490832646673
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.04120579734444618,
+            "old_host_aperture_height_m": 0.010146534070372581,
+            "physical_root_first_shaft_height_m": 0.07485668361186981,
+            "true_radial_rib_peak_m": 0.012895490832646673
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.042153142392635345,
+            "old_host_aperture_height_m": 0.01372150145471096,
+            "physical_root_first_shaft_height_m": 0.07192803919315338,
+            "true_radial_rib_peak_m": 0.012895490832646673
+          }
+        },
+        "weight": 0.9289275788383309
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 226,
+      "new": "75ab5b81feed098e94c0986837c550d193815702a9252d548edffe14d0399513",
+      "old": "a3f38d2f95ad4270da5f8e30f4b3ddd992af9d9f3a2e69a988d1b18cd7283df5",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.04153376445174217,
+            "old_host_aperture_height_m": 0.00960520375519991,
+            "physical_root_first_shaft_height_m": 0.0766177624464035,
+            "true_radial_rib_peak_m": 0.01301938269037844
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.042689938098192215,
+            "old_host_aperture_height_m": 0.01314743421971798,
+            "physical_root_first_shaft_height_m": 0.0717509537935257,
+            "true_radial_rib_peak_m": 0.01301938269037844
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.04151831194758415,
+            "old_host_aperture_height_m": 0.010160651057958603,
+            "physical_root_first_shaft_height_m": 0.07488977909088135,
+            "true_radial_rib_peak_m": 0.01301938269037844
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.0424557663500309,
+            "old_host_aperture_height_m": 0.013751151971518993,
+            "physical_root_first_shaft_height_m": 0.07190702110528946,
+            "true_radial_rib_peak_m": 0.01301938269037844
+          }
+        },
+        "weight": 0.933216418456968
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 233,
+      "new": "ce6809594dc340280cff94a742267ca56cf7425015a67a5e5da624f1ffe6563b",
+      "old": "acbf435317b7a9d10da49dd8a0b1b1888ad9be5c15d8d2e2f51421da95b2bacd",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.04353028163313866,
+            "old_host_aperture_height_m": 0.009667281992733479,
+            "physical_root_first_shaft_height_m": 0.07673358917236328,
+            "true_radial_rib_peak_m": 0.013812257986975277
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.04467327520251274,
+            "old_host_aperture_height_m": 0.013329358771443367,
+            "physical_root_first_shaft_height_m": 0.07177691161632538,
+            "true_radial_rib_peak_m": 0.013812257986975277
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.043515145778656006,
+            "old_host_aperture_height_m": 0.010247813537716866,
+            "physical_root_first_shaft_height_m": 0.07495396584272385,
+            "true_radial_rib_peak_m": 0.013812257986975277
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.04439844191074371,
+            "old_host_aperture_height_m": 0.013947442173957825,
+            "physical_root_first_shaft_height_m": 0.07156980037689209,
+            "true_radial_rib_peak_m": 0.013812257986975277
+          }
+        },
+        "weight": 0.9586363121047027
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 240,
+      "new": "f541f51ea95d33539d793ff12b35eb04c800635ed3cf5a32f52f7b83888943d1",
+      "old": "e3e73402c8ed7fb4ca97d3effe6abb6f79a5d5444681b0ef45f1259678d341ee",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.04516886547207832,
+            "old_host_aperture_height_m": 0.009721451438963413,
+            "physical_root_first_shaft_height_m": 0.07677118480205536,
+            "true_radial_rib_peak_m": 0.014462132344497784
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.046310920268297195,
+            "old_host_aperture_height_m": 0.013490322045981884,
+            "physical_root_first_shaft_height_m": 0.07172251492738724,
+            "true_radial_rib_peak_m": 0.014462132344497784
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.04515508934855461,
+            "old_host_aperture_height_m": 0.01032251212745905,
+            "physical_root_first_shaft_height_m": 0.07496139407157898,
+            "true_radial_rib_peak_m": 0.014462132344497784
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.046002618968486786,
+            "old_host_aperture_height_m": 0.014120671898126602,
+            "physical_root_first_shaft_height_m": 0.07120881974697113,
+            "true_radial_rib_peak_m": 0.014462132344497784
+          }
+        },
+        "weight": 0.9764173731788668
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 248,
+      "new": "3df98452b6b82aa839be4ec5c38f2acdd86a245ec75ba79e47ad9e33a4f10796",
+      "old": "218fb2c17d8c2f0c02fb0c74087fe9f3be5d83a04fc43c7f65212af9abe042b5",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.04657721519470215,
+            "old_host_aperture_height_m": 0.009772555902600288,
+            "physical_root_first_shaft_height_m": 0.07680439949035645,
+            "true_radial_rib_peak_m": 0.015019388462953049
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.04772860184311867,
+            "old_host_aperture_height_m": 0.013641607016324997,
+            "physical_root_first_shaft_height_m": 0.07162614166736603,
+            "true_radial_rib_peak_m": 0.015019388462953049
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.046567656099796295,
+            "old_host_aperture_height_m": 0.010392908938229084,
+            "physical_root_first_shaft_height_m": 0.07497041672468185,
+            "true_radial_rib_peak_m": 0.015019388462953049
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.04739197716116905,
+            "old_host_aperture_height_m": 0.014283329248428345,
+            "physical_root_first_shaft_height_m": 0.07087083160877228,
+            "true_radial_rib_peak_m": 0.015019388462953049
+          }
+        },
+        "weight": 0.9888055082349057
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 254,
+      "new": "9a74e5618037337b4998706d15f620175a16745d5eb45e6cf71496e530242567",
+      "old": "eb11acce9cec2b53de201e7e52e7d437a65325d787ac7b7428b56472be622ec7",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.047312039881944656,
+            "old_host_aperture_height_m": 0.009801671840250492,
+            "physical_root_first_shaft_height_m": 0.0768224447965622,
+            "true_radial_rib_peak_m": 0.015309411211117495
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.048473723232746124,
+            "old_host_aperture_height_m": 0.01372755691409111,
+            "physical_root_first_shaft_height_m": 0.07157330214977264,
+            "true_radial_rib_peak_m": 0.015309411211117495
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.04730626195669174,
+            "old_host_aperture_height_m": 0.010432980954647064,
+            "physical_root_first_shaft_height_m": 0.07497631013393402,
+            "true_radial_rib_peak_m": 0.015309411211117495
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.04812260717153549,
+            "old_host_aperture_height_m": 0.014375671744346619,
+            "physical_root_first_shaft_height_m": 0.07068078219890594,
+            "true_radial_rib_peak_m": 0.015309411211117495
+          }
+        },
+        "weight": 0.9938737902391446
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 263,
+      "new": "11a5d3d33bb229c6329d9c3738ea0cd8146c90ee598d1ba8c8279cd05cace736",
+      "old": "a51d8d3e200482bd7e693e1965351aa93a28ecac3ffc86914082477b6b005823",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.04816519096493721,
+            "old_host_aperture_height_m": 0.009838550351560116,
+            "physical_root_first_shaft_height_m": 0.07684440910816193,
+            "true_radial_rib_peak_m": 0.015645188053370274
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.04934559389948845,
+            "old_host_aperture_height_m": 0.013836177065968513,
+            "physical_root_first_shaft_height_m": 0.07150842994451523,
+            "true_radial_rib_peak_m": 0.015645188053370274
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.04816571623086929,
+            "old_host_aperture_height_m": 0.010483707301318645,
+            "physical_root_first_shaft_height_m": 0.07498444616794586,
+            "true_radial_rib_peak_m": 0.015645188053370274
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.0489780530333519,
+            "old_host_aperture_height_m": 0.014492304064333439,
+            "physical_root_first_shaft_height_m": 0.07044225931167603,
+            "true_radial_rib_peak_m": 0.015645188053370274
+          }
+        },
+        "weight": 0.9981452224487012
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 270,
+      "new": "4135f05d0d4cb0dd8ae3ef7987ab2e19919f39da81727a59384b7f188eb06b4e",
+      "old": "1ec420c474f15d3e9ca641a97f96b20a6cb7ae317f4441de45549701fd9b0a72",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.048682816326618195,
+            "old_host_aperture_height_m": 0.009863163344562054,
+            "physical_root_first_shaft_height_m": 0.07685856521129608,
+            "true_radial_rib_peak_m": 0.015848206930435562
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.04987948015332222,
+            "old_host_aperture_height_m": 0.013908522203564644,
+            "physical_root_first_shaft_height_m": 0.0714663416147232,
+            "true_radial_rib_peak_m": 0.015848206930435562
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.04868852719664574,
+            "old_host_aperture_height_m": 0.010517541319131851,
+            "physical_root_first_shaft_height_m": 0.07499025762081146,
+            "true_radial_rib_peak_m": 0.015848206930435562
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.04950226843357086,
+            "old_host_aperture_height_m": 0.014569941908121109,
+            "physical_root_first_shaft_height_m": 0.07028437405824661,
+            "true_radial_rib_peak_m": 0.015848206930435562
+          }
+        },
+        "weight": 0.9996246985668753
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 275,
+      "new": "2c3d40287fd5cc4991f16ace59ed958ce837197d48a5e1dff1111d6051bcd4b1",
+      "old": "986e8c9e93b88211a36dfff8d6ca40cc319977d78873a289eada1ed4f44ae99c",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.04893205314874649,
+            "old_host_aperture_height_m": 0.009875824674963951,
+            "physical_root_first_shaft_height_m": 0.07686568796634674,
+            "true_radial_rib_peak_m": 0.0159457031374714
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.05013831704854965,
+            "old_host_aperture_height_m": 0.013945693150162697,
+            "physical_root_first_shaft_height_m": 0.07144508510828018,
+            "true_radial_rib_peak_m": 0.0159457031374714
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.0489407517015934,
+            "old_host_aperture_height_m": 0.010534941218793392,
+            "physical_root_first_shaft_height_m": 0.07499335706233978,
+            "true_radial_rib_peak_m": 0.0159457031374714
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.049756571650505066,
+            "old_host_aperture_height_m": 0.014609819278120995,
+            "physical_root_first_shaft_height_m": 0.07020357251167297,
+            "true_radial_rib_peak_m": 0.0159457031374714
+          }
+        },
+        "weight": 0.9999492785821145
+      }
+    },
+    {
+      "changed": 832,
+      "frame": 282,
+      "new": "626b014f237df459474cf469c40f8cef65270f0b90baa0b06e718a6034c189d1",
+      "old": "d72de49350c07c5413069167bc44705ccdf49e3f587a1da3ecf4356ab34da8cc",
+      "physical_source": {
+        "root_physical_apertures": {
+          "root/00": {
+            "new_host_aperture_height_m": 0.049071088433265686,
+            "old_host_aperture_height_m": 0.009883166290819645,
+            "physical_root_first_shaft_height_m": 0.07686977833509445,
+            "true_radial_rib_peak_m": 0.016
+          },
+          "root/01": {
+            "new_host_aperture_height_m": 0.05028331279754639,
+            "old_host_aperture_height_m": 0.013967230916023254,
+            "physical_root_first_shaft_height_m": 0.07143285870552063,
+            "true_radial_rib_peak_m": 0.016
+          },
+          "root/02": {
+            "new_host_aperture_height_m": 0.04908161237835884,
+            "old_host_aperture_height_m": 0.010545027442276478,
+            "physical_root_first_shaft_height_m": 0.07499517500400543,
+            "true_radial_rib_peak_m": 0.016
+          },
+          "root/03": {
+            "new_host_aperture_height_m": 0.04989907145500183,
+            "old_host_aperture_height_m": 0.014632921665906906,
+            "physical_root_first_shaft_height_m": 0.07015684992074966,
+            "true_radial_rib_peak_m": 0.016
+          }
+        },
+        "weight": 1.0
+      }
+    }
+  ],
+  "eligibleScopeVertices": 956,
+  "held": true,
+  "kind": "Fresh asymmetric four-buttress body/physical aperture source after exact earlier primary geometry, no historical native bytes restored",
+  "maturityStartSourceFrame": 90,
+  "nativeStarted": false,
+  "originalBuriedRingWholeShaftsSinkerAndAerialHostSocketsExact": true,
+  "outsideScopeVerticesExact": 98550,
+  "physicalSourceKeysReceiptSHA256": "0a62097ca5469dfe42521c95620e4a21e755baa4b7aacc9e324563dc95d89bda",
+  "sameOriginalPrimaryWoodSourceCSV_sha256": "7d00b8884a819135b76ef890ded9e2091d1e2be84dde30e2a3e6b13b045ae43b",
+  "sourceIntervalWitnesses": [
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 33,
+      "interval": [
+        90,
+        106
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 20621
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 27,
+      "interval": [
+        106,
+        119
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 15396
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 13,
+      "interval": [
+        119,
+        125
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 7132
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 15,
+      "interval": [
+        125,
+        132
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 8152
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 7,
+      "interval": [
+        132,
+        135
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 5514
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 17,
+      "interval": [
+        135,
+        143
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 10582
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 19,
+      "interval": [
+        143,
+        152
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 13618
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 19,
+      "interval": [
+        152,
+        161
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 15416
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 25,
+      "interval": [
+        161,
+        173
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 21370
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 21,
+      "interval": [
+        173,
+        183
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 19101
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 19,
+      "interval": [
+        183,
+        192
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 18918
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [],
+      "half_frame_samples": 3,
+      "interval": [
+        192,
+        193
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_actual_swept_triangle_pair_count": 12305
+    },
+    {
+      "actualNewUnintendedPairsOrGradeLoss": [
+        {
+          "frame": 202.0,
+          "grade_loss": [],
+          "new_rest_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ]
+        },
+        {
+          "frame": 202.5,
+          "grade_loss": [],
+          "new_rest_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ]
+        },
+        {
+          "frame": 203.0,
+          "grade_loss": [],
+          "new_rest_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ]
+        },
+        {
+          "frame": 203.5,
+          "grade_loss": [],
+          "new_rest_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ]
+        },
+        {
+          "frame": 204.0,
+          "grade_loss": [],
+          "new_rest_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ]
+        },
+        {
+          "frame": 204.5,
+          "grade_loss": [],
+          "new_rest_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ]
+        },
+        {
+          "frame": 205.0,
+          "grade_loss": [],
+          "new_rest_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ],
+          "new_wind_pairs": [
+            [
+              298,
+              17831
+            ],
+            [
+              300,
+              17831
+            ],
+            [
+              301,
+              17831
+            ],
+            [
+              17786,
+              17831
+            ]
+          ]
+        }
+      ],
+      "half_frame_samples": 25,
+      "interval": [
+        193,
+        205
+      ],
+      "old_new_rest_and_wind_pair_counts": [
+        0,
+        28,
+        0,
+        28
+      ],
+      "original_actual_swept_triangle_pair_count": 22682
+    }
+  ],
+  "wallSeconds": 79.974
+}
