@@ -1,0 +1,215 @@
+{
+  "scope": "Exact reconstructed Silk root foot/crest + V5 upper actual source ten-date focal proof and continuous changed-region separation; unrelated between-date and full visible/native optical acceptance not claimed.",
+  "species": "silk",
+  "source_sha256": "b8c1020fb77224e23d492a0885451ea23a8c2e7c934f85dfe1fead1c0f06932b",
+  "continuous_region_separation_receipt_sha256": "7c0b8e49f5d9b05bab6cee754506ad2cd3dcd09d39630341858af80bc494711a",
+  "actual_focal_dates_checked": 10,
+  "actual_held_dates": [],
+  "actual_all_ten_source_focal_dates_pass": true,
+  "actual_minimum_changed_triangle_area_ratio": 0.9578838518895402,
+  "actual_native_optical_full_age_acceptance_held": true,
+  "aggregate": {
+    "actual_root_underside_ring_checks": 97,
+    "actual_child_parent_bracket_checks": 78,
+    "actual_old_organ_anchor_checks": 2412,
+    "actual_changed_pair_fans": 620,
+    "actual_candidate_possible_touched_pairs": 5774,
+    "actual_intentional_or_concealed_parent_contacts": 1035
+  },
+  "rows": [
+    {
+      "frame": 1,
+      "path": "actual-silk-reconstructed-root-upper-combined-f1-v2.json",
+      "sha256": "37841d5cb673f013c62699e295f76c9dee15369dec7f7fbb541dc48036404a94",
+      "actual_changed_axes": [],
+      "actual_min_changed_triangle_area_ratio": 1.0,
+      "actual_root_underside_ring_checks": 0,
+      "actual_child_parent_bracket_checks": 0,
+      "actual_old_organ_anchor_checks": 0,
+      "actual_changed_pair_fans": 0,
+      "actual_candidate_possible_touched_pairs": 0,
+      "actual_intentional_or_concealed_parent_contacts": 0,
+      "actual_unresolved_failures": []
+    },
+    {
+      "frame": 221,
+      "path": "actual-silk-reconstructed-root-upper-combined-f221-v2.json",
+      "sha256": "435ba41b28b7269bca87677a0aa6174a59abe33f064077f41b731ad41246e79b",
+      "actual_changed_axes": [
+        0,
+        1,
+        3
+      ],
+      "actual_min_changed_triangle_area_ratio": 0.9968349311616058,
+      "actual_root_underside_ring_checks": 12,
+      "actual_child_parent_bracket_checks": 0,
+      "actual_old_organ_anchor_checks": 11,
+      "actual_changed_pair_fans": 22,
+      "actual_candidate_possible_touched_pairs": 542,
+      "actual_intentional_or_concealed_parent_contacts": 5,
+      "actual_unresolved_failures": []
+    },
+    {
+      "frame": 245,
+      "path": "actual-silk-reconstructed-root-upper-combined-f245-v2.json",
+      "sha256": "d548c77382d08826e42b601e01ad6707f7e92e0e7f4b1b60a6141e720d804764",
+      "actual_changed_axes": [
+        0,
+        1,
+        3
+      ],
+      "actual_min_changed_triangle_area_ratio": 0.994355823823512,
+      "actual_root_underside_ring_checks": 12,
+      "actual_child_parent_bracket_checks": 0,
+      "actual_old_organ_anchor_checks": 14,
+      "actual_changed_pair_fans": 24,
+      "actual_candidate_possible_touched_pairs": 539,
+      "actual_intentional_or_concealed_parent_contacts": 13,
+      "actual_unresolved_failures": []
+    },
+    {
+      "frame": 338,
+      "path": "actual-silk-reconstructed-root-upper-combined-f338-v2.json",
+      "sha256": "388350e5fc6d86f90dc9cf308682c5473457cc35cc3d479ea9a2c7bc2ff3e2c8",
+      "actual_changed_axes": [
+        0,
+        1,
+        3
+      ],
+      "actual_min_changed_triangle_area_ratio": 0.9763100064606306,
+      "actual_root_underside_ring_checks": 12,
+      "actual_child_parent_bracket_checks": 0,
+      "actual_old_organ_anchor_checks": 17,
+      "actual_changed_pair_fans": 24,
+      "actual_candidate_possible_touched_pairs": 622,
+      "actual_intentional_or_concealed_parent_contacts": 138,
+      "actual_unresolved_failures": []
+    },
+    {
+      "frame": 401,
+      "path": "actual-silk-reconstructed-root-upper-combined-f401-v2.json",
+      "sha256": "9db980f398a3f49addb10d7e145f3bcfcb6eb16441d2b5833d55f4223fd5d55a",
+      "actual_changed_axes": [
+        0,
+        1,
+        3,
+        71,
+        122,
+        311
+      ],
+      "actual_min_changed_triangle_area_ratio": 0.9616893650686882,
+      "actual_root_underside_ring_checks": 11,
+      "actual_child_parent_bracket_checks": 13,
+      "actual_old_organ_anchor_checks": 432,
+      "actual_changed_pair_fans": 90,
+      "actual_candidate_possible_touched_pairs": 669,
+      "actual_intentional_or_concealed_parent_contacts": 142,
+      "actual_unresolved_failures": []
+    },
+    {
+      "frame": 451,
+      "path": "actual-silk-reconstructed-root-upper-combined-f451-v2.json",
+      "sha256": "68d6e2f601643b9d7de236d7e38aef3b11875585ddfba1d5897a036de009ab80",
+      "actual_changed_axes": [
+        0,
+        1,
+        3,
+        71,
+        122,
+        311
+      ],
+      "actual_min_changed_triangle_area_ratio": 0.9579423129932596,
+      "actual_root_underside_ring_checks": 10,
+      "actual_child_parent_bracket_checks": 13,
+      "actual_old_organ_anchor_checks": 389,
+      "actual_changed_pair_fans": 92,
+      "actual_candidate_possible_touched_pairs": 682,
+      "actual_intentional_or_concealed_parent_contacts": 149,
+      "actual_unresolved_failures": []
+    },
+    {
+      "frame": 474,
+      "path": "actual-silk-reconstructed-root-upper-combined-f474-v2.json",
+      "sha256": "37a3529399a08c3c3f66b46bf4e9bbc95a9091d4546ba0e903a84f53ba5b4905",
+      "actual_changed_axes": [
+        0,
+        1,
+        3,
+        71,
+        122,
+        311
+      ],
+      "actual_min_changed_triangle_area_ratio": 0.9578838518895402,
+      "actual_root_underside_ring_checks": 10,
+      "actual_child_parent_bracket_checks": 13,
+      "actual_old_organ_anchor_checks": 388,
+      "actual_changed_pair_fans": 92,
+      "actual_candidate_possible_touched_pairs": 680,
+      "actual_intentional_or_concealed_parent_contacts": 145,
+      "actual_unresolved_failures": []
+    },
+    {
+      "frame": 506,
+      "path": "actual-silk-reconstructed-root-upper-combined-f506-v2.json",
+      "sha256": "4902c775b85bae662e54307237d7efe67c5f9cd04eef0fdb666ca807b67b08a4",
+      "actual_changed_axes": [
+        0,
+        1,
+        3,
+        71,
+        122,
+        311
+      ],
+      "actual_min_changed_triangle_area_ratio": 0.9579143444326553,
+      "actual_root_underside_ring_checks": 10,
+      "actual_child_parent_bracket_checks": 13,
+      "actual_old_organ_anchor_checks": 387,
+      "actual_changed_pair_fans": 92,
+      "actual_candidate_possible_touched_pairs": 680,
+      "actual_intentional_or_concealed_parent_contacts": 147,
+      "actual_unresolved_failures": []
+    },
+    {
+      "frame": 738,
+      "path": "actual-silk-reconstructed-root-upper-combined-f738-v2.json",
+      "sha256": "827ac510653306419c89f70c7ce5fc70fb2d3f56d11d5ee5b0e9d5f418ede1b7",
+      "actual_changed_axes": [
+        0,
+        1,
+        3,
+        71,
+        122,
+        311
+      ],
+      "actual_min_changed_triangle_area_ratio": 0.9580451340044437,
+      "actual_root_underside_ring_checks": 10,
+      "actual_child_parent_bracket_checks": 13,
+      "actual_old_organ_anchor_checks": 387,
+      "actual_changed_pair_fans": 92,
+      "actual_candidate_possible_touched_pairs": 680,
+      "actual_intentional_or_concealed_parent_contacts": 149,
+      "actual_unresolved_failures": []
+    },
+    {
+      "frame": 840,
+      "path": "actual-silk-reconstructed-root-upper-combined-f840-v2.json",
+      "sha256": "0c4d345afce578f11b2ae48a4de10c0c6b93c59cd293471a1bfe4205816b93d7",
+      "actual_changed_axes": [
+        0,
+        1,
+        3,
+        71,
+        122,
+        311
+      ],
+      "actual_min_changed_triangle_area_ratio": 0.9580236311936793,
+      "actual_root_underside_ring_checks": 10,
+      "actual_child_parent_bracket_checks": 13,
+      "actual_old_organ_anchor_checks": 387,
+      "actual_changed_pair_fans": 92,
+      "actual_candidate_possible_touched_pairs": 680,
+      "actual_intentional_or_concealed_parent_contacts": 147,
+      "actual_unresolved_failures": []
+    }
+  ]
+}

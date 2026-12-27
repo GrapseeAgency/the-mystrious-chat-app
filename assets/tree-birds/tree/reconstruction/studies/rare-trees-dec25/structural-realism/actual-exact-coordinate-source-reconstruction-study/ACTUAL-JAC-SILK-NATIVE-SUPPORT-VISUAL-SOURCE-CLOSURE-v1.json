@@ -1,0 +1,463 @@
+{
+  "scope": "Actual exact source and progress closure for Silk/Jacaranda realism continuation. Distinguishes verified native masters/stock, pure source results, negative/held stages, prepared unattempted native roots/optics. No complete visual art or historical binary recovery claim.",
+  "actual_silk_supported_master_sha256": "abd82ccf063a798f66661c07e641614886c835685df3062987fcd50b86183f5e",
+  "actual_silk_supported_master_stock_v3_sha256": "bdb12f917ecaf88e08c36dbb9eb902384211d2f3283ce03e0862128d60e05298",
+  "actual_silk_supported_stock_pass": true,
+  "actual_silk_physical_corrected_root_upper_native_author_prepared_unattempted": true,
+  "actual_silk_bark_native_author_prepared_unattempted": true,
+  "actual_silk_donor_native_numeric_exact_local_SDNA_export_pass": true,
+  "actual_silk_selected_terminal_source_integer_pass_but_interstitial_axis114_failure_held": true,
+  "actual_jac_original_native_author_pending": true,
+  "actual_jac_early_all_wood_halfdates_partial_280_of_439": true,
+  "actual_all_native_full_optics_acceptance_held": true,
+  "actual_ordinary_source_checkpoint_files": 84,
+  "actual_total_text_bytes": 16304601,
+  "ordinary_files": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/ACTUAL-JAC-FOUR-ROOT-ACTIVE-HALFDATE-FINAL-SEAL-v2.json",
+      "bytes": 10205,
+      "sha256": "178414670b2b5056f2bc3687b71f1268ff7d06696419072e2880016d78545228"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/seal_actual_jac_four_repaired_lateral_roots_active_halfdates_v2.py",
+      "bytes": 5391,
+      "sha256": "29d00b8ed977fb356312549cbb8230fa95327b843e051cf0e2df9b23fc0bea37"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-grounded-early-six-roots-all-wood-focal-v2/actual-source-focal.json",
+      "bytes": 2239294,
+      "sha256": "5b9f05f1dfe9126949fc8f72e130d0a9d25a6ac78c102e18a8e010de55a51c0b"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_jac_grounded_early_six_roots_all_wood_halfdate_chunk_v1.py",
+      "bytes": 12614,
+      "sha256": "cf612ce5e345aeddb631ed62c86ee9f4eb620229488605de13ef7350bb3ddca9"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_jac_grounded_early_six_roots_all_wood_halfdate_chunk_v2.py",
+      "bytes": 12765,
+      "sha256": "3ba17abd162cda9722b067631b2fce96250102a2d9210db2a96ce2b2ce0b3d33"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_jac_grounded_early_roots_continuous_unrelated_v1.py",
+      "bytes": 3937,
+      "sha256": "79f6ba36b6db3ee5e58c95d43dcfcfb67c8f8431e8a22e5326a8752649ee07d5"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-early-roots-continuous-unrelated-v1.json",
+      "bytes": 21554,
+      "sha256": "d515cb09d1ceb5aa9d3dd7a2d4b25020b4640ffe15eaf43dd3bf61dc3368d738"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/seal_actual_jac_grounded_early_six_halfdates_v1.py",
+      "bytes": 3768,
+      "sha256": "e77361022e2007bb2dbc8ccc037fd254845a7bb3db8802c49d8f00ecbe2cfdea"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/ACTUAL-JAC-GROUNDED-EARLY-ROOT-HALFDATE-PARTIAL280-v1.json",
+      "bytes": 4697,
+      "sha256": "8b36495a8e736fa271b9ae22da2b31153c54bc79918cf8c684d5316a55fdd52a"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/derive_actual_jac_bark_cortical_atlas_v1.py",
+      "bytes": 5845,
+      "sha256": "ed2634d64c388c1e68b9bd1a66dd701d8fc13ded408af78c0a5cf6696a9a4623"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-bark-cortical-source-v1/actual-jac-bark-cortical-source-receipt.json",
+      "bytes": 599288,
+      "sha256": "b28735b5cce9145879892cef4be987b6105b8cc41741d9eaa49120762aef0b84"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/build_actual_jac_cortical_bark_material_v1.py",
+      "bytes": 4629,
+      "sha256": "8334d44bdff385a10a76f11426a3aaeeff0163f90b77518f35177cee0a678ddf"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_reconstructed_jac_supported_emergence_stock_v2.py",
+      "bytes": 10366,
+      "sha256": "edaa8ceeeec6853e1940db7c56ebfd8131976d6466220d9ef417a33175a0f485"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reconstructed_jac_supported_emergence_stock_guarded_v2.sh",
+      "bytes": 2427,
+      "sha256": "4f79279021a24700cef28a941b7753e4fcbc430cf246a9554388f6a21c7c888a"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/ACTUAL-SILK-RECONSTRUCTED-ROOT-UPPER-FOCAL-SEAL-v2.json",
+      "bytes": 7823,
+      "sha256": "7e9f16b6e0abe05939bea7d6983d4e2748fd617e61b12d6cb4252d57eb3704e9"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_reconstructed_root_upper_combined_focal_v2.py",
+      "bytes": 11207,
+      "sha256": "b8c1020fb77224e23d492a0885451ea23a8c2e7c934f85dfe1fead1c0f06932b"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/seal_actual_silk_reconstructed_root_upper_focal_v2.py",
+      "bytes": 3183,
+      "sha256": "ee77a1fe6757d49f464b418eb76f4e73db8ec69b0dcd1ed7b67b3e1329fbe88a"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-reconstructed-root-upper-combined-f1-v2.json",
+      "bytes": 1164,
+      "sha256": "37841d5cb673f013c62699e295f76c9dee15369dec7f7fbb541dc48036404a94"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-reconstructed-root-upper-combined-f221-v2.json",
+      "bytes": 1775,
+      "sha256": "435ba41b28b7269bca87677a0aa6174a59abe33f064077f41b731ad41246e79b"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-reconstructed-root-upper-combined-f245-v2.json",
+      "bytes": 2703,
+      "sha256": "d548c77382d08826e42b601e01ad6707f7e92e0e7f4b1b60a6141e720d804764"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-reconstructed-root-upper-combined-f338-v2.json",
+      "bytes": 17328,
+      "sha256": "388350e5fc6d86f90dc9cf308682c5473457cc35cc3d479ea9a2c7bc2ff3e2c8"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-reconstructed-root-upper-combined-f401-v2.json",
+      "bytes": 17875,
+      "sha256": "9db980f398a3f49addb10d7e145f3bcfcb6eb16441d2b5833d55f4223fd5d55a"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-reconstructed-root-upper-combined-f451-v2.json",
+      "bytes": 18707,
+      "sha256": "68d6e2f601643b9d7de236d7e38aef3b11875585ddfba1d5897a036de009ab80"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-reconstructed-root-upper-combined-f474-v2.json",
+      "bytes": 18239,
+      "sha256": "37a3529399a08c3c3f66b46bf4e9bbc95a9091d4546ba0e903a84f53ba5b4905"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-reconstructed-root-upper-combined-f506-v2.json",
+      "bytes": 18471,
+      "sha256": "4902c775b85bae662e54307237d7efe67c5f9cd04eef0fdb666ca807b67b08a4"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-reconstructed-root-upper-combined-f738-v2.json",
+      "bytes": 18707,
+      "sha256": "827ac510653306419c89f70c7ce5fc70fb2d3f56d11d5ee5b0e9d5f418ede1b7"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-reconstructed-root-upper-combined-f840-v2.json",
+      "bytes": 18471,
+      "sha256": "0c4d345afce578f11b2ae48a4de10c0c6b93c59cd293471a1bfe4205816b93d7"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-supported-emergence-silk-v1/actual-distinct-supported-emergence-author-receipt.json",
+      "bytes": 4793557,
+      "sha256": "ffe4c91aa0e418a1d836eb089d86cddb5bab88e7fd919119a64f6b00eda5d9eb"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/diagnose_actual_silk_support_hidden_owner_world_v3.py",
+      "bytes": 5333,
+      "sha256": "3d3a45f15c40cff299d391842d043ad68265faacf12b7cc8850fee8952c0ec31"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reconstructed_silk_hidden_owner_matrix_diagnostic_guarded_v3.sh",
+      "bytes": 2393,
+      "sha256": "0f93d3b89c18e0297ae5382e0ba779de2b99f17b77e3a4801a10fce36144d742"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-supported-hidden-owner-matrix-diagnostic-v3/actual-native-hidden-owner-matrix-diagnostic.json",
+      "bytes": 56958,
+      "sha256": "5402c16d31b2297b264e67cd4529af62e12275b8e684b68a610d3b6733050ec7"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_reconstructed_supported_emergence_stock_v3.py",
+      "bytes": 10216,
+      "sha256": "874ae1e846921c6c31b431a665c2ee2d3e2d45a65ec7a40330b193d8872c7ba6"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reconstructed_supported_emergence_stock_guarded_v3.sh",
+      "bytes": 2799,
+      "sha256": "8edde548609553935a061c4b4a6f58416dcc21af4f3fe9276570b47527a91c39"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-supported-emergence-silk-stock-v3/actual-rebuilt-supported-emergence-stock-receipt.json",
+      "bytes": 1452,
+      "sha256": "bdb12f917ecaf88e08c36dbb9eb902384211d2f3283ce03e0862128d60e05298"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-supported-emergence-silk-stock-v3/actual-repeated-native-hidden-matrix-assay-v3.json",
+      "bytes": 56958,
+      "sha256": "5402c16d31b2297b264e67cd4529af62e12275b8e684b68a610d3b6733050ec7"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/author_reconstructed_silk_root_upper_diagnostic_v2.py",
+      "bytes": 7683,
+      "sha256": "948fb110d7bb6f6ed43ee0569f2703e219fb6dbe7735bf7c94cc898c0930edb4"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reconstructed_silk_root_upper_diagnostic_author_guarded_v2.sh",
+      "bytes": 3015,
+      "sha256": "807d41d1f3f4c45e1959eec8f2f9ebd0304905b6377c9f218ede63fc8c9f3eb8"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_reconstructed_silk_root_upper_diagnostic_stock_v3.py",
+      "bytes": 14242,
+      "sha256": "7a941c03b0132a76eb773dbf4855dd7997df998b21a168d14f7f3b346a8512f4"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reconstructed_silk_root_upper_diagnostic_stock_guarded_v3.sh",
+      "bytes": 2855,
+      "sha256": "e9c60d43f8cd4f2605829812ff98920fb5c64abec866b599b9a258858f33b01f"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/pilot_reconstructed_silk_active_lateral_topology_switch_v2.py",
+      "bytes": 9432,
+      "sha256": "3e7614cf2a6ff6a4453abe82b719efad62b428086d87589ecf3d8b489e43d7e6"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reconstructed_silk_active_lateral_topology_pilot_guarded_v2.sh",
+      "bytes": 2721,
+      "sha256": "da97a895544d53431e57642762960eb738e4e7564b5e99e5940595f8457f7c42"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/render_reconstructed_silk_physical_diagnostic_v1.py",
+      "bytes": 5532,
+      "sha256": "960171570801e5a6cf167f0b1e2335cd286ce9e5936598cc12320edbb399038f"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reconstructed_silk_physical_optic_guarded_v2.sh",
+      "bytes": 2688,
+      "sha256": "bfacb78e443ca78a2b09016f96960d32833dc467933cf546862e76f77cea6921"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/derive_actual_silk_bark_cortical_atlas_v1.py",
+      "bytes": 5493,
+      "sha256": "53ff38015d4ce81b16d9d434d69d93a8fac4a8b800993579c45384a40161d250"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-bark-cortical-source-v1/actual-silk-bark-cortical-source-receipt.json",
+      "bytes": 428680,
+      "sha256": "ecffd92f4c89b5d06673536f231bd169d486c4ef0bb5eb5f8dd367e63fe7972a"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/author_actual_silk_cortical_bark_v1.py",
+      "bytes": 10354,
+      "sha256": "ea2558e1c62fb5a70d4897bd867651622e203559dbe7e98d065e7432c026fdc3"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_actual_silk_cortical_bark_author_guarded_v1.sh",
+      "bytes": 3177,
+      "sha256": "a7b73eb6c4b5824f6a6b7097f9332f170317bbb198144689738acbf865861c63"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_silk_cortical_bark_stock_v1.py",
+      "bytes": 7481,
+      "sha256": "245467da28b625bf630cdcaf14bae1e99d19f5f0a3f1573eac95c8e104e72141"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_actual_silk_cortical_bark_stock_guarded_v1.sh",
+      "bytes": 2988,
+      "sha256": "c71a8b6a317282ff22d7580570526b8c2b331deea342e1577e1590c900b46010"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/render_actual_silk_cortical_bark_optic_v1.py",
+      "bytes": 5544,
+      "sha256": "41d0c674bc9351329c54f912c8de2d6f8453201e5d0b0825ecae1ccb4baf6087"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_actual_silk_cortical_bark_optic_guarded_v1.sh",
+      "bytes": 2644,
+      "sha256": "50d4621ad7bdd37fba9db3868ea52331e32ff402e459d8effd74302b2a0ed3c4"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/derive_actual_silk_upper_juvenile_leaf_source_v2.py",
+      "bytes": 5964,
+      "sha256": "8c8962bae63fe82410b60ca079e51f07a5a2a0ff613ec83d36fd046a4817ba68"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-upper-juvenile-leaf-source-v2/actual-silk-upper-juvenile-leaf-source-receipt.json",
+      "bytes": 18002,
+      "sha256": "0011767c882083fb91d9a91387054915c7303dec2c75c80b5f05a7f602f6b5c7"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/rebuild_actual_archived_terminal_distal_support_candidate_v2.py",
+      "bytes": 13817,
+      "sha256": "11d446955179001613f73e36d9b962a4224d1a2b55133cb87f04ff45f4676349"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-silk-distal-old-plan-v2.json",
+      "bytes": 2480511,
+      "sha256": "b9ff3483d254fea0ce0b39bfccb9327494fb90922d06d16aec3c19cc2376e464"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-jac-distal-old-plan-v2.json",
+      "bytes": 2394809,
+      "sha256": "748e0523cec456fd44ae3fba0f02a07d21e0239f6c9f90af61c8ddc0313ebf0b"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_rebuilt_actual_terminal_distal_support_focal_v2.py",
+      "bytes": 9319,
+      "sha256": "a685d48c18945cd349a170c042d5a2b86311889008ba39937d48cf22eb9ab32f"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_rebuilt_actual_terminal_distal_root_upper_merge_v2.py",
+      "bytes": 10530,
+      "sha256": "9358c7c464b1593fddad59569698c0cc00220957adaa64df7d9a402c9596fbd4"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-silk-distal-source-focal-v2.json",
+      "bytes": 1696,
+      "sha256": "e73556f206055e0ad81b261d75c51c03df7a7397ba028bf2a69ae1785f6e555b"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-jac-distal-source-focal-v2.json",
+      "bytes": 1696,
+      "sha256": "4e4f517b0286671dadf3ec93cf0c7734f541f23d1ec439e79e16af122f723189"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-silk-distal-root-upper-merge-v2.json",
+      "bytes": 86059,
+      "sha256": "7442297a8e4ff33176b0da229b9653d02a94d9c4aa212c46f1a86438da78e909"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-jac-distal-root-upper-merge-v2.json",
+      "bytes": 77901,
+      "sha256": "b4fb6d5d2794ab126d75d5744fa9733afa45af06b26b5aff42f92e63140c3acf"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_rebuilt_actual_terminal_distal_support_all_integer_v2.py",
+      "bytes": 12615,
+      "sha256": "38d11e9ef9335e7e84f9151586bc5dfd3b7f7f9af8687c702e8f6366fb94f530"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/derive_actual_silk_terminal_distal_safe_subset_v3.py",
+      "bytes": 3073,
+      "sha256": "838268d07dfec9c70f1687df4dfb1143790abd31539225634887e4c1b9dcf1be"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-silk-distal-safe-subset-plan-v3.json",
+      "bytes": 853238,
+      "sha256": "0f48becd7674ec3baca98461d98434f2dff88a2ace6ebaaf63e287b98cd4260a"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_rebuilt_actual_terminal_distal_safe_subset_focal_v3.py",
+      "bytes": 9317,
+      "sha256": "63b9f1e4e7346b8ffdc5e858be2eec652ad3963469d49267122887a554d0c344"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_rebuilt_actual_terminal_distal_safe_subset_merge_v3.py",
+      "bytes": 10528,
+      "sha256": "84fa728492fccea91ef5462b98287bd432be85408f99aeaa34db82c7011d8425"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-silk-distal-safe-subset-focal-v3.json",
+      "bytes": 1692,
+      "sha256": "a851b3b2fa1abf9ccccd4ff7dd56c43bd75ae8f464ba46e6f82a936160925687"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-silk-distal-safe-subset-merge-v3.json",
+      "bytes": 86041,
+      "sha256": "7c461dfdb4cc90b0482b52a965f0ea586069a4535017809fd0b6f0a1a56d945b"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_rebuilt_actual_terminal_distal_safe_subset_all_integer_v3.py",
+      "bytes": 12619,
+      "sha256": "19f4d628403e3b05d6e3cbac0b0d65077af3befcc404c7081831f50e6945e415"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/seal_actual_silk_distal_safe_subset_v3.py",
+      "bytes": 3938,
+      "sha256": "8ba852b657df107591e94270a1243bb229e682fbf3340a4c9852f011a427c53e"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/ACTUAL-SILK-DISTAL-SAFE-SUBSET-INTEGER-FINAL-v3.json",
+      "bytes": 3570,
+      "sha256": "459c146aa79f24a2e494f382b6d29dfe8a58f947f1718440f1570fbef4c2f346"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_silk_distal_safe_subset_continuous_merge_v3.py",
+      "bytes": 5102,
+      "sha256": "2fcb1d5d3b71122540c75dd368438cf8793fde9e3077f3032ceb1dce00ec8c06"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-distal-safe-subset-continuous-merge-v3.json",
+      "bytes": 20019,
+      "sha256": "bacfdf0beb38da17b14214aa3d7b74ae73df325459dbd56c1cf2bc748a1e69a5"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_rebuilt_actual_terminal_distal_safe_subset_all_halfdates_v3.py",
+      "bytes": 12693,
+      "sha256": "17c5d00b339329925db9ff30bdcccee9c4201a24e8227015bcf1e0453cac2322"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-rebuilt-silk-distal-safe-subset-all-halfdates-v3/381-443.json",
+      "bytes": 110737,
+      "sha256": "bae730c50f5226de7346994cff55721a30bf3f8cf64a5a0e56157008952953e7"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/export_actual_silk_organ_donor_sdna_v3.py",
+      "bytes": 10289,
+      "sha256": "9c9361f0ffc0cff19c3fb135a5e9d86d9a53c020fae76c99cda37726aeb64306"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-native-organ-donor-numeric-pure-v3/actual-silk-organ-donor-source-numeric-receipt.json",
+      "bytes": 1460792,
+      "sha256": "055261f74962297983f1f8e93fd70f3ffffe64b8e1ee21707e913b20e50c6f23"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_reconstructed_silk_pinna_contacts_v5.py",
+      "bytes": 8013,
+      "sha256": "e65695f47198169404f7fbae783bd7c862e7ffaacc971bd639ae9868024065aa"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/derive_actual_reconstructed_silk_anthesis_phase_v3.py",
+      "bytes": 10782,
+      "sha256": "2683a4b550b1358628733010a740ae2f6b736d01d1ca6f1e786e99667273ae38"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_reconstructed_silk_anthesis_fields_v4.py",
+      "bytes": 11172,
+      "sha256": "a3934660d122a75a64faaa172755dd699ea1ba420018021a82bb42a07e5bc8af"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/export_actual_silk_fruit_pair_actions_v1.py",
+      "bytes": 5405,
+      "sha256": "c9226b92460f01af7eee2a4ee20445b7dd9ff23da7ba773b738d4b674e063ea0"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_actual_silk_fruit_pair_actions_export_guarded_v1.sh",
+      "bytes": 2365,
+      "sha256": "59c7942c755fe7a0eb7816709e6a361395daae4221b8ea7a84c0b0300b28eccd"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/derive_actual_reconstructed_silk_fruit_single_shell_v2.py",
+      "bytes": 13669,
+      "sha256": "89557edc5b1f11d828cf166231c2c9e9deaa0ce7767485c737e7c51b4daa5e3b"
+    }
+  ],
+  "actual_source_numeric_archives_local_only": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-bark-cortical-source-v1/actual-silk-bark-cortical-atlas-v1.npz",
+      "bytes": 936578,
+      "sha256": "858a62246b49848c7857f02fde9091c9db670d8c7475bd4356a15becf9500494",
+      "binary_not_ordinary_text_checkpoint": true
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-bark-cortical-source-v1/actual-jac-bark-cortical-atlas-v1.npz",
+      "bytes": 1364649,
+      "sha256": "51cd1e4f63f1c79f1b7cde66bf7911990145d3f30db441406cc229671b16e28b",
+      "binary_not_ordinary_text_checkpoint": true
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-upper-juvenile-leaf-source-v2/actual-silk-upper-juvenile-leaf-source-v1.npz",
+      "bytes": 374132,
+      "sha256": "d26a0b5169c16ec0fd3097300f13626482ef71232d103c5b4c3755aa039b6b1e",
+      "binary_not_ordinary_text_checkpoint": true
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-native-organ-donor-numeric-pure-v3/actual-silk-organ-donor-source-numeric.npz",
+      "bytes": 4289554,
+      "sha256": "21d71f6d4172076d386f26510491e493aa5fa8b3f5a1b07d82e043be7a35387d",
+      "binary_not_ordinary_text_checkpoint": true
+    }
+  ]
+}

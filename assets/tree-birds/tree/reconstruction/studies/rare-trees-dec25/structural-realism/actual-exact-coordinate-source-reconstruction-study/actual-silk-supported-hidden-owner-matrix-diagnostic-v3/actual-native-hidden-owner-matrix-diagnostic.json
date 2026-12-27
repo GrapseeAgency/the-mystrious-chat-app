@@ -1,0 +1,1845 @@
+{
+  "scope": "Actual native support stock hidden-owner matrix evaluation diagnostic no save/render. Compare exact original same actor 20um matrix criterion under its true visibility and temporary viewport-only unhide, restored action and gate identity.",
+  "species": "silk",
+  "actual_master_sha256": "abd82ccf063a798f66661c07e641614886c835685df3062987fcd50b86183f5e",
+  "actual_author_receipt_sha256": "ffe4c91aa0e418a1d836eb089d86cddb5bab88e7fd919119a64f6b00eda5d9eb",
+  "actual_rows": 78,
+  "actual_direct_failures": [
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 7,
+      "actor": "007 \u2022 living axis depth 1",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Leaf 1151 \u2022 411 axis actual station",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 4.911193907260895,
+      "actual_view_layer_update_error_m": 4.911193907260895,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Silk V3 \u2022 truly seated compound frond 2303",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 3.9495139718055725,
+      "actual_view_layer_update_error_m": 3.9495139718055725,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 7,
+      "actor": "007 \u2022 living axis depth 1",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.177469551563263,
+      "actual_view_layer_update_error_m": 1.177469551563263,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.3316157460212708,
+      "actual_view_layer_update_error_m": 1.3316157460212708,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.280039131641388,
+      "actual_view_layer_update_error_m": 1.280039131641388,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.1056583523750305,
+      "actual_view_layer_update_error_m": 1.1056583523750305,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.5293837189674377,
+      "actual_view_layer_update_error_m": 1.5293837189674377,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.3549776077270508,
+      "actual_view_layer_update_error_m": 1.3549776077270508,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.3024959564208984,
+      "actual_view_layer_update_error_m": 1.3024959564208984,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.1250557899475098,
+      "actual_view_layer_update_error_m": 1.1250557899475098,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.5562150478363037,
+      "actual_view_layer_update_error_m": 1.5562150478363037,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 451,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 1.1340553760528564,
+      "actual_view_layer_update_error_m": 1.1340553760528564,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 451,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 1.9342241287231445,
+      "actual_view_layer_update_error_m": 1.9342241287231445,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 451,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 2.5589473247528076,
+      "actual_view_layer_update_error_m": 2.5589473247528076,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 3.194250166416168e-05,
+      "actual_view_layer_update_error_m": 3.194250166416168e-05,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Leaf 1151 \u2022 411 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 1.136820912361145,
+      "actual_view_layer_update_error_m": 1.136820912361145,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Silk V3 \u2022 truly seated compound frond 2303",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 0.8405644297599792,
+      "actual_view_layer_update_error_m": 0.8405644297599792,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 0.011769771575927734,
+      "actual_view_layer_update_error_m": 0.011769771575927734,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 840,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 0.8136571049690247,
+      "actual_view_layer_update_error_m": 0.8136571049690247,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    }
+  ],
+  "actual_after_update_failures": [
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 7,
+      "actor": "007 \u2022 living axis depth 1",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Leaf 1151 \u2022 411 axis actual station",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 4.911193907260895,
+      "actual_view_layer_update_error_m": 4.911193907260895,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Silk V3 \u2022 truly seated compound frond 2303",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 3.9495139718055725,
+      "actual_view_layer_update_error_m": 3.9495139718055725,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 7,
+      "actor": "007 \u2022 living axis depth 1",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.177469551563263,
+      "actual_view_layer_update_error_m": 1.177469551563263,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.3316157460212708,
+      "actual_view_layer_update_error_m": 1.3316157460212708,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.280039131641388,
+      "actual_view_layer_update_error_m": 1.280039131641388,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.1056583523750305,
+      "actual_view_layer_update_error_m": 1.1056583523750305,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.5293837189674377,
+      "actual_view_layer_update_error_m": 1.5293837189674377,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.3549776077270508,
+      "actual_view_layer_update_error_m": 1.3549776077270508,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.3024959564208984,
+      "actual_view_layer_update_error_m": 1.3024959564208984,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.1250557899475098,
+      "actual_view_layer_update_error_m": 1.1250557899475098,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.5562150478363037,
+      "actual_view_layer_update_error_m": 1.5562150478363037,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 451,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 1.1340553760528564,
+      "actual_view_layer_update_error_m": 1.1340553760528564,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 451,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 1.9342241287231445,
+      "actual_view_layer_update_error_m": 1.9342241287231445,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 451,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 2.5589473247528076,
+      "actual_view_layer_update_error_m": 2.5589473247528076,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 3.194250166416168e-05,
+      "actual_view_layer_update_error_m": 3.194250166416168e-05,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Leaf 1151 \u2022 411 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 1.136820912361145,
+      "actual_view_layer_update_error_m": 1.136820912361145,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Silk V3 \u2022 truly seated compound frond 2303",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 0.8405644297599792,
+      "actual_view_layer_update_error_m": 0.8405644297599792,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 0.011769771575927734,
+      "actual_view_layer_update_error_m": 0.011769771575927734,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 840,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 0.8136571049690247,
+      "actual_view_layer_update_error_m": 0.8136571049690247,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    }
+  ],
+  "actual_forced_or_visible_failures": [],
+  "actual_same_20um_predicate_pass_after_explicit_evaluation": true,
+  "rows": [
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 0,
+      "actor": "000 \u2022 seed-origin leader",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 1,
+      "actor": "001 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 6,
+      "actor": "006 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 7,
+      "actor": "007 \u2022 living axis depth 1",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 1,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        false
+      ],
+      "actual_saved_hide_render": [
+        false,
+        false
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Leaf 1151 \u2022 411 axis actual station",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 4.911193907260895,
+      "actual_view_layer_update_error_m": 4.911193907260895,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Silk V3 \u2022 truly seated compound frond 2303",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 3.9495139718055725,
+      "actual_view_layer_update_error_m": 3.9495139718055725,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 1,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 1.0,
+      "actual_view_layer_update_error_m": 1.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 0,
+      "actor": "000 \u2022 seed-origin leader",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 1,
+      "actor": "001 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 6,
+      "actor": "006 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 7,
+      "actor": "007 \u2022 living axis depth 1",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.177469551563263,
+      "actual_view_layer_update_error_m": 1.177469551563263,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.3316157460212708,
+      "actual_view_layer_update_error_m": 1.3316157460212708,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.280039131641388,
+      "actual_view_layer_update_error_m": 1.280039131641388,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.1056583523750305,
+      "actual_view_layer_update_error_m": 1.1056583523750305,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 115,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.5293837189674377,
+      "actual_view_layer_update_error_m": 1.5293837189674377,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 115,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        false
+      ],
+      "actual_saved_hide_render": [
+        false,
+        false
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 115,
+      "actor": "Leaf 1151 \u2022 411 axis actual station",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 115,
+      "actor": "Silk V3 \u2022 truly seated compound frond 2303",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 115,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 115,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 0,
+      "actor": "000 \u2022 seed-origin leader",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 1,
+      "actor": "001 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 6,
+      "actor": "006 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 7,
+      "actor": "007 \u2022 living axis depth 1",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.3549776077270508,
+      "actual_view_layer_update_error_m": 1.3549776077270508,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.3024959564208984,
+      "actual_view_layer_update_error_m": 1.3024959564208984,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.1250557899475098,
+      "actual_view_layer_update_error_m": 1.1250557899475098,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 231,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": true,
+      "actual_saved_hide_render": true,
+      "actual_direct_error_m": 1.5562150478363037,
+      "actual_view_layer_update_error_m": 1.5562150478363037,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 231,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        false
+      ],
+      "actual_saved_hide_render": [
+        false,
+        false
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 231,
+      "actor": "Leaf 1151 \u2022 411 axis actual station",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 231,
+      "actor": "Silk V3 \u2022 truly seated compound frond 2303",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 231,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 231,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        true,
+        true
+      ],
+      "actual_saved_hide_render": [
+        true,
+        true
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 451,
+      "axis": 0,
+      "actor": "000 \u2022 seed-origin leader",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 451,
+      "axis": 1,
+      "actor": "001 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 451,
+      "axis": 6,
+      "actor": "006 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 451,
+      "axis": 7,
+      "actor": "007 \u2022 living axis depth 1",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 451,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 451,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 451,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 451,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 451,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 1.1340553760528564,
+      "actual_view_layer_update_error_m": 1.1340553760528564,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 451,
+      "actor": "Leaf 1151 \u2022 411 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        false
+      ],
+      "actual_saved_hide_render": [
+        false,
+        false
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 451,
+      "actor": "Silk V3 \u2022 truly seated compound frond 2303",
+      "actual_saved_hide_viewport": [
+        false,
+        false
+      ],
+      "actual_saved_hide_render": [
+        false,
+        false
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 451,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 1.9342241287231445,
+      "actual_view_layer_update_error_m": 1.9342241287231445,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 451,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 2.5589473247528076,
+      "actual_view_layer_update_error_m": 2.5589473247528076,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 738,
+      "axis": 0,
+      "actor": "000 \u2022 seed-origin leader",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 738,
+      "axis": 1,
+      "actor": "001 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 738,
+      "axis": 6,
+      "actor": "006 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 738,
+      "axis": 7,
+      "actor": "007 \u2022 living axis depth 1",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 738,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 738,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 738,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 738,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 3.194250166416168e-05,
+      "actual_view_layer_update_error_m": 3.194250166416168e-05,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Leaf 1151 \u2022 411 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 1.136820912361145,
+      "actual_view_layer_update_error_m": 1.136820912361145,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Silk V3 \u2022 truly seated compound frond 2303",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 0.8405644297599792,
+      "actual_view_layer_update_error_m": 0.8405644297599792,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 0.011769771575927734,
+      "actual_view_layer_update_error_m": 0.011769771575927734,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 738,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        false,
+        false
+      ],
+      "actual_saved_hide_render": [
+        false,
+        false
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 840,
+      "axis": 0,
+      "actor": "000 \u2022 seed-origin leader",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 840,
+      "axis": 1,
+      "actor": "001 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 840,
+      "axis": 6,
+      "actor": "006 \u2022 root toe",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 840,
+      "axis": 7,
+      "actor": "007 \u2022 living axis depth 1",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 840,
+      "axis": 8,
+      "actor": "008 \u2022 living axis depth 2",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 840,
+      "axis": 19,
+      "actor": "019 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 840,
+      "axis": 42,
+      "actor": "042 \u2022 living axis depth 4",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "wood",
+      "frame": 840,
+      "axis": 575,
+      "actor": "Silk V3 \u2022 native subordinate branch 575",
+      "actual_saved_hide_viewport": false,
+      "actual_saved_hide_render": false,
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 840,
+      "actor": "Leaf 0000 \u2022 000 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 1.4983117580413818e-05,
+      "actual_view_layer_update_error_m": 1.4983117580413818e-05,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 840,
+      "actor": "Leaf 1151 \u2022 411 axis actual station",
+      "actual_saved_hide_viewport": [
+        false,
+        false
+      ],
+      "actual_saved_hide_render": [
+        false,
+        false
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 840,
+      "actor": "Silk V3 \u2022 truly seated compound frond 2303",
+      "actual_saved_hide_viewport": [
+        false,
+        false
+      ],
+      "actual_saved_hide_render": [
+        false,
+        false
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 840,
+      "actor": "Bloom 0374 \u2022 axis 363 attached",
+      "actual_saved_hide_viewport": [
+        false,
+        false
+      ],
+      "actual_saved_hide_render": [
+        false,
+        false
+      ],
+      "actual_direct_error_m": 0.0,
+      "actual_view_layer_update_error_m": 0.0,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    },
+    {
+      "kind": "organ",
+      "frame": 840,
+      "actor": "Silk V3 \u2022 retained dry legume 575",
+      "actual_saved_hide_viewport": [
+        false,
+        true
+      ],
+      "actual_saved_hide_render": [
+        false,
+        true
+      ],
+      "actual_direct_error_m": 0.8136571049690247,
+      "actual_view_layer_update_error_m": 0.8136571049690247,
+      "actual_forced_same_actor_evaluated_error_m": 0.0,
+      "actual_original_curve_identity_exact": true
+    }
+  ]
+}

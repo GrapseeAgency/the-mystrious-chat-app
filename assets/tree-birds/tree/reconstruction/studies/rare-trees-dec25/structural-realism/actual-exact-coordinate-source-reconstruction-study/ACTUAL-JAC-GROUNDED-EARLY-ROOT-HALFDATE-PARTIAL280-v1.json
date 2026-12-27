@@ -1,0 +1,139 @@
+{
+  "scope": "Exact mixed acceleration actual early Jac six root source all old wood and parent-collar halfdate contact witness composition. Continuous unrelated non-root separation source proof separate. Native art not claimed.",
+  "species": "jac",
+  "actual_exact_acceleration_focal_differential_sha256": "5b9f05f1dfe9126949fc8f72e130d0a9d25a6ac78c102e18a8e010de55a51c0b",
+  "actual_continuous_non_root_source_separation_sha256": "d515cb09d1ceb5aa9d3dd7a2d4b25020b4640ffe15eaf43dd3bf61dc3368d738",
+  "actual_halfdates_checked": 280,
+  "actual_expected_halfdates": 439,
+  "actual_pair_fans": 11760,
+  "actual_new_possible_contacts": 243033,
+  "actual_strict_permitted_contacts": 243033,
+  "actual_held_contacts": 0,
+  "actual_held_dates": [],
+  "actual_missing_chunks": [
+    [
+      280,
+      319
+    ],
+    [
+      320,
+      359
+    ],
+    [
+      360,
+      399
+    ],
+    [
+      400,
+      438
+    ]
+  ],
+  "actual_complete_halfdate_source_proof_pass": false,
+  "pieces": [
+    {
+      "path": "actual-jac-grounded-early-six-roots-all-wood-halfdate-chunks-v1/000-039.json",
+      "sha256": "939bbc42596dfffcfcd9022f46794db7cda4c5a38452e097291239718b3121fc",
+      "bytes": 13951982,
+      "actual_checked_range": [
+        0,
+        39
+      ],
+      "actual_source_halfdates": 40,
+      "actual_pair_fans": 1680,
+      "actual_original_organ_station_checks": 0,
+      "actual_new_possible_touched_pairs": 44481,
+      "actual_strict_permitted_contacts": 44481,
+      "actual_held_contacts": 0
+    },
+    {
+      "path": "actual-jac-grounded-early-six-roots-all-wood-halfdate-chunks-v2/040-079.json",
+      "sha256": "3ca23155cc4fa037157c420699cfea717af28288be5a6b8a080df65daca96454",
+      "bytes": 12178010,
+      "actual_checked_range": [
+        40,
+        79
+      ],
+      "actual_source_halfdates": 40,
+      "actual_pair_fans": 1680,
+      "actual_original_organ_station_checks": 0,
+      "actual_new_possible_touched_pairs": 38824,
+      "actual_strict_permitted_contacts": 38824,
+      "actual_held_contacts": 0
+    },
+    {
+      "path": "actual-jac-grounded-early-six-roots-all-wood-halfdate-chunks-v2/080-119.json",
+      "sha256": "9f26c7d16f07921124b32dbc33d7d0a0348f7cd7c39b2185490707291059f19b",
+      "bytes": 10006620,
+      "actual_checked_range": [
+        80,
+        119
+      ],
+      "actual_source_halfdates": 40,
+      "actual_pair_fans": 1680,
+      "actual_original_organ_station_checks": 0,
+      "actual_new_possible_touched_pairs": 31903,
+      "actual_strict_permitted_contacts": 31903,
+      "actual_held_contacts": 0
+    },
+    {
+      "path": "actual-jac-grounded-early-six-roots-all-wood-halfdate-chunks-v2/120-159.json",
+      "sha256": "1e7bb7a602f0d7da4ea755cf7e917bb71407463b27e8bb8f51b4b7a116e0676b",
+      "bytes": 8795420,
+      "actual_checked_range": [
+        120,
+        159
+      ],
+      "actual_source_halfdates": 40,
+      "actual_pair_fans": 1680,
+      "actual_original_organ_station_checks": 0,
+      "actual_new_possible_touched_pairs": 28024,
+      "actual_strict_permitted_contacts": 28024,
+      "actual_held_contacts": 0
+    },
+    {
+      "path": "actual-jac-grounded-early-six-roots-all-wood-halfdate-chunks-v2/160-199.json",
+      "sha256": "fd3aa5c7bfb1d5b371ecb55caf957105d64040db1369efffbdf473d83ae66a4d",
+      "bytes": 9506080,
+      "actual_checked_range": [
+        160,
+        199
+      ],
+      "actual_source_halfdates": 40,
+      "actual_pair_fans": 1680,
+      "actual_original_organ_station_checks": 0,
+      "actual_new_possible_touched_pairs": 30288,
+      "actual_strict_permitted_contacts": 30288,
+      "actual_held_contacts": 0
+    },
+    {
+      "path": "actual-jac-grounded-early-six-roots-all-wood-halfdate-chunks-v2/200-239.json",
+      "sha256": "7a46654028d8731aa87091191f9ce177528b4b407e734d9935df8cb83ea19a3b",
+      "bytes": 10591945,
+      "actual_checked_range": [
+        200,
+        239
+      ],
+      "actual_source_halfdates": 40,
+      "actual_pair_fans": 1680,
+      "actual_original_organ_station_checks": 0,
+      "actual_new_possible_touched_pairs": 33747,
+      "actual_strict_permitted_contacts": 33747,
+      "actual_held_contacts": 0
+    },
+    {
+      "path": "actual-jac-grounded-early-six-roots-all-wood-halfdate-chunks-v2/240-279.json",
+      "sha256": "6bdaee7a8021332eb2a0b882cdee9409f3513250c1830a7cd7aee60df67b1ea8",
+      "bytes": 11229233,
+      "actual_checked_range": [
+        240,
+        279
+      ],
+      "actual_source_halfdates": 40,
+      "actual_pair_fans": 1680,
+      "actual_original_organ_station_checks": 0,
+      "actual_new_possible_touched_pairs": 35766,
+      "actual_strict_permitted_contacts": 35766,
+      "actual_held_contacts": 0
+    }
+  ]
+}

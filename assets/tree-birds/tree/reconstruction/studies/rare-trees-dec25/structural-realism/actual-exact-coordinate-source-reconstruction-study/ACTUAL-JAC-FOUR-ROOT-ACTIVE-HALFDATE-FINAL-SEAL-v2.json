@@ -1,0 +1,267 @@
+{
+  "scope": "Actual independent mixed exact source receipt composition over consecutive Jac four repaired old root host, added socket/body and all old wood halfdate collision proofs. Native, dormant pre-f220 source, unrelated continuous between samples, and optics not accepted.",
+  "species": "jac",
+  "actual_source_halfdates_checked": 1241,
+  "actual_source_halfdate_count_expected": 1241,
+  "actual_four_root_date_pairs_checked": 4964,
+  "actual_narrow_checks": 40868982,
+  "actual_missing_halfdate_chunks": [],
+  "actual_held_contact_dates": [],
+  "actual_complete_active_four_root_source_halfdate_pass": true,
+  "actual_exact_v3_differential_sha256": "10c687ef2fe80b010ed9299f1adeee9659842dd643eb93611320c1b9f45c310f",
+  "actual_exact_v5_subset_differential_sha256": "c2a665fddaa07194bf7aa31c0ecc0bb4dac890c1e108d2c64bb6ae7c65483bea",
+  "actual_full_socket_body_continuous_pair_bounds": [
+    {
+      "axes": [
+        1,
+        2
+      ],
+      "actual_source_intervals": 43,
+      "minimum_conservative_source_separation_m": 0.13764117658138275,
+      "all_source_intervals_strictly_separated": true
+    },
+    {
+      "axes": [
+        1,
+        5
+      ],
+      "actual_source_intervals": 43,
+      "minimum_conservative_source_separation_m": 0.5220907181501389,
+      "all_source_intervals_strictly_separated": true
+    },
+    {
+      "axes": [
+        1,
+        6
+      ],
+      "actual_source_intervals": 43,
+      "minimum_conservative_source_separation_m": 0.36967671290040016,
+      "all_source_intervals_strictly_separated": true
+    },
+    {
+      "axes": [
+        2,
+        5
+      ],
+      "actual_source_intervals": 43,
+      "minimum_conservative_source_separation_m": 0.648173987865448,
+      "all_source_intervals_strictly_separated": true
+    },
+    {
+      "axes": [
+        2,
+        6
+      ],
+      "actual_source_intervals": 43,
+      "minimum_conservative_source_separation_m": 0.6264292597770691,
+      "all_source_intervals_strictly_separated": true
+    },
+    {
+      "axes": [
+        5,
+        6
+      ],
+      "actual_source_intervals": 43,
+      "minimum_conservative_source_separation_m": 0.40892066061496735,
+      "all_source_intervals_strictly_separated": true
+    }
+  ],
+  "actual_chunk_receipts": [
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v2/0000-0079.json",
+      "sha256": "64a435f2201599d1f6a562a4bb067c585720c7797ff9f46cb011ea5096554eaf",
+      "actual_halfdate_count": 80,
+      "actual_narrow_checks": 4536835,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v2/0080-0159.json",
+      "sha256": "54421472ed86ae6ec8e5b378f3c19c5b1b2a3edbf9528f5bfdde63bd3e63405b",
+      "actual_halfdate_count": 80,
+      "actual_narrow_checks": 4221250,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v2/0160-0239.json",
+      "sha256": "2991ca47aa654442a9092e3a987d49350204d5c50fbc4c34fb575d8ba1883c36",
+      "actual_halfdate_count": 80,
+      "actual_narrow_checks": 3230873,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v3/0240-0319.json",
+      "sha256": "53b3b480fa0513b5f783a91d04a96c8f15b5ebb357a9b2e518530803bc7f681c",
+      "actual_halfdate_count": 80,
+      "actual_narrow_checks": 2628387,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0320-0359.json",
+      "sha256": "bb18b0bcdb83d17331e6173f072c94a76fc21c303c150bf859cf300417f3e578",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1211960,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0360-0399.json",
+      "sha256": "49a1c78de8f7259884ed44d5b246efb5d6e96cdf3babe5d4530d823add58c705",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1181053,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0400-0439.json",
+      "sha256": "463ec080226a95c49a120d352f04ed7878292b327c0dc4b0aa51847987f5a752",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1156552,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0440-0479.json",
+      "sha256": "83853fa65e38cb0dfaebf982161cdccf2b911a5ec078df57a613ff9aae6781f6",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1137615,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0480-0519.json",
+      "sha256": "bff2931723e5898c6d916728a4c55a738259673f3f02085518d692aae28b8948",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0520-0559.json",
+      "sha256": "fff80712068b282d67b0cd0036618fcaf8c8ec13b6a58ef351d38ce09e5e4ed2",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0560-0599.json",
+      "sha256": "74c98bc9812274c285b17fd28f0190a677c76aa68df0a8065fe143d5f3457afa",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0600-0639.json",
+      "sha256": "5fdb067eda955cc470548b2ab5a15b4169c5616605700ac12b99505f6b70afcc",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0640-0679.json",
+      "sha256": "98d1d38cb7fe0cb97500f87e0e210a5e5306057ff8a97871928144afa71864a4",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0680-0719.json",
+      "sha256": "6e1a3a33c3bbe0c26e305ef8458333b8719afbb8e08767dc254c9ce6627dc945",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0720-0759.json",
+      "sha256": "ae5a96579304f219af4043f0ab3e8d20c40b9499093d493086c5dabb022ebdd6",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0760-0799.json",
+      "sha256": "6a349b24064e3303e555be87f94d654801777ccd3e7e693d3bbb953dc2cbf4a3",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0800-0839.json",
+      "sha256": "bbfb37c34f7527be3097d17ff930991b7c9cc1a7d597fb1736b9ac3e18909892",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0840-0879.json",
+      "sha256": "652f1d521d8e7af30a6cf24fdd5f61633555da5ebf969b860f64663655cae527",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0880-0919.json",
+      "sha256": "b4e469923747461a741fabf7ae85cadc0855d5afa0c623ca6c58b1347a09f0b1",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0920-0959.json",
+      "sha256": "d8fcbce17eed4b25c4a555ce4f8d9523e057eae29fcdd72370a1056df89b0fe4",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/0960-0999.json",
+      "sha256": "d4335ab53f800312a568f41b7c1a3c5e2503b1a44985c9647a8b2cc3dd4aa0ba",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/1000-1039.json",
+      "sha256": "e25482b8ad4ae1114ac55db23ca320d169543376af4752b069b4a50de94f414a",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/1040-1079.json",
+      "sha256": "bc82448e8d65835f3b86e3d21ab9415e55a5f147db5f09ff2ce09b0df628fc91",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/1080-1119.json",
+      "sha256": "fc66c27ec3c7b46315133d52348cc1dbc58d96de715e75a48b7f97f43d5a5355",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/1120-1159.json",
+      "sha256": "92d784a16bd52a2c0e25824da4b1dd874df44cfc65dca2dbe7113489c3560cd4",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/1160-1199.json",
+      "sha256": "e1554aa7f7ad85d65b00c3148e60bb1ef97eba10f1a0c623c0fe725968625182",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/1200-1239.json",
+      "sha256": "8a02e5c100fca382b8520a867cfc9a0e6b62d26297e9fecc8f65b126b225382b",
+      "actual_halfdate_count": 40,
+      "actual_narrow_checks": 1133480,
+      "actual_held_halfdates": []
+    },
+    {
+      "path": "actual-jac-four-active-wood-halfdate-chunks-v5/1240-1240.json",
+      "sha256": "d3348be0bfb6e8ec765bdbfbe0c3c1a2d828caa107c7935b6fb389d0c106aaa8",
+      "actual_halfdate_count": 1,
+      "actual_narrow_checks": 28337,
+      "actual_held_halfdates": []
+    }
+  ]
+}
