@@ -1,0 +1,17 @@
+{
+  "actual_native_38_real_bud_hosts_exact": true,
+  "actual_native_596_shape_key_count": 596,
+  "actual_native_all_2648_source_leaf_hosts_exact": true,
+  "actual_native_curve_donor_raw_faces": 128,
+  "actual_native_curve_donor_raw_vertices": 144,
+  "actual_native_master_sha256": "bc78c6a11e570484d96579e93e829c3fad9cd5678916bb0a58e7ff0e6d39e3ef",
+  "actual_native_noneligible_old_source_vertices_exact": true,
+  "actual_native_old560_source_keys_exact": true,
+  "actual_native_physical_leaf_triangle_count": 868852,
+  "actual_native_physical_leaf_vertex_count": 525548,
+  "actual_native_static_guard_exit_zero_root_confirmed": true,
+  "actual_native_static_log_sha256": "087c827cb73f68625857edabc5b4ad51f66d94ab4c625c0c7364a4f0f0a86590",
+  "actual_native_static_stock_bytes": 28666,
+  "actual_native_static_stock_sha256": "dd9166585c8f36652030cbcefa6784bd7c6fbfb16fc1637f78951c7d6e7fc203",
+  "formal_art_acceptance": false
+}

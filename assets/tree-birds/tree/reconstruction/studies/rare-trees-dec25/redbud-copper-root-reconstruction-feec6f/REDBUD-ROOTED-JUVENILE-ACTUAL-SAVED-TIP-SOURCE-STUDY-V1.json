@@ -1,0 +1,41 @@
+{
+  "actualLocalHostProofPassed": true,
+  "actualLocalHostProofSHA256": "ad26da0e276782b1697957eb32247d82891c53f446dc339e04f0ef2a2706187b",
+  "actualNativeSourceRootDonorAndGradeExact": true,
+  "actualOriginalCandidateSHA256": "b67086221e7046829c5622d991bf6f5244103d673ad4666c2a366de4342f6335",
+  "actualParentMasterSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "actualParentStockSHA256": "67727814670c1d0477a54ae18ad6d73fd7905d9f2fefe064eac32417de011fb5",
+  "actualSourceProjectionDates": [
+    {
+      "actualCandidateLiveSourceLeaves": 1,
+      "actualOriginalLivingSourceLeaves": 38,
+      "actualSourcePrimaryWoodPolygons": 6663,
+      "actualSourceRootGradeClippedPolygons": 610,
+      "actualSourceSecondaryMeasuredAxes": 6,
+      "actualSourceWoodInterpolatedSHA256": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e",
+      "frame": 82
+    },
+    {
+      "actualCandidateLiveSourceLeaves": 5,
+      "actualOriginalLivingSourceLeaves": 215,
+      "actualSourcePrimaryWoodPolygons": 7247,
+      "actualSourceRootGradeClippedPolygons": 796,
+      "actualSourceSecondaryMeasuredAxes": 50,
+      "actualSourceWoodInterpolatedSHA256": "650fb9a13989a7689ab4af2357674ac7689c9393f1f9b7f03706b73e207a1990",
+      "frame": 116
+    },
+    {
+      "actualCandidateLiveSourceLeaves": 5,
+      "actualOriginalLivingSourceLeaves": 328,
+      "actualSourcePrimaryWoodPolygons": 7881,
+      "actualSourceRootGradeClippedPolygons": 872,
+      "actualSourceSecondaryMeasuredAxes": 100,
+      "actualSourceWoodInterpolatedSHA256": "a8c32e9bae84673930c8b75ceb51f070a40e7d85b41ef0470fde5db4047b1fb4",
+      "frame": 126
+    }
+  ],
+  "actualSourceSVG_SHA256": "50f6ce43293b42d8978f383153ee4373d8309bbdd5988dc97ad99c4dc8a5b01b",
+  "artAccepted": false,
+  "kind": "Matched rooted whole juvenile editorial source drawing from actual saved native wood geometry/true grade and exact existing actual donor; original source actor roster reconstructed on actual rings, not reopened native actor optics or full contact proof",
+  "nativeStarted": false
+}

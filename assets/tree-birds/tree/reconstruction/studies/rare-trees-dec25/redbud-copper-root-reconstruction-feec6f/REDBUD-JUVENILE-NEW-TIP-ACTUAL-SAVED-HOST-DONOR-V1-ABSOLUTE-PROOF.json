@@ -1,0 +1,623 @@
+{
+  "actualCandidateSourceSHA256": "b67086221e7046829c5622d991bf6f5244103d673ad4666c2a366de4342f6335",
+  "actualFullActorAndWindAndFlightContactsPending": true,
+  "actualGenuineDonorBasisSHA256": "ee486ec884fa8ac4897c4cdb91540240d53cae944af0ed629b7b613196d1d263",
+  "actualGenuineDonorFoldSHA256": "e6956485fe883a93bc6f34f505532afab1a9c058a1ee3d2a0acf60e9b6e661c1",
+  "actualGenuineNurseryDonorName": "Nursery true leaf | anatomical veins and real petiole",
+  "actualGenuineNurseryDonorSeed": 1,
+  "actualHeldSampleRows": [],
+  "actualParentMasterSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "actualParentStockSHA256": "67727814670c1d0477a54ae18ad6d73fd7905d9f2fefe064eac32417de011fb5",
+  "actualPriorSourceStudySeed0WasSchematicOnly": true,
+  "actualReadOnlyDecodedRawSHA256": "0eadb7f5bf2ea730129180346178e433df356bad7f54b9ef69995ab96be6ae75",
+  "actualSampleRows": [
+    {
+      "actualCandidateSourceSeatM": [
+        -0.023846169118414976,
+        0.050323141447670576,
+        0.13342193246235148
+      ],
+      "actualLocalHostTriangles": 308,
+      "actualMaterialEdge": 21,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.5948849656350692,
+      "actualRadialInsetMarginM": 2.74498917680931e-05,
+      "actualSourceHostRingIndex": 3,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 41.0,
+      "owner": "arm/00",
+      "passed": true,
+      "row": 0
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        -0.01560010234555862,
+        0.03596073988524809,
+        0.11554880374426389
+      ],
+      "actualLocalHostTriangles": 220,
+      "actualMaterialEdge": 0,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.6446750612338051,
+      "actualRadialInsetMarginM": 0.00014280127251560786,
+      "actualSourceHostRingIndex": 0,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 3798,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 5278,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 48,
+      "owner": "arm/00",
+      "passed": true,
+      "row": 0
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        -0.028125624559206648,
+        0.05235447355260353,
+        0.1060600869163736
+      ],
+      "actualLocalHostTriangles": 220,
+      "actualMaterialEdge": 1,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.6635215916219622,
+      "actualRadialInsetMarginM": 0.0004474153602363057,
+      "actualSourceHostRingIndex": 0,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 1872,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 2603,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 78.0,
+      "owner": "arm/00",
+      "passed": true,
+      "row": 0
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        0.011335950129550795,
+        0.005248970135755101,
+        0.6343652218492302
+      ],
+      "actualLocalHostTriangles": 840,
+      "actualMaterialEdge": 12,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.7806704562713898,
+      "actualRadialInsetMarginM": 4.985374819818536e-05,
+      "actualSourceHostRingIndex": 86,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 75.0,
+      "owner": "stem",
+      "passed": true,
+      "row": 1
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        0.011931386573205827,
+        0.001416550608332544,
+        0.6347771552956623
+      ],
+      "actualLocalHostTriangles": 840,
+      "actualMaterialEdge": 12,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.7802822369634775,
+      "actualRadialInsetMarginM": 0.00016993952355473518,
+      "actualSourceHostRingIndex": 39,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 82,
+      "owner": "stem",
+      "passed": true,
+      "row": 1
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        0.006083046692254773,
+        -0.016251200881948577,
+        0.6344888253709541
+      ],
+      "actualLocalHostTriangles": 824,
+      "actualMaterialEdge": 12,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.7803143927195774,
+      "actualRadialInsetMarginM": 0.0007443119945035881,
+      "actualSourceHostRingIndex": 39,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 117.42647313627296,
+      "owner": "stem",
+      "passed": true,
+      "row": 1
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        -1.4121068895942845,
+        0.24416934855516095,
+        1.627950142737887
+      ],
+      "actualLocalHostTriangles": 196,
+      "actualMaterialEdge": 0,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.7537081783719063,
+      "actualRadialInsetMarginM": 0.00010575879961475946,
+      "actualSourceHostRingIndex": 27,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 85.0,
+      "owner": "arm/00",
+      "passed": true,
+      "row": 2
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        -1.4157700230193726,
+        0.22859424209670723,
+        1.6362184309043897
+      ],
+      "actualLocalHostTriangles": 316,
+      "actualMaterialEdge": 0,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.7822675854867156,
+      "actualRadialInsetMarginM": 0.00017412660803347354,
+      "actualSourceHostRingIndex": 19,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 194,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 48,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 92,
+      "owner": "arm/00",
+      "passed": true,
+      "row": 2
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        -1.4221262584570196,
+        0.2337251342036644,
+        1.636173373024194
+      ],
+      "actualLocalHostTriangles": 320,
+      "actualMaterialEdge": 1,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.780648949911048,
+      "actualRadialInsetMarginM": 0.0003940767557372316,
+      "actualSourceHostRingIndex": 19,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 467,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 103,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 126.63051597212076,
+      "owner": "arm/00",
+      "passed": true,
+      "row": 2
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        -1.9175424505463716,
+        0.23148540661289313,
+        1.9294921731341563
+      ],
+      "actualLocalHostTriangles": 196,
+      "actualMaterialEdge": 16,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.8606024823074456,
+      "actualRadialInsetMarginM": 0.00012519133768582567,
+      "actualSourceHostRingIndex": 27,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 99.0,
+      "owner": "arm/00",
+      "passed": true,
+      "row": 3
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        -1.9552699229982151,
+        0.2112272813268231,
+        1.9581671588323224
+      ],
+      "actualLocalHostTriangles": 278,
+      "actualMaterialEdge": 16,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.8544823224267141,
+      "actualRadialInsetMarginM": 0.0001657671642208867,
+      "actualSourceHostRingIndex": 25,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 691,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 931,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 106,
+      "owner": "arm/00",
+      "passed": true,
+      "row": 3
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        -1.9542429175597003,
+        0.2110610838061862,
+        1.9595800649965172
+      ],
+      "actualLocalHostTriangles": 278,
+      "actualMaterialEdge": 17,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.8544921833483142,
+      "actualRadialInsetMarginM": 0.00021616354973908944,
+      "actualSourceHostRingIndex": 25,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 2873,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 2435,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 134.52483697429219,
+      "owner": "arm/00",
+      "passed": true,
+      "row": 3
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        -0.07661680332871888,
+        0.025425378136752393,
+        1.085533825033434
+      ],
+      "actualLocalHostTriangles": 840,
+      "actualMaterialEdge": 20,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.7807578295540734,
+      "actualRadialInsetMarginM": 7.771841917128975e-05,
+      "actualSourceHostRingIndex": 88,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 109.0,
+      "owner": "stem",
+      "passed": true,
+      "row": 4
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        -0.07424326024687904,
+        0.019962892324890427,
+        1.0852268535732823
+      ],
+      "actualLocalHostTriangles": 840,
+      "actualMaterialEdge": 20,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.7806255185906085,
+      "actualRadialInsetMarginM": 0.00027728871460934966,
+      "actualSourceHostRingIndex": 54,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 116,
+      "owner": "stem",
+      "passed": true,
+      "row": 4
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        -0.06541516201852722,
+        0.003893440759492918,
+        1.0856717008873358
+      ],
+      "actualLocalHostTriangles": 828,
+      "actualMaterialEdge": 20,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.7843055477663301,
+      "actualRadialInsetMarginM": 0.0008622361300291773,
+      "actualSourceHostRingIndex": 47,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 5,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 1,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 140.1106984814509,
+      "owner": "stem",
+      "passed": true,
+      "row": 4
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        0.11290885651559988,
+        -0.46906564305833304,
+        0.8833988277482326
+      ],
+      "actualLocalHostTriangles": 284,
+      "actualMaterialEdge": 12,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.8774662751972184,
+      "actualRadialInsetMarginM": 4.7031270481756246e-05,
+      "actualSourceHostRingIndex": 25,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 109.0,
+      "owner": "arm/02",
+      "passed": true,
+      "row": 5
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        0.0682181152940619,
+        -0.4560921235502894,
+        0.8396842558536394
+      ],
+      "actualLocalHostTriangles": 322,
+      "actualMaterialEdge": 13,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.810452041263185,
+      "actualRadialInsetMarginM": 0.0003070661347924601,
+      "actualSourceHostRingIndex": 5,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 840,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 1387,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 116,
+      "owner": "arm/02",
+      "passed": true,
+      "row": 5
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        0.06550501693208875,
+        -0.47815705369453554,
+        0.8816948013314397
+      ],
+      "actualLocalHostTriangles": 326,
+      "actualMaterialEdge": 13,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.8090609740330713,
+      "actualRadialInsetMarginM": 0.0008546426338669824,
+      "actualSourceHostRingIndex": 5,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 1002,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 1286,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 142.44970651621395,
+      "owner": "arm/02",
+      "passed": true,
+      "row": 5
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        1.7748750149639472,
+        1.0644641768257153,
+        2.4646897853957386
+      ],
+      "actualLocalHostTriangles": 214,
+      "actualMaterialEdge": 15,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.8290917142775485,
+      "actualRadialInsetMarginM": 0.00014999788660506,
+      "actualSourceHostRingIndex": 27,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 119.0,
+      "owner": "arm/01",
+      "passed": true,
+      "row": 6
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        1.7722730975942678,
+        1.0640281055187713,
+        2.46331201658994
+      ],
+      "actualLocalHostTriangles": 214,
+      "actualMaterialEdge": 15,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.8290526931907904,
+      "actualRadialInsetMarginM": 0.00015626433960438425,
+      "actualSourceHostRingIndex": 27,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 126,
+      "owner": "arm/01",
+      "passed": true,
+      "row": 6
+    },
+    {
+      "actualCandidateSourceSeatM": [
+        1.7722136391986583,
+        1.0639714502152098,
+        2.4634194166367918
+      ],
+      "actualLocalHostTriangles": 214,
+      "actualMaterialEdge": 16,
+      "actualNativeExistingDonorPetioleOutwardDot": 0.8290999686522674,
+      "actualRadialInsetMarginM": 0.00016044624145623246,
+      "actualSourceHostRingIndex": 27,
+      "actualTwoDonorShapeEndpointLaminaChecks": [
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_basis"
+        },
+        {
+          "actualLocalBroadPairCount": 0,
+          "actualLocalLaminaHostTriContacts": 0,
+          "donor": "existing_folded"
+        }
+      ],
+      "frame": 158.8597664467734,
+      "owner": "arm/01",
+      "passed": true,
+      "row": 6
+    }
+  ],
+  "actualSelectedNativeSourceBracketHashes": {
+    "106": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6",
+    "119": "baea07823c60e7897b8348e2dfa6b15c0814560332063c81572176e538c918f3",
+    "125": "44517f3d9acd63ee045b42e900514f02abd8359281677bd29080ddc642a2e741",
+    "132": "88f64bef23e353297247b2e629f89e165e5ec3886df8e8c872b1beff7a97fff3",
+    "135": "da88b8ac422cbcfc70b7518fe435f46b285e51eb86a47fbcbc7df756e5dedffc",
+    "143": "7ed571bb0840d1e6071ecd688173799218c2b6aee252a71bea516d6fb3c97538",
+    "152": "fdd68a2eb491734db8922093fc573e699ea6ffbc9e074f7ff36bb9074130441b",
+    "161": "d55bd130ec9ecabcd3c5a74f6c95abcb3e4182ae8b39905b0668d02d6476272a",
+    "38": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa",
+    "48": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd",
+    "70": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568",
+    "82": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e",
+    "90": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7"
+  },
+  "actualSourceLocalHostEndpointGatesPassed": true,
+  "artAccepted": false,
+  "kind": "Actual independently saved original Redbud host material seat and exact genuine original nursery leaf basis/fold, seven new-source candidates, local endpoint sampled source constraints only; no full chronology or complete host/neighbor/flight/contact/optical acceptance",
+  "nativeStarted": false,
+  "wallSeconds": 14.768
+}

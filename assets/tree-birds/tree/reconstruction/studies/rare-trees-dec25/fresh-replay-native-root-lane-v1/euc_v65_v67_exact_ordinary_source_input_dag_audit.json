@@ -1,0 +1,14 @@
+{
+  "actual_all_ordinary_source_inputs_exact": true,
+  "actual_all_stage_dependencies_resolved": true,
+  "actual_expected_generated_bytes": 130566729,
+  "actual_expected_generated_file_count": 60,
+  "actual_full_pure_replay_completed": false,
+  "actual_native_execution": false,
+  "actual_ordinary_source_input_count": 144,
+  "actual_snapshot_only_no_git_identity_claim": true,
+  "actual_source_commit": null,
+  "actual_source_contract_sha256": "6838882becded1ef0c408a0233766ce3a55b0f8de1dcea8a6c86ff24df2975da",
+  "actual_stage_count": 33,
+  "scope": "Actual exact ordinary source inputs and stage DAG audit only; no generated source replay or native execution."
+}

@@ -1,0 +1,70 @@
+{
+  "actual_date_stock_sha256": "694b5c47af3ee8544ae27268c959e3889fea2ebaa51c68582319925df0aec218",
+  "actual_diagnostic_camera_matrix": [
+    [
+      0.9987523555755615,
+      -0.02646290510892868,
+      0.04234950244426727,
+      0.08469899743795395
+    ],
+    [
+      0.049937617033720016,
+      0.529258131980896,
+      -0.8469899892807007,
+      -1.6939799785614014
+    ],
+    [
+      -7.930416323631562e-10,
+      0.8480480909347534,
+      0.5299192667007446,
+      1.100838541984558
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "actual_diagnostic_ortho_m": 0.2199999988079071,
+  "actual_image_bytes": 228872,
+  "actual_image_sha256": "aef2d6329789fc8bb43c5d8a80ad14fc9cc6fb9bc54de0628fbf22cc7522c1be",
+  "actual_mode": "basal",
+  "actual_native_master_sha256": "bc78c6a11e570484d96579e93e829c3fad9cd5678916bb0a58e7ff0e6d39e3ef",
+  "actual_samples": 8,
+  "actual_size": [
+    432,
+    432
+  ],
+  "actual_source_frame": 43,
+  "actual_source_portrait_camera_matrix": [
+    [
+      0.9987523555755615,
+      -0.008085683919489384,
+      0.04927866533398628,
+      0.3499999940395355
+    ],
+    [
+      0.04993761330842972,
+      0.16171373426914215,
+      -0.985573410987854,
+      -7.0
+    ],
+    [
+      -2.5348732002328234e-09,
+      0.9868046045303345,
+      0.16191574931144714,
+      1.309999942779541
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "actual_source_portrait_ortho_m": 0.6499999761581421,
+  "actual_static_stock_sha256": "dd9166585c8f36652030cbcefa6784bd7c6fbfb16fc1637f78951c7d6e7fc203",
+  "actual_version": "v1752",
+  "scope": "Actual independent Maple candidate f43 fixed source portrait/basal diagnostic. Reduced samples, not artistic or lifecycle acceptance."
+}

@@ -1,0 +1,15 @@
+{
+  "actual_curve_amplitude_m": 0.0032,
+  "actual_guard_exit_zero_root_confirmed": true,
+  "actual_live_terminal_bud_tip_beyond_cap_m": 0.002337304106781864,
+  "actual_native_date43_log_sha256": "25f7ea12cc25abb9ae33818fd5f14652600d372e5f188743acbac9f6a3e059e3",
+  "actual_native_date43_stock_sha256": "694b5c47af3ee8544ae27268c959e3889fea2ebaa51c68582319925df0aec218",
+  "actual_native_master_sha256": "bc78c6a11e570484d96579e93e829c3fad9cd5678916bb0a58e7ff0e6d39e3ef",
+  "actual_original_clock_age": 0.8500000238418579,
+  "actual_real_palmate_source_vertex_error_m": 1.481728009860451e-08,
+  "actual_source_frame": 43,
+  "actual_true_curved_faces": 128,
+  "actual_welded_pairing": true,
+  "actual_wood_max_vertex_error_m": 9.97240889243012e-09,
+  "formal_art_acceptance": false
+}

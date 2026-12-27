@@ -1,0 +1,77 @@
+{
+  "actualPriorIndependentNativePureAxisBitExact": true,
+  "conditionalRequiredActualNativeDiagnosticPredicates": [
+    "original native mature geometry SHA exact",
+    "original native official axis field SHA exact",
+    "only mislabeled socket count predicate false",
+    "actual native and independent pure unique topology count191",
+    "correction addendum pass exact original native/pure axis bit identity"
+  ],
+  "exactActualSourceReceiptBug": {
+    "line35": "strict actual source original witness count equals len(L.sockets) before later loop",
+    "line57": "w shadowed by current collar interpolation weights; last original primary arm03 boundary circumference22",
+    "line63": "reported len(w) from overwritten vector, incorrect count 22 instead of actual original topology witness count191"
+  },
+  "files": [
+    {
+      "bytes": 8801,
+      "path": "redbud-copper-root-reconstruction-feec6f/audit_redbud_physical_bark_axis_and_grass_v10.py",
+      "sha256": "ac4e7f597c5a48d958268f94e5b97961edb03bb0ed6efc92ccffcfecaa5b49ea"
+    },
+    {
+      "bytes": 165847,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-RELIEF-AXIS-V10-PROOF.json",
+      "sha256": "d32264c9b643e853a9051b2cc985b38b6cec8b6bda5ca849358355093f2627b3"
+    },
+    {
+      "bytes": 15528,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-RELIEF-SOURCE-V10-COLLAR-CANDIDATE.json",
+      "sha256": "0dae6a148a2d722a1777c4f27a504d633b550b2886ac1deaac23658be7a784cd"
+    },
+    {
+      "bytes": 5151,
+      "path": "redbud-copper-root-reconstruction-feec6f/compare_redbud_prior_saved_native_axis_pure_v1.py",
+      "sha256": "2a02044a42fce488d0bdd30f5edfd99a478b51e17dd4fc9b107da8ea5c7d85c9"
+    },
+    {
+      "bytes": 6297,
+      "path": "redbud-copper-root-reconstruction-feec6f/correct_redbud_v10_axis_witness_receipt_v1.py",
+      "sha256": "10a4d5c5c90738c4e251ca47ac43ab51596756af0ebab9ad6c6be23255b96519"
+    },
+    {
+      "bytes": 10006,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_physical_bark_relief_v10_2_corrected_witness_count.py",
+      "sha256": "d0e9c7dcadc02c63bd5da45240fe99552e4750fc2747d5fe8ba48996b8afea0d"
+    },
+    {
+      "bytes": 5555,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_physical_bark_relief_v10_2_corrected_witness.py",
+      "sha256": "d2f991b5ecd3eab32ba92f4145050777b540bbc50139c683cdb66b3db49308e6"
+    },
+    {
+      "bytes": 5667,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_redbud_physical_bark_relief_v10_2_corrected_witness.py",
+      "sha256": "2ff0b8c7bc31598481a8a3197f96a1174c80ec1492624388d1931845c81632e3"
+    },
+    {
+      "bytes": 4128,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_physical_bark_relief_v10_2_corrected_witness_stock.py",
+      "sha256": "a06e4459907f71a27be51faac9017a39c2e86870e1e131b2364aa7090f888ebb"
+    },
+    {
+      "bytes": 1292,
+      "path": "rising-sun-redbud/actual-prior-saved-native-axis-pure-comparison-v1-fresh/ACTUAL-REDBUD-PRIOR-SAVED-NATIVE-AXIS-PURE-COMPARISON.json",
+      "sha256": "b327fb1bb236e4e09ef77e71bd89e9688487a0dbe14e82587a74860596e73073"
+    },
+    {
+      "bytes": 4675,
+      "path": "rising-sun-redbud/reconstructed-native-physical-bark-relief-v10/Redbud-Fresh-Physical-Bark-Relief.author.log",
+      "sha256": "6fd070ddc8a045d104428beac5aa1efd80635b894db83ce3f8d9f5bb31d40677"
+    }
+  ],
+  "kind": "Actual V10 source receipt shadowed binding root cause and distinct V10.2 source-only strict native repair path; not native author pass",
+  "nativeStarted": false,
+  "noBlindRetry": true,
+  "noNumericToleranceOrScheduleChanged": true,
+  "oldV10FailurePreserved": true
+}

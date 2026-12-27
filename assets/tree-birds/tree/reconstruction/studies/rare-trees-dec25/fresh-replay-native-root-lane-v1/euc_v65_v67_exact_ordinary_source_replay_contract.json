@@ -1,0 +1,1736 @@
+{
+  "actual_inherited_v49_contract_sha256": "b6e731565040be29cc1bbbe0ff73193b8828c944075b86d3a730073d684e232f",
+  "actual_native_companion_ordinary_paths": [
+    "eucalyptus-github-reconstruction-r1/audit_v48_real_cohort_masks_and_pigment.py",
+    "eucalyptus-github-reconstruction-r1/audit_v62_young_root_foot_3d_source.py",
+    "eucalyptus-github-reconstruction-r1/audit_v631_v64_exact_inherited_swept_envelopes.py",
+    "eucalyptus-github-reconstruction-r1/audit_v67_actual_early_leaf_owner_scope.py",
+    "eucalyptus-github-reconstruction-r1/derive_v49_real_age_local_cortex_fissure_relief.py",
+    "eucalyptus-github-reconstruction-r1/derive_v49_real_age_local_cortex_fissure_relief_v2.py",
+    "eucalyptus-github-reconstruction-r1/derive_v60_weather_phase_spatially_balanced_host_cortex.py",
+    "eucalyptus-github-reconstruction-r1/derive_v61_weather_phase_metric_raised_free_lip_cortex.py",
+    "eucalyptus-github-reconstruction-r1/derive_v62_young_true_root_foot_source.py",
+    "eucalyptus-github-reconstruction-r1/derive_v631_exact_boundary_convex_support.py",
+    "eucalyptus-github-reconstruction-r1/derive_v63_real_inset_torn_cortex_margin_source.py",
+    "eucalyptus-github-reconstruction-r1/derive_v64_actual_cortex_fibre_chart_source.py",
+    "eucalyptus-github-reconstruction-r1/derive_v66_actual_living_cortex_mineral_grain_source.py",
+    "eucalyptus-github-reconstruction-r1/derive_v67_actual_juvenile_ovate_leaf_source.py",
+    "eucalyptus-github-reconstruction-r1/forecast_v61_actual_host_shell_source_projection.py",
+    "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v48.py",
+    "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v50.py",
+    "eucalyptus-github-reconstruction-r1/native_install_v49_actual_day_cortex_relief.py",
+    "eucalyptus-github-reconstruction-r1/native_install_v61_temporally_separated_host_bound_cortex.py",
+    "eucalyptus-github-reconstruction-r1/native_install_v62_young_root_foot.py",
+    "eucalyptus-github-reconstruction-r1/native_install_v631_v641_exact_inset_cortex_and_metric_fibres.py",
+    "eucalyptus-github-reconstruction-r1/native_install_v63_v64_inset_cortex_and_metric_fibres.py",
+    "eucalyptus-github-reconstruction-r1/native_install_v67_early_closed_ovate_leaf.py",
+    "eucalyptus-github-reconstruction-r1/native_patch_euc_v65_actual_young_root_and_torn_cortex.py",
+    "eucalyptus-github-reconstruction-r1/native_patch_euc_v66_actual_living_cortex_mineral_grain.py",
+    "eucalyptus-github-reconstruction-r1/native_rebuild_from_exact_replay_source_v49.py",
+    "eucalyptus-github-reconstruction-r1/native_rebuild_from_exact_replay_source_v61.py",
+    "eucalyptus-github-reconstruction-r1/v45-v46-bark-root-source-checkpoint-manifest.json",
+    "eucalyptus-github-reconstruction-r1/v48-real-cohort-pigment-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v49-initial-fissure-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v49-real-cortex-relief-v2-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v49-relief-paper-separation-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v50-real-exposed-cortex-pigment-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v59-physical-layer-source-checkpoint-held-optic-projection-manifest.json",
+    "eucalyptus-github-reconstruction-r1/v61-actual-host-shell-source-projection-proof.json",
+    "eucalyptus-github-reconstruction-r1/v61-actual-swept-host-source-and-visibility-proof.json",
+    "eucalyptus-github-reconstruction-r1/v61-physical-raised-cortex-metric-source-native-checkpoint-manifest.json",
+    "eucalyptus-github-reconstruction-r1/v61-weather-phase-metric-raised-free-lip-cortex-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v62-young-root-foot-independent-3d-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v62-young-true-root-foot-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v63-held-exact-positive-source-support-proof.json",
+    "eucalyptus-github-reconstruction-r1/v63-real-inset-torn-cortex-margin-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v631-exact-boundary-convex-support-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v631-v641-independent-exact-inherited-swept-envelope-proof.json",
+    "eucalyptus-github-reconstruction-r1/v64-actual-cortex-fibre-chart-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v641-exact-cortex-fibre-chart-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v66-actual-living-cortex-mineral-grain-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/v67-actual-early-leaf-owner-scope-proof.json",
+    "eucalyptus-github-reconstruction-r1/v67-actual-physical-juvenile-ovate-leaf-source-proof.json",
+    "eucalyptus-github-reconstruction-r1/verify_euc_v611_independent_static_scopes.py",
+    "eucalyptus-github-reconstruction-r1/verify_euc_v611_static_lineage_and_material_domains.py",
+    "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v49.py",
+    "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v49_core.py",
+    "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v61.py",
+    "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v65.py",
+    "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_v65_date_core.py",
+    "eucalyptus-github-reconstruction-r1/verify_native_euc_v65_actual_refined_shell_stock.py",
+    "eucalyptus-github-reconstruction-r1/verify_native_euc_v65_preserved_lineage_and_root.py",
+    "eucalyptus-github-reconstruction-r1/verify_native_v611_actual_host_bound_cortex_cached.py",
+    "eucalyptus-github-reconstruction-r1/verify_native_v61_actual_host_bound_cortex.py",
+    "eucalyptus-github-reconstruction-r1/verify_native_v65_preserved_old_shell_source.py",
+    "eucalyptus-github-reconstruction-r1/verify_v49_actual_cortex_relief_paper_host_separation.py",
+    "eucalyptus-github-reconstruction-r1/verify_v61_actual_swept_host_source_and_visibility.py",
+    "fresh-replay-native-root-lane-v1/compose_euc_v611_static_domains.py",
+    "fresh-replay-native-root-lane-v1/eucalyptus-v61-actual-native-author-readback.json",
+    "fresh-replay-native-root-lane-v1/eucalyptus-v61-timedout-static-late-artifact-readback.json",
+    "fresh-replay-native-root-lane-v1/eucalyptus-v61-timedout-static-late-stock-UNACCEPTED.json",
+    "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-composed-static-stock.json",
+    "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-date423-optic-readback.json",
+    "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-date423-stock.json",
+    "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-f423-composed-optic-receipt.json",
+    "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-independent-static-composition-readback.json",
+    "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-lineage-static-stock.json",
+    "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-material-clock-static-stock.json",
+    "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-physical-shell-static-stock.json",
+    "fresh-replay-native-root-lane-v1/render_euc_v61_actual_scout.py",
+    "fresh-replay-native-root-lane-v1/render_euc_v65_exact_stock_matched_scout.py",
+    "fresh-replay-native-root-lane-v1/run_euc_v611_composed_actual_scout_guarded.sh",
+    "fresh-replay-native-root-lane-v1/run_euc_v611_independent_static_domain_guarded.sh",
+    "fresh-replay-native-root-lane-v1/run_euc_v61_actual_scout_guarded.sh",
+    "fresh-replay-native-root-lane-v1/run_euc_v65_direct_source_author_guarded.sh",
+    "fresh-replay-native-root-lane-v1/run_euc_v65_exact_stock_scout_guarded.sh",
+    "fresh-replay-native-root-lane-v1/run_euc_v65_independent_stock_guarded.sh",
+    "fresh-replay-native-root-lane-v1/run_fresh_replay_v49_guarded.sh",
+    "fresh-replay-native-root-lane-v1/run_fresh_replay_v61_guarded.sh"
+  ],
+  "actual_original_base_stage_count": 18,
+  "generated_exact_expected": [
+    {
+      "bytes": 2644452,
+      "filename": "new-actual-peel-source.json",
+      "sha256": "879043aa814e1d7ce0f681d768b9b2d7dc96a9225d97f399bec26c124dfd0c5d",
+      "stage": "additional-peels"
+    },
+    {
+      "bytes": 11736,
+      "filename": "source-proof.json",
+      "sha256": "3b84c2ce80da6d0251b52944305a954b79b0e2863ef19a7cbf8d503a68199214",
+      "stage": "additional-peels"
+    },
+    {
+      "bytes": 1120916,
+      "filename": "new-broad-primary-lamina-source.json",
+      "sha256": "728dced53b586f1e5313a947661ce2d0d7ccfa1703a9e9b5a996817e475d6a2e",
+      "stage": "broad-primary"
+    },
+    {
+      "bytes": 15593,
+      "filename": "source-proof.json",
+      "sha256": "559eb2cf2a9ec517fcbeb1818e76adfd1b1df00a93d74a7031d4f12b6d2f6edf",
+      "stage": "broad-primary"
+    },
+    {
+      "bytes": 1033950,
+      "filename": "new-accepted-broad-primary-lamina-source.json",
+      "sha256": "3dafdc870a98a704ab9507bf993edf94ef186ab4d26cde2cdbac07d4acd6988b",
+      "stage": "broad-witness"
+    },
+    {
+      "bytes": 43274,
+      "filename": "source-proof.json",
+      "sha256": "316123c07a9b83d79a8c913878d11b921da51a70c3a3bada4755a5b4817baeb3",
+      "stage": "broad-witness"
+    },
+    {
+      "bytes": 9437184,
+      "filename": "phase-neighbor.raw",
+      "sha256": "9e84c378a64885e67ce93522f3b644759ebae15e165df3489739b6dcabae64ae",
+      "stage": "cache"
+    },
+    {
+      "bytes": 9437184,
+      "filename": "phase-primary.raw",
+      "sha256": "34e7a24df9dcea06f5cd0b06d3796ba956dfd66f08a467de453b73468fad69ef",
+      "stage": "cache"
+    },
+    {
+      "bytes": 2085,
+      "filename": "replay-proof.json",
+      "sha256": "21dfcfd3449be25b07deedeb6fb08dffdf98dfa12ebc56159f9b5e08d14b10c1",
+      "stage": "cache"
+    },
+    {
+      "bytes": 30382740,
+      "filename": "source-expectations.json",
+      "sha256": "89cab99c9e275e21aa06fce865107c757fd8229bc1d36f28fc801c52808e7d2a",
+      "stage": "cache"
+    },
+    {
+      "bytes": 274956,
+      "filename": "new-root-full.f32",
+      "sha256": "e36edf6f4d2b496728bce4d51b30c7d141b843db98f7bcf34b534a9ad9d5a288",
+      "stage": "chart"
+    },
+    {
+      "bytes": 86060,
+      "filename": "source-proof.json",
+      "sha256": "242144eb3c4c98dbca9acfaab4a70bc30855fa33a3a47d45fb500852c43bb8d3",
+      "stage": "chart"
+    },
+    {
+      "bytes": 259776,
+      "filename": "paired-host-normal-correction.f32",
+      "sha256": "d87bc80c5daca39d7e2773fdfab4699c90e3d8d3a27f53ccd967e4f95f4caf05",
+      "stage": "clearance"
+    },
+    {
+      "bytes": 107163,
+      "filename": "source-proof.json",
+      "sha256": "73f5f86931011dd1037d6d30a9ff7aa6915b57023d7967ca6c103a2c092081b9",
+      "stage": "clearance"
+    },
+    {
+      "bytes": 7545,
+      "filename": "source-proof.json",
+      "sha256": "72d3e5f7f921ed1e36c52be48c3e4231b2740660299f398398992f6d61dd2f60",
+      "stage": "cohort-material"
+    },
+    {
+      "bytes": 9337,
+      "filename": "source-proof.json",
+      "sha256": "d7f477f6fbac817570faa848a6fe82008cf4cc532b6b9a3470a60d200ffaad4c",
+      "stage": "cohort-material-v50"
+    },
+    {
+      "bytes": 133013,
+      "filename": "source-proof.json",
+      "sha256": "88047cb8a32f285720b2b699a9f984878c84907844202580691c3c36bcc67f7c",
+      "stage": "combined"
+    },
+    {
+      "bytes": 904266,
+      "filename": "actual-original-metric-fibre-fields.json",
+      "sha256": "941089982de354fce2d26abd33053789768cbd08bcf3a5e0560f0f7e367304e7",
+      "stage": "fibres-v64"
+    },
+    {
+      "bytes": 6016044,
+      "filename": "actual-refined-metric-fibre-fields.json",
+      "sha256": "3d4a29469307145ce6a0aff73de323b4e125de92c47354e18ea016b7ed69f5a7",
+      "stage": "fibres-v64"
+    },
+    {
+      "bytes": 15149,
+      "filename": "source-proof.json",
+      "sha256": "b6684aedeb1cbf6ecdaa1e0539b5b2832a9cd7a17ef2be6453ad5f736371ba1a",
+      "stage": "fibres-v64"
+    },
+    {
+      "bytes": 904266,
+      "filename": "actual-original-metric-fibre-fields.json",
+      "sha256": "941089982de354fce2d26abd33053789768cbd08bcf3a5e0560f0f7e367304e7",
+      "stage": "fibres-v641"
+    },
+    {
+      "bytes": 5981184,
+      "filename": "actual-refined-metric-fibre-fields.json",
+      "sha256": "dfd717bff934ff2c108547420eec5eca9e144789e3817fa073ba1340023ed126",
+      "stage": "fibres-v641"
+    },
+    {
+      "bytes": 15149,
+      "filename": "source-proof.json",
+      "sha256": "59e15963ef6742162f2eeaeea3d3d27d55e71ce903d88054c5b22de6b983632b",
+      "stage": "fibres-v641"
+    },
+    {
+      "bytes": 9437184,
+      "filename": "cortex-field.raw",
+      "sha256": "d9d7138c99b7a3fdce4b38274ddd891b901d74295a05c4e32d7cde9aaeb96f11",
+      "stage": "fields"
+    },
+    {
+      "bytes": 4883,
+      "filename": "source-proof.json",
+      "sha256": "37fadd5be49009fd884f16be2d81c37708deca07425c72a6635b51856d715a43",
+      "stage": "fields"
+    },
+    {
+      "bytes": 2648689,
+      "filename": "new-accepted-peel-source.json",
+      "sha256": "96afc30d9309ae1f9dcf206ea264942f40a9d04133b7b4d24a6254e54786318a",
+      "stage": "independent-peel-age-layer"
+    },
+    {
+      "bytes": 47624,
+      "filename": "source-proof.json",
+      "sha256": "b2d3186b75c77bb261c30cb4c959178e242bfefcf653a479f54a1fbeecbbe94b",
+      "stage": "independent-peel-age-layer"
+    },
+    {
+      "bytes": 274956,
+      "filename": "new-adult-bole-root-target.f32",
+      "sha256": "3431d1a5d43da60444c83d63e390e36ddf63e1183a90a7754d08d88af874a125",
+      "stage": "late"
+    },
+    {
+      "bytes": 35828,
+      "filename": "source-proof.json",
+      "sha256": "104635cf571a61441fbf658c7f1cde786f36f96d9dd278ae3b28b70bff4f0ea0",
+      "stage": "late"
+    },
+    {
+      "bytes": 121022,
+      "filename": "actual-closed-juvenile-ovate-leaf-source.json",
+      "sha256": "e6fcc95153809ca2f1dde7a29d4627f458a275ffb71bd0b07d42fe0fab413227",
+      "stage": "leaf-v67"
+    },
+    {
+      "bytes": 12061,
+      "filename": "actual-early-owner-scope-proof.json",
+      "sha256": "78ea7bfe8e5f4bf864b79d8384b92d129c054ab98051b6a6831b43e1cac8bcde",
+      "stage": "leaf-v67"
+    },
+    {
+      "bytes": 1350,
+      "filename": "source-proof.json",
+      "sha256": "8432d5b7909005cd669b6f21e95a4db8ee0740d264b1d86c889cd908107c3118",
+      "stage": "leaf-v67"
+    },
+    {
+      "bytes": 2474604,
+      "filename": "new-cortex-day-relief-poses.f32",
+      "sha256": "3c3698277120ea2181ff2dcd128c0b8a68e468399da0df96915674805045ab45",
+      "stage": "living-relief"
+    },
+    {
+      "bytes": 4698,
+      "filename": "source-proof.json",
+      "sha256": "cb8d73348fa7f7e8c91023573e264b5ac8554282761fe6106f31aba526ecb533",
+      "stage": "living-relief"
+    },
+    {
+      "bytes": 9437184,
+      "filename": "actual-metric-living-cortex-mineral-grain.raw",
+      "sha256": "400decb19151060125750387d0ba5361beca26d19af5bf4f63435e1b6c0277dc",
+      "stage": "mineral-v66"
+    },
+    {
+      "bytes": 5353,
+      "filename": "source-proof.json",
+      "sha256": "89577e0872bb733218b073d8622d77b297844cd879ad5bee43f4b274bb88f91f",
+      "stage": "mineral-v66"
+    },
+    {
+      "bytes": 6392,
+      "filename": "source-proof.json",
+      "sha256": "ebf1ba3645625956382ec41247d1abc77d298c1349c541b845f98134d04ea52b",
+      "stage": "pale-weather-bounds"
+    },
+    {
+      "bytes": 519552,
+      "filename": "new-curl-pose.f32",
+      "sha256": "43ca3dfdbac62bd3fcd985d9d7a32bc76c4394fbf47a46c65ab943bba6da2c66",
+      "stage": "peel"
+    },
+    {
+      "bytes": 29509,
+      "filename": "source-proof.json",
+      "sha256": "7f0ceca0c3247a9e34dbad63757715ce46ee58219d8d3e8fafa4a0de115aefd3",
+      "stage": "peel"
+    },
+    {
+      "bytes": 3192,
+      "filename": "source-proof.json",
+      "sha256": "6704c5611d7886a16c4273519c84af2fe919b212d72b72edcbdf5ea1cf8f4e36",
+      "stage": "relief-separation"
+    },
+    {
+      "bytes": 274956,
+      "filename": "new-root-tube-crest-target.f32",
+      "sha256": "03a93d6b64d4b0b8fd3e926c6112425e52a0dec7878ce344f50cc79c83dfd16a",
+      "stage": "root-flank"
+    },
+    {
+      "bytes": 24025,
+      "filename": "source-proof.json",
+      "sha256": "5b8af3cc5fc47707401bdf36456866ad86d963f5821c92bc333590a840e8c258",
+      "stage": "root-flank"
+    },
+    {
+      "bytes": 30698,
+      "filename": "independent-3d-proof.json",
+      "sha256": "a9256db21345f6ed28f5be2c85765498507780f1b68bf521da87ad0bd7542dc3",
+      "stage": "root-v62"
+    },
+    {
+      "bytes": 17969,
+      "filename": "source-proof.json",
+      "sha256": "ea1207e170f214744d6f6dad0c79f88386dad59b77ee94b8f9f782dfa6808148",
+      "stage": "root-v62"
+    },
+    {
+      "bytes": 274956,
+      "filename": "young-root-foot-target.f32",
+      "sha256": "95659423ea288670fce3bd8be0376711ec0873a45d31c1f10a690627521b74e9",
+      "stage": "root-v62"
+    },
+    {
+      "bytes": 3000854,
+      "filename": "new-secondary-flake-source.json",
+      "sha256": "641593ff62b7450df80935918679702909221c347992e3db695c9fcb2574a09a",
+      "stage": "secondary-flakes"
+    },
+    {
+      "bytes": 40096,
+      "filename": "source-proof.json",
+      "sha256": "31c9e7e7eef4598d68b7127875119492588f84c43c7c5491f44ce316205b522a",
+      "stage": "secondary-flakes"
+    },
+    {
+      "bytes": 3000854,
+      "filename": "new-accepted-secondary-flake-source.json",
+      "sha256": "641593ff62b7450df80935918679702909221c347992e3db695c9fcb2574a09a",
+      "stage": "secondary-witness"
+    },
+    {
+      "bytes": 115267,
+      "filename": "source-proof.json",
+      "sha256": "9511fe59efa0c2c3438b5de9d9f804e4bc266345b8bbbea3f01d93854824f006",
+      "stage": "secondary-witness"
+    },
+    {
+      "bytes": 3289113,
+      "filename": "new-host-bound-cortical-shell-source.json",
+      "sha256": "78ce662772afd7376dfc66ce29f9f2562351f3db5d6493688ec2ef546f7476a2",
+      "stage": "shell-v61"
+    },
+    {
+      "bytes": 24475,
+      "filename": "source-proof.json",
+      "sha256": "43f60a5f871d802fdf92c03c902f7a90c05d558896d8c24c1ba5b91c9757800f",
+      "stage": "shell-v61"
+    },
+    {
+      "bytes": 6469,
+      "filename": "source-proof.json",
+      "sha256": "c4ae77af33de8522d4e5e0a1971c99bed246ccf8514167463667b628a6ae98e7",
+      "stage": "shell-v61-projection"
+    },
+    {
+      "bytes": 15195,
+      "filename": "source-proof.json",
+      "sha256": "7152cc0542a118851a16c8ec18f2b24646f36cd53c444accec2a58f158a21775",
+      "stage": "shell-v61-swept"
+    },
+    {
+      "bytes": 13382226,
+      "filename": "actual-refined-real-shell-source.json",
+      "sha256": "34ea6df029dfa3d654a05f4c9e9b9492df67125221f56923c0879c9ca823745f",
+      "stage": "shell-v63"
+    },
+    {
+      "bytes": 353,
+      "filename": "held-exact-positive-support-proof.json",
+      "sha256": "5d6b5b7818a762bd719af55fcefe3dfd1bed764bda6c29edc17044cac62ceb74",
+      "stage": "shell-v63"
+    },
+    {
+      "bytes": 7075,
+      "filename": "source-proof.json",
+      "sha256": "ee9c93aaa64eb7d1522d4d774188bb4067efe2323e1e78693ff0aa56b213f3e1",
+      "stage": "shell-v63"
+    },
+    {
+      "bytes": 13117946,
+      "filename": "actual-refined-real-shell-source.json",
+      "sha256": "fa8e8343ac8d9a2c53b5ed66c1643a9b18f84c8b6cfda41c891c832bb1183215",
+      "stage": "shell-v631"
+    },
+    {
+      "bytes": 19854,
+      "filename": "independent-exact-inherited-sweep-proof.json",
+      "sha256": "bf82b4b0b67c898573f5c53060fa984870845bda6ab008b4485f806a6cc59745",
+      "stage": "shell-v631"
+    },
+    {
+      "bytes": 7380,
+      "filename": "source-proof.json",
+      "sha256": "96c2fcd55c22194ada688ad50f231463225898f00463d71185e4014f2716734e",
+      "stage": "shell-v631"
+    },
+    {
+      "bytes": 9865,
+      "filename": "source-proof.json",
+      "sha256": "be7af1f7765e2590f6531fe0b2ce5d9299e7de60eccc77940195e6237c72db4d",
+      "stage": "shell-v631-projection"
+    }
+  ],
+  "inputs": [
+    {
+      "bytes": 3634,
+      "path": "eucalyptus-github-reconstruction-r1/audit_v44_broad_pale_weather_source_bounds.py",
+      "sha256": "9323800f2afd942475949c8e570a5f52c1cfcc9d3af8e4658fd635a700423224"
+    },
+    {
+      "bytes": 4167,
+      "path": "eucalyptus-github-reconstruction-r1/audit_v48_real_cohort_masks_and_pigment.py",
+      "sha256": "efc571d096e070118957d33b1e805a478dd5b2cbf89893cd6a7db4fc7c81e59a"
+    },
+    {
+      "bytes": 4749,
+      "path": "eucalyptus-github-reconstruction-r1/audit_v50_real_exposed_cortex_pigment_v2.py",
+      "sha256": "86b3048fd31ab4ba5730bd098efc09a4eeb98efcc4ab98df215ccc89bc17e337"
+    },
+    {
+      "bytes": 3696,
+      "path": "eucalyptus-github-reconstruction-r1/audit_v62_young_root_foot_3d_source.py",
+      "sha256": "f35045a051427e13cc62ea68792fbbb7cb22d0d0aef5950a6c934355250f8c2c"
+    },
+    {
+      "bytes": 5829,
+      "path": "eucalyptus-github-reconstruction-r1/audit_v631_v64_exact_inherited_swept_envelopes.py",
+      "sha256": "b1db9a05e503f87786092ae16fac901c88e32e638aed0eac5bf72db62cde6a53"
+    },
+    {
+      "bytes": 2807,
+      "path": "eucalyptus-github-reconstruction-r1/audit_v67_actual_early_leaf_owner_scope.py",
+      "sha256": "05928d5f58ae0c1d7c94be45c8947e75cd086ebd3559ef608458e90332ad5fbf"
+    },
+    {
+      "bytes": 5793,
+      "path": "eucalyptus-github-reconstruction-r1/close_inherited_paper_skin_clearance.py",
+      "sha256": "7409260767f7c0c1214e17cea198cea140a49d210dc2c0a91bc6621eef72f2a7"
+    },
+    {
+      "bytes": 8977,
+      "path": "eucalyptus-github-reconstruction-r1/derive_lower_bole_additive_weathered_peels_v43.py",
+      "sha256": "abd4fcf5c3b45e9ac5ce0d6489299375133a4507f38b9ddafe86fe58c07d63b6"
+    },
+    {
+      "bytes": 6554,
+      "path": "eucalyptus-github-reconstruction-r1/derive_metric_age_specific_bark_strata.py",
+      "sha256": "0b69c3b172d7602540bfbf6c7913b3b97bc383667b92b25363c15a57084c7e84"
+    },
+    {
+      "bytes": 11513,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v44_small_torn_flake_layers.py",
+      "sha256": "09ca0dfb785d26129fb737b94a5c3848825f044927a45cdaf0fa65654d79ac7a"
+    },
+    {
+      "bytes": 11979,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v45_broad_primary_weathered_laminae.py",
+      "sha256": "e935ec3d90b08c4e0d5768d2632780406bca2a7da1a9397b5a0b14ea1e620b58"
+    },
+    {
+      "bytes": 9051,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v46_actual_root_tube_crest_transition_v4.py",
+      "sha256": "31f2bafa6192ac44be5b4b9187cbc86ca050975fa1df60e3f68f52a09c7f8cf0"
+    },
+    {
+      "bytes": 8105,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v49_real_age_local_cortex_fissure_relief.py",
+      "sha256": "11fd1923cca435ca2b87d50cf01f9120e86075ad3a158ba206df841ce00f5d18"
+    },
+    {
+      "bytes": 8609,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v49_real_age_local_cortex_fissure_relief_v2.py",
+      "sha256": "bc66cd7523b2a5f7592827baaa4ec70a671819888a6e4fef92bf142a77c0ba7e"
+    },
+    {
+      "bytes": 11071,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v50_real_adherent_weathered_cortex_laminae.py",
+      "sha256": "2ad4d0471f3fe5cf15d9d8ee49d7af6d977be393509a309460a8ea98f1649f06"
+    },
+    {
+      "bytes": 9122,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v57_host_bound_weathered_cortex_shells.py",
+      "sha256": "9b35b14e323bf66f464c75fe38f9ede58e2bd72f4a187de3b926830faeaf9ff5"
+    },
+    {
+      "bytes": 13773,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v60_weather_phase_spatially_balanced_host_cortex.py",
+      "sha256": "0cef82ca62244374077d7516f514f835be2df56c7c05faeb2fbef703d9ebf80f"
+    },
+    {
+      "bytes": 14422,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v61_weather_phase_metric_raised_free_lip_cortex.py",
+      "sha256": "459529d0a6d9cbdc9c73a6a838655c50e713f4c89bc8d04b8fb10c1ec50b28d8"
+    },
+    {
+      "bytes": 6446,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v62_young_true_root_foot_source.py",
+      "sha256": "d77a42812283863865fcebbec89d050c98539460c5baef40dada3ebca8cd6967"
+    },
+    {
+      "bytes": 3814,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v631_exact_boundary_convex_support.py",
+      "sha256": "b523d968685c0c71c6361b2e4508a47a080f9a2293dc947c87a26a9c5cfb8907"
+    },
+    {
+      "bytes": 7647,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v63_real_inset_torn_cortex_margin_source.py",
+      "sha256": "c08aa32fe6f53454b2169f1c8c1bfbd5479f8a4948631f7043eb71154c1d7a28"
+    },
+    {
+      "bytes": 5904,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v64_actual_cortex_fibre_chart_source.py",
+      "sha256": "7ef2c975a364524ce57c8f6d28ac0b5b967a725775c77561034637b4e4f4e417"
+    },
+    {
+      "bytes": 4832,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v66_actual_living_cortex_mineral_grain_source.py",
+      "sha256": "4874c0e375ac54b838db9c7dd3d5d6cc800dd3da0e53d21014df1a0da8cffe84"
+    },
+    {
+      "bytes": 5767,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v67_actual_juvenile_ovate_leaf_source.py",
+      "sha256": "07aebb7d19dbc0f7029bc0ca5c0874bebaf7a05eb4fb731a58e1aee98c689729"
+    },
+    {
+      "bytes": 8114,
+      "path": "eucalyptus-github-reconstruction-r1/forecast_v61_actual_host_shell_source_projection.py",
+      "sha256": "0ef4e696d26b508c112cc7c22e565e7d20cfda2d8a95c5567afa011900992953"
+    },
+    {
+      "bytes": 9410,
+      "path": "eucalyptus-github-reconstruction-r1/forecast_v631_actual_torn_shell_retained_projection.py",
+      "sha256": "63972f7793e50289684e4dafd0e4c7e1f1bf03f7a0cef1ff2aa0280c30693a20"
+    },
+    {
+      "bytes": 10120,
+      "path": "eucalyptus-github-reconstruction-r1/late_unsupported_bole_valleys_v2.py",
+      "sha256": "7a4199fe89bcbe15eaf78a4fff425c1774e00f8de0fe1ad90f9a84d185821d94"
+    },
+    {
+      "bytes": 11737,
+      "path": "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v31.py",
+      "sha256": "bd0703ff746ae4eba003e4f6d366c4f516d6886885d696196e5cc481e985569f"
+    },
+    {
+      "bytes": 12557,
+      "path": "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v43.py",
+      "sha256": "8c265d88273ad013657c975c18341b503dc8fa1705332f9adbd44199f22178ae"
+    },
+    {
+      "bytes": 13332,
+      "path": "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v44.py",
+      "sha256": "a6428419140df5c62ca5ed293acfe3f6912df790a48d07b26a9851cbd39e5f32"
+    },
+    {
+      "bytes": 14257,
+      "path": "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v48.py",
+      "sha256": "d18f7c242ba5333f95b948a2b7b598e74a8d7b4cdcb6697fd55c1eaa69a0712b"
+    },
+    {
+      "bytes": 14540,
+      "path": "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v50.py",
+      "sha256": "4ac5d99260b2e6cd42ec22301b40b9e7361dd55e371fc1f929e17d933617c4ed"
+    },
+    {
+      "bytes": 7260,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v43_additive_peel_cohorts_v432.py",
+      "sha256": "af7cbfa45c0ea265ccb1a11beb10231028a74aff88bc61f05f3b8e0cd446bb98"
+    },
+    {
+      "bytes": 8002,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v44_small_torn_flakes.py",
+      "sha256": "61f95ef6281dadd2fe5cd679b3c365b5011626f8728d2dc0339f83e09b740bff"
+    },
+    {
+      "bytes": 8198,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v45_broad_primary_laminae.py",
+      "sha256": "aff03426ec2803bc58e14e3f47df5624e7e8bbe7bbdcf77a9c09f2bce846b355"
+    },
+    {
+      "bytes": 2554,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v46_actual_root_flank_crest.py",
+      "sha256": "48a223d547b158e89b89a4b2a071dd64d666868a20cdc9f8eb1d41d89195bdee"
+    },
+    {
+      "bytes": 2997,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v49_actual_day_cortex_relief.py",
+      "sha256": "fcb5083ecd0ba7b108960d674c4f485909319558685946f52bac2eb90b8b6500"
+    },
+    {
+      "bytes": 8668,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v61_temporally_separated_host_bound_cortex.py",
+      "sha256": "c478df79cc12f3b5a83985d1098ed03dd26ac3830a3b5f8a18e2a3cef76ccf42"
+    },
+    {
+      "bytes": 2699,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v62_young_root_foot.py",
+      "sha256": "f2aa69e31b946e0a714aa1d143fe753181bd7990d55de039ce9eb4ff037ca3b3"
+    },
+    {
+      "bytes": 12166,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v631_v641_exact_inset_cortex_and_metric_fibres.py",
+      "sha256": "be5303cc12d8c10980a351a9454ab338e63de4c4fe1bacf444612fc7c80980c3"
+    },
+    {
+      "bytes": 11598,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v63_v64_inset_cortex_and_metric_fibres.py",
+      "sha256": "4413aa672a2b5f2fe0066333d573b5137c957fcf8305cecafd067d4db78ae796"
+    },
+    {
+      "bytes": 5387,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v67_early_closed_ovate_leaf.py",
+      "sha256": "b3d57b8bf4c131098a804bc0b7f6e0704a34dc4b138da044a949e30a80ece4c9"
+    },
+    {
+      "bytes": 3578,
+      "path": "eucalyptus-github-reconstruction-r1/native_patch_euc_v65_actual_young_root_and_torn_cortex.py",
+      "sha256": "499b00381e222cb84e28987d8d567962a35f29b34fd528cd03862dd2dc13d6f3"
+    },
+    {
+      "bytes": 5037,
+      "path": "eucalyptus-github-reconstruction-r1/native_patch_euc_v66_actual_living_cortex_mineral_grain.py",
+      "sha256": "129676f5ceae76b7cbe84049a51e5afdbeb27bd3fe884a9e9fb5416d59a4b178"
+    },
+    {
+      "bytes": 10606,
+      "path": "eucalyptus-github-reconstruction-r1/native_rebuild_from_exact_replay_source_v42.py",
+      "sha256": "3e15ba80053c19d4c109c6da4996b3abbb1e04c9c42f9cb540ee9441072b4747"
+    },
+    {
+      "bytes": 11183,
+      "path": "eucalyptus-github-reconstruction-r1/native_rebuild_from_exact_replay_source_v432.py",
+      "sha256": "d96c5d813d1f440666a9e338645e2e139c69c94d15721a55207f85b0490a8406"
+    },
+    {
+      "bytes": 11457,
+      "path": "eucalyptus-github-reconstruction-r1/native_rebuild_from_exact_replay_source_v44.py",
+      "sha256": "347549c6fd007e640a0b36059d8cd8e860b9f7c745be522167126d7d735b11ec"
+    },
+    {
+      "bytes": 12221,
+      "path": "eucalyptus-github-reconstruction-r1/native_rebuild_from_exact_replay_source_v49.py",
+      "sha256": "5294d8c619fea775cdb7ad1e406d13505261806f8bd66594346c68e1b223b8ef"
+    },
+    {
+      "bytes": 12465,
+      "path": "eucalyptus-github-reconstruction-r1/native_rebuild_from_exact_replay_source_v61.py",
+      "sha256": "fd178843553982ed80f7b68e0000ba7dd29ebf25298dbca97505e1e3c9db809b"
+    },
+    {
+      "bytes": 8664,
+      "path": "eucalyptus-github-reconstruction-r1/physical_peel_on_replayed_e5.py",
+      "sha256": "861e00b98dd8106ce46866086ed0fd91142e08be6207857fd5a219f818183eed"
+    },
+    {
+      "bytes": 8227,
+      "path": "eucalyptus-github-reconstruction-r1/positive_root_chart_from_replayed_e5.py",
+      "sha256": "4aaa2f1fa025dfd9fa6e89f591309fb4cedbe4130e0e868dff0d2b84a131edeb"
+    },
+    {
+      "bytes": 9040,
+      "path": "eucalyptus-github-reconstruction-r1/positive_root_chart_from_replayed_e5_v4_timed.py",
+      "sha256": "07e4c7f56f0406ac9415abb4d4f0bee76a1e23eac354023ea26e7f994be4891e"
+    },
+    {
+      "bytes": 4117,
+      "path": "eucalyptus-github-reconstruction-r1/replay_e5_geometry.py",
+      "sha256": "1a5545ee49b9d2de24ef12c1c45f23e722cdb673d8738fc48928a04d47422c73"
+    },
+    {
+      "bytes": 6821,
+      "path": "eucalyptus-github-reconstruction-r1/v45-v46-bark-root-source-checkpoint-manifest.json",
+      "sha256": "6f65fd0cab793fa380ea399fbf75c5b8f02aecbe887f175bb2abd218e4313ae6"
+    },
+    {
+      "bytes": 7545,
+      "path": "eucalyptus-github-reconstruction-r1/v48-real-cohort-pigment-source-proof.json",
+      "sha256": "72d3e5f7f921ed1e36c52be48c3e4231b2740660299f398398992f6d61dd2f60"
+    },
+    {
+      "bytes": 4483,
+      "path": "eucalyptus-github-reconstruction-r1/v49-initial-fissure-source-proof.json",
+      "sha256": "645dd8ae0d8328bd8a89c9c463da67d2a5707d24f36a45a7f0df23e9791074f4"
+    },
+    {
+      "bytes": 8495,
+      "path": "eucalyptus-github-reconstruction-r1/v49-integrated-bark-root-source-checkpoint-manifest.json",
+      "sha256": "f0455e46f95a537a55a4cb09ba7c2036af7140b7fbdf51554648c3695fea90e9"
+    },
+    {
+      "bytes": 4698,
+      "path": "eucalyptus-github-reconstruction-r1/v49-real-cortex-relief-v2-source-proof.json",
+      "sha256": "cb8d73348fa7f7e8c91023573e264b5ac8554282761fe6106f31aba526ecb533"
+    },
+    {
+      "bytes": 3192,
+      "path": "eucalyptus-github-reconstruction-r1/v49-relief-paper-separation-source-proof.json",
+      "sha256": "6704c5611d7886a16c4273519c84af2fe919b212d72b72edcbdf5ea1cf8f4e36"
+    },
+    {
+      "bytes": 9337,
+      "path": "eucalyptus-github-reconstruction-r1/v50-real-exposed-cortex-pigment-source-proof.json",
+      "sha256": "d7f477f6fbac817570faa848a6fe82008cf4cc532b6b9a3470a60d200ffaad4c"
+    },
+    {
+      "bytes": 4750,
+      "path": "eucalyptus-github-reconstruction-r1/v59-physical-layer-source-checkpoint-held-optic-projection-manifest.json",
+      "sha256": "09b0ea742e1ac97fd06912e590daed647180640b6721a10801d577a0735f0d3f"
+    },
+    {
+      "bytes": 6469,
+      "path": "eucalyptus-github-reconstruction-r1/v61-actual-host-shell-source-projection-proof.json",
+      "sha256": "c4ae77af33de8522d4e5e0a1971c99bed246ccf8514167463667b628a6ae98e7"
+    },
+    {
+      "bytes": 15195,
+      "path": "eucalyptus-github-reconstruction-r1/v61-actual-swept-host-source-and-visibility-proof.json",
+      "sha256": "7152cc0542a118851a16c8ec18f2b24646f36cd53c444accec2a58f158a21775"
+    },
+    {
+      "bytes": 4036,
+      "path": "eucalyptus-github-reconstruction-r1/v61-physical-raised-cortex-metric-source-native-checkpoint-manifest.json",
+      "sha256": "4cb067a1f56d769a28fdbbc4ff9136dea13a354c47ec88ba8165710229b63ebe"
+    },
+    {
+      "bytes": 24475,
+      "path": "eucalyptus-github-reconstruction-r1/v61-weather-phase-metric-raised-free-lip-cortex-source-proof.json",
+      "sha256": "43f60a5f871d802fdf92c03c902f7a90c05d558896d8c24c1ba5b91c9757800f"
+    },
+    {
+      "bytes": 2510,
+      "path": "eucalyptus-github-reconstruction-r1/v611-distinct-static-scope-source-checkpoint-manifest.json",
+      "sha256": "63a9b1d5e1f70f4a352ec389461b0a1338b9012cb32c5d164e62dd3ee61f39a6"
+    },
+    {
+      "bytes": 1201,
+      "path": "eucalyptus-github-reconstruction-r1/v62-young-real-root-foot-source-checkpoint-manifest.json",
+      "sha256": "b1cdf1d934686f6a09fbbd0dd5f751c4a0e969737a6329a98f61d9d8a140557d"
+    },
+    {
+      "bytes": 30698,
+      "path": "eucalyptus-github-reconstruction-r1/v62-young-root-foot-independent-3d-source-proof.json",
+      "sha256": "a9256db21345f6ed28f5be2c85765498507780f1b68bf521da87ad0bd7542dc3"
+    },
+    {
+      "bytes": 17969,
+      "path": "eucalyptus-github-reconstruction-r1/v62-young-true-root-foot-source-proof.json",
+      "sha256": "ea1207e170f214744d6f6dad0c79f88386dad59b77ee94b8f9f782dfa6808148"
+    },
+    {
+      "bytes": 353,
+      "path": "eucalyptus-github-reconstruction-r1/v63-held-exact-positive-source-support-proof.json",
+      "sha256": "5d6b5b7818a762bd719af55fcefe3dfd1bed764bda6c29edc17044cac62ceb74"
+    },
+    {
+      "bytes": 7075,
+      "path": "eucalyptus-github-reconstruction-r1/v63-real-inset-torn-cortex-margin-source-proof.json",
+      "sha256": "ee9c93aaa64eb7d1522d4d774188bb4067efe2323e1e78693ff0aa56b213f3e1"
+    },
+    {
+      "bytes": 1293,
+      "path": "eucalyptus-github-reconstruction-r1/v63-v64-real-torn-shell-and-metric-fibres-source-checkpoint-manifest.json",
+      "sha256": "e6f055659d479deedbcd08e183fb150d9016b354ffc8f45300033ced87bc6728"
+    },
+    {
+      "bytes": 7380,
+      "path": "eucalyptus-github-reconstruction-r1/v631-exact-boundary-convex-support-source-proof.json",
+      "sha256": "96c2fcd55c22194ada688ad50f231463225898f00463d71185e4014f2716734e"
+    },
+    {
+      "bytes": 1529,
+      "path": "eucalyptus-github-reconstruction-r1/v631-v641-exact-physical-torn-margin-fibre-source-checkpoint-manifest.json",
+      "sha256": "4771880ab670771f0d52a2b6c2fe5eefd64f75a67d83e0bd7ae15b4a2981359c"
+    },
+    {
+      "bytes": 19854,
+      "path": "eucalyptus-github-reconstruction-r1/v631-v641-independent-exact-inherited-swept-envelope-proof.json",
+      "sha256": "bf82b4b0b67c898573f5c53060fa984870845bda6ab008b4485f806a6cc59745"
+    },
+    {
+      "bytes": 15149,
+      "path": "eucalyptus-github-reconstruction-r1/v64-actual-cortex-fibre-chart-source-proof.json",
+      "sha256": "b6684aedeb1cbf6ecdaa1e0539b5b2832a9cd7a17ef2be6453ad5f736371ba1a"
+    },
+    {
+      "bytes": 15149,
+      "path": "eucalyptus-github-reconstruction-r1/v641-exact-cortex-fibre-chart-source-proof.json",
+      "sha256": "59e15963ef6742162f2eeaeea3d3d27d55e71ce903d88054c5b22de6b983632b"
+    },
+    {
+      "bytes": 2631,
+      "path": "eucalyptus-github-reconstruction-r1/v65-actual-young-root-and-older-torn-shell-native-source-checkpoint-manifest.json",
+      "sha256": "6c9913d38dd6a24d5544ad99a4b4cfd41c011afa21ba6e1daae0aafe3ab39a0d"
+    },
+    {
+      "bytes": 836,
+      "path": "eucalyptus-github-reconstruction-r1/v66-actual-living-cortex-mineral-grain-source-checkpoint-manifest.json",
+      "sha256": "94f0a4ba9ccee0257785b06aee91068955a4b1a52964ce67a11665102f5708e8"
+    },
+    {
+      "bytes": 5353,
+      "path": "eucalyptus-github-reconstruction-r1/v66-actual-living-cortex-mineral-grain-source-proof.json",
+      "sha256": "89577e0872bb733218b073d8622d77b297844cd879ad5bee43f4b274bb88f91f"
+    },
+    {
+      "bytes": 12061,
+      "path": "eucalyptus-github-reconstruction-r1/v67-actual-early-leaf-owner-scope-proof.json",
+      "sha256": "78ea7bfe8e5f4bf864b79d8384b92d129c054ab98051b6a6831b43e1cac8bcde"
+    },
+    {
+      "bytes": 1273,
+      "path": "eucalyptus-github-reconstruction-r1/v67-actual-early-physical-ovate-leaf-source-checkpoint-manifest.json",
+      "sha256": "fb15df281e5357aab8e8a45006256ba79a7a400927f635ef29e73f1caf3ee6b8"
+    },
+    {
+      "bytes": 1350,
+      "path": "eucalyptus-github-reconstruction-r1/v67-actual-physical-juvenile-ovate-leaf-source-proof.json",
+      "sha256": "8432d5b7909005cd669b6f21e95a4db8ee0740d264b1d86c889cd908107c3118"
+    },
+    {
+      "bytes": 3654,
+      "path": "eucalyptus-github-reconstruction-r1/verify_combined_mature_roll_root_source.py",
+      "sha256": "f392c845860f6b4769143e87af96752c0319d7f6c07bd1c290720204a64fccfb"
+    },
+    {
+      "bytes": 5495,
+      "path": "eucalyptus-github-reconstruction-r1/verify_euc_v611_independent_static_scopes.py",
+      "sha256": "ad457ba1fe65b7d80436cb7905630c9969cf7b94018d295b3561479b703ac986"
+    },
+    {
+      "bytes": 8779,
+      "path": "eucalyptus-github-reconstruction-r1/verify_euc_v611_static_lineage_and_material_domains.py",
+      "sha256": "189f7aac1dbb343b896490646773dfcf45ff99f8163696bc44dc8c3f4b3c19ef"
+    },
+    {
+      "bytes": 9510,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v42.py",
+      "sha256": "79f288aee96607e458ba2bdf298e78b08bef4d6206b445c4ba1ab8dcaad32712"
+    },
+    {
+      "bytes": 6851,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v43.py",
+      "sha256": "67754be5d66e6121ce2e0ac9bd1b5a3e89d28a9a714eb8f7b73a8f942bdf32d2"
+    },
+    {
+      "bytes": 7548,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v44.py",
+      "sha256": "d02295c1beefaff6f7db44831351b00ac2e3f223d3b1380fd96128d6b443b1ec"
+    },
+    {
+      "bytes": 13676,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v49.py",
+      "sha256": "a2e8e15a206fabfa970edae922a4e6c8a70ae57c81390350c3990c2ccbdf2565"
+    },
+    {
+      "bytes": 9295,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v49_core.py",
+      "sha256": "bbb14836fb3e495c3d8736b33d64c4fd727eeb15d5e131f9b3e287cbbe25d37f"
+    },
+    {
+      "bytes": 14003,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v61.py",
+      "sha256": "cb173018ca5b09d6d7656a83a55f605ec4f11fbce3c5d07cae5708aafa79a35c"
+    },
+    {
+      "bytes": 6434,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v65.py",
+      "sha256": "a6b6e95e9788f3122f66d16dc9751b380c4f7a585067d4983e68836e6605ed81"
+    },
+    {
+      "bytes": 4242,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_v65_date_core.py",
+      "sha256": "48ec5cff0bdc8d07983d9ad107961a12676322a246f4b3b489fffc75c4c77449"
+    },
+    {
+      "bytes": 9505,
+      "path": "eucalyptus-github-reconstruction-r1/verify_native_euc_v65_actual_refined_shell_stock.py",
+      "sha256": "22ef71b6104996f3693dbe035809749678e5ae6280bee78e031614241408c8f3"
+    },
+    {
+      "bytes": 5257,
+      "path": "eucalyptus-github-reconstruction-r1/verify_native_euc_v65_preserved_lineage_and_root.py",
+      "sha256": "d8de6f99a55fe705b0c69db5c5be937ee3b1d7a906a76589cf83c48d873aa705"
+    },
+    {
+      "bytes": 8517,
+      "path": "eucalyptus-github-reconstruction-r1/verify_native_v611_actual_host_bound_cortex_cached.py",
+      "sha256": "587f4ce1efbdfdd080fcf77831c431f267eb34024c13abed0fbf9ba58f03abe9"
+    },
+    {
+      "bytes": 6774,
+      "path": "eucalyptus-github-reconstruction-r1/verify_native_v61_actual_host_bound_cortex.py",
+      "sha256": "0a3e7e00d0d8d3c9bae31e42e7a8ca2a2428d44f08fd0fed62684e7b2e481f7a"
+    },
+    {
+      "bytes": 5040,
+      "path": "eucalyptus-github-reconstruction-r1/verify_native_v65_preserved_old_shell_source.py",
+      "sha256": "a2892a8a89ce8cf5dc945f35667974ce62cdfc966246796e8d25fdaa674a6678"
+    },
+    {
+      "bytes": 7557,
+      "path": "eucalyptus-github-reconstruction-r1/verify_v43_new_peel_age_and_cross_layer_source.py",
+      "sha256": "6fb20f2f9b7f2cbe2848d2b262b4b2d70c170d892940c7057e49e46c6db39aac"
+    },
+    {
+      "bytes": 4502,
+      "path": "eucalyptus-github-reconstruction-r1/verify_v44_all_lifted_flake_witnesses.py",
+      "sha256": "9778a7f45b51bd9ff5c4d03866f1ebfb5733f59a0f4c649854b05579b2fca949"
+    },
+    {
+      "bytes": 4520,
+      "path": "eucalyptus-github-reconstruction-r1/verify_v45_all_lifted_primary_lamina_witnesses.py",
+      "sha256": "213fd9fd1c90a05be57b8df00408beb4e388184af002bd17bc2f0f5260a60c7f"
+    },
+    {
+      "bytes": 4422,
+      "path": "eucalyptus-github-reconstruction-r1/verify_v49_actual_cortex_relief_paper_host_separation.py",
+      "sha256": "7716eafa59dd1ffef2f463e8ff35b9bb097ce8abbd268b864760b24d6ef7f529"
+    },
+    {
+      "bytes": 6890,
+      "path": "eucalyptus-github-reconstruction-r1/verify_v61_actual_swept_host_source_and_visibility.py",
+      "sha256": "55532f3cf55e4b2d9415ecb2aa5d797888a905c11e32adf2943a8cf1ea896195"
+    },
+    {
+      "bytes": 5328,
+      "path": "fresh-replay-native-root-lane-v1/cold_replay_euc_v49_pure_source_draft.py",
+      "sha256": "180b84ac31cfd84993f031a4d0d2ebbf269b0d98fec8f0dde947c09a7dd78f66"
+    },
+    {
+      "bytes": 4071,
+      "path": "fresh-replay-native-root-lane-v1/compose_euc_v611_static_domains.py",
+      "sha256": "d60b70affdc76b1fe64535d0c60aef16471121714643ad263d3a716ff02408b0"
+    },
+    {
+      "bytes": 18067,
+      "path": "fresh-replay-native-root-lane-v1/euc_v49_pure_cold_source_contract_draft.json",
+      "sha256": "b6e731565040be29cc1bbbe0ff73193b8828c944075b86d3a730073d684e232f"
+    },
+    {
+      "bytes": 2175,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v49-actual-f423-optic-receipt.json",
+      "sha256": "b31d78f4daa1c551806b4408754cdb4c23995427cf6c39103e08e77ccb24da6f"
+    },
+    {
+      "bytes": 48545,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v61-actual-native-author-readback.json",
+      "sha256": "52dc7685c576be77bfac6f6cf3afe07b651710e0da7134a1e0fea3fdd03c57d2"
+    },
+    {
+      "bytes": 692,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v61-timedout-static-late-artifact-readback.json",
+      "sha256": "625705f345fd539b23aeb4d784571f3eb623825429d3dd8c9174969c6b0c463f"
+    },
+    {
+      "bytes": 43754,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v61-timedout-static-late-stock-UNACCEPTED.json",
+      "sha256": "8b7a90d5cfec9d28ee833784294903dc740c629f1840c9da97ebeacef68b247e"
+    },
+    {
+      "bytes": 49221,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-composed-static-stock.json",
+      "sha256": "cc33f9d03ddfe5a9488d18ff284eb597f3228bfbe2ef010893db76f469adad96"
+    },
+    {
+      "bytes": 1289,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-date423-optic-readback.json",
+      "sha256": "156eb9fb9656839d8f545468af7d5bad7745edd5f3a9717b3c0bd79ce4da5d42"
+    },
+    {
+      "bytes": 23615,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-date423-stock.json",
+      "sha256": "7fd9ae1f1cd6ab0a12b5418a7ef6bc12fd1d32bab17f3b129a72f73eacf41e1a"
+    },
+    {
+      "bytes": 2277,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-f423-composed-optic-receipt.json",
+      "sha256": "cd1263c23177841e9a49e88cb539ac5631219b0088b338c17df36a19c70d340f"
+    },
+    {
+      "bytes": 1727,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-independent-static-composition-readback.json",
+      "sha256": "a8e57dd001ae5d2180bbfcc004f01691d04a5dbc8624ae356708c75df0eb6252"
+    },
+    {
+      "bytes": 42576,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-lineage-static-stock.json",
+      "sha256": "e3db3fb18f7f9d86c0765e66c332e8d8726fa258d2d8e4f72672f94673a4d665"
+    },
+    {
+      "bytes": 5276,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-material-clock-static-stock.json",
+      "sha256": "037fa19344ad857ae15f0049e4ec28bc4d20db81aba568363d1782ad5ee9689a"
+    },
+    {
+      "bytes": 740,
+      "path": "fresh-replay-native-root-lane-v1/eucalyptus-v611-actual-physical-shell-static-stock.json",
+      "sha256": "4134a8742d5b432cee079875aea6acdf9d0b91d5dae15e7c8a81320cf20dee8c"
+    },
+    {
+      "bytes": 10442,
+      "path": "fresh-replay-native-root-lane-v1/render_euc_v61_actual_scout.py",
+      "sha256": "740ab0e1886f90e2f5a80822f2cca8eb10129547c08f55ea54241b4ff8e79e41"
+    },
+    {
+      "bytes": 5862,
+      "path": "fresh-replay-native-root-lane-v1/render_euc_v65_exact_stock_matched_scout.py",
+      "sha256": "9475b64d693f911800f4bcdc411e11398ef7822f2d41c48282ff103c2d358a89"
+    },
+    {
+      "bytes": 2768,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v611_composed_actual_scout_guarded.sh",
+      "sha256": "347f0a78144d7233cc4e1e180ec439b4457e38d0446c66c7c1e8560a689ecb88"
+    },
+    {
+      "bytes": 9091,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v611_independent_static_domain_guarded.sh",
+      "sha256": "982aed7db00f2aaa032addfbc300b895aee086155f923e12c44a98d0620d4ec9"
+    },
+    {
+      "bytes": 2746,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v61_actual_scout_guarded.sh",
+      "sha256": "5d81670738c419ff9135a465f36d83fd70624a8afb5bebd67c6ec2a3636826a5"
+    },
+    {
+      "bytes": 4812,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v65_direct_source_author_guarded.sh",
+      "sha256": "a4be9e3164b210ec12d37a941d70c990292cb160cd2f6e65e7463d2abee1d6f6"
+    },
+    {
+      "bytes": 2080,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v65_exact_stock_scout_guarded.sh",
+      "sha256": "01866f9175dd2b147568957b640189b2637b19b0eb05932c9ab984d5a95723e9"
+    },
+    {
+      "bytes": 11790,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v65_independent_stock_guarded.sh",
+      "sha256": "b475738b1ae75dcbb805e775c0d882e5d4d3803eba20192611e2ed367861aa81"
+    },
+    {
+      "bytes": 7741,
+      "path": "fresh-replay-native-root-lane-v1/run_fresh_replay_v49_guarded.sh",
+      "sha256": "d719852b8f6c6ce66d6880f691e0a3db95b9922b926dc860021f282031372fad"
+    },
+    {
+      "bytes": 8928,
+      "path": "fresh-replay-native-root-lane-v1/run_fresh_replay_v61_guarded.sh",
+      "sha256": "18c0604f09964d8a225220837cd1a8bf813ac065b80ae4f79eec7c4d91661794"
+    },
+    {
+      "bytes": 3448,
+      "path": "no_network_official_blender_432_exec.py",
+      "sha256": "63a47b3e4177b3790ebed15aed50dd4e16261a8cab73e306babc71fe57c5affd"
+    },
+    {
+      "bytes": 8377,
+      "path": "rainbow-eucalyptus/revision-e5/Source/architecture.py",
+      "sha256": "b25ceef50e7249992529267097f3f036f58fc5a11651483354bd2942e215c181"
+    },
+    {
+      "bytes": 17412,
+      "path": "rainbow-eucalyptus/revision-e5/Source/bark_field_e3.py",
+      "sha256": "138df1e066019031b173f28efb249fc552a7002a78ee000e7e73e15177adf722"
+    },
+    {
+      "bytes": 13711,
+      "path": "rainbow-eucalyptus/revision-e5/Source/bark_field_e4.py",
+      "sha256": "78c95d2c8de082deffec9af72270041797ae8024fd847d23830873e00934896b"
+    },
+    {
+      "bytes": 20207,
+      "path": "rainbow-eucalyptus/revision-e5/Source/bark_field_e5.py",
+      "sha256": "7e980cfefdaae00dbecb5bc88328db7df696eb5e2408ab60e501c8cbee597737"
+    },
+    {
+      "bytes": 32585,
+      "path": "rainbow-eucalyptus/revision-e5/Source/build_tree.py",
+      "sha256": "b71212c0afa22dda6dd75beb627e0eb73657a6a476d567e74602622237819779"
+    },
+    {
+      "bytes": 17601,
+      "path": "rainbow-eucalyptus/revision-e5/Source/continuity_wood.py",
+      "sha256": "15f120ffa1245d9f5abb190dfb236c898b6f55a1da6be327552270e5fa7c2179"
+    },
+    {
+      "bytes": 7463,
+      "path": "rainbow-eucalyptus/revision-e5/Source/crown_modules.py",
+      "sha256": "36d5b275e19472d3f967622fbc037621898295ac797c266174e6e0549e736cbb"
+    },
+    {
+      "bytes": 1352,
+      "path": "rainbow-eucalyptus/revision-e5/Source/load_e5_cache.py",
+      "sha256": "157a2cbd7a524c620b525472c6042baeaf4ee2aa254e43d299b66b54deada81f"
+    },
+    {
+      "bytes": 4781,
+      "path": "rainbow-eucalyptus/revision-e5/Source/reopen_native.py",
+      "sha256": "b0097a52179eb8258c8479db8f2c901ae599a9296caf479a96d0040d9b69d932"
+    },
+    {
+      "bytes": 12494,
+      "path": "rainbow-eucalyptus/revision-e5/Source/root_ground.py",
+      "sha256": "2af72e7246b562cacf7464d62f3c6dc989edf90cf317cb08f4e2b0a886b04221"
+    },
+    {
+      "bytes": 8410,
+      "path": "rainbow-eucalyptus/revision-e5/Source/root_plate_e5.py",
+      "sha256": "dfe91c4bfa6bfd7f66c888482eb0c1aa43d4605b9c226a4a6b990f89be642746"
+    },
+    {
+      "bytes": 16787,
+      "path": "rainbow-eucalyptus/revision-e5/Source/verify_continuity.py",
+      "sha256": "2bf88adbc3e8a53920eec1c934395adcdfdd3b62338498eabba3336c77ba002e"
+    },
+    {
+      "bytes": 2817,
+      "path": "rainbow-eucalyptus/revision-e5/checks/source-checkpoint.json",
+      "sha256": "dea7189c66689cc8cf35ef335155daa24282644edce269f0c50fea053b77179a"
+    },
+    {
+      "bytes": 10233,
+      "path": "rainbow-eucalyptus/revision-e5/checks/structural-source-proof.json",
+      "sha256": "674a71eeed6681cc2461487c294febe616342977ebbe93887ad66feee1935efb"
+    }
+  ],
+  "required_numpy": "2.3.5",
+  "required_python": "3.12.16",
+  "required_scipy": "1.17.0",
+  "scope": "Exact ordinary source replay contract V65/V66/V67; pure source only, no native execution/network/publish. All generated bytes pinned from actual current source runs. Prior V42 source cold replay independently passed; entire extended cold replay not run here. Native companion sources preserved but current direct author hard-pins existing actual prior master, so cannot be invoked against a new cold native binary without distinct source-bound native proof.",
+  "steps": [
+    {
+      "arguments": [
+        "cache:cache"
+      ],
+      "created_directory": "cache",
+      "expected_outputs": [
+        "cache:cache/phase-neighbor.raw",
+        "cache:cache/phase-primary.raw",
+        "cache:cache/replay-proof.json",
+        "cache:cache/source-expectations.json"
+      ],
+      "label": "cache",
+      "script": "eucalyptus-github-reconstruction-r1/replay_e5_geometry.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:chart"
+      ],
+      "created_directory": "chart",
+      "expected_outputs": [
+        "cache:chart/new-root-full.f32",
+        "cache:chart/source-proof.json"
+      ],
+      "label": "chart",
+      "script": "eucalyptus-github-reconstruction-r1/positive_root_chart_from_replayed_e5_v4_timed.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:chart",
+        "cache:late"
+      ],
+      "created_directory": "late",
+      "expected_outputs": [
+        "cache:late/new-adult-bole-root-target.f32",
+        "cache:late/source-proof.json"
+      ],
+      "label": "late",
+      "script": "eucalyptus-github-reconstruction-r1/late_unsupported_bole_valleys_v2.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:peel"
+      ],
+      "created_directory": "peel",
+      "expected_outputs": [
+        "cache:peel/new-curl-pose.f32",
+        "cache:peel/source-proof.json"
+      ],
+      "label": "peel",
+      "script": "eucalyptus-github-reconstruction-r1/physical_peel_on_replayed_e5.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:late",
+        "cache:peel",
+        "cache:combined"
+      ],
+      "created_directory": "combined",
+      "expected_outputs": [
+        "cache:combined/source-proof.json"
+      ],
+      "label": "combined",
+      "script": "eucalyptus-github-reconstruction-r1/verify_combined_mature_roll_root_source.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:fields"
+      ],
+      "created_directory": "fields",
+      "expected_outputs": [
+        "cache:fields/cortex-field.raw",
+        "cache:fields/source-proof.json"
+      ],
+      "label": "fields",
+      "script": "eucalyptus-github-reconstruction-r1/derive_metric_age_specific_bark_strata.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:late",
+        "cache:peel",
+        "cache:clearance"
+      ],
+      "created_directory": "clearance",
+      "expected_outputs": [
+        "cache:clearance/paired-host-normal-correction.f32",
+        "cache:clearance/source-proof.json"
+      ],
+      "label": "clearance",
+      "script": "eucalyptus-github-reconstruction-r1/close_inherited_paper_skin_clearance.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:late",
+        "cache:additional-peels"
+      ],
+      "created_directory": "additional-peels",
+      "expected_outputs": [
+        "cache:additional-peels/new-actual-peel-source.json",
+        "cache:additional-peels/source-proof.json"
+      ],
+      "label": "additional-peels",
+      "script": "eucalyptus-github-reconstruction-r1/derive_lower_bole_additive_weathered_peels_v43.py",
+      "wall_seconds": 1200
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:late",
+        "cache:peel",
+        "cache:clearance",
+        "cache:additional-peels",
+        "cache:independent-peel-age-layer"
+      ],
+      "created_directory": "independent-peel-age-layer",
+      "expected_outputs": [
+        "cache:independent-peel-age-layer/new-accepted-peel-source.json",
+        "cache:independent-peel-age-layer/source-proof.json"
+      ],
+      "label": "independent-peel-age-layer",
+      "script": "eucalyptus-github-reconstruction-r1/verify_v43_new_peel_age_and_cross_layer_source.py",
+      "wall_seconds": 1200
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:late",
+        "cache:peel",
+        "cache:clearance",
+        "cache:independent-peel-age-layer",
+        "cache:secondary-flakes"
+      ],
+      "created_directory": "secondary-flakes",
+      "expected_outputs": [
+        "cache:secondary-flakes/new-secondary-flake-source.json",
+        "cache:secondary-flakes/source-proof.json"
+      ],
+      "label": "secondary-flakes",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v44_small_torn_flake_layers.py",
+      "wall_seconds": 1200
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:late",
+        "cache:secondary-flakes",
+        "cache:secondary-witness"
+      ],
+      "created_directory": "secondary-witness",
+      "expected_outputs": [
+        "cache:secondary-witness/new-accepted-secondary-flake-source.json",
+        "cache:secondary-witness/source-proof.json"
+      ],
+      "label": "secondary-witness",
+      "script": "eucalyptus-github-reconstruction-r1/verify_v44_all_lifted_flake_witnesses.py",
+      "wall_seconds": 1200
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:fields",
+        "cache:pale-weather-bounds"
+      ],
+      "created_directory": "pale-weather-bounds",
+      "expected_outputs": [
+        "cache:pale-weather-bounds/source-proof.json"
+      ],
+      "label": "pale-weather-bounds",
+      "script": "eucalyptus-github-reconstruction-r1/audit_v44_broad_pale_weather_source_bounds.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:late",
+        "cache:peel",
+        "cache:clearance",
+        "cache:independent-peel-age-layer",
+        "cache:secondary-witness",
+        "cache:broad-primary"
+      ],
+      "created_directory": "broad-primary",
+      "expected_outputs": [
+        "cache:broad-primary/new-broad-primary-lamina-source.json",
+        "cache:broad-primary/source-proof.json"
+      ],
+      "label": "broad-primary",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v45_broad_primary_weathered_laminae.py",
+      "wall_seconds": 1200
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:late",
+        "cache:broad-primary",
+        "cache:broad-witness"
+      ],
+      "created_directory": "broad-witness",
+      "expected_outputs": [
+        "cache:broad-witness/new-accepted-broad-primary-lamina-source.json",
+        "cache:broad-witness/source-proof.json"
+      ],
+      "label": "broad-witness",
+      "script": "eucalyptus-github-reconstruction-r1/verify_v45_all_lifted_primary_lamina_witnesses.py",
+      "wall_seconds": 1200
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:chart",
+        "cache:late",
+        "cache:root-flank"
+      ],
+      "created_directory": "root-flank",
+      "expected_outputs": [
+        "cache:root-flank/new-root-tube-crest-target.f32",
+        "cache:root-flank/source-proof.json"
+      ],
+      "label": "root-flank",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v46_actual_root_tube_crest_transition_v4.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:fields",
+        "cache:cohort-material"
+      ],
+      "created_directory": "cohort-material",
+      "expected_outputs": [
+        "cache:cohort-material/source-proof.json"
+      ],
+      "label": "cohort-material",
+      "script": "eucalyptus-github-reconstruction-r1/audit_v48_real_cohort_masks_and_pigment.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:chart",
+        "cache:late",
+        "cache:root-flank",
+        "cache:peel",
+        "cache:clearance",
+        "cache:independent-peel-age-layer",
+        "cache:secondary-witness",
+        "cache:broad-witness",
+        "cache:fields",
+        "cache:living-relief"
+      ],
+      "created_directory": "living-relief",
+      "expected_outputs": [
+        "cache:living-relief/new-cortex-day-relief-poses.f32",
+        "cache:living-relief/source-proof.json"
+      ],
+      "label": "living-relief",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v49_real_age_local_cortex_fissure_relief_v2.py",
+      "wall_seconds": 1200
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:chart",
+        "cache:late",
+        "cache:root-flank",
+        "cache:peel",
+        "cache:clearance",
+        "cache:independent-peel-age-layer",
+        "cache:secondary-witness",
+        "cache:broad-witness",
+        "cache:living-relief",
+        "cache:relief-separation"
+      ],
+      "created_directory": "relief-separation",
+      "expected_outputs": [
+        "cache:relief-separation/source-proof.json"
+      ],
+      "label": "relief-separation",
+      "script": "eucalyptus-github-reconstruction-r1/verify_v49_actual_cortex_relief_paper_host_separation.py",
+      "wall_seconds": 1200
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:fields",
+        "cache:cohort-material-v50"
+      ],
+      "created_directory": "cohort-material-v50",
+      "expected_outputs": [
+        "cache:cohort-material-v50/source-proof.json"
+      ],
+      "label": "cohort-material-v50",
+      "script": "eucalyptus-github-reconstruction-r1/audit_v50_real_exposed_cortex_pigment_v2.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:chart",
+        "cache:late",
+        "cache:root-flank",
+        "cache:living-relief",
+        "cache:peel",
+        "cache:clearance",
+        "cache:independent-peel-age-layer",
+        "cache:secondary-witness",
+        "cache:broad-witness",
+        "cache:shell-v61"
+      ],
+      "created_directory": "shell-v61",
+      "expected_outputs": [
+        "cache:shell-v61/new-host-bound-cortical-shell-source.json",
+        "cache:shell-v61/source-proof.json"
+      ],
+      "label": "shell-v61",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v61_weather_phase_metric_raised_free_lip_cortex.py",
+      "wall_seconds": 1200
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:chart",
+        "cache:late",
+        "cache:root-flank",
+        "cache:living-relief",
+        "cache:peel",
+        "cache:clearance",
+        "cache:independent-peel-age-layer",
+        "cache:secondary-witness",
+        "cache:broad-witness",
+        "cache:shell-v61",
+        "cache:shell-v61-swept/source-proof.json"
+      ],
+      "created_directory": null,
+      "expected_outputs": [
+        "cache:shell-v61-swept/source-proof.json"
+      ],
+      "label": "shell-v61-swept",
+      "precreate_directory": "shell-v61-swept",
+      "script": "eucalyptus-github-reconstruction-r1/verify_v61_actual_swept_host_source_and_visibility.py",
+      "wall_seconds": 1200
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:root-flank",
+        "cache:living-relief",
+        "cache:peel",
+        "cache:clearance",
+        "cache:independent-peel-age-layer",
+        "cache:secondary-witness",
+        "cache:broad-witness",
+        "cache:shell-v61",
+        "source:fresh-replay-native-root-lane-v1/eucalyptus-v49-actual-f423-optic-receipt.json",
+        "cache:shell-v61-projection"
+      ],
+      "created_directory": "shell-v61-projection",
+      "expected_outputs": [
+        "cache:shell-v61-projection/source-proof.json"
+      ],
+      "label": "shell-v61-projection",
+      "script": "eucalyptus-github-reconstruction-r1/forecast_v61_actual_host_shell_source_projection.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:chart",
+        "cache:root-v62"
+      ],
+      "created_directory": "root-v62",
+      "expected_outputs": [
+        "cache:root-v62/young-root-foot-target.f32",
+        "cache:root-v62/source-proof.json"
+      ],
+      "label": "root-v62",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v62_young_true_root_foot_source.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:chart",
+        "cache:root-v62",
+        "cache:root-v62/independent-3d-proof.json"
+      ],
+      "created_directory": null,
+      "expected_outputs": [
+        "cache:root-v62/independent-3d-proof.json"
+      ],
+      "label": "root-v62-independent",
+      "precreate_directory": null,
+      "script": "eucalyptus-github-reconstruction-r1/audit_v62_young_root_foot_3d_source.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:shell-v61",
+        "cache:shell-v63"
+      ],
+      "created_directory": "shell-v63",
+      "expected_outputs": [
+        "cache:shell-v63/actual-refined-real-shell-source.json",
+        "cache:shell-v63/source-proof.json"
+      ],
+      "label": "shell-v63",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v63_real_inset_torn_cortex_margin_source.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:shell-v61",
+        "cache:shell-v63",
+        "cache:shell-v631",
+        "cache:shell-v63/held-exact-positive-support-proof.json"
+      ],
+      "created_directory": "shell-v631",
+      "expected_outputs": [
+        "cache:shell-v631/actual-refined-real-shell-source.json",
+        "cache:shell-v631/source-proof.json",
+        "cache:shell-v63/held-exact-positive-support-proof.json"
+      ],
+      "label": "shell-v631",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v631_exact_boundary_convex_support.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:shell-v61",
+        "cache:shell-v63",
+        "cache:fibres-v64"
+      ],
+      "created_directory": "fibres-v64",
+      "expected_outputs": [
+        "cache:fibres-v64/actual-original-metric-fibre-fields.json",
+        "cache:fibres-v64/actual-refined-metric-fibre-fields.json",
+        "cache:fibres-v64/source-proof.json"
+      ],
+      "label": "fibres-v64",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v64_actual_cortex_fibre_chart_source.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:shell-v61",
+        "cache:shell-v631",
+        "cache:fibres-v641"
+      ],
+      "created_directory": "fibres-v641",
+      "expected_outputs": [
+        "cache:fibres-v641/actual-original-metric-fibre-fields.json",
+        "cache:fibres-v641/actual-refined-metric-fibre-fields.json",
+        "cache:fibres-v641/source-proof.json"
+      ],
+      "label": "fibres-v641",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v64_actual_cortex_fibre_chart_source.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:shell-v61",
+        "cache:shell-v631",
+        "cache:fibres-v641",
+        "cache:shell-v61-swept/source-proof.json",
+        "cache:shell-v631/independent-exact-inherited-sweep-proof.json"
+      ],
+      "created_directory": null,
+      "expected_outputs": [
+        "cache:shell-v631/independent-exact-inherited-sweep-proof.json"
+      ],
+      "label": "shell-v631-swept",
+      "precreate_directory": null,
+      "script": "eucalyptus-github-reconstruction-r1/audit_v631_v64_exact_inherited_swept_envelopes.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:root-flank",
+        "cache:living-relief",
+        "cache:peel",
+        "cache:clearance",
+        "cache:independent-peel-age-layer",
+        "cache:secondary-witness",
+        "cache:broad-witness",
+        "cache:shell-v61",
+        "cache:shell-v631",
+        "source:fresh-replay-native-root-lane-v1/eucalyptus-v49-actual-f423-optic-receipt.json",
+        "cache:shell-v631-projection"
+      ],
+      "created_directory": "shell-v631-projection",
+      "expected_outputs": [
+        "cache:shell-v631-projection/source-proof.json"
+      ],
+      "label": "shell-v631-projection",
+      "script": "eucalyptus-github-reconstruction-r1/forecast_v631_actual_torn_shell_retained_projection.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "cache:cache",
+        "cache:fields",
+        "cache:mineral-v66"
+      ],
+      "created_directory": "mineral-v66",
+      "expected_outputs": [
+        "cache:mineral-v66/actual-metric-living-cortex-mineral-grain.raw",
+        "cache:mineral-v66/source-proof.json"
+      ],
+      "label": "mineral-v66",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v66_actual_living_cortex_mineral_grain_source.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "source:rainbow-eucalyptus/revision-e5/Source/build_tree.py",
+        "cache:leaf-v67"
+      ],
+      "created_directory": "leaf-v67",
+      "expected_outputs": [
+        "cache:leaf-v67/actual-closed-juvenile-ovate-leaf-source.json",
+        "cache:leaf-v67/source-proof.json"
+      ],
+      "label": "leaf-v67",
+      "script": "eucalyptus-github-reconstruction-r1/derive_v67_actual_juvenile_ovate_leaf_source.py",
+      "wall_seconds": 600
+    },
+    {
+      "arguments": [
+        "source:rainbow-eucalyptus/revision-e5/Source/build_tree.py",
+        "cache:leaf-v67",
+        "cache:leaf-v67/actual-early-owner-scope-proof.json"
+      ],
+      "created_directory": null,
+      "expected_outputs": [
+        "cache:leaf-v67/actual-early-owner-scope-proof.json"
+      ],
+      "label": "leaf-v67-owner-scope",
+      "precreate_directory": null,
+      "script": "eucalyptus-github-reconstruction-r1/audit_v67_actual_early_leaf_owner_scope.py",
+      "wall_seconds": 600
+    }
+  ]
+}

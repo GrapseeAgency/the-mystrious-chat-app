@@ -1,0 +1,13 @@
+{
+  "actualComparedDateOwnerRows": 14,
+  "actualDateOwnerGapReducedRows": 3,
+  "actualDistinctTargetDateCandidateCodeSHA256": "58e4cdd7afda5d96f87499cafb136f1cdec3a52507fe3a6227fa4bec2123e766",
+  "actualLargestGapReductionM": 0.09430858453720137,
+  "actualNewStations": 7,
+  "actualOriginalAllOrgansExact": true,
+  "actualOriginalCandidateCodeSHA256": "cdf4bd85ed9767a0376b36c4fe077b3bd4d8a96db36a4684450a9f193392b299",
+  "actualOriginalSourceCandidateSHA256": "d6af99f32f539125eca6a55007003f99e422074eda3ca70045deb1e35b4c2593",
+  "artAccepted": false,
+  "kind": "Actual original juvenile distal source node candidate V1; modest improvement only, not accepted final realism; selection age vs actual optical date mismatch motivated distinct V1.1 source",
+  "nativeStarted": false
+}

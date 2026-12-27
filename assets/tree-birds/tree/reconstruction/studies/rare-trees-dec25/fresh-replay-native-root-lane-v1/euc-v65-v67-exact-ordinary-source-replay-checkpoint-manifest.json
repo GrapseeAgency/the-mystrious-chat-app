@@ -1,0 +1,35 @@
+{
+  "paths": [
+    {
+      "bytes": 12273,
+      "path": "fresh-replay-native-root-lane-v1/prepare_euc_v65_v67_exact_ordinary_source_contract.py",
+      "sha256": "c39debc438ba64bcefb33d3fcc46e322285187cf8f4f7ec74f2dc5997da3247b"
+    },
+    {
+      "bytes": 5928,
+      "path": "fresh-replay-native-root-lane-v1/replay_euc_v65_v67_exact_ordinary_pure_source.py",
+      "sha256": "b269704f6da0c90ff4bad861ba2d53222da8ef30d2e02fb3682a5abcfbfadc08"
+    },
+    {
+      "bytes": 69025,
+      "path": "fresh-replay-native-root-lane-v1/euc_v65_v67_exact_ordinary_source_replay_contract.json",
+      "sha256": "6838882becded1ef0c408a0233766ce3a55b0f8de1dcea8a6c86ff24df2975da"
+    },
+    {
+      "bytes": 666,
+      "path": "fresh-replay-native-root-lane-v1/euc_v65_v67_exact_ordinary_source_input_dag_audit.json",
+      "sha256": "08b4400461155425bc7a353ef1acf7acf57b5df820d6c121b69423335ff8ca58"
+    },
+    {
+      "bytes": 9410,
+      "path": "eucalyptus-github-reconstruction-r1/forecast_v631_actual_torn_shell_retained_projection.py",
+      "sha256": "63972f7793e50289684e4dafd0e4c7e1f1bf03f7a0cef1ff2aa0280c30693a20"
+    },
+    {
+      "bytes": 9865,
+      "path": "eucalyptus-github-reconstruction-r1/v631-actual-torn-shell-retained-projection-proof.json",
+      "sha256": "be7af1f7765e2590f6531fe0b2ce5d9299e7de60eccc77940195e6237c72db4d"
+    }
+  ],
+  "scope": "Actual exact ordinary 144 input source byte and 33-stage DAG audit; generated60 source artifacts pinned from current pure runs; full cold replay not yet executed, no native or network."
+}

@@ -1,0 +1,22 @@
+{
+  "actual_every_ribbon_connected_disk_verified": true,
+  "actual_explicit_source_triangle_faces_sha256": "d95e718ebf229e9f4ed48d18af5f64f652e388756df1f09e8337a43c1c144d44",
+  "actual_geometry_source_keys_checked": false,
+  "actual_original_artist_plan_sha256": "06a6bc0eb15a29236f14189348c1e448ce7ad0cbea86ef043b8ef3f4e49d0fce",
+  "actual_reproduced_source_vertex_rows_sha256": "e485d0333699475037693cb0c20b3f7a3abefe18e2bb27c77b2cf065a2a521b8",
+  "actual_source_ribbons": 199,
+  "actual_source_triangle_host_face_ids_sha256": "88b7e5dc2dcba637d754a03dcd28c09dbb595b30ac49e6e02a7e47895d9b4d66",
+  "actual_topology_generator_sha256": "027781bb64105043f069ac77a7c630488b19254fee75c765d89699239f7b0b38",
+  "actual_topology_stats": {
+    "actual_exact_original_shared_ring_vertex_rows_retained": 850,
+    "actual_max_original_triangle_chart_area_error_uv2": 1.3877787807814457e-16,
+    "actual_new_explicit_source_triangles": 32202,
+    "actual_new_source_diagonal_inserted_vertices": 8759,
+    "actual_original_artist_chart_area_uv2": 171.17243746352233,
+    "actual_original_artist_quads": 8080,
+    "actual_original_artist_vertex_rows_retained": 11095,
+    "actual_subdivided_same_chart_area_uv2": 171.17243746352233
+  },
+  "schema": "anuxeve.ginkgo.v572.actual-local-host-diagonal-art-topology-only-source",
+  "scope": "Actual pure local chart topology only from exact existing original artist plan; all original artist rows and local chart area retained, explicit new triangles conform to both original host UV diagonals. No wood/source shape arrays or physical source key clearance/full strict/native optics evaluated."
+}

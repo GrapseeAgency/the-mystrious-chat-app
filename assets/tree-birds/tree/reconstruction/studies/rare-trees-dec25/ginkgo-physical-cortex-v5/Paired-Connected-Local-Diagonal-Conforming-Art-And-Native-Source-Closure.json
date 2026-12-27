@@ -1,0 +1,53 @@
+{
+  "actual_ginkgo_local_artist_topology_pass_sha256": "21f657c40527f5177f6ef5f294770362f6a02401cae5a48884e4d55d61d32c8e",
+  "actual_ginkgo_previous_global_plane_physical_cap_hold_sha256": "db1efa43e92b3a089fab25c1423d013ef658dc57956812670fd6df4f16e98774",
+  "actual_source_files": [
+    {
+      "bytes": 13231,
+      "path": "ginkgo-physical-cortex-v5/ginkgo_v572_conforming_local_host_diagonal_ribbons_source.py",
+      "sha256": "027781bb64105043f069ac77a7c630488b19254fee75c765d89699239f7b0b38"
+    },
+    {
+      "bytes": 1626,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-V572-Actual-Local-Host-Diagonal-Conforming-Topology-Only-Source-Proof.json",
+      "sha256": "21f657c40527f5177f6ef5f294770362f6a02401cae5a48884e4d55d61d32c8e"
+    },
+    {
+      "bytes": 3560,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-V571-Actual-Point-True-Plane-Lift-Physical-Cap-Hold-Receipt.json",
+      "sha256": "db1efa43e92b3a089fab25c1423d013ef658dc57956812670fd6df4f16e98774"
+    },
+    {
+      "bytes": 10054,
+      "path": "sweetgum-trunk-physical-cork-geometry-v3/sweetgum_v372_connected_narrow_nonpeeling_cork_local_diagonal_conforming_source.py",
+      "sha256": "804d7503b5412dae3d6fe408723aaed0f8a5c6965ce7c01c5c7eaef04e72c874"
+    },
+    {
+      "bytes": 10225,
+      "path": "ginkgo-physical-cortex-v5/paired_recessed_root_connected_shallow_cortex_local_diagonal_conforming_source.py",
+      "sha256": "13e71e034b2f0eb0cafaf40830cdda053ba646210ee4f228eb933097b0e3eb99"
+    },
+    {
+      "bytes": 9060,
+      "path": "ginkgo-physical-cortex-v5/audit_pair_local_host_diagonal_conforming_ribbon_interiors_source.py",
+      "sha256": "3e396d13941213ea5a3ed0e72b56c02e685feb25652665e3dec31ae00fb9962d"
+    },
+    {
+      "bytes": 4032,
+      "path": "ginkgo-physical-cortex-v5/materialize_pair_local_diagonal_conforming_cortex_exact_native_positions_cache.py",
+      "sha256": "145d6c213aa5a51104e0602788988e3cc16a193f35e5b4673c7ad89493623c6f"
+    },
+    {
+      "bytes": 5469,
+      "path": "ginkgo-physical-cortex-v5/audit_pair_local_diagonal_conforming_trunk_root_cross_interiors_source.py",
+      "sha256": "5c26cc6d6314c404709781ef059ac7307f06c2292b004b064dedf52340a6b091"
+    },
+    {
+      "bytes": 6473,
+      "path": "ginkgo-physical-cortex-v5/verify_pair_actual_local_diagonal_conforming_cortex_native_full_stock_geometry_source.py",
+      "sha256": "0c3b7d5123a1595e8f1490a38a01c5dfc03eb60d1218561da46f294847d9fc9c"
+    }
+  ],
+  "schema": "anuxeve.pair-connected-local-diagonal-conforming-art-and-native-source-closure",
+  "scope": "Avoid the proven over-lift global plane method for not-yet-generated Sweetgum narrow cork and shallow root art. Their direct source geometry now uses the G V572 exact local diagonal tessellation kernel with .45mm true local support cap, preserving original species-specific crest, width, local maturity and grade fade. Updated independent strict/source cache/combined trunk-root native stock consume explicit original true triangles without inventing alternate skin diagonals. Only Ginkgo local topology actual passed so far; no Sweetgum/root point, source strict, native or optical claim."
+}

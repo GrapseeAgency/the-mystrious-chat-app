@@ -1,0 +1,46 @@
+{
+  "actual_all199_ribbon_disks_connected_without_cracks_verified": true,
+  "actual_max_chart_area_error_uv2": 1.3877787807814457e-16,
+  "actual_new_diagonal_vertices": 8759,
+  "actual_new_explicit_source_triangles": 32202,
+  "actual_original_and_new_artist_chart_area_uv2": 171.17243746352233,
+  "actual_original_artist_plan_sha256": "06a6bc0eb15a29236f14189348c1e448ce7ad0cbea86ef043b8ef3f4e49d0fce",
+  "actual_original_artist_quads": 8080,
+  "actual_original_artist_rows_retained": 11095,
+  "actual_original_shared_ring_rows_retained": 850,
+  "actual_source_files": [
+    {
+      "bytes": 13214,
+      "path": "Ginkgo-V57-Actual-Partial-Held-Dates-Wood-Face-Forensics-Source-Receipt.json",
+      "sha256": "e9440090a7a629f77268570e5bff24fd8a2e6603fa49f581df2c5776533f47e5"
+    },
+    {
+      "bytes": 3560,
+      "path": "Ginkgo-V571-Actual-Point-True-Plane-Lift-Physical-Cap-Hold-Receipt.json",
+      "sha256": "db1efa43e92b3a089fab25c1423d013ef658dc57956812670fd6df4f16e98774"
+    },
+    {
+      "bytes": 13231,
+      "path": "ginkgo_v572_conforming_local_host_diagonal_ribbons_source.py",
+      "sha256": "027781bb64105043f069ac77a7c630488b19254fee75c765d89699239f7b0b38"
+    },
+    {
+      "bytes": 1626,
+      "path": "Ginkgo-V572-Actual-Local-Host-Diagonal-Conforming-Topology-Only-Source-Proof.json",
+      "sha256": "21f657c40527f5177f6ef5f294770362f6a02401cae5a48884e4d55d61d32c8e"
+    },
+    {
+      "bytes": 9015,
+      "path": "audit_ginkgo_v572_local_host_diagonal_conforming_ribbon_interiors_source.py",
+      "sha256": "9d842b67c46810cdf15cb4bb3dab7a4f55aa0d041fe1579ccc47941229c42c03"
+    },
+    {
+      "bytes": 9594,
+      "path": "Ginkgo-V571-Exact-Cold-Readable-Source-Replay-Manifest.json",
+      "sha256": "d9be8866e76a68b625897089bee10293580c888e88bf782a93f8960f64570e60"
+    }
+  ],
+  "actual_topology_only_pass": true,
+  "schema": "anuxeve.ginkgo.v572.actual-local-host-diagonal-art-topology-and-readable-source-closure",
+  "scope": "Actual original artist topology exactly conformed to both real host UV diagonals instead of lifting skin to extended planes. Physical source point .45mm local support cap, actual full39 strict source and native/optical result still pending. Prior exact V57 negative and V571 physical lift cap negative retained. New explicit triangle skin has no alternate diagonal; strict source still checks both original wood diagonal choices and all actual skin/wood and skin pair geometry."
+}

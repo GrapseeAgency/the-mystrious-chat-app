@@ -1,0 +1,71 @@
+{
+  "actual_candidate_plan_exists": false,
+  "actual_candidate_point_proof_exists": false,
+  "actual_completed_earliest_invisible_key_ages": [
+    0,
+    0.038,
+    0.083,
+    0.13,
+    0.18,
+    0.236,
+    0.29
+  ],
+  "actual_eligible_preflight_mem_available_kib": 8100544,
+  "actual_failed_predicate": "actual source need for continuous support exceeds restrained 1.8mm physical allowance; local geometry revision required",
+  "actual_failed_source_age_next_after_last_completed": 0.691,
+  "actual_observed_visible_stdout_rows": [
+    {
+      "actual_max_extra_true_plane_support_m": 9.797181864087552e-05,
+      "actual_mean_positive_extra_true_plane_support_m": 1.409915161931521e-05,
+      "actual_min_new_true_plane_clearance_m": 0.00010499741665859718,
+      "actual_min_old_true_plane_signed_clearance_m": 7.030917398041152e-06,
+      "actual_support_adjusted_vertex_count": 5889,
+      "age": 0.345
+    },
+    {
+      "actual_max_extra_true_plane_support_m": 0.00023178561739090558,
+      "actual_mean_positive_extra_true_plane_support_m": 2.6230193081849047e-05,
+      "actual_min_new_true_plane_clearance_m": 0.00010499570567043103,
+      "actual_min_old_true_plane_signed_clearance_m": -0.0001267567052769548,
+      "actual_support_adjusted_vertex_count": 5830,
+      "age": 0.404
+    },
+    {
+      "actual_max_extra_true_plane_support_m": 0.0004078601200617758,
+      "actual_mean_positive_extra_true_plane_support_m": 4.460129355751358e-05,
+      "actual_min_new_true_plane_clearance_m": 0.0001049940591029367,
+      "actual_min_old_true_plane_signed_clearance_m": -0.00030276644087009824,
+      "actual_support_adjusted_vertex_count": 5818,
+      "age": 0.46
+    },
+    {
+      "actual_max_extra_true_plane_support_m": 0.0006613433676609624,
+      "actual_mean_positive_extra_true_plane_support_m": 6.908907987983657e-05,
+      "actual_min_new_true_plane_clearance_m": 0.00010499179092694462,
+      "actual_min_old_true_plane_signed_clearance_m": -0.0005559805134518459,
+      "actual_support_adjusted_vertex_count": 5815,
+      "age": 0.516
+    },
+    {
+      "actual_max_extra_true_plane_support_m": 0.0010489842854908297,
+      "actual_mean_positive_extra_true_plane_support_m": 9.932672293208813e-05,
+      "actual_min_new_true_plane_clearance_m": 0.000104990968785906,
+      "actual_min_old_true_plane_signed_clearance_m": -0.000943076502148271,
+      "actual_support_adjusted_vertex_count": 5822,
+      "age": 0.576
+    },
+    {
+      "actual_max_extra_true_plane_support_m": 0.001469812194661709,
+      "actual_mean_positive_extra_true_plane_support_m": 0.00013115973735178406,
+      "actual_min_new_true_plane_clearance_m": 0.00010499083562925341,
+      "actual_min_old_true_plane_signed_clearance_m": -0.0013625240815952843,
+      "actual_support_adjusted_vertex_count": 5830,
+      "age": 0.635
+    }
+  ],
+  "actual_previous_negative_forensics_sha256": "e9440090a7a629f77268570e5bff24fd8a2e6603fa49f581df2c5776533f47e5",
+  "actual_process_exit_code": 1,
+  "actual_source_generator_sha256": "34b0d690918a356a82a37852e09c3b38f13ea1e49c7f73048c096455915d0669",
+  "schema": "anuxeve.ginkgo.v571.actual-point-source-true-plane-physical-lift-cap-hold",
+  "status": "HELD. Do not increase cap or rerun. Old point assumption produces actual below-plane source points; global all-four-plane support reaches1.47mm by .635 then physical allowance exceeded. A true local UV subdivision at both original source diagonals can resolve interior crossings without artificial floating ridge lift. No full source strict or native/optical acceptance."
+}
