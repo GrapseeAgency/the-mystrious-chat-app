@@ -1,0 +1,20 @@
+{"kind": "reconstructed-independent-native-stock-v6.1-json-reader-scope-repair", "pinManifestSHA256": "d2cd2588ee2051f1aad4955328548737e9a0d3068391bc5fc6ccf34992e7f7f0", "binarySHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4", "asAndProcessRssUpperBoundBytes": 2684354560, "CPUs": [0, 1], "fileCapBytes": 134217728, "wallBudgetSec": 165, "HostFreeMemoryBefore": 7295913984, "diskBefore": 59008765952, "envKeyCount": 21, "network": "mandatory child unprivileged seccomp; no fallback", "denoising": false}
+MAGNOLIA_OFFLINE_CAPABILITY {"outerFilters":1,"childFilters":2,"seccompMode":2,"noNewPrivileges":1,"twoCPUIds":[0,1],"rawAddressLimitBytes":[2684354560,2684354560],"environmentKeyCount":21,"deniedNativeSyscalls":["socket","socketpair","connect","bind","listen","accept","accept4","sendto","sendmsg","sendmmsg","recvfrom","recvmsg","recvmmsg","shutdown","getsockname","getpeername","setsockopt","getsockopt","io_uring_setup","io_uring_enter","io_uring_register","pidfd_getfd","ptrace","bpf","setns","unshare"],"ordinarySocketProbesErrno":{"IPv4":1,"IPv6":1,"AF_UNIX":1,"socketpair":1},"capabilityRSSKiB":9472,"nativeStarted":false}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/workspace/shared/rare-trees-dec25/rising-sun-redbud/reconstructed-native-primary-adaptive-v3-no-dedup/Rising-Sun-Redbud-Fresh-Primary-Cambial-Adaptive-Material.blend"
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_2.py", line 163, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_2.py", line 81, in main
+    table=np.asarray(expected,float);expect_tables.append(table);wanted=np.interp(samples,table[:,0],table[:,1]);stored=np.asarray([curves[0].evaluate(float(f)) for f in samples]);err=float(np.max(abs(stored-wanted)));maximum=max(maximum,err);need(err<=2e-6,'actual reopened full exact adaptive FCurve evaluation '+k.name)
+                                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_2.py", line 17, in need
+    if not q:raise RuntimeError(text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: actual reopened full exact adaptive FCurve evaluation Primary living material station 136
+
+Error: script failed, file: '/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_2.py', exiting.
+
+Blender quit
+{"exit": 19, "wallSeconds": 14.87, "outputExists": false}

@@ -1,0 +1,81 @@
+{
+  "actualIndependentSavedNativeStockPending": true,
+  "actualNativeAllAdaptiveCurveMaximumEvaluationError": 4.301852607468959e-08,
+  "actualNativeAuthorPassed": true,
+  "actualNativeAuthorSceneValues": [
+    {
+      "frame": 109.15625,
+      "maximumError": 0.0
+    },
+    {
+      "frame": 109.16015625,
+      "maximumError": 0.0
+    },
+    {
+      "frame": 109.1640625,
+      "maximumError": 0.0
+    },
+    {
+      "frame": 109.16796875,
+      "maximumError": 0.0
+    },
+    {
+      "frame": 109.171875,
+      "maximumError": 0.0
+    },
+    {
+      "frame": 109.1796875,
+      "maximumError": 0.0
+    }
+  ],
+  "actualNativeMaster": {
+    "bytes": 49575465,
+    "path": "rising-sun-redbud/reconstructed-native-primary-adaptive-v3-no-dedup/Rising-Sun-Redbud-Fresh-Primary-Cambial-Adaptive-Material.blend",
+    "sha256": "6ef398886330de352df72ce1a5a86a35db35e6a6ca5bbac2d361b3d331a28881"
+  },
+  "actualNativeMasterGitHubBinaryPublicationNotClaimed": true,
+  "actualOpticalAcceptancePending": true,
+  "kind": "Actual native Redbud V3 no-update adaptive author completed on independently stocked fresh root+leaf parent, exact previous failure/diagnostic preserved; independent saved-scene stock and optical acceptance still pending",
+  "members": [
+    {
+      "bytes": 6623,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-ADAPTIVE-ACTUAL-INSERTION-UPDATE-HOLD-AND-NO-DEDUP-CANDIDATE.json",
+      "sha256": "f7a56c50d49df79299d34cea280424e3e8c56287c42b439661d4e0b38292cbf5"
+    },
+    {
+      "bytes": 4564,
+      "path": "rising-sun-redbud/actual-adaptive-no-dedup-diagnostic-v2/actual-no-dedup-diagnostic-v2.json",
+      "sha256": "caea96966f665fb1a1458eb77b801677add6d8726252ec8f0f2574a83fb60998"
+    },
+    {
+      "bytes": 688861,
+      "path": "rising-sun-redbud/reconstructed-native-primary-adaptive-v3-no-dedup/Rising-Sun-Redbud-Fresh-Primary-Cambial-Adaptive-Material.author.json",
+      "sha256": "553fb55d5e56a8bb8b80bb73296cfc14a7ff513c0206a9458d24b43399884015"
+    },
+    {
+      "bytes": 2352,
+      "path": "rising-sun-redbud/reconstructed-native-primary-adaptive-v3-no-dedup/Rising-Sun-Redbud-Fresh-Primary-Cambial-Adaptive-Material.author.log",
+      "sha256": "80317457248866ebc8718769ef7fc2c702ddd4a193f4e62c0a02ea218c7e4289"
+    },
+    {
+      "bytes": 19626,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_primary_adaptive_v3_no_dedup_candidate.py",
+      "sha256": "85f16802b4fa249ceff790ce54155c451ee501ee8e3ef59cbdbadd411a2ed192"
+    },
+    {
+      "bytes": 6273,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_primary_adaptive_v3_no_dedup_candidate.py",
+      "sha256": "b060223509561834996356f54b87129a33bcf18a2e67feb0e3565f90b50b7e27"
+    },
+    {
+      "bytes": 20032,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_2.py",
+      "sha256": "45495e41e4d6bd9c64ea38a7a34aaca9463d4da973a5b21ecc2c26a61fdb0644"
+    },
+    {
+      "bytes": 5881,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_native_stock_v6_2.py",
+      "sha256": "0860bc33f43fd288e629d9e199f0498d28eb1ac35b5dbf009d199fbbf663d9d2"
+    }
+  ]
+}

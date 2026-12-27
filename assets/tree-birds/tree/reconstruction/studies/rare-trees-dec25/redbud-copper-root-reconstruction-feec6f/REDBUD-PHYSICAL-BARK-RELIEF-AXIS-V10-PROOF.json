@@ -1,0 +1,6156 @@
+{
+  "actualAdditionalBoundaryAndFractionalOriginalActorWitnesses": 730,
+  "actualAdditionalMaximumRotationComponentError": 4.440892098500626e-16,
+  "actualAdditionalMaximumSeatErrorM": 0.0,
+  "actualAdditionalMinimumMaterialInsideMarginM": 0.0001320280511824673,
+  "actualAdditionalWitnesses": [
+    {
+      "frame": 152.0,
+      "group": "juvenile leaf",
+      "insideMarginM": 0.001799957086113954,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile leaf",
+      "insideMarginM": 0.0016906328307744467,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 6,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile leaf",
+      "insideMarginM": 0.001704228243211231,
+      "rotationComponentDelta": 5.97395397039513e-17,
+      "row": 6,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile leaf",
+      "insideMarginM": 0.0017178237922573572,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 6,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile leaf",
+      "insideMarginM": 0.0017314191469724113,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 6,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile leaf",
+      "insideMarginM": 0.0017450147289844037,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 6,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 158.0,
+      "group": "juvenile leaf",
+      "insideMarginM": 0.0018537783800309376,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 6,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 163.48723730840905,
+      "group": "young heart",
+      "insideMarginM": 0.0011603197525990316,
+      "rotationComponentDelta": 3.122502256758253e-17,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.001613495197923115,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0016179016950451791,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.001653361348336553,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0016578193762902954,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0016622830904098954,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0017072125344399433,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0017117338809810936,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0018300994199052234,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0018301164636390574,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0018301337434435752,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0018301528516489612,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0018301728150882934,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 253.82768915877944,
+      "group": "young heart",
+      "insideMarginM": 0.0018303526282621024,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 162.91618083103484,
+      "group": "young heart",
+      "insideMarginM": 0.000946063470211013,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0013099941668356513,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0013137163425930784,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.001343627863238779,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0013473847901608188,
+      "rotationComponentDelta": 2.7755575615628914e-17,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0013511441925182846,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0013889157110491754,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0013927115694932143,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0014961163054347387,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0014961959310519496,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0014962747253296563,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0014963551160786584,
+      "rotationComponentDelta": 2.7755575615628914e-17,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.001496435456501341,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 268.28421657046346,
+      "group": "young heart",
+      "insideMarginM": 0.0014989623783720693,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 155.67492085469607,
+      "group": "young heart",
+      "insideMarginM": 0.0007562886559066284,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0011202991167382909,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0011232462147385061,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0011469902239845398,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0011499815267485142,
+      "rotationComponentDelta": 2.7755575615628914e-17,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0011529730637954289,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0011831332046093185,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0011861712489977388,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0012671172356859897,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0012671515380698328,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0012671862959157468,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.001267223884806018,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0012672598980958613,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 263.4922990202992,
+      "group": "young heart",
+      "insideMarginM": 0.0012682392578821367,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 159.3243644956979,
+      "group": "young heart",
+      "insideMarginM": 0.0006193549189848768,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0008601739100798401,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0008623793692763976,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0008801190183266513,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0008823470780043655,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0008845778644855119,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0009070140155432033,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0009092702522832501,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0009696754242278297,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0009697079816403109,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0009697379395861294,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0009697712452314128,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0009698020421973486,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 266.46482339302975,
+      "group": "young heart",
+      "insideMarginM": 0.0009707750632837672,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 7,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 158.8517376196912,
+      "group": "young heart",
+      "insideMarginM": 0.0004478819935403531,
+      "rotationComponentDelta": 1.3877787807814457e-17,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0006108692733475668,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006122139270279721,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006230466815573682,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.000624408924716012,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006257746527095001,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006395382688839588,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0006409269127963489,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0006765782622664349,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006765731030740317,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0006765678185081773,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006765640851808807,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.000676559912677361,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 256.70212404351406,
+      "group": "young heart",
+      "insideMarginM": 0.0006765261988474422,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.94605961623242,
+      "group": "young heart",
+      "insideMarginM": 0.00027899164717874216,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003644939905009612,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.00036511832678502026,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.00037015868376174405,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003707937192023447,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003714303772721708,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003778595183637056,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.00037850798252791334,
+      "rotationComponentDelta": 1.3877787807814457e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003950976945171752,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003950934718681097,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.00039508873035938065,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.00039508430356207,
+      "rotationComponentDelta": 8.326672684688674e-17,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.00039508061506113995,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 267.82279137173197,
+      "group": "young heart",
+      "insideMarginM": 0.0003950104661543715,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0767431569265,
+      "group": "young heart",
+      "insideMarginM": 0.0009021578205816831,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "young heart",
+      "insideMarginM": 0.0009070616182127525,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "young heart",
+      "insideMarginM": 0.0009128567626098504,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "young heart",
+      "insideMarginM": 0.0009186515170371244,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "young heart",
+      "insideMarginM": 0.0009244472735662444,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0014475083567890429,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0014516469298103962,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0014847925050753275,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0014889413882019364,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0014930880531720467,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0015346223507648263,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015387812079490429,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015565718459788214,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.001556578814983063,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015565869859086312,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.001556594658454799,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015566014975270173,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 263.0965737884999,
+      "group": "young heart",
+      "insideMarginM": 0.0015567766675549377,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 160.46625128804877,
+      "group": "young heart",
+      "insideMarginM": 0.000912667227970558,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.001307353667176929,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.001310986394106449,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.001340156516135567,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0013438162888974661,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0013474777164474427,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.001384240443850951,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.001387932313788913,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0014038844959864336,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0014038981750978466,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0014039112724759106,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0014039248348151692,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0014039393788825155,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 260.8515753967812,
+      "group": "young heart",
+      "insideMarginM": 0.0014042421537504707,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 156.22414190412945,
+      "group": "young heart",
+      "insideMarginM": 0.0007237350002799389,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.001084750374573916,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0010875730461565036,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.00111022534292321,
+      "rotationComponentDelta": 1.3877787807814457e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0011130654823848576,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0011159103210149277,
+      "rotationComponentDelta": 0.0,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0011444640213555263,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.001147330094041818,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.001155205829076307,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0011551780019030608,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0011551496656001178,
+      "rotationComponentDelta": 8.326672684688674e-17,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0011551215587622121,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.001155093927970717,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 253.46327719492717,
+      "group": "young heart",
+      "insideMarginM": 0.0011549120424011045,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 160.49241000344205,
+      "group": "young heart",
+      "insideMarginM": 0.0005959358134581504,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.000835153318663278,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0008374863595529934,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.000856284670499606,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0008586476092002325,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0008610133440643958,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0008848401496379422,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0008872395714955086,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0008913140504877223,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0008912627426156186,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0008912113407496293,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0008911597183673264,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0008911093352876216,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 267.18084052729205,
+      "group": "young heart",
+      "insideMarginM": 0.0008897439798433715,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 19,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 161.37504042122785,
+      "group": "young heart",
+      "insideMarginM": 0.0004321057309176271,
+      "rotationComponentDelta": 0.0,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005793882849435238,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0005807101604044587,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0005912949453050868,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005926222689197173,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.000593947955897501,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006072881542392786,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0006086255959094206,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0006127845286400917,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006127716476395581,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0006127639629272888,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006127575270120297,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0006127484142019884,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 255.00537328407356,
+      "group": "young heart",
+      "insideMarginM": 0.00061266802725541,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 21,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 162.80568586778182,
+      "group": "young heart",
+      "insideMarginM": 0.0002886619710018492,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.00035448206133457776,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.000355158159476102,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003605949591540744,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.000361278567091769,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.00036196376956013424,
+      "rotationComponentDelta": 8.326672684688674e-17,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.00036885872497826114,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003695533824920223,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.00037389823855127693,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003739145027408051,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003739326050715176,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003739513614932719,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.000373967412263216,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 267.0215812463444,
+      "group": "young heart",
+      "insideMarginM": 0.0003744986651654566,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 156.8601744486303,
+      "group": "young heart",
+      "insideMarginM": 0.0009323053398228379,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.001493313070433662,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0014956160173724906,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0015143636042938419,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015167468393018982,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0015191392865191236,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0015435345185188867,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015460200426889933,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015482358751336134,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0015483000889658718,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015483662278563473,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.00154843368099844,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015485024834171607,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 256.21257169385905,
+      "group": "young heart",
+      "insideMarginM": 0.0015494013454299543,
+      "rotationComponentDelta": 3.3306690738754696e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 163.31192127868698,
+      "group": "young heart",
+      "insideMarginM": 0.0008849275601325694,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0012674798896452413,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0012697258350407442,
+      "rotationComponentDelta": 6.938893903907228e-17,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0012880919470764432,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0012904368914093828,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0012927899395928644,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.001316908776571507,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0013193769283887866,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0013239701491206401,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0013238130115531474,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0013236579574215993,
+      "rotationComponentDelta": 2.7755575615628914e-17,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0013235067104971701,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0013233563126475861,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 252.71325346534306,
+      "group": "young heart",
+      "insideMarginM": 0.001322561203695699,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 25,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 163.85959245118505,
+      "group": "young heart",
+      "insideMarginM": 0.0006891680427487876,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.000979651489316058,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.000980966137730327,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0009916956371094285,
+      "rotationComponentDelta": 3.3306690738754696e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.000993063424413236,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0009944364559501331,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0010084766975710369,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0010099117425395807,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.001006153083890994,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0010061476445841558,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0010061448325744057,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0010061415057389111,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0010061412143523227,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 266.37150597183677,
+      "group": "young heart",
+      "insideMarginM": 0.0010063380197158217,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 26,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 162.76681322091932,
+      "group": "young heart",
+      "insideMarginM": 0.000514629247203309,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0007161000432430696,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.00071719544510453,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0007260071004031414,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0007271157552738508,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0007282285252433324,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0007394260791875017,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0007405549976317143,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0007428115751752055,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0007428325214100771,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0007428519878399133,
+      "rotationComponentDelta": 2.0816681711721685e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0007428733459620973,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0007428949037973469,
+      "rotationComponentDelta": 4.85722573273506e-17,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 267.24103291637357,
+      "group": "young heart",
+      "insideMarginM": 0.0007435109206716979,
+      "rotationComponentDelta": 1.249000902703301e-16,
+      "row": 27,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003063283165220757,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003105393747738581,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "young heart",
+      "insideMarginM": 0.00031475196976498906,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003189661563915633,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "young heart",
+      "insideMarginM": 0.000323184677377044,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005267811438615932,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0005275322239351975,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0005335866759438763,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005343492667079855,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0005351084629440263,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0005419504308268701,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005425932050592587,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005402653200450094,
+      "rotationComponentDelta": 0.0,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0005402585328612916,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005402499107225699,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0005402426342971042,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005402358600152812,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 255.50638570353215,
+      "group": "young heart",
+      "insideMarginM": 0.0005401717394460659,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 28,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 158.60817305163133,
+      "group": "young heart",
+      "insideMarginM": 0.00025892783310617687,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003487675391968901,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003490940903740341,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003517627563580962,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003521054690900204,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.00035244846800649467,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003559916246083268,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.00035635576276823663,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003566552189923529,
+      "rotationComponentDelta": 1.3877787807814457e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003566662329685718,
+      "rotationComponentDelta": 8.326672684688674e-17,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.00035667915395954687,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003566909381689642,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003567036291548878,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 270.1014903420533,
+      "group": "young heart",
+      "insideMarginM": 0.0003572508960469935,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 29,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 163.77137148174882,
+      "group": "young heart",
+      "insideMarginM": 0.0006609376741930142,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0012299583576917059,
+      "rotationComponentDelta": 1.0408340855860843e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0012342874928084752,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0012690013273085124,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0012733512776726685,
+      "rotationComponentDelta": 1.734723475976807e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0012777029811747928,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0013213473584932356,
+      "rotationComponentDelta": 1.3183898417423734e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0013257244935795387,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015460426590430676,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0015480346354210944,
+      "rotationComponentDelta": 3.469446951953614e-17,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015500267278284116,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.001552019090281291,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0015540127204902582,
+      "rotationComponentDelta": 1.942890293094024e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 259.29204451002806,
+      "group": "young heart",
+      "insideMarginM": 0.00158766936721437,
+      "rotationComponentDelta": 1.3877787807814457e-16,
+      "row": 30,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 163.06193694756817,
+      "group": "young heart",
+      "insideMarginM": 0.0005197263033703652,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.001143949000088025,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0011480912223299083,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0011776602559116153,
+      "rotationComponentDelta": 2.7755575615628914e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.001181248671061716,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0011848461262292803,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0012210840225542197,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.00122473358252536,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.001407849500378519,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0014095168131082053,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.001411187895555617,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0014128585076947503,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0014145290884967215,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 266.22838355870016,
+      "group": "young heart",
+      "insideMarginM": 0.0014601177122512549,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 31,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 157.0,
+      "group": "young heart",
+      "insideMarginM": 0.00016761574700055286,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0008726927228015768,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0008754290577624169,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.000897390889593494,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0009001442189552865,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0009029029267066842,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0009306121829240517,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0009333926986674554,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0010731196637480678,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0010743872637712162,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0010756558303618644,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0010769251795199192,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0010781943231278207,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 251.8092488785865,
+      "group": "young heart",
+      "insideMarginM": 0.0010827933592123945,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 32,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 162.0,
+      "group": "young heart",
+      "insideMarginM": 0.000149194344284149,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0006363249029340164,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006382954151887277,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006540643347739267,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0006560359842083599,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006580064561072241,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0006777334344705323,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.000679707621961078,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0007785018975191259,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0007793920450950148,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0007802810832203098,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0007811712603994977,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0007820612182325992,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 264.80692418753273,
+      "group": "young heart",
+      "insideMarginM": 0.0008046467421283891,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 33,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 168.0,
+      "group": "young heart",
+      "insideMarginM": 0.000164157006841025,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.00047163440293862893,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0004729272456904521,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.00048328926980605036,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.0004845889827438804,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.00048589056870709454,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0004989471215884576,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005002589782334074,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005663444728411099,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.0005669462193501201,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005675468524186413,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0005681479651940304,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0005687506928012294,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 255.05605506413903,
+      "group": "young heart",
+      "insideMarginM": 0.0005746435190979102,
+      "rotationComponentDelta": 0.0,
+      "row": 34,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 175.0,
+      "group": "young heart",
+      "insideMarginM": 0.00017244091870272354,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003167686355597058,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003174301039637773,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003227608099093931,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "young heart",
+      "insideMarginM": 0.00032343188944334265,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "young heart",
+      "insideMarginM": 0.00032410673817180255,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003309016924813585,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003315859355614171,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "young heart",
+      "insideMarginM": 0.00036653871194298505,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "young heart",
+      "insideMarginM": 0.00036686030665650064,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003671823201810802,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "young heart",
+      "insideMarginM": 0.0003675071474392756,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "young heart",
+      "insideMarginM": 0.0003678284136385372,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 261.32760272033437,
+      "group": "young heart",
+      "insideMarginM": 0.000374413975885517,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 35,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00015338513386109563,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00017793616553444733,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00020106611490067986,
+      "rotationComponentDelta": 2.7755575615628914e-17,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00022320516376059772,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00024452987008372756,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001705131977191382,
+      "rotationComponentDelta": 3.122502256758253e-17,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0017158479345903144,
+      "rotationComponentDelta": 8.326672684688674e-17,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001801578153537181,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0018122945857942663,
+      "rotationComponentDelta": 3.469446951953614e-18,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001823010538517307,
+      "rotationComponentDelta": 8.326672684688674e-17,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0019301726117959064,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0019408889058647183,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.002472482455813732,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.002477237735248619,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0024819928587551526,
+      "rotationComponentDelta": 2.7755575615628914e-17,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0024867484613690094,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.002491503673013512,
+      "rotationComponentDelta": 2.7755575615628914e-17,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 255.03335638546113,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0025377838349105314,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 8,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 161.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0001466277328969652,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0013517592241991463,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001361807363541953,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001442187060105772,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001452234548287079,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001462282652047564,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0015627589000065528,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0015728064410794051,
+      "rotationComponentDelta": 4.85722573273506e-17,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0020685039894831753,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0020729325596137993,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0020773586398168953,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.002081785687087445,
+      "rotationComponentDelta": 6.245004513516506e-17,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.002086213085239569,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 258.3969632539033,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.002154251902862156,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 9,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 173.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00015684259124636602,
+      "rotationComponentDelta": 3.3306690738754696e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0010116245292532203,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0010218111259371193,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0011032972256195955,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0011134821349069388,
+      "rotationComponentDelta": 2.7755575615628914e-17,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0011236688943725634,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0012255272951412557,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001235713009044924,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001730937824218376,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0017353205475772113,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001739702807044552,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0017440865001583442,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0017484684828224725,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 264.2958090742825,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001857659122325682,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 10,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 183.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0001714251375286172,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0007681482092193846,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0007789252893472161,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0008651458459477644,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0008759233311112467,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0008867010827862572,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0009944762706122767,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0010052539092597346,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001518140689871876,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0015226477110059436,
+      "rotationComponentDelta": 7.28583859910259e-17,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0015271547245157766,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0015316617488993767,
+      "rotationComponentDelta": 2.255140518769849e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0015361689250477303,
+      "rotationComponentDelta": 1.6306400674181987e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 263.4007354653509,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0016425973543530148,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 11,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 192.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0001895655883422248,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0005812031611330953,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0005938836180191358,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0007078404091304911,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0007243032707992259,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0007403517589357582,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0008439035296257599,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0008519942276660405,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001418560976709747,
+      "rotationComponentDelta": 2.7755575615628914e-17,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0014234787182840075,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001428396349629421,
+      "rotationComponentDelta": 3.3306690738754696e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0014333136323484638,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0014382321167266676,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 257.12732162935686,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0015032355497826139,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 12,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0002056258095199659,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0002261667955567202,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00036970886935025656,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00038561860768008063,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0004014056276753202,
+      "rotationComponentDelta": 1.1275702593849246e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.000542517792451961,
+      "rotationComponentDelta": 1.97758476261356e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0005559725018303811,
+      "rotationComponentDelta": 1.231653667943533e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001188104433865883,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0011934194352069133,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001198734785939834,
+      "rotationComponentDelta": 5.204170427930421e-17,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001204051263782216,
+      "rotationComponentDelta": 1.2836953722228372e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0012093663268749402,
+      "rotationComponentDelta": 1.6306400674181987e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 255.39711375503205,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001264239795000524,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 13,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00019836825196398872,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 14,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0009213649569879516,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 14,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0009269492420827287,
+      "rotationComponentDelta": 2.7755575615628914e-17,
+      "row": 14,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0009325291223595197,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 14,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0009381013798256607,
+      "rotationComponentDelta": 1.3877787807814457e-17,
+      "row": 14,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0009436694788992027,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 14,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 260.94647481634905,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.001051842022275172,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 14,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 225.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00018402939631890353,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0006761209808767363,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.000682443017822016,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0006886060267767384,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0006946085780026104,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0007002434597255386,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 264.9989645007133,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0008415839137736816,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 15,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 233.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00017566970166246407,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 16,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00048055877083984927,
+      "rotationComponentDelta": 3.3306690738754696e-16,
+      "row": 16,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0004874172637310478,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 16,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0004940450132042834,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 16,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0005004495836940341,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 16,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0005066392815035146,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 16,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 261.1454785095866,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0006198498600679392,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 16,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 240.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0001815188850019054,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00034596045331781837,
+      "rotationComponentDelta": 1.1449174941446927e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0003535445851522434,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00036089818500544685,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0003680269513517461,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0003749368633075168,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 255.48039228959306,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0004402418697781931,
+      "rotationComponentDelta": 1.3530843112619095e-16,
+      "row": 17,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00020058465614317643,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 18,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0002126733544600759,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 18,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0002244663615177953,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 18,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0002359669371646833,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 18,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.0002457075210902243,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 18,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 258.0,
+      "group": "leader juvenile leaf",
+      "insideMarginM": 0.00035696991831393743,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 18,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 209.5,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.0,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 210.5,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 215.5,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 216.0,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.0,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 248.5,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.0,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 249.5,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 250.0,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 282.0,
+      "group": "leader active shoot apex",
+      "insideMarginM": null,
+      "rotationComponentDelta": 0.0,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 275.0,
+      "group": "leader lateral winter bud",
+      "insideMarginM": 0.0001320280511824673,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 0,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 270.0,
+      "group": "leader lateral winter bud",
+      "insideMarginM": 0.0001855484436635883,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 2,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007775598369414508,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007914766395494717,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0008053933649071476,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.000819310306288866,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0008332272192182501,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 192.33811547042515,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001811081716572252,
+      "rotationComponentDelta": 8.023096076392733e-18,
+      "row": 1,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006514147687804381,
+      "rotationComponentDelta": 3.3306690738754696e-16,
+      "row": 2,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006652349838182775,
+      "rotationComponentDelta": 3.3306690738754696e-16,
+      "row": 2,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006790551380342,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 2,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006928755799576157,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 2,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007066958329183873,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 2,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 188.19811853024748,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0015808946638376023,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 2,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005337896164172504,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005482104176548139,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005626313326533641,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005770520120551952,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005914729368354174,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 203.5798899310319,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0018008961808820695,
+      "rotationComponentDelta": 7.719519468096792e-17,
+      "row": 3,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004421369177151132,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 4,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00046739067474133207,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 4,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004864394301115661,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 4,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005013430952026318,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 4,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005162468264617928,
+      "rotationComponentDelta": 1.1796119636642288e-16,
+      "row": 4,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001827644792200482,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 4,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0018377795950864015,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 4,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 207.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0018681845294565708,
+      "rotationComponentDelta": 6.331740687315346e-17,
+      "row": 4,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0002995405135620844,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00031850949136760787,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0003370149732860525,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00035516929409093977,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00037303210142927354,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001786478619190457,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0017970737633724518,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 207.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0018288585529003185,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 5,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.000336059689472085,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 22,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00033750640726648747,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 22,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00033895836328157875,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 22,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00034042205940791083,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 22,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0003418912960191003,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 22,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 156.3393364665081,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00034886068420994683,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 22,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00022443398864931217,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0002250018245409345,
+      "rotationComponentDelta": 1.3877787807814457e-17,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00022557517849418687,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00022614969986585378,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00022673048788323172,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 162.01875190903948,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00023643512279186707,
+      "rotationComponentDelta": 1.3877787807814457e-16,
+      "row": 23,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0001703315125058764,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00017058910998504154,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00017084625181553598,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0001711062657192234,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00017136500544128516,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 161.79584727097858,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00017485962009613706,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 24,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.000620241520595647,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 38,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.20320278925186,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006217347043398214,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 38,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00059989024002155,
+      "rotationComponentDelta": 1.3877787807814457e-16,
+      "row": 39,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006029527984035207,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 39,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006060321597034131,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 39,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006091242677771572,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 39,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006122326895548653,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 39,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 160.1277073946372,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006513594394905939,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 39,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005047161517937292,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 40,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005072148436395217,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 40,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005097281735907816,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 40,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.000512256554057889,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 40,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.000514798281828998,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 40,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 160.46571808000436,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005488319356134579,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 40,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00044402767124361586,
+      "rotationComponentDelta": 0.0,
+      "row": 41,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00044615996909334876,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 41,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004482988925394848,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 41,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004504445100364275,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 41,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00045259636924824785,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 41,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 167.03392813514438,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005100282454807252,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 41,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00033266034472478716,
+      "rotationComponentDelta": 3.3306690738754696e-16,
+      "row": 42,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0003340632208141039,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 42,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00033546954617828285,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 42,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00033687966666302513,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 42,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00033829612983645417,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 42,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 162.88546263582248,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0003639348220353094,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 42,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00028990077655346655,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 43,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0002910256717996527,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 43,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00029215121028445916,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 43,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00029328693459700246,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 43,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00029442273759592956,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 43,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 164.0591291882019,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00031800251982552763,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 43,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.000243218722093215,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 44,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0002439773637514988,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 44,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0002447388340306167,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 44,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0002455043062085764,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 44,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00024627384069481756,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 44,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 171.31721093960482,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00026883876397029716,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 44,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00020374038733733928,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 45,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00020405547270194776,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 45,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0002043745547367689,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 45,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00020469914778462484,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 45,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00020502465315280077,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 45,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 173.71478827592625,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00021964363938791788,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 45,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010370517418880204,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 46,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010474796074156911,
+      "rotationComponentDelta": 2.0816681711721685e-17,
+      "row": 46,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010579084851957687,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 46,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010683361602797509,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 46,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010787648258832813,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 46,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.54836772919975,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010902015267667611,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 46,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0011259398180921282,
+      "rotationComponentDelta": 1.6306400674181987e-16,
+      "row": 47,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001134846778581139,
+      "rotationComponentDelta": 8.673617379884035e-17,
+      "row": 47,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001143756514958176,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 47,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0011526695517191585,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 47,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0011615864149548474,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 47,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 156.69277998084837,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001209655914525369,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 47,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010127010660300473,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 48,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001020952861697233,
+      "rotationComponentDelta": 4.440892098500626e-16,
+      "row": 48,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010292082473944003,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 48,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010374649987063764,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 48,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001045724238879199,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 48,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 163.95269722234787,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0012086093691298372,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 48,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010237712443814106,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 49,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010330099813854812,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 49,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010422587861593571,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 49,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010515188892210106,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 49,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010607889389278521,
+      "rotationComponentDelta": 6.938893903907228e-17,
+      "row": 49,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 158.56504573224447,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0011358269595335008,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 49,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010455572970074906,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 50,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010535625825831493,
+      "rotationComponentDelta": 8.326672684688674e-17,
+      "row": 50,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010615829695141271,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 50,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001069619036105536,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 50,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010776699162157038,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 50,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 162.50027263631065,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001214272162200783,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 50,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010716870259768266,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 51,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010811850957651442,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 51,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001090706603109913,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 51,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0011002531215420913,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 51,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0011093338715071274,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 51,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 160.10900142968532,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001211011074796639,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 51,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0009977550956816392,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 52,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010059912843988217,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 52,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010142494266171045,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 52,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010225298719565984,
+      "rotationComponentDelta": 8.326672684688674e-17,
+      "row": 52,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010308308681712466,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 52,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 169.94251969393378,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001286788446953839,
+      "rotationComponentDelta": 8.326672684688674e-17,
+      "row": 52,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0008856133889415321,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 53,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0008933962188174653,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 53,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0009011904834766854,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 53,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0009089930338434596,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 53,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0009168070694249401,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 53,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 170.76693420362884,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0011602153576860397,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 53,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007569616134456281,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 54,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.000764099395010237,
+      "rotationComponentDelta": 1.249000902703301e-16,
+      "row": 54,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007708378308039707,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 54,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.000777584466717763,
+      "rotationComponentDelta": 3.3306690738754696e-16,
+      "row": 54,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007843390675067348,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 54,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 172.0581642908981,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0010006699892430443,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 54,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006330618057351287,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 55,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006391428922993304,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 55,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006452370384667019,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 55,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006513434150197846,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 55,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.000657461849553679,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 55,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 189.55224444758807,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.000991240968354755,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 55,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00048331298227329705,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 56,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004886883085882948,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 56,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004940682404465276,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 56,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004994516870899524,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 56,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005048425384342713,
+      "rotationComponentDelta": 1.4051260155412137e-16,
+      "row": 56,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 200.13134211174224,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0008163277421799793,
+      "rotationComponentDelta": 1.5439038936193583e-16,
+      "row": 56,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004162843374792627,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 57,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00042126742680021444,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 57,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004262595949012255,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 57,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004312573239660996,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 57,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00043626566454449574,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 57,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 203.8359779395164,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007166362268992664,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 57,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0003537752544660565,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 58,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00035840700878029055,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 58,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00036304866824475937,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 58,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0003676966450962514,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 58,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00037235402800714704,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 58,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 203.21419144375994,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006045226985026998,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 58,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00025617230559661815,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 59,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00026003271428785314,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 59,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00026389787785423974,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 59,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0002677669515609767,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 59,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0002716392241494132,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 59,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 195.01194159399014,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004183940206748168,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 59,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00018858745578283643,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 60,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00019333208064500115,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 60,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00019789628656762936,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 60,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00020227225533747933,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 60,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00020646757873318648,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 60,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.000312753443662446,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 60,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00031311203965110786,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 60,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 207.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0003141906240791536,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 60,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007876035171326089,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 61,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007969174647355498,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 61,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0008062327345932825,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 61,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0008155494426196827,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 61,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0008248664338897302,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 61,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 197.05559480331385,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001518510607745674,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 61,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007361180059297541,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 62,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007459869611400986,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 62,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007558554535823658,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 62,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007657244222063937,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 62,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007755937599786961,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 62,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 196.8857730416431,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0014851327831657338,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 62,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007882614634157244,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 63,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007996931936328604,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 63,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0008111299510456596,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 63,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0008225752200051485,
+      "rotationComponentDelta": 8.326672684688674e-17,
+      "row": 63,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0008340254878860219,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 63,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 190.37776342588523,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0015231444680607609,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 63,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007427087476596511,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 64,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007553683519504854,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 64,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007680390007181286,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 64,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007807210428006535,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 64,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007934150506781097,
+      "rotationComponentDelta": 1.3877787807814457e-16,
+      "row": 64,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 193.6263124932137,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001582363940923398,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 64,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006523440938024858,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 65,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006652878036959541,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 65,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006782402473066995,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 65,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0006912035786773608,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 65,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0007041757311994114,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 65,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 202.43301232832516,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0015692307721592164,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 65,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005329937268553457,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 66,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005458319649971864,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 66,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005586729599937786,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 66,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005715189474814232,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 66,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0005843676395000698,
+      "rotationComponentDelta": 5.551115123125783e-17,
+      "row": 66,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 201.79162540510782,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001393204215047128,
+      "rotationComponentDelta": 1.5265566588595902e-16,
+      "row": 66,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00043775966975580227,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 67,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00045054202251702986,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 67,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004633261898907212,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 67,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004761128028344455,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 67,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0004888994217511072,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 67,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 198.4926603913892,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.001233653453353585,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 67,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0002477771744050245,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 68,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 152.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00026308081804466213,
+      "rotationComponentDelta": 1.6653345369377348e-16,
+      "row": 68,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0002783892623404241,
+      "rotationComponentDelta": 3.3306690738754696e-16,
+      "row": 68,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 153.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.00029370191136485375,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 68,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 154.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0003089882244513512,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 68,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.0,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0011577946541653575,
+      "rotationComponentDelta": 1.1102230246251565e-16,
+      "row": 68,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 205.5,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0011617658396544245,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 68,
+      "seatDeltaM": 0.0
+    },
+    {
+      "frame": 206.7728918422976,
+      "group": "juvenile node leaf",
+      "insideMarginM": 0.0011718882044388437,
+      "rotationComponentDelta": 2.220446049250313e-16,
+      "row": 68,
+      "seatDeltaM": 0.0
+    }
+  ],
+  "actualAllOriginal35KeyHashesExact": true,
+  "actualCollarMeasuredOutwardShoulderCorrection": {
+    "('arm/00', 0)": {
+      "new": {
+        "positiveResidualMaxM": -0.018499455559486056,
+        "positiveResidualMeanM": 0.0
+      },
+      "old": {
+        "positiveResidualMaxM": -0.01883150080074371,
+        "positiveResidualMeanM": 0.0
+      }
+    },
+    "('arm/00', 1)": {
+      "new": {
+        "positiveResidualMaxM": -0.019050521657424276,
+        "positiveResidualMeanM": 0.0
+      },
+      "old": {
+        "positiveResidualMaxM": -0.019304033557813523,
+        "positiveResidualMeanM": 0.0
+      }
+    },
+    "('arm/01', 0)": {
+      "new": {
+        "positiveResidualMaxM": -0.014914362697240167,
+        "positiveResidualMeanM": 0.0
+      },
+      "old": {
+        "positiveResidualMaxM": -0.014597351044140061,
+        "positiveResidualMeanM": 0.0
+      }
+    },
+    "('arm/01', 1)": {
+      "new": {
+        "positiveResidualMaxM": -0.013795808480431195,
+        "positiveResidualMeanM": 0.0
+      },
+      "old": {
+        "positiveResidualMaxM": -0.013554376078571987,
+        "positiveResidualMeanM": 0.0
+      }
+    },
+    "('arm/02', 0)": {
+      "new": {
+        "positiveResidualMaxM": 0.0042190304710897335,
+        "positiveResidualMeanM": 0.0011337344990692616
+      },
+      "old": {
+        "positiveResidualMaxM": 0.004093623295870339,
+        "positiveResidualMeanM": 0.0011511507911786158
+      }
+    },
+    "('arm/02', 1)": {
+      "new": {
+        "positiveResidualMaxM": 0.013059716973470775,
+        "positiveResidualMeanM": 0.0041396323275686995
+      },
+      "old": {
+        "positiveResidualMaxM": 0.015545662258857368,
+        "positiveResidualMeanM": 0.0052372525425656785
+      }
+    },
+    "('arm/03', 0)": {
+      "new": {
+        "positiveResidualMaxM": -0.005910094600485595,
+        "positiveResidualMeanM": 0.0
+      },
+      "old": {
+        "positiveResidualMaxM": -0.006434047154966921,
+        "positiveResidualMeanM": 0.0
+      }
+    },
+    "('arm/03', 1)": {
+      "new": {
+        "positiveResidualMaxM": -0.0009580996118419968,
+        "positiveResidualMeanM": 0.0
+      },
+      "old": {
+        "positiveResidualMaxM": -0.0013582230206545594,
+        "positiveResidualMeanM": 0.0
+      }
+    }
+  },
+  "actualFirstNonzeroCollarSourceKeyFrame": 216,
+  "actualMatureAxialFieldSHA256": "112b1150d632ca2dabec619266e9c34fcf1172678e627105264f09bbf2a1e96e",
+  "actualMatureGeometrySHA256": "24ec90f3d446f268a0adec82d8b9bf95ea98931c486eabd8d6c4506287b1cb64",
+  "actualOriginalLinearInterpolationStartBoundFrame": 205,
+  "actualParentSourceProofSHA256": "f953fe352be45be531d6922503fd6ab644c90cd5be8ad106c91168482aaad449",
+  "actualPhysicalReliefSourceProofSHA256": "0dae6a148a2d722a1777c4f27a504d633b550b2886ac1deaac23658be7a784cd",
+  "actualSharedSocketCoordinateWitnesses": 22,
+  "actualSourceKeyRecords": [
+    {
+      "actualChangedRows": 0,
+      "frame": 1,
+      "new": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16",
+      "old": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 9,
+      "new": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488",
+      "old": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 18,
+      "new": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610",
+      "old": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 28,
+      "new": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4",
+      "old": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 37,
+      "new": "147214c93a526500f1ea0333adecc61e1fddb5e87e1cf1a0a47f1eedd31bb846",
+      "old": "147214c93a526500f1ea0333adecc61e1fddb5e87e1cf1a0a47f1eedd31bb846"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 38,
+      "new": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa",
+      "old": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 48,
+      "new": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd",
+      "old": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 58,
+      "new": "66b4a0082331b559d639cb9ef714d6aa3ac993d32198994435a3de98aee88f22",
+      "old": "66b4a0082331b559d639cb9ef714d6aa3ac993d32198994435a3de98aee88f22"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 70,
+      "new": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568",
+      "old": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 82,
+      "new": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e",
+      "old": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 90,
+      "new": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7",
+      "old": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 106,
+      "new": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6",
+      "old": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 119,
+      "new": "baea07823c60e7897b8348e2dfa6b15c0814560332063c81572176e538c918f3",
+      "old": "baea07823c60e7897b8348e2dfa6b15c0814560332063c81572176e538c918f3"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 125,
+      "new": "44517f3d9acd63ee045b42e900514f02abd8359281677bd29080ddc642a2e741",
+      "old": "44517f3d9acd63ee045b42e900514f02abd8359281677bd29080ddc642a2e741"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 132,
+      "new": "88f64bef23e353297247b2e629f89e165e5ec3886df8e8c872b1beff7a97fff3",
+      "old": "88f64bef23e353297247b2e629f89e165e5ec3886df8e8c872b1beff7a97fff3"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 135,
+      "new": "da88b8ac422cbcfc70b7518fe435f46b285e51eb86a47fbcbc7df756e5dedffc",
+      "old": "da88b8ac422cbcfc70b7518fe435f46b285e51eb86a47fbcbc7df756e5dedffc"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 143,
+      "new": "7ed571bb0840d1e6071ecd688173799218c2b6aee252a71bea516d6fb3c97538",
+      "old": "7ed571bb0840d1e6071ecd688173799218c2b6aee252a71bea516d6fb3c97538"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 152,
+      "new": "fdd68a2eb491734db8922093fc573e699ea6ffbc9e074f7ff36bb9074130441b",
+      "old": "fdd68a2eb491734db8922093fc573e699ea6ffbc9e074f7ff36bb9074130441b"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 161,
+      "new": "d55bd130ec9ecabcd3c5a74f6c95abcb3e4182ae8b39905b0668d02d6476272a",
+      "old": "d55bd130ec9ecabcd3c5a74f6c95abcb3e4182ae8b39905b0668d02d6476272a"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 173,
+      "new": "f23168e2a3285ae235f288881d8eba7790ddf3e927394b813268f90decdfc062",
+      "old": "f23168e2a3285ae235f288881d8eba7790ddf3e927394b813268f90decdfc062"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 183,
+      "new": "c74c11318bffe3d0c7690d3a3858884e117928e093c81d4874a7c538ffce7182",
+      "old": "c74c11318bffe3d0c7690d3a3858884e117928e093c81d4874a7c538ffce7182"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 192,
+      "new": "577a2e2c1ee8c680dca52272861743c7269abd0b7e86d7fdd4ccd01292ee6eb3",
+      "old": "577a2e2c1ee8c680dca52272861743c7269abd0b7e86d7fdd4ccd01292ee6eb3"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 193,
+      "new": "ff32fe56afee2c6eaeee79c6e4f19246454d5844df53bafe38ec9ffdac266bf1",
+      "old": "ff32fe56afee2c6eaeee79c6e4f19246454d5844df53bafe38ec9ffdac266bf1"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 205,
+      "new": "219a58615f68662e3110ee6fd50bbd515b988c4b0f75680ddd7c60a49f3fbc9b",
+      "old": "219a58615f68662e3110ee6fd50bbd515b988c4b0f75680ddd7c60a49f3fbc9b"
+    },
+    {
+      "actualChangedRows": 172,
+      "frame": 216,
+      "new": "f7672e8ca9ae574b4446c3a6233090e6a340eb1b6869e74540fbaa3e2de781f4",
+      "old": "e93f00c6adf366e8062ca26fc7efcdc6bd57337a41f1e04668d3bef8631675de"
+    },
+    {
+      "actualChangedRows": 172,
+      "frame": 225,
+      "new": "91a9a93aa09a9b09c4140826015d5c9743a6a4f70f2d16021ceac2f95681d870",
+      "old": "e285c9ed01b122ab78c6bdbeeb6f80b934338904d8060730de54768155b1bd73"
+    },
+    {
+      "actualChangedRows": 172,
+      "frame": 226,
+      "new": "1672ca18d7c9313de4a3b1b4104c8594847df87efc50e8ffbe754248515819b8",
+      "old": "99250e5ff6e5cf092d8fd7bd0218cacd7c0d912c40c8d4c3e8ae009b54f46815"
+    },
+    {
+      "actualChangedRows": 172,
+      "frame": 233,
+      "new": "3b70ac750709fbcb9b25f3a4077097c1f2d3061a2b6e7fce75e404f579e52edd",
+      "old": "6f721eaf1223cb0130a4ce9c9749688c346d554177b428e4cb1b9318eef18592"
+    },
+    {
+      "actualChangedRows": 172,
+      "frame": 240,
+      "new": "77a943ada2c9b44cfbb551e288840e86c21d2381150a71a60097949255e13bed",
+      "old": "97ef79424dda7e938704eb311ab3c6c86f9e65138b40559f62dae50fb4b6f092"
+    },
+    {
+      "actualChangedRows": 172,
+      "frame": 248,
+      "new": "8c7fa760fc822edf407d75c6005f08433b66b53b933c488dcddb458d28ee75a5",
+      "old": "295847432e2b3df2654debaf6db37f3e84b425983cb772cfe22bbdf5db6998f7"
+    },
+    {
+      "actualChangedRows": 240,
+      "frame": 254,
+      "new": "a03ec876917ab1a914011aeddd98495104a1e81fa7497213130035b7edea4262",
+      "old": "8cd45de5c0cf72c3fd9366ccf8b3a930b6ce5e9be4e870fce0de95a6ce768631"
+    },
+    {
+      "actualChangedRows": 238,
+      "frame": 263,
+      "new": "35a908a66b94b6713d2bd59ae422a5093c1e7a52b0f4ca4ff5cca62283df821e",
+      "old": "a0d25cc8c25c9ead8017cdc701855e647b9408048e8fb8a4243fd55d09ec5a68"
+    },
+    {
+      "actualChangedRows": 240,
+      "frame": 270,
+      "new": "1d4fa3e7acc58bfced85a7e2d28aec1448767f1c9678f07e65f56a0bf6e3dab1",
+      "old": "bd053fecbf959196dfea68895b6464a3738131287af1f94a62a514e79633dfdc"
+    },
+    {
+      "actualChangedRows": 240,
+      "frame": 275,
+      "new": "94aec1f9a333a3166140f7c5fe58468eeff56969066f2957cf5311bb4ccad552",
+      "old": "759a8e92d63f0e3c705468fb3a32ad31cc4086d4f3dbabaaaf838c2060743543"
+    },
+    {
+      "actualChangedRows": 238,
+      "frame": 282,
+      "new": "24ec90f3d446f268a0adec82d8b9bf95ea98931c486eabd8d6c4506287b1cb64",
+      "old": "23a3149215608ac73d3420b5a66d5656f625b513f8cdf40edbdc73ee531c7835"
+    }
+  ],
+  "actualUniqueChangedVertices": 240,
+  "actualWoodPoints": 99506,
+  "kind": "Independent official bundled NumPy physical bark source parity and mature axial field, no native Blender execution",
+  "nativeStarted": false,
+  "numpy": "1.24.3",
+  "wallSeconds": 62.694
+}

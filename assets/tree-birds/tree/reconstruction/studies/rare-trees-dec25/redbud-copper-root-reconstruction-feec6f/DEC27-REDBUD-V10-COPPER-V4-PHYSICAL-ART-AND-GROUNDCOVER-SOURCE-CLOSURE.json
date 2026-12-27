@@ -1,0 +1,160 @@
+{
+  "actualCopperSourcePass": true,
+  "actualOriginalRootClearGrassCompatibilityBothSpecies": true,
+  "actualRedbudSourcePass": true,
+  "actualSeasonalGrassSourcePass": true,
+  "actualSpeciesNativeArtAndOpticalAcceptancePending": true,
+  "common_members": [
+    {
+      "bytes": 9512,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_root_clear_groundcover_v4.py",
+      "sha256": "9f415398db3cf97f8bc75f7402ef537174b84e20d8be6bda8dce62aea1cb4695"
+    },
+    {
+      "bytes": 4919,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_root_clear_groundcover_v4.py",
+      "sha256": "74d59e18d1de8b76affb0ab83dc3026f4f6955d1f0b5d94550b6fa4d50972dfe"
+    },
+    {
+      "bytes": 4551,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_root_clear_groundcover_v4.py",
+      "sha256": "9b6966849f0f33bea59aefb4e05c7d236955c52fde026fc1ec719a99bacc3bef"
+    },
+    {
+      "bytes": 3681,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_root_clear_groundcover_stock_v4.py",
+      "sha256": "11997ab38af45f062ab239dcd8590f0f1fe2a0a35392f0caf6b81208e582ae64"
+    },
+    {
+      "bytes": 7988,
+      "path": "redbud-copper-root-reconstruction-feec6f/build_species_groundcover_seasonal_source_v1.py",
+      "sha256": "1b7c61ba02cf3a8c55ed8acb3ac69599c2c47e13498c83a1bf04fb9c65a09f18"
+    }
+  ],
+  "copper_members": [
+    {
+      "bytes": 20658,
+      "path": "redbud-copper-root-reconstruction-feec6f/copper_beech_lower_bole_collar_source_v4_candidate.py",
+      "sha256": "81305e2fa4d73119baf179a4668c431300bce31eac8535deef4199809f1b65a3"
+    },
+    {
+      "bytes": 9631,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-FAGUS-LOWER-BOLE-COLLAR-SOURCE-V4-CANDIDATE.json",
+      "sha256": "45136eb5b9eaf26983469c263163035e3ff96ee04fa3ace59f923f7195726b56"
+    },
+    {
+      "bytes": 9823,
+      "path": "redbud-copper-root-reconstruction-feec6f/audit_copper_fagus_lower_bole_collar_axis_and_grass_v4.py",
+      "sha256": "7f19994c6eddd9beaf073ba5247c9bc79c42dee7dbf56008c7bb93625ecd6f49"
+    },
+    {
+      "bytes": 19443,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-FAGUS-LOWER-BOLE-COLLAR-AXIS-V4-PROOF.json",
+      "sha256": "f32960c58f706e43258476f6052db0f031eca7a6f594664c6bdcf841ff65cde3"
+    },
+    {
+      "bytes": 3509,
+      "path": "redbud-copper-root-reconstruction-feec6f/COPPER-FAGUS-PHYSICAL-V4-GROUNDCOVER-COMPATIBILITY-PROOF.json",
+      "sha256": "ecd4ec2da31603d019834cd875b5246738c5d1b49365057f2f31356bb25a0a6c"
+    },
+    {
+      "bytes": 8775,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_copper_fagus_lower_bole_collar_v4.py",
+      "sha256": "30015f378f047a3a20025e63bdd447e4de0da87ebb0597bb7931268e15882a09"
+    },
+    {
+      "bytes": 5206,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_copper_fagus_lower_bole_collar_v4.py",
+      "sha256": "2d361af15b872766b5095fc6add00c811bb16370f0463baa3d6167523d45166a"
+    },
+    {
+      "bytes": 3919,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_copper_fagus_lower_bole_collar_v4.py",
+      "sha256": "a650f9f6895cfa6b68bbc435c0ba450c1bff427c3c51e69b47fc595ba9e969f2"
+    },
+    {
+      "bytes": 3693,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_copper_fagus_lower_bole_collar_v4_stock.py",
+      "sha256": "69f7b2f2fcd556f4e925212151b0b654ee3f0833ba5ab4d0c2c05f4f8c8159a2"
+    },
+    {
+      "bytes": 7100,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-COPPER-FAGUS-PHYSICAL-BOLE-COLLAR-V3-SOURCE-CLOSURE.json",
+      "sha256": "d898ee06841e10fc9f2588510369c089f21feb840f72b02cda06410c2b9b43d3"
+    },
+    {
+      "bytes": 1905,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-COPPER-FAGUS-V3-GROUNDCOVER-COMPATIBILITY-SOURCE-CLOSURE.json",
+      "sha256": "71559059bfb8121914443aed4fab7aa43c30bf4b9c29de6b23a017cf9b9750f6"
+    },
+    {
+      "bytes": 9842,
+      "path": "copper-beech/root-clear-groundcover-seasonal-source-dec27-v1/SPECIES-GROUNDCOVER-SEASONAL-SOURCE.json",
+      "sha256": "b8371750c48e82b6a4704c133aba07e4fd56aa1d0184f2d457ce6b029b25d7d2"
+    }
+  ],
+  "kind": "Dec27 stronger actual physical source Fagus V4 broad mature cambial silhouette and Redbud V10 measured excessive arm02 collar correction, independent official NumPy actual source parity and exact original grass compatibility; prior V3/V9 fallbacks and negatives retained; source-only seasonal grass proof also included; native author/stock and optics not claimed",
+  "nativeStarted": false,
+  "redbud_members": [
+    {
+      "bytes": 19267,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_physical_bark_relief_source_v10_collar_candidate.py",
+      "sha256": "241e847a27d9d6ae34afc876c7c051d793693d4a763a177569e9f4a89a0315a9"
+    },
+    {
+      "bytes": 15528,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-RELIEF-SOURCE-V10-COLLAR-CANDIDATE.json",
+      "sha256": "0dae6a148a2d722a1777c4f27a504d633b550b2886ac1deaac23658be7a784cd"
+    },
+    {
+      "bytes": 8801,
+      "path": "redbud-copper-root-reconstruction-feec6f/audit_redbud_physical_bark_axis_and_grass_v10.py",
+      "sha256": "ac4e7f597c5a48d958268f94e5b97961edb03bb0ed6efc92ccffcfecaa5b49ea"
+    },
+    {
+      "bytes": 165847,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-RELIEF-AXIS-V10-PROOF.json",
+      "sha256": "d32264c9b643e853a9051b2cc985b38b6cec8b6bda5ca849358355093f2627b3"
+    },
+    {
+      "bytes": 4920,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-V10-GROUNDCOVER-COMPATIBILITY-PROOF.json",
+      "sha256": "49c91e4fe9bde995b542bbdf59b8da741ca2e5be997d63f098093ad8e899e9f2"
+    },
+    {
+      "bytes": 8017,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_physical_bark_relief_v10.py",
+      "sha256": "20f0cdd0227857f67a68f519f0d2a0b8ddc95e4bbd00f74e47ac4b5b7d67b4f0"
+    },
+    {
+      "bytes": 5005,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_physical_bark_relief_v10.py",
+      "sha256": "737e203956864da6248228ee88985153bdb56ec159463458d941a1f6fc3b75ef"
+    },
+    {
+      "bytes": 3889,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_redbud_physical_bark_relief_v10.py",
+      "sha256": "b403f8ffcd7dae100e22c6533d71cd77259183c7640e49e89f0248b7b1c846bb"
+    },
+    {
+      "bytes": 3696,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_physical_bark_relief_v10_stock.py",
+      "sha256": "6eb5517b5962c47db3fedcf51f16bb6ef7efb0e78ac56ec50c85ae0c5cca6963"
+    },
+    {
+      "bytes": 6263,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-PHYSICAL-BARK-V9-SOURCE-CLOSURE.json",
+      "sha256": "003530d15a8a3af58f48f75d3da2c73195bf4b6d0121ab5390f506d61fd8f39a"
+    },
+    {
+      "bytes": 6623,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-ADAPTIVE-ACTUAL-INSERTION-UPDATE-HOLD-AND-NO-DEDUP-CANDIDATE.json",
+      "sha256": "f7a56c50d49df79299d34cea280424e3e8c56287c42b439661d4e0b38292cbf5"
+    },
+    {
+      "bytes": 9873,
+      "path": "rising-sun-redbud/root-clear-groundcover-seasonal-source-dec27-v1/SPECIES-GROUNDCOVER-SEASONAL-SOURCE.json",
+      "sha256": "2d8402c6de179b0b6d9b95b67e9635ef06c352afb96dc0832908faeeef212c14"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "actual_independent_aabb_overlaps": 0,
+  "actual_independent_all_physical_sheet_aabb_pairs": 1524692,
+  "actual_min_separation_m": 0.012015904392592508,
+  "actual_native_pending": true,
+  "actual_unchanged_protected_wood_vertices": 21992,
+  "actual_v48_source_day203_field_record": {
+    "actual_day": 203,
+    "actual_fresh_tissue_independent_old_weather_mask_zero": true,
+    "actual_new_ambiguous_boundary_pixels": 18942,
+    "actual_new_mean_pigment_chroma": 0.5922093936933898,
+    "actual_old_ambiguous_boundary_pixels": 61849,
+    "actual_old_mean_pigment_chroma": 0.7045324116407258,
+    "actual_old_mid_age_mask_mean": 0.5063961793706767,
+    "actual_separate_local_tissue_mask_mean": 0.49957957574277717,
+    "actual_source_wrap_mixed_pixels": 8610,
+    "actual_wrap_mask_abs_difference_mean": 0.06817662105520618
+  },
+  "actual_v49_day_geometry_rows": [
+    {
+      "actual_changed_source_vertices": 528,
+      "actual_day_shape_sha256": "2e40c0a977d63e3bad0c8e29f9dd68a71fb27ebdec1416afca32582535d1b7b4",
+      "actual_max_radial_recession_m": 0.0037935039949283057,
+      "actual_max_radial_ridge_m": 0.0016647252425128893,
+      "actual_max_total_displacement_m": 0.003793520614483102,
+      "actual_min_unchanged_face_normal_dot": 0.9834639738074389,
+      "day": 0.0
+    },
+    {
+      "actual_changed_source_vertices": 528,
+      "actual_day_shape_sha256": "9b1a8d7e3131b60f6460d5bb0ad3f4477a97a6d1d80e247ec56be88e9e9c8f83",
+      "actual_max_radial_recession_m": 0.00373592741253364,
+      "actual_max_radial_ridge_m": 0.0016653333333333333,
+      "actual_max_total_displacement_m": 0.0037359201988797744,
+      "actual_min_unchanged_face_normal_dot": 0.9811228396898524,
+      "day": 45.0
+    },
+    {
+      "actual_changed_source_vertices": 554,
+      "actual_day_shape_sha256": "c0ce858fba581939d416ac010a42370e332420a710cd335b29534a2e15d36334",
+      "actual_max_radial_recession_m": 0.003990838620038209,
+      "actual_max_radial_ridge_m": 0.0016386666666666665,
+      "actual_max_total_displacement_m": 0.0039908626873814915,
+      "actual_min_unchanged_face_normal_dot": 0.9799711590914775,
+      "day": 90.0
+    },
+    {
+      "actual_changed_source_vertices": 534,
+      "actual_day_shape_sha256": "bd57153cde288dc04c22a7e8711c0ea3298041ff2163706dffa8a8889a79ccd6",
+      "actual_max_radial_recession_m": 0.0042820207242065785,
+      "actual_max_radial_ridge_m": 0.0016345539346405227,
+      "actual_max_total_displacement_m": 0.004282040021407324,
+      "actual_min_unchanged_face_normal_dot": 0.9823267988820693,
+      "day": 135.0
+    },
+    {
+      "actual_changed_source_vertices": 529,
+      "actual_day_shape_sha256": "13cb5d69ad914db07b25925b879b1936daf5fddbbb3d82cad45e1c3a5f54dc49",
+      "actual_max_radial_recession_m": 0.003927832939473319,
+      "actual_max_radial_ridge_m": 0.001601333333333333,
+      "actual_max_total_displacement_m": 0.003927819162417635,
+      "actual_min_unchanged_face_normal_dot": 0.987552444935792,
+      "day": 180.0
+    },
+    {
+      "actual_changed_source_vertices": 530,
+      "actual_day_shape_sha256": "b805737b78a476108f898d43b06891431284a49960e90f49d360b727a1ecd2e2",
+      "actual_max_radial_recession_m": 0.004516680400854456,
+      "actual_max_radial_ridge_m": 0.001601333333333333,
+      "actual_max_total_displacement_m": 0.004516677323762632,
+      "actual_min_unchanged_face_normal_dot": 0.9859908574705567,
+      "day": 225.0
+    },
+    {
+      "actual_changed_source_vertices": 493,
+      "actual_day_shape_sha256": "1e9a8ea0b947a7798a92f5c97275aaad012f581d8227655b92bea332f77eda53",
+      "actual_max_radial_recession_m": 0.004062366213314011,
+      "actual_max_radial_ridge_m": 0.001685608366013072,
+      "actual_max_total_displacement_m": 0.004062362191850538,
+      "actual_min_unchanged_face_normal_dot": 0.9858247085023705,
+      "day": 270.0
+    },
+    {
+      "actual_changed_source_vertices": 503,
+      "actual_day_shape_sha256": "a6a38324c9cf43d00e0e1e52146f3fc47214a62d3e7fb3317fed50c704332cc4",
+      "actual_max_radial_recession_m": 0.00415813080640901,
+      "actual_max_radial_ridge_m": 0.001685608366013072,
+      "actual_max_total_displacement_m": 0.004158136984798972,
+      "actual_min_unchanged_face_normal_dot": 0.9872252077932672,
+      "day": 315.0
+    },
+    {
+      "actual_changed_source_vertices": 528,
+      "actual_day_shape_sha256": "2e40c0a977d63e3bad0c8e29f9dd68a71fb27ebdec1416afca32582535d1b7b4",
+      "actual_max_radial_recession_m": 0.0037935039949283057,
+      "actual_max_radial_ridge_m": 0.0016647252425128893,
+      "actual_max_total_displacement_m": 0.003793520614483102,
+      "actual_min_unchanged_face_normal_dot": 0.9834639738074389,
+      "day": 365.0
+    }
+  ],
+  "actual_v49_source_geometry_raw_bytes": 2474604,
+  "actual_v49_source_geometry_raw_sha256": "3c3698277120ea2181ff2dcd128c0b8a68e468399da0df96915674805045ab45",
+  "ordinary_files": [
+    {
+      "bytes": 14257,
+      "path": "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v48.py",
+      "sha256": "d18f7c242ba5333f95b948a2b7b598e74a8d7b4cdcb6697fd55c1eaa69a0712b"
+    },
+    {
+      "bytes": 4167,
+      "path": "eucalyptus-github-reconstruction-r1/audit_v48_real_cohort_masks_and_pigment.py",
+      "sha256": "efc571d096e070118957d33b1e805a478dd5b2cbf89893cd6a7db4fc7c81e59a"
+    },
+    {
+      "bytes": 7545,
+      "path": "eucalyptus-github-reconstruction-r1/v48-real-cohort-pigment-source-proof.json",
+      "sha256": "72d3e5f7f921ed1e36c52be48c3e4231b2740660299f398398992f6d61dd2f60"
+    },
+    {
+      "bytes": 8105,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v49_real_age_local_cortex_fissure_relief.py",
+      "sha256": "11fd1923cca435ca2b87d50cf01f9120e86075ad3a158ba206df841ce00f5d18"
+    },
+    {
+      "bytes": 4483,
+      "path": "eucalyptus-github-reconstruction-r1/v49-initial-fissure-source-proof.json",
+      "sha256": "645dd8ae0d8328bd8a89c9c463da67d2a5707d24f36a45a7f0df23e9791074f4"
+    },
+    {
+      "bytes": 8609,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v49_real_age_local_cortex_fissure_relief_v2.py",
+      "sha256": "bc66cd7523b2a5f7592827baaa4ec70a671819888a6e4fef92bf142a77c0ba7e"
+    },
+    {
+      "bytes": 4422,
+      "path": "eucalyptus-github-reconstruction-r1/verify_v49_actual_cortex_relief_paper_host_separation.py",
+      "sha256": "7716eafa59dd1ffef2f463e8ff35b9bb097ce8abbd268b864760b24d6ef7f529"
+    },
+    {
+      "bytes": 4698,
+      "path": "eucalyptus-github-reconstruction-r1/v49-real-cortex-relief-v2-source-proof.json",
+      "sha256": "cb8d73348fa7f7e8c91023573e264b5ac8554282761fe6106f31aba526ecb533"
+    },
+    {
+      "bytes": 3192,
+      "path": "eucalyptus-github-reconstruction-r1/v49-relief-paper-separation-source-proof.json",
+      "sha256": "6704c5611d7886a16c4273519c84af2fe919b212d72b72edcbdf5ea1cf8f4e36"
+    },
+    {
+      "bytes": 2997,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v49_actual_day_cortex_relief.py",
+      "sha256": "fcb5083ecd0ba7b108960d674c4f485909319558685946f52bac2eb90b8b6500"
+    },
+    {
+      "bytes": 12221,
+      "path": "eucalyptus-github-reconstruction-r1/native_rebuild_from_exact_replay_source_v49.py",
+      "sha256": "5294d8c619fea775cdb7ad1e406d13505261806f8bd66594346c68e1b223b8ef"
+    },
+    {
+      "bytes": 9295,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v49_core.py",
+      "sha256": "bbb14836fb3e495c3d8736b33d64c4fd727eeb15d5e131f9b3e287cbbe25d37f"
+    },
+    {
+      "bytes": 13676,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v49.py",
+      "sha256": "a2e8e15a206fabfa970edae922a4e6c8a70ae57c81390350c3990c2ccbdf2565"
+    },
+    {
+      "bytes": 6821,
+      "path": "eucalyptus-github-reconstruction-r1/v45-v46-bark-root-source-checkpoint-manifest.json",
+      "sha256": "6f65fd0cab793fa380ea399fbf75c5b8f02aecbe887f175bb2abd218e4313ae6"
+    },
+    {
+      "bytes": 7741,
+      "path": "fresh-replay-native-root-lane-v1/run_fresh_replay_v49_guarded.sh",
+      "sha256": "d719852b8f6c6ce66d6880f691e0a3db95b9922b926dc860021f282031372fad"
+    }
+  ],
+  "scope": "Integrated V49 Eucalyptus source checkpoint: V45 12 actual broad plate cohorts and V46 mature root crest; V48 independently evaluated real tissue masks; V49 actual cyclic 3D living cortex fissures and raised adjacent shoulders. Actual source only, not native or art accepted. V44 neutral raking stopped without output at prior wall cap, no retry."
+}

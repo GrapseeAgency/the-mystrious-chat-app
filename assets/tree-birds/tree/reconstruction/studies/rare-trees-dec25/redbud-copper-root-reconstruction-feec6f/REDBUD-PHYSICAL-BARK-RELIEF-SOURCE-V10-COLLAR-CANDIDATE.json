@@ -1,0 +1,530 @@
+{
+  "actualAllOriginalActorSeatCheckClear": true,
+  "actualChangedAerialCollarTransitionPointCounts": {
+    "('arm/00', 0)": 21,
+    "('arm/00', 1)": 21,
+    "('arm/01', 0)": 22,
+    "('arm/01', 1)": 22,
+    "('arm/02', 0)": 22,
+    "('arm/02', 1)": 22,
+    "('arm/03', 0)": 22,
+    "('arm/03', 1)": 22
+  },
+  "actualChangedStemAndPrimaryAxisPointCounts": {
+    "arm/00": 0,
+    "arm/01": 0,
+    "arm/02": 0,
+    "arm/03": 0,
+    "stem": 68
+  },
+  "actualCollarFairnessStartsAtSourceFrame": 210,
+  "actualEarlierContactProtectedTransitionVertices": 85,
+  "actualGeometryAllAffectedRestWindAndGradeClear": true,
+  "actualHalfFrameSamples": 946,
+  "actualLockedActorAndHostVertices": 5021,
+  "actualMatureDisplacementMm": [
+    0.0,
+    0.28336895053985445,
+    4.182274315028512
+  ],
+  "actualMaximumOriginalMaterialRotationComponentError": 6.4904403240806374e-09,
+  "actualMaximumOriginalMaterialSeatErrorM": 2.5562107985876992e-11,
+  "actualMeasuredOriginalCollarResiduals": {
+    "('arm/00', 0)": {
+      "actualEligibleTransitionPoints": 22,
+      "childRadiusM": 0.0931859472839362,
+      "outwardResidualMaxM": -0.01883150080074371,
+      "outwardResidualMeanM": 0.0,
+      "predictedCorrectionMinM": -0.0
+    },
+    "('arm/00', 1)": {
+      "actualEligibleTransitionPoints": 22,
+      "childRadiusM": 0.0931859472839362,
+      "outwardResidualMaxM": -0.019304033557813523,
+      "outwardResidualMeanM": 0.0,
+      "predictedCorrectionMinM": -0.0
+    },
+    "('arm/01', 0)": {
+      "actualEligibleTransitionPoints": 22,
+      "childRadiusM": 0.08612646849736294,
+      "outwardResidualMaxM": -0.014597351044140061,
+      "outwardResidualMeanM": 0.0,
+      "predictedCorrectionMinM": -0.0
+    },
+    "('arm/01', 1)": {
+      "actualEligibleTransitionPoints": 22,
+      "childRadiusM": 0.08612646849736294,
+      "outwardResidualMaxM": -0.013554376078571987,
+      "outwardResidualMeanM": 0.0,
+      "predictedCorrectionMinM": -0.0
+    },
+    "('arm/02', 0)": {
+      "actualEligibleTransitionPoints": 22,
+      "childRadiusM": 0.07541800909175705,
+      "outwardResidualMaxM": 0.004093623295870339,
+      "outwardResidualMeanM": 0.0011511507911786158,
+      "predictedCorrectionMinM": -0.0
+    },
+    "('arm/02', 1)": {
+      "actualEligibleTransitionPoints": 22,
+      "childRadiusM": 0.07541800909175705,
+      "outwardResidualMaxM": 0.015545662258857368,
+      "outwardResidualMeanM": 0.0052372525425656785,
+      "predictedCorrectionMinM": -0.003934370572124601
+    },
+    "('arm/03', 0)": {
+      "actualEligibleTransitionPoints": 22,
+      "childRadiusM": 0.08617771062108498,
+      "outwardResidualMaxM": -0.006434047154966921,
+      "outwardResidualMeanM": 0.0,
+      "predictedCorrectionMinM": -0.0
+    },
+    "('arm/03', 1)": {
+      "actualEligibleTransitionPoints": 22,
+      "childRadiusM": 0.08617771062108498,
+      "outwardResidualMaxM": -0.0013582230206545594,
+      "outwardResidualMeanM": 0.0,
+      "predictedCorrectionMinM": -0.0
+    }
+  },
+  "actualMinimumPositiveMaterialRingMarginM": 0.0001320280511824673,
+  "actualOriginalMaterialActorSeatWitnessCount": 8724,
+  "actualOutsideGeometryExact": 99264,
+  "actualSourceParentProofSHA256": "f953fe352be45be531d6922503fd6ab644c90cd5be8ad106c91168482aaad449",
+  "actualUniqueChangedVertices": 240,
+  "earlyJuvenileSkinPreserved": true,
+  "held": false,
+  "kind": "Actual V3 source-derived V10 candidate actual excessive Redbud branch collar swelling correction, retained mature lower-bole relief, not native/optical acceptance",
+  "maturePhysicalReliefStartsAtSourceFrame": 250,
+  "nativeStarted": false,
+  "newShapeKeyHashes": [
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 1,
+      "new": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16",
+      "old": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 9,
+      "new": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488",
+      "old": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 18,
+      "new": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610",
+      "old": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 28,
+      "new": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4",
+      "old": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 37,
+      "new": "147214c93a526500f1ea0333adecc61e1fddb5e87e1cf1a0a47f1eedd31bb846",
+      "old": "147214c93a526500f1ea0333adecc61e1fddb5e87e1cf1a0a47f1eedd31bb846"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 38,
+      "new": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa",
+      "old": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 48,
+      "new": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd",
+      "old": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 58,
+      "new": "66b4a0082331b559d639cb9ef714d6aa3ac993d32198994435a3de98aee88f22",
+      "old": "66b4a0082331b559d639cb9ef714d6aa3ac993d32198994435a3de98aee88f22"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 70,
+      "new": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568",
+      "old": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 82,
+      "new": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e",
+      "old": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 90,
+      "new": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7",
+      "old": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 106,
+      "new": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6",
+      "old": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 119,
+      "new": "baea07823c60e7897b8348e2dfa6b15c0814560332063c81572176e538c918f3",
+      "old": "baea07823c60e7897b8348e2dfa6b15c0814560332063c81572176e538c918f3"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 125,
+      "new": "44517f3d9acd63ee045b42e900514f02abd8359281677bd29080ddc642a2e741",
+      "old": "44517f3d9acd63ee045b42e900514f02abd8359281677bd29080ddc642a2e741"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 132,
+      "new": "88f64bef23e353297247b2e629f89e165e5ec3886df8e8c872b1beff7a97fff3",
+      "old": "88f64bef23e353297247b2e629f89e165e5ec3886df8e8c872b1beff7a97fff3"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 135,
+      "new": "da88b8ac422cbcfc70b7518fe435f46b285e51eb86a47fbcbc7df756e5dedffc",
+      "old": "da88b8ac422cbcfc70b7518fe435f46b285e51eb86a47fbcbc7df756e5dedffc"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 143,
+      "new": "7ed571bb0840d1e6071ecd688173799218c2b6aee252a71bea516d6fb3c97538",
+      "old": "7ed571bb0840d1e6071ecd688173799218c2b6aee252a71bea516d6fb3c97538"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 152,
+      "new": "fdd68a2eb491734db8922093fc573e699ea6ffbc9e074f7ff36bb9074130441b",
+      "old": "fdd68a2eb491734db8922093fc573e699ea6ffbc9e074f7ff36bb9074130441b"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 161,
+      "new": "d55bd130ec9ecabcd3c5a74f6c95abcb3e4182ae8b39905b0668d02d6476272a",
+      "old": "d55bd130ec9ecabcd3c5a74f6c95abcb3e4182ae8b39905b0668d02d6476272a"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 173,
+      "new": "f23168e2a3285ae235f288881d8eba7790ddf3e927394b813268f90decdfc062",
+      "old": "f23168e2a3285ae235f288881d8eba7790ddf3e927394b813268f90decdfc062"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 183,
+      "new": "c74c11318bffe3d0c7690d3a3858884e117928e093c81d4874a7c538ffce7182",
+      "old": "c74c11318bffe3d0c7690d3a3858884e117928e093c81d4874a7c538ffce7182"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 192,
+      "new": "577a2e2c1ee8c680dca52272861743c7269abd0b7e86d7fdd4ccd01292ee6eb3",
+      "old": "577a2e2c1ee8c680dca52272861743c7269abd0b7e86d7fdd4ccd01292ee6eb3"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 193,
+      "new": "ff32fe56afee2c6eaeee79c6e4f19246454d5844df53bafe38ec9ffdac266bf1",
+      "old": "ff32fe56afee2c6eaeee79c6e4f19246454d5844df53bafe38ec9ffdac266bf1"
+    },
+    {
+      "actualChangedRows": 0,
+      "ageWeight": 0.0,
+      "frame": 205,
+      "new": "219a58615f68662e3110ee6fd50bbd515b988c4b0f75680ddd7c60a49f3fbc9b",
+      "old": "219a58615f68662e3110ee6fd50bbd515b988c4b0f75680ddd7c60a49f3fbc9b"
+    },
+    {
+      "actualChangedRows": 172,
+      "ageWeight": 0.0,
+      "frame": 216,
+      "new": "f7672e8ca9ae574b4446c3a6233090e6a340eb1b6869e74540fbaa3e2de781f4",
+      "old": "e93f00c6adf366e8062ca26fc7efcdc6bd57337a41f1e04668d3bef8631675de"
+    },
+    {
+      "actualChangedRows": 172,
+      "ageWeight": 0.0,
+      "frame": 225,
+      "new": "91a9a93aa09a9b09c4140826015d5c9743a6a4f70f2d16021ceac2f95681d870",
+      "old": "e285c9ed01b122ab78c6bdbeeb6f80b934338904d8060730de54768155b1bd73"
+    },
+    {
+      "actualChangedRows": 172,
+      "ageWeight": 0.0,
+      "frame": 226,
+      "new": "1672ca18d7c9313de4a3b1b4104c8594847df87efc50e8ffbe754248515819b8",
+      "old": "99250e5ff6e5cf092d8fd7bd0218cacd7c0d912c40c8d4c3e8ae009b54f46815"
+    },
+    {
+      "actualChangedRows": 172,
+      "ageWeight": 0.0,
+      "frame": 233,
+      "new": "3b70ac750709fbcb9b25f3a4077097c1f2d3061a2b6e7fce75e404f579e52edd",
+      "old": "6f721eaf1223cb0130a4ce9c9749688c346d554177b428e4cb1b9318eef18592"
+    },
+    {
+      "actualChangedRows": 172,
+      "ageWeight": 0.0,
+      "frame": 240,
+      "new": "77a943ada2c9b44cfbb551e288840e86c21d2381150a71a60097949255e13bed",
+      "old": "97ef79424dda7e938704eb311ab3c6c86f9e65138b40559f62dae50fb4b6f092"
+    },
+    {
+      "actualChangedRows": 172,
+      "ageWeight": 0.0,
+      "frame": 248,
+      "new": "8c7fa760fc822edf407d75c6005f08433b66b53b933c488dcddb458d28ee75a5",
+      "old": "295847432e2b3df2654debaf6db37f3e84b425983cb772cfe22bbdf5db6998f7"
+    },
+    {
+      "actualChangedRows": 240,
+      "ageWeight": 0.04296875,
+      "frame": 254,
+      "new": "a03ec876917ab1a914011aeddd98495104a1e81fa7497213130035b7edea4262",
+      "old": "8cd45de5c0cf72c3fd9366ccf8b3a930b6ce5e9be4e870fce0de95a6ce768631"
+    },
+    {
+      "actualChangedRows": 238,
+      "ageWeight": 0.36102294921875,
+      "frame": 263,
+      "new": "35a908a66b94b6713d2bd59ae422a5093c1e7a52b0f4ca4ff5cca62283df821e",
+      "old": "a0d25cc8c25c9ead8017cdc701855e647b9408048e8fb8a4243fd55d09ec5a68"
+    },
+    {
+      "actualChangedRows": 240,
+      "ageWeight": 0.68359375,
+      "frame": 270,
+      "new": "1d4fa3e7acc58bfced85a7e2d28aec1448767f1c9678f07e65f56a0bf6e3dab1",
+      "old": "bd053fecbf959196dfea68895b6464a3738131287af1f94a62a514e79633dfdc"
+    },
+    {
+      "actualChangedRows": 240,
+      "ageWeight": 0.87738037109375,
+      "frame": 275,
+      "new": "94aec1f9a333a3166140f7c5fe58468eeff56969066f2957cf5311bb4ccad552",
+      "old": "759a8e92d63f0e3c705468fb3a32ad31cc4086d4f3dbabaaaf838c2060743543"
+    },
+    {
+      "actualChangedRows": 238,
+      "ageWeight": 1.0,
+      "frame": 282,
+      "new": "24ec90f3d446f268a0adec82d8b9bf95ea98931c486eabd8d6c4506287b1cb64",
+      "old": "23a3149215608ac73d3420b5a66d5656f625b513f8cdf40edbdc73ee531c7835"
+    }
+  ],
+  "sourceContactWitnesses": [
+    {
+      "half_frames": 23,
+      "interval": [
+        205,
+        216
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 6365
+    },
+    {
+      "half_frames": 19,
+      "interval": [
+        216,
+        225
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 5232
+    },
+    {
+      "half_frames": 3,
+      "interval": [
+        225,
+        226
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 3407
+    },
+    {
+      "half_frames": 15,
+      "interval": [
+        226,
+        233
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 4533
+    },
+    {
+      "half_frames": 15,
+      "interval": [
+        233,
+        240
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 4241
+    },
+    {
+      "half_frames": 17,
+      "interval": [
+        240,
+        248
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 4101
+    },
+    {
+      "half_frames": 13,
+      "interval": [
+        248,
+        254
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 3549
+    },
+    {
+      "half_frames": 19,
+      "interval": [
+        254,
+        263
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 3696
+    },
+    {
+      "half_frames": 15,
+      "interval": [
+        263,
+        270
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 3386
+    },
+    {
+      "half_frames": 11,
+      "interval": [
+        270,
+        275
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 3135
+    },
+    {
+      "half_frames": 15,
+      "interval": [
+        275,
+        282
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 3010
+    },
+    {
+      "half_frames": 781,
+      "interval": [
+        282,
+        672
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 2816
+    }
+  ],
+  "wallSeconds": 194.49
+}

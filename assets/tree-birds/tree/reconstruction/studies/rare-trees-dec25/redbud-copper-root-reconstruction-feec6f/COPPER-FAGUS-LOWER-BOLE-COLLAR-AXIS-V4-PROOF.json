@@ -1,0 +1,621 @@
+{
+  "actualActorMaterialSeatWitnessCount": 718,
+  "actualAll23OriginalSourceKeyHashesExact": true,
+  "actualBarkMaterialPointCount": 221272,
+  "actualFourSectorParentSourceProofSHA256": "60f7e62372408daf3de1ebce1cdebecf4c9ce4df60ad5b54aa5041388c1736c2",
+  "actualMaximumMaterialSeatErrorM": 0.0,
+  "actualMaximumOrientationComponentError": 4.440892098500626e-16,
+  "actualMeasuredBoleSilhouetteRingWidths": [
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.004468956788155509,
+      "newRadialWidthRangeM": [
+        1.0417997166729311,
+        1.0734655293878497
+      ],
+      "originalRadialWidthRangeM": [
+        1.0447338911872577,
+        1.0726912126209256
+      ],
+      "sourceRing": 18,
+      "worldCenterM": [
+        0.03696450292773079,
+        -0.0026813264030352,
+        0.6442845240235329
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.013125708738050523,
+      "newRadialWidthRangeM": [
+        1.0146621656090642,
+        1.056251282819851
+      ],
+      "originalRadialWidthRangeM": [
+        1.0214485879626416,
+        1.0518488881142165
+      ],
+      "sourceRing": 19,
+      "worldCenterM": [
+        0.043421939641120844,
+        -0.0030484905910270754,
+        0.7522261692211032
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.01724528887799126,
+      "newRadialWidthRangeM": [
+        1.0024124917045292,
+        1.0506010406660864
+      ],
+      "originalRadialWidthRangeM": [
+        1.0133692258721274,
+        1.0337194800376892
+      ],
+      "sourceRing": 20,
+      "worldCenterM": [
+        0.04801581533320132,
+        -0.0032925632476690225,
+        0.8297588089480996
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.017547044156458025,
+      "newRadialWidthRangeM": [
+        0.9945747004184782,
+        1.0446559775217326
+      ],
+      "originalRadialWidthRangeM": [
+        1.0053846221208405,
+        1.028860867023468
+      ],
+      "sourceRing": 21,
+      "worldCenterM": [
+        0.05006067438807804,
+        -0.003393788883840898,
+        0.8645462701097131
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.017365517842924838,
+      "newRadialWidthRangeM": [
+        0.9810663236003534,
+        1.021283633150082
+      ],
+      "originalRadialWidthRangeM": [
+        0.9903689106584792,
+        1.0105522045627127
+      ],
+      "sourceRing": 22,
+      "worldCenterM": [
+        0.05680708221916575,
+        -0.003682978142023785,
+        0.9808597257360816
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.01682785437126566,
+      "newRadialWidthRangeM": [
+        0.9630653584533639,
+        1.0051619538777334
+      ],
+      "originalRadialWidthRangeM": [
+        0.9713652261269682,
+        0.993192851348083
+      ],
+      "sourceRing": 23,
+      "worldCenterM": [
+        0.06358736142283306,
+        -0.003881363714754116,
+        1.1007815152406693
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.016156197198322064,
+      "newRadialWidthRangeM": [
+        0.9536049771884699,
+        0.9988704430145439
+      ],
+      "originalRadialWidthRangeM": [
+        0.962483240120533,
+        0.985922538085899
+      ],
+      "sourceRing": 24,
+      "worldCenterM": [
+        0.06710640148958191,
+        -0.003937066245271126,
+        1.1645205225795507
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.015235251234686054,
+      "newRadialWidthRangeM": [
+        0.9468871679018633,
+        0.9920221095763446
+      ],
+      "originalRadialWidthRangeM": [
+        0.9561969527753297,
+        0.9777867181340797
+      ],
+      "sourceRing": 25,
+      "worldCenterM": [
+        0.0703275550622493,
+        -0.003953916071623098,
+        1.223926642909646
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.014703650424288006,
+      "newRadialWidthRangeM": [
+        0.9320611041265743,
+        0.9710859806571356
+      ],
+      "originalRadialWidthRangeM": [
+        0.9417092294603409,
+        0.9658158719539642
+      ],
+      "sourceRing": 26,
+      "worldCenterM": [
+        0.07695361506193876,
+        -0.003865372738800943,
+        1.3499101847410202
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.012402612421453463,
+      "newRadialWidthRangeM": [
+        0.922000064196232,
+        0.9586249887943268
+      ],
+      "originalRadialWidthRangeM": [
+        0.9287947118282318,
+        0.9512378418185834
+      ],
+      "sourceRing": 27,
+      "worldCenterM": [
+        0.08339142924523912,
+        -0.003580327218514867,
+        1.4783472064882517
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.009689387036407648,
+      "newRadialWidthRangeM": [
+        0.9084873234007553,
+        0.9461821050457134
+      ],
+      "originalRadialWidthRangeM": [
+        0.9161665867036284,
+        0.9388202421300931
+      ],
+      "sourceRing": 28,
+      "worldCenterM": [
+        0.08941750233861967,
+        -0.0030792154393566307,
+        1.6055951919406652
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.011520344684718964,
+      "newRadialWidthRangeM": [
+        0.9085137072277785,
+        0.9467112691414666
+      ],
+      "originalRadialWidthRangeM": [
+        0.9158708785468609,
+        0.938505708920387
+      ],
+      "sourceRing": 29,
+      "worldCenterM": [
+        0.08956685216980986,
+        -0.00306330942112254,
+        1.6088528111577034
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.011238777807906053,
+      "newRadialWidthRangeM": [
+        0.8981672290604952,
+        0.9391069412231445
+      ],
+      "originalRadialWidthRangeM": [
+        0.9053320003667628,
+        0.9350390732288361
+      ],
+      "sourceRing": 30,
+      "worldCenterM": [
+        0.0954057397430006,
+        -0.0022788353126088623,
+        1.7410421185195446
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.011921103644513154,
+      "newRadialWidthRangeM": [
+        0.8862910838288935,
+        0.9257678389549255
+      ],
+      "originalRadialWidthRangeM": [
+        0.8951618349537226,
+        0.9197304248809814
+      ],
+      "sourceRing": 31,
+      "worldCenterM": [
+        0.10083395407127682,
+        -0.0011914477126993006,
+        1.874530229717493
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.011182042348716448,
+      "newRadialWidthRangeM": [
+        0.8801888916503171,
+        0.9182898104190826
+      ],
+      "originalRadialWidthRangeM": [
+        0.8861810863018036,
+        0.9126907124771173
+      ],
+      "sourceRing": 32,
+      "worldCenterM": [
+        0.10577739647123963,
+        0.0002342402574413427,
+        2.0089322552084923
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.01168098015081076,
+      "newRadialWidthRangeM": [
+        0.8699729927375615,
+        0.9105727178210071
+      ],
+      "originalRadialWidthRangeM": [
+        0.8764240196167847,
+        0.9019909203052521
+      ],
+      "sourceRing": 33,
+      "worldCenterM": [
+        0.11016199219739065,
+        0.0020335269000497647,
+        2.143863305449486
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.011579610698893572,
+      "newRadialWidthRangeM": [
+        0.8699303515875935,
+        0.9095690348178027
+      ],
+      "originalRadialWidthRangeM": [
+        0.8759528430106106,
+        0.9018625319004059
+      ],
+      "sourceRing": 34,
+      "worldCenterM": [
+        0.11039699200773612,
+        0.0021497895650099963,
+        2.151677329093218
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.009530594703171302,
+      "newRadialWidthRangeM": [
+        0.8656039492591302,
+        0.9019160270690918
+      ],
+      "originalRadialWidthRangeM": [
+        0.8713099718902111,
+        0.8991715013980865
+      ],
+      "sourceRing": 35,
+      "worldCenterM": [
+        0.1139137169229798,
+        0.004241625916620251,
+        2.2789384722709656
+      ]
+    },
+    {
+      "actualMaximumProjectedWidthDeltaM": 0.0030868973449682535,
+      "newRadialWidthRangeM": [
+        0.8642124963106412,
+        0.8915996908606852
+      ],
+      "originalRadialWidthRangeM": [
+        0.8662901071268796,
+        0.8897380530834198
+      ],
+      "sourceRing": 36,
+      "worldCenterM": [
+        0.11544065739144571,
+        0.005433479767816607,
+        2.3425090052187443
+      ]
+    }
+  ],
+  "actualMeasuredCollarAngularShoulderFairness": {
+    "arm/00": {
+      "new": [
+        {
+          "meanPhysicalRingRadiusM": 0.30700889026458933,
+          "originalBoundaryHeightM": 0.9271917343139648,
+          "physicalAngularShoulderResidualMaxAbsM": 0.021597202771412454,
+          "physicalAngularShoulderResidualRmsM": 0.008053685527971357,
+          "transition": 1
+        },
+        {
+          "meanPhysicalRingRadiusM": 0.24223011079132406,
+          "originalBoundaryHeightM": 0.9271917343139648,
+          "physicalAngularShoulderResidualMaxAbsM": 0.022188375527513324,
+          "physicalAngularShoulderResidualRmsM": 0.00858203925806885,
+          "transition": 2
+        }
+      ],
+      "old": [
+        {
+          "meanPhysicalRingRadiusM": 0.30698724477081785,
+          "originalBoundaryHeightM": 0.9271917343139648,
+          "physicalAngularShoulderResidualMaxAbsM": 0.021598503782186144,
+          "physicalAngularShoulderResidualRmsM": 0.00871907168644508,
+          "transition": 1
+        },
+        {
+          "meanPhysicalRingRadiusM": 0.24223237795965352,
+          "originalBoundaryHeightM": 0.9271917343139648,
+          "physicalAngularShoulderResidualMaxAbsM": 0.024800212851476367,
+          "physicalAngularShoulderResidualRmsM": 0.009275536408924794,
+          "transition": 2
+        }
+      ]
+    },
+    "arm/01": {
+      "new": [
+        {
+          "meanPhysicalRingRadiusM": 0.34031693238065264,
+          "originalBoundaryHeightM": 1.0002024173736572,
+          "physicalAngularShoulderResidualMaxAbsM": 0.022947205381351525,
+          "physicalAngularShoulderResidualRmsM": 0.008683595294449691,
+          "transition": 1
+        },
+        {
+          "meanPhysicalRingRadiusM": 0.2891809665148365,
+          "originalBoundaryHeightM": 1.0002024173736572,
+          "physicalAngularShoulderResidualMaxAbsM": 0.023228733202949672,
+          "physicalAngularShoulderResidualRmsM": 0.008983873563829011,
+          "transition": 2
+        }
+      ],
+      "old": [
+        {
+          "meanPhysicalRingRadiusM": 0.3402744628626514,
+          "originalBoundaryHeightM": 1.0002024173736572,
+          "physicalAngularShoulderResidualMaxAbsM": 0.0229492753503773,
+          "physicalAngularShoulderResidualRmsM": 0.009475544046661849,
+          "transition": 1
+        },
+        {
+          "meanPhysicalRingRadiusM": 0.289171256744865,
+          "originalBoundaryHeightM": 1.0002024173736572,
+          "physicalAngularShoulderResidualMaxAbsM": 0.02625247773692443,
+          "physicalAngularShoulderResidualRmsM": 0.00981434994915327,
+          "transition": 2
+        }
+      ]
+    },
+    "arm/02": {
+      "new": [
+        {
+          "meanPhysicalRingRadiusM": 0.24955698878652427,
+          "originalBoundaryHeightM": 0.701411247253418,
+          "physicalAngularShoulderResidualMaxAbsM": 0.02254154065047396,
+          "physicalAngularShoulderResidualRmsM": 0.00939319195676293,
+          "transition": 1
+        },
+        {
+          "meanPhysicalRingRadiusM": 0.2122674203218696,
+          "originalBoundaryHeightM": 0.701411247253418,
+          "physicalAngularShoulderResidualMaxAbsM": 0.021779121213163406,
+          "physicalAngularShoulderResidualRmsM": 0.008816742894902987,
+          "transition": 2
+        }
+      ],
+      "old": [
+        {
+          "meanPhysicalRingRadiusM": 0.24955977796181955,
+          "originalBoundaryHeightM": 0.701411247253418,
+          "physicalAngularShoulderResidualMaxAbsM": 0.022541018418130554,
+          "physicalAngularShoulderResidualRmsM": 0.009395599157732429,
+          "transition": 1
+        },
+        {
+          "meanPhysicalRingRadiusM": 0.21223981478773432,
+          "originalBoundaryHeightM": 0.701411247253418,
+          "physicalAngularShoulderResidualMaxAbsM": 0.021777764794114716,
+          "physicalAngularShoulderResidualRmsM": 0.008809559401107414,
+          "transition": 2
+        }
+      ]
+    },
+    "arm/03": {
+      "new": [
+        {
+          "meanPhysicalRingRadiusM": 0.3496811048202686,
+          "originalBoundaryHeightM": 1.1064553260803223,
+          "physicalAngularShoulderResidualMaxAbsM": 0.026778428648755022,
+          "physicalAngularShoulderResidualRmsM": 0.010600497345400951,
+          "transition": 1
+        },
+        {
+          "meanPhysicalRingRadiusM": 0.275765845179063,
+          "originalBoundaryHeightM": 1.1064553260803223,
+          "physicalAngularShoulderResidualMaxAbsM": 0.02939409823290465,
+          "physicalAngularShoulderResidualRmsM": 0.010738098101819814,
+          "transition": 2
+        }
+      ],
+      "old": [
+        {
+          "meanPhysicalRingRadiusM": 0.3495567945022625,
+          "originalBoundaryHeightM": 1.1064553260803223,
+          "physicalAngularShoulderResidualMaxAbsM": 0.026777283228131804,
+          "physicalAngularShoulderResidualRmsM": 0.01093406991381604,
+          "transition": 1
+        },
+        {
+          "meanPhysicalRingRadiusM": 0.27565382246268416,
+          "originalBoundaryHeightM": 1.1064553260803223,
+          "physicalAngularShoulderResidualMaxAbsM": 0.029391752418423497,
+          "physicalAngularShoulderResidualRmsM": 0.010907146666530984,
+          "transition": 2
+        }
+      ]
+    }
+  },
+  "actualMinimumInsideRingMarginM": 0.000318637636336324,
+  "actualNewMatureGeometrySHA256": "6f829fc33fe6d8e6ce78d7d1967e5161ba85f87a5612be20269a2eb1f831694a",
+  "actualNewMatureLocalBarkFieldSHA256": "18b4607ee5e13dfd259ecddcee6df880e49ab6a1ce855670b2f9d2900770790d",
+  "actualPhysicalSourceProofSHA256": "45136eb5b9eaf26983469c263163035e3ff96ee04fa3ace59f923f7195726b56",
+  "actualSharedSocketCoordinateWitnessCount": 323,
+  "actualSourceKeyRecords": [
+    {
+      "actualChangedRows": 0,
+      "frame": 1,
+      "new": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+      "old": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 9,
+      "new": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+      "old": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 18,
+      "new": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+      "old": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 28,
+      "new": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+      "old": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 38,
+      "new": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+      "old": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 48,
+      "new": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+      "old": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 58,
+      "new": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+      "old": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 70,
+      "new": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+      "old": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 82,
+      "new": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+      "old": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 96,
+      "new": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+      "old": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 106,
+      "new": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c",
+      "old": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 111,
+      "new": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+      "old": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 117,
+      "new": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+      "old": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 129,
+      "new": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c",
+      "old": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 132,
+      "new": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325",
+      "old": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 138,
+      "new": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d",
+      "old": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 148,
+      "new": "83b4273a0de495f1f0368fdca6b1ab1888553562d27b2c6c906f18093018d350",
+      "old": "83b4273a0de495f1f0368fdca6b1ab1888553562d27b2c6c906f18093018d350"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 161,
+      "new": "190bf4f2b73d098767dd353920655a8c062a1bf732ddc8df3494f4563f3ae8b6",
+      "old": "190bf4f2b73d098767dd353920655a8c062a1bf732ddc8df3494f4563f3ae8b6"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 169,
+      "new": "d9a6d93181000abb2aee9e78991ea56aea3b4c9a11f277bc9ae2433a0b7e3c94",
+      "old": "d9a6d93181000abb2aee9e78991ea56aea3b4c9a11f277bc9ae2433a0b7e3c94"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 193,
+      "new": "c51ae8655c366364168c5dc0beb56d08e0bd7fb8723754c3b597d9f0ecc55c05",
+      "old": "c51ae8655c366364168c5dc0beb56d08e0bd7fb8723754c3b597d9f0ecc55c05"
+    },
+    {
+      "actualChangedRows": 0,
+      "frame": 226,
+      "new": "1ce2973b22cd6f3a66c536a4cb3f02a4d1b1df019c2e286f81751ae632c7007e",
+      "old": "1ce2973b22cd6f3a66c536a4cb3f02a4d1b1df019c2e286f81751ae632c7007e"
+    },
+    {
+      "actualChangedRows": 985,
+      "frame": 254,
+      "new": "8be24296f0e28edfe89fb1f676e01bf573de6a4ccffafc19e913416df939cab7",
+      "old": "71d383f082890c13bbb4f2fde049d50ab6cbac70bc093aab13ba5311faa1080b"
+    },
+    {
+      "actualChangedRows": 975,
+      "frame": 282,
+      "new": "6f829fc33fe6d8e6ce78d7d1967e5161ba85f87a5612be20269a2eb1f831694a",
+      "old": "8ec0011a57d88964bf9f7a3f79a49116f8c07749cdf4d30c3eb5cccb525e481e"
+    }
+  ],
+  "actualUniqueChangedVertices": 989,
+  "kind": "Independent official Blender bundled NumPy Fagus physical bole/collar source parity and actual local mature bark coordinate field; no native Blender execution",
+  "nativeStarted": false,
+  "numpy": "1.24.3",
+  "wallSeconds": 105.678
+}

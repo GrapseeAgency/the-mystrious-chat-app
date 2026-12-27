@@ -1,0 +1,238 @@
+{
+  "actualConstructionMethod": "sorted explicit point co and LINEAR, no FCurve.update() or deduplicating insert",
+  "actualDirectExactKeyPointMismatches": [],
+  "actualDirectFCurveEvaluationSamplesPerCurve": 563,
+  "actualDirectFCurveEvaluationViolations": [],
+  "actualDirectFCurveMaximumEvaluationError": 4.301852607468959e-08,
+  "actualDirectPointAndEvaluationPass": true,
+  "actualNearKeyClusterSceneValueWitnesses": [
+    {
+      "actual_max_error": 0.0,
+      "actual_nonzero_keys": [
+        [
+          176,
+          1.0
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          176,
+          1.0
+        ]
+      ],
+      "frame": 109.15625
+    },
+    {
+      "actual_max_error": 0.0,
+      "actual_nonzero_keys": [
+        [
+          176,
+          0.5
+        ],
+        [
+          177,
+          0.5
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          176,
+          0.5
+        ],
+        [
+          177,
+          0.5
+        ]
+      ],
+      "frame": 109.16015625
+    },
+    {
+      "actual_max_error": 0.0,
+      "actual_nonzero_keys": [
+        [
+          177,
+          1.0
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          177,
+          1.0
+        ]
+      ],
+      "frame": 109.1640625
+    },
+    {
+      "actual_max_error": 0.0,
+      "actual_nonzero_keys": [
+        [
+          177,
+          0.5
+        ],
+        [
+          178,
+          0.5
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          177,
+          0.5
+        ],
+        [
+          178,
+          0.5
+        ]
+      ],
+      "frame": 109.16796875
+    },
+    {
+      "actual_max_error": 0.0,
+      "actual_nonzero_keys": [
+        [
+          178,
+          1.0
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          178,
+          1.0
+        ]
+      ],
+      "frame": 109.171875
+    },
+    {
+      "actual_max_error": 0.0,
+      "actual_nonzero_keys": [
+        [
+          178,
+          0.5
+        ],
+        [
+          179,
+          0.5
+        ]
+      ],
+      "expected_nonzero_keys": [
+        [
+          178,
+          0.5
+        ],
+        [
+          179,
+          0.5
+        ]
+      ],
+      "frame": 109.1796875
+    }
+  ],
+  "actualOriginalCurveInventoryExact": true,
+  "actualOriginalInsertionCurveCount": 282,
+  "actualOriginalInsertionMismatches": [
+    {
+      "actual": [
+        [
+          109.125,
+          0.0
+        ],
+        [
+          109.15625,
+          0.0
+        ]
+      ],
+      "actualInterpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "expected": [
+        [
+          109.125,
+          0.0
+        ],
+        [
+          109.15625,
+          1.0
+        ],
+        [
+          109.1640625,
+          0.0
+        ]
+      ],
+      "path": "key_blocks[\"Primary living material station 176\"].value"
+    },
+    {
+      "actual": [
+        [
+          109.15625,
+          1.0
+        ],
+        [
+          109.171875,
+          0.0
+        ]
+      ],
+      "actualInterpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "expected": [
+        [
+          109.15625,
+          0.0
+        ],
+        [
+          109.1640625,
+          1.0
+        ],
+        [
+          109.171875,
+          0.0
+        ]
+      ],
+      "path": "key_blocks[\"Primary living material station 177\"].value"
+    },
+    {
+      "actual": [
+        [
+          109.1640625,
+          1.0
+        ],
+        [
+          109.1875,
+          0.0
+        ]
+      ],
+      "actualInterpolation": [
+        "LINEAR",
+        "LINEAR"
+      ],
+      "expected": [
+        [
+          109.1640625,
+          0.0
+        ],
+        [
+          109.171875,
+          1.0
+        ],
+        [
+          109.1875,
+          0.0
+        ]
+      ],
+      "path": "key_blocks[\"Primary living material station 178\"].value"
+    }
+  ],
+  "actualParentIndependentStockSHA256": "4123cfd298bbf1ba515ebf7e70a6e43bff156887c1462914b17ba02269fbf61c",
+  "actualParentMasterSHA256": "4c5212e01245a628fdccb82ac0aa62a764b933cdb8447196caf494f4162a40df",
+  "actualPriorFailedDiagnosticSHA256": "170edfc6211e32e1354d72aa7bffb290ced52251fd34b2c6ce28211f14d8eb4c",
+  "actualSourceProofSHA256": "7c4a35481777b245fd5aa61c7b1f89e01ddb1adf80a1bcbb4067f08a4207888b",
+  "actualSourceRelativeKeyCount": 282,
+  "kind": "Actual current native in-memory source relative insertion diagnostic only, no native save or render",
+  "nativeRendered": false,
+  "nativeSaved": false,
+  "originalSourceUnchanged": true,
+  "processRssPeakKiB": 502916,
+  "wallSeconds": 2.926
+}
