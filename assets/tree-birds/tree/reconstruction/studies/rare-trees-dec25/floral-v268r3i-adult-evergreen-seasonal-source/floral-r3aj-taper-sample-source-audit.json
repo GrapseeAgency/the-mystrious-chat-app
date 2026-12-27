@@ -1,0 +1,38 @@
+{
+  "full_lifecycle_geometry_hold": true,
+  "samples": [
+    {
+      "changed_axes": 0,
+      "changed_rings": 0,
+      "frame": 115,
+      "max_m": 0.0,
+      "rows": [],
+      "species": "camellia-japonica"
+    },
+    {
+      "changed_axes": 0,
+      "changed_rings": 0,
+      "frame": 180,
+      "max_m": 0.0,
+      "rows": [],
+      "species": "camellia-japonica"
+    },
+    {
+      "changed_axes": 0,
+      "changed_rings": 0,
+      "frame": 115,
+      "max_m": 0.0,
+      "rows": [],
+      "species": "rhododendron-arboreum"
+    },
+    {
+      "changed_axes": 0,
+      "changed_rings": 0,
+      "frame": 180,
+      "max_m": 0.0,
+      "rows": [],
+      "species": "rhododendron-arboreum"
+    }
+  ],
+  "source_only": true
+}

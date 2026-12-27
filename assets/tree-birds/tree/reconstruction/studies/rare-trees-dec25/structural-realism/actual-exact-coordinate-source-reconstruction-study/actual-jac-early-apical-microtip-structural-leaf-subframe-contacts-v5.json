@@ -1,0 +1,481 @@
+{
+  "scope": "Actual Jac latent upper ring microtip correction with exact archived structural-reseated leaf actor clock: exact old active material stations, actual old reviewed donor/scale pose, both strict source fan contacts at all quarterdates before and after physically contracted young height. Only original proximal petiole root seating contacts classified, all nonproximal donor or self held. No native/optical.",
+  "actual_bud_source_sha256": "15edf84572b2671037501455cccf5bcbd9683300daa485942c7d0ac93fcfca6a",
+  "actual_archived_structural_reseated_leaf_source_sha256": "ff392ebbcf7dc9941d40f16e0cb1f1a4cf92506b16411f004b801094aa580359",
+  "actual_leaf0004_barycentric_local_reseat_source_sha256": "ea680cb4497c0da8e159ef009f7aaf6fc9ca27adb8fa23ea14240690cd33cd41",
+  "actual_height_source_sha256": "6aba40d0dd13e80b022234079f15525b11789d963681f6daecaac4c4301e7ef5",
+  "actual_changed_halfdates": 58,
+  "actual_original_true_positive_leaf_station_checks": 229,
+  "actual_max_original_station_error_m": 6.787185534286432e-09,
+  "actual_strict_narrow_checks": 99957,
+  "actual_intentional_proximal_petiole_contacts": 50,
+  "actual_held_count": 0,
+  "actual_held_rows": [],
+  "actual_pass": true,
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_old_positive_leaf_station_checks": 0,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 2011,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 1.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1988,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 1.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1938,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 1.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1904,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 2.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1859,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 2.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1828,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 2.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1800,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 2.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1786,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 3.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1728,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 3.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1685,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 3.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1622,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 3.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1580,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 4.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1506,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 4.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1453,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 4.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1445,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 4.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1406,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 5.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1387,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 5.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1356,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 5.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1311,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 5.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1291,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 6.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1252,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 6.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1235,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 6.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1203,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 6.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1181,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 7.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1125,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 7.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1113,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 7.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1052,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 7.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1034,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 8.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1028,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 8.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 1005,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 8.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 971,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 8.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 945,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 9.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 934,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 9.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 913,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 9.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 902,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 9.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 874,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 10.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 850,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 10.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 835,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 10.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 812,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 10.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 801,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 11.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 791,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 11.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 753,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 11.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 737,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 11.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 702,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 12.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 696,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 12.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 678,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 12.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 662,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 12.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 652,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 13.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 652,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 13.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 627,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 13.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 591,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 13.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 564,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 14.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 549,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 14.25,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 549,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 14.5,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 549,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 14.75,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 543,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 15.0,
+      "actual_old_positive_leaf_station_checks": 4,
+      "actual_source_max_station_error_m": 0.0,
+      "actual_strict_narrow_checks": 515,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 0,
+      "actual_held": []
+    },
+    {
+      "frame": 15.25,
+      "actual_old_positive_leaf_station_checks": 5,
+      "actual_source_max_station_error_m": 6.787185534286432e-09,
+      "actual_strict_narrow_checks": 36198,
+      "actual_intentional_original_proximal_petiole_contact_pairs": 50,
+      "actual_held": []
+    }
+  ]
+}

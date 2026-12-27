@@ -1,0 +1,7506 @@
+{
+  "actualAllNewFragmentXYInsideAgreedClearCells": true,
+  "actualAllNewTrianglesActualSourceGradePlaneClipped": true,
+  "actualNewFragmentMaximumProjectionHeightM": 3.500779349757265e-05,
+  "actualNewFragmentMinimumProjectionHeightM": 3.4993934615395366e-05,
+  "actualNewFragmentRows": [
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7208,
+          0
+        ]
+      ],
+      "center": [
+        0.8766881536208553,
+        3.501480341520928
+      ],
+      "firstVertex": 0,
+      "lengthM": 0.023416436553202975,
+      "vertices": 42,
+      "widthM": 0.010049246052933477
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7063,
+          1
+        ]
+      ],
+      "center": [
+        2.952816495240871,
+        1.1633317644770518
+      ],
+      "firstVertex": 42,
+      "lengthM": 0.042531760875761326,
+      "vertices": 42,
+      "widthM": 0.019270480123851852
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7434,
+          1
+        ],
+        [
+          7435,
+          0
+        ]
+      ],
+      "center": [
+        4.054071069769618,
+        0.20779020337831522
+      ],
+      "firstVertex": 84,
+      "lengthM": 0.031855933998963394,
+      "vertices": 72,
+      "widthM": 0.012296292585175535
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7274,
+          0
+        ]
+      ],
+      "center": [
+        -0.370197888415281,
+        -3.627644242105113
+      ],
+      "firstVertex": 156,
+      "lengthM": 0.0236595471374679,
+      "vertices": 42,
+      "widthM": 0.00854303494468534
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7104,
+          0
+        ]
+      ],
+      "center": [
+        -2.450399591464338,
+        2.223904378756986
+      ],
+      "firstVertex": 198,
+      "lengthM": 0.021943871266697033,
+      "vertices": 42,
+      "widthM": 0.008000607802937827
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7411,
+          1
+        ]
+      ],
+      "center": [
+        1.6502943548929006,
+        -3.3815076211205075
+      ],
+      "firstVertex": 240,
+      "lengthM": 0.035577181976211736,
+      "vertices": 42,
+      "widthM": 0.011558583324839864
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7397,
+          1
+        ]
+      ],
+      "center": [
+        -0.9454124923052882,
+        -3.606035722064354
+      ],
+      "firstVertex": 282,
+      "lengthM": 0.016938517636745563,
+      "vertices": 42,
+      "widthM": 0.009585021823578765
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5445,
+          1
+        ],
+        [
+          5446,
+          0
+        ]
+      ],
+      "center": [
+        0.4049659185865231,
+        2.32187510072543
+      ],
+      "firstVertex": 324,
+      "lengthM": 0.025667259019862027,
+      "vertices": 78,
+      "widthM": 0.01168394683957322
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7265,
+          1
+        ]
+      ],
+      "center": [
+        -1.802042162817151,
+        -3.0594250317878915
+      ],
+      "firstVertex": 402,
+      "lengthM": 0.045086077420614414,
+      "vertices": 42,
+      "widthM": 0.017526180791522867
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7071,
+          1
+        ],
+        [
+          7072,
+          0
+        ],
+        [
+          7072,
+          1
+        ]
+      ],
+      "center": [
+        2.1854062548542927,
+        2.254838013185836
+      ],
+      "firstVertex": 444,
+      "lengthM": 0.03651974062600641,
+      "vertices": 102,
+      "widthM": 0.011790518497866867
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7035,
+          0
+        ],
+        [
+          7035,
+          1
+        ],
+        [
+          7161,
+          1
+        ]
+      ],
+      "center": [
+        1.6744554424547422,
+        -2.6153032611103053
+      ],
+      "firstVertex": 546,
+      "lengthM": 0.04683227958826632,
+      "vertices": 102,
+      "widthM": 0.015741993780875468
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7260,
+          0
+        ]
+      ],
+      "center": [
+        -2.5797065520650304,
+        -2.5061283036279005
+      ],
+      "firstVertex": 648,
+      "lengthM": 0.03678866319898335,
+      "vertices": 42,
+      "widthM": 0.016470634447341936
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6339,
+          0
+        ],
+        [
+          6339,
+          1
+        ],
+        [
+          6465,
+          1
+        ]
+      ],
+      "center": [
+        -1.1003224720702391,
+        2.5397778688193284
+      ],
+      "firstVertex": 690,
+      "lengthM": 0.03799293760243286,
+      "vertices": 96,
+      "widthM": 0.017875052097463054
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5200,
+          0
+        ],
+        [
+          5326,
+          1
+        ]
+      ],
+      "center": [
+        -0.336567843173615,
+        2.2595849787047477
+      ],
+      "firstVertex": 786,
+      "lengthM": 0.043992426898912126,
+      "vertices": 84,
+      "widthM": 0.016851476083803447
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7377,
+          0
+        ],
+        [
+          7503,
+          1
+        ]
+      ],
+      "center": [
+        -3.7926927465765172,
+        -1.3568025681750546
+      ],
+      "firstVertex": 870,
+      "lengthM": 0.02763999866639439,
+      "vertices": 72,
+      "widthM": 0.0088560487047439
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7435,
+          1
+        ]
+      ],
+      "center": [
+        4.082924665596542,
+        0.2728969002755752
+      ],
+      "firstVertex": 942,
+      "lengthM": 0.030014146804423505,
+      "vertices": 42,
+      "widthM": 0.014849611885005222
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7008,
+          0
+        ]
+      ],
+      "center": [
+        -2.229280605910674,
+        -2.1263485565717453
+      ],
+      "firstVertex": 984,
+      "lengthM": 0.019330054373295744,
+      "vertices": 42,
+      "widthM": 0.009682262739424245
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7316,
+          1
+        ]
+      ],
+      "center": [
+        3.4023057694566994,
+        1.5471954476736771
+      ],
+      "firstVertex": 1026,
+      "lengthM": 0.02577194802481331,
+      "vertices": 42,
+      "widthM": 0.013874860772947677
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7479,
+          1
+        ]
+      ],
+      "center": [
+        -2.69904036545722,
+        3.120204788453849
+      ],
+      "firstVertex": 1068,
+      "lengthM": 0.02178917938837579,
+      "vertices": 42,
+      "widthM": 0.008616341243497434
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7285,
+          0
+        ],
+        [
+          7411,
+          1
+        ]
+      ],
+      "center": [
+        1.6493523178458345,
+        -3.3111609885374103
+      ],
+      "firstVertex": 1110,
+      "lengthM": 0.023907558248393947,
+      "vertices": 78,
+      "widthM": 0.009765934381331566
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7553,
+          0
+        ]
+      ],
+      "center": [
+        3.8604613170654467,
+        -1.3848750814385102
+      ],
+      "firstVertex": 1188,
+      "lengthM": 0.026028562961847412,
+      "vertices": 42,
+      "widthM": 0.011675432279515743
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7243,
+          0
+        ]
+      ],
+      "center": [
+        -3.65679799934852,
+        0.23660391169632433
+      ],
+      "firstVertex": 1230,
+      "lengthM": 0.026510082166740636,
+      "vertices": 42,
+      "widthM": 0.011458778257759438
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7109,
+          0
+        ]
+      ],
+      "center": [
+        -2.9931019093506994,
+        1.487134404673668
+      ],
+      "firstVertex": 1272,
+      "lengthM": 0.024536682927931708,
+      "vertices": 42,
+      "widthM": 0.00941880986010832
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7204,
+          1
+        ]
+      ],
+      "center": [
+        1.4317041957527925,
+        3.124648406037254
+      ],
+      "firstVertex": 1314,
+      "lengthM": 0.0193171382209451,
+      "vertices": 42,
+      "widthM": 0.010463187721277831
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7133,
+          0
+        ]
+      ],
+      "center": [
+        -2.4871991488366767,
+        -2.2179635098100294
+      ],
+      "firstVertex": 1356,
+      "lengthM": 0.02997033106689201,
+      "vertices": 42,
+      "widthM": 0.011942272304624047
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7107,
+          0
+        ]
+      ],
+      "center": [
+        -2.6401096483340334,
+        1.7797054477172205
+      ],
+      "firstVertex": 1398,
+      "lengthM": 0.024600437579296093,
+      "vertices": 42,
+      "widthM": 0.012719607302071521
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7283,
+          1
+        ]
+      ],
+      "center": [
+        1.2329987001382872,
+        -3.2148370337405057
+      ],
+      "firstVertex": 1440,
+      "lengthM": 0.026999522991131175,
+      "vertices": 42,
+      "widthM": 0.008990560207480342
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7208,
+          0
+        ]
+      ],
+      "center": [
+        0.8787624251500308,
+        3.5335816513094294
+      ],
+      "firstVertex": 1482,
+      "lengthM": 0.02915523327653991,
+      "vertices": 42,
+      "widthM": 0.011407081894929585
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7448,
+          1
+        ]
+      ],
+      "center": [
+        2.9943590345936357,
+        2.7666589510119195
+      ],
+      "firstVertex": 1524,
+      "lengthM": 0.016405540430240537,
+      "vertices": 42,
+      "widthM": 0.005905351726763934
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5950,
+          0
+        ],
+        [
+          5950,
+          1
+        ]
+      ],
+      "center": [
+        0.3603982360760103,
+        2.572223740327386
+      ],
+      "firstVertex": 1566,
+      "lengthM": 0.016494992247939644,
+      "vertices": 84,
+      "widthM": 0.005675592376858721
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7373,
+          0
+        ]
+      ],
+      "center": [
+        -3.956325309824328,
+        -0.42931448730867316
+      ],
+      "firstVertex": 1650,
+      "lengthM": 0.01400528230935011,
+      "vertices": 42,
+      "widthM": 0.005729414815703134
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6214,
+          0
+        ],
+        [
+          6340,
+          0
+        ],
+        [
+          6340,
+          1
+        ]
+      ],
+      "center": [
+        -1.1363471074900708,
+        2.4771472500571683
+      ],
+      "firstVertex": 1692,
+      "lengthM": 0.021299555485364552,
+      "vertices": 114,
+      "widthM": 0.00803259433086923
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6947,
+          0
+        ]
+      ],
+      "center": [
+        1.998953748525805,
+        2.3264483032788377
+      ],
+      "firstVertex": 1806,
+      "lengthM": 0.034811659301230646,
+      "vertices": 42,
+      "widthM": 0.01791351036778325
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7204,
+          1
+        ]
+      ],
+      "center": [
+        1.489052733083529,
+        3.153119653876498
+      ],
+      "firstVertex": 1848,
+      "lengthM": 0.016909833122344484,
+      "vertices": 42,
+      "widthM": 0.009799716233702259
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7349,
+          1
+        ]
+      ],
+      "center": [
+        -1.9050103713799897,
+        3.347659024896908
+      ],
+      "firstVertex": 1890,
+      "lengthM": 0.033065780770765794,
+      "vertices": 42,
+      "widthM": 0.011904168932621218
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7131,
+          1
+        ]
+      ],
+      "center": [
+        -2.549697378247869,
+        -1.9039841648082403
+      ],
+      "firstVertex": 1932,
+      "lengthM": 0.0354825654249111,
+      "vertices": 42,
+      "widthM": 0.01856687911126285
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5828,
+          0
+        ]
+      ],
+      "center": [
+        -0.10401695086390195,
+        2.5454366781189854
+      ],
+      "firstVertex": 1974,
+      "lengthM": 0.026196292937931936,
+      "vertices": 42,
+      "widthM": 0.01445476781826877
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7061,
+          0
+        ]
+      ],
+      "center": [
+        3.1230591872674047,
+        0.8490876524858475
+      ],
+      "firstVertex": 2016,
+      "lengthM": 0.030540071284704623,
+      "vertices": 42,
+      "widthM": 0.012858326485220234
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6076,
+          0
+        ],
+        [
+          6076,
+          1
+        ],
+        [
+          6077,
+          0
+        ],
+        [
+          6202,
+          1
+        ]
+      ],
+      "center": [
+        0.34288751311893506,
+        2.6418581928906573
+      ],
+      "firstVertex": 2058,
+      "lengthM": 0.03579564011930898,
+      "vertices": 132,
+      "widthM": 0.01406856399756312
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7508,
+          1
+        ]
+      ],
+      "center": [
+        -3.4439193107655743,
+        -2.2515957129104103
+      ],
+      "firstVertex": 2190,
+      "lengthM": 0.020023379724311532,
+      "vertices": 42,
+      "widthM": 0.00760198082399453
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6900,
+          0
+        ]
+      ],
+      "center": [
+        0.23481742095036218,
+        -2.9527093274275993
+      ],
+      "firstVertex": 2232,
+      "lengthM": 0.018517465080500492,
+      "vertices": 42,
+      "widthM": 0.0065589820461012865
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7254,
+          0
+        ]
+      ],
+      "center": [
+        -3.153436528283513,
+        -1.576730496866137
+      ],
+      "firstVertex": 2274,
+      "lengthM": 0.0310976652604244,
+      "vertices": 42,
+      "widthM": 0.012496568281814377
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7532,
+          0
+        ]
+      ],
+      "center": [
+        0.759541846917946,
+        -4.047257575559078
+      ],
+      "firstVertex": 2316,
+      "lengthM": 0.02040835155450485,
+      "vertices": 42,
+      "widthM": 0.009505777422559545
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6767,
+          0
+        ],
+        [
+          6767,
+          1
+        ]
+      ],
+      "center": [
+        -0.7515669088266836,
+        -2.798876620643949
+      ],
+      "firstVertex": 2358,
+      "lengthM": 0.020132897102805754,
+      "vertices": 66,
+      "widthM": 0.00902318935020162
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7299,
+          0
+        ]
+      ],
+      "center": [
+        3.2468788075248742,
+        -1.4827124301176795
+      ],
+      "firstVertex": 2424,
+      "lengthM": 0.03964249078587054,
+      "vertices": 42,
+      "widthM": 0.021312817922219274
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7278,
+          0
+        ]
+      ],
+      "center": [
+        0.36915093439241264,
+        -3.6309773355302624
+      ],
+      "firstVertex": 2466,
+      "lengthM": 0.01736354058316341,
+      "vertices": 42,
+      "widthM": 0.007122486763361524
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7004,
+          0
+        ],
+        [
+          7004,
+          1
+        ]
+      ],
+      "center": [
+        -2.5685947748071034,
+        -1.6182801948055525
+      ],
+      "firstVertex": 2508,
+      "lengthM": 0.043500025514692335,
+      "vertices": 84,
+      "widthM": 0.01863137046936343
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7429,
+          0
+        ],
+        [
+          7555,
+          1
+        ]
+      ],
+      "center": [
+        3.950925736932879,
+        -0.8180457613390573
+      ],
+      "firstVertex": 2592,
+      "lengthM": 0.032595854555286685,
+      "vertices": 60,
+      "widthM": 0.016972936963774398
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6764,
+          0
+        ],
+        [
+          6890,
+          0
+        ],
+        [
+          6890,
+          1
+        ]
+      ],
+      "center": [
+        -1.2069099775914607,
+        -2.6983960751966736
+      ],
+      "firstVertex": 2652,
+      "lengthM": 0.0282956349734798,
+      "vertices": 78,
+      "widthM": 0.010729472381049604
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7151,
+          1
+        ],
+        [
+          7152,
+          0
+        ]
+      ],
+      "center": [
+        0.24094029416532337,
+        -3.218065224432282
+      ],
+      "firstVertex": 2730,
+      "lengthM": 0.03411225378968854,
+      "vertices": 90,
+      "widthM": 0.012569859520177324
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7218,
+          0
+        ]
+      ],
+      "center": [
+        -0.8178745503776819,
+        3.4974660859057884
+      ],
+      "firstVertex": 2820,
+      "lengthM": 0.03929266275002544,
+      "vertices": 42,
+      "widthM": 0.022698305853075643
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7035,
+          1
+        ],
+        [
+          7036,
+          0
+        ],
+        [
+          7162,
+          1
+        ]
+      ],
+      "center": [
+        1.7040164857713744,
+        -2.6061963227175333
+      ],
+      "firstVertex": 2862,
+      "lengthM": 0.04340409735212863,
+      "vertices": 90,
+      "widthM": 0.018205252533207858
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7053,
+          0
+        ]
+      ],
+      "center": [
+        3.0880941170110177,
+        -0.37053724482560924
+      ],
+      "firstVertex": 2952,
+      "lengthM": 0.02265391942209705,
+      "vertices": 42,
+      "widthM": 0.010727922220559525
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7331,
+          1
+        ]
+      ],
+      "center": [
+        1.4814724602294884,
+        3.434409857590161
+      ],
+      "firstVertex": 2994,
+      "lengthM": 0.03558466289922732,
+      "vertices": 42,
+      "widthM": 0.020632414362570618
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7348,
+          0
+        ]
+      ],
+      "center": [
+        -1.715277733363628,
+        3.5610497753273957
+      ],
+      "firstVertex": 3036,
+      "lengthM": 0.03433635794802983,
+      "vertices": 42,
+      "widthM": 0.01774703425685799
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7426,
+          0
+        ]
+      ],
+      "center": [
+        3.6587198106465735,
+        -1.4586862372332892
+      ],
+      "firstVertex": 3078,
+      "lengthM": 0.01861078016361981,
+      "vertices": 42,
+      "widthM": 0.009123364792578852
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7090,
+          0
+        ],
+        [
+          7216,
+          1
+        ]
+      ],
+      "center": [
+        -0.5316004629153621,
+        3.3436700715296723
+      ],
+      "firstVertex": 3120,
+      "lengthM": 0.022649694260571222,
+      "vertices": 54,
+      "widthM": 0.00791568320774306
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5910,
+          0
+        ]
+      ],
+      "center": [
+        2.0990810277219527,
+        -1.4166385017920549
+      ],
+      "firstVertex": 3174,
+      "lengthM": 0.023011679623533066,
+      "vertices": 42,
+      "widthM": 0.011344397911790335
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5897,
+          1
+        ]
+      ],
+      "center": [
+        0.9059686396211317,
+        -2.353677205533143
+      ],
+      "firstVertex": 3216,
+      "lengthM": 0.015773808666014612,
+      "vertices": 42,
+      "widthM": 0.005070799933503691
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5834,
+          0
+        ],
+        [
+          5834,
+          1
+        ],
+        [
+          5960,
+          1
+        ]
+      ],
+      "center": [
+        -0.9140578122696841,
+        2.3863582597478636
+      ],
+      "firstVertex": 3258,
+      "lengthM": 0.03331920444950327,
+      "vertices": 108,
+      "widthM": 0.01242728277896048
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7018,
+          1
+        ]
+      ],
+      "center": [
+        -0.9165787598512409,
+        -2.8663249367948693
+      ],
+      "firstVertex": 3366,
+      "lengthM": 0.0296960282312737,
+      "vertices": 42,
+      "widthM": 0.011082679156362494
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7545,
+          0
+        ]
+      ],
+      "center": [
+        3.055294801783317,
+        -2.793926688415201
+      ],
+      "firstVertex": 3408,
+      "lengthM": 0.02162866762559832,
+      "vertices": 42,
+      "widthM": 0.008888800893483265
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          4825,
+          0
+        ],
+        [
+          4951,
+          1
+        ]
+      ],
+      "center": [
+        -0.5955266218641144,
+        2.029990346971756
+      ],
+      "firstVertex": 3450,
+      "lengthM": 0.017842612968490816,
+      "vertices": 60,
+      "widthM": 0.00644631035407108
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5843,
+          1
+        ]
+      ],
+      "center": [
+        -1.8431114083199462,
+        1.739752449967506
+      ],
+      "firstVertex": 3510,
+      "lengthM": 0.01783959754686417,
+      "vertices": 42,
+      "widthM": 0.008365552744762639
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6516,
+          1
+        ]
+      ],
+      "center": [
+        -0.5015693110477208,
+        -2.766412623976467
+      ],
+      "firstVertex": 3552,
+      "lengthM": 0.03402637209907786,
+      "vertices": 42,
+      "widthM": 0.01937010600669666
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7333,
+          0
+        ],
+        [
+          7333,
+          1
+        ]
+      ],
+      "center": [
+        1.1088266959199276,
+        3.8206399541808747
+      ],
+      "firstVertex": 3594,
+      "lengthM": 0.027243441197532338,
+      "vertices": 72,
+      "widthM": 0.01124616314562217
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7376,
+          1
+        ]
+      ],
+      "center": [
+        -3.720448234437641,
+        -1.0987085759574278
+      ],
+      "firstVertex": 3666,
+      "lengthM": 0.017476110179657136,
+      "vertices": 42,
+      "widthM": 0.009815990918658693
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6947,
+          0
+        ]
+      ],
+      "center": [
+        1.9946194264074677,
+        2.3594037292668357
+      ],
+      "firstVertex": 3708,
+      "lengthM": 0.02658757967434374,
+      "vertices": 42,
+      "widthM": 0.010770397507393762
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7299,
+          0
+        ]
+      ],
+      "center": [
+        3.3438690129371427,
+        -1.5245289364444172
+      ],
+      "firstVertex": 3750,
+      "lengthM": 0.01707735658799779,
+      "vertices": 42,
+      "widthM": 0.00826496743441589
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          4824,
+          0
+        ],
+        [
+          4824,
+          1
+        ]
+      ],
+      "center": [
+        -0.49666940623185685,
+        2.025040566966517
+      ],
+      "firstVertex": 3792,
+      "lengthM": 0.025370272167885885,
+      "vertices": 84,
+      "widthM": 0.009170956197637883
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5554,
+          0
+        ],
+        [
+          5554,
+          1
+        ],
+        [
+          5680,
+          1
+        ]
+      ],
+      "center": [
+        2.100437359029348,
+        1.2637890153095004
+      ],
+      "firstVertex": 3876,
+      "lengthM": 0.028211535385709953,
+      "vertices": 102,
+      "widthM": 0.015009093177911784
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7315,
+          1
+        ]
+      ],
+      "center": [
+        3.5331523027355196,
+        1.3903766636156645
+      ],
+      "firstVertex": 3978,
+      "lengthM": 0.014837296401446438,
+      "vertices": 42,
+      "widthM": 0.008038459026614167
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7409,
+          1
+        ]
+      ],
+      "center": [
+        1.3607986028143673,
+        -3.628015918609678
+      ],
+      "firstVertex": 4020,
+      "lengthM": 0.01823153900015964,
+      "vertices": 42,
+      "widthM": 0.010424227750138045
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7345,
+          0
+        ]
+      ],
+      "center": [
+        -1.0788356889731352,
+        3.6381525123304606
+      ],
+      "firstVertex": 4062,
+      "lengthM": 0.018014086489245705,
+      "vertices": 42,
+      "widthM": 0.00720433749946604
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6638,
+          0
+        ],
+        [
+          6638,
+          1
+        ]
+      ],
+      "center": [
+        -1.10385100996419,
+        -2.6394069638164166
+      ],
+      "firstVertex": 4104,
+      "lengthM": 0.04577940205321416,
+      "vertices": 84,
+      "widthM": 0.019527262067582988
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7466,
+          1
+        ]
+      ],
+      "center": [
+        -0.2096583668311931,
+        4.044754280682346
+      ],
+      "firstVertex": 4188,
+      "lengthM": 0.023341324669795233,
+      "vertices": 42,
+      "widthM": 0.008661105175672056
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6985,
+          0
+        ],
+        [
+          6985,
+          1
+        ],
+        [
+          6986,
+          0
+        ],
+        [
+          7111,
+          1
+        ],
+        [
+          7112,
+          0
+        ],
+        [
+          7112,
+          1
+        ]
+      ],
+      "center": [
+        -2.925701096488706,
+        1.0714535883716847
+      ],
+      "firstVertex": 4230,
+      "lengthM": 0.03615721651509651,
+      "vertices": 174,
+      "widthM": 0.019277423905281282
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7127,
+          0
+        ],
+        [
+          7127,
+          1
+        ]
+      ],
+      "center": [
+        -2.8950439569768704,
+        -1.228068853386521
+      ],
+      "firstVertex": 4404,
+      "lengthM": 0.021254513288256408,
+      "vertices": 60,
+      "widthM": 0.009473388003313774
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7052,
+          0
+        ],
+        [
+          7052,
+          1
+        ]
+      ],
+      "center": [
+        2.987830474602646,
+        -0.5604995095006675
+      ],
+      "firstVertex": 4464,
+      "lengthM": 0.023612480437035507,
+      "vertices": 66,
+      "widthM": 0.013624436437738547
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7397,
+          1
+        ]
+      ],
+      "center": [
+        -0.9470682793665182,
+        -3.6573256496850988
+      ],
+      "firstVertex": 4530,
+      "lengthM": 0.016591994103809286,
+      "vertices": 42,
+      "widthM": 0.008719234484298725
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7377,
+          0
+        ],
+        [
+          7377,
+          1
+        ],
+        [
+          7378,
+          0
+        ]
+      ],
+      "center": [
+        -3.7629716161309394,
+        -1.361186791181657
+      ],
+      "firstVertex": 4572,
+      "lengthM": 0.036823636097660505,
+      "vertices": 108,
+      "widthM": 0.013469014616902966
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7369,
+          0
+        ]
+      ],
+      "center": [
+        -3.9511833989787712,
+        0.2794365657153106
+      ],
+      "firstVertex": 4680,
+      "lengthM": 0.02251868959911745,
+      "vertices": 42,
+      "widthM": 0.011580803664215735
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6727,
+          0
+        ],
+        [
+          6727,
+          1
+        ]
+      ],
+      "center": [
+        -2.2932951359328166,
+        1.815622870110202
+      ],
+      "firstVertex": 4722,
+      "lengthM": 0.03152203282399934,
+      "vertices": 78,
+      "widthM": 0.016323626758235066
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7371,
+          0
+        ]
+      ],
+      "center": [
+        -3.8912353287122152,
+        -0.08300562297510794
+      ],
+      "firstVertex": 4800,
+      "lengthM": 0.018708991601600278,
+      "vertices": 42,
+      "widthM": 0.009778956515923452
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7384,
+          0
+        ]
+      ],
+      "center": [
+        -3.1520457550312035,
+        -2.4532586593035934
+      ],
+      "firstVertex": 4842,
+      "lengthM": 0.01420194390663581,
+      "vertices": 42,
+      "widthM": 0.0054665999749645795
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7107,
+          0
+        ]
+      ],
+      "center": [
+        -2.709261179696017,
+        1.8334198228931218
+      ],
+      "firstVertex": 4884,
+      "lengthM": 0.02359921419652981,
+      "vertices": 42,
+      "widthM": 0.013307469312498696
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7223,
+          1
+        ],
+        [
+          7224,
+          0
+        ]
+      ],
+      "center": [
+        -1.8081798362233776,
+        3.123046964891296
+      ],
+      "firstVertex": 4926,
+      "lengthM": 0.044864989148375445,
+      "vertices": 84,
+      "widthM": 0.017681666363144468
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7169,
+          0
+        ]
+      ],
+      "center": [
+        2.6112904213437567,
+        -1.936772398590584
+      ],
+      "firstVertex": 5010,
+      "lengthM": 0.03927923914300884,
+      "vertices": 42,
+      "widthM": 0.019216641381023143
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7370,
+          0
+        ]
+      ],
+      "center": [
+        -3.894623889086747,
+        0.08488869297011714
+      ],
+      "firstVertex": 5052,
+      "lengthM": 0.021948824296001035,
+      "vertices": 42,
+      "widthM": 0.012552486877373427
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7005,
+          0
+        ]
+      ],
+      "center": [
+        -2.509789425026824,
+        -1.7684515914017203
+      ],
+      "firstVertex": 5094,
+      "lengthM": 0.024315990385574443,
+      "vertices": 42,
+      "widthM": 0.011661918293814659
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7348,
+          0
+        ],
+        [
+          7348,
+          1
+        ]
+      ],
+      "center": [
+        -1.7125617931686348,
+        3.498771847189717
+      ],
+      "firstVertex": 5136,
+      "lengthM": 0.015840032360676815,
+      "vertices": 84,
+      "widthM": 0.005314348723419813
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7176,
+          1
+        ]
+      ],
+      "center": [
+        3.0581137289600804,
+        -0.8521385117963609
+      ],
+      "firstVertex": 5220,
+      "lengthM": 0.023793810297470252,
+      "vertices": 42,
+      "widthM": 0.013656417960136977
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6891,
+          1
+        ]
+      ],
+      "center": [
+        -0.9684563531060322,
+        -2.8040940738095497
+      ],
+      "firstVertex": 5262,
+      "lengthM": 0.03805198924616797,
+      "vertices": 42,
+      "widthM": 0.021570693677398556
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6289,
+          0
+        ],
+        [
+          6415,
+          1
+        ]
+      ],
+      "center": [
+        2.3571897340552326,
+        -1.354888288494407
+      ],
+      "firstVertex": 5304,
+      "lengthM": 0.021215843345525582,
+      "vertices": 66,
+      "widthM": 0.011601426159201967
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7299,
+          0
+        ]
+      ],
+      "center": [
+        3.287169739083433,
+        -1.544342629210285
+      ],
+      "firstVertex": 5370,
+      "lengthM": 0.02651835130944083,
+      "vertices": 42,
+      "widthM": 0.009945206567910236
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7305,
+          0
+        ],
+        [
+          7305,
+          1
+        ]
+      ],
+      "center": [
+        3.6030448933190726,
+        -0.40615232114542454
+      ],
+      "firstVertex": 5412,
+      "lengthM": 0.014497982197937711,
+      "vertices": 60,
+      "widthM": 0.006162655004127264
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7133,
+          1
+        ],
+        [
+          7134,
+          0
+        ]
+      ],
+      "center": [
+        -2.420452928430577,
+        -2.231942588184569
+      ],
+      "firstVertex": 5472,
+      "lengthM": 0.03681465359983131,
+      "vertices": 60,
+      "widthM": 0.016381534148696333
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7096,
+          1
+        ],
+        [
+          7097,
+          0
+        ]
+      ],
+      "center": [
+        -1.4490035383962923,
+        2.832625306340139
+      ],
+      "firstVertex": 5532,
+      "lengthM": 0.030791637298567084,
+      "vertices": 84,
+      "widthM": 0.016563918269052208
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7415,
+          0
+        ]
+      ],
+      "center": [
+        2.4107327420036135,
+        -3.1517517574138587
+      ],
+      "firstVertex": 5616,
+      "lengthM": 0.030214531408863085,
+      "vertices": 42,
+      "widthM": 0.017476974236666505
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7140,
+          1
+        ]
+      ],
+      "center": [
+        -1.5209521107654282,
+        -2.8390821322109683
+      ],
+      "firstVertex": 5658,
+      "lengthM": 0.017347160599969887,
+      "vertices": 42,
+      "widthM": 0.008511801194349855
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7236,
+          0
+        ]
+      ],
+      "center": [
+        -3.3192149780056317,
+        1.580837239954879
+      ],
+      "firstVertex": 5700,
+      "lengthM": 0.025724728107472963,
+      "vertices": 42,
+      "widthM": 0.014129018124191267
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7331,
+          0
+        ]
+      ],
+      "center": [
+        1.5206120105240544,
+        3.442334878768232
+      ],
+      "firstVertex": 5742,
+      "lengthM": 0.02719559497462315,
+      "vertices": 42,
+      "widthM": 0.009081870580146537
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7533,
+          0
+        ],
+        [
+          7533,
+          1
+        ]
+      ],
+      "center": [
+        0.9481363532504083,
+        -3.98079267200665
+      ],
+      "firstVertex": 5784,
+      "lengthM": 0.037792622689117365,
+      "vertices": 84,
+      "widthM": 0.014378553468591205
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6831,
+          0
+        ],
+        [
+          6957,
+          1
+        ]
+      ],
+      "center": [
+        0.627521685440227,
+        2.9242691451433274
+      ],
+      "firstVertex": 5868,
+      "lengthM": 0.02127809325643851,
+      "vertices": 54,
+      "widthM": 0.010803674557714658
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7163,
+          0
+        ]
+      ],
+      "center": [
+        1.9634855220174536,
+        -2.641777466885667
+      ],
+      "firstVertex": 5922,
+      "lengthM": 0.039333811998699404,
+      "vertices": 42,
+      "widthM": 0.01883985589737205
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7101,
+          1
+        ]
+      ],
+      "center": [
+        -2.101099244168772,
+        2.479999898674544
+      ],
+      "firstVertex": 5964,
+      "lengthM": 0.014862121729951452,
+      "vertices": 42,
+      "widthM": 0.005199112270494124
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7160,
+          0
+        ]
+      ],
+      "center": [
+        1.548570382909248,
+        -2.9990634726260326
+      ],
+      "firstVertex": 6006,
+      "lengthM": 0.0174723962879864,
+      "vertices": 42,
+      "widthM": 0.008264122388091657
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7419,
+          0
+        ]
+      ],
+      "center": [
+        2.927951422191878,
+        -2.580931809076839
+      ],
+      "firstVertex": 6048,
+      "lengthM": 0.041658913769540264,
+      "vertices": 42,
+      "widthM": 0.017744696987187038
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7257,
+          1
+        ]
+      ],
+      "center": [
+        -2.760652308163637,
+        -2.027704068650486
+      ],
+      "firstVertex": 6090,
+      "lengthM": 0.029525344565679085,
+      "vertices": 42,
+      "widthM": 0.013008802593304133
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6999,
+          1
+        ]
+      ],
+      "center": [
+        -2.866543155075257,
+        -0.9760466170021678
+      ],
+      "firstVertex": 6132,
+      "lengthM": 0.017997504103427715,
+      "vertices": 42,
+      "widthM": 0.00618489608682563
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7249,
+          0
+        ],
+        [
+          7375,
+          1
+        ]
+      ],
+      "center": [
+        -3.5971791756814366,
+        -0.8218741011330675
+      ],
+      "firstVertex": 6174,
+      "lengthM": 0.015843818525408167,
+      "vertices": 60,
+      "widthM": 0.007855584513649328
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7114,
+          1
+        ]
+      ],
+      "center": [
+        -3.051971921133802,
+        0.7235450538193025
+      ],
+      "firstVertex": 6234,
+      "lengthM": 0.03129535811576944,
+      "vertices": 42,
+      "widthM": 0.016871830864002717
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7299,
+          0
+        ],
+        [
+          7425,
+          1
+        ]
+      ],
+      "center": [
+        3.343281594083738,
+        -1.5578779538616843
+      ],
+      "firstVertex": 6276,
+      "lengthM": 0.022469369913647355,
+      "vertices": 60,
+      "widthM": 0.012577003795852314
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7442,
+          0
+        ]
+      ],
+      "center": [
+        3.754039960354577,
+        1.6116850602720048
+      ],
+      "firstVertex": 6336,
+      "lengthM": 0.017618108566099456,
+      "vertices": 42,
+      "widthM": 0.006286030081415531
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6945,
+          0
+        ],
+        [
+          7071,
+          1
+        ]
+      ],
+      "center": [
+        2.192242123576916,
+        2.216875972125214
+      ],
+      "firstVertex": 6378,
+      "lengthM": 0.03621676237609719,
+      "vertices": 90,
+      "widthM": 0.02054565067607147
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7159,
+          0
+        ],
+        [
+          7159,
+          1
+        ]
+      ],
+      "center": [
+        1.5206428833661016,
+        -2.997035982609648
+      ],
+      "firstVertex": 6468,
+      "lengthM": 0.018618850626970065,
+      "vertices": 66,
+      "widthM": 0.00943466774546336
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7195,
+          0
+        ]
+      ],
+      "center": [
+        2.7968934218522623,
+        2.2523556613454687
+      ],
+      "firstVertex": 6534,
+      "lengthM": 0.018994362851684814,
+      "vertices": 42,
+      "widthM": 0.008961343021662462
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7439,
+          0
+        ]
+      ],
+      "center": [
+        3.980853604748587,
+        1.0415535537287601
+      ],
+      "firstVertex": 6576,
+      "lengthM": 0.01691521025872417,
+      "vertices": 42,
+      "widthM": 0.007013685690019073
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7429,
+          0
+        ]
+      ],
+      "center": [
+        3.862330282670305,
+        -0.9681821789506637
+      ],
+      "firstVertex": 6618,
+      "lengthM": 0.018431160149744732,
+      "vertices": 42,
+      "widthM": 0.007017065184748639
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7278,
+          0
+        ],
+        [
+          7404,
+          1
+        ]
+      ],
+      "center": [
+        0.43375128337479385,
+        -3.6695707000953823
+      ],
+      "firstVertex": 6660,
+      "lengthM": 0.01985884587965087,
+      "vertices": 90,
+      "widthM": 0.010002042635180208
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7253,
+          0
+        ]
+      ],
+      "center": [
+        -3.2792758364035044,
+        -1.3987999216403892
+      ],
+      "firstVertex": 6750,
+      "lengthM": 0.04300871770088246,
+      "vertices": 42,
+      "widthM": 0.021976009954849003
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7426,
+          0
+        ]
+      ],
+      "center": [
+        3.6956500661498506,
+        -1.4259461689216781
+      ],
+      "firstVertex": 6792,
+      "lengthM": 0.03255667594302472,
+      "vertices": 42,
+      "widthM": 0.015302809612823069
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7179,
+          1
+        ]
+      ],
+      "center": [
+        3.1204240927523443,
+        -0.3949235279779817
+      ],
+      "firstVertex": 6834,
+      "lengthM": 0.034486715147692096,
+      "vertices": 42,
+      "widthM": 0.014046306542760264
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7230,
+          1
+        ],
+        [
+          7231,
+          0
+        ]
+      ],
+      "center": [
+        -2.6976609619962617,
+        2.2567444435377446
+      ],
+      "firstVertex": 6876,
+      "lengthM": 0.02440137871931946,
+      "vertices": 72,
+      "widthM": 0.011317769778053847
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7133,
+          0
+        ]
+      ],
+      "center": [
+        -2.47700636147078,
+        -2.186568564353238
+      ],
+      "firstVertex": 6948,
+      "lengthM": 0.020087556593086475,
+      "vertices": 42,
+      "widthM": 0.006638401273094031
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7197,
+          0
+        ],
+        [
+          7323,
+          1
+        ]
+      ],
+      "center": [
+        2.669428337708636,
+        2.5455694001503453
+      ],
+      "firstVertex": 6990,
+      "lengthM": 0.03548475163623942,
+      "vertices": 54,
+      "widthM": 0.011486128870554724
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7371,
+          1
+        ]
+      ],
+      "center": [
+        -3.8241930815575276,
+        -0.11217973135019843
+      ],
+      "firstVertex": 7044,
+      "lengthM": 0.03492538979867516,
+      "vertices": 42,
+      "widthM": 0.017675882859431398
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6987,
+          0
+        ],
+        [
+          6987,
+          1
+        ]
+      ],
+      "center": [
+        -2.9330432828104125,
+        0.8478800399909723
+      ],
+      "firstVertex": 7086,
+      "lengthM": 0.028346557983900164,
+      "vertices": 66,
+      "widthM": 0.01497063516819716
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7162,
+          0
+        ]
+      ],
+      "center": [
+        1.8402002823068297,
+        -2.762066872113593
+      ],
+      "firstVertex": 7152,
+      "lengthM": 0.016606845734996895,
+      "vertices": 42,
+      "widthM": 0.006589052701705562
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7156,
+          0
+        ]
+      ],
+      "center": [
+        0.9793349562970466,
+        -3.2223457127529738
+      ],
+      "firstVertex": 7194,
+      "lengthM": 0.03369912377851977,
+      "vertices": 42,
+      "widthM": 0.01239863980234988
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7156,
+          0
+        ]
+      ],
+      "center": [
+        1.0039495437705268,
+        -3.1817116826795764
+      ],
+      "firstVertex": 7236,
+      "lengthM": 0.024763799068022375,
+      "vertices": 42,
+      "widthM": 0.013324887277938954
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6966,
+          1
+        ]
+      ],
+      "center": [
+        -0.7888949857526786,
+        2.9295218718110014
+      ],
+      "firstVertex": 7278,
+      "lengthM": 0.017279162254978445,
+      "vertices": 42,
+      "widthM": 0.008177981300729489
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7436,
+          1
+        ]
+      ],
+      "center": [
+        4.087371444859723,
+        0.5022376887287816
+      ],
+      "firstVertex": 7320,
+      "lengthM": 0.03303097674932764,
+      "vertices": 42,
+      "widthM": 0.016937512045344907
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7533,
+          1
+        ]
+      ],
+      "center": [
+        1.042434524844766,
+        -3.895348739120639
+      ],
+      "firstVertex": 7362,
+      "lengthM": 0.015380774611714715,
+      "vertices": 42,
+      "widthM": 0.008421979325414927
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7533,
+          1
+        ]
+      ],
+      "center": [
+        1.0034010002688758,
+        -3.9596685744205096
+      ],
+      "firstVertex": 7404,
+      "lengthM": 0.014717868914517873,
+      "vertices": 42,
+      "widthM": 0.006909629392652263
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5709,
+          0
+        ],
+        [
+          5835,
+          1
+        ]
+      ],
+      "center": [
+        -0.9465922793305976,
+        2.3245910499165454
+      ],
+      "firstVertex": 7446,
+      "lengthM": 0.01952187864452279,
+      "vertices": 54,
+      "widthM": 0.008813077843740039
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7234,
+          1
+        ]
+      ],
+      "center": [
+        -2.9874793515131572,
+        1.7363980003650052
+      ],
+      "firstVertex": 7500,
+      "lengthM": 0.03707693597154352,
+      "vertices": 42,
+      "widthM": 0.015961778375451006
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6653,
+          0
+        ],
+        [
+          6779,
+          0
+        ],
+        [
+          6779,
+          1
+        ]
+      ],
+      "center": [
+        0.9516713356443791,
+        -2.7328562354912727
+      ],
+      "firstVertex": 7542,
+      "lengthM": 0.02414658207655867,
+      "vertices": 90,
+      "widthM": 0.011883954512113435
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7265,
+          0
+        ],
+        [
+          7391,
+          1
+        ]
+      ],
+      "center": [
+        -1.907044344397674,
+        -3.159322169268413
+      ],
+      "firstVertex": 7632,
+      "lengthM": 0.028757544140033904,
+      "vertices": 72,
+      "widthM": 0.015290259522353656
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7179,
+          1
+        ]
+      ],
+      "center": [
+        3.189029519073772,
+        -0.37195414639744406
+      ],
+      "firstVertex": 7704,
+      "lengthM": 0.015058102249001297,
+      "vertices": 42,
+      "widthM": 0.00630095330318953
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7287,
+          0
+        ],
+        [
+          7287,
+          1
+        ]
+      ],
+      "center": [
+        1.8960914036406464,
+        -3.053903919240713
+      ],
+      "firstVertex": 7746,
+      "lengthM": 0.04670724655492908,
+      "vertices": 78,
+      "widthM": 0.02115462445635124
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7433,
+          0
+        ],
+        [
+          7433,
+          1
+        ],
+        [
+          7559,
+          1
+        ]
+      ],
+      "center": [
+        4.0232065881243955,
+        -0.011079519969421803
+      ],
+      "firstVertex": 7824,
+      "lengthM": 0.0252569418183832,
+      "vertices": 96,
+      "widthM": 0.009261262060475043
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7261,
+          1
+        ]
+      ],
+      "center": [
+        -2.352987393221003,
+        -2.517649204139618
+      ],
+      "firstVertex": 7920,
+      "lengthM": 0.030918496389510934,
+      "vertices": 42,
+      "widthM": 0.011809589515706589
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6892,
+          0
+        ],
+        [
+          7018,
+          1
+        ]
+      ],
+      "center": [
+        -0.876858635149592,
+        -2.861631735471064
+      ],
+      "firstVertex": 7962,
+      "lengthM": 0.026962718750771417,
+      "vertices": 60,
+      "widthM": 0.011769664230820253
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5318,
+          0
+        ],
+        [
+          5444,
+          1
+        ]
+      ],
+      "center": [
+        0.6190812501721998,
+        2.253592029198149
+      ],
+      "firstVertex": 8022,
+      "lengthM": 0.02533523076638508,
+      "vertices": 72,
+      "widthM": 0.009370164736377709
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6529,
+          0
+        ],
+        [
+          6529,
+          1
+        ]
+      ],
+      "center": [
+        1.2380831685655567,
+        -2.514191337841313
+      ],
+      "firstVertex": 8094,
+      "lengthM": 0.034775482552545686,
+      "vertices": 54,
+      "widthM": 0.015305888954886797
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7508,
+          1
+        ]
+      ],
+      "center": [
+        -3.4368112085102775,
+        -2.2802649164493363
+      ],
+      "firstVertex": 8148,
+      "lengthM": 0.02164871797274182,
+      "vertices": 42,
+      "widthM": 0.008254527454972797
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7291,
+          0
+        ],
+        [
+          7417,
+          1
+        ]
+      ],
+      "center": [
+        2.4826181857166514,
+        -2.729217975813102
+      ],
+      "firstVertex": 8190,
+      "lengthM": 0.020320120464501663,
+      "vertices": 60,
+      "widthM": 0.00938660785142978
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7449,
+          1
+        ]
+      ],
+      "center": [
+        2.902238667779679,
+        2.801733954590885
+      ],
+      "firstVertex": 8250,
+      "lengthM": 0.014079627581180032,
+      "vertices": 42,
+      "widthM": 0.005527982533665817
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7354,
+          1
+        ]
+      ],
+      "center": [
+        -2.5172948547891023,
+        2.7436308152133364
+      ],
+      "firstVertex": 8292,
+      "lengthM": 0.0359677642045193,
+      "vertices": 42,
+      "widthM": 0.020303598373734792
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7251,
+          0
+        ]
+      ],
+      "center": [
+        -3.4388478506500615,
+        -1.1610099168289958
+      ],
+      "firstVertex": 8334,
+      "lengthM": 0.03168997429091297,
+      "vertices": 42,
+      "widthM": 0.01307021657336333
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7055,
+          0
+        ]
+      ],
+      "center": [
+        3.0285116044699425,
+        -0.11710966362403319
+      ],
+      "firstVertex": 8376,
+      "lengthM": 0.01737683652748424,
+      "vertices": 42,
+      "widthM": 0.005672919116569472
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5326,
+          0
+        ],
+        [
+          5326,
+          1
+        ]
+      ],
+      "center": [
+        -0.3294014450421283,
+        2.283231753656805
+      ],
+      "firstVertex": 8418,
+      "lengthM": 0.02078748673480403,
+      "vertices": 84,
+      "widthM": 0.011953200967421385
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7223,
+          1
+        ]
+      ],
+      "center": [
+        -1.7153812596941602,
+        3.091128036066543
+      ],
+      "firstVertex": 8502,
+      "lengthM": 0.025773841940347722,
+      "vertices": 42,
+      "widthM": 0.010897537862076768
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7244,
+          1
+        ]
+      ],
+      "center": [
+        -3.5005174304501963,
+        0.08511196720767433
+      ],
+      "firstVertex": 8544,
+      "lengthM": 0.04628711125243035,
+      "vertices": 42,
+      "widthM": 0.023454163781197093
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7234,
+          1
+        ]
+      ],
+      "center": [
+        -3.017529038697457,
+        1.745294274757545
+      ],
+      "firstVertex": 8586,
+      "lengthM": 0.03923911813379969,
+      "vertices": 42,
+      "widthM": 0.019137734328071216
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7253,
+          0
+        ]
+      ],
+      "center": [
+        -3.344943770387438,
+        -1.4837659980788258
+      ],
+      "firstVertex": 8628,
+      "lengthM": 0.02089867987021657,
+      "vertices": 42,
+      "widthM": 0.010540665811308959
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6156,
+          0
+        ],
+        [
+          6282,
+          0
+        ],
+        [
+          6282,
+          1
+        ]
+      ],
+      "center": [
+        1.7063870102843284,
+        -2.0687127513447363
+      ],
+      "firstVertex": 8670,
+      "lengthM": 0.03889436003291574,
+      "vertices": 96,
+      "widthM": 0.012728596257203942
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7223,
+          1
+        ]
+      ],
+      "center": [
+        -1.7433512768757105,
+        3.095175985736354
+      ],
+      "firstVertex": 8766,
+      "lengthM": 0.04094555844109384,
+      "vertices": 42,
+      "widthM": 0.0236459208877673
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7208,
+          0
+        ]
+      ],
+      "center": [
+        0.8813622513286736,
+        3.498661936842584
+      ],
+      "firstVertex": 8808,
+      "lengthM": 0.02722480654786854,
+      "vertices": 42,
+      "widthM": 0.015570649653864397
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5078,
+          0
+        ],
+        [
+          5204,
+          1
+        ]
+      ],
+      "center": [
+        -0.7475809985201947,
+        2.101816322031876
+      ],
+      "firstVertex": 8850,
+      "lengthM": 0.03358632647580523,
+      "vertices": 84,
+      "widthM": 0.01456700313916615
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7359,
+          1
+        ]
+      ],
+      "center": [
+        -3.148453325547984,
+        1.9683421827548848
+      ],
+      "firstVertex": 8934,
+      "lengthM": 0.028466124910004473,
+      "vertices": 42,
+      "widthM": 0.012724084521050437
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7398,
+          0
+        ]
+      ],
+      "center": [
+        -0.755985305066103,
+        -3.927598116854304
+      ],
+      "firstVertex": 8976,
+      "lengthM": 0.03384945542492272,
+      "vertices": 42,
+      "widthM": 0.014032221200598289
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7253,
+          1
+        ]
+      ],
+      "center": [
+        -3.240097533124651,
+        -1.5500447631266487
+      ],
+      "firstVertex": 9018,
+      "lengthM": 0.04110792113164795,
+      "vertices": 42,
+      "widthM": 0.01946675149885159
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7147,
+          0
+        ],
+        [
+          7147,
+          1
+        ]
+      ],
+      "center": [
+        -0.4969268488244545,
+        -3.1547762795287024
+      ],
+      "firstVertex": 9060,
+      "lengthM": 0.025593104146585766,
+      "vertices": 54,
+      "widthM": 0.013001613319912288
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7265,
+          0
+        ],
+        [
+          7265,
+          1
+        ]
+      ],
+      "center": [
+        -1.8451422876900265,
+        -3.0922253212658966
+      ],
+      "firstVertex": 9114,
+      "lengthM": 0.02700189523412702,
+      "vertices": 90,
+      "widthM": 0.013321206364251976
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6346,
+          0
+        ]
+      ],
+      "center": [
+        -1.8644072314951652,
+        2.039539686028986
+      ],
+      "firstVertex": 9204,
+      "lengthM": 0.03999389326289451,
+      "vertices": 42,
+      "widthM": 0.014527228656350625
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6969,
+          0
+        ]
+      ],
+      "center": [
+        -1.1744947796530152,
+        2.85806818137295
+      ],
+      "firstVertex": 9246,
+      "lengthM": 0.032999628378992556,
+      "vertices": 42,
+      "widthM": 0.01537052253845906
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7428,
+          1
+        ]
+      ],
+      "center": [
+        3.5935523523934094,
+        -1.0342796537848686
+      ],
+      "firstVertex": 9288,
+      "lengthM": 0.014046325741279914,
+      "vertices": 42,
+      "widthM": 0.0061318585788266815
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6471,
+          1
+        ]
+      ],
+      "center": [
+        -1.8438807427303194,
+        2.124839236101108
+      ],
+      "firstVertex": 9330,
+      "lengthM": 0.015897031195128183,
+      "vertices": 42,
+      "widthM": 0.005913709897741031
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7155,
+          1
+        ]
+      ],
+      "center": [
+        0.7570562020090641,
+        -3.0609194877971593
+      ],
+      "firstVertex": 9372,
+      "lengthM": 0.03597618040493749,
+      "vertices": 42,
+      "widthM": 0.01764858164244821
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7097,
+          1
+        ]
+      ],
+      "center": [
+        -1.5240260894954671,
+        2.739426726918401
+      ],
+      "firstVertex": 9414,
+      "lengthM": 0.016969390571349538,
+      "vertices": 42,
+      "widthM": 0.009665551749321837
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7316,
+          1
+        ],
+        [
+          7317,
+          0
+        ]
+      ],
+      "center": [
+        3.477479867105391,
+        1.6800973057630486
+      ],
+      "firstVertex": 9456,
+      "lengthM": 0.023491450463417368,
+      "vertices": 66,
+      "widthM": 0.008372176305377581
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7152,
+          1
+        ]
+      ],
+      "center": [
+        0.36014127363631854,
+        -3.1544754620270647
+      ],
+      "firstVertex": 9522,
+      "lengthM": 0.015540267266242587,
+      "vertices": 42,
+      "widthM": 0.006613930367920224
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5843,
+          0
+        ],
+        [
+          5969,
+          0
+        ],
+        [
+          5969,
+          1
+        ]
+      ],
+      "center": [
+        -1.8069243717829977,
+        1.8108278064330943
+      ],
+      "firstVertex": 9564,
+      "lengthM": 0.030538182266044205,
+      "vertices": 96,
+      "widthM": 0.01641463383886352
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7073,
+          1
+        ],
+        [
+          7074,
+          0
+        ]
+      ],
+      "center": [
+        2.0600898221880453,
+        2.5775123403407214
+      ],
+      "firstVertex": 9660,
+      "lengthM": 0.029416253785366026,
+      "vertices": 78,
+      "widthM": 0.012652157223638386
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6798,
+          0
+        ]
+      ],
+      "center": [
+        2.804298675930278,
+        -0.8229302485695023
+      ],
+      "firstVertex": 9738,
+      "lengthM": 0.01793898686565543,
+      "vertices": 42,
+      "widthM": 0.007053276329161448
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6952,
+          0
+        ],
+        [
+          6952,
+          1
+        ]
+      ],
+      "center": [
+        1.2912926455628924,
+        2.829129337074688
+      ],
+      "firstVertex": 9780,
+      "lengthM": 0.014133090232674774,
+      "vertices": 90,
+      "widthM": 0.007208736902097216
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7231,
+          0
+        ]
+      ],
+      "center": [
+        -2.764522823080724,
+        2.2632271884780195
+      ],
+      "firstVertex": 9870,
+      "lengthM": 0.03837109191136329,
+      "vertices": 42,
+      "widthM": 0.014663204603788444
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7530,
+          1
+        ]
+      ],
+      "center": [
+        0.4913819961922723,
+        -4.105590420314758
+      ],
+      "firstVertex": 9912,
+      "lengthM": 0.01950875902409027,
+      "vertices": 42,
+      "widthM": 0.00693787457384791
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7195,
+          0
+        ]
+      ],
+      "center": [
+        2.802418696585473,
+        2.195132037831126
+      ],
+      "firstVertex": 9954,
+      "lengthM": 0.0369759222390662,
+      "vertices": 42,
+      "widthM": 0.020203125134847316
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7413,
+          1
+        ]
+      ],
+      "center": [
+        2.0612609845650542,
+        -3.286176224876725
+      ],
+      "firstVertex": 9996,
+      "lengthM": 0.028733131574767513,
+      "vertices": 42,
+      "widthM": 0.013657173341183418
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6779,
+          0
+        ],
+        [
+          6905,
+          1
+        ]
+      ],
+      "center": [
+        0.9737253232766152,
+        -2.7698841954716507
+      ],
+      "firstVertex": 10038,
+      "lengthM": 0.02315962696863565,
+      "vertices": 60,
+      "widthM": 0.012635235330348268
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7109,
+          0
+        ]
+      ],
+      "center": [
+        -2.996145090093521,
+        1.5228444310232003
+      ],
+      "firstVertex": 10098,
+      "lengthM": 0.017436233191713467,
+      "vertices": 42,
+      "widthM": 0.00566754373618867
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7172,
+          1
+        ]
+      ],
+      "center": [
+        2.924562454181782,
+        -1.4544298581618715
+      ],
+      "firstVertex": 10140,
+      "lengthM": 0.028828213692846737,
+      "vertices": 42,
+      "widthM": 0.013718431978438408
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7087,
+          1
+        ],
+        [
+          7088,
+          0
+        ]
+      ],
+      "center": [
+        -0.07613802680464143,
+        3.244217782165462
+      ],
+      "firstVertex": 10182,
+      "lengthM": 0.03167513652505522,
+      "vertices": 72,
+      "widthM": 0.016601666868895665
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6727,
+          0
+        ],
+        [
+          6853,
+          0
+        ],
+        [
+          6853,
+          1
+        ]
+      ],
+      "center": [
+        -2.3210680119275953,
+        1.844378722789342
+      ],
+      "firstVertex": 10254,
+      "lengthM": 0.04211405779893861,
+      "vertices": 84,
+      "widthM": 0.013663688363063734
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6601,
+          0
+        ],
+        [
+          6727,
+          1
+        ]
+      ],
+      "center": [
+        -2.284215378964803,
+        1.7736725809053695
+      ],
+      "firstVertex": 10338,
+      "lengthM": 0.02789826534869083,
+      "vertices": 84,
+      "widthM": 0.011917795657885392
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7094,
+          1
+        ]
+      ],
+      "center": [
+        -1.0702630575861374,
+        2.9572990183847523
+      ],
+      "firstVertex": 10422,
+      "lengthM": 0.024578303028252653,
+      "vertices": 42,
+      "widthM": 0.012820641663624488
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5697,
+          0
+        ],
+        [
+          5823,
+          1
+        ]
+      ],
+      "center": [
+        0.5271599250190011,
+        2.445794592414801
+      ],
+      "firstVertex": 10464,
+      "lengthM": 0.03442479117271828,
+      "vertices": 78,
+      "widthM": 0.013764519234305234
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5407,
+          0
+        ]
+      ],
+      "center": [
+        1.9959096098748539,
+        -1.1941814054637963
+      ],
+      "firstVertex": 10542,
+      "lengthM": 0.03886068395817916,
+      "vertices": 42,
+      "widthM": 0.020661925327353645
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7463,
+          0
+        ],
+        [
+          7463,
+          1
+        ]
+      ],
+      "center": [
+        0.48916253718338876,
+        4.02266031729312
+      ],
+      "firstVertex": 10584,
+      "lengthM": 0.04241010334933091,
+      "vertices": 84,
+      "widthM": 0.015780527489860995
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7331,
+          0
+        ],
+        [
+          7331,
+          1
+        ]
+      ],
+      "center": [
+        1.5132456026225665,
+        3.4020241079618234
+      ],
+      "firstVertex": 10668,
+      "lengthM": 0.024071121590815557,
+      "vertices": 78,
+      "widthM": 0.010356561337416845
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7074,
+          1
+        ]
+      ],
+      "center": [
+        1.8983426302577016,
+        2.577130017513346
+      ],
+      "firstVertex": 10746,
+      "lengthM": 0.02422231980258368,
+      "vertices": 42,
+      "widthM": 0.009802137792657747
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6533,
+          1
+        ]
+      ],
+      "center": [
+        1.7107344969678637,
+        -2.1955720404291883
+      ],
+      "firstVertex": 10788,
+      "lengthM": 0.01531468479006489,
+      "vertices": 42,
+      "widthM": 0.005366853891681785
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7281,
+          1
+        ]
+      ],
+      "center": [
+        0.8477322892636794,
+        -3.372031592926271
+      ],
+      "firstVertex": 10830,
+      "lengthM": 0.022675883741398145,
+      "vertices": 42,
+      "widthM": 0.010559902846594003
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7260,
+          0
+        ]
+      ],
+      "center": [
+        -2.575044163416797,
+        -2.547541411823985
+      ],
+      "firstVertex": 10872,
+      "lengthM": 0.0409958231058473,
+      "vertices": 42,
+      "widthM": 0.01860827845953341
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7243,
+          0
+        ]
+      ],
+      "center": [
+        -3.6334715449019943,
+        0.2763382208730425
+      ],
+      "firstVertex": 10914,
+      "lengthM": 0.016156054785209095,
+      "vertices": 42,
+      "widthM": 0.005944037009940312
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6925,
+          0
+        ],
+        [
+          6925,
+          1
+        ],
+        [
+          7051,
+          1
+        ]
+      ],
+      "center": [
+        2.9298701157651994,
+        -0.6272765389257646
+      ],
+      "firstVertex": 10956,
+      "lengthM": 0.033167685432493675,
+      "vertices": 102,
+      "widthM": 0.01821590458673539
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7389,
+          1
+        ]
+      ],
+      "center": [
+        -2.257586440061817,
+        -2.9546622557824644
+      ],
+      "firstVertex": 11058,
+      "lengthM": 0.029288446945116845,
+      "vertices": 42,
+      "widthM": 0.014583393581744085
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7165,
+          0
+        ]
+      ],
+      "center": [
+        2.189185828289176,
+        -2.4476223795893897
+      ],
+      "firstVertex": 11100,
+      "lengthM": 0.014716193912464122,
+      "vertices": 42,
+      "widthM": 0.005798233330705294
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7316,
+          0
+        ],
+        [
+          7316,
+          1
+        ]
+      ],
+      "center": [
+        3.4398064777139847,
+        1.4946481780746685
+      ],
+      "firstVertex": 11142,
+      "lengthM": 0.045341033233177175,
+      "vertices": 72,
+      "widthM": 0.015370855611016355
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7017,
+          1
+        ]
+      ],
+      "center": [
+        -0.9826346770669714,
+        -2.860460134271616
+      ],
+      "firstVertex": 11214,
+      "lengthM": 0.02081053427819496,
+      "vertices": 42,
+      "widthM": 0.009050498978158121
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7312,
+          0
+        ]
+      ],
+      "center": [
+        3.888241117288274,
+        0.8869065625177424
+      ],
+      "firstVertex": 11256,
+      "lengthM": 0.03372678863601081,
+      "vertices": 42,
+      "widthM": 0.011135291535874876
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7115,
+          1
+        ]
+      ],
+      "center": [
+        -3.1203973006048895,
+        0.5626725771040721
+      ],
+      "firstVertex": 11298,
+      "lengthM": 0.03455927449285758,
+      "vertices": 42,
+      "widthM": 0.011197039659063166
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7268,
+          1
+        ]
+      ],
+      "center": [
+        -1.3344426199265094,
+        -3.254618978355543
+      ],
+      "firstVertex": 11340,
+      "lengthM": 0.046246234640021304,
+      "vertices": 42,
+      "widthM": 0.02067838359958511
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7429,
+          0
+        ]
+      ],
+      "center": [
+        3.9263662526046303,
+        -0.8235030178979272
+      ],
+      "firstVertex": 11382,
+      "lengthM": 0.020904222480897853,
+      "vertices": 42,
+      "widthM": 0.006848285233539811
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7195,
+          1
+        ]
+      ],
+      "center": [
+        2.7021314295799677,
+        2.22927476058174
+      ],
+      "firstVertex": 11424,
+      "lengthM": 0.023723589675461572,
+      "vertices": 42,
+      "widthM": 0.011369308633303554
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7250,
+          1
+        ]
+      ],
+      "center": [
+        -3.4092067744199155,
+        -1.004353121820877
+      ],
+      "firstVertex": 11466,
+      "lengthM": 0.029384333517721524,
+      "vertices": 42,
+      "widthM": 0.011799768383151232
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7524,
+          1
+        ]
+      ],
+      "center": [
+        -0.845218975988093,
+        -4.045174689437694
+      ],
+      "firstVertex": 11508,
+      "lengthM": 0.015464021413100602,
+      "vertices": 42,
+      "widthM": 0.0058290555350694676
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7139,
+          0
+        ],
+        [
+          7265,
+          1
+        ]
+      ],
+      "center": [
+        -1.771185083061285,
+        -2.898034589564552
+      ],
+      "firstVertex": 11550,
+      "lengthM": 0.03471657986218991,
+      "vertices": 90,
+      "widthM": 0.01781910904154674
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7384,
+          0
+        ]
+      ],
+      "center": [
+        -3.1552475768696917,
+        -2.48389891708922
+      ],
+      "firstVertex": 11640,
+      "lengthM": 0.019847181665369532,
+      "vertices": 42,
+      "widthM": 0.00765408753839113
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5969,
+          0
+        ],
+        [
+          5969,
+          1
+        ],
+        [
+          6095,
+          1
+        ]
+      ],
+      "center": [
+        -1.9050098098866606,
+        1.8009779870514464
+      ],
+      "firstVertex": 11682,
+      "lengthM": 0.0398220859561854,
+      "vertices": 90,
+      "widthM": 0.012959433191955179
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7553,
+          1
+        ]
+      ],
+      "center": [
+        3.830571911398918,
+        -1.354405984513841
+      ],
+      "firstVertex": 11772,
+      "lengthM": 0.014584901634146188,
+      "vertices": 42,
+      "widthM": 0.007521688420958684
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6954,
+          0
+        ]
+      ],
+      "center": [
+        1.106606059493509,
+        2.8594424551388187
+      ],
+      "firstVertex": 11814,
+      "lengthM": 0.024058683826481346,
+      "vertices": 42,
+      "widthM": 0.010630495486081986
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7267,
+          1
+        ]
+      ],
+      "center": [
+        -1.4884873438962698,
+        -3.2135660650783877
+      ],
+      "firstVertex": 11856,
+      "lengthM": 0.03648579038784957,
+      "vertices": 42,
+      "widthM": 0.01727973217282976
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7331,
+          1
+        ]
+      ],
+      "center": [
+        1.4546017148621404,
+        3.474012306388838
+      ],
+      "firstVertex": 11898,
+      "lengthM": 0.03240764522005674,
+      "vertices": 42,
+      "widthM": 0.012137197761016223
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7370,
+          1
+        ]
+      ],
+      "center": [
+        -3.9493850666473196,
+        0.009250711198816042
+      ],
+      "firstVertex": 11940,
+      "lengthM": 0.014506904661160622,
+      "vertices": 42,
+      "widthM": 0.00816219700788236
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7434,
+          1
+        ],
+        [
+          7435,
+          0
+        ]
+      ],
+      "center": [
+        4.105087838660216,
+        0.20202368920616554
+      ],
+      "firstVertex": 11982,
+      "lengthM": 0.02037687633518693,
+      "vertices": 78,
+      "widthM": 0.007718880236536103
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7203,
+          0
+        ]
+      ],
+      "center": [
+        1.771271146980287,
+        3.2136859106028783
+      ],
+      "firstVertex": 12060,
+      "lengthM": 0.037796713857048005,
+      "vertices": 42,
+      "widthM": 0.01639077249796001
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6343,
+          0
+        ]
+      ],
+      "center": [
+        -1.5498194840809152,
+        2.2889790321061643
+      ],
+      "firstVertex": 12102,
+      "lengthM": 0.022506579113691635,
+      "vertices": 42,
+      "widthM": 0.007760637083524249
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6861,
+          1
+        ],
+        [
+          6862,
+          0
+        ]
+      ],
+      "center": [
+        -2.864050503770485,
+        0.727046503904015
+      ],
+      "firstVertex": 12144,
+      "lengthM": 0.014742618231621327,
+      "vertices": 78,
+      "widthM": 0.005992804897943235
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7398,
+          0
+        ]
+      ],
+      "center": [
+        -0.8158814807740216,
+        -3.662644801432729
+      ],
+      "firstVertex": 12222,
+      "lengthM": 0.018700704966730475,
+      "vertices": 42,
+      "widthM": 0.006144686360702306
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6865,
+          0
+        ]
+      ],
+      "center": [
+        -2.9670996635107882,
+        0.2355178054248963
+      ],
+      "firstVertex": 12264,
+      "lengthM": 0.022771259094233425,
+      "vertices": 42,
+      "widthM": 0.007394207837641757
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7428,
+          0
+        ]
+      ],
+      "center": [
+        3.6953263459311962,
+        -1.0710559831540296
+      ],
+      "firstVertex": 12306,
+      "lengthM": 0.020677787490378907,
+      "vertices": 42,
+      "widthM": 0.011276061571736017
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7361,
+          0
+        ]
+      ],
+      "center": [
+        -3.528602023126316,
+        1.8406435937449448
+      ],
+      "firstVertex": 12348,
+      "lengthM": 0.014833407021297719,
+      "vertices": 42,
+      "widthM": 0.006409158405840483
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6056,
+          1
+        ],
+        [
+          6057,
+          0
+        ]
+      ],
+      "center": [
+        2.383957656024524,
+        1.1427386259208028
+      ],
+      "firstVertex": 12390,
+      "lengthM": 0.016205002971352876,
+      "vertices": 54,
+      "widthM": 0.007760708569750881
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7389,
+          0
+        ],
+        [
+          7389,
+          1
+        ]
+      ],
+      "center": [
+        -2.3178047877555206,
+        -3.0497884903036225
+      ],
+      "firstVertex": 12444,
+      "lengthM": 0.02234604557141773,
+      "vertices": 66,
+      "widthM": 0.011271531338523122
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7251,
+          1
+        ]
+      ],
+      "center": [
+        -3.382231009777459,
+        -1.1967872995029225
+      ],
+      "firstVertex": 12510,
+      "lengthM": 0.018129805911064223,
+      "vertices": 42,
+      "widthM": 0.008168265992338048
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6317,
+          0
+        ]
+      ],
+      "center": [
+        1.8047313124103272,
+        2.0992246610841416
+      ],
+      "firstVertex": 12552,
+      "lengthM": 0.020192181448872915,
+      "vertices": 42,
+      "widthM": 0.010752234257865255
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7442,
+          1
+        ]
+      ],
+      "center": [
+        3.7008593369388088,
+        1.7438168008442538
+      ],
+      "firstVertex": 12594,
+      "lengthM": 0.03773828275365586,
+      "vertices": 42,
+      "widthM": 0.01841626272393825
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7442,
+          1
+        ]
+      ],
+      "center": [
+        3.730617540302486,
+        1.7501683452355978
+      ],
+      "firstVertex": 12636,
+      "lengthM": 0.02573062976390205,
+      "vertices": 42,
+      "widthM": 0.014633840683121107
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7233,
+          0
+        ]
+      ],
+      "center": [
+        -3.0915663308890813,
+        1.9351917922183723
+      ],
+      "firstVertex": 12678,
+      "lengthM": 0.019877565965432355,
+      "vertices": 42,
+      "widthM": 0.0081531588876401
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7274,
+          0
+        ]
+      ],
+      "center": [
+        -0.3672502679053693,
+        -3.662648199326996
+      ],
+      "firstVertex": 12720,
+      "lengthM": 0.017291796255331532,
+      "vertices": 42,
+      "widthM": 0.0072620198953979595
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7494,
+          1
+        ]
+      ],
+      "center": [
+        -4.078622094979059,
+        0.496705374642322
+      ],
+      "firstVertex": 12762,
+      "lengthM": 0.02941866180980953,
+      "vertices": 42,
+      "widthM": 0.012750221455744976
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6945,
+          0
+        ]
+      ],
+      "center": [
+        2.2300256896743935,
+        2.0939907711027654
+      ],
+      "firstVertex": 12804,
+      "lengthM": 0.028205068259710236,
+      "vertices": 42,
+      "widthM": 0.0095334820405993
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7025,
+          1
+        ]
+      ],
+      "center": [
+        0.20053025668865576,
+        -3.0304963886776872
+      ],
+      "firstVertex": 12846,
+      "lengthM": 0.020152127055878946,
+      "vertices": 42,
+      "widthM": 0.008537986715549147
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6070,
+          0
+        ],
+        [
+          6196,
+          0
+        ],
+        [
+          6196,
+          1
+        ]
+      ],
+      "center": [
+        1.2011338320990808,
+        2.3821275520848193
+      ],
+      "firstVertex": 12888,
+      "lengthM": 0.037478698404235775,
+      "vertices": 108,
+      "widthM": 0.015279328046290844
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6153,
+          0
+        ],
+        [
+          6153,
+          1
+        ]
+      ],
+      "center": [
+        1.3932792166982422,
+        -2.252940147949639
+      ],
+      "firstVertex": 12996,
+      "lengthM": 0.027792094976495908,
+      "vertices": 84,
+      "widthM": 0.00958393404857318
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7262,
+          0
+        ]
+      ],
+      "center": [
+        -2.3234523071970785,
+        -2.730533858941065
+      ],
+      "firstVertex": 13080,
+      "lengthM": 0.044513349283124615,
+      "vertices": 42,
+      "widthM": 0.017574324859581478
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7428,
+          1
+        ]
+      ],
+      "center": [
+        3.6587695278083707,
+        -0.9741875437085845
+      ],
+      "firstVertex": 13122,
+      "lengthM": 0.027794424563793038,
+      "vertices": 42,
+      "widthM": 0.011575313642462517
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7338,
+          1
+        ]
+      ],
+      "center": [
+        0.11619594985328696,
+        3.8887048405447846
+      ],
+      "firstVertex": 13164,
+      "lengthM": 0.03484984701273533,
+      "vertices": 42,
+      "widthM": 0.01762998431248416
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7429,
+          1
+        ],
+        [
+          7430,
+          0
+        ]
+      ],
+      "center": [
+        3.7216404054517103,
+        -0.7586643030060785
+      ],
+      "firstVertex": 13206,
+      "lengthM": 0.02382402197694424,
+      "vertices": 66,
+      "widthM": 0.01375968171831078
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7203,
+          1
+        ],
+        [
+          7204,
+          0
+        ]
+      ],
+      "center": [
+        1.6733353449204555,
+        3.2426256889832583
+      ],
+      "firstVertex": 13272,
+      "lengthM": 0.032146161768532466,
+      "vertices": 60,
+      "widthM": 0.01207010534970158
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5326,
+          0
+        ]
+      ],
+      "center": [
+        -0.3051747182415552,
+        2.288570359938438
+      ],
+      "firstVertex": 13332,
+      "lengthM": 0.0245273428359859,
+      "vertices": 42,
+      "widthM": 0.010368171964303787
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6900,
+          0
+        ],
+        [
+          7026,
+          1
+        ]
+      ],
+      "center": [
+        0.2718020450713947,
+        -2.9853161102878576
+      ],
+      "firstVertex": 13374,
+      "lengthM": 0.02997815197788674,
+      "vertices": 84,
+      "widthM": 0.013714700734082675
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7373,
+          0
+        ]
+      ],
+      "center": [
+        -3.9576309035877286,
+        -0.5610580692309091
+      ],
+      "firstVertex": 13458,
+      "lengthM": 0.023897567992909142,
+      "vertices": 42,
+      "widthM": 0.011336981350213528
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6144,
+          1
+        ]
+      ],
+      "center": [
+        0.2702896503183023,
+        -2.6104827606893557
+      ],
+      "firstVertex": 13500,
+      "lengthM": 0.027754990271363817,
+      "vertices": 42,
+      "widthM": 0.010894801411316907
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6639,
+          0
+        ],
+        [
+          6765,
+          1
+        ]
+      ],
+      "center": [
+        -1.0017440219679932,
+        -2.7080370575859214
+      ],
+      "firstVertex": 13542,
+      "lengthM": 0.02879481347429945,
+      "vertices": 84,
+      "widthM": 0.012797741086292024
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6210,
+          0
+        ],
+        [
+          6210,
+          1
+        ]
+      ],
+      "center": [
+        -0.6624733674722618,
+        2.6055210120880776
+      ],
+      "firstVertex": 13626,
+      "lengthM": 0.02358391765939899,
+      "vertices": 60,
+      "widthM": 0.00976725534338619
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7274,
+          0
+        ]
+      ],
+      "center": [
+        -0.4064056501408775,
+        -3.607429688038295
+      ],
+      "firstVertex": 13686,
+      "lengthM": 0.027555373718526312,
+      "vertices": 42,
+      "widthM": 0.011099298664597499
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6950,
+          1
+        ]
+      ],
+      "center": [
+        1.5153332558132755,
+        2.6024579487005006
+      ],
+      "firstVertex": 13728,
+      "lengthM": 0.023665465401447823,
+      "vertices": 42,
+      "widthM": 0.009614318717268627
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7146,
+          0
+        ]
+      ],
+      "center": [
+        -0.6947581820373072,
+        -3.241303627566099
+      ],
+      "firstVertex": 13770,
+      "lengthM": 0.025895466736393754,
+      "vertices": 42,
+      "widthM": 0.012797503132574646
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7309,
+          1
+        ]
+      ],
+      "center": [
+        3.921733467511542,
+        0.36363463920653505
+      ],
+      "firstVertex": 13812,
+      "lengthM": 0.028384913248399125,
+      "vertices": 42,
+      "widthM": 0.009115925467684883
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7366,
+          0
+        ]
+      ],
+      "center": [
+        -3.885470136895988,
+        0.9788045762574926
+      ],
+      "firstVertex": 13854,
+      "lengthM": 0.01727245681700145,
+      "vertices": 42,
+      "widthM": 0.009323752648818797
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6693,
+          1
+        ],
+        [
+          6694,
+          0
+        ]
+      ],
+      "center": [
+        2.0351303163003127,
+        2.0898261702217997
+      ],
+      "firstVertex": 13896,
+      "lengthM": 0.02185843918509344,
+      "vertices": 84,
+      "widthM": 0.011677246356465575
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6284,
+          0
+        ]
+      ],
+      "center": [
+        1.9427136462829875,
+        -1.8979245055652045
+      ],
+      "firstVertex": 13980,
+      "lengthM": 0.016331340765740436,
+      "vertices": 42,
+      "widthM": 0.008860375388793435
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7447,
+          1
+        ]
+      ],
+      "center": [
+        3.187762367034562,
+        2.478027806301853
+      ],
+      "firstVertex": 14022,
+      "lengthM": 0.022115668950824556,
+      "vertices": 42,
+      "widthM": 0.009569559061865063
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7242,
+          0
+        ],
+        [
+          7368,
+          1
+        ]
+      ],
+      "center": [
+        -3.639645435514235,
+        0.5264020242330272
+      ],
+      "firstVertex": 14064,
+      "lengthM": 0.044592320614241,
+      "vertices": 54,
+      "widthM": 0.02266213555671274
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7422,
+          0
+        ]
+      ],
+      "center": [
+        3.278088474465493,
+        -2.1847227353435663
+      ],
+      "firstVertex": 14118,
+      "lengthM": 0.033031737740261774,
+      "vertices": 42,
+      "widthM": 0.0183910398194685
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7262,
+          1
+        ]
+      ],
+      "center": [
+        -2.224483940714106,
+        -2.61161323556348
+      ],
+      "firstVertex": 14160,
+      "lengthM": 0.025269934169986387,
+      "vertices": 42,
+      "widthM": 0.012557431260716012
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7293,
+          0
+        ],
+        [
+          7293,
+          1
+        ]
+      ],
+      "center": [
+        2.5158919231587262,
+        -2.3144764623075327
+      ],
+      "firstVertex": 14202,
+      "lengthM": 0.02326393257143751,
+      "vertices": 90,
+      "widthM": 0.012902652299466397
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7324,
+          0
+        ]
+      ],
+      "center": [
+        2.6131953360698343,
+        2.7384444464730997
+      ],
+      "firstVertex": 14292,
+      "lengthM": 0.021193723258750165,
+      "vertices": 42,
+      "widthM": 0.009130291148788761
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7546,
+          1
+        ]
+      ],
+      "center": [
+        3.144180535461299,
+        -2.5483303304231555
+      ],
+      "firstVertex": 14334,
+      "lengthM": 0.03384966893972219,
+      "vertices": 42,
+      "widthM": 0.014658914970668714
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6465,
+          1
+        ]
+      ],
+      "center": [
+        -1.1313528407743831,
+        2.58042154556359
+      ],
+      "firstVertex": 14376,
+      "lengthM": 0.018860135469337812,
+      "vertices": 42,
+      "widthM": 0.008462621969750814
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6969,
+          0
+        ]
+      ],
+      "center": [
+        -1.162705289125987,
+        2.8361784200705618
+      ],
+      "firstVertex": 14418,
+      "lengthM": 0.04047898148310598,
+      "vertices": 42,
+      "widthM": 0.019723184721258464
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7377,
+          1
+        ],
+        [
+          7378,
+          0
+        ]
+      ],
+      "center": [
+        -3.7275498977110493,
+        -1.3590978464560113
+      ],
+      "firstVertex": 14460,
+      "lengthM": 0.030244435006379987,
+      "vertices": 84,
+      "widthM": 0.014741698471269825
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7291,
+          1
+        ]
+      ],
+      "center": [
+        2.3762482962708678,
+        -2.5403495436356995
+      ],
+      "firstVertex": 14544,
+      "lengthM": 0.023695269454036126,
+      "vertices": 42,
+      "widthM": 0.01265882643437019
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7537,
+          1
+        ],
+        [
+          7538,
+          0
+        ]
+      ],
+      "center": [
+        1.8767194605536766,
+        -3.691586272032104
+      ],
+      "firstVertex": 14586,
+      "lengthM": 0.03323096065970905,
+      "vertices": 54,
+      "widthM": 0.014031143918793012
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7495,
+          1
+        ]
+      ],
+      "center": [
+        -4.087536537323351,
+        0.21271091450310742
+      ],
+      "firstVertex": 14640,
+      "lengthM": 0.016242057334497406,
+      "vertices": 42,
+      "widthM": 0.005351944379267212
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7347,
+          0
+        ]
+      ],
+      "center": [
+        -1.5831584079500471,
+        3.6660618294085303
+      ],
+      "firstVertex": 14682,
+      "lengthM": 0.01853747048289808,
+      "vertices": 42,
+      "widthM": 0.010183755624978343
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7008,
+          0
+        ],
+        [
+          7008,
+          1
+        ]
+      ],
+      "center": [
+        -2.194723471673746,
+        -2.102300343335223
+      ],
+      "firstVertex": 14724,
+      "lengthM": 0.0428632761477958,
+      "vertices": 84,
+      "widthM": 0.016143200894806038
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7392,
+          0
+        ]
+      ],
+      "center": [
+        -1.896093528687075,
+        -3.375574327336816
+      ],
+      "firstVertex": 14808,
+      "lengthM": 0.01902168922176605,
+      "vertices": 42,
+      "widthM": 0.007235652113360784
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7130,
+          1
+        ],
+        [
+          7131,
+          0
+        ]
+      ],
+      "center": [
+        -2.6133624715522634,
+        -1.7821548076125682
+      ],
+      "firstVertex": 14850,
+      "lengthM": 0.03928707685145948,
+      "vertices": 90,
+      "widthM": 0.01798635553672556
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7379,
+          1
+        ]
+      ],
+      "center": [
+        -3.380828181923542,
+        -1.554021145879025
+      ],
+      "firstVertex": 14940,
+      "lengthM": 0.022384230505513802,
+      "vertices": 42,
+      "widthM": 0.011276226660592076
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7447,
+          1
+        ]
+      ],
+      "center": [
+        3.2138885535824233,
+        2.5424526129680203
+      ],
+      "firstVertex": 14982,
+      "lengthM": 0.021796222001242864,
+      "vertices": 42,
+      "widthM": 0.011501218228080007
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6968,
+          0
+        ],
+        [
+          6968,
+          1
+        ]
+      ],
+      "center": [
+        -1.0410279616966847,
+        2.8589266119362104
+      ],
+      "firstVertex": 15024,
+      "lengthM": 0.04025106290641668,
+      "vertices": 66,
+      "widthM": 0.016703515164349488
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7334,
+          0
+        ]
+      ],
+      "center": [
+        0.9518788349597074,
+        3.8860496408517964
+      ],
+      "firstVertex": 15090,
+      "lengthM": 0.014700076141972492,
+      "vertices": 42,
+      "widthM": 0.008462166325533496
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7547,
+          0
+        ],
+        [
+          7547,
+          1
+        ]
+      ],
+      "center": [
+        3.306635735234904,
+        -2.442966275622414
+      ],
+      "firstVertex": 15132,
+      "lengthM": 0.021890495014909916,
+      "vertices": 72,
+      "widthM": 0.01171545732048836
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7463,
+          0
+        ]
+      ],
+      "center": [
+        0.4925720561745406,
+        4.117766457927361
+      ],
+      "firstVertex": 15204,
+      "lengthM": 0.017461120021062104,
+      "vertices": 42,
+      "widthM": 0.006794315505750175
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7061,
+          0
+        ]
+      ],
+      "center": [
+        3.1834218809562724,
+        0.8431701919820247
+      ],
+      "firstVertex": 15246,
+      "lengthM": 0.027664653741068176,
+      "vertices": 42,
+      "widthM": 0.014157762778564788
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7451,
+          1
+        ],
+        [
+          7452,
+          0
+        ]
+      ],
+      "center": [
+        2.5747985839932603,
+        3.221512680712223
+      ],
+      "firstVertex": 15288,
+      "lengthM": 0.019923753988653425,
+      "vertices": 66,
+      "widthM": 0.006513997918985359
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5746,
+          1
+        ]
+      ],
+      "center": [
+        -1.9027455344881314,
+        -1.5812081103264397
+      ],
+      "firstVertex": 15354,
+      "lengthM": 0.016198936806404895,
+      "vertices": 42,
+      "widthM": 0.006304467304305446
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6056,
+          0
+        ],
+        [
+          6056,
+          1
+        ],
+        [
+          6182,
+          1
+        ]
+      ],
+      "center": [
+        2.408490537903342,
+        1.1428839342375223
+      ],
+      "firstVertex": 15396,
+      "lengthM": 0.045134400582867884,
+      "vertices": 132,
+      "widthM": 0.01534892995350096
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7540,
+          0
+        ],
+        [
+          7540,
+          1
+        ]
+      ],
+      "center": [
+        2.1962023756817093,
+        -3.381285855616592
+      ],
+      "firstVertex": 15528,
+      "lengthM": 0.020683860043415093,
+      "vertices": 66,
+      "widthM": 0.011239952380851848
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6202,
+          0
+        ],
+        [
+          6328,
+          1
+        ]
+      ],
+      "center": [
+        0.40209086891309376,
+        2.6987107535249457
+      ],
+      "firstVertex": 15594,
+      "lengthM": 0.0151172066581346,
+      "vertices": 66,
+      "widthM": 0.008545920487914914
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7413,
+          1
+        ],
+        [
+          7414,
+          0
+        ]
+      ],
+      "center": [
+        2.0070129758075765,
+        -3.1226137223918125
+      ],
+      "firstVertex": 15660,
+      "lengthM": 0.0391791572416822,
+      "vertices": 72,
+      "widthM": 0.019183489286271477
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7141,
+          1
+        ]
+      ],
+      "center": [
+        -1.396777796238501,
+        -2.9619699072599093
+      ],
+      "firstVertex": 15732,
+      "lengthM": 0.021536719071868854,
+      "vertices": 42,
+      "widthM": 0.011297410720313593
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7452,
+          1
+        ]
+      ],
+      "center": [
+        2.5131222143760734,
+        3.255336391873307
+      ],
+      "firstVertex": 15774,
+      "lengthM": 0.014125968914260613,
+      "vertices": 42,
+      "widthM": 0.004663376754693949
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5776,
+          0
+        ],
+        [
+          5776,
+          1
+        ],
+        [
+          5777,
+          0
+        ],
+        [
+          5902,
+          1
+        ]
+      ],
+      "center": [
+        1.455097804396388,
+        -2.0253116960094104
+      ],
+      "firstVertex": 15816,
+      "lengthM": 0.045433870249967555,
+      "vertices": 126,
+      "widthM": 0.020308166503624894
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7268,
+          1
+        ]
+      ],
+      "center": [
+        -1.3609731598327075,
+        -3.2485026292178882
+      ],
+      "firstVertex": 15942,
+      "lengthM": 0.03896500084909133,
+      "vertices": 42,
+      "widthM": 0.01329952051130172
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5227,
+          1
+        ],
+        [
+          5228,
+          0
+        ]
+      ],
+      "center": [
+        -2.2624162104485355,
+        0.10917321596060159
+      ],
+      "firstVertex": 15984,
+      "lengthM": 0.025090542855893072,
+      "vertices": 72,
+      "widthM": 0.008394405140157329
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6945,
+          1
+        ],
+        [
+          6946,
+          0
+        ]
+      ],
+      "center": [
+        2.101046794684919,
+        2.1542016639110635
+      ],
+      "firstVertex": 16056,
+      "lengthM": 0.024348975618143955,
+      "vertices": 90,
+      "widthM": 0.01249584424299004
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7484,
+          1
+        ],
+        [
+          7485,
+          0
+        ]
+      ],
+      "center": [
+        -3.4128789431509197,
+        2.324348530951534
+      ],
+      "firstVertex": 16146,
+      "lengthM": 0.022197541254647443,
+      "vertices": 84,
+      "widthM": 0.009182930047671496
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7262,
+          0
+        ],
+        [
+          7262,
+          1
+        ]
+      ],
+      "center": [
+        -2.2899585578645474,
+        -2.741845377402167
+      ],
+      "firstVertex": 16230,
+      "lengthM": 0.03943172792139656,
+      "vertices": 66,
+      "widthM": 0.019915966720271867
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5407,
+          0
+        ],
+        [
+          5533,
+          1
+        ]
+      ],
+      "center": [
+        2.029793341360742,
+        -1.171086226265471
+      ],
+      "firstVertex": 16296,
+      "lengthM": 0.016119373918075657,
+      "vertices": 78,
+      "widthM": 0.008993724291843678
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7253,
+          0
+        ]
+      ],
+      "center": [
+        -3.2860817288664506,
+        -1.428203016530623
+      ],
+      "firstVertex": 16374,
+      "lengthM": 0.032120900714254476,
+      "vertices": 42,
+      "widthM": 0.01040708655817871
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7237,
+          1
+        ],
+        [
+          7238,
+          0
+        ]
+      ],
+      "center": [
+        -3.373431482969242,
+        1.2335244871522715
+      ],
+      "firstVertex": 16416,
+      "lengthM": 0.02728778561715679,
+      "vertices": 72,
+      "widthM": 0.014471454113638996
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7278,
+          0
+        ]
+      ],
+      "center": [
+        0.3750281805165452,
+        -3.663949358978965
+      ],
+      "firstVertex": 16488,
+      "lengthM": 0.024443355743206108,
+      "vertices": 42,
+      "widthM": 0.008355506020078852
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7420,
+          0
+        ]
+      ],
+      "center": [
+        2.892238125356039,
+        -2.4093096614669545
+      ],
+      "firstVertex": 16530,
+      "lengthM": 0.03157857438460349,
+      "vertices": 42,
+      "widthM": 0.01089436050696075
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7519,
+          1
+        ],
+        [
+          7520,
+          0
+        ],
+        [
+          7520,
+          1
+        ]
+      ],
+      "center": [
+        -1.6546707023828686,
+        -3.6905727956750174
+      ],
+      "firstVertex": 16572,
+      "lengthM": 0.023623574047492994,
+      "vertices": 96,
+      "widthM": 0.012666480607382935
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7141,
+          0
+        ]
+      ],
+      "center": [
+        -1.4637829912879745,
+        -3.017116490600243
+      ],
+      "firstVertex": 16668,
+      "lengthM": 0.015595812638210619,
+      "vertices": 42,
+      "widthM": 0.005629007156288374
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7334,
+          1
+        ],
+        [
+          7335,
+          0
+        ]
+      ],
+      "center": [
+        0.8753167860358015,
+        3.8527100344955585
+      ],
+      "firstVertex": 16710,
+      "lengthM": 0.02696214600083924,
+      "vertices": 78,
+      "widthM": 0.01558163502276057
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7406,
+          0
+        ]
+      ],
+      "center": [
+        0.7443101851575413,
+        -3.8813097167620687
+      ],
+      "firstVertex": 16788,
+      "lengthM": 0.04551346943285952,
+      "vertices": 42,
+      "widthM": 0.02499970512947927
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7293,
+          0
+        ],
+        [
+          7293,
+          1
+        ]
+      ],
+      "center": [
+        2.545915193051968,
+        -2.312237794097092
+      ],
+      "firstVertex": 16830,
+      "lengthM": 0.024175629869126046,
+      "vertices": 54,
+      "widthM": 0.010335053567837404
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7439,
+          0
+        ]
+      ],
+      "center": [
+        3.9177522672414717,
+        1.0043566570505877
+      ],
+      "firstVertex": 16884,
+      "lengthM": 0.01760642583715061,
+      "vertices": 42,
+      "widthM": 0.006444648662389308
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6270,
+          1
+        ]
+      ],
+      "center": [
+        0.3023110404394451,
+        -2.6699224647241677
+      ],
+      "firstVertex": 16926,
+      "lengthM": 0.02000485739619208,
+      "vertices": 42,
+      "widthM": 0.010168221391088693
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7109,
+          0
+        ],
+        [
+          7235,
+          1
+        ]
+      ],
+      "center": [
+        -2.98713330781803,
+        1.579676286181524
+      ],
+      "firstVertex": 16968,
+      "lengthM": 0.035499456239264295,
+      "vertices": 54,
+      "widthM": 0.013503326655730487
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7447,
+          0
+        ],
+        [
+          7447,
+          1
+        ]
+      ],
+      "center": [
+        3.2086677227438063,
+        2.47583937905169
+      ],
+      "firstVertex": 17022,
+      "lengthM": 0.03717144845818931,
+      "vertices": 54,
+      "widthM": 0.02141536578903283
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7331,
+          1
+        ]
+      ],
+      "center": [
+        1.4490799294992494,
+        3.467874347036547
+      ],
+      "firstVertex": 17076,
+      "lengthM": 0.02824842189366593,
+      "vertices": 42,
+      "widthM": 0.013089646814024988
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6024,
+          0
+        ],
+        [
+          6024,
+          1
+        ]
+      ],
+      "center": [
+        1.0082078481002705,
+        -2.39064704114604
+      ],
+      "firstVertex": 17118,
+      "lengthM": 0.0179820165102388,
+      "vertices": 54,
+      "widthM": 0.00663656706870333
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6317,
+          0
+        ],
+        [
+          6443,
+          0
+        ],
+        [
+          6443,
+          1
+        ]
+      ],
+      "center": [
+        1.8079244571920796,
+        2.103365796645001
+      ],
+      "firstVertex": 17172,
+      "lengthM": 0.041026119583532195,
+      "vertices": 90,
+      "widthM": 0.018020539182851854
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7366,
+          0
+        ]
+      ],
+      "center": [
+        -3.7323753180591717,
+        0.9059149446447812
+      ],
+      "firstVertex": 17262,
+      "lengthM": 0.023166085604284913,
+      "vertices": 42,
+      "widthM": 0.011483804226973824
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7141,
+          0
+        ]
+      ],
+      "center": [
+        -1.423139372305715,
+        -2.9588921788328753
+      ],
+      "firstVertex": 17304,
+      "lengthM": 0.03383486336730053,
+      "vertices": 42,
+      "widthM": 0.017764433905677203
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7020,
+          1
+        ]
+      ],
+      "center": [
+        -0.5892096261582376,
+        -2.986339747128326
+      ],
+      "firstVertex": 17346,
+      "lengthM": 0.017816416687901904,
+      "vertices": 42,
+      "widthM": 0.00852306845312828
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6963,
+          0
+        ]
+      ],
+      "center": [
+        -0.26728235550324975,
+        3.053987482223933
+      ],
+      "firstVertex": 17388,
+      "lengthM": 0.02185775562231328,
+      "vertices": 42,
+      "widthM": 0.008257403785738446
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6270,
+          0
+        ],
+        [
+          6270,
+          1
+        ],
+        [
+          6271,
+          0
+        ],
+        [
+          6396,
+          1
+        ],
+        [
+          6397,
+          0
+        ],
+        [
+          6397,
+          1
+        ]
+      ],
+      "center": [
+        0.3314356160879024,
+        -2.704969186324294
+      ],
+      "firstVertex": 17430,
+      "lengthM": 0.0336227782158505,
+      "vertices": 162,
+      "widthM": 0.014712031688499109
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7495,
+          1
+        ]
+      ],
+      "center": [
+        -4.0473286152602626,
+        0.20858155193181105
+      ],
+      "firstVertex": 17592,
+      "lengthM": 0.014895658390332694,
+      "vertices": 42,
+      "widthM": 0.005404583019807646
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6945,
+          0
+        ]
+      ],
+      "center": [
+        2.2177667511995764,
+        2.1208822371837694
+      ],
+      "firstVertex": 17634,
+      "lengthM": 0.02713332493521168,
+      "vertices": 42,
+      "widthM": 0.013653497821506138
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7020,
+          0
+        ]
+      ],
+      "center": [
+        -0.5942545420977252,
+        -3.0504696243190224
+      ],
+      "firstVertex": 17676,
+      "lengthM": 0.026637754133867597,
+      "vertices": 42,
+      "widthM": 0.010761657992434361
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6962,
+          1
+        ],
+        [
+          6963,
+          0
+        ]
+      ],
+      "center": [
+        -0.23673308940294913,
+        3.083239881209538
+      ],
+      "firstVertex": 17718,
+      "lengthM": 0.022729570487944356,
+      "vertices": 72,
+      "widthM": 0.008630861074196151
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7186,
+          0
+        ]
+      ],
+      "center": [
+        3.4355747199110365,
+        0.7129527452560378
+      ],
+      "firstVertex": 17790,
+      "lengthM": 0.031999386827662527,
+      "vertices": 42,
+      "widthM": 0.01829067306462905
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6971,
+          0
+        ]
+      ],
+      "center": [
+        -1.4636790109191082,
+        2.7092761018369504
+      ],
+      "firstVertex": 17832,
+      "lengthM": 0.03373365760787435,
+      "vertices": 42,
+      "widthM": 0.017396239178353635
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7492,
+          1
+        ]
+      ],
+      "center": [
+        -3.9252651552668754,
+        0.9705316658431702
+      ],
+      "firstVertex": 17874,
+      "lengthM": 0.019619037453798942,
+      "vertices": 42,
+      "widthM": 0.00999342520835767
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7177,
+          0
+        ]
+      ],
+      "center": [
+        3.3120665325551784,
+        -0.6942679760757793
+      ],
+      "firstVertex": 17916,
+      "lengthM": 0.030961085356683973,
+      "vertices": 42,
+      "widthM": 0.013998030423296873
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5877,
+          1
+        ]
+      ],
+      "center": [
+        -1.4893931387439743,
+        -2.029696687778178
+      ],
+      "firstVertex": 17958,
+      "lengthM": 0.015639682275447483,
+      "vertices": 42,
+      "widthM": 0.005179147947896192
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6947,
+          0
+        ]
+      ],
+      "center": [
+        1.9973806949700723,
+        2.2892926834048524
+      ],
+      "firstVertex": 18000,
+      "lengthM": 0.03524362652698683,
+      "vertices": 42,
+      "widthM": 0.015042820533046817
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7141,
+          1
+        ]
+      ],
+      "center": [
+        -1.3917801199297317,
+        -2.984088321915689
+      ],
+      "firstVertex": 18042,
+      "lengthM": 0.02039167341758941,
+      "vertices": 42,
+      "widthM": 0.011688581640985926
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7425,
+          1
+        ]
+      ],
+      "center": [
+        3.3782569425566695,
+        -1.51884952257838
+      ],
+      "firstVertex": 18084,
+      "lengthM": 0.023255144658337286,
+      "vertices": 42,
+      "widthM": 0.007981656922515044
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7153,
+          0
+        ]
+      ],
+      "center": [
+        0.40781707025561076,
+        -3.159562586339495
+      ],
+      "firstVertex": 18126,
+      "lengthM": 0.017233925744501735,
+      "vertices": 42,
+      "widthM": 0.00905954845554172
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7079,
+          1
+        ]
+      ],
+      "center": [
+        1.2646251251101495,
+        2.8644415807920023
+      ],
+      "firstVertex": 18168,
+      "lengthM": 0.015158339109670254,
+      "vertices": 42,
+      "widthM": 0.0073215078853422905
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7220,
+          0
+        ]
+      ],
+      "center": [
+        -1.2027142236599646,
+        3.378853382321651
+      ],
+      "firstVertex": 18210,
+      "lengthM": 0.046099432343486055,
+      "vertices": 42,
+      "widthM": 0.025348541697004054
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5823,
+          0
+        ]
+      ],
+      "center": [
+        0.5283263188481193,
+        2.4823379085043307
+      ],
+      "firstVertex": 18252,
+      "lengthM": 0.029747840317307685,
+      "vertices": 42,
+      "widthM": 0.012284336297932148
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6890,
+          0
+        ],
+        [
+          6890,
+          1
+        ]
+      ],
+      "center": [
+        -1.192191292472347,
+        -2.7027559781410915
+      ],
+      "firstVertex": 18294,
+      "lengthM": 0.02448845393917464,
+      "vertices": 90,
+      "widthM": 0.009855123649801343
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7281,
+          0
+        ],
+        [
+          7281,
+          1
+        ]
+      ],
+      "center": [
+        0.8454761561549171,
+        -3.4113786359442915
+      ],
+      "firstVertex": 18384,
+      "lengthM": 0.04371294485458394,
+      "vertices": 78,
+      "widthM": 0.024652582568914477
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6068,
+          0
+        ],
+        [
+          6194,
+          1
+        ]
+      ],
+      "center": [
+        1.4295020506416156,
+        2.253898142793112
+      ],
+      "firstVertex": 18462,
+      "lengthM": 0.016586854470386252,
+      "vertices": 84,
+      "widthM": 0.007310398942817047
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7447,
+          1
+        ]
+      ],
+      "center": [
+        3.217983076172038,
+        2.5723183109203696
+      ],
+      "firstVertex": 18546,
+      "lengthM": 0.01989735215673086,
+      "vertices": 42,
+      "widthM": 0.01140339955852764
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5074,
+          0
+        ]
+      ],
+      "center": [
+        -0.2965946807959545,
+        2.188053097260962
+      ],
+      "firstVertex": 18588,
+      "lengthM": 0.040935536086891336,
+      "vertices": 42,
+      "widthM": 0.02100328226565492
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5843,
+          0
+        ]
+      ],
+      "center": [
+        -1.7821647718878149,
+        1.8075911596409178
+      ],
+      "firstVertex": 18630,
+      "lengthM": 0.014230781997413497,
+      "vertices": 42,
+      "widthM": 0.007918476376156027
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7428,
+          1
+        ],
+        [
+          7429,
+          0
+        ]
+      ],
+      "center": [
+        3.8226154891091113,
+        -0.9706340061480976
+      ],
+      "firstVertex": 18672,
+      "lengthM": 0.017817473311336166,
+      "vertices": 78,
+      "widthM": 0.009197122657580143
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6153,
+          0
+        ],
+        [
+          6153,
+          1
+        ]
+      ],
+      "center": [
+        1.3540575068939606,
+        -2.253881739699969
+      ],
+      "firstVertex": 18750,
+      "lengthM": 0.01898508527205155,
+      "vertices": 66,
+      "widthM": 0.009387382006673413
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7391,
+          1
+        ],
+        [
+          7392,
+          0
+        ]
+      ],
+      "center": [
+        -1.9686868897843413,
+        -3.408904580940735
+      ],
+      "firstVertex": 18816,
+      "lengthM": 0.038095752083382804,
+      "vertices": 90,
+      "widthM": 0.012775832349102097
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7235,
+          0
+        ]
+      ],
+      "center": [
+        -3.055606601769363,
+        1.6519644128015356
+      ],
+      "firstVertex": 18906,
+      "lengthM": 0.023669977241512014,
+      "vertices": 42,
+      "widthM": 0.012192886911987274
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7125,
+          0
+        ],
+        [
+          7125,
+          1
+        ]
+      ],
+      "center": [
+        -3.1457039730674534,
+        -1.105693247311632
+      ],
+      "firstVertex": 18948,
+      "lengthM": 0.029942702868327467,
+      "vertices": 90,
+      "widthM": 0.016048516332113804
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7407,
+          0
+        ],
+        [
+          7407,
+          1
+        ]
+      ],
+      "center": [
+        1.0327870217199075,
+        -3.8204971113919646
+      ],
+      "firstVertex": 19038,
+      "lengthM": 0.032273626608757586,
+      "vertices": 84,
+      "widthM": 0.01742455860708581
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7255,
+          0
+        ]
+      ],
+      "center": [
+        -3.089813908355835,
+        -1.7481518696107097
+      ],
+      "firstVertex": 19122,
+      "lengthM": 0.015390587737130016,
+      "vertices": 42,
+      "widthM": 0.005415494202650748
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7140,
+          0
+        ],
+        [
+          7140,
+          1
+        ]
+      ],
+      "center": [
+        -1.55930979742622,
+        -2.8591077934490117
+      ],
+      "firstVertex": 19164,
+      "lengthM": 0.028946810111792204,
+      "vertices": 78,
+      "widthM": 0.009388150784669832
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7466,
+          1
+        ],
+        [
+          7467,
+          0
+        ]
+      ],
+      "center": [
+        -0.3105794829015416,
+        4.080874572772933
+      ],
+      "firstVertex": 19242,
+      "lengthM": 0.016296522435019178,
+      "vertices": 66,
+      "widthM": 0.00863263278389601
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7429,
+          1
+        ]
+      ],
+      "center": [
+        3.6909644361582306,
+        -0.7557502737568917
+      ],
+      "firstVertex": 19308,
+      "lengthM": 0.021352986606183105,
+      "vertices": 42,
+      "widthM": 0.009909889672406226
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6440,
+          1
+        ],
+        [
+          6441,
+          0
+        ]
+      ],
+      "center": [
+        2.0594917717078847,
+        1.9059190873381215
+      ],
+      "firstVertex": 19350,
+      "lengthM": 0.02833362702657389,
+      "vertices": 78,
+      "widthM": 0.012744118524676534
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7439,
+          1
+        ]
+      ],
+      "center": [
+        3.9131719662277114,
+        1.0427922507129175
+      ],
+      "firstVertex": 19428,
+      "lengthM": 0.01971416454261552,
+      "vertices": 42,
+      "widthM": 0.009288093667040406
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5443,
+          0
+        ],
+        [
+          5443,
+          1
+        ]
+      ],
+      "center": [
+        0.7173707085061993,
+        2.261657341878374
+      ],
+      "firstVertex": 19470,
+      "lengthM": 0.027823811670624574,
+      "vertices": 54,
+      "widthM": 0.010272223996418932
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6779,
+          0
+        ],
+        [
+          6779,
+          1
+        ]
+      ],
+      "center": [
+        1.007686510919945,
+        -2.733430274120319
+      ],
+      "firstVertex": 19524,
+      "lengthM": 0.021652539655309385,
+      "vertices": 57,
+      "widthM": 0.009582483960255732
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7543,
+          1
+        ]
+      ],
+      "center": [
+        2.7323776454151645,
+        -3.02775664329988
+      ],
+      "firstVertex": 19581,
+      "lengthM": 0.015179702912781153,
+      "vertices": 42,
+      "widthM": 0.007988531477461168
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7358,
+          0
+        ]
+      ],
+      "center": [
+        -3.254477388430009,
+        2.288631111557276
+      ],
+      "firstVertex": 19623,
+      "lengthM": 0.029378394974658488,
+      "vertices": 42,
+      "widthM": 0.01241429786372823
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7160,
+          0
+        ]
+      ],
+      "center": [
+        1.5869317477370588,
+        -2.927814489677903
+      ],
+      "firstVertex": 19665,
+      "lengthM": 0.03306910857420037,
+      "vertices": 42,
+      "widthM": 0.012377607278004766
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7090,
+          0
+        ]
+      ],
+      "center": [
+        -0.4567287032013079,
+        3.31554081285873
+      ],
+      "firstVertex": 19707,
+      "lengthM": 0.03449058102668399,
+      "vertices": 42,
+      "widthM": 0.012064682734769652
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7145,
+          1
+        ],
+        [
+          7146,
+          0
+        ]
+      ],
+      "center": [
+        -0.7123451473324112,
+        -3.1263986898689877
+      ],
+      "firstVertex": 19749,
+      "lengthM": 0.021322217755491504,
+      "vertices": 84,
+      "widthM": 0.011356121779619055
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7409,
+          0
+        ]
+      ],
+      "center": [
+        1.3311754417614932,
+        -3.6613076044797537
+      ],
+      "firstVertex": 19833,
+      "lengthM": 0.01731495714118948,
+      "vertices": 42,
+      "widthM": 0.005667730414020722
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7377,
+          0
+        ],
+        [
+          7503,
+          1
+        ]
+      ],
+      "center": [
+        -3.791806478650991,
+        -1.32966611629129
+      ],
+      "firstVertex": 19875,
+      "lengthM": 0.037235973121482184,
+      "vertices": 72,
+      "widthM": 0.014431864987573094
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7218,
+          0
+        ]
+      ],
+      "center": [
+        -0.8455234768219722,
+        3.565824427932741
+      ],
+      "firstVertex": 19947,
+      "lengthM": 0.030002631375955394,
+      "vertices": 42,
+      "widthM": 0.014846958519901806
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7147,
+          0
+        ],
+        [
+          7147,
+          1
+        ]
+      ],
+      "center": [
+        -0.48871673485447964,
+        -3.2162111395480797
+      ],
+      "firstVertex": 19989,
+      "lengthM": 0.022171539325227543,
+      "vertices": 72,
+      "widthM": 0.007335997706955993
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7534,
+          1
+        ]
+      ],
+      "center": [
+        1.2583021415857507,
+        -3.8821595786018053
+      ],
+      "firstVertex": 20061,
+      "lengthM": 0.03134508026980236,
+      "vertices": 42,
+      "widthM": 0.012220517065067283
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7118,
+          0
+        ]
+      ],
+      "center": [
+        -3.2871375350837755,
+        0.1046620551323274
+      ],
+      "firstVertex": 20103,
+      "lengthM": 0.04457325902573142,
+      "vertices": 42,
+      "widthM": 0.015855469234846195
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6764,
+          0
+        ],
+        [
+          6764,
+          1
+        ]
+      ],
+      "center": [
+        -1.166736355434832,
+        -2.6694706603819642
+      ],
+      "firstVertex": 20145,
+      "lengthM": 0.0418303692416827,
+      "vertices": 54,
+      "widthM": 0.014570808631451231
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7285,
+          1
+        ]
+      ],
+      "center": [
+        1.5767565878713414,
+        -3.1166438510356826
+      ],
+      "firstVertex": 20199,
+      "lengthM": 0.017886866589268285,
+      "vertices": 42,
+      "widthM": 0.009273726732625439
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7376,
+          0
+        ],
+        [
+          7376,
+          1
+        ]
+      ],
+      "center": [
+        -3.7590766859367846,
+        -1.1016186186403623
+      ],
+      "firstVertex": 20241,
+      "lengthM": 0.02092740853282051,
+      "vertices": 72,
+      "widthM": 0.008995805897923717
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7479,
+          1
+        ],
+        [
+          7480,
+          0
+        ]
+      ],
+      "center": [
+        -2.696046997257831,
+        3.0600732498937333
+      ],
+      "firstVertex": 20313,
+      "lengthM": 0.04015540641520229,
+      "vertices": 78,
+      "widthM": 0.01445937389763375
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7190,
+          0
+        ]
+      ],
+      "center": [
+        3.2813688590453687,
+        1.4173306744706489
+      ],
+      "firstVertex": 20391,
+      "lengthM": 0.036633526824404405,
+      "vertices": 42,
+      "widthM": 0.02015161625819597
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7131,
+          1
+        ],
+        [
+          7132,
+          0
+        ]
+      ],
+      "center": [
+        -2.568746116111127,
+        -1.9314404858778103
+      ],
+      "firstVertex": 20433,
+      "lengthM": 0.034677693577478984,
+      "vertices": 60,
+      "widthM": 0.014735226960726265
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7324,
+          1
+        ]
+      ],
+      "center": [
+        2.5725157289692095,
+        2.731011306821216
+      ],
+      "firstVertex": 20493,
+      "lengthM": 0.029827966539323236,
+      "vertices": 42,
+      "widthM": 0.014290511883927737
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7151,
+          0
+        ]
+      ],
+      "center": [
+        0.1087313188728336,
+        -3.2210162640561677
+      ],
+      "firstVertex": 20535,
+      "lengthM": 0.03179291774871676,
+      "vertices": 42,
+      "widthM": 0.01369559145903548
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6828,
+          0
+        ],
+        [
+          6954,
+          1
+        ]
+      ],
+      "center": [
+        1.067337541959616,
+        2.796960203286609
+      ],
+      "firstVertex": 20577,
+      "lengthM": 0.03700694024652086,
+      "vertices": 72,
+      "widthM": 0.014451705912127105
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6019,
+          0
+        ]
+      ],
+      "center": [
+        0.3736666417062944,
+        -2.5739011315401585
+      ],
+      "firstVertex": 20649,
+      "lengthM": 0.019847564949273706,
+      "vertices": 42,
+      "widthM": 0.0074421345611080285
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7473,
+          1
+        ]
+      ],
+      "center": [
+        -1.6447298757722715,
+        3.7279236209836917
+      ],
+      "firstVertex": 20691,
+      "lengthM": 0.03939520915178373,
+      "vertices": 42,
+      "widthM": 0.021795242749210096
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7243,
+          0
+        ]
+      ],
+      "center": [
+        -3.6601249887126137,
+        0.2796442195733082
+      ],
+      "firstVertex": 20733,
+      "lengthM": 0.017612219617249677,
+      "vertices": 42,
+      "widthM": 0.008175800297420877
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7163,
+          0
+        ]
+      ],
+      "center": [
+        1.9928941573677417,
+        -2.6159129809745347
+      ],
+      "firstVertex": 20775,
+      "lengthM": 0.03790627884397094,
+      "vertices": 42,
+      "widthM": 0.018057072680447154
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6970,
+          1
+        ],
+        [
+          6971,
+          0
+        ]
+      ],
+      "center": [
+        -1.3888762966413388,
+        2.7029549090174765
+      ],
+      "firstVertex": 20817,
+      "lengthM": 0.021803184622696356,
+      "vertices": 72,
+      "widthM": 0.009737369837320084
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7436,
+          0
+        ]
+      ],
+      "center": [
+        4.086420841082328,
+        0.43668048330375075
+      ],
+      "firstVertex": 20889,
+      "lengthM": 0.01611576790340788,
+      "vertices": 42,
+      "widthM": 0.006735027567759652
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7003,
+          1
+        ],
+        [
+          7004,
+          0
+        ]
+      ],
+      "center": [
+        -2.5723594313354687,
+        -1.5821502487446653
+      ],
+      "firstVertex": 20931,
+      "lengthM": 0.034566893142113406,
+      "vertices": 72,
+      "widthM": 0.013222861524660609
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7073,
+          0
+        ]
+      ],
+      "center": [
+        2.125986902594825,
+        2.5517832797159734
+      ],
+      "firstVertex": 21003,
+      "lengthM": 0.0167399673181576,
+      "vertices": 42,
+      "widthM": 0.0076060674342101845
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7303,
+          1
+        ]
+      ],
+      "center": [
+        3.3436251608784744,
+        -0.7253040772121899
+      ],
+      "firstVertex": 21045,
+      "lengthM": 0.029230641715648455,
+      "vertices": 42,
+      "widthM": 0.016325115286860373
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7125,
+          1
+        ]
+      ],
+      "center": [
+        -3.1129614095426725,
+        -1.096666650705159
+      ],
+      "firstVertex": 21087,
+      "lengthM": 0.03058886794804276,
+      "vertices": 42,
+      "widthM": 0.013503723723435324
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7350,
+          1
+        ]
+      ],
+      "center": [
+        -2.092746907650101,
+        3.3176694709064893
+      ],
+      "firstVertex": 21129,
+      "lengthM": 0.017189891228600877,
+      "vertices": 42,
+      "widthM": 0.009842472792009246
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5834,
+          1
+        ],
+        [
+          5835,
+          0
+        ]
+      ],
+      "center": [
+        -0.9170563160459038,
+        2.34817028024629
+      ],
+      "firstVertex": 21171,
+      "lengthM": 0.043798996033315836,
+      "vertices": 78,
+      "widthM": 0.022985013335819978
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7420,
+          1
+        ]
+      ],
+      "center": [
+        3.0262574004091345,
+        -2.3141520188249984
+      ],
+      "firstVertex": 21249,
+      "lengthM": 0.025384418511389853,
+      "vertices": 42,
+      "widthM": 0.010054018337405343
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7320,
+          0
+        ]
+      ],
+      "center": [
+        3.1908605048637018,
+        2.3179325988460437
+      ],
+      "firstVertex": 21291,
+      "lengthM": 0.014378748512608201,
+      "vertices": 42,
+      "widthM": 0.007506436317676212
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5893,
+          0
+        ],
+        [
+          6019,
+          1
+        ]
+      ],
+      "center": [
+        0.39991613053906416,
+        -2.53623977702846
+      ],
+      "firstVertex": 21333,
+      "lengthM": 0.02271875633054752,
+      "vertices": 60,
+      "widthM": 0.012913547167138488
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7151,
+          1
+        ],
+        [
+          7152,
+          0
+        ]
+      ],
+      "center": [
+        0.2343909339459076,
+        -3.181520133021112
+      ],
+      "firstVertex": 21393,
+      "lengthM": 0.01829456109954601,
+      "vertices": 66,
+      "widthM": 0.007435995617590414
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7091,
+          1
+        ]
+      ],
+      "center": [
+        -0.7185637743083717,
+        3.249347255276952
+      ],
+      "firstVertex": 21459,
+      "lengthM": 0.023070690292485086,
+      "vertices": 42,
+      "widthM": 0.008944495347784168
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7131,
+          1
+        ]
+      ],
+      "center": [
+        -2.5780270268542584,
+        -1.9102246640028993
+      ],
+      "firstVertex": 21501,
+      "lengthM": 0.017479076585856575,
+      "vertices": 42,
+      "widthM": 0.007208043654578063
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7182,
+          1
+        ]
+      ],
+      "center": [
+        3.4350744499978028,
+        0.142071639926157
+      ],
+      "firstVertex": 21543,
+      "lengthM": 0.021228664057998246,
+      "vertices": 42,
+      "widthM": 0.007499475878752678
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7289,
+          1
+        ]
+      ],
+      "center": [
+        2.0625201027455606,
+        -2.710717391669213
+      ],
+      "firstVertex": 21585,
+      "lengthM": 0.020058421128354046,
+      "vertices": 42,
+      "widthM": 0.007961465206332681
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6812,
+          0
+        ],
+        [
+          6812,
+          1
+        ]
+      ],
+      "center": [
+        2.7016786904805006,
+        1.2324930247868737
+      ],
+      "firstVertex": 21627,
+      "lengthM": 0.03401438866969385,
+      "vertices": 72,
+      "widthM": 0.018531780628459067
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7477,
+          0
+        ]
+      ],
+      "center": [
+        -2.250701947678414,
+        3.440365594167231
+      ],
+      "firstVertex": 21699,
+      "lengthM": 0.014145329645521705,
+      "vertices": 42,
+      "widthM": 0.006874418337822681
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7434,
+          0
+        ],
+        [
+          7559,
+          1
+        ]
+      ],
+      "center": [
+        4.145232637131269,
+        -0.008632637665655807
+      ],
+      "firstVertex": 21741,
+      "lengthM": 0.044487913279689394,
+      "vertices": 72,
+      "widthM": 0.018890414406690047
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5571,
+          0
+        ]
+      ],
+      "center": [
+        0.4932823499527714,
+        2.3852444266984136
+      ],
+      "firstVertex": 21813,
+      "lengthM": 0.016415406184355868,
+      "vertices": 42,
+      "widthM": 0.00858657098279088
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7517,
+          1
+        ]
+      ],
+      "center": [
+        -2.064167746044138,
+        -3.5096816123506556
+      ],
+      "firstVertex": 21855,
+      "lengthM": 0.018061274229241094,
+      "vertices": 42,
+      "widthM": 0.009812633120122828
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5701,
+          0
+        ]
+      ],
+      "center": [
+        0.040586941633959484,
+        2.4819717793061233
+      ],
+      "firstVertex": 21897,
+      "lengthM": 0.017584521422450806,
+      "vertices": 42,
+      "widthM": 0.005986610997293865
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7412,
+          1
+        ]
+      ],
+      "center": [
+        1.8735952088499115,
+        -3.287157265791962
+      ],
+      "firstVertex": 21939,
+      "lengthM": 0.02563750756099515,
+      "vertices": 42,
+      "widthM": 0.010468857684132332
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7118,
+          0
+        ]
+      ],
+      "center": [
+        -3.27484292497311,
+        0.07509629946652652
+      ],
+      "firstVertex": 21981,
+      "lengthM": 0.015602568028797507,
+      "vertices": 42,
+      "widthM": 0.00678414641345447
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6334,
+          1
+        ],
+        [
+          6335,
+          0
+        ],
+        [
+          6461,
+          0
+        ],
+        [
+          6461,
+          1
+        ]
+      ],
+      "center": [
+        -0.48823007582652256,
+        2.7280210444538913
+      ],
+      "firstVertex": 22023,
+      "lengthM": 0.04257349717227348,
+      "vertices": 120,
+      "widthM": 0.015945128830640073
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7115,
+          1
+        ]
+      ],
+      "center": [
+        -3.146607677174244,
+        0.5295116947277361
+      ],
+      "firstVertex": 22143,
+      "lengthM": 0.027838496328857633,
+      "vertices": 42,
+      "widthM": 0.013883752334696861
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6607,
+          0
+        ],
+        [
+          6607,
+          1
+        ],
+        [
+          6733,
+          1
+        ]
+      ],
+      "center": [
+        -2.7066795661409047,
+        1.0059800787436455
+      ],
+      "firstVertex": 22185,
+      "lengthM": 0.027170395161123333,
+      "vertices": 114,
+      "widthM": 0.011995570129568324
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6601,
+          0
+        ],
+        [
+          6727,
+          1
+        ]
+      ],
+      "center": [
+        -2.253620796721579,
+        1.8006955807756189
+      ],
+      "firstVertex": 22299,
+      "lengthM": 0.024432472433968865,
+      "vertices": 72,
+      "widthM": 0.008486734357890094
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7223,
+          1
+        ]
+      ],
+      "center": [
+        -1.7767038896928025,
+        3.115177387870256
+      ],
+      "firstVertex": 22371,
+      "lengthM": 0.021872123967271017,
+      "vertices": 42,
+      "widthM": 0.009779730800912262
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7156,
+          0
+        ]
+      ],
+      "center": [
+        0.9817884736188223,
+        -3.147439739817821
+      ],
+      "firstVertex": 22413,
+      "lengthM": 0.02253685145212339,
+      "vertices": 42,
+      "widthM": 0.012721799990228193
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7234,
+          0
+        ]
+      ],
+      "center": [
+        -3.14648877499115,
+        1.9034010296015182
+      ],
+      "firstVertex": 22455,
+      "lengthM": 0.03306346539938276,
+      "vertices": 42,
+      "widthM": 0.01172865127966925
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7176,
+          0
+        ],
+        [
+          7176,
+          1
+        ]
+      ],
+      "center": [
+        3.1194769169651444,
+        -0.8820451263920717
+      ],
+      "firstVertex": 22497,
+      "lengthM": 0.01590470655034001,
+      "vertices": 84,
+      "widthM": 0.005703746387588835
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6830,
+          1
+        ],
+        [
+          6831,
+          0
+        ]
+      ],
+      "center": [
+        0.6567558883298519,
+        2.9036677552837293
+      ],
+      "firstVertex": 22581,
+      "lengthM": 0.030215171677986735,
+      "vertices": 72,
+      "widthM": 0.012456869217995568
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7242,
+          0
+        ],
+        [
+          7368,
+          1
+        ]
+      ],
+      "center": [
+        -3.6569836133283236,
+        0.532553521146653
+      ],
+      "firstVertex": 22653,
+      "lengthM": 0.02167361262339009,
+      "vertices": 90,
+      "widthM": 0.007058671309576473
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6785,
+          1
+        ]
+      ],
+      "center": [
+        1.8052735058746947,
+        -2.2858055891192857
+      ],
+      "firstVertex": 22743,
+      "lengthM": 0.021053544130190685,
+      "vertices": 42,
+      "widthM": 0.00740488379407378
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7413,
+          0
+        ]
+      ],
+      "center": [
+        2.0290141815537748,
+        -3.3170240848222154
+      ],
+      "firstVertex": 22785,
+      "lengthM": 0.03394497875989656,
+      "vertices": 42,
+      "widthM": 0.013766891224905367
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7168,
+          1
+        ]
+      ],
+      "center": [
+        2.5707852112596843,
+        -1.971135910225983
+      ],
+      "firstVertex": 22827,
+      "lengthM": 0.022289506239525216,
+      "vertices": 42,
+      "widthM": 0.008294238849145387
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6529,
+          0
+        ]
+      ],
+      "center": [
+        1.1748771906474014,
+        -2.543682246559401
+      ],
+      "firstVertex": 22869,
+      "lengthM": 0.04477106610696512,
+      "vertices": 42,
+      "widthM": 0.015477671822679362
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          6964,
+          0
+        ],
+        [
+          7090,
+          1
+        ]
+      ],
+      "center": [
+        -0.40789592546869624,
+        3.0903607050329267
+      ],
+      "firstVertex": 22911,
+      "lengthM": 0.016184432683552817,
+      "vertices": 78,
+      "widthM": 0.00578334237121621
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5555,
+          0
+        ],
+        [
+          5681,
+          0
+        ],
+        [
+          5681,
+          1
+        ]
+      ],
+      "center": [
+        2.09234487979832,
+        1.298267824014526
+      ],
+      "firstVertex": 22989,
+      "lengthM": 0.04267806599979128,
+      "vertices": 108,
+      "widthM": 0.019558391872329776
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          5445,
+          1
+        ]
+      ],
+      "center": [
+        0.4300928084935354,
+        2.318769726695894
+      ],
+      "firstVertex": 23097,
+      "lengthM": 0.026656583935995355,
+      "vertices": 42,
+      "widthM": 0.010692993289103624
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7147,
+          0
+        ],
+        [
+          7147,
+          1
+        ]
+      ],
+      "center": [
+        -0.4680469040073518,
+        -3.2494159383615346
+      ],
+      "firstVertex": 23139,
+      "lengthM": 0.04006169987842588,
+      "vertices": 78,
+      "widthM": 0.013546134949353366
+    },
+    {
+      "actualSourceTriangleIDs": [
+        [
+          7371,
+          1
+        ]
+      ],
+      "center": [
+        -3.8813214637883906,
+        -0.14539655215843972
+      ],
+      "firstVertex": 23217,
+      "lengthM": 0.041003589852226116,
+      "vertices": 42,
+      "widthM": 0.014251924084089396
+    }
+  ],
+  "actualNewFragments": 420,
+  "actualNewTintFloat32SHA256": "8a9189f7963c8f9495fe5725a6363dc11cb72974b30c02944709c48c2b27177a",
+  "actualNewTriangleCoordinatesSHA256": "7e77635fc077a7e043cbcbc9c7dba2539cfe7a77b0feee76fdc11e8fe0e31ae3",
+  "actualNewTriangleCount": 7753,
+  "actualOldLeafMinimumVertexClearanceM": 9.999999748122376e-05,
+  "actualOldRootTerrainActorGeometryUnmodified": true,
+  "actualOldTerrainFloat32SHA256": "3845335b016dd01e0aeef48670ff278ca9a95146629a506d7fc66cee6abadfc2",
+  "actualOriginalGrassSourceSHA256": "6c0b8ccee3b4ffe96a188b8b750772c911861cc2e8c5ee842a3a56e061623922",
+  "actualOriginalLeafGroundClearanceProofSHA256": "fb7aebb8572c75c4141ab8b999b81ff33d01643865e987ba05d3457feebb4483",
+  "actualOriginalSourceUnionClearCellCount": 8855,
+  "actualSourceCacheFiles": {
+    "micro-litter-tint.npy": {
+      "bytes": 372272,
+      "sha256": "5631aca323a5da5778dcb1e6a5af1836944e0f3ab85260c0a1ab203ddec7d98b"
+    },
+    "micro-litter-triangles.npy": {
+      "bytes": 279236,
+      "sha256": "256803954d71ea3a68632120f32c660f9d639bb5871937641b94dcccd0f24b92"
+    }
+  },
+  "actualV4CompatibilitySHA256": "ecd4ec2da31603d019834cd875b5246738c5d1b49365057f2f31356bb25a0a6c",
+  "actualV9CompatibilitySHA256": "17780ed50f7183e581e09de5154b44a16209452c7552c41b651508cb8b7f1a14",
+  "artAccepted": false,
+  "kind": "Fagus grade-conforming old compressed tiny litter, exact original grass-safe cells and V4/V9 compatibility, no shape-date scan; no native or optics",
+  "nativeStarted": false,
+  "wallSeconds": 57.826
+}

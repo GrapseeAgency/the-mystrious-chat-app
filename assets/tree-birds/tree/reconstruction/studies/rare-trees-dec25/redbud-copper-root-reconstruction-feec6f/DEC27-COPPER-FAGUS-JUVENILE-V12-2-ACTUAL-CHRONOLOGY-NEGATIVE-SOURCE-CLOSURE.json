@@ -1,0 +1,34 @@
+{
+  "actualCompletedHalfdateSamples": 99,
+  "actualFirstHeldInterval": [
+    111,
+    117
+  ],
+  "actualFutureDistinctDiagnosisRequired": true,
+  "actualOriginalGradeSignsUnchanged": true,
+  "actualUniqueNewRestWindPairUnion": 33,
+  "kind": "actual Fagus source contact negative preserved, no native eligibility",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 7703,
+      "path": "audit_copper_fagus_juvenile_age_local_contact_v12_2.py",
+      "sha256": "8206c122d9e0e8968728c5f8fcb6b69c950a11f842b6c04cb9b330bedbfef320"
+    },
+    {
+      "bytes": 20281,
+      "path": "COPPER-FAGUS-JUVENILE-AGE-LOCAL-CONTACT-V12-2.json",
+      "sha256": "e81f798bb430aab0b75d7af9dfea7b4b51778103eed50d5ac90999eb7b0eb71f"
+    },
+    {
+      "bytes": 381,
+      "path": "copper-fagus-juvenile-age-local-contact-v12-2.log",
+      "sha256": "2967bbcacb685f41db880d4adc40d569521c27588c4eb2b9a56d5bb9cc8e1909"
+    },
+    {
+      "bytes": 39486,
+      "path": "COPPER-FAGUS-JUVENILE-APERTURE-AGE-SOURCE-V12-2.json",
+      "sha256": "3a85234714ff960a41b57447357e7c01b244093947a42d27edee4cd66689f0c9"
+    }
+  ]
+}

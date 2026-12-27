@@ -1,0 +1,62 @@
+{
+  "actualExisting7400GrassProportionPreserved": true,
+  "actualGradeSlopeDepressionMaterialOnlyAtlasPass": true,
+  "actualNativeSourceGeometryAndMaterialReadbackPending": true,
+  "actualNoNewGeometryWithinUncertifiedRootRadius": true,
+  "actualPhysicalLitter420FragmentsExactOldGradeClipPass": true,
+  "artAccepted": false,
+  "kind": "actual light Fagus soil-grade local material and ultra-thin physical old litter proof with original tree geometry and leaf lifecycle preserved; native optics pending",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 7272,
+      "path": "build_fagus_organic_soil_detritus_atlas_v1.py",
+      "sha256": "2a5e6fe643ef14c96a374b2001108894ea7efbdcb14fc186430c657744e9aa16"
+    },
+    {
+      "bytes": 7496,
+      "path": "build_fagus_organic_soil_detritus_atlas_v2.py",
+      "sha256": "bec53cf4b22e66abf2cb621870afb42120bbd03614cc5db6c8dbe2e0e8d02967"
+    },
+    {
+      "bytes": 1365,
+      "path": "../copper-beech/organic-soil-detritus-atlas-source-dec27-v1/FAGUS-ORGANIC-SOIL-DETRITUS-ATLAS-V1-PROOF.json",
+      "sha256": "895a9adb7db55b616a404565ba1ed147f34f85fa7094d24b2cccf1cc4e71715c"
+    },
+    {
+      "bytes": 1473,
+      "path": "../copper-beech/organic-soil-detritus-atlas-source-dec27-v2/FAGUS-ORGANIC-SOIL-DETRITUS-ATLAS-V2-PROOF.json",
+      "sha256": "d796b648745c6b6f54643257ea7e9fcdff33d451c66d4ffbe54fd95b37f23b1c"
+    },
+    {
+      "bytes": 9503,
+      "path": "build_fagus_certified_soil_grade_litter_v1.py",
+      "sha256": "40067cbe6b1b8a660ccdb4418f2a4f6a8c5e64fdf62569e82e307397ef6c2703"
+    },
+    {
+      "bytes": 142188,
+      "path": "../copper-beech/certified-soil-grade-litter-source-dec27-v1/FAGUS-CERTIFIED-SOIL-GRADE-LITTER-V1-PROOF.json",
+      "sha256": "36881beb2d3f4f7a79b18c1d1af6c95bba2e6f632a3c680aa9d816c5ff93ef75"
+    },
+    {
+      "bytes": 4976,
+      "path": "fagus_organic_soil_and_grass_material_v2.py",
+      "sha256": "c5284e91eec1d6cb1bc339b4aa34b63897acef48168b0cf29e4e7875d4225529"
+    },
+    {
+      "bytes": 9206,
+      "path": "patch_fagus_organic_habitat_candidate_v2.py",
+      "sha256": "1d50c4a9d9b3519099b58903e990f52f0ff7355a3db564759628cc1b45a938be"
+    },
+    {
+      "bytes": 3488,
+      "path": "COPPER-FAGUS-AERIAL-COLLAR-LOCAL-CONTACT-GROUNDCOVER-V9-PROOF.json",
+      "sha256": "17780ed50f7183e581e09de5154b44a16209452c7552c41b651508cb8b7f1a14"
+    },
+    {
+      "bytes": 3509,
+      "path": "COPPER-FAGUS-PHYSICAL-V4-GROUNDCOVER-COMPATIBILITY-PROOF.json",
+      "sha256": "ecd4ec2da31603d019834cd875b5246738c5d1b49365057f2f31356bb25a0a6c"
+    }
+  ]
+}

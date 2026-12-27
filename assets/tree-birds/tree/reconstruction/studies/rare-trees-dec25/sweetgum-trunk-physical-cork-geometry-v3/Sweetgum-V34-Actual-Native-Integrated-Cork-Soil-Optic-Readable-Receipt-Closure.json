@@ -1,0 +1,33 @@
+{
+  "actual_native_full_stock_pass": true,
+  "actual_native_master_sha256": "44cf603f242ba7646a1ee57d22f5af104ad9f99e5d83da70223d523155bc79f5",
+  "actual_native_optic_bytes": 60181,
+  "actual_native_optic_guard_sha256": "86bd3b753a0da9ad752817a6fea2967060a9c9e2e4118b4ebae6d239b33ce695",
+  "actual_native_optic_pass": true,
+  "actual_native_optic_sha256": "caba26f25b883256c769d13f60ac1df440429c84d5dcd83230b0141d0fc037bc",
+  "actual_visual_accepted": false,
+  "actual_visual_review": "Viewed exact final native matched f506. Prior black pleated cloth is clearly calmer, but bark reads dark-gray embossed polygon/clay mosaic instead of mature non-peeling elongated irregular vertical Sweetgum fissures. Root chevrons and huge pointed protrusions persist, central basal lip hangs abruptly, earth visually flat olive green. Not photographic. Distinct grade recession V23, actual physically connected narrower irregular cork ribs and earthy root-side floor warranted. Species-specific fine young red-brown lenticeled tips and selective older twig cork local age work remains distinct.",
+  "files": [
+    {
+      "bytes": 2251,
+      "path": "Sweetgum-V34-Actual-Native-Integrated-Cork-Soil-Full-Stock-Readable-Receipt-Closure.json",
+      "sha256": "c6db172a66040bab364aea03be72acf18969783e8f1a38d7ad3948f6189561ac"
+    },
+    {
+      "bytes": 8521,
+      "path": "sweetgum-v34-actual-native-integrated-cork-soil-optic-receipts/Native-V34-Integrated-Cork-Soil-Optic-Guard-Receipt.json",
+      "sha256": "86bd3b753a0da9ad752817a6fea2967060a9c9e2e4118b4ebae6d239b33ce695"
+    },
+    {
+      "bytes": 7814,
+      "path": "sweetgum-v34-actual-native-integrated-cork-soil-optic-receipts/Native-Optic-Witness.json",
+      "sha256": "04e0d25069067eae882ee287387ffdfd0838b2463a076f14f22fa953effd5cca"
+    },
+    {
+      "bytes": 2260,
+      "path": "../sweetgum-visible-root-taper-v2/Sweetgum-V36-Local-Tissue-Existing-Cork-And-Twig-Material-Source-Draft-Readable-Closure.json",
+      "sha256": "35baaa00dfb166cf8351d36506b133ae438031496d63ef9c9e7cc6028970d696"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v34-actual-native-integrated-cork-soil-optic-readable-receipt-closure"
+}

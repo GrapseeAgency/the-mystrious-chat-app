@@ -1,0 +1,78 @@
+{
+  "scope": "Actual paired root-only 384x384 six-sample native 4.3.2 diagnostic both exit0. Exact same settings/material/parent, candidate actual six original roots replaced by one true connected crown in memory only. Native images byte verified locally; only ordinary text source/evidence closure here. Root visual review: clearly no abrupt polygonal stump edge, several shallow nearly buried toes; real improvement but bark still brown smearing instead of physical detail, flat dry beige soil and toes insufficiently visible, tiny upper pegs. Provisional editable geometry author approved by root for its own native lane only; no final artwork or user acceptance. Next actual physical bark/lenticel texture and ecological soil/true upper anatomy.",
+  "actual_same_native_camera_and_settings_verified": true,
+  "actual_native_both_exit_zero": true,
+  "actual_native_geometry_candidate_improvement_provisional_only": true,
+  "actual_final_artistic_acceptance_held": true,
+  "actual_local_native_png_evidence": [
+    {
+      "mode": "baseline",
+      "actual_native_png_sha256": "c0102aa4f3a879664af4fee27b971737819f60f6a4d8fa6051f8b0f4bc06032d",
+      "actual_native_png_bytes": 173990,
+      "actual_receipt_sha256": "68a19f8e327d99ea394b9479af5c766215bfe4ca36fce1f67e96d84aaab90d95"
+    },
+    {
+      "mode": "candidate",
+      "actual_native_png_sha256": "a2a26a16372439489e98b239300b3ef92e874e4d1933096fbac6931fd7f419fd",
+      "actual_native_png_bytes": 173859,
+      "actual_receipt_sha256": "dee570bf30dcf17d91c52416550c48dcd38a6ca3e73637976a241215ce2c379e"
+    }
+  ],
+  "ordinary_files": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/render_actual_silk_integrated_root_crown_paired_scout6_v1.py",
+      "bytes": 8702,
+      "sha256": "4fb469463f90097e58804dff586fc95519b728811d25ccf1d5e1fcbeceea4363"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_actual_silk_integrated_root_crown_paired_scout6_guarded_v1.sh",
+      "bytes": 3412,
+      "sha256": "a4e54f071da9e06a3adcfde59192d8dd9e6c99e0c6f83f7ee9ace37e3948b737"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/native_actual_silk_integrated_root_crown_all_age_v6.py",
+      "bytes": 10299,
+      "sha256": "bc728bc7730cc6035ccffc3974ccfba91a59fdf72fca14666c33532767372a62"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_actual_silk_integrated_root_crown_all_age_guarded_v8.sh",
+      "bytes": 4701,
+      "sha256": "130c88df6608a3ccd3e7aeb275715fc5320caf4a6ab65c424cc0dfee3820b4a1"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/ACTUAL-SILK-INTEGRATED-ROOT-CROWN-ALL-AGE-V5-FULL-SOURCE-SEAL-v1.json",
+      "bytes": 3011,
+      "sha256": "298f58563dc551873a8cff4ad02732e59546317df8d1c08fc45ba996aa659a08"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-mature-rootmacro-scout6-baseline-v1/actual-native-integrated-root-crown-scout6-receipt.json",
+      "bytes": 2552,
+      "sha256": "68a19f8e327d99ea394b9479af5c766215bfe4ca36fce1f67e96d84aaab90d95"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-mature-rootmacro-scout6-baseline-v1-state/native.log",
+      "bytes": 112585,
+      "sha256": "a77539482ff0637cf06bbb04cba08dbcbd9e3979b63ebec9f27845589dfd0f33"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-mature-rootmacro-scout6-baseline-v1-state/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-mature-rootmacro-scout6-candidate-v1/actual-native-integrated-root-crown-scout6-receipt.json",
+      "bytes": 2938,
+      "sha256": "dee570bf30dcf17d91c52416550c48dcd38a6ca3e73637976a241215ce2c379e"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-mature-rootmacro-scout6-candidate-v1-state/native.log",
+      "bytes": 112614,
+      "sha256": "4709835040911d258c22512d9544a3237cd46edf2f665ecf47347f97f2b75de1"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-silk-integrated-root-crown-mature-rootmacro-scout6-candidate-v1-state/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  ]
+}

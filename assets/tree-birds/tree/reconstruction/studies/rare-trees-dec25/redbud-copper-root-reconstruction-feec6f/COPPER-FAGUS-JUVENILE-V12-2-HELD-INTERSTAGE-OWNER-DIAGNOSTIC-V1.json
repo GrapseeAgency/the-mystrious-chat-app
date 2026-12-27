@@ -1,0 +1,911 @@
+{
+  "actualNegativeSourceSHA256": "e81f798bb430aab0b75d7af9dfea7b4b51778103eed50d5ac90999eb7b0eb71f",
+  "actualOriginalTopologySourceSHA256": "dbfef2c55b099894153bebb5cfe76841e896520ecd16c6bb5749ec11d3970a2d",
+  "actualOriginalTriangulationSHA256": "5a83283ed4c33c00ad571ebce74eb401318195d2d3d0c3091cd1a0e1b80568c4",
+  "actualOwnerPairCounts": {
+    "arm/00 vs arm/00": 25,
+    "arm/00 vs arm/00+stem": 8
+  },
+  "actualPairCount": 33,
+  "actualPairs": [
+    [
+      23290,
+      23320
+    ],
+    [
+      23290,
+      23321
+    ],
+    [
+      23290,
+      23323
+    ],
+    [
+      23290,
+      23362
+    ],
+    [
+      23291,
+      23323
+    ],
+    [
+      23291,
+      23362
+    ],
+    [
+      23291,
+      23363
+    ],
+    [
+      23291,
+      23364
+    ],
+    [
+      23322,
+      23326
+    ],
+    [
+      23322,
+      23327
+    ],
+    [
+      23322,
+      23328
+    ],
+    [
+      23322,
+      23329
+    ],
+    [
+      23322,
+      23330
+    ],
+    [
+      23322,
+      23331
+    ],
+    [
+      23323,
+      23324
+    ],
+    [
+      23323,
+      23326
+    ],
+    [
+      23323,
+      23327
+    ],
+    [
+      23323,
+      23328
+    ],
+    [
+      23323,
+      23329
+    ],
+    [
+      23323,
+      23330
+    ],
+    [
+      23323,
+      23331
+    ],
+    [
+      23324,
+      23328
+    ],
+    [
+      23324,
+      23329
+    ],
+    [
+      23324,
+      23364
+    ],
+    [
+      23325,
+      23326
+    ],
+    [
+      23325,
+      23328
+    ],
+    [
+      23325,
+      23329
+    ],
+    [
+      23325,
+      23330
+    ],
+    [
+      23325,
+      23331
+    ],
+    [
+      23328,
+      23364
+    ],
+    [
+      23330,
+      23363
+    ],
+    [
+      23330,
+      23364
+    ],
+    [
+      23331,
+      23364
+    ]
+  ],
+  "actualTriangleMetadata": {
+    "23290": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.19678571428571429,
+          "owner": "stem",
+          "socketRoles": [
+            [
+              "arm/00",
+              "host boundary"
+            ]
+          ],
+          "vertex": 2564
+        },
+        {
+          "materialStation": 0.18133928571428573,
+          "owner": "stem",
+          "socketRoles": [
+            [
+              "arm/00",
+              "host boundary"
+            ]
+          ],
+          "vertex": 2500
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213018
+        }
+      ],
+      "face": 11642,
+      "triangle": 23290,
+      "vertices": [
+        2564,
+        2500,
+        213018
+      ]
+    },
+    "23291": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.19678571428571429,
+          "owner": "stem",
+          "socketRoles": [
+            [
+              "arm/00",
+              "host boundary"
+            ]
+          ],
+          "vertex": 2564
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213018
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213017
+        }
+      ],
+      "face": 11642,
+      "triangle": 23291,
+      "vertices": [
+        2564,
+        213018,
+        213017
+      ]
+    },
+    "23320": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213012
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213013
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213033
+        }
+      ],
+      "face": 11657,
+      "triangle": 23320,
+      "vertices": [
+        213012,
+        213013,
+        213033
+      ]
+    },
+    "23321": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213012
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213033
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213032
+        }
+      ],
+      "face": 11657,
+      "triangle": 23321,
+      "vertices": [
+        213012,
+        213033,
+        213032
+      ]
+    },
+    "23322": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213013
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213014
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213034
+        }
+      ],
+      "face": 11658,
+      "triangle": 23322,
+      "vertices": [
+        213013,
+        213014,
+        213034
+      ]
+    },
+    "23323": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213013
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213034
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213033
+        }
+      ],
+      "face": 11658,
+      "triangle": 23323,
+      "vertices": [
+        213013,
+        213034,
+        213033
+      ]
+    },
+    "23324": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213014
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213015
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213035
+        }
+      ],
+      "face": 11659,
+      "triangle": 23324,
+      "vertices": [
+        213014,
+        213015,
+        213035
+      ]
+    },
+    "23325": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213014
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213035
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213034
+        }
+      ],
+      "face": 11659,
+      "triangle": 23325,
+      "vertices": [
+        213014,
+        213035,
+        213034
+      ]
+    },
+    "23326": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213015
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213016
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213036
+        }
+      ],
+      "face": 11660,
+      "triangle": 23326,
+      "vertices": [
+        213015,
+        213016,
+        213036
+      ]
+    },
+    "23327": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213015
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213036
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213035
+        }
+      ],
+      "face": 11660,
+      "triangle": 23327,
+      "vertices": [
+        213015,
+        213036,
+        213035
+      ]
+    },
+    "23328": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213016
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213017
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213037
+        }
+      ],
+      "face": 11661,
+      "triangle": 23328,
+      "vertices": [
+        213016,
+        213017,
+        213037
+      ]
+    },
+    "23329": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213016
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213037
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213036
+        }
+      ],
+      "face": 11661,
+      "triangle": 23329,
+      "vertices": [
+        213016,
+        213037,
+        213036
+      ]
+    },
+    "23330": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213017
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213018
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213038
+        }
+      ],
+      "face": 11662,
+      "triangle": 23330,
+      "vertices": [
+        213017,
+        213018,
+        213038
+      ]
+    },
+    "23331": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 1"
+            ]
+          ],
+          "vertex": 213017
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213038
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213037
+        }
+      ],
+      "face": 11662,
+      "triangle": 23331,
+      "vertices": [
+        213017,
+        213038,
+        213037
+      ]
+    },
+    "23362": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213032
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213033
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [],
+          "vertex": 10862
+        }
+      ],
+      "face": 11690,
+      "triangle": 23362,
+      "vertices": [
+        213032,
+        213033,
+        10862
+      ]
+    },
+    "23363": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213033
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [],
+          "vertex": 10863
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [],
+          "vertex": 10862
+        }
+      ],
+      "face": 11691,
+      "triangle": 23363,
+      "vertices": [
+        213033,
+        10863,
+        10862
+      ]
+    },
+    "23364": {
+      "actualFaceEnd": 674.0,
+      "actualFaceStart": 96.0,
+      "actualMaterialOwnerRows": [
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213033
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [
+            [
+              "arm/00",
+              "actual transition 2"
+            ]
+          ],
+          "vertex": 213034
+        },
+        {
+          "materialStation": 0.0,
+          "owner": "arm/00",
+          "socketRoles": [],
+          "vertex": 10863
+        }
+      ],
+      "face": 11692,
+      "triangle": 23364,
+      "vertices": [
+        213033,
+        213034,
+        10863
+      ]
+    }
+  },
+  "kind": "Actual original source indexed topology owner diagnosis of strict held V12.2 interstage pair union; no new geometry/date scan or native",
+  "nativeStarted": false,
+  "noNewGeometryOrDateScan": true
+}

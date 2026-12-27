@@ -1,0 +1,6 @@
+{
+  "actual_candidate_ready": false,
+  "actual_source_compiler_sha256": "686070f3d74d9c1d51da31e0b1237afa7cd6fed0681d05100579e984836af99a",
+  "actual_source_process_exit": 1,
+  "scope": "Initial source-only R55 prototype arithmetic held on literal base/axial byte equality before output; center recentering floating arithmetic cannot guarantee exact source first ring or z positions. Distinct R551 explicitly copies exact old source base and z fields; no source predicate weakened."
+}

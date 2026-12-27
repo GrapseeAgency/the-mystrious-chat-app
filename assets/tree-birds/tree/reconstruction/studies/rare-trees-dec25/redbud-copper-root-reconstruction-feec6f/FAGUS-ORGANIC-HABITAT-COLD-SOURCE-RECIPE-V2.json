@@ -1,0 +1,55 @@
+{
+  "actualOriginalGrassCacheRequirement": "Existing source cold recipe V7.6 rebuilds exact original V3 grass cache; use only if all original proof/cache hashes match, including 7400 blades. No new shape/date scan in this recipe.",
+  "actualOriginalSourceBlobInputs": {
+    "V4GrassCompatibility": "ecd4ec2da31603d019834cd875b5246738c5d1b49365057f2f31356bb25a0a6c",
+    "V9GrassCompatibility": "17780ed50f7183e581e09de5154b44a16209452c7552c41b651508cb8b7f1a14",
+    "detached_petiole_transfer.py": "263bc9ba5541989aacb380140718a5f5b10ad4e5483653dae443c4895abc0f6a",
+    "originalDetachedGroundClearanceSource": "fb7aebb8572c75c4141ab8b999b81ff33d01643865e987ba05d3457feebb4483",
+    "originalGrassBladeVerticesFile": "7926e18c3750f3ca75e0f6502c9d607baa776483f526e4174e13388cc81fdf69",
+    "originalGrassProof": "6c0b8ccee3b4ffe96a188b8b750772c911861cc2e8c5ee842a3a56e061623922"
+  },
+  "actualPhysicalLitterRuntimeNumpy": "2.3.5",
+  "actualRuntime": {
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5"
+  },
+  "kind": "ordinary bounded Fagus organic ground habitat cold source rebuild (no native, no existing new raster/mesh cache required)",
+  "nativeStarted": false,
+  "receiptWallSecondsNotAReproducibilityCriterion": true,
+  "steps": [
+    {
+      "args": [
+        "--root",
+        "<source workspace>",
+        "--out",
+        "<fresh atlas directory>"
+      ],
+      "expectedAtlasFileSHA256": "4bfaa4103b63f0e671a187d8ac8b2fdf48e74afda3e75d07b5b699d33e6ec853",
+      "expectedAtlasRGBABytesSHA256": "e7320c16a4acbb5e4260f6dfb24a7829a5262305f5cd2195a516264ecd5bc2d2",
+      "script": "build_fagus_organic_soil_detritus_atlas_v2.py"
+    },
+    {
+      "args": [
+        "--root",
+        "<source workspace>",
+        "--grass-cache",
+        "<exact rebuilt original grass cache>",
+        "--out",
+        "<fresh litter directory>"
+      ],
+      "expectedColorFloat32SHA256": "8a9189f7963c8f9495fe5725a6363dc11cb72974b30c02944709c48c2b27177a",
+      "expectedGeometryFloat32SHA256": "7e77635fc077a7e043cbcbc9c7dba2539cfe7a77b0feee76fdc11e8fe0e31ae3",
+      "expectedNumericFiles": {
+        "micro-litter-tint.npy": {
+          "bytes": 372272,
+          "sha256": "5631aca323a5da5778dcb1e6a5af1836944e0f3ab85260c0a1ab203ddec7d98b"
+        },
+        "micro-litter-triangles.npy": {
+          "bytes": 279236,
+          "sha256": "256803954d71ea3a68632120f32c660f9d639bb5871937641b94dcccd0f24b92"
+        }
+      },
+      "script": "build_fagus_certified_soil_grade_litter_v1.py"
+    }
+  ]
+}
