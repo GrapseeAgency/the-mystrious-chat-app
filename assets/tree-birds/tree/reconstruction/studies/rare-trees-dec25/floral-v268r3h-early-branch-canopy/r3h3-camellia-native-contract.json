@@ -1,0 +1,25 @@
+{
+  "per_species": {
+    "camellia-japonica": {
+      "branch_audit_relative": "floral-v268r3h-early-branch-canopy/camellia-r3h3-early-source-audit.json",
+      "interpolated_root_audit_relative": "floral-v268r3h-early-branch-canopy/camellia-r3h1-interpolated-root-grade-audit.json",
+      "raw_triangle_audit_relative": "floral-v268r3h-early-branch-canopy/camellia-r3h3-raw-triangle-audit.json",
+      "root_table_relative": "floral-v268r3h-early-branch-canopy/camellia-r3h-bounded-juvenile-root-grade-table.json",
+      "shade_blade_count": 6645,
+      "source_audit_sha256": {
+        "floral-v268r3d-woodland-shade-floor-source/camellia-shade-source-audit.json": "a6e4432ddd7b8245b466a23039bd567dab65ae20a6e1bb0e9cde01618075c0f2",
+        "floral-v268r3d2-seasonal-juvenile-source/actual-bud-clock-source-audit.json": "c1e4f563488e3aae8195953f33a2006dca4230f7e6a575284148dcd9dadb340d",
+        "floral-v268r3h-early-branch-canopy/actual-h3-independent-source-replay.json": "37516448e487715adde13f570b46a0f249797de92b4bf3058d7c127b8c31b8a4",
+        "floral-v268r3h-early-branch-canopy/camellia-r3h-bounded-juvenile-root-grade-table.json": "67f227d486aa6da3650692e2ab71ed6bd66476e983a924479cb1f67a69e863b0",
+        "floral-v268r3h-early-branch-canopy/camellia-r3h1-interpolated-root-grade-audit.json": "df347b1f0d3c9073fde1b963c02a341957031d23905ea5f27a181b2e024d88cc",
+        "floral-v268r3h-early-branch-canopy/camellia-r3h3-early-source-audit.json": "f3635f1897b6a4ede95be5557a90357c86066a9cdf48fdbb210076f4fb130ebb",
+        "floral-v268r3h-early-branch-canopy/camellia-r3h3-raw-triangle-audit.json": "9b7236a5dbe3a3d309eaf4b1b46dac3cc41f38b8ff61b059392986901b09afb3",
+        "floral-v268r3h-early-branch-canopy/r3h3-ordinary-source-closure.json": "d6237940ec22e1e982f7178f49ea93af5164226ce2d75723efa96478ae40afa2"
+      }
+    }
+  },
+  "revision": "V268R3h3",
+  "scope": "Actual source species gate only: independent cold exact ordinary, final raw triangle leaf support, established juvenile root grade, actual new branch anatomical source. Native/art pending.",
+  "source_manifest_relative": "floral-v268r3h-early-branch-canopy/prepared-r3h3-targeted-raw-petiole-source-hashes.json",
+  "source_manifest_sha256": "b3f4240c758062054d5e4d16270ca13aa1601f144809981db3106798bb1a81b6"
+}

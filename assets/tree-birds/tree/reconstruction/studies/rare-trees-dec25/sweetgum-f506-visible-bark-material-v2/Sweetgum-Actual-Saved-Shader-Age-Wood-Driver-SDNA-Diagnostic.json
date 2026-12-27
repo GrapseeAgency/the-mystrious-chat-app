@@ -1,0 +1,87 @@
+{
+  "actual_original_native_master": {
+    "actual_saved_material_drivers": [
+      {
+        "actual_material_name": "MAHistorical wood 0 | Liquidambar styraciflua",
+        "actual_node_name": "Value",
+        "actual_saved_driver": {
+          "actual_saved_rna_path": "nodes[\"Value\"].outputs[0].default_value",
+          "driver_type": 1,
+          "saved_driver_flags": 25,
+          "saved_fcurve_flags": 3,
+          "scripted_driver_expression": "v",
+          "variables": [
+            {
+              "name": "v",
+              "targets": [
+                {
+                  "actual_target_scene_name": null,
+                  "data_path": "[\"Growth age\"]",
+                  "driver_target_flags": 16,
+                  "idtype": 17235,
+                  "target_block_pointer_present": false,
+                  "target_block_types": [],
+                  "target_id_is_null": true,
+                  "target_is_exact_original_scene": false
+                }
+              ],
+              "type": 0
+            }
+          ]
+        },
+        "actual_saved_socket_float": 0.0,
+        "material_role": 0
+      },
+      {
+        "actual_material_name": "MAHistorical wood 1 | Liquidambar styraciflua",
+        "actual_node_name": "Value",
+        "actual_saved_driver": {
+          "actual_saved_rna_path": "nodes[\"Value\"].outputs[0].default_value",
+          "driver_type": 1,
+          "saved_driver_flags": 25,
+          "saved_fcurve_flags": 3,
+          "scripted_driver_expression": "v",
+          "variables": [
+            {
+              "name": "v",
+              "targets": [
+                {
+                  "actual_target_scene_name": null,
+                  "data_path": "[\"Growth age\"]",
+                  "driver_target_flags": 16,
+                  "idtype": 17235,
+                  "target_block_pointer_present": false,
+                  "target_block_types": [],
+                  "target_id_is_null": true,
+                  "target_is_exact_original_scene": false
+                }
+              ],
+              "type": 0
+            }
+          ]
+        },
+        "actual_saved_socket_float": 0.0,
+        "material_role": 1
+      }
+    ],
+    "actual_saved_wood_modifier_drivers": [
+      {
+        "actual_object_modifier_driver_path": "modifiers[\"Root-fixed wood flex | delayed height waves\"][\"Socket_2\"]",
+        "actual_target_property_path": "[\"Growth age\"]",
+        "target_id_is_null": false,
+        "target_is_exact_original_scene": true
+      },
+      {
+        "actual_object_modifier_driver_path": "modifiers[\"Root-fixed wood flex | delayed height waves\"][\"Socket_3\"]",
+        "actual_target_property_path": "[\"Season clock\"]",
+        "target_id_is_null": false,
+        "target_is_exact_original_scene": true
+      }
+    ],
+    "master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8"
+  },
+  "all_saved_material_shader_age_targets_null": true,
+  "all_wood_modifier_driver_targets_exact_original_scene": true,
+  "schema": "anuxeve.sweetgum.actual-saved-shader-age-and-wood-driver-sdna-diagnostic",
+  "scope": "Actual saved source driver target and shader socket data, no runtime evaluation claim."
+}

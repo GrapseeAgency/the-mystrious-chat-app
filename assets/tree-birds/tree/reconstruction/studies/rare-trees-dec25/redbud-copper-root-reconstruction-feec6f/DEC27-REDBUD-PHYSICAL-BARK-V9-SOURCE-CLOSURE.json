@@ -1,0 +1,139 @@
+{
+  "V9_actualAdditionalExactBoundaryFractionalChecks": 506,
+  "V9_actualAllAffectedHalfFrameSamplesClear": 854,
+  "V9_actualChangedWoodPoints": 240,
+  "V9_actualOriginalMaterialActorChecks": 8724,
+  "actualMaturePhysicalBarkGeometrySourceAccepted": true,
+  "actualNativeStockVisualAcceptancePending": true,
+  "kind": "Dec27 actual source physical bark V9 lower-bole/collar refinement and V1 collar fallback, independent official bundled NumPy source parity and prepared native author/stock, not actual native/render",
+  "nativeStarted": false,
+  "positive_members": [
+    {
+      "bytes": 16043,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_physical_bark_relief_source_v9_lower_bole.py",
+      "sha256": "b5228ded59843c66c38cbc30e6d714b14ec8db9a64be00d0e22b5c7fca03749e"
+    },
+    {
+      "bytes": 11813,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-RELIEF-SOURCE-V9-LOWER-BOLE.json",
+      "sha256": "84d09bccdf736659338897e1f68def7988a92e2926079e52c9f0fe0b5ea7e73c"
+    },
+    {
+      "bytes": 5206,
+      "path": "redbud-copper-root-reconstruction-feec6f/audit_redbud_physical_bark_axis_v9.py",
+      "sha256": "aca06aa9ef38c45e8bc77ef35b7854d1fda31718578698768ba052827019ab34"
+    },
+    {
+      "bytes": 116914,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-RELIEF-AXIS-V9-PROOF.json",
+      "sha256": "467d96f4148b80e4207d477a639c4d2421a1eda5a6d77e7c51f3c9f660cc2e49"
+    },
+    {
+      "bytes": 7607,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_physical_bark_relief_v9.py",
+      "sha256": "15654130eea70bd4df5ff81812a52ad8102012566b59bdd63848eb32d5e7ff85"
+    },
+    {
+      "bytes": 4593,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_physical_bark_relief_v9.py",
+      "sha256": "473fac91dbacbe40a2a630700b8bd45977dcee5d44819641881f8082a7240578"
+    },
+    {
+      "bytes": 3602,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_redbud_physical_bark_relief.py",
+      "sha256": "1f561f64f942bc7b7aace3ac8029aaf3bf0acda2e41eec7f2d14fbabb3f134ca"
+    },
+    {
+      "bytes": 3680,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_physical_bark_relief_stock.py",
+      "sha256": "b03adef8fc7fab66e9491975e16a5e1f19279090afb31eb4f9bcd27fbd8bfa2e"
+    },
+    {
+      "bytes": 11627,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_physical_bark_relief_source.py",
+      "sha256": "0a127429a466bb45194c276f402cbf332ef67095aed99be96e540b361a8304ae"
+    },
+    {
+      "bytes": 14725,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-RELIEF-SOURCE-V1.json",
+      "sha256": "efc6b0361fe85629b94d6b1e278e1fe0586b4cf023c9181b790419661d1f1ebb"
+    },
+    {
+      "bytes": 3881,
+      "path": "redbud-copper-root-reconstruction-feec6f/audit_redbud_physical_bark_axis_v1_collar.py",
+      "sha256": "1dcc14fca18fc0fce223f6298545f4aa4ba44a590eb94be621e147c936e5da0c"
+    },
+    {
+      "bytes": 8772,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-RELIEF-AXIS-V1-COLLAR-PROOF.json",
+      "sha256": "8ce9bdc4a84b9530aec742cea82e7a8ace3fc76ae3a10dcf58d7cc0ef4e91052"
+    },
+    {
+      "bytes": 7385,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_physical_bark_relief_v1_collar.py",
+      "sha256": "a090e8e617ab9ea3ee695582cf40003c03e95150b24b21748c70d882d7038f4b"
+    },
+    {
+      "bytes": 4651,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_physical_bark_relief_v1_collar.py",
+      "sha256": "87e7b9f8289d1b0abfd8a68aed5da9cdbd465565807fc2d92c88339eda087074"
+    }
+  ],
+  "previous_rejected_or_limited_members": [
+    {
+      "bytes": 14567,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_physical_bark_relief_source_v2.py",
+      "sha256": "cf9c17979eef14a38c1d2df48c4d366257f369125707d8db1904070c759f66c6"
+    },
+    {
+      "bytes": 15034,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-RELIEF-SOURCE-V2.json",
+      "sha256": "bfaab989e47fbe8647c4a6436e8f23e86ee850a382f852c997ad40196ed6c45f"
+    },
+    {
+      "bytes": 14656,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_physical_bark_relief_source_v3.py",
+      "sha256": "a9ba161996301a04f68c1d11734d4fe7bf66ed094d872294542bd28ee1002c91"
+    },
+    {
+      "bytes": 15876,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_physical_bark_relief_source_v4_grid.py",
+      "sha256": "198ec72d485d04163092b7eec42aeb80d1b83dc4e22919f4801ec38e4c66173e"
+    },
+    {
+      "bytes": 15030,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_physical_bark_relief_source_v5_actual_frame.py",
+      "sha256": "bd469d0209e980e63a77a04c384273ec58aac462082810b932c3b6ce4860b7ab"
+    },
+    {
+      "bytes": 15246,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_physical_bark_relief_source_v6_actual_frame.py",
+      "sha256": "e9b49cf16a546f1a4669258ec2c93f896dc68109d78c7fee83bb7f34e965858b"
+    },
+    {
+      "bytes": 15639,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_physical_bark_relief_source_v7_mature.py",
+      "sha256": "37e04d447803160442013af671f6a66448115bee2d3a7b3e4a0d664b1def7ad8"
+    },
+    {
+      "bytes": 16174,
+      "path": "redbud-copper-root-reconstruction-feec6f/redbud_physical_bark_relief_source_v8_sparse_lanes.py",
+      "sha256": "9413e6ca4673b5fdef45f52d81c8b9475432133f046a38b426963275a9262b89"
+    },
+    {
+      "bytes": 15582,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-RELIEF-SOURCE-V8-SPARSE-LANES.json",
+      "sha256": "d40a7eaee2641b640c4c6f46152447dff5885137216723419e6f9be7c6ca1b69"
+    },
+    {
+      "bytes": 2287,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-V8-CONTACT-OWNER-DIAGNOSIS-V9.json",
+      "sha256": "1c73d4fc296a01b3f6ffbb5c054ba2ea7c339f052b21f225f16676f59a1c1d1d"
+    },
+    {
+      "bytes": 1518,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-PHYSICAL-BARK-SUPERSEDED-CONTACT-RUNS-HOLD.json",
+      "sha256": "d3116da014abe15c235ccc777096f960362ebcf48dd26e2e411bd8299426abe2"
+    }
+  ]
+}

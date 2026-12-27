@@ -1,0 +1,58 @@
+{
+  "actualBothPlanResults": [
+    {
+      "blender_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+      "bundled_python_sha256": "8cdd0a850fb71c7d83e8c8748651f7175ab9af85167ca5c08d0f0acac1ca7d85",
+      "native_started": false,
+      "plan_only": true,
+      "source_members_verified": 152,
+      "source_roster_sha256": "23eacc18ff1ba1b54f03ec7845079f455913672ebba4faf5ef716200f176437e",
+      "species": "rising-sun-redbud",
+      "steps": [
+        "factory fresh author",
+        "base independent stock",
+        "physical root author",
+        "root independent stock",
+        "pure zstd raw decode and exact full numeric leaf fields",
+        "exact positive wood/bark/fascicle fixtures (historical 73-relative hold retained)",
+        "new 282 adaptive source keys and source contact fields",
+        "direct leaf native author",
+        "leaf stock",
+        "primary adaptive native author",
+        "primary stock",
+        "four-buttress native author",
+        "four-buttress stock",
+        "geometry-bound species bark native author",
+        "full independent material/wood stock"
+      ]
+    },
+    {
+      "blender_sha256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4",
+      "bundled_python_sha256": "8cdd0a850fb71c7d83e8c8748651f7175ab9af85167ca5c08d0f0acac1ca7d85",
+      "native_started": false,
+      "plan_only": true,
+      "source_members_verified": 152,
+      "source_roster_sha256": "23eacc18ff1ba1b54f03ec7845079f455913672ebba4faf5ef716200f176437e",
+      "species": "copper-beech",
+      "steps": [
+        "factory fresh author",
+        "base independent stock",
+        "physical root author",
+        "root independent stock",
+        "pure zstd raw decode and exact full numeric leaf fields",
+        "four-sector native author",
+        "four-sector stock",
+        "detached leaf native author",
+        "detached leaf stock",
+        "geometry-bound species bark native author",
+        "full independent material/wood stock"
+      ]
+    }
+  ],
+  "exact_staged_source_members": 152,
+  "extra_native_cache_or_raw_files": 0,
+  "kind": "Actual independent V3 source-only stage and both plan-only preflights after observed native leaf import and V6 stock scope failures repaired; no native executed in this stage",
+  "native_started": false,
+  "plus_roster_files": 1,
+  "source_roster_sha256": "23eacc18ff1ba1b54f03ec7845079f455913672ebba4faf5ef716200f176437e"
+}

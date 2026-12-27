@@ -1,0 +1,60 @@
+{
+  "actualNativeStockFailureRetained": true,
+  "actual_independent_stage_plan_both_pass": true,
+  "kind": "Cold source recipe V3 after exact native stock JSON-reader scope failure; AST alpha-renaming only, existing native caps and all predicates intact; actual independent plan-only source stage pass",
+  "members": [
+    {
+      "bytes": 2706,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-COLD-SPECIES-SOURCE-RECIPE-V2-CLOSURE.json",
+      "sha256": "843d4658105868cc7e33f90374b9dec3991bba8190cb83e2815ea054f244deb9"
+    },
+    {
+      "bytes": 18648,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_1.py",
+      "sha256": "31c60ab8b0ba9c4d0e9df2cf815752a820d3fe083f925d24284b8cc3a2434b0b"
+    },
+    {
+      "bytes": 5881,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_native_stock_v6_1.py",
+      "sha256": "0d721f5b9ade50169dfedaa9fec8abff2bb95ad27f617a2480ec8b93f5e84404"
+    },
+    {
+      "bytes": 903,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-LEAF-STOCK-V6-JSON-SCOPE-FAILURE-REPAIR.json",
+      "sha256": "476d587685b11c5a864ac9930c850bc2fb65f6ae12ca2e59240e534737c57777"
+    },
+    {
+      "bytes": 11565,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_cold_reconstructed_species_recipe_v3.py",
+      "sha256": "f411cc03a4b785bcdf524c36f9252c8ed8d754c71000aa6d51b203fd22fd1328"
+    },
+    {
+      "bytes": 35500,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-SOURCE-ROSTER-V3.json",
+      "sha256": "23eacc18ff1ba1b54f03ec7845079f455913672ebba4faf5ef716200f176437e"
+    },
+    {
+      "bytes": 2311,
+      "path": "redbud-copper-root-reconstruction-feec6f/stage_cold_species_source_checkout_v3.py",
+      "sha256": "7073f0d3d92f3db788665661681859c4283597ac68b22b043308dbadced8dc92"
+    },
+    {
+      "bytes": 2451,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-INDEPENDENT-STAGE-PREFLIGHT-V3.json",
+      "sha256": "6a41a500ea36f57e56748ed2aa49bc68850e581789758572cb719f0292e147a1"
+    },
+    {
+      "bytes": 5040,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-RUNNER-V3.md",
+      "sha256": "ba3d7bb3c2cc8724ba07ae0fded8d8ce61ac57a920ce2cacb3f850ec15e8ccc6"
+    },
+    {
+      "bytes": 2319,
+      "path": "rising-sun-redbud/reconstructed-native-root-leaf-transfer-v2-stock/actual-native-stock.log",
+      "sha256": "4dcb0868ebf081e5e99136ce2092e6d2c0cb8e6e8944118f1b92c3a46e119f85"
+    }
+  ],
+  "nativeColdGitHubRunnerExecuted": false,
+  "nativeRetryExecutedByWorker": false,
+  "source_roster_count": 152
+}

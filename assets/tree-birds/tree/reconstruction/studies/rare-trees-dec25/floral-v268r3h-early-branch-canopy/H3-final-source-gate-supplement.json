@@ -1,0 +1,16 @@
+{
+  "actual_additional_ordinary_source_bytes": 39730,
+  "actual_additional_ordinary_source_sha256": {
+    "floral-v268r3d2-seasonal-juvenile-source/actual-r3d1-f115-held-optical-diagnosis.json": "0bae6be87940a768fb5b7d22d6fa1f9c263740375fcc026ae22270ddbec42cb3",
+    "floral-v268r3h-early-branch-canopy/actual-h3-independent-source-replay.json": "37516448e487715adde13f570b46a0f249797de92b4bf3058d7c127b8c31b8a4",
+    "floral-v268r3h-early-branch-canopy/camellia-r3h3-early-source-audit.json": "f3635f1897b6a4ede95be5557a90357c86066a9cdf48fdbb210076f4fb130ebb",
+    "floral-v268r3h-early-branch-canopy/camellia-r3h3-raw-triangle-audit.json": "9b7236a5dbe3a3d309eaf4b1b46dac3cc41f38b8ff61b059392986901b09afb3",
+    "floral-v268r3h-early-branch-canopy/r3h3-camellia-native-contract.json": "4eb2c5db9a699188b48c498c5e08dffacbf78c3f6cb98f327ffab721515a700d",
+    "floral-v268r3h-early-branch-canopy/r3h3-rhododendron-native-contract.json": "c502b577db0322d381fb946bb704a9f7c598eaeac7d2e7640fdbeaced0b1d017",
+    "floral-v268r3h-early-branch-canopy/rhododendron-r3h3-early-source-audit.json": "5e191aa6a98750ce7706ebc9b884a8e87c41c7e92866354f74d9f2c98dfaa413",
+    "floral-v268r3h-early-branch-canopy/rhododendron-r3h3-raw-triangle-audit.json": "38cea41ee769f214152db7e0c37e70c55247297ba13225c5e3e25fe5a4028547",
+    "floral-v268r3h-early-branch-canopy/seal_h3_native_source_contract.py": "8db232f451b499140b1f0f3dcf201233b9e2d614e7121f53fc8f2924efd8f0ac"
+  },
+  "ordinary_source_closure_sha256": "d6237940ec22e1e982f7178f49ea93af5164226ce2d75723efa96478ae40afa2",
+  "scope": "Supplement to exact H3 ordinary source closure after actual final source gates passed for both species. No native author/reopen or optical approve claimed for H3."
+}

@@ -1,0 +1,60 @@
+{
+  "actualFirstNativeFailureRetained": true,
+  "actual_independent_stage_plan_both_pass": true,
+  "kind": "Cold source recipe V2 repair closure after actual first Redbud native import failure; exact existing dependency pin and fresh stage/plan-only pass. No worker native retry or remote workflow deployment.",
+  "members": [
+    {
+      "bytes": 3820,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-COLD-SPECIES-SOURCE-RECIPE-CLOSURE.json",
+      "sha256": "165f8d2e9e8bd113f142cbcc81df8b91dc7d809d42f21b02bd40ab7e332050ca"
+    },
+    {
+      "bytes": 11712,
+      "path": "redbud-copper-root-reconstruction-feec6f/patch_reconstructed_redbud_leaf_transfer_v2.py",
+      "sha256": "691629b0d800b29a62b47cd6882803d418d7d2309dc8a8958d3976c1ee32b8a9"
+    },
+    {
+      "bytes": 5071,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_redbud_leaf_transfer_cold_v2.py",
+      "sha256": "911c25f7cec7345559abfe706ad7e5e8d05413045beafe7182fbcb9908e66968"
+    },
+    {
+      "bytes": 1060,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-LEAF-NATIVE-IMPORT-FAILURE-AND-SOURCE-REPAIR.json",
+      "sha256": "84bfb0b23649ca58884cf02f24bbad26cba070b3a501a25937b4117d10534d16"
+    },
+    {
+      "bytes": 11563,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_cold_reconstructed_species_recipe_v2.py",
+      "sha256": "3834d3ecc249bb309c61d61881c7a4ec0631d54469b8ae5d6675a8fc724fb835"
+    },
+    {
+      "bytes": 34865,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-SOURCE-ROSTER-V2.json",
+      "sha256": "c73afa6860e4771882dd9e4929416166b08b6b0e91c68337a6f5d4cdc777f70e"
+    },
+    {
+      "bytes": 2311,
+      "path": "redbud-copper-root-reconstruction-feec6f/stage_cold_species_source_checkout_v2.py",
+      "sha256": "803c93183a97d60016721ae3d432e626f7242d2d8bac12088c3d6fe91915f20f"
+    },
+    {
+      "bytes": 2434,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-INDEPENDENT-STAGE-PREFLIGHT-V2.json",
+      "sha256": "7e95db7dbc948d92ce0badffef9a2e2656ab799b36a7eafec5df0803de96ecbc"
+    },
+    {
+      "bytes": 4743,
+      "path": "redbud-copper-root-reconstruction-feec6f/COLD-SPECIES-RECIPE-RUNNER-V2.md",
+      "sha256": "87eac971c6aa9d004c9d0e4298ca3e3280ccb0efc1e17533ef190045c95153d6"
+    },
+    {
+      "bytes": 2417,
+      "path": "rising-sun-redbud/reconstructed-native-root-leaf-transfer-v1/Rising-Sun-Redbud-Fresh-Reconstructed-Root-And-Leaf-Transfer.author.log",
+      "sha256": "c3acaa7742f482ef81b576db44a840084c76f2f5c6eb10568afa58464ef3b299"
+    }
+  ],
+  "nativeColdGitHubRunnerExecuted": false,
+  "nativeRetryExecutedByWorker": false,
+  "source_roster_count": 149
+}

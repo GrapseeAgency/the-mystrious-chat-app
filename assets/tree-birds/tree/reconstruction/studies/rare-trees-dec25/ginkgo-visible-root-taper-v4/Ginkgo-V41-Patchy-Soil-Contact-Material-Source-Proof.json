@@ -1,0 +1,94 @@
+{
+  "exact_root_source_audit_sha256": "0de9202069b7f86899fbea67449ff683c17341a73495bf0ca8dc5ae7718ba1c1",
+  "physical_xy_span_m": 3.4,
+  "schema": "anuxeve.ginkgo.v41.patchy-root-soil-contact-material-source",
+  "scope": "Actual root source mesh/analytic native grade contact contour drives irregular damp soil pigment and moss fleck masks. Actual soil mesh approximates same analytic grade within prior source proof. No fake root shadow, no geometry grade changes; native shading and optics pending.",
+  "texture_key_dates": [
+    {
+      "actual_organic_patch_stamps": 148,
+      "actual_root_grade_crossing_segments": 274,
+      "actual_root_source_shape_sha256": "28b818dddd1ea40af6d6eb225dbdfb03e804bb2dbf6f89f502b67ce3bea5f36b",
+      "contact_pigment_coverage_fraction": 0.016628265380859375,
+      "growth_age": 0.345,
+      "rgba_sha256": "f0162a09d6d16c909b984fe4f32cb6935ba4a39b8a3890ae180a34e335220f4e",
+      "source_root_axis_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "actual_organic_patch_stamps": 164,
+      "actual_root_grade_crossing_segments": 267,
+      "actual_root_source_shape_sha256": "360065a7d80485d86ddeea3b465ad76a8a3aecb886761f4e0aa7d743c952eca3",
+      "contact_pigment_coverage_fraction": 0.03350830078125,
+      "growth_age": 0.516,
+      "rgba_sha256": "f0f2f0941a84f4f9e0473f5e00a5ba741618ac28bfd8b7926f33c1f6aa31a2b5",
+      "source_root_axis_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "actual_organic_patch_stamps": 202,
+      "actual_root_grade_crossing_segments": 279,
+      "actual_root_source_shape_sha256": "95153da3fd93db429f20b35acaf41bf890de2dc3d99e0dc10a62d5bb186917cd",
+      "contact_pigment_coverage_fraction": 0.0454864501953125,
+      "growth_age": 0.691,
+      "rgba_sha256": "4b54b28e82a25fdff2a63cbb19d066897cc90b32b5b4bb5cab1965b2151b8e49",
+      "source_root_axis_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "actual_organic_patch_stamps": 248,
+      "actual_root_grade_crossing_segments": 324,
+      "actual_root_source_shape_sha256": "a41a82484e650cdd065aac7c88ec4761d0249a20d0dfa8a44f419f9ee94fe8f4",
+      "contact_pigment_coverage_fraction": 0.053466796875,
+      "growth_age": 0.86,
+      "rgba_sha256": "f564946f191bbfebf0bab834a0448b4ea4e7520f9318c170af82a262269af3ee",
+      "source_root_axis_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "actual_organic_patch_stamps": 246,
+      "actual_root_grade_crossing_segments": 325,
+      "actual_root_source_shape_sha256": "07a1574bed5f7274d494ff86407382b7b6a21acce89964830087fc4f3f8786fa",
+      "contact_pigment_coverage_fraction": 0.052936553955078125,
+      "growth_age": 1.0,
+      "rgba_sha256": "eba64d2997738e64514ce10ac726cd3dd3a7265588e9d4a6de80bda978ac21ab",
+      "source_root_axis_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "texture_resolution": 512
+}

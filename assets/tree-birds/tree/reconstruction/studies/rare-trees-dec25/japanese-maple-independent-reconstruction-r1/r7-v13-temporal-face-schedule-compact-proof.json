@@ -1,0 +1,18 @@
+{
+  "actual_candidate_ready": true,
+  "actual_face_schedule_bytes": 4585922,
+  "actual_face_schedule_sha256": "2a3dee301ac336569d0892d153ce1017fce24906b5535b4d2b4a1ad5bbe027cd",
+  "actual_full_event_held_count": 0,
+  "actual_full_event_row_count": 2923,
+  "actual_full_local_proof_bytes": 660240,
+  "actual_full_local_proof_sha256": "054d5f30fb4ba1f04334011026555a8bb78ec8f4a693b4472c5c5587c6beeef7",
+  "actual_held_count": 0,
+  "actual_held_rows": [],
+  "actual_mature_source_faces": 30868,
+  "actual_parent_geometry_sha256": "0276669d57928cf05ebc0fc6b4f698134f93b3a51d3a5d4ef78de6390a31d48b",
+  "actual_source_face_schedule_sha256": "2a3dee301ac336569d0892d153ce1017fce24906b5535b4d2b4a1ad5bbe027cd",
+  "actual_source_gate_witness_count": 634,
+  "actual_temporal_total_source_faces": 34805,
+  "actual_unique_topology_event_count": 2923,
+  "scope": "Actual age-gated source face visibility contract, no native or shape interpolation claim; exact original mature faces, temporary real parent fills and growth caps. Every event incrementally closed; independent visible face identity over all actual axis onset sides and 80 ring-event samples."
+}

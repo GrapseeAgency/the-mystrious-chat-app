@@ -1,0 +1,14 @@
+{
+  "actualASTAlphaRenameOnlyEquality": true,
+  "actualFailedNativeExit": 19,
+  "actualFailedStockLogSHA256": "4dcb0868ebf081e5e99136ce2092e6d2c0cb8e6e8944118f1b92c3a46e119f85",
+  "actualFailedStockReceiptProduced": false,
+  "actualFailure": "UnboundLocalError: cannot access local variable j where it is not associated with a value",
+  "actualOriginalGlobalJSONReaderShadowedByCopperLocalLoopVariable": true,
+  "actualScopeSymbolTableNoRemainingHelperShadow": true,
+  "actualV61OnlyJSONReaderFunctionAndCallIdentifierRenamed": true,
+  "distinctGuardSHA256": "0d721f5b9ade50169dfedaa9fec8abff2bb95ad27f617a2480ec8b93f5e84404",
+  "distinctProbeSHA256": "31c60ab8b0ba9c4d0e9df2cf815752a820d3fe083f925d24284b8cc3a2434b0b",
+  "kind": "Actual V6 Redbud independent stock filename scope failure, distinct V6.1 exact alpha-renaming repair. No native retry by worker.",
+  "nativeRetryExecutedByWorker": false
+}

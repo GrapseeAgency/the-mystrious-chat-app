@@ -1,0 +1,133 @@
+{
+  "actual_original_native_master_sha256": "62eddd00158eb2fa3e4e987d7add5980f21444dbacfaa23fa74d27f8921c150c",
+  "actual_original_source_bark_sha256": "392aaab5e268dcc068efab3384ef5916785edb138fff62f3fd72892baaec0756",
+  "actual_original_source_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "actual_original_source_stage_sha256": "5097c42924ba67e92829f7cdb4a5298147c1c33821a0a88412d2310eabbbd24f",
+  "repository_rare_root": "assets/tree-birds/tree/reconstruction/studies/rare-trees-dec25",
+  "schema": "anuxeve.ginkgo.visible-root-taper-v41-material-soil-readable-source-closure",
+  "scope": "Exact ordinary readable source and receipts; original actual native V3 must be available to reauthor, source binary SHA deterministic recovery not assumed.",
+  "source_file_count": 24,
+  "source_files": [
+    {
+      "bytes": 172354,
+      "relative_path": "ginkgo-visible-root-taper-v4/Ginkgo-Root-Taper-v4-Source-Audit.json",
+      "sha256": "7c97710ec955e3a1cbecd5ea88630d06e41b90bc226b0f69595ae8d8917b1e4e"
+    },
+    {
+      "bytes": 172355,
+      "relative_path": "ginkgo-visible-root-taper-v4/Ginkgo-Root-Taper-v41-Monotone-Source-Audit.json",
+      "sha256": "0de9202069b7f86899fbea67449ff683c17341a73495bf0ca8dc5ae7718ba1c1"
+    },
+    {
+      "bytes": 1741,
+      "relative_path": "ginkgo-visible-root-taper-v4/Ginkgo-Root-Taper-v41-Recomputed-Chart-Proof.json",
+      "sha256": "99e8c0d94f09cb86c9b7bc61463f0f62615b835824fccadbc730680b1abc35c8"
+    },
+    {
+      "bytes": 3102,
+      "relative_path": "ginkgo-visible-root-taper-v4/Ginkgo-V41-Patchy-Soil-Contact-Material-Source-Proof.json",
+      "sha256": "95968404751d88af4127660c56db7c67fe1c8554f471d829c7500c706173a144"
+    },
+    {
+      "bytes": 7552,
+      "relative_path": "ginkgo-visible-root-taper-v4/apply_ginkgo_patchy_soil_contact_native_v41.py",
+      "sha256": "8fce79349d0708004dd3a229063853b13f6f3a37e29d39051550ee8aca49612f"
+    },
+    {
+      "bytes": 4548,
+      "relative_path": "ginkgo-visible-root-taper-v4/apply_ginkgo_root_taper_native_v41.py",
+      "sha256": "3c500fb3a5c628c6205249333f37099521ff2717733a9551a5ae887587cacba1"
+    },
+    {
+      "bytes": 4802,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo_patchy_soil_contact_source.py",
+      "sha256": "42c70c014cf86576f1146354b848bf8c31d74c41900fb4db479daf3155726a68"
+    },
+    {
+      "bytes": 9644,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo_root_taper_v4.py",
+      "sha256": "585785ead6f839f3c0203e2e2d0a21da89fc38b57ccd5cc6c9a68d3d722b96d2"
+    },
+    {
+      "bytes": 10057,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo_root_taper_v41_monotone.py",
+      "sha256": "025a02e2cb3581e5d18bc0f8d571a4525cf4613c3fbf2a58589145b012a5f276"
+    },
+    {
+      "bytes": 3353,
+      "relative_path": "ginkgo-visible-root-taper-v4/ginkgo_root_taper_v41_recomputed_chart.py",
+      "sha256": "9c64ca0e193594ae3681bd733ca8012d0124d41b93bf26292cc83ce887329ef6"
+    },
+    {
+      "bytes": 10644,
+      "relative_path": "ginkgo-visible-root-taper-v4/render_ginkgo_visible_bark_root_v41_same_rays.py",
+      "sha256": "1ecf8b47829ad9c4852100e8ea31aa9624dddc446450de047ca0cee83410a8f5"
+    },
+    {
+      "bytes": 5711,
+      "relative_path": "ginkgo-visible-root-taper-v4/stock_ginkgo_visible_bark_root_v41.py",
+      "sha256": "1a576af5b197667ebc2f15d6d1fc88191aa6fa99d69ab9d9ee3015c18bcd478c"
+    },
+    {
+      "bytes": 3379,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/ginkgo-native-source-stage-no-bytecode-manifest.json",
+      "sha256": "5097c42924ba67e92829f7cdb4a5298147c1c33821a0a88412d2310eabbbd24f"
+    },
+    {
+      "bytes": 5014,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/ginkgo-Reconstructed-Cambial-Source-Cache-Manifest.json",
+      "sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a"
+    },
+    {
+      "bytes": 14375,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/ginkgo-Reconstructed-Living-Bark-Source-Manifest.json",
+      "sha256": "392aaab5e268dcc068efab3384ef5916785edb138fff62f3fd72892baaec0756"
+    },
+    {
+      "bytes": 1372,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/Ginkgo-V3-Root-Bark-Original-Ray-Plan.json",
+      "sha256": "d536f305cd2533b9f0dc39fdca265a2b524198da09b995c189840e6d982f6ef5"
+    },
+    {
+      "bytes": 9860,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/native_reconstructed_ginkgo_optic_v3.py",
+      "sha256": "80f0689e265d71908ca791f8d44316e221c147b917550570aa5387c55cad1c01"
+    },
+    {
+      "bytes": 8679,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/guard_reconstructed_ginkgo_optic_v3_local.py",
+      "sha256": "3415fbd868815500a89b69e5835197f501a6456db8def774e95bad308406c37f"
+    },
+    {
+      "bytes": 20794,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/guard_reconstructed_ginkgo_stock_no_bytecode_local.py",
+      "sha256": "e7a8a48adc6f716b81dcf5ebf9148b3ca4c6cf57bac4410b2ddda16489940936"
+    },
+    {
+      "bytes": 5701,
+      "relative_path": "sweetgum-f506-visible-bark-material-v2/age_specific_visible_bark_atlas.py",
+      "sha256": "1a537da3bd8c58fcef7c80f7c89f6908dd776597e4d79f80dda078cef044245f"
+    },
+    {
+      "bytes": 3083,
+      "relative_path": "sweetgum-f506-visible-bark-material-v2/Ginkgo-Visible-Physical-Bark-Atlas-Source.json",
+      "sha256": "431747c04bc2643e69bef2139e8f4d01e63f26afcda677ef5d27b8f784e8c79a"
+    },
+    {
+      "bytes": 8566,
+      "relative_path": "sweetgum-f506-visible-bark-material-v2/apply_ginkgo_visible_bark_material_v4_importsafe.py",
+      "sha256": "59dd8990ef847c49e978844daf521d6a304c688d2dd547ce60c0b50a510db231"
+    },
+    {
+      "bytes": 8127,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v1/audit_exact_local_root_lifecycle.py",
+      "sha256": "3ee970df3049b6af5c55322d8c736005c55a71b07af53be3abf81a5e31e5a7b8"
+    },
+    {
+      "bytes": 8875,
+      "relative_path": "paired-native-source-reconstruction-basal-roots-v1/audit_reconstructed_basal_roots.py",
+      "sha256": "2d01b0f93301d70e444dcbe33fcb176c88393ebf1c55e701290dcc2b7aafeed1"
+    }
+  ],
+  "source_total_bytes": 503688
+}

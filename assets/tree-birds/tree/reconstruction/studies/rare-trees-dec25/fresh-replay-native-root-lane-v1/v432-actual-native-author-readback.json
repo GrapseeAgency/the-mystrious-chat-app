@@ -1,0 +1,638 @@
+{
+  "actual_all_14_shape_and_driver_exact_rows": [
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+9.19917388-365*(d+9.19917388>=365)-272)/76))*min(1,max(0,(d+9.19917388-365*(d+9.19917388>=365)-272)/76))*(3-2*min(1,max(0,(d+9.19917388-365*(d+9.19917388>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "9ed86d27be0c74b21cd66247811cb2ac281e6aaa739d0c2fe4a8b1bafb7d52b3",
+        "83ec3ec7849985a41873060b9d22c84ca5a58240b45dff0ae5785bfc00651975",
+        "cda7fa1bfa217921c2eda2ef2c864303ca56dcc676e4d071f378cc59b973d62a"
+      ],
+      "expected_sha": [
+        "9ed86d27be0c74b21cd66247811cb2ac281e6aaa739d0c2fe4a8b1bafb7d52b3",
+        "83ec3ec7849985a41873060b9d22c84ca5a58240b45dff0ae5785bfc00651975",
+        "cda7fa1bfa217921c2eda2ef2c864303ca56dcc676e4d071f378cc59b973d62a"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 000"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+175.20333228-365*(d+175.20333228>=365)-272)/76))*min(1,max(0,(d+175.20333228-365*(d+175.20333228>=365)-272)/76))*(3-2*min(1,max(0,(d+175.20333228-365*(d+175.20333228>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "734d310fc15c66d3431aca77aa86d296964894e4abc5d5d9f71d65d5c7957079",
+        "b7ae27a5bc10d673d91de39303f15e6f39f2d1ab01445864d929326f3d8e70fa",
+        "9ae06cd5924da9f1637f04830150c3403bf9eb4bd36976b7415bf2d795560541"
+      ],
+      "expected_sha": [
+        "734d310fc15c66d3431aca77aa86d296964894e4abc5d5d9f71d65d5c7957079",
+        "b7ae27a5bc10d673d91de39303f15e6f39f2d1ab01445864d929326f3d8e70fa",
+        "9ae06cd5924da9f1637f04830150c3403bf9eb4bd36976b7415bf2d795560541"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 001"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+124.59523521-365*(d+124.59523521>=365)-272)/76))*min(1,max(0,(d+124.59523521-365*(d+124.59523521>=365)-272)/76))*(3-2*min(1,max(0,(d+124.59523521-365*(d+124.59523521>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "a8c6dc527324ab6b40b5c75ea0787f3aa8634aada3e7084cc010b91591b641e7",
+        "3a5234dbe6983004e4960f9d771b2c258188d31f45de176208a9286a91aa49ac",
+        "495b03d3f3fcd9ebd7b2b7b4b80bf9aaa2d49780e820de9cee4f8115aab29e94"
+      ],
+      "expected_sha": [
+        "a8c6dc527324ab6b40b5c75ea0787f3aa8634aada3e7084cc010b91591b641e7",
+        "3a5234dbe6983004e4960f9d771b2c258188d31f45de176208a9286a91aa49ac",
+        "495b03d3f3fcd9ebd7b2b7b4b80bf9aaa2d49780e820de9cee4f8115aab29e94"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 002"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+242.24815449-365*(d+242.24815449>=365)-272)/76))*min(1,max(0,(d+242.24815449-365*(d+242.24815449>=365)-272)/76))*(3-2*min(1,max(0,(d+242.24815449-365*(d+242.24815449>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "01b20272def44e78cee23ca020ac65a0a39963b914125095b42c1aa1c02f1340",
+        "db9d744c0f0b8533657a7f9b19406974cf26309054ff49a04a3e7a4ffa548c55",
+        "9e0a132d1f44fd4a3b1b161e31ca42ca2c74fbf2d359fbfb78e2ec6189fa1949"
+      ],
+      "expected_sha": [
+        "01b20272def44e78cee23ca020ac65a0a39963b914125095b42c1aa1c02f1340",
+        "db9d744c0f0b8533657a7f9b19406974cf26309054ff49a04a3e7a4ffa548c55",
+        "9e0a132d1f44fd4a3b1b161e31ca42ca2c74fbf2d359fbfb78e2ec6189fa1949"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 003"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+288.62887880-365*(d+288.62887880>=365)-272)/76))*min(1,max(0,(d+288.62887880-365*(d+288.62887880>=365)-272)/76))*(3-2*min(1,max(0,(d+288.62887880-365*(d+288.62887880>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "aa384024ce6d21a0619a117e5346e236e6f6b51a3a24cc8b9de2fd023132f677",
+        "5184540d5de6e741d8cf4837e115ee5d62c08b9371a31713e35ca7bc1c0a9600",
+        "1a5d9b379cba2465e730dab20c91280ee1f63edaea2652a80511368c58de98c0"
+      ],
+      "expected_sha": [
+        "aa384024ce6d21a0619a117e5346e236e6f6b51a3a24cc8b9de2fd023132f677",
+        "5184540d5de6e741d8cf4837e115ee5d62c08b9371a31713e35ca7bc1c0a9600",
+        "1a5d9b379cba2465e730dab20c91280ee1f63edaea2652a80511368c58de98c0"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 004"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+230.71652644-365*(d+230.71652644>=365)-272)/76))*min(1,max(0,(d+230.71652644-365*(d+230.71652644>=365)-272)/76))*(3-2*min(1,max(0,(d+230.71652644-365*(d+230.71652644>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "819e8df0ee4f00a369d02650f0ba06b13dceac9693339cb082a3c4b6313f4f81",
+        "5971a2c109893606866ab486bfdfe094203fd3d6df697c024775f718fd421f50",
+        "28ff534337cc0ffb6e2dca623521ecc6c6dafabcba7d198ffac25722425a7bb4"
+      ],
+      "expected_sha": [
+        "819e8df0ee4f00a369d02650f0ba06b13dceac9693339cb082a3c4b6313f4f81",
+        "5971a2c109893606866ab486bfdfe094203fd3d6df697c024775f718fd421f50",
+        "28ff534337cc0ffb6e2dca623521ecc6c6dafabcba7d198ffac25722425a7bb4"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 005"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+37.46240046-365*(d+37.46240046>=365)-272)/76))*min(1,max(0,(d+37.46240046-365*(d+37.46240046>=365)-272)/76))*(3-2*min(1,max(0,(d+37.46240046-365*(d+37.46240046>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "0c3a56cae7a2bb24b7a5f9e7ba7eacc3d92bed9f2fc519a11e5434bcce089e11",
+        "d715c347c99d30ee70042fe2d62ecf0305c14e7a6c7571baac11692e16996b6a",
+        "a36694ae79784259298a055f2abd40d2d928ec9515d448dde05239dabc0e6ca8"
+      ],
+      "expected_sha": [
+        "0c3a56cae7a2bb24b7a5f9e7ba7eacc3d92bed9f2fc519a11e5434bcce089e11",
+        "d715c347c99d30ee70042fe2d62ecf0305c14e7a6c7571baac11692e16996b6a",
+        "a36694ae79784259298a055f2abd40d2d928ec9515d448dde05239dabc0e6ca8"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 006"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+17.09890109-365*(d+17.09890109>=365)-272)/76))*min(1,max(0,(d+17.09890109-365*(d+17.09890109>=365)-272)/76))*(3-2*min(1,max(0,(d+17.09890109-365*(d+17.09890109>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "3178bd422d17097e6741b030011dcc84f08cabc4238d4fa09990421d62f89453",
+        "2f54882dd8656d2467ca996baa2310941370881d5c2f29d4423a00fc51a34504",
+        "af13d23a31f816300e8c27ee54ed057861eca4c89abffff273bd764f95cf43ae"
+      ],
+      "expected_sha": [
+        "3178bd422d17097e6741b030011dcc84f08cabc4238d4fa09990421d62f89453",
+        "2f54882dd8656d2467ca996baa2310941370881d5c2f29d4423a00fc51a34504",
+        "af13d23a31f816300e8c27ee54ed057861eca4c89abffff273bd764f95cf43ae"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 007"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+157.05335201-365*(d+157.05335201>=365)-272)/76))*min(1,max(0,(d+157.05335201-365*(d+157.05335201>=365)-272)/76))*(3-2*min(1,max(0,(d+157.05335201-365*(d+157.05335201>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "c8f2c447696ca53570587f7109bceb91c1100aef4fedc749e7d153f1c1cf99e2",
+        "f10aae0d1053d12ab6d69b4395f6e28788870c3c94454e7c9ae06974611fa21e",
+        "84fde58a87370d13fc5b73012f1be8b4667f07b573aefcb74da092024f94350d"
+      ],
+      "expected_sha": [
+        "c8f2c447696ca53570587f7109bceb91c1100aef4fedc749e7d153f1c1cf99e2",
+        "f10aae0d1053d12ab6d69b4395f6e28788870c3c94454e7c9ae06974611fa21e",
+        "84fde58a87370d13fc5b73012f1be8b4667f07b573aefcb74da092024f94350d"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 008"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+262.85117592-365*(d+262.85117592>=365)-272)/76))*min(1,max(0,(d+262.85117592-365*(d+262.85117592>=365)-272)/76))*(3-2*min(1,max(0,(d+262.85117592-365*(d+262.85117592>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "ced7f18d3ff483cf994742d7994b5a9c90e6e424fab181ca50e8b63ddfeeb8fa",
+        "935b5f73baeeefb1e49d0c399ed2779b44599de167bf92f987c09b0d1eb103a4",
+        "58993624deef277ffaab7f8af0a076e0c7689f1c24323ae2293cfd80146d8ee1"
+      ],
+      "expected_sha": [
+        "ced7f18d3ff483cf994742d7994b5a9c90e6e424fab181ca50e8b63ddfeeb8fa",
+        "935b5f73baeeefb1e49d0c399ed2779b44599de167bf92f987c09b0d1eb103a4",
+        "58993624deef277ffaab7f8af0a076e0c7689f1c24323ae2293cfd80146d8ee1"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 009"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+140.83179533-365*(d+140.83179533>=365)-272)/76))*min(1,max(0,(d+140.83179533-365*(d+140.83179533>=365)-272)/76))*(3-2*min(1,max(0,(d+140.83179533-365*(d+140.83179533>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "10ce63002eef8f88ad51f1feee0835cdde476075b4324f5d990b1f85ec1e5429",
+        "06cad68a83658b6171ff979eade5e1bc39c144257c704f8ff24254d88969f8e7",
+        "385667727a6d88ab8564212a335f4905e2069c54dad48362a5f1afd40cd39faa"
+      ],
+      "expected_sha": [
+        "10ce63002eef8f88ad51f1feee0835cdde476075b4324f5d990b1f85ec1e5429",
+        "06cad68a83658b6171ff979eade5e1bc39c144257c704f8ff24254d88969f8e7",
+        "385667727a6d88ab8564212a335f4905e2069c54dad48362a5f1afd40cd39faa"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 010"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+353.40603261-365*(d+353.40603261>=365)-272)/76))*min(1,max(0,(d+353.40603261-365*(d+353.40603261>=365)-272)/76))*(3-2*min(1,max(0,(d+353.40603261-365*(d+353.40603261>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "20787e7a4fdd8b768a47ef43d921feb9e1cb459c2d379ee41373fc784c55adbd",
+        "e05b256c9f0c7336295def7b4af016fc56369f4615aaafc358a8e8bd9da74d55",
+        "20c566ef9a72d74404dd239b61530d4facb0b1ea2b9b7b348cba0ca23efbd977"
+      ],
+      "expected_sha": [
+        "20787e7a4fdd8b768a47ef43d921feb9e1cb459c2d379ee41373fc784c55adbd",
+        "e05b256c9f0c7336295def7b4af016fc56369f4615aaafc358a8e8bd9da74d55",
+        "20c566ef9a72d74404dd239b61530d4facb0b1ea2b9b7b348cba0ca23efbd977"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 011"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+146.96293801-365*(d+146.96293801>=365)-272)/76))*min(1,max(0,(d+146.96293801-365*(d+146.96293801>=365)-272)/76))*(3-2*min(1,max(0,(d+146.96293801-365*(d+146.96293801>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "820cc523132b9383f17eed7b8754f1638c6c1f9d1e15d8ed3cb7f056ca214dfe",
+        "8217bb7a51f0f4bf55e23f94a4317be6fa55ac2078de9ac086671dcd57a6724d",
+        "e5c7d1d92bc98da6e90b997b86a367f80b96f980c337d41fb2c1fed0a36b73f8"
+      ],
+      "expected_sha": [
+        "820cc523132b9383f17eed7b8754f1638c6c1f9d1e15d8ed3cb7f056ca214dfe",
+        "8217bb7a51f0f4bf55e23f94a4317be6fa55ac2078de9ac086671dcd57a6724d",
+        "e5c7d1d92bc98da6e90b997b86a367f80b96f980c337d41fb2c1fed0a36b73f8"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 012"
+    },
+    {
+      "actual_driver_rows": [
+        {
+          "expression": "min(1,max(0,a/27.5))*(.60+.40*min(1,max(0,a/27.5)))",
+          "path": "key_blocks[\"Actual mature source dry paper host rest\"].value",
+          "simple": true
+        },
+        {
+          "expression": "min(1,max(0,a/27.5))*(.6+.4*min(1,max(0,a/27.5)))*min(1,max(0,(d+150.24126667-365*(d+150.24126667>=365)-272)/76))*min(1,max(0,(d+150.24126667-365*(d+150.24126667>=365)-272)/76))*(3-2*min(1,max(0,(d+150.24126667-365*(d+150.24126667>=365)-272)/76)))",
+          "path": "key_blocks[\"Actual longitudinal dry free edge curl\"].value",
+          "simple": true
+        }
+      ],
+      "actual_sha": [
+        "902c6b0eade198aca67fd20a1b39d6f5e94506569b1a671b08073a2cff9c2a40",
+        "7584a8f1895a3ec0c93d41bc469b0eb2a9dfa761d0b15934fe47cb6b7ded3640",
+        "7aa2c13778d774e63b12070aa0b5c712d5fc53d383afb7dec8e11296f69e74db"
+      ],
+      "expected_sha": [
+        "902c6b0eade198aca67fd20a1b39d6f5e94506569b1a671b08073a2cff9c2a40",
+        "7584a8f1895a3ec0c93d41bc469b0eb2a9dfa761d0b15934fe47cb6b7ded3640",
+        "7aa2c13778d774e63b12070aa0b5c712d5fc53d383afb7dec8e11296f69e74db"
+      ],
+      "name": "V43 additional actual mature longitudinal dry peel 013"
+    }
+  ],
+  "actual_author_log_sha256": "367c1aec23f7627a71b63563783a0c2ce34fa378559c32d202bc71957a76c1cb",
+  "actual_native_author_receipt": {
+    "actual_48_paired_clearance_targets_sha256": [
+      "4df7a4266ef2b523d6ce96c9619a506c21b0e4b6deef1bf94e1979b327d85531",
+      "9f6b10d1d7af8c28d445118112c541f792fa85953cc611021fe8d38f68cb248e",
+      "282f2bc14cc822b90ff6d32f456a29d7b4b7813186dc6fd74319c4e68a7762e4",
+      "7743e3f59ccff20f659fe4a0671068dd7524b47cfc225a9d87b9756e80250243",
+      "6082f20b2254189d30bf99e62c8187d3ffec888404967513540b370ecc031cd4",
+      "65240121dba4c2e3b580e208313ffe190723f6812ca5b5045d63154459e37db4",
+      "1fb52f9e7c2377a85284d4cff63f7be832437c6452b395124a126393d1ed360d",
+      "8e85b09e0f7f9eb0485be1497812f9aecd3b933154c8d627b31620b4258bd367",
+      "f6982e510f296f4226e5b7e5d5a856bc51e135cb9832142e4ec44459770682ec",
+      "619d917cb0f200e64b8060a062511b5be2dd3378f67b57977a066e76bee6854f",
+      "bd6cbc62369e497d68a0f8dd4c5dd997b16cae278f2731ea1ca008d95c5bc68a",
+      "f58219a0948da9a98ee32386efdb292ada50a0ed80a65904efe069556aa405a3",
+      "fba425abbf897ff47f447292e68c0780120482b348278f15a65cfb4d768fcd77",
+      "61b1266170b282fee87c1d94da545d6ed3c41b3056c557bb91fecd39a7d32f17",
+      "a0fd46d8380e7cc54627fc1c1aee1ed12e4e19dfb01ad3acdc6ed176faf2998c",
+      "3d078677d3d0f2d50e936d61790ff74530b457d8e6bb9069d736ae2342f59caf",
+      "886cf38c1c62cac1099ba914303070e0cdefc3c6cff4772218a586a79f2c5dae",
+      "33a28318d09350cfffeb4f21bb9c20194ea25319eb472f9655db37c1eee5a48a",
+      "c758c1dcb7c2284f75da698492a2254c0676194280a6091e9222f119be246a27",
+      "8176697c6542fbcea373da01bb6222e713878e4735d75154fdd8e61bb1800a2f",
+      "bfb8d38893afbd70e0c1061991e6f837df5fc87c418a72589e7d9406a397778f",
+      "fd1f406648b9d0673a08b242077cfc436fa56042092378254b634fe000a4e1fc",
+      "cf33b0f4e467d249530577298b397b0babc09eb17bca7f42a22bbe308d7b6a5a",
+      "2fabdbd043e2d43808c425cb1dbd3539a6bdc4855ad42ef1b87313d91f93e31d",
+      "0501aa058e07a063990c91f6e24da1bd7d879f7c4e44cb2908f3feba0334102f",
+      "c87ce0b5752615a18422262e3987f3c0d968ddbdafd2b4f78eed53da0cccbffd",
+      "4e0991c973fddb25c1c52d473f37b24d15ddc2928a861d9106d3862f804283c1",
+      "fab4d4d826a2544f96acab223ab8221d6b4f3a5453fa0910f9d0ebb38fc975f8",
+      "5225576b8d6068af2a43947a350ba228a87fa8e24352025314bd9919364e0bf3",
+      "b0ebe4420bd02589e50b7637cfedc0a12d0d1e55908560ab23cc0ea1850322cd",
+      "feb4c15b6bd5351b446e505d4b70469d7028a443a50d36d69d1b64583361d40c",
+      "19a7d1e2add2e1eaa82d98d9332d4a0f18212e6bad1a66cb6acbf8ef70a758e9",
+      "574391f45bc89e39e2768d12c59aa966e6f35674f8e843ec47f020ef1d1ddd79",
+      "20e60929b5a05232cf83c79ae60634c49e497fdbcee39b75139415e13dc867fc",
+      "772f12576daaa3d82d26275709710895b74887bdad99565290b416e174387234",
+      "8bf91c504a41fa25e7c92f953764a3e6769badd8c151ba1d0bb68befa2f56eec",
+      "49d6a8800579bfab196f91f2a38afbd525af38ad11d6903236f28ebe50e6692b",
+      "2922590163338ab48c06a39acf6d91fadcbe0a44779487065b50a9bd533bab1e",
+      "d21af3a28f0cf1cc43c439d12eefac76377a8743d19abb1d383a3eecdcf8763f",
+      "82a63bcae2cd259076b33c209ab653760b8c1c2bce677ff29da0c7fe233af824",
+      "fc7a8a6f6f9163b7e8a1cb09ec7255f46dc94e5b316ad42630cb5dc23f342d27",
+      "0dcbab98d1368afdd069346fb31d27e68d0fb4d9f19ca57ab78d269cc77b1d0c",
+      "b95bdd866ad45d08935a64c556364af3c9fee9ebab80c77e0d745a78907e0acc",
+      "c693d9a7a1b6ece058ca66f577ba93f26c648c05b8e8513880fb4fb955e2f999",
+      "1e20666849d904a2ad735fadc549c7fd6fa8ca95f4ef344e996e39939aa1eb8a",
+      "617e503a37d6e5490492b33a144cc3e15f6a6e87ccec6e4e130e8e288ede8082",
+      "688f8c9406f9cfb0c51224a4e80c10f4e50b7b75c703dd91236dbe39351b4d92",
+      "f8e9d2e6913fcd26d18a2fa9a7281849fd6302c73c0201f231364c4e186fec87"
+    ],
+    "actual_48_physical_sheet_pose_sha256": [
+      "4c9564404649ddbe44bea92f22a98efe06420f9cadee654ce027b79b317df0b8",
+      "af40cc6ee95a09814566aebcbfdbc1d1f3dbd0ed8e467e0e0fa5648bb3746296",
+      "1b7baf99d275e36233b653ebd057961ec77d78eb64fe79302e635d062a79e837",
+      "d4c604f0e3f00f9ccd5d42e4168d569b0a3a0cf21d4828bd2c95286efea68f62",
+      "b87699691765ba369b73a5d0b580581a3afc7b27d37e86949b32f1ef0a3f6b7c",
+      "fc07f55567cd52cf55f90a9ce34f9a10b2d54d2a880542b3b174f4b2932a8eff",
+      "f5911356449c04216a18279c9e8610ca051a6399b926b22f0fef8b9e9b925c8e",
+      "859561119bc72a825ef7986832e50acbcd4b0bfa88dd10803d338c0efd9682a9",
+      "0ce3458719994c4279c8e3c10a5b7de955894008655ca965c95a0e4d04271e52",
+      "898569a13a45f70cd3ad49df2307952a0be5315c01bd3a5ed1dc7d4ea18ce4b5",
+      "dc4c1dddf725fd1f1044ee923677579f0a2a9d664171f55c4cbcf2589f261640",
+      "1fbdc78c2b3775384d86301d50cf8aeb84679d7537ac540c45d1444dcdb2b090",
+      "e0a467261b70b7d4c4a1a19bddd643e04a88e079a43b9e1fc86c2c757a4b9b0c",
+      "d2ce141ecb76204b457df95850d6c65a96bc58fce86ceb586349b666be77ee0b",
+      "7bbc6ed3f69d254d95210378258ae0e008359693b73e01eefeba851a4f506aef",
+      "2d54c581c8ae3ff9332dfa8523e51ed69a3b060e2685a011f29f1256faa34432",
+      "4a9678a0669e70d1d9a86368174df9d48c3ee6822b77bf9819c5c3aab6df4af1",
+      "fd7e95e1fc5340cd08c01a001613a5f5e3b1c3dd1fdf03aa0f772417da40c93b",
+      "4c907e079dfab02f627f2fb6029640a6b33f470138d270a092194a59f437c646",
+      "93276fe955a4a735c30a58cc969bc14a2d96c5a4998cbe3adc8b0010bc8836a2",
+      "9924645f6428a7ff63cd895c00e5513d1bec963b9942016a39e8585a6d01c872",
+      "fd1f406648b9d0673a08b242077cfc436fa56042092378254b634fe000a4e1fc",
+      "f327c58f7d269f90f2aa1287776f663e6406fdc336b4d53791e5f21e958b616c",
+      "e3928ef0b63e747c118cafe91e4add80c5168b4354a9afa7ddbd5f642fa6d480",
+      "0501aa058e07a063990c91f6e24da1bd7d879f7c4e44cb2908f3feba0334102f",
+      "c87ce0b5752615a18422262e3987f3c0d968ddbdafd2b4f78eed53da0cccbffd",
+      "6add32ee1782eb0faca7d4e9c786e28d1395ff61976a7b30c0ebfb97e043a89f",
+      "fab4d4d826a2544f96acab223ab8221d6b4f3a5453fa0910f9d0ebb38fc975f8",
+      "4c72c5bac9ffccf44fc60f257ad263e01c23770420581d196f03689e838c5c2d",
+      "b0ebe4420bd02589e50b7637cfedc0a12d0d1e55908560ab23cc0ea1850322cd",
+      "feb4c15b6bd5351b446e505d4b70469d7028a443a50d36d69d1b64583361d40c",
+      "19a7d1e2add2e1eaa82d98d9332d4a0f18212e6bad1a66cb6acbf8ef70a758e9",
+      "a9a7ce517267cff54f8ce7aeeb5f6d1342094a1a63455b7b92d846fdc5c8b642",
+      "20e60929b5a05232cf83c79ae60634c49e497fdbcee39b75139415e13dc867fc",
+      "772f12576daaa3d82d26275709710895b74887bdad99565290b416e174387234",
+      "8bf91c504a41fa25e7c92f953764a3e6769badd8c151ba1d0bb68befa2f56eec",
+      "49d6a8800579bfab196f91f2a38afbd525af38ad11d6903236f28ebe50e6692b",
+      "2922590163338ab48c06a39acf6d91fadcbe0a44779487065b50a9bd533bab1e",
+      "d21af3a28f0cf1cc43c439d12eefac76377a8743d19abb1d383a3eecdcf8763f",
+      "82a63bcae2cd259076b33c209ab653760b8c1c2bce677ff29da0c7fe233af824",
+      "fc7a8a6f6f9163b7e8a1cb09ec7255f46dc94e5b316ad42630cb5dc23f342d27",
+      "0dcbab98d1368afdd069346fb31d27e68d0fb4d9f19ca57ab78d269cc77b1d0c",
+      "b95bdd866ad45d08935a64c556364af3c9fee9ebab80c77e0d745a78907e0acc",
+      "c693d9a7a1b6ece058ca66f577ba93f26c648c05b8e8513880fb4fb955e2f999",
+      "1e20666849d904a2ad735fadc549c7fd6fa8ca95f4ef344e996e39939aa1eb8a",
+      "617e503a37d6e5490492b33a144cc3e15f6a6e87ccec6e4e130e8e288ede8082",
+      "688f8c9406f9cfb0c51224a4e80c10f4e50b7b75c703dd91236dbe39351b4d92",
+      "f8e9d2e6913fcd26d18a2fa9a7281849fd6302c73c0201f231364c4e186fec87"
+    ],
+    "actual_additional_mature_source_native_receipt": {
+      "actual_independent_source_receipt_sha256": "b2d3186b75c77bb261c30cb4c959178e242bfefcf653a479f54a1fbeecbbe94b",
+      "actual_new_source_sheet_byte_sha256": "96afc30d9309ae1f9dcf206ea264942f40a9d04133b7b4d24a6254e54786318a",
+      "actual_new_source_sheet_count": 14,
+      "actual_original_48_native_keys_untouched": true,
+      "actual_source_new_peel_native_rows": [
+        {
+          "actual_source_island": 247,
+          "actual_source_native_hook_owner_count": 1,
+          "actual_three_literal_geometry_keys_sha256": [
+            "9ed86d27be0c74b21cd66247811cb2ac281e6aaa739d0c2fe4a8b1bafb7d52b3",
+            "83ec3ec7849985a41873060b9d22c84ca5a58240b45dff0ae5785bfc00651975",
+            "cda7fa1bfa217921c2eda2ef2c864303ca56dcc676e4d071f378cc59b973d62a"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 000"
+        },
+        {
+          "actual_source_island": 166,
+          "actual_source_native_hook_owner_count": 1,
+          "actual_three_literal_geometry_keys_sha256": [
+            "734d310fc15c66d3431aca77aa86d296964894e4abc5d5d9f71d65d5c7957079",
+            "b7ae27a5bc10d673d91de39303f15e6f39f2d1ab01445864d929326f3d8e70fa",
+            "9ae06cd5924da9f1637f04830150c3403bf9eb4bd36976b7415bf2d795560541"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 001"
+        },
+        {
+          "actual_source_island": 236,
+          "actual_source_native_hook_owner_count": 1,
+          "actual_three_literal_geometry_keys_sha256": [
+            "a8c6dc527324ab6b40b5c75ea0787f3aa8634aada3e7084cc010b91591b641e7",
+            "3a5234dbe6983004e4960f9d771b2c258188d31f45de176208a9286a91aa49ac",
+            "495b03d3f3fcd9ebd7b2b7b4b80bf9aaa2d49780e820de9cee4f8115aab29e94"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 002"
+        },
+        {
+          "actual_source_island": 239,
+          "actual_source_native_hook_owner_count": 1,
+          "actual_three_literal_geometry_keys_sha256": [
+            "01b20272def44e78cee23ca020ac65a0a39963b914125095b42c1aa1c02f1340",
+            "db9d744c0f0b8533657a7f9b19406974cf26309054ff49a04a3e7a4ffa548c55",
+            "9e0a132d1f44fd4a3b1b161e31ca42ca2c74fbf2d359fbfb78e2ec6189fa1949"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 003"
+        },
+        {
+          "actual_source_island": 126,
+          "actual_source_native_hook_owner_count": 1,
+          "actual_three_literal_geometry_keys_sha256": [
+            "aa384024ce6d21a0619a117e5346e236e6f6b51a3a24cc8b9de2fd023132f677",
+            "5184540d5de6e741d8cf4837e115ee5d62c08b9371a31713e35ca7bc1c0a9600",
+            "1a5d9b379cba2465e730dab20c91280ee1f63edaea2652a80511368c58de98c0"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 004"
+        },
+        {
+          "actual_source_island": 161,
+          "actual_source_native_hook_owner_count": 2,
+          "actual_three_literal_geometry_keys_sha256": [
+            "819e8df0ee4f00a369d02650f0ba06b13dceac9693339cb082a3c4b6313f4f81",
+            "5971a2c109893606866ab486bfdfe094203fd3d6df697c024775f718fd421f50",
+            "28ff534337cc0ffb6e2dca623521ecc6c6dafabcba7d198ffac25722425a7bb4"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 005"
+        },
+        {
+          "actual_source_island": 43,
+          "actual_source_native_hook_owner_count": 1,
+          "actual_three_literal_geometry_keys_sha256": [
+            "0c3a56cae7a2bb24b7a5f9e7ba7eacc3d92bed9f2fc519a11e5434bcce089e11",
+            "d715c347c99d30ee70042fe2d62ecf0305c14e7a6c7571baac11692e16996b6a",
+            "a36694ae79784259298a055f2abd40d2d928ec9515d448dde05239dabc0e6ca8"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 006"
+        },
+        {
+          "actual_source_island": 197,
+          "actual_source_native_hook_owner_count": 1,
+          "actual_three_literal_geometry_keys_sha256": [
+            "3178bd422d17097e6741b030011dcc84f08cabc4238d4fa09990421d62f89453",
+            "2f54882dd8656d2467ca996baa2310941370881d5c2f29d4423a00fc51a34504",
+            "af13d23a31f816300e8c27ee54ed057861eca4c89abffff273bd764f95cf43ae"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 007"
+        },
+        {
+          "actual_source_island": 142,
+          "actual_source_native_hook_owner_count": 2,
+          "actual_three_literal_geometry_keys_sha256": [
+            "c8f2c447696ca53570587f7109bceb91c1100aef4fedc749e7d153f1c1cf99e2",
+            "f10aae0d1053d12ab6d69b4395f6e28788870c3c94454e7c9ae06974611fa21e",
+            "84fde58a87370d13fc5b73012f1be8b4667f07b573aefcb74da092024f94350d"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 008"
+        },
+        {
+          "actual_source_island": 235,
+          "actual_source_native_hook_owner_count": 1,
+          "actual_three_literal_geometry_keys_sha256": [
+            "ced7f18d3ff483cf994742d7994b5a9c90e6e424fab181ca50e8b63ddfeeb8fa",
+            "935b5f73baeeefb1e49d0c399ed2779b44599de167bf92f987c09b0d1eb103a4",
+            "58993624deef277ffaab7f8af0a076e0c7689f1c24323ae2293cfd80146d8ee1"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 009"
+        },
+        {
+          "actual_source_island": 212,
+          "actual_source_native_hook_owner_count": 2,
+          "actual_three_literal_geometry_keys_sha256": [
+            "10ce63002eef8f88ad51f1feee0835cdde476075b4324f5d990b1f85ec1e5429",
+            "06cad68a83658b6171ff979eade5e1bc39c144257c704f8ff24254d88969f8e7",
+            "385667727a6d88ab8564212a335f4905e2069c54dad48362a5f1afd40cd39faa"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 010"
+        },
+        {
+          "actual_source_island": 228,
+          "actual_source_native_hook_owner_count": 2,
+          "actual_three_literal_geometry_keys_sha256": [
+            "20787e7a4fdd8b768a47ef43d921feb9e1cb459c2d379ee41373fc784c55adbd",
+            "e05b256c9f0c7336295def7b4af016fc56369f4615aaafc358a8e8bd9da74d55",
+            "20c566ef9a72d74404dd239b61530d4facb0b1ea2b9b7b348cba0ca23efbd977"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 011"
+        },
+        {
+          "actual_source_island": 156,
+          "actual_source_native_hook_owner_count": 1,
+          "actual_three_literal_geometry_keys_sha256": [
+            "820cc523132b9383f17eed7b8754f1638c6c1f9d1e15d8ed3cb7f056ca214dfe",
+            "8217bb7a51f0f4bf55e23f94a4317be6fa55ac2078de9ac086671dcd57a6724d",
+            "e5c7d1d92bc98da6e90b997b86a367f80b96f980c337d41fb2c1fed0a36b73f8"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 012"
+        },
+        {
+          "actual_source_island": 159,
+          "actual_source_native_hook_owner_count": 2,
+          "actual_three_literal_geometry_keys_sha256": [
+            "902c6b0eade198aca67fd20a1b39d6f5e94506569b1a671b08073a2cff9c2a40",
+            "7584a8f1895a3ec0c93d41bc469b0eb2a9dfa761d0b15934fe47cb6b7ded3640",
+            "7aa2c13778d774e63b12070aa0b5c712d5fc53d383afb7dec8e11296f69e74db"
+          ],
+          "name": "V43 additional actual mature longitudinal dry peel 013"
+        }
+      ],
+      "scope": "Actual additional mature paper source native author only; no stock/optical or complete shedding acceptance."
+    },
+    "actual_material_author_receipt": {
+      "actual_exact_48_physical_paper_face_roles_assigned": true,
+      "actual_native_or_art_approval": false,
+      "actual_new_material_names": [
+        "Replayed physical rainbow cortex age strata",
+        "Replayed dry old outer physical paper rind",
+        "Replayed pale fibrous real paper underside",
+        "Replayed oxidized thin torn edge"
+      ],
+      "actual_source_cortex_fields_sha256": "d9d7138c99b7a3fdce4b38274ddd891b901d74295a05c4e32d7cde9aaeb96f11",
+      "actual_two_exact_original_phase_images_retained": true
+    },
+    "actual_native_author_bytes": 26061778,
+    "actual_native_author_file_sha256": "1fdd806cc8fb15e3c6b923422608b950e87c0211dff5673d0f598ddb108588f8",
+    "actual_original_camera_and_growth_source_untouched": true,
+    "actual_original_sheet_phase_and_pose_keys_exact": true,
+    "actual_original_source_keys_retained": true,
+    "actual_source_late_bole_sha256": "3431d1a5d43da60444c83d63e390e36ddf63e1183a90a7754d08d88af874a125",
+    "actual_source_root_chart_sha256": "e36edf6f4d2b496728bce4d51b30c7d141b843db98f7bcf34b534a9ad9d5a288",
+    "scope": "Fresh native source candidate author, not old master recovery, no independent or optical acceptance.",
+    "source_receipts": {
+      "adult_bole_sha256": "104635cf571a61441fbf658c7f1cde786f36f96d9dd278ae3b28b70bff4f0ea0",
+      "age_specific_material_source_sha256": "37fadd5be49009fd884f16be2d81c37708deca07425c72a6635b51856d715a43",
+      "combined_mature_source_gate_sha256": "88047cb8a32f285720b2b699a9f984878c84907844202580691c3c36bcc67f7c",
+      "mature_paired_sheet_clearance_gate_sha256": "73f5f86931011dd1037d6d30a9ff7aa6915b57023d7967ca6c103a2c092081b9",
+      "paper_roll_sha256": "7f0ceca0c3247a9e34dbad63757715ce46ee58219d8d3e8fafa4a0de115aefd3",
+      "root_chart_sha256": "242144eb3c4c98dbca9acfaab4a70bc30855fa33a3a47d45fb500852c43bb8d3",
+      "source_replay_sha256": "21dfcfd3449be25b07deedeb6fb08dffdf98dfa12ebc56159f9b5e08d14b10c1"
+    }
+  },
+  "actual_native_master_bytes": 26061778,
+  "actual_native_master_sha256": "1fdd806cc8fb15e3c6b923422608b950e87c0211dff5673d0f598ddb108588f8",
+  "scope": "Actual V432 author log readback; original source exact shape IDs and 14 real additional source sheets, no independent stock or optical conclusions here."
+}

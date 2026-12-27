@@ -1,0 +1,299 @@
+{
+  "actual_64_outer_root_tip_max_above_terrain_m": -0.06675434112548828,
+  "actual_all_22913_evaluated_bole_vertices_max_error_m": 2.2516698078015865e-06,
+  "actual_date_visible_additional_weathered_sheet_count": 5,
+  "actual_frame": 423,
+  "actual_native_master_sha256": "1fdd806cc8fb15e3c6b923422608b950e87c0211dff5673d0f598ddb108588f8",
+  "actual_new_source_clock_and_shape_rows": [
+    {
+      "actual_clock_phase_day": 212.19917387698274,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 0
+    },
+    {
+      "actual_clock_phase_day": 13.203332278770233,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 1
+    },
+    {
+      "actual_clock_phase_day": 327.5952352101216,
+      "actual_native_curl_progress": 0.8224559426307678,
+      "actual_native_hidden": false,
+      "i": 2
+    },
+    {
+      "actual_clock_phase_day": 80.24815448642119,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 3
+    },
+    {
+      "actual_clock_phase_day": 126.62887880378133,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 4
+    },
+    {
+      "actual_clock_phase_day": 68.71652643666425,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 5
+    },
+    {
+      "actual_clock_phase_day": 240.46240045560054,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 6
+    },
+    {
+      "actual_clock_phase_day": 220.09890108854503,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 7
+    },
+    {
+      "actual_clock_phase_day": 360.0533520139649,
+      "actual_native_curl_progress": 1.0,
+      "actual_native_hidden": false,
+      "i": 8
+    },
+    {
+      "actual_clock_phase_day": 100.85117592324275,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 9
+    },
+    {
+      "actual_clock_phase_day": 343.83179533327075,
+      "actual_native_curl_progress": 0.9913060665130615,
+      "actual_native_hidden": false,
+      "i": 10
+    },
+    {
+      "actual_clock_phase_day": 191.40603260604894,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 11
+    },
+    {
+      "actual_clock_phase_day": 349.96293800893625,
+      "actual_native_curl_progress": 1.0,
+      "actual_native_hidden": false,
+      "i": 12
+    },
+    {
+      "actual_clock_phase_day": 353.2412666684726,
+      "actual_native_curl_progress": 1.0,
+      "actual_native_hidden": false,
+      "i": 13
+    }
+  ],
+  "actual_new_source_receipt_sha256": "b2d3186b75c77bb261c30cb4c959178e242bfefcf653a479f54a1fbeecbbe94b",
+  "actual_original_and_new_curl_driver_rows": [
+    {
+      "actual_old_new_curl_progress": 0.7814273147475534,
+      "sheet": 0
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 1
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 2
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 3
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 4
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 5
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 6
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 7
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 8
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 9
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 10
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 11
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 12
+    },
+    {
+      "actual_old_new_curl_progress": 0.009535754875828974,
+      "sheet": 13
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 14
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 15
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 16
+    },
+    {
+      "actual_old_new_curl_progress": 0.9716991926616984,
+      "sheet": 17
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 18
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 19
+    },
+    {
+      "actual_old_new_curl_progress": 0.5181383916089517,
+      "sheet": 20
+    },
+    {
+      "actual_old_new_curl_progress": 0.5063842207042273,
+      "sheet": 21
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 22
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 23
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 24
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 25
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 26
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 27
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 28
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 29
+    },
+    {
+      "actual_old_new_curl_progress": 0.8766282793080628,
+      "sheet": 30
+    },
+    {
+      "actual_old_new_curl_progress": 0.6856555975476881,
+      "sheet": 31
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 32
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 33
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 34
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 35
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 36
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 37
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 38
+    },
+    {
+      "actual_old_new_curl_progress": 0.619392951099131,
+      "sheet": 39
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 40
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 41
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 42
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 43
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 44
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 45
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 46
+    },
+    {
+      "actual_old_new_curl_progress": 0.9352966273289546,
+      "sheet": 47
+    }
+  ],
+  "actual_source_inputs": {
+    "adult_bole_sha256": "104635cf571a61441fbf658c7f1cde786f36f96d9dd278ae3b28b70bff4f0ea0",
+    "mature_paired_sheet_clearance_gate_sha256": "73f5f86931011dd1037d6d30a9ff7aa6915b57023d7967ca6c103a2c092081b9",
+    "paper_roll_sha256": "7f0ceca0c3247a9e34dbad63757715ce46ee58219d8d3e8fafa4a0de115aefd3",
+    "root_chart_sha256": "242144eb3c4c98dbca9acfaab4a70bc30855fa33a3a47d45fb500852c43bb8d3",
+    "source_replay_sha256": "21dfcfd3449be25b07deedeb6fb08dffdf98dfa12ebc56159f9b5e08d14b10c1"
+  },
+  "actual_visible_evaluated_new_sheet_max_error_m": 7.905355319053572e-07,
+  "original_native_age_years": 27.5,
+  "original_native_local_day": 203.0,
+  "scope": "Actual native dependency graph from exact new replay-derived source date, no art or animation acceptance."
+}
