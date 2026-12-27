@@ -1,0 +1,55 @@
+{
+  "kind": "Actual measured source contact improvement held by interstage contacts; accepted V4 unchanged, no native or optic claim",
+  "members": [
+    {
+      "bytes": 9973,
+      "path": "copper_fagus_aerial_collar_local_contact_search_v6_1.py",
+      "sha256": "dff6e026ea93ab59da5cd9d14af606986bb23a5d827f07967b99cd50092f60a0"
+    },
+    {
+      "bytes": 41192,
+      "path": "COPPER-FAGUS-AERIAL-COLLAR-LOCAL-CONTACT-SEARCH-V6-1.json",
+      "sha256": "ae8aa576ab063a9ad02fc41c27b50c5192268cec66f21d701c018b0be0a89744"
+    },
+    {
+      "bytes": 11440,
+      "path": "copper_fagus_aerial_collar_local_contact_source_v6_1.py",
+      "sha256": "8cf889079e974db8daa1223cce1836d57d592e7dc8e65ea74789eecc7bcf2e36"
+    },
+    {
+      "bytes": 11267,
+      "path": "COPPER-FAGUS-AERIAL-COLLAR-LOCAL-CONTACT-SOURCE-V6-1-CANDIDATE.json",
+      "sha256": "da023076ef8a4defe68c0a87578a70a66b3b3063696a28137785f5af28368e74"
+    },
+    {
+      "bytes": 12165,
+      "path": "copper_fagus_aerial_collar_local_contact_source_v6_2_late.py",
+      "sha256": "c1530c9041bd80910841b9f8ba2b2538e19e9548dc48f1c1485cf31ca9c2180c"
+    },
+    {
+      "bytes": 26637,
+      "path": "COPPER-FAGUS-AERIAL-COLLAR-LOCAL-CONTACT-SOURCE-V6-2-LATE-CANDIDATE.json",
+      "sha256": "8b3e1f6d81199348d33101ce91bb50b26c5339610d9ceb37d761e8c3f3369eb9"
+    },
+    {
+      "bytes": 9967,
+      "path": "copper_fagus_aerial_proximal_shaft_search_v7.py",
+      "sha256": "8caa9ae3a7077f567bfa22b85fe5b4d5e797d4a97a006e000e51b7104e210306"
+    },
+    {
+      "bytes": 21058,
+      "path": "COPPER-FAGUS-AERIAL-PROXIMAL-SHAFT-SEARCH-V7.json",
+      "sha256": "a1290982d1259b6ba6736ea73efd9d5097b74fe6982f6f5e3a5ec589b6aec382"
+    },
+    {
+      "bytes": 19406,
+      "path": "COPPER-FAGUS-PRIMARY-COLLAR-OWNER-SCOPE-DIAGNOSTIC-V2.json",
+      "sha256": "378684ff7adc17ac43d5eacca48a672c87be16e4d8de7d337088eb018d52ac12"
+    },
+    {
+      "bytes": 86327,
+      "path": "COPPER-FAGUS-EXISTING-AERIAL-CONTACTS-V4-DIAGNOSTIC.json",
+      "sha256": "eed52fa7e20bb21ef9e8be8fab3da4f6931df29491689b33087f78829508c49a"
+    }
+  ]
+}

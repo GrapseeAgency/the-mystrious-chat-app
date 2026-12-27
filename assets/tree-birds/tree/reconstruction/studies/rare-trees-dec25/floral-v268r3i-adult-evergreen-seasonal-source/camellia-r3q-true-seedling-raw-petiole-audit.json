@@ -1,0 +1,16 @@
+{
+  "exact_candidate_actual_raw_triangle_rays": 228,
+  "raw_triangle_holds": [],
+  "scope": "Actual six original seedling single-leaf bark petiole raw triangles per species, original site clock and active leaf life. Both diagonal choices, no native/optic.",
+  "signed_depth_ranges_by_triangulation_m": [
+    [
+      0.0006024740667947379,
+      0.0006762859107695699
+    ],
+    [
+      0.0006068657881070716,
+      0.0006784514956405654
+    ]
+  ],
+  "species": "camellia-japonica"
+}

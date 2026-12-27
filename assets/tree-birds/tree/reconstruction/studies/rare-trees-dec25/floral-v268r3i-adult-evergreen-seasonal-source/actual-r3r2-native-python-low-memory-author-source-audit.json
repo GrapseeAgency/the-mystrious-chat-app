@@ -1,0 +1,67 @@
+{
+  "scope": "Source-only exact native author scheduling proof. All prior source modules, actor/render action builders, actual donor flight math identical. Actual native capture closure equivalence/runtime memory not claimed until root executes; full stock/optical separate.",
+  "species": [
+    {
+      "actual_source_evergreen_f365": 2974,
+      "actual_source_exact_dependency_closure_object_count": 31,
+      "actual_source_full_native_render_actor_count_unchanged": true,
+      "actual_source_no_juvenile_reproductive_bud": true,
+      "actual_source_pioneers_f180": 80,
+      "actual_source_representative_donors": 16,
+      "actual_source_visible_distal_axes_completed_f365": 3330,
+      "species": "rhododendron-arboreum"
+    },
+    {
+      "actual_source_evergreen_f365": 2163,
+      "actual_source_exact_dependency_closure_object_count": 33,
+      "actual_source_full_native_render_actor_count_unchanged": true,
+      "actual_source_no_juvenile_reproductive_bud": true,
+      "actual_source_pioneers_f180": 118,
+      "actual_source_representative_donors": 16,
+      "actual_source_visible_distal_axes_completed_f365": 2499,
+      "species": "camellia-japonica"
+    }
+  ],
+  "unchanged_original_native_author_functions": [
+    "action_ref",
+    "adult_foliage_keys",
+    "aim",
+    "animation_interpolation",
+    "attach_action",
+    "blooming_keys",
+    "bulk_rows",
+    "collection",
+    "color",
+    "curve_for",
+    "filehash",
+    "fixed_renewal_keys",
+    "fruit_life_keys",
+    "key",
+    "material",
+    "mesh_link",
+    "obj",
+    "scalar_modifier_keys",
+    "scale_keys",
+    "seasonal_material_colour",
+    "stage",
+    "tissue_modifier",
+    "wind_keys"
+  ],
+  "unchanged_source_modules": [
+    "animation_plan.py",
+    "bark_refinement.py",
+    "graph_text_codec.py",
+    "legacy_plant_graph.py",
+    "native_anatomy.py",
+    "native_metric_source_cache.py",
+    "organs.py",
+    "physical_bark_flakes.py",
+    "plant_graph.py",
+    "prior_plant_graph.py",
+    "root_refinement.py",
+    "seasonal_tip_renewal.py",
+    "surface_floor.py",
+    "vascular_skin.py",
+    "vascular_skin_final.py"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "base_closure": {
+    "bytes": 9478,
+    "sha256": "79df020fe3ff9907182ad4eb4b2b64a1525f6bc4075f694a9b8b3e68db3cccde"
+  },
+  "base_closure_relative": "floral-v268r3i-adult-evergreen-seasonal-source/r3r2-low-memory-native-author-ordinary-source-delta-closure.json",
+  "ordinary_source_bytes": 32306,
+  "ordinary_source_count": 4,
+  "ordinary_source_files": {
+    "floral-v268r3i-adult-evergreen-seasonal-source/guard_r3r2_additional_native_stock_scopes_v2.py": {
+      "bytes": 6022,
+      "sha256": "8b4a78f987e3862e7cc4e8a2ad3838888d51eca59c04f4f501f87267bac3c959"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/r3r2-camellia-native-contract.json": {
+      "bytes": 8136,
+      "sha256": "aa8ff0012f18544e0dca39438163a86d531e270af5f988bf1d83f95982d983ba"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/r3r2-rhododendron-native-contract.json": {
+      "bytes": 8215,
+      "sha256": "0cdf6b2bd21c0802f535c0302498a8b6af229ea386796ee969126a32fe908498"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/verify_r3r2_native_full_scene_release_equivalence_scope.py": {
+      "bytes": 9933,
+      "sha256": "9e15ff5d9ae7f7fcbe6d7b942202602b95cae6e69a8d5a59254fce841d0c2c96"
+    }
+  },
+  "scope": "Exact both-source native contracts plus stronger actual full-scene independent release equivalence stock. No native/art success; caps unchanged."
+}

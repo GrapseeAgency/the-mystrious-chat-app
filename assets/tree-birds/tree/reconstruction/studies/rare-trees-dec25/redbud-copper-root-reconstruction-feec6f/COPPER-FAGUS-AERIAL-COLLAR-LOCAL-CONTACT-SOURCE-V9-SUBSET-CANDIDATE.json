@@ -1,0 +1,439 @@
+{
+  "actualAllAffectedRestWindAndGradeClear": true,
+  "actualAllOriginalActorMaterialOwnerGeometryExact": true,
+  "actualAllOriginalRootHostShaftOwnerAxesExact": true,
+  "actualAllOriginalWindRouteControlCoordinatesExact": true,
+  "actualContactIntervalWitnesses": [
+    {
+      "actualSweptNonadjacentPairs": 162,
+      "half_frames": 57,
+      "interval": [
+        226,
+        254
+      ],
+      "newContactOrGradeIssues": [],
+      "oldNewRestWindCounts": [
+        498,
+        456,
+        498,
+        456
+      ]
+    },
+    {
+      "actualSweptNonadjacentPairs": 119,
+      "half_frames": 57,
+      "interval": [
+        254,
+        282
+      ],
+      "newContactOrGradeIssues": [],
+      "oldNewRestWindCounts": [
+        513,
+        454,
+        513,
+        452
+      ]
+    },
+    {
+      "actualSweptNonadjacentPairs": 96,
+      "half_frames": 781,
+      "interval": [
+        282,
+        672
+      ],
+      "newContactOrGradeIssues": [],
+      "oldNewRestWindCounts": [
+        7029,
+        4686,
+        7029,
+        4960
+      ]
+    }
+  ],
+  "actualHalfFrameSamples": 895,
+  "actualLatePhysicalCorrectionStartSourceFrame": 226,
+  "actualLatePreviousHoldSHA256": "8b3e1f6d81199348d33101ce91bb50b26c5339610d9ceb37d761e8c3f3369eb9",
+  "actualMatureSearchOldContactReduction": 24,
+  "actualMatureSearchSourceProofSHA256": "ae8aa576ab063a9ad02fc41c27b50c5192268cec66f21d701c018b0be0a89744",
+  "actualMatureSourceContactReductionCounts": [
+    7029,
+    4686,
+    7029,
+    4960
+  ],
+  "actualOriginalEarlierJuvenileGeometryExact": true,
+  "actualOutsideGeometryExact": 221270,
+  "actualParentV4SourceProofSHA256": "45136eb5b9eaf26983469c263163035e3ff96ee04fa3ace59f923f7195726b56",
+  "actualPreservedEarlyJuvenileContactHoldSHA256": "da023076ef8a4defe68c0a87578a70a66b3b3063696a28137785f5af28368e74",
+  "actualSelectedTransitionVerticesChanged": 2,
+  "actualSubsetSteps": [
+    {
+      "actualLateConflictVertices": [
+        213057,
+        213058,
+        213078
+      ],
+      "branch": "arm/01",
+      "candidateRetained": false,
+      "iteration": 0,
+      "vertices": [
+        213057,
+        213058,
+        213059,
+        213078
+      ]
+    },
+    {
+      "actualLateConflictVertices": [],
+      "branch": "arm/01",
+      "candidateRetained": true,
+      "iteration": 1,
+      "vertices": [
+        213069
+      ]
+    },
+    {
+      "actualLateConflictVertices": [
+        213074
+      ],
+      "branch": "arm/01",
+      "candidateRetained": false,
+      "iteration": 2,
+      "vertices": [
+        213074
+      ]
+    },
+    {
+      "actualLateConflictVertices": [
+        213073
+      ],
+      "branch": "arm/01",
+      "candidateRetained": false,
+      "iteration": 3,
+      "vertices": [
+        213073
+      ]
+    },
+    {
+      "actualLateConflictVertices": [
+        213076
+      ],
+      "branch": "arm/01",
+      "candidateRetained": false,
+      "iteration": 4,
+      "vertices": [
+        213076
+      ]
+    },
+    {
+      "actualLateConflictVertices": [],
+      "branch": "arm/01",
+      "candidateRetained": true,
+      "iteration": 5,
+      "vertices": [
+        213049
+      ]
+    },
+    {
+      "actualLateConflictVertices": [
+        213096,
+        213097
+      ],
+      "branch": "arm/02",
+      "candidateRetained": false,
+      "iteration": 0,
+      "vertices": [
+        213080,
+        213096,
+        213097,
+        213115
+      ]
+    },
+    {
+      "actualLateConflictVertices": [
+        213106
+      ],
+      "branch": "arm/02",
+      "candidateRetained": false,
+      "iteration": 1,
+      "vertices": [
+        213106
+      ]
+    },
+    {
+      "actualLateConflictVertices": [
+        213124,
+        213125
+      ],
+      "branch": "arm/03",
+      "candidateRetained": false,
+      "iteration": 0,
+      "vertices": [
+        213123,
+        213124,
+        213125,
+        213144
+      ]
+    }
+  ],
+  "actualV8LaterStageHoldSHA256": "c1ad439f2d9f735c6c40c65954616d391837699263a37639cb10726fe2e4a7c8",
+  "held": false,
+  "kind": "Actual source Fagus V9 late conflict-independent measured physical collar step subset after exact V4, true branch host/shaft source surface-guided physical shape and measured branch maturity; no native or optical acceptance",
+  "nativeStarted": false,
+  "newShapeKeyHashes": [
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 1,
+      "new": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0",
+      "old": "d97a567e9b734bdd9a750040b9abb663d4c3bd8540a73fe2c488b41f7d10d1f0"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 9,
+      "new": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56",
+      "old": "777ea8738ef639a53511aad3b3f2a636597bdd4bb26a40e27d2d15a1ad94ca56"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 18,
+      "new": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f",
+      "old": "860bd44c022f679d853c4f79ce54b99d549e194e1d2c65a0fe72ee2237b5e27f"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 28,
+      "new": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73",
+      "old": "dde5e576d5f0b7fee7ac62e8d62e2338bf4d3657cd1c93ab3bdf6c75b0ab6c73"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 38,
+      "new": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8",
+      "old": "3ae5675309120db14fe04399e8f43ffea530a66d7dc1d54fc7d82e6a33246cc8"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 48,
+      "new": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5",
+      "old": "2056aa5d2bbda1f39fa32da256a47942e8c2f3f7c8c23ce0894a2e083131fcb5"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 58,
+      "new": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc",
+      "old": "c0e958c0093878fc16c0ec1320caf800efc42cb4a998c6a3814121aac08233cc"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 70,
+      "new": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17",
+      "old": "dbbec4373a2e0e272f89f809747a4d98cfd176f88716166770a92311db0f5c17"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 82,
+      "new": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67",
+      "old": "69f7fa53daafbdd900db72c67c749ca2a8059c21b91d07bf0f9e8c15aa67aa67"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 96,
+      "new": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e",
+      "old": "e9981cf095fff8dbef76fc766c0ba3226812e82508b02f33c4de59d145bb1f8e"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 106,
+      "new": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c",
+      "old": "d1bc4ed3109942be190608bc4896745f8774416ea5fc8371d24f1aad5851659c"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 111,
+      "new": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0",
+      "old": "87b20e408a02003e6c6c1b4544cb244fb83b6b8b9cf1a7dfcbb51256f0565fb0"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 117,
+      "new": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00",
+      "old": "2cc15b18df3363cbe8fa9f30f0cc2a2182764d5336a17d9897f2faeed9f3ea00"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 129,
+      "new": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c",
+      "old": "219fa1680fcac42c358f993c445b476175ad54012a9e23ac49c9d69b2049f02c"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 132,
+      "new": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325",
+      "old": "72eac35824bb8b8eb64b060b288e6c370cf8ce41ece21a278e7915b7846e0325"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 138,
+      "new": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d",
+      "old": "0d80938ecf3237562449f2037d6c0b26ca71e79c47bf5b826ccac0a90ae11b2d"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 148,
+      "new": "83b4273a0de495f1f0368fdca6b1ab1888553562d27b2c6c906f18093018d350",
+      "old": "83b4273a0de495f1f0368fdca6b1ab1888553562d27b2c6c906f18093018d350"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 161,
+      "new": "190bf4f2b73d098767dd353920655a8c062a1bf732ddc8df3494f4563f3ae8b6",
+      "old": "190bf4f2b73d098767dd353920655a8c062a1bf732ddc8df3494f4563f3ae8b6"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 169,
+      "new": "d9a6d93181000abb2aee9e78991ea56aea3b4c9a11f277bc9ae2433a0b7e3c94",
+      "old": "d9a6d93181000abb2aee9e78991ea56aea3b4c9a11f277bc9ae2433a0b7e3c94"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 193,
+      "new": "c51ae8655c366364168c5dc0beb56d08e0bd7fb8723754c3b597d9f0ecc55c05",
+      "old": "c51ae8655c366364168c5dc0beb56d08e0bd7fb8723754c3b597d9f0ecc55c05"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.0,
+        "arm/02": 0.0,
+        "arm/03": 0.0
+      },
+      "frame": 226,
+      "new": "1ce2973b22cd6f3a66c536a4cb3f02a4d1b1df019c2e286f81751ae632c7007e",
+      "old": "1ce2973b22cd6f3a66c536a4cb3f02a4d1b1df019c2e286f81751ae632c7007e"
+    },
+    {
+      "actualChangedRows": 2,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 0.49999999999996503,
+        "arm/02": 0.5,
+        "arm/03": 0.4997461562468779
+      },
+      "frame": 254,
+      "new": "48be4a868baf5104657afc7fcf4498e32ac9aec6b3e62dee690d74ce19e813d4",
+      "old": "8be24296f0e28edfe89fb1f676e01bf573de6a4ccffafc19e913416df939cab7"
+    },
+    {
+      "actualChangedRows": 2,
+      "actualMeasuredBranchMaturityWeights": {
+        "arm/01": 1.0,
+        "arm/02": 1.0,
+        "arm/03": 1.0
+      },
+      "frame": 282,
+      "new": "995b8cfb7e1e76b5d06566004301c692204fbf98ec2b09e31c0ee820f88c2d27",
+      "old": "6f829fc33fe6d8e6ce78d7d1967e5161ba85f87a5612be20269a2eb1f831694a"
+    }
+  ],
+  "wallSeconds": 124.464
+}

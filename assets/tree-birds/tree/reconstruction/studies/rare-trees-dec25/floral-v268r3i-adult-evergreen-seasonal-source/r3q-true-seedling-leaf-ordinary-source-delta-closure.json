@@ -1,0 +1,138 @@
+{
+  "actual_final_source": {
+    "animation_plan.py": {
+      "bytes": 14916,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/animation_plan.py",
+      "sha256": "2e071ac6e3aca92fd0d81bb7973cd11fa4fb5d481c349b8f69e61f1bde94a9ba"
+    },
+    "author.py": {
+      "bytes": 63350,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/author.py",
+      "sha256": "8b50c2d669aa482c496d17cedf844acdeb342136a8d016e8496b8622258baa21"
+    },
+    "bark_refinement.py": {
+      "bytes": 7917,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/bark_refinement.py",
+      "sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5"
+    },
+    "graph_text_codec.py": {
+      "bytes": 2882,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/graph_text_codec.py",
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    "legacy_plant_graph.py": {
+      "bytes": 10733,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/legacy_plant_graph.py",
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    "native_anatomy.py": {
+      "bytes": 16596,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/native_anatomy.py",
+      "sha256": "41464b04b058a11d8f2c0663a1ec1d8f34163881da3b7a2813b9b65ac8ab1a80"
+    },
+    "native_metric_source_cache.py": {
+      "bytes": 6231,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/native_metric_source_cache.py",
+      "sha256": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d"
+    },
+    "organs.py": {
+      "bytes": 35131,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/organs.py",
+      "sha256": "a8fcfe0fe243f6252b35618bbd927c10075e1b695c6fdcad2df7bce52059738e"
+    },
+    "physical_bark_flakes.py": {
+      "bytes": 7313,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/physical_bark_flakes.py",
+      "sha256": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517"
+    },
+    "plant_graph.py": {
+      "bytes": 22462,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/plant_graph.py",
+      "sha256": "5d328b5bd0b1f8b1a1bde1051b61818164e675641e71bd3c8ba1ad8c4c1c4ae8"
+    },
+    "prior_plant_graph.py": {
+      "bytes": 8262,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/prior_plant_graph.py",
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    "root_refinement.py": {
+      "bytes": 5220,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/root_refinement.py",
+      "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    "seasonal_tip_renewal.py": {
+      "bytes": 2467,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/seasonal_tip_renewal.py",
+      "sha256": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb"
+    },
+    "surface_floor.py": {
+      "bytes": 8519,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/surface_floor.py",
+      "sha256": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd"
+    },
+    "vascular_skin.py": {
+      "bytes": 13424,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/vascular_skin.py",
+      "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+    },
+    "vascular_skin_final.py": {
+      "bytes": 29801,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-55-r3q-true-seedling-leaves/vascular_skin_final.py",
+      "sha256": "57ecae021d0027abe1269a87e9306f1db8ec556a44b273d4667b13313edb9ee2"
+    }
+  },
+  "base_closure": {
+    "bytes": 7223,
+    "sha256": "0d581954061eb324c958827d95450eeaac6acde342f037867501a0e5c2f39c21"
+  },
+  "base_closure_relative": "floral-v268r3i-adult-evergreen-seasonal-source/r3p-juvenile-leaf-abscission-ordinary-source-delta-closure.json",
+  "ordinary_source_bytes": 27671,
+  "ordinary_source_count": 11,
+  "ordinary_source_files": {
+    "floral-v268r3i-adult-evergreen-seasonal-source/actual-r3q-independent-source-replay.json": {
+      "bytes": 3355,
+      "sha256": "432d7976d4a0355bad7ea744d3b7fbef9a69c35e8927f41d28f04930880833d1"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/actual-r3q-true-seedling-leaf-source-audit.json": {
+      "bytes": 4368,
+      "sha256": "b63c4df0b7b04acfa7981008aede47a4fc9058cf459dfa90faadeb59980f0ea3"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/audit_true_seedling_individual_leaf_source.py": {
+      "bytes": 2700,
+      "sha256": "41c1e32bab7e9da35da40199419f72cacb440e2b53fd1d25a6971199a945d58f"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/audit_true_seedling_leaf_interpolated_raw_seats.py": {
+      "bytes": 4232,
+      "sha256": "46b5f220e66bf0a530c26d8f53c944b584c99eb17fba5459c528643b3bfce9c2"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/audit_true_seedling_leaf_raw_seats.py": {
+      "bytes": 3954,
+      "sha256": "89ec019fe6b0e9b3dac37538cbdc46921af273b9984fab861e6b6b2a9bf1e123"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/camellia-r3q-true-seedling-interpolated-raw-petiole-audit.json": {
+      "bytes": 524,
+      "sha256": "8f91c8aa366e02b580449fa2a1b0473b82910831762a53ed141f74e70a103289"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/camellia-r3q-true-seedling-raw-petiole-audit.json": {
+      "bytes": 483,
+      "sha256": "9deb4d2cb50a99b382ad2c4a50abdcad0381ea545773e94754314df8b82f9c13"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepare_true_seedling_individual_leaf_source.py": {
+      "bytes": 3687,
+      "sha256": "46287f902916ef6a458b4ad5a3dc221aa6fdc04f5b0abe5ccd9af4a4745e9b03"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepared-r3q-true-seedling-leaf-source-hashes.json": {
+      "bytes": 3355,
+      "sha256": "432d7976d4a0355bad7ea744d3b7fbef9a69c35e8927f41d28f04930880833d1"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/rhododendron-r3q-true-seedling-interpolated-raw-petiole-audit.json": {
+      "bytes": 527,
+      "sha256": "785278ae2e14da02ef6ccc5d5f2d3e48df8ca404699800a5b99163eb5020a018"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/rhododendron-r3q-true-seedling-raw-petiole-audit.json": {
+      "bytes": 486,
+      "sha256": "27045973a3862d9593c42430fc810efdf01866c329e712ee05dca937a3b4c95c"
+    }
+  },
+  "scope": "Pure source seedling art improvement only, original site/graph identities and clocks unchanged, genuine single leaf rather than old adult spray donor at six original sites. Both direct/interpolated raw petiole gate zero. Do not chain native author until prior memory path proven."
+}

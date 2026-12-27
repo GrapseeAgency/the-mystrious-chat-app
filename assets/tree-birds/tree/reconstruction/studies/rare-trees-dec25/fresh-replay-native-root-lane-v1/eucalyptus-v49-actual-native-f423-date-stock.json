@@ -1,0 +1,700 @@
+{
+  "actual_64_outer_root_tip_max_above_terrain_m": -0.06675434112548828,
+  "actual_all_22913_evaluated_bole_vertices_max_error_m": 2.2516698078015865e-06,
+  "actual_broad_primary_native_evaluated_error_m": 8.142764510222783e-07,
+  "actual_broad_primary_native_source_clock_rows": [
+    {
+      "actual_local_surface_age_phase_day": 0.1554264584002567,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 359.2019353240649,
+      "actual_source_start_day": 189.6843706411885,
+      "i": 0
+    },
+    {
+      "actual_local_surface_age_phase_day": 116.63222182035588,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 361.86893897649827,
+      "actual_source_start_day": 184.82053003441945,
+      "i": 1
+    },
+    {
+      "actual_local_surface_age_phase_day": 224.06822159164912,
+      "actual_native_curl": 0.004490518476814032,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 358.2486825673833,
+      "actual_source_start_day": 219.12351726192267,
+      "i": 2
+    },
+    {
+      "actual_local_surface_age_phase_day": 336.2403511859231,
+      "actual_native_curl": 0.9841089844703674,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 362.8445018843855,
+      "actual_source_start_day": 167.63573146090164,
+      "i": 3
+    },
+    {
+      "actual_local_surface_age_phase_day": 180.779104213575,
+      "actual_native_curl": 0.0010848218807950616,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 361.8467004503375,
+      "actual_source_start_day": 177.4997880664353,
+      "i": 4
+    },
+    {
+      "actual_local_surface_age_phase_day": 95.82207707446264,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.9335527709367,
+      "actual_source_start_day": 219.61407624384577,
+      "i": 5
+    },
+    {
+      "actual_local_surface_age_phase_day": 213.6926873340444,
+      "actual_native_curl": 0.1343834549188614,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 358.0460613599903,
+      "actual_source_start_day": 174.45362359876586,
+      "i": 6
+    },
+    {
+      "actual_local_surface_age_phase_day": 321.46618795896114,
+      "actual_native_curl": 0.9376007914543152,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 361.963379451475,
+      "actual_source_start_day": 168.23114863761174,
+      "i": 7
+    },
+    {
+      "actual_local_surface_age_phase_day": 194.2823083564823,
+      "actual_native_curl": 0.03158269077539444,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 359.3245365257668,
+      "actual_source_start_day": 176.1691540651995,
+      "i": 8
+    },
+    {
+      "actual_local_surface_age_phase_day": 263.4087470865234,
+      "actual_native_curl": 0.5234706401824951,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 358.39255582805157,
+      "actual_source_start_day": 176.12615451048032,
+      "i": 9
+    },
+    {
+      "actual_local_surface_age_phase_day": 257.4273433145753,
+      "actual_native_curl": 0.22596651315689087,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 361.3534639081277,
+      "actual_source_start_day": 216.9854353272608,
+      "i": 10
+    },
+    {
+      "actual_local_surface_age_phase_day": 237.45969036168412,
+      "actual_native_curl": 0.33781135082244873,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 358.083572873264,
+      "actual_source_start_day": 168.6207098908692,
+      "i": 11
+    }
+  ],
+  "actual_broad_primary_native_visible_count": 9,
+  "actual_broad_primary_source_receipt_sha256": "316123c07a9b83d79a8c913878d11b921da51a70c3a3bada4755a5b4817baeb3",
+  "actual_cohort_material_source_receipt_sha256": "72d3e5f7f921ed1e36c52be48c3e4231b2740660299f398398992f6d61dd2f60",
+  "actual_date_visible_additional_weathered_sheet_count": 5,
+  "actual_frame": 423,
+  "actual_geometric_cortex_separation_sha256": "6704c5611d7886a16c4273519c84af2fe919b212d72b72edcbdf5ea1cf8f4e36",
+  "actual_geometric_cortex_source_receipt_sha256": "cb8d73348fa7f7e8c91023573e264b5ac8554282761fe6106f31aba526ecb533",
+  "actual_native_master_sha256": "0dcd3bdffc4d2b668578ec734cc10570a22601dc69b70c9efaa56d6c8765b7db",
+  "actual_new_source_clock_and_shape_rows": [
+    {
+      "actual_clock_phase_day": 212.19917387698274,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 0
+    },
+    {
+      "actual_clock_phase_day": 13.203332278770233,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 1
+    },
+    {
+      "actual_clock_phase_day": 327.5952352101216,
+      "actual_native_curl_progress": 0.8224559426307678,
+      "actual_native_hidden": false,
+      "i": 2
+    },
+    {
+      "actual_clock_phase_day": 80.24815448642119,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 3
+    },
+    {
+      "actual_clock_phase_day": 126.62887880378133,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 4
+    },
+    {
+      "actual_clock_phase_day": 68.71652643666425,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 5
+    },
+    {
+      "actual_clock_phase_day": 240.46240045560054,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 6
+    },
+    {
+      "actual_clock_phase_day": 220.09890108854503,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 7
+    },
+    {
+      "actual_clock_phase_day": 360.0533520139649,
+      "actual_native_curl_progress": 1.0,
+      "actual_native_hidden": false,
+      "i": 8
+    },
+    {
+      "actual_clock_phase_day": 100.85117592324275,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 9
+    },
+    {
+      "actual_clock_phase_day": 343.83179533327075,
+      "actual_native_curl_progress": 0.9913060665130615,
+      "actual_native_hidden": false,
+      "i": 10
+    },
+    {
+      "actual_clock_phase_day": 191.40603260604894,
+      "actual_native_curl_progress": 0.0,
+      "actual_native_hidden": true,
+      "i": 11
+    },
+    {
+      "actual_clock_phase_day": 349.96293800893625,
+      "actual_native_curl_progress": 1.0,
+      "actual_native_hidden": false,
+      "i": 12
+    },
+    {
+      "actual_clock_phase_day": 353.2412666684726,
+      "actual_native_curl_progress": 1.0,
+      "actual_native_hidden": false,
+      "i": 13
+    }
+  ],
+  "actual_new_source_receipt_sha256": "b2d3186b75c77bb261c30cb4c959178e242bfefcf653a479f54a1fbeecbbe94b",
+  "actual_original_and_new_curl_driver_rows": [
+    {
+      "actual_old_new_curl_progress": 0.7814273147475534,
+      "sheet": 0
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 1
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 2
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 3
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 4
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 5
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 6
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 7
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 8
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 9
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 10
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 11
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 12
+    },
+    {
+      "actual_old_new_curl_progress": 0.009535754875828974,
+      "sheet": 13
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 14
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 15
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 16
+    },
+    {
+      "actual_old_new_curl_progress": 0.9716991926616984,
+      "sheet": 17
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 18
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 19
+    },
+    {
+      "actual_old_new_curl_progress": 0.5181383916089517,
+      "sheet": 20
+    },
+    {
+      "actual_old_new_curl_progress": 0.5063842207042273,
+      "sheet": 21
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 22
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 23
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 24
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 25
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 26
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 27
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 28
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 29
+    },
+    {
+      "actual_old_new_curl_progress": 0.8766282793080628,
+      "sheet": 30
+    },
+    {
+      "actual_old_new_curl_progress": 0.6856555975476881,
+      "sheet": 31
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 32
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 33
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 34
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 35
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 36
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 37
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 38
+    },
+    {
+      "actual_old_new_curl_progress": 0.619392951099131,
+      "sheet": 39
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 40
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 41
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 42
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 43
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 44
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 45
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 46
+    },
+    {
+      "actual_old_new_curl_progress": 0.9352966273289546,
+      "sheet": 47
+    }
+  ],
+  "actual_root_flank_source_receipt_sha256": "5b8af3cc5fc47707401bdf36456866ad86d963f5821c92bc333590a840e8c258",
+  "actual_secondary_native_evaluated_error_m": 7.744322362685996e-07,
+  "actual_secondary_native_source_clock_rows": [
+    {
+      "actual_local_surface_age_phase_day": 278.71860992203545,
+      "actual_native_curl": 0.36126744747161865,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 362.1476248035728,
+      "actual_source_start_day": 230.49657931431472,
+      "i": 0
+    },
+    {
+      "actual_local_surface_age_phase_day": 244.66865138044668,
+      "actual_native_curl": 0.12558692693710327,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 363.97383735659236,
+      "actual_source_start_day": 214.3996938231929,
+      "i": 1
+    },
+    {
+      "actual_local_surface_age_phase_day": 359.1130855136687,
+      "actual_native_curl": 1.0,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 362.0730523689767,
+      "actual_source_start_day": 225.9569039692339,
+      "i": 2
+    },
+    {
+      "actual_local_surface_age_phase_day": 164.0603147894642,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.5868275588396,
+      "actual_source_start_day": 249.83931856298568,
+      "i": 3
+    },
+    {
+      "actual_local_surface_age_phase_day": 84.10943332763225,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 363.8667919794725,
+      "actual_source_start_day": 226.32760076332488,
+      "i": 4
+    },
+    {
+      "actual_local_surface_age_phase_day": 306.0301432359697,
+      "actual_native_curl": 0.7148741483688354,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 362.4348917921766,
+      "actual_source_start_day": 226.2900706226653,
+      "i": 5
+    },
+    {
+      "actual_local_surface_age_phase_day": 108.55896818428164,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.0042095472973,
+      "actual_source_start_day": 214.58959586604664,
+      "i": 6
+    },
+    {
+      "actual_local_surface_age_phase_day": 251.9968250940898,
+      "actual_native_curl": 0.0011656808201223612,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 363.6859569705002,
+      "actual_source_start_day": 249.99882741844746,
+      "i": 7
+    },
+    {
+      "actual_local_surface_age_phase_day": 44.72157489578649,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.15233714586185,
+      "actual_source_start_day": 215.8662891074829,
+      "i": 8
+    },
+    {
+      "actual_local_surface_age_phase_day": 188.7039338184518,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.4823343418939,
+      "actual_source_start_day": 217.36455328175714,
+      "i": 9
+    },
+    {
+      "actual_local_surface_age_phase_day": 69.62074449732836,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 363.0414971390802,
+      "actual_source_start_day": 249.40359459573585,
+      "i": 10
+    },
+    {
+      "actual_local_surface_age_phase_day": 225.59085609093813,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 363.99850872568356,
+      "actual_source_start_day": 228.58611464686453,
+      "i": 11
+    },
+    {
+      "actual_local_surface_age_phase_day": 23.76476736717973,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 363.9159912641299,
+      "actual_source_start_day": 230.87996995018048,
+      "i": 12
+    },
+    {
+      "actual_local_surface_age_phase_day": 179.3307097615484,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 363.83235450177415,
+      "actual_source_start_day": 248.6843011447008,
+      "i": 13
+    },
+    {
+      "actual_local_surface_age_phase_day": 279.46786423835334,
+      "actual_native_curl": 0.4329168498516083,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 363.95690695946917,
+      "actual_source_start_day": 219.74638922016803,
+      "i": 14
+    },
+    {
+      "actual_local_surface_age_phase_day": 349.7823248330806,
+      "actual_native_curl": 0.9999426603317261,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 363.3873108418691,
+      "actual_source_start_day": 212.19888909352105,
+      "i": 15
+    },
+    {
+      "actual_local_surface_age_phase_day": 258.3746513730739,
+      "actual_native_curl": 0.07234703004360199,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 362.1194815771682,
+      "actual_source_start_day": 240.49718340659567,
+      "i": 16
+    },
+    {
+      "actual_local_surface_age_phase_day": 111.0702809307092,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.09569462626695,
+      "actual_source_start_day": 236.27413831391962,
+      "i": 17
+    },
+    {
+      "actual_local_surface_age_phase_day": 313.89425093127943,
+      "actual_native_curl": 0.8071274757385254,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 363.9999983354646,
+      "actual_source_start_day": 219.09260770519188,
+      "i": 18
+    },
+    {
+      "actual_local_surface_age_phase_day": 189.49029055472056,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.0104338939743,
+      "actual_source_start_day": 235.476990753722,
+      "i": 19
+    },
+    {
+      "actual_local_surface_age_phase_day": 214.9114467065058,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 363.9851063661932,
+      "actual_source_start_day": 221.67772280347347,
+      "i": 20
+    },
+    {
+      "actual_local_surface_age_phase_day": 352.60592214822134,
+      "actual_native_curl": 1.0,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 363.22123785377636,
+      "actual_source_start_day": 235.43934279293808,
+      "i": 21
+    },
+    {
+      "actual_local_surface_age_phase_day": 64.44624056072843,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.80279049723504,
+      "actual_source_start_day": 249.3841867663855,
+      "i": 22
+    },
+    {
+      "actual_local_surface_age_phase_day": 130.27893910753164,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.18361676321365,
+      "actual_source_start_day": 212.09372408399645,
+      "i": 23
+    },
+    {
+      "actual_local_surface_age_phase_day": 300.3781288137528,
+      "actual_native_curl": 0.6777660250663757,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 362.63545876325907,
+      "actual_source_start_day": 219.7152076922759,
+      "i": 24
+    },
+    {
+      "actual_local_surface_age_phase_day": 254.91482585828152,
+      "actual_native_curl": 0.020607618615031242,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 363.3381195563143,
+      "actual_source_start_day": 246.01113309633823,
+      "i": 25
+    },
+    {
+      "actual_local_surface_age_phase_day": 29.459471656920925,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 363.89354359434526,
+      "actual_source_start_day": 217.39155255614392,
+      "i": 26
+    },
+    {
+      "actual_local_surface_age_phase_day": 202.70271833789184,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.09414287963295,
+      "actual_source_start_day": 247.69731349112976,
+      "i": 27
+    },
+    {
+      "actual_local_surface_age_phase_day": 290.2328301757831,
+      "actual_native_curl": 0.3532572090625763,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 363.79976177917956,
+      "actual_source_start_day": 249.70782866088453,
+      "i": 28
+    },
+    {
+      "actual_local_surface_age_phase_day": 76.62542259051253,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.1212171759642,
+      "actual_source_start_day": 245.0361655378166,
+      "i": 29
+    },
+    {
+      "actual_local_surface_age_phase_day": 274.6097344018159,
+      "actual_native_curl": 0.29129257798194885,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 362.18151478166686,
+      "actual_source_start_day": 233.2140525221351,
+      "i": 30
+    },
+    {
+      "actual_local_surface_age_phase_day": 359.43697796080835,
+      "actual_native_curl": 1.0,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 362.0004513655351,
+      "actual_source_start_day": 246.4800604127779,
+      "i": 31
+    },
+    {
+      "actual_local_surface_age_phase_day": 152.49823084381342,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 363.63975297826124,
+      "actual_source_start_day": 212.0976054362601,
+      "i": 32
+    },
+    {
+      "actual_local_surface_age_phase_day": 280.6855710259839,
+      "actual_native_curl": 0.23292453587055206,
+      "actual_native_hidden": false,
+      "actual_source_end_day": 362.74779834599997,
+      "actual_source_start_day": 249.18127628526787,
+      "i": 33
+    },
+    {
+      "actual_local_surface_age_phase_day": 103.67116946965803,
+      "actual_native_curl": 0.0,
+      "actual_native_hidden": true,
+      "actual_source_end_day": 362.69360947928584,
+      "actual_source_start_day": 243.61717717751003,
+      "i": 34
+    }
+  ],
+  "actual_secondary_native_visible_count": 16,
+  "actual_secondary_source_receipt_sha256": "9511fe59efa0c2c3438b5de9d9f804e4bc266345b8bbbea3f01d93854824f006",
+  "actual_source_inputs": {
+    "adult_bole_sha256": "104635cf571a61441fbf658c7f1cde786f36f96d9dd278ae3b28b70bff4f0ea0",
+    "mature_paired_sheet_clearance_gate_sha256": "73f5f86931011dd1037d6d30a9ff7aa6915b57023d7967ca6c103a2c092081b9",
+    "paper_roll_sha256": "7f0ceca0c3247a9e34dbad63757715ce46ee58219d8d3e8fafa4a0de115aefd3",
+    "root_chart_sha256": "242144eb3c4c98dbca9acfaab4a70bc30855fa33a3a47d45fb500852c43bb8d3",
+    "source_replay_sha256": "21dfcfd3449be25b07deedeb6fb08dffdf98dfa12ebc56159f9b5e08d14b10c1"
+  },
+  "actual_v49_day_relief_weights": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.48888888888888893,
+    0.5111111111111111,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "actual_visible_evaluated_new_sheet_max_error_m": 7.905355319053572e-07,
+  "original_native_age_years": 27.5,
+  "original_native_local_day": 203.0,
+  "scope": "Actual native dependency graph from exact new replay-derived source date, no art or animation acceptance."
+}

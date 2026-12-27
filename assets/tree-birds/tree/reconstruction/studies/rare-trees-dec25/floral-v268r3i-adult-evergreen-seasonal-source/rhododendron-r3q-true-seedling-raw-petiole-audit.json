@@ -1,0 +1,16 @@
+{
+  "exact_candidate_actual_raw_triangle_rays": 242,
+  "raw_triangle_holds": [],
+  "scope": "Actual six original seedling single-leaf bark petiole raw triangles per species, original site clock and active leaf life. Both diagonal choices, no native/optic.",
+  "signed_depth_ranges_by_triangulation_m": [
+    [
+      0.0005681898224897315,
+      0.000722603805521677
+    ],
+    [
+      0.0006252333243982314,
+      0.0007228209965613454
+    ]
+  ],
+  "species": "rhododendron-arboreum"
+}

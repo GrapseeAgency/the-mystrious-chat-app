@@ -1,0 +1,170 @@
+{
+  "actual_final_source": {
+    "animation_plan.py": {
+      "bytes": 13405,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/animation_plan.py",
+      "sha256": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7"
+    },
+    "author.py": {
+      "bytes": 68835,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/author.py",
+      "sha256": "157eee2f7cb1ed718da7b88bc16e67d9b6c1bf8eb2ccdd41d0e7cc8b3a4d7b1f"
+    },
+    "bark_refinement.py": {
+      "bytes": 7917,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/bark_refinement.py",
+      "sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5"
+    },
+    "graph_text_codec.py": {
+      "bytes": 2882,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/graph_text_codec.py",
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    "legacy_plant_graph.py": {
+      "bytes": 10733,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/legacy_plant_graph.py",
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    "native_anatomy.py": {
+      "bytes": 16596,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/native_anatomy.py",
+      "sha256": "41464b04b058a11d8f2c0663a1ec1d8f34163881da3b7a2813b9b65ac8ab1a80"
+    },
+    "native_metric_source_cache.py": {
+      "bytes": 6231,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/native_metric_source_cache.py",
+      "sha256": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d"
+    },
+    "organs.py": {
+      "bytes": 34242,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/organs.py",
+      "sha256": "f53f4df78f40275e4b4fbc679161a7235101bfbfbceb952d51d06d341f40212f"
+    },
+    "physical_bark_flakes.py": {
+      "bytes": 7313,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/physical_bark_flakes.py",
+      "sha256": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517"
+    },
+    "plant_graph.py": {
+      "bytes": 22065,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/plant_graph.py",
+      "sha256": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733"
+    },
+    "prior_plant_graph.py": {
+      "bytes": 8262,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/prior_plant_graph.py",
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    "root_refinement.py": {
+      "bytes": 5220,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/root_refinement.py",
+      "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    "seasonal_tip_renewal.py": {
+      "bytes": 2467,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/seasonal_tip_renewal.py",
+      "sha256": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb"
+    },
+    "surface_floor.py": {
+      "bytes": 8519,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/surface_floor.py",
+      "sha256": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd"
+    },
+    "vascular_skin.py": {
+      "bytes": 13424,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/vascular_skin.py",
+      "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+    },
+    "vascular_skin_final.py": {
+      "bytes": 29801,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-58-r3r2-low-memory-native-author/vascular_skin_final.py",
+      "sha256": "57ecae021d0027abe1269a87e9306f1db8ec556a44b273d4667b13313edb9ee2"
+    }
+  },
+  "base_closure": {
+    "bytes": 1339,
+    "sha256": "455796110526382cf8c4983dc7d7914c1c44ec38a8ae24d7e4daa289850c7649"
+  },
+  "base_closure_relative": "floral-v268r3i-adult-evergreen-seasonal-source/r3n21-both-species-native-source-contract-supplement.json",
+  "ordinary_source_bytes": 119034,
+  "ordinary_source_count": 19,
+  "ordinary_source_files": {
+    "floral-v268r3i-adult-evergreen-seasonal-source/actual-camellia-r3r2-native-python-source-cache-manifest.json": {
+      "bytes": 14647,
+      "sha256": "e4a11a5c4e4f99e3aa89e01fc1ae5ac1ef7c3ddffad3c3caf4c09763515aad36"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/actual-r3r1-independent-source-replay.json": {
+      "bytes": 3369,
+      "sha256": "dbb681bad613ba663e973b20117bc69c5789dc858a0e3ae1d3c99b7cae705872"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/actual-r3r2-independent-source-replay.json": {
+      "bytes": 3353,
+      "sha256": "658bc8b4448fcb0ae3296e1cf9ce66bcdb410fb101b51df8054149f443831294"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/actual-r3r2-native-python-low-memory-author-source-audit.json": {
+      "bytes": 2120,
+      "sha256": "765263e83bda25cef01fab710bb11ab2c7968bc72c003f207bf3848594b9ec5d"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/actual-rhododendron-r3r2-native-python-source-cache-manifest.json": {
+      "bytes": 14654,
+      "sha256": "c27664a5784e5515f41aeecb720d6f45f7c7f5ceb9357b89df8feefe2cf4e42d"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/audit_exact_low_memory_author_source.py": {
+      "bytes": 4721,
+      "sha256": "eb481a3e58b0ebe1492adf90515cfa1c7809c1ef3fd2f90f3ef5f80b8d0138b9"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/guard_r3r2_additional_native_stock_scopes.py": {
+      "bytes": 5897,
+      "sha256": "ee1e31efcd7d4c30abd5fb7ace82600c5b63fda3f5fa4ccd8d27c0df3e985bee"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/guard_r3r2_low_memory_exact_native_author_reopen.py": {
+      "bytes": 10166,
+      "sha256": "7904bc96ecb9eacc0ede584da2c6640942a614aeb4a71ffb0ccc8a243577e458"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepare_exact_initial_native_key_state_source.py": {
+      "bytes": 4143,
+      "sha256": "70c4d589c71770c40a2a43df575ee7751297fa88f66c9ae5e63750cbef3161c3"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepare_exact_low_memory_native_author_source.py": {
+      "bytes": 10633,
+      "sha256": "62adf93c2fef21396f8ce505f7330c5f31847468c8ab95ff4d4ba0c6c1321e78"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepare_low_memory_initial_viewport_state_source.py": {
+      "bytes": 3194,
+      "sha256": "7343b44cac6959c8e4b3aea63884143c5686f0ba51873557c2b21f422b6abba4"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepared-r3r-low-memory-native-author-source-hashes.json": {
+      "bytes": 3441,
+      "sha256": "3e75f583ee619b007d263cf92680482bbfe0a56ba2eaca71388758439134df01"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepared-r3r1-low-memory-native-author-source-hashes.json": {
+      "bytes": 3369,
+      "sha256": "dbb681bad613ba663e973b20117bc69c5789dc858a0e3ae1d3c99b7cae705872"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/prepared-r3r2-low-memory-native-author-source-hashes.json": {
+      "bytes": 3353,
+      "sha256": "658bc8b4448fcb0ae3296e1cf9ce66bcdb410fb101b51df8054149f443831294"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/rebind_metric_cache_for_low_memory_author.py": {
+      "bytes": 1851,
+      "sha256": "6fbde2cd64fac66daba5a137340ecf9b07d0dbaee4915bcb7d258edcfc3814d3"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/seal_r3r2_low_memory_native_source_contract.py": {
+      "bytes": 2484,
+      "sha256": "6a961f2c8bbebc94b6f77df3fbb51ecb0d1f2235b6bd8cc53e019ebb825e6d5a"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/verify_r3r1_native_full_source.py": {
+      "bytes": 14727,
+      "sha256": "bc8cd134c95b7d33b1b8ea4346bf7e7de68086204a38780c1b51ebab528a1d1d"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/verify_r3r2_native_adult_visible_fruit_scope.py": {
+      "bytes": 8125,
+      "sha256": "a418e97d54760e3f1b66f90bb08fc9772ae6bc8d23fd73b6a05adf9bc50a3f95"
+    },
+    "floral-v268r3i-adult-evergreen-seasonal-source/verify_r3r2_native_visible_bark_scope.py": {
+      "bytes": 4787,
+      "sha256": "de67ae4aa1d728479394ab8ee35853a57e1b8d428b8e606261cde1f8b5665eef"
+    }
+  },
+  "scope": "Exact N21 author-only lower-memory source successor using same metric/native Python cache bytes, full render actors/data/actions source exact, actual donor closure31/33 and original scalar state predicates proof. No actual memory or native/optical success; parent original caps and host floor unchanged."
+}

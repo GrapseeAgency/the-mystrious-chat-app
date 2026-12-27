@@ -1,0 +1,137 @@
+{
+  "scope": "Exact original graph clocks and six old seedling site identities; actual donor source large adult sprays replaced with one true photosynthetic leaf and local abscission. Native/optical pending.",
+  "species": [
+    {
+      "actual_six_sites": [
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 216,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 26,
+          "actual_original_growth_scalar_samples": 168,
+          "birth": 43,
+          "site": 2286,
+          "station": 0.045000000000000005
+        },
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 214,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 25,
+          "actual_original_growth_scalar_samples": 166,
+          "birth": 69,
+          "site": 2287,
+          "station": 0.075
+        },
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 199,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 25,
+          "actual_original_growth_scalar_samples": 151,
+          "birth": 84,
+          "site": 2288,
+          "station": 0.10499999999999998
+        },
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 215,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 19,
+          "actual_original_growth_scalar_samples": 167,
+          "birth": 102,
+          "site": 2289,
+          "station": 0.145
+        },
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 205,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 21,
+          "actual_original_growth_scalar_samples": 157,
+          "birth": 114,
+          "site": 2290,
+          "station": 0.19
+        },
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 221,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 19,
+          "actual_original_growth_scalar_samples": 173,
+          "birth": 130,
+          "site": 2291,
+          "station": 0.24000000000000005
+        }
+      ],
+      "original_graph_ids_sites_all_exact": true,
+      "species": "rhododendron-arboreum"
+    },
+    {
+      "actual_six_sites": [
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 205,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 10,
+          "actual_original_growth_scalar_samples": 157,
+          "birth": 43,
+          "site": 2159,
+          "station": 0.045000000000000005
+        },
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 193,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 9,
+          "actual_original_growth_scalar_samples": 145,
+          "birth": 69,
+          "site": 2160,
+          "station": 0.07500000000000001
+        },
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 216,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 10,
+          "actual_original_growth_scalar_samples": 168,
+          "birth": 84,
+          "site": 2161,
+          "station": 0.10500000000000001
+        },
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 193,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 9,
+          "actual_original_growth_scalar_samples": 145,
+          "birth": 102,
+          "site": 2162,
+          "station": 0.14500000000000002
+        },
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 205,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 10,
+          "actual_original_growth_scalar_samples": 157,
+          "birth": 114,
+          "site": 2163,
+          "station": 0.19000000000000003
+        },
+        {
+          "actual_axis": 0,
+          "actual_full_leaf_release": 221,
+          "actual_new_donor_leaf_count": 1,
+          "actual_old_donor_leaf_count": 8,
+          "actual_original_growth_scalar_samples": 173,
+          "birth": 130,
+          "site": 2164,
+          "station": 0.24000000000000002
+        }
+      ],
+      "original_graph_ids_sites_all_exact": true,
+      "species": "camellia-japonica"
+    }
+  ]
+}

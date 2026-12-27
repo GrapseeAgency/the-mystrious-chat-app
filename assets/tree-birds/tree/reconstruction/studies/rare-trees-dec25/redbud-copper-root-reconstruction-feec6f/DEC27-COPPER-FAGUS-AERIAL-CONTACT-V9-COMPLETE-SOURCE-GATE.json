@@ -1,0 +1,40 @@
+{
+  "kind": "Actual Fagus V9 physical two-point arm01 correction passes all affected 895 half-frame rest/wind/grade source samples; independent numeric axis, native author, native stock and optics still pending",
+  "members": [
+    {
+      "bytes": 2089,
+      "path": "DEC27-COPPER-FAGUS-AERIAL-CONTACT-LIFECYCLE-HOLD-V6-2-V7-SOURCE-CLOSURE.json",
+      "sha256": "84f328dcc776e4e7d06f2248b7a18329695f093e0a1f56881f60b6e5d2fcd5f4"
+    },
+    {
+      "bytes": 13894,
+      "path": "copper_fagus_aerial_collar_local_contact_source_v8_subset.py",
+      "sha256": "0a070cf749304fbefec4689083fc89c649d5f2accdf689e1d87d935f70ca967f"
+    },
+    {
+      "bytes": 15811,
+      "path": "COPPER-FAGUS-AERIAL-COLLAR-LOCAL-CONTACT-SOURCE-V8-SUBSET-CANDIDATE.json",
+      "sha256": "c1ad439f2d9f735c6c40c65954616d391837699263a37639cb10726fe2e4a7c8"
+    },
+    {
+      "bytes": 14453,
+      "path": "copper_fagus_aerial_collar_local_contact_source_v9_subset.py",
+      "sha256": "52014432af07036182dd4bdecbabd37737171d8432fb532c08786e6ee2ac7fcc"
+    },
+    {
+      "bytes": 12317,
+      "path": "COPPER-FAGUS-AERIAL-COLLAR-LOCAL-CONTACT-SOURCE-V9-SUBSET-CANDIDATE.json",
+      "sha256": "bae1ed86f41156385598d77305e879e8d33e495316e29ba218238342a3fbfe88"
+    },
+    {
+      "bytes": 7383,
+      "path": "audit_copper_fagus_aerial_collar_contact_axis_and_grass_v9.py",
+      "sha256": "078288d26db90b2f4d0b9c4db2dbfea7c7b7db0478d13081e4b7aa70fc1e2fe8"
+    },
+    {
+      "bytes": 8712,
+      "path": "patch_reconstructed_copper_fagus_aerial_collar_contact_v9.py",
+      "sha256": "1e657851b0e083ba4e04579be6843b77871273781b47481f54316d82da0333be"
+    }
+  ]
+}
