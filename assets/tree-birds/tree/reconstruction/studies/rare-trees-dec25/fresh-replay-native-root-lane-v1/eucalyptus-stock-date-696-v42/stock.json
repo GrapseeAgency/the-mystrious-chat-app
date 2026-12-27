@@ -1,0 +1,210 @@
+{
+  "actual_64_outer_root_tip_max_above_terrain_m": -0.06632072478532791,
+  "actual_all_22913_evaluated_bole_vertices_max_error_m": 2.811874701013815e-06,
+  "actual_frame": 696,
+  "actual_native_master_sha256": "8b0be9949a247667e61dbf8cbed7d25690a2c55c04cca3ab688badd6d568b9b2",
+  "actual_original_and_new_curl_driver_rows": [
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 0
+    },
+    {
+      "actual_old_new_curl_progress": 0.5329679021922333,
+      "sheet": 1
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 2
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 3
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 4
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 5
+    },
+    {
+      "actual_old_new_curl_progress": 0.44537744649543737,
+      "sheet": 6
+    },
+    {
+      "actual_old_new_curl_progress": 0.046255471735137096,
+      "sheet": 7
+    },
+    {
+      "actual_old_new_curl_progress": 0.08156297491283374,
+      "sheet": 8
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 9
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 10
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 11
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 12
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 13
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 14
+    },
+    {
+      "actual_old_new_curl_progress": 0.2970752346554343,
+      "sheet": 15
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 16
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 17
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 18
+    },
+    {
+      "actual_old_new_curl_progress": 0.9174667121255259,
+      "sheet": 19
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 20
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 21
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 22
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 23
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 24
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 25
+    },
+    {
+      "actual_old_new_curl_progress": 0.9521642704333965,
+      "sheet": 26
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 27
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 28
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 29
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 30
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 31
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 32
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 33
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 34
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 35
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 36
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 37
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 38
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 39
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 40
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 41
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 42
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 43
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 44
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 45
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 46
+    },
+    {
+      "actual_old_new_curl_progress": 0.0,
+      "sheet": 47
+    }
+  ],
+  "actual_source_inputs": {
+    "adult_bole_sha256": "104635cf571a61441fbf658c7f1cde786f36f96d9dd278ae3b28b70bff4f0ea0",
+    "mature_paired_sheet_clearance_gate_sha256": "73f5f86931011dd1037d6d30a9ff7aa6915b57023d7967ca6c103a2c092081b9",
+    "paper_roll_sha256": "7f0ceca0c3247a9e34dbad63757715ce46ee58219d8d3e8fafa4a0de115aefd3",
+    "root_chart_sha256": "242144eb3c4c98dbca9acfaab4a70bc30855fa33a3a47d45fb500852c43bb8d3",
+    "source_replay_sha256": "21dfcfd3449be25b07deedeb6fb08dffdf98dfa12ebc56159f9b5e08d14b10c1"
+  },
+  "original_native_age_years": 27.5,
+  "original_native_local_day": 365.0,
+  "scope": "Actual native dependency graph from exact new replay-derived source date, no art or animation acceptance."
+}

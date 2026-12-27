@@ -1,0 +1,330 @@
+{
+  "actual_maximum_petiole_inset_m": 0.000650000000000095,
+  "actual_minimum_petiole_inset_m": 0.00016323253970826948,
+  "actual_new_individual_leaf_source_ring_ray_samples": 1113,
+  "actual_original_full_donor_geometry_and_anthesis_source_witnesses": [
+    {
+      "local_real_anthesis_members": 19,
+      "new_fixed_owner_drift_m": 0.0,
+      "old_whole_donor_at_twenty_percent_renewal_seat_max_drift_m": 0.07120464712776786,
+      "original_full_mature_wood_and_foliage_source_exact": true,
+      "original_full_open_corolla_and_fold_and_calyx_source_exact": true,
+      "original_renewal_vertices_exact": true,
+      "real_three_fixed_petiole_bases": [
+        [
+          0.0,
+          0.0,
+          0.053403485345825896
+        ],
+        [
+          0.0,
+          0.0,
+          0.07120464712776786
+        ],
+        [
+          0.0,
+          0.0,
+          0.08900580890970983
+        ]
+      ],
+      "upper_native_input_petiole_length_m": 0.017184125451782013,
+      "upper_true_single_leaf_faces": 1124,
+      "upper_true_single_leaf_length_extent_m": 0.09645611551768667,
+      "upper_true_single_leaf_vertices": 1213,
+      "variant": 0
+    },
+    {
+      "local_real_anthesis_members": 19,
+      "new_fixed_owner_drift_m": 0.0,
+      "old_whole_donor_at_twenty_percent_renewal_seat_max_drift_m": 0.06532386516722641,
+      "original_full_mature_wood_and_foliage_source_exact": true,
+      "original_full_open_corolla_and_fold_and_calyx_source_exact": true,
+      "original_renewal_vertices_exact": true,
+      "real_three_fixed_petiole_bases": [
+        [
+          0.0,
+          0.0,
+          0.0489928988754198
+        ],
+        [
+          0.0,
+          0.0,
+          0.06532386516722641
+        ],
+        [
+          0.0,
+          0.0,
+          0.08165483145903302
+        ]
+      ],
+      "upper_native_input_petiole_length_m": 0.014426702855895583,
+      "upper_true_single_leaf_faces": 1180,
+      "upper_true_single_leaf_length_extent_m": 0.11951794393043873,
+      "upper_true_single_leaf_vertices": 1277,
+      "variant": 1
+    },
+    {
+      "local_real_anthesis_members": 19,
+      "new_fixed_owner_drift_m": 0.0,
+      "old_whole_donor_at_twenty_percent_renewal_seat_max_drift_m": 0.0666724888031103,
+      "original_full_mature_wood_and_foliage_source_exact": true,
+      "original_full_open_corolla_and_fold_and_calyx_source_exact": true,
+      "original_renewal_vertices_exact": true,
+      "real_three_fixed_petiole_bases": [
+        [
+          0.0,
+          0.0,
+          0.05000436660233273
+        ],
+        [
+          0.0,
+          0.0,
+          0.0666724888031103
+        ],
+        [
+          0.0,
+          0.0,
+          0.08334061100388789
+        ]
+      ],
+      "upper_native_input_petiole_length_m": 0.013383975338780354,
+      "upper_true_single_leaf_faces": 1096,
+      "upper_true_single_leaf_length_extent_m": 0.09267835645684065,
+      "upper_true_single_leaf_vertices": 1181,
+      "variant": 2
+    },
+    {
+      "local_real_anthesis_members": 19,
+      "new_fixed_owner_drift_m": 0.0,
+      "old_whole_donor_at_twenty_percent_renewal_seat_max_drift_m": 0.0669110959792247,
+      "original_full_mature_wood_and_foliage_source_exact": true,
+      "original_full_open_corolla_and_fold_and_calyx_source_exact": true,
+      "original_renewal_vertices_exact": true,
+      "real_three_fixed_petiole_bases": [
+        [
+          0.0,
+          0.0,
+          0.05018332198441853
+        ],
+        [
+          0.0,
+          0.0,
+          0.0669110959792247
+        ],
+        [
+          0.0,
+          0.0,
+          0.08363886997403089
+        ]
+      ],
+      "upper_native_input_petiole_length_m": 0.012904134621862826,
+      "upper_true_single_leaf_faces": 1068,
+      "upper_true_single_leaf_length_extent_m": 0.10317734961630864,
+      "upper_true_single_leaf_vertices": 1149,
+      "variant": 3
+    },
+    {
+      "local_real_anthesis_members": 19,
+      "new_fixed_owner_drift_m": 0.0,
+      "old_whole_donor_at_twenty_percent_renewal_seat_max_drift_m": 0.07175646833128649,
+      "original_full_mature_wood_and_foliage_source_exact": true,
+      "original_full_open_corolla_and_fold_and_calyx_source_exact": true,
+      "original_renewal_vertices_exact": true,
+      "real_three_fixed_petiole_bases": [
+        [
+          0.0,
+          0.0,
+          0.05381735124846485
+        ],
+        [
+          0.0,
+          0.0,
+          0.07175646833128647
+        ],
+        [
+          0.0,
+          0.0,
+          0.0896955854141081
+        ]
+      ],
+      "upper_native_input_petiole_length_m": 0.016895985534464218,
+      "upper_true_single_leaf_faces": 1068,
+      "upper_true_single_leaf_length_extent_m": 0.10842046457131367,
+      "upper_true_single_leaf_vertices": 1149,
+      "variant": 4
+    },
+    {
+      "local_real_anthesis_members": 19,
+      "new_fixed_owner_drift_m": 0.0,
+      "old_whole_donor_at_twenty_percent_renewal_seat_max_drift_m": 0.06612778218121824,
+      "original_full_mature_wood_and_foliage_source_exact": true,
+      "original_full_open_corolla_and_fold_and_calyx_source_exact": true,
+      "original_renewal_vertices_exact": true,
+      "real_three_fixed_petiole_bases": [
+        [
+          0.0,
+          0.0,
+          0.04959583663591368
+        ],
+        [
+          0.0,
+          0.0,
+          0.06612778218121824
+        ],
+        [
+          0.0,
+          0.0,
+          0.0826597277265228
+        ]
+      ],
+      "upper_native_input_petiole_length_m": 0.017372656219805955,
+      "upper_true_single_leaf_faces": 1124,
+      "upper_true_single_leaf_length_extent_m": 0.1295120446955553,
+      "upper_true_single_leaf_vertices": 1213,
+      "variant": 5
+    },
+    {
+      "local_real_anthesis_members": 19,
+      "new_fixed_owner_drift_m": 0.0,
+      "old_whole_donor_at_twenty_percent_renewal_seat_max_drift_m": 0.07350243552259172,
+      "original_full_mature_wood_and_foliage_source_exact": true,
+      "original_full_open_corolla_and_fold_and_calyx_source_exact": true,
+      "original_renewal_vertices_exact": true,
+      "real_three_fixed_petiole_bases": [
+        [
+          0.0,
+          0.0,
+          0.055126826641943794
+        ],
+        [
+          0.0,
+          0.0,
+          0.07350243552259172
+        ],
+        [
+          0.0,
+          0.0,
+          0.09187804440323966
+        ]
+      ],
+      "upper_native_input_petiole_length_m": 0.017984454441401183,
+      "upper_true_single_leaf_faces": 1124,
+      "upper_true_single_leaf_length_extent_m": 0.10749805238946736,
+      "upper_true_single_leaf_vertices": 1213,
+      "variant": 6
+    },
+    {
+      "local_real_anthesis_members": 19,
+      "new_fixed_owner_drift_m": 0.0,
+      "old_whole_donor_at_twenty_percent_renewal_seat_max_drift_m": 0.0686528572412238,
+      "original_full_mature_wood_and_foliage_source_exact": true,
+      "original_full_open_corolla_and_fold_and_calyx_source_exact": true,
+      "original_renewal_vertices_exact": true,
+      "real_three_fixed_petiole_bases": [
+        [
+          0.0,
+          0.0,
+          0.05148964293091785
+        ],
+        [
+          0.0,
+          0.0,
+          0.06865285724122382
+        ],
+        [
+          0.0,
+          0.0,
+          0.08581607155152976
+        ]
+      ],
+      "upper_native_input_petiole_length_m": 0.011889157876942988,
+      "upper_true_single_leaf_faces": 1096,
+      "upper_true_single_leaf_length_extent_m": 0.13110044123096226,
+      "upper_true_single_leaf_vertices": 1181,
+      "variant": 7
+    }
+  ],
+  "actual_source_radial_leaf_holds": [],
+  "native_validated": false,
+  "old_owner_tracks_exact": true,
+  "original_new_source_silhouette_witness": [
+    {
+      "frame": 85,
+      "leader_center_height_m": 0.794105209273252,
+      "new": {
+        "highest_visible_regular_seat_m": 0.7085518760274812,
+        "new_individual_visible_sites": 8,
+        "regular_visible_sites": 13,
+        "top_quarter_visible_sites": 5,
+        "top_third_visible_sites": 8
+      },
+      "old": {
+        "highest_visible_regular_seat_m": 0.6309848240454874,
+        "new_individual_visible_sites": 0,
+        "regular_visible_sites": 5,
+        "top_quarter_visible_sites": 1,
+        "top_third_visible_sites": 3
+      }
+    },
+    {
+      "frame": 115,
+      "leader_center_height_m": 1.4381311961525027,
+      "new": {
+        "highest_visible_regular_seat_m": 1.3346869386323104,
+        "new_individual_visible_sites": 18,
+        "regular_visible_sites": 30,
+        "top_quarter_visible_sites": 5,
+        "top_third_visible_sites": 9
+      },
+      "old": {
+        "highest_visible_regular_seat_m": 1.0754487545121802,
+        "new_individual_visible_sites": 0,
+        "regular_visible_sites": 12,
+        "top_quarter_visible_sites": 0,
+        "top_third_visible_sites": 3
+      }
+    },
+    {
+      "frame": 140,
+      "leader_center_height_m": 2.159914099036093,
+      "new": {
+        "highest_visible_regular_seat_m": 2.1221754832821884,
+        "new_individual_visible_sites": 26,
+        "regular_visible_sites": 45,
+        "top_quarter_visible_sites": 6,
+        "top_third_visible_sites": 8
+      },
+      "old": {
+        "highest_visible_regular_seat_m": 2.033351791539111,
+        "new_individual_visible_sites": 0,
+        "regular_visible_sites": 19,
+        "top_quarter_visible_sites": 2,
+        "top_third_visible_sites": 2
+      }
+    },
+    {
+      "frame": 180,
+      "leader_center_height_m": 3.6689695076746234,
+      "new": {
+        "highest_visible_regular_seat_m": 3.520259190565512,
+        "new_individual_visible_sites": 26,
+        "regular_visible_sites": 75,
+        "top_quarter_visible_sites": 5,
+        "top_third_visible_sites": 7
+      },
+      "old": {
+        "highest_visible_regular_seat_m": 3.520259190565512,
+        "new_individual_visible_sites": 0,
+        "regular_visible_sites": 49,
+        "top_quarter_visible_sites": 5,
+        "top_third_visible_sites": 7
+      }
+    }
+  ],
+  "original_old_root_branch_geometry_and_old_site_source_exact": true,
+  "real_individual_upper_leaf_sites": 26,
+  "render_validated": false,
+  "scope": "Actual graph/source ring/native-input literal organ comparison, no native author or visual approval.",
+  "source_manifest_sha256": "1708960ccdb0dab97f70958c046759a3d651f2f4adf2f625c60c18852c0aa20f",
+  "species": "rhododendron-arboreum"
+}

@@ -1,0 +1,148 @@
+{
+  "species": "rhododendron-arboreum",
+  "topology": {
+    "integrated_axes": 119,
+    "welded_child_junctions": 118,
+    "integrated_roots": 7,
+    "integrated_primary": 21,
+    "integrated_secondary": 90,
+    "leafy_twig_axes_remaining": 3330,
+    "fallback_overlapping_collars": 0,
+    "vertices": 35699,
+    "faces": 36140,
+    "manifold_edge_count": 71837,
+    "boundary_edges": 0,
+    "orientation_errors": 0,
+    "connected_components": 1,
+    "euler_characteristic": 2
+  },
+  "root_grade_transfer": [
+    {
+      "frame": 1,
+      "changed_root_vertices": 0,
+      "max_ring_lowering_m": 0,
+      "max_edge_length_increased_m": 0.0,
+      "worst_edge_stretch_ratio_over_1mm": 1,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 36,
+      "changed_root_vertices": 0,
+      "max_ring_lowering_m": 0,
+      "max_edge_length_increased_m": 0.0,
+      "worst_edge_stretch_ratio_over_1mm": 1,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 65,
+      "changed_root_vertices": 0,
+      "max_ring_lowering_m": 0,
+      "max_edge_length_increased_m": 0.0,
+      "worst_edge_stretch_ratio_over_1mm": 1,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 85,
+      "changed_root_vertices": 16,
+      "max_ring_lowering_m": 0.010478970588980126,
+      "max_edge_length_increased_m": 0.007030988218335366,
+      "worst_edge_stretch_ratio_over_1mm": 1.0210822392980243,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 100,
+      "changed_root_vertices": 80,
+      "max_ring_lowering_m": 0.028083128848520877,
+      "max_edge_length_increased_m": 0.019835722658120447,
+      "worst_edge_stretch_ratio_over_1mm": 1.0610694167200332,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 115,
+      "changed_root_vertices": 112,
+      "max_ring_lowering_m": 0.02950308370138148,
+      "max_edge_length_increased_m": 0.021162510705789228,
+      "worst_edge_stretch_ratio_over_1mm": 1.0667370421077056,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 140,
+      "changed_root_vertices": 160,
+      "max_ring_lowering_m": 0.03493208888771229,
+      "max_edge_length_increased_m": 0.026004353657306134,
+      "worst_edge_stretch_ratio_over_1mm": 1.0877939348415262,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 160,
+      "changed_root_vertices": 176,
+      "max_ring_lowering_m": 0.038750169525382724,
+      "max_edge_length_increased_m": 0.030126436149563063,
+      "worst_edge_stretch_ratio_over_1mm": 1.111915071656114,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 180,
+      "changed_root_vertices": 176,
+      "max_ring_lowering_m": 0.03160235691810823,
+      "max_edge_length_increased_m": 0.019438877089062223,
+      "worst_edge_stretch_ratio_over_1mm": 1.0780554341449122,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 205,
+      "changed_root_vertices": 256,
+      "max_ring_lowering_m": 0.01681980960584744,
+      "max_edge_length_increased_m": 0.002256306447010706,
+      "worst_edge_stretch_ratio_over_1mm": 1.041160685938937,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 235,
+      "changed_root_vertices": 192,
+      "max_ring_lowering_m": 0.007875560099470977,
+      "max_edge_length_increased_m": 0.00044885213149466197,
+      "worst_edge_stretch_ratio_over_1mm": 1.007381825629421,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 263,
+      "changed_root_vertices": 0,
+      "max_ring_lowering_m": 0,
+      "max_edge_length_increased_m": 0.0,
+      "worst_edge_stretch_ratio_over_1mm": 1,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 365,
+      "changed_root_vertices": 0,
+      "max_ring_lowering_m": 0,
+      "max_edge_length_increased_m": 0.0,
+      "worst_edge_stretch_ratio_over_1mm": 1,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    },
+    {
+      "frame": 720,
+      "changed_root_vertices": 0,
+      "max_ring_lowering_m": 0,
+      "max_edge_length_increased_m": 0.0,
+      "worst_edge_stretch_ratio_over_1mm": 1,
+      "trunk_coordinates_exact": true,
+      "ring_xy_and_cross_section_exact": true
+    }
+  ],
+  "scope": "Exact source-only juvenile root ring changes, mature trunk and root vertices exact from f263. No native float32 or optics."
+}

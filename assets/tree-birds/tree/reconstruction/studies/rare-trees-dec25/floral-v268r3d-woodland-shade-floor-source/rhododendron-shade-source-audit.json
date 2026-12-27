@@ -1,0 +1,29 @@
+{
+  "actual_minimum_root_corridor_clearance_m": 0.002151194293485651,
+  "actual_minimum_tip_above_grade_m": 0.03204353457658401,
+  "actual_new_blade_planimetric_mask_fraction": 0.08020528157552083,
+  "actual_new_blades": 5614,
+  "actual_tufts": 799,
+  "blade_length_range_m": [
+    0.04294620462357364,
+    0.1741296937390219
+  ],
+  "exact_base_center_under_original_grade_m": [
+    -8.000000000000021e-05,
+    -7.999999999999674e-05
+  ],
+  "mask_sha256": "006feca366d9032de0d170ca5ec086f427064a71cc36a47f503c76efe5a33869",
+  "material_counts": {
+    "grass_dry": 1123,
+    "grass_light": 1139,
+    "grass_shadow": 3352
+  },
+  "planimetric_mask_resolution": 768,
+  "planimetric_square_width_m": 4.633,
+  "root_range_m": [
+    0.3355427351659179,
+    2.276715978920202
+  ],
+  "scope": "Additional actual curved blade polygons rasterized top-down in exact root garden square; mask is not native render. Original floor/soil/grass actors unchanged. Native optics pending.",
+  "species": "rhododendron-arboreum"
+}

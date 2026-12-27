@@ -1,0 +1,29 @@
+{
+  "actual_minimum_root_corridor_clearance_m": 0.002002817445027349,
+  "actual_minimum_tip_above_grade_m": 0.02711712042019188,
+  "actual_new_blade_planimetric_mask_fraction": 0.1258629692925347,
+  "actual_new_blades": 6645,
+  "actual_tufts": 950,
+  "blade_length_range_m": [
+    0.036082254138967075,
+    0.14648981364625924
+  ],
+  "exact_base_center_under_original_grade_m": [
+    -8.000000000000021e-05,
+    -7.999999999999674e-05
+  ],
+  "mask_sha256": "36623195691a3e192e4628d82198dd07dcf5f7cfbe2a575c18b979080e06f7a7",
+  "material_counts": {
+    "grass_dry": 1351,
+    "grass_light": 1287,
+    "grass_shadow": 4007
+  },
+  "planimetric_mask_resolution": 768,
+  "planimetric_square_width_m": 3.0510000000000006,
+  "root_range_m": [
+    0.25659854872779625,
+    1.5283787791081178
+  ],
+  "scope": "Additional actual curved blade polygons rasterized top-down in exact root garden square; mask is not native render. Original floor/soil/grass actors unchanged. Native optics pending.",
+  "species": "camellia-japonica"
+}

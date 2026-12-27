@@ -1,0 +1,133 @@
+{
+  "new_fissure_halfwidth_m_range": [
+    0.005122919853336707,
+    0.012
+  ],
+  "normalized_4mm_box_footprint_height_pigment_quantiles": [
+    [
+      0.0001633986928104575,
+      0.12549673202614378
+    ],
+    [
+      0.1461045751633987,
+      0.2880653594771242
+    ],
+    [
+      0.6092156862745097,
+      0.48976034858387796
+    ],
+    [
+      0.782516339869281,
+      0.6331568627450981
+    ],
+    [
+      0.8779058823529412,
+      0.7191699346405228
+    ]
+  ],
+  "normalized_4mm_box_footprint_height_pigment_stdev": [
+    0.22824504486366748,
+    0.1328856746149753
+  ],
+  "normalized_source_full_channel_quantiles": [
+    [
+      0.0,
+      0.10980392156862745,
+      0.7647058823529411
+    ],
+    [
+      0.12941176470588237,
+      0.2823529411764706,
+      0.7725490196078432
+    ],
+    [
+      0.611764705882353,
+      0.49019607843137253,
+      0.8156862745098039
+    ],
+    [
+      0.7843137254901961,
+      0.6392156862745098,
+      0.8509803921568627
+    ],
+    [
+      0.8862745098039215,
+      0.7254901960784313,
+      0.8823529411764706
+    ]
+  ],
+  "physical_bump_distance_m": 0.012,
+  "physical_size_m": [
+    0.46,
+    1.23
+  ],
+  "primary_irregular_tracks": [
+    {
+      "centre_meander_m": 0.011936014894459968,
+      "fissure_halfwidth_m": 0.012,
+      "pitch_m": 0.05288812603360239,
+      "track": 0
+    },
+    {
+      "centre_meander_m": 0.014757569452044721,
+      "fissure_halfwidth_m": 0.009233435479594125,
+      "pitch_m": 0.05543051599269356,
+      "track": 1
+    },
+    {
+      "centre_meander_m": 0.014179435955995844,
+      "fissure_halfwidth_m": 0.009564158464780648,
+      "pitch_m": 0.06268688942937291,
+      "track": 2
+    },
+    {
+      "centre_meander_m": 0.010925059766438549,
+      "fissure_halfwidth_m": 0.009564524513900595,
+      "pitch_m": 0.04485459187525917,
+      "track": 3
+    },
+    {
+      "centre_meander_m": 0.013379107631763636,
+      "fissure_halfwidth_m": 0.006240651798733961,
+      "pitch_m": 0.03314468402425716,
+      "track": 4
+    },
+    {
+      "centre_meander_m": 0.014174180893252362,
+      "fissure_halfwidth_m": 0.005122919853336707,
+      "pitch_m": 0.03368682087470277,
+      "track": 5
+    },
+    {
+      "centre_meander_m": 0.01141266579879304,
+      "fissure_halfwidth_m": 0.007561409775933922,
+      "pitch_m": 0.03481835664377757,
+      "track": 6
+    },
+    {
+      "centre_meander_m": 0.014692313321274566,
+      "fissure_halfwidth_m": 0.008939066703489443,
+      "pitch_m": 0.0522077098586983,
+      "track": 7
+    },
+    {
+      "centre_meander_m": 0.010331522201088749,
+      "fissure_halfwidth_m": 0.007218162636226933,
+      "pitch_m": 0.046461943868989976,
+      "track": 8
+    },
+    {
+      "centre_meander_m": 0.014294387097536877,
+      "fissure_halfwidth_m": 0.007983593598695635,
+      "pitch_m": 0.04382036139864621,
+      "track": 9
+    }
+  ],
+  "rgba_sha256": "5ece9a3d0d28f63987f32c7591b942cc08c8f61006527cac531060604ab32ece",
+  "size_px": [
+    640,
+    1152
+  ],
+  "source": "Authored physical bark from species facts; not photogrammetry or actual optics",
+  "species": "ginkgo"
+}

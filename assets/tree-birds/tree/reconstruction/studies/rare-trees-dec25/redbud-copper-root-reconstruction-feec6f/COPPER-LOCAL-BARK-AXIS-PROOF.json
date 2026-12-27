@@ -1,0 +1,23 @@
+{
+  "actual_material_attribute_sha256": "1e544270786bae225de60fce3289324f8b1a40fefff43c44c62db0c06a9cd2c6",
+  "actual_mature_mesh_sha256": "8ec0011a57d88964bf9f7a3f79a49116f8c07749cdf4d30c3eb5cccb525e481e",
+  "actual_shared_socket_coordinate_witnesses": 323,
+  "coordinate_max_m": [
+    0.7892604470252991,
+    0.7436765432357788,
+    26.193880081176758
+  ],
+  "coordinate_min_m": [
+    -0.8249233365058899,
+    -0.8085938096046448,
+    0.0
+  ],
+  "four_sector_source_sha256": "60f7e62372408daf3de1ebce1cdebecf4c9ce4df60ad5b54aa5041388c1736c2",
+  "kind": "Copper measured full local bark material coordinate pure source audit on exact actual-native-derived mature four-sector geometry; native material attachment and visual acceptance pending",
+  "material_point_count": 221272,
+  "maximum_first_collar_coordinate_change_m": 0.20576046812418086,
+  "nativeStarted": false,
+  "parent_stock_sha256": "c5d62b24b04469610c0cbc89de018e609176e81680f9077ed6b3f8469b8266a4",
+  "raw_parent_sha256": "6c8062e1efbac1fb5bcbd3f69d26c8f0bb3365ef482785a376db9a07db748635",
+  "wallSeconds": 31.763
+}

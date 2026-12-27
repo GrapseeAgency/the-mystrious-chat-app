@@ -1,0 +1,267 @@
+{
+  "actual_local_prepared_engine_ordinary_source": {
+    "r3b": {
+      "animation_plan.py": {
+        "bytes": 6770,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/animation_plan.py",
+        "sha256": "1f48b0ed913a6e28f6a061eccfaca8f2553104da5d407d5b43dface10953dd8b"
+      },
+      "author.py": {
+        "bytes": 42440,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/author.py",
+        "sha256": "a58d04560ea13dacd201f639f2dc893bdc25550d1448303d4525dbb74d7a63c1"
+      },
+      "bark_refinement.py": {
+        "bytes": 7917,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/bark_refinement.py",
+        "sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5"
+      },
+      "graph_text_codec.py": {
+        "bytes": 2882,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/graph_text_codec.py",
+        "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+      },
+      "legacy_plant_graph.py": {
+        "bytes": 10733,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/legacy_plant_graph.py",
+        "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+      },
+      "native_anatomy.py": {
+        "bytes": 6841,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/native_anatomy.py",
+        "sha256": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238"
+      },
+      "organs.py": {
+        "bytes": 21809,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/organs.py",
+        "sha256": "c24299a81e0f37feab326bf298b2ae9a53d4b91fccab2037f811c76c3395b50f"
+      },
+      "plant_graph.py": {
+        "bytes": 15108,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/plant_graph.py",
+        "sha256": "99b4d01e8bb8ddb7e8df7b40d2e2c8870b30892841e1e913918e234a39190697"
+      },
+      "prior_plant_graph.py": {
+        "bytes": 8262,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/prior_plant_graph.py",
+        "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+      },
+      "root_refinement.py": {
+        "bytes": 5220,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/root_refinement.py",
+        "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+      },
+      "surface_floor.py": {
+        "bytes": 4173,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/surface_floor.py",
+        "sha256": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6"
+      },
+      "vascular_skin.py": {
+        "bytes": 13424,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/vascular_skin.py",
+        "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+      },
+      "vascular_skin_final.py": {
+        "bytes": 14707,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-5-r3b-ring-ray/vascular_skin_final.py",
+        "sha256": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+      }
+    },
+    "r3c": {
+      "animation_plan.py": {
+        "bytes": 6770,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/animation_plan.py",
+        "sha256": "1f48b0ed913a6e28f6a061eccfaca8f2553104da5d407d5b43dface10953dd8b"
+      },
+      "author.py": {
+        "bytes": 42468,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/author.py",
+        "sha256": "f39b314d5dcd75fa8d479a2b14b14c8851ffd4e0ad0a8ba58e51a54f863e09cd"
+      },
+      "bark_refinement.py": {
+        "bytes": 7917,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/bark_refinement.py",
+        "sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5"
+      },
+      "graph_text_codec.py": {
+        "bytes": 2882,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/graph_text_codec.py",
+        "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+      },
+      "legacy_plant_graph.py": {
+        "bytes": 10733,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/legacy_plant_graph.py",
+        "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+      },
+      "native_anatomy.py": {
+        "bytes": 6841,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/native_anatomy.py",
+        "sha256": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238"
+      },
+      "organs.py": {
+        "bytes": 21809,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/organs.py",
+        "sha256": "c24299a81e0f37feab326bf298b2ae9a53d4b91fccab2037f811c76c3395b50f"
+      },
+      "plant_graph.py": {
+        "bytes": 15108,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/plant_graph.py",
+        "sha256": "99b4d01e8bb8ddb7e8df7b40d2e2c8870b30892841e1e913918e234a39190697"
+      },
+      "prior_plant_graph.py": {
+        "bytes": 8262,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/prior_plant_graph.py",
+        "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+      },
+      "root_refinement.py": {
+        "bytes": 5220,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/root_refinement.py",
+        "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+      },
+      "surface_floor.py": {
+        "bytes": 4173,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/surface_floor.py",
+        "sha256": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6"
+      },
+      "vascular_skin.py": {
+        "bytes": 13424,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/vascular_skin.py",
+        "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+      },
+      "vascular_skin_final.py": {
+        "bytes": 16349,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-6-r3c-contact-final/vascular_skin_final.py",
+        "sha256": "caad4a2c5f9a45c9013b106c5877a2ad82d96530c750b08e1c8ba63d26212ae3"
+      }
+    },
+    "r3d": {
+      "animation_plan.py": {
+        "bytes": 6770,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/animation_plan.py",
+        "sha256": "1f48b0ed913a6e28f6a061eccfaca8f2553104da5d407d5b43dface10953dd8b"
+      },
+      "author.py": {
+        "bytes": 43369,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/author.py",
+        "sha256": "076b7a69cb9bf375ba8a0174f6fc09bfc385ff3debb95e3800dbfd7b1cdf12bc"
+      },
+      "bark_refinement.py": {
+        "bytes": 7917,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/bark_refinement.py",
+        "sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5"
+      },
+      "graph_text_codec.py": {
+        "bytes": 2882,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/graph_text_codec.py",
+        "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+      },
+      "legacy_plant_graph.py": {
+        "bytes": 10733,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/legacy_plant_graph.py",
+        "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+      },
+      "native_anatomy.py": {
+        "bytes": 6841,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/native_anatomy.py",
+        "sha256": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238"
+      },
+      "organs.py": {
+        "bytes": 21809,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/organs.py",
+        "sha256": "c24299a81e0f37feab326bf298b2ae9a53d4b91fccab2037f811c76c3395b50f"
+      },
+      "plant_graph.py": {
+        "bytes": 15108,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/plant_graph.py",
+        "sha256": "99b4d01e8bb8ddb7e8df7b40d2e2c8870b30892841e1e913918e234a39190697"
+      },
+      "prior_plant_graph.py": {
+        "bytes": 8262,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/prior_plant_graph.py",
+        "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+      },
+      "root_refinement.py": {
+        "bytes": 5220,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/root_refinement.py",
+        "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+      },
+      "surface_floor.py": {
+        "bytes": 6963,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/surface_floor.py",
+        "sha256": "1f035d53fbda3dcaea41288c074e1beb4c7b7f3611d5f0d7d89ba81fb690ecc6"
+      },
+      "vascular_skin.py": {
+        "bytes": 13424,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/vascular_skin.py",
+        "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+      },
+      "vascular_skin_final.py": {
+        "bytes": 16349,
+        "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-7-r3d-shade-floor/vascular_skin_final.py",
+        "sha256": "caad4a2c5f9a45c9013b106c5877a2ad82d96530c750b08e1c8ba63d26212ae3"
+      }
+    }
+  },
+  "baseline_github_commit": "feec6fed69040ee585a6f072eb1e638821e55fb1",
+  "ordinary_source_bytes": 549271,
+  "ordinary_source_file_count": 56,
+  "ordinary_source_sha256": {
+    "floral-pair-engine-v2.3-root-ribs/animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "floral-pair-engine-v2.3-root-ribs/author.py": "25680aecbc3738903ae302eb700c8c6b6165049ebcf2752b962f6125204f7bbb",
+    "floral-pair-engine-v2.3-root-ribs/bark_refinement.py": "e03ba44cfcd10277b99ab9914904f71996dd87ad970bfea25a31f27f6057c476",
+    "floral-pair-engine-v2.3-root-ribs/graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "floral-pair-engine-v2.3-root-ribs/guard_native_author.py": "02e282fe77bd2e1321302e12dced1269819c5563d9867119e5cd8ca4dbed2b60",
+    "floral-pair-engine-v2.3-root-ribs/legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "floral-pair-engine-v2.3-root-ribs/native_anatomy.py": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2",
+    "floral-pair-engine-v2.3-root-ribs/organs.py": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d",
+    "floral-pair-engine-v2.3-root-ribs/plant_graph.py": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e",
+    "floral-pair-engine-v2.3-root-ribs/prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "floral-pair-engine-v2.3-root-ribs/root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "floral-pair-engine-v2.3-root-ribs/surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+    "floral-pair-engine-v2.3-root-ribs/vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "floral-pair-engine-v2.3-root-ribs/vascular_skin_final.py": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3",
+    "floral-v268r-grounded-young-reconstruction-source/actual-camellia-v268r-pure-geometry-audit.json": "2544e4bb5c129871478f99baed5d642f1c2ac232ab804a48b6e5afbfd743c056",
+    "floral-v268r-grounded-young-reconstruction-source/actual-rhododendron-v268r-pure-geometry-audit.json": "49d59964bd23d5785d78fd7e24f767b03d946a93d34d16a80f6554d963819505",
+    "floral-v268r-grounded-young-reconstruction-source/prepare_recovery_engine.py": "c489c6b282829883991cfbc4ce40a501e49bab543d395d843cc28d2386e6bd47",
+    "floral-v268r-grounded-young-reconstruction-source/prepared-source-hashes.json": "ef7a8b6f2eef9e53d5d84ac3941c06fb38ac61fc49ec83ed4ea7fdbd5b62fc3e",
+    "floral-v268r1-coupled-young-support-source/actual-camellia-v268r1-support-audit.json": "fd997144f5356b21aa908e84c3550460576bc01e67861a8c797dbe4c673ca565",
+    "floral-v268r1-coupled-young-support-source/actual-rhododendron-v268r1-support-audit.json": "5bb7b63fcac9a3ac2a36e3675a0329d22d74d945b0223e83d78b1f313dbf931b",
+    "floral-v268r1-coupled-young-support-source/prepare_coupled_engine.py": "d9824a2a0e690f7ba7b33b7bea789bef5eda7eac036618e626979c81ff90c961",
+    "floral-v268r1-coupled-young-support-source/prepared-source-hashes.json": "c0418ef7052dc6ff06726443cad6e8ffd1f6c492abacbabfb033d0d8910f2378",
+    "floral-v268r2-living-site-mount-source/prepare_living_mount_engine.py": "96fcbe00a27ef1934ef74f78cb8564ce751f6304a780a2ab01b009ccfecf32e9",
+    "floral-v268r2-living-site-mount-source/prepared-source-hashes.json": "4290ba10e5be86e4ce0967776624f4b961ff7efbddc9b8083db3aecd96b2b96a",
+    "floral-v268r3-native-optical-cold-source/actual-cold-r3-source-rebuild-receipt.json": "8da3c73f5824bdde857a9b43bcf1a5761c56443d4253cddfaf2daab476987b94",
+    "floral-v268r3-native-optical-cold-source/cold_rebuild_exact_source.py": "0f9027613343b0e4ef2125a518b8e3d7ad83dd670a2e2e571ece3517ecd504b1",
+    "floral-v268r3-raw-ring-fixed-owner-source/actual-camellia-v268r3-ring-mount-audit.json": "7606032d66d7eebe94cc946e1085b52169fddade99799256a66cce8c961c328c",
+    "floral-v268r3-raw-ring-fixed-owner-source/actual-rhododendron-v268r3-ring-mount-audit.json": "0485f4b5ca6e6149a4b83ac364ee2a5380c2e24b29cc5fbca1c646e0ff4eaead",
+    "floral-v268r3-raw-ring-fixed-owner-source/prepare_raw_ring_mount_engine.py": "947c4d10d7727337aeb2a575a6d4149f7fe244e6dba318a8f9fc68cbe41e5c87",
+    "floral-v268r3-raw-ring-fixed-owner-source/prepared-source-hashes.json": "7102604485660b3de0efc1f74c487c702a149dd68bd7af7cdc3468e14fdab520",
+    "floral-v268r3a-exact-bark-owner-fix-source/actual-cold-r3a-fifth-stage-source-receipt.json": "b96a275d1152a15ac8e2b655b1c3c30d5aa3d27c8d355d43611938f6186509d7",
+    "floral-v268r3a-exact-bark-owner-fix-source/actual-r3a-native-bark-owner-diagnosis-source-proof.json": "effa880be036e1fd597db15aa271be5c3882a71916e2039c09c235a5538a6a2f",
+    "floral-v268r3a-exact-bark-owner-fix-source/prepare_bark_owner_repair.py": "241af575a1d649267d487d6257fc05920e5b3e14709da55adbdc60ec1df201ba",
+    "floral-v268r3a-exact-bark-owner-fix-source/prepared-source-hashes.json": "bb028c868f6f17fb2270277c25543248bfb1b5e8ce7d2760deafb838d7f8f1b2",
+    "floral-v268r3b-live-upper-leaf-fixed-renewal-anthesis-source/actual-camellia-r3b-botanical-source-audit.json": "baddd06b7594ba9911235dbf9a973dd6287b68cc04dba0e11c3ed1f4fd9b0ae7",
+    "floral-v268r3b-live-upper-leaf-fixed-renewal-anthesis-source/actual-rhododendron-r3b-botanical-source-audit.json": "b8e8cc2f7a95b608ceab89f4f6cd91d079be1ca1c783e57a113e9b09a79e6464",
+    "floral-v268r3b-live-upper-leaf-fixed-renewal-anthesis-source/audit_botanical_source.py": "894c4385825da6d30ebe2aa4423e77f43a28d109a8973be9fbe00706e579e6c0",
+    "floral-v268r3b-live-upper-leaf-fixed-renewal-anthesis-source/prepare_botanical_source.py": "0a71d7d1ff81d087702bd100a21e1466f043f175c6c2a5afc2742448ac0e2386",
+    "floral-v268r3b-live-upper-leaf-fixed-renewal-anthesis-source/prepared-source-hashes.json": "1708960ccdb0dab97f70958c046759a3d651f2f4adf2f625c60c18852c0aa20f",
+    "floral-v268r3c-root-contact-and-shade-source/audit_root_contact_transfer.py": "528ee4f55d2b696413691c1f1d683f6b5ec3b03c0be221aa21fa57068a9d4898",
+    "floral-v268r3c-root-contact-and-shade-source/prepare_root_contact_source.py": "bf5135eaa1df56b83df9b085ab1031f663f9d219fc34efa40621e6e1eba78c1c",
+    "floral-v268r3c-root-contact-and-shade-source/prepared-root-contact-source-hashes.json": "9de223b6155dad4dc9088e8b16d79856160b052395166c38be77b9a7a84c94f2",
+    "floral-v268r3c-root-contact-and-shade-source/probe_root_contact.py": "d74a0897317075af05c1fab504b1f2529066d7af70065bf4b8c48403546bb323",
+    "floral-v268r3c-root-contact-and-shade-source/r3b-camellia-root-probe.json": "79968609f5948362d7aad7f667329090804f1c65a395410e1b942e1653bebd30",
+    "floral-v268r3c-root-contact-and-shade-source/r3b-rhododendron-root-probe.json": "ebfddf83310db042f2a7874f9777d0bb34c7ef732dd0e0b41192ffcc331c6228",
+    "floral-v268r3c-root-contact-and-shade-source/r3c-camellia-root-probe.json": "01e377f4f34a13709af8d588d252efc92fba69dc7775e15c0a2333a0331ce7fe",
+    "floral-v268r3c-root-contact-and-shade-source/r3c-camellia-root-transfer-audit.json": "ccdbae78b6c1bb3eba250004c76bed74449e0830b578f95d6ae32bc35aec1d31",
+    "floral-v268r3c-root-contact-and-shade-source/r3c-rhododendron-root-probe.json": "4f638b9ef0830d40c8b59b1cda7c464b65024934a9e6909ac539f3c22007bdc2",
+    "floral-v268r3c-root-contact-and-shade-source/r3c-rhododendron-root-transfer-audit.json": "839285557b7741803f70ee6cd85cc8e1b020ac74445002948def6c542dfb4eee",
+    "floral-v268r3d-native-ready-source/cold_replay_r3d.py": "cba65a5ef628c9db5d964bafa50b4c80099e464e6b59857c153b17f1bc212dad",
+    "floral-v268r3d-native-ready-source/guard_r3d_native_author.py": "1104de899805a390c1e85a7e94cff064419a8f35d5962b33a5dbf8d199cb6afe",
+    "floral-v268r3d-woodland-shade-floor-source/audit_shade_floor_source.py": "c5789f2030e0c8c2e70f2d7ef023b3f40416445d29beab3e84cbe68a888c09f6",
+    "floral-v268r3d-woodland-shade-floor-source/camellia-shade-source-audit.json": "a6e4432ddd7b8245b466a23039bd567dab65ae20a6e1bb0e9cde01618075c0f2",
+    "floral-v268r3d-woodland-shade-floor-source/prepare_shade_floor_source.py": "ea391be9438f58bc5e4ea03347d08f66894c69d3c6dd8d0b3d4fcf61563ebb94",
+    "floral-v268r3d-woodland-shade-floor-source/prepared-shade-floor-source-hashes.json": "df32416fbe9823d25cbd2cdcde71264dfe6a4503eae895fecf36a9ecfd5e0584",
+    "floral-v268r3d-woodland-shade-floor-source/rhododendron-shade-source-audit.json": "be8af693d648ef1e60c83e0854a6cd300a5586b866c148f2ed1dd1fefd9f6eb2"
+  },
+  "scope": "Exact ordinary source closure for cold replay, plus generated actual local engine pins. No native present/accepted. Preserve package-relative paths. Earlier immutable V2.3 source recovered from main pin; subsequent sources each independently hash-pinned."
+}

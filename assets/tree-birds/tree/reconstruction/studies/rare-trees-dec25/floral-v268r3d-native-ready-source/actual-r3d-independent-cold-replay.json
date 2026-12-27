@@ -1,0 +1,99 @@
+{
+  "actual_final_source_sha256": {
+    "animation_plan.py": "1f48b0ed913a6e28f6a061eccfaca8f2553104da5d407d5b43dface10953dd8b",
+    "author.py": "076b7a69cb9bf375ba8a0174f6fc09bfc385ff3debb95e3800dbfd7b1cdf12bc",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238",
+    "organs.py": "c24299a81e0f37feab326bf298b2ae9a53d4b91fccab2037f811c76c3395b50f",
+    "plant_graph.py": "99b4d01e8bb8ddb7e8df7b40d2e2c8870b30892841e1e913918e234a39190697",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "1f035d53fbda3dcaea41288c074e1beb4c7b7f3611d5f0d7d89ba81fb690ecc6",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "caad4a2c5f9a45c9013b106c5877a2ad82d96530c750b08e1c8ba63d26212ae3"
+  },
+  "baseline_github_commit": "feec6fed69040ee585a6f072eb1e638821e55fb1",
+  "earlier_cold_receipt_sha256": "8da3c73f5824bdde857a9b43bcf1a5761c56443d4253cddfaf2daab476987b94",
+  "final_stage_dir": "v268r3d",
+  "new_actual_stages": [
+    {
+      "actual_source_sha256": {
+        "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+        "author.py": "7ba8b285c464ea02183afae6ca8fb6647996a9d9ba1866c1770f6046276a1812",
+        "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+        "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+        "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+        "native_anatomy.py": "8607e5a349eab86a2c9ac0a03aed399d9d1a812a0c05ca09699d214685bf5cf9",
+        "organs.py": "aff9a9ac01a4b6075681bd7932c8fea69a29eec0b44baef2125db3d444cd6ca2",
+        "plant_graph.py": "8633c0298f22dd8f014c0d7c57789339317892114f7e766f6eaf7184bbaa22ff",
+        "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+        "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+        "surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+        "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+        "vascular_skin_final.py": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+      },
+      "source_manifest_sha256": "bb028c868f6f17fb2270277c25543248bfb1b5e8ce7d2760deafb838d7f8f1b2",
+      "stage": "V268R3a-source-stage.json"
+    },
+    {
+      "actual_source_sha256": {
+        "animation_plan.py": "1f48b0ed913a6e28f6a061eccfaca8f2553104da5d407d5b43dface10953dd8b",
+        "author.py": "a58d04560ea13dacd201f639f2dc893bdc25550d1448303d4525dbb74d7a63c1",
+        "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+        "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+        "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+        "native_anatomy.py": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238",
+        "organs.py": "c24299a81e0f37feab326bf298b2ae9a53d4b91fccab2037f811c76c3395b50f",
+        "plant_graph.py": "99b4d01e8bb8ddb7e8df7b40d2e2c8870b30892841e1e913918e234a39190697",
+        "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+        "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+        "surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+        "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+        "vascular_skin_final.py": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+      },
+      "source_manifest_sha256": "1708960ccdb0dab97f70958c046759a3d651f2f4adf2f625c60c18852c0aa20f",
+      "stage": "V268R3b-source-stage.json"
+    },
+    {
+      "actual_source_sha256": {
+        "animation_plan.py": "1f48b0ed913a6e28f6a061eccfaca8f2553104da5d407d5b43dface10953dd8b",
+        "author.py": "f39b314d5dcd75fa8d479a2b14b14c8851ffd4e0ad0a8ba58e51a54f863e09cd",
+        "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+        "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+        "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+        "native_anatomy.py": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238",
+        "organs.py": "c24299a81e0f37feab326bf298b2ae9a53d4b91fccab2037f811c76c3395b50f",
+        "plant_graph.py": "99b4d01e8bb8ddb7e8df7b40d2e2c8870b30892841e1e913918e234a39190697",
+        "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+        "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+        "surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+        "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+        "vascular_skin_final.py": "caad4a2c5f9a45c9013b106c5877a2ad82d96530c750b08e1c8ba63d26212ae3"
+      },
+      "source_manifest_sha256": "9de223b6155dad4dc9088e8b16d79856160b052395166c38be77b9a7a84c94f2",
+      "stage": "prepared-root-contact-source-hashes.json"
+    },
+    {
+      "actual_source_sha256": {
+        "animation_plan.py": "1f48b0ed913a6e28f6a061eccfaca8f2553104da5d407d5b43dface10953dd8b",
+        "author.py": "076b7a69cb9bf375ba8a0174f6fc09bfc385ff3debb95e3800dbfd7b1cdf12bc",
+        "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+        "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+        "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+        "native_anatomy.py": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238",
+        "organs.py": "c24299a81e0f37feab326bf298b2ae9a53d4b91fccab2037f811c76c3395b50f",
+        "plant_graph.py": "99b4d01e8bb8ddb7e8df7b40d2e2c8870b30892841e1e913918e234a39190697",
+        "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+        "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+        "surface_floor.py": "1f035d53fbda3dcaea41288c074e1beb4c7b7f3611d5f0d7d89ba81fb690ecc6",
+        "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+        "vascular_skin_final.py": "caad4a2c5f9a45c9013b106c5877a2ad82d96530c750b08e1c8ba63d26212ae3"
+      },
+      "source_manifest_sha256": "df32416fbe9823d25cbd2cdcde71264dfe6a4503eae895fecf36a9ecfd5e0584",
+      "stage": "prepared-shade-floor-source-hashes.json"
+    }
+  ],
+  "scope": "All eight exact ordinary source stages reproduced independently from pinned V2.3 ordinary modules; no existing candidate/cache/native object input or Blender launch."
+}

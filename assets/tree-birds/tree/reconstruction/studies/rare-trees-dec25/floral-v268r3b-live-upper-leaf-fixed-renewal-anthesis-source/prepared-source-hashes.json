@@ -1,0 +1,57 @@
+{
+  "baseline_engine": "floral-pair-engine-v2.3-root-ribs",
+  "baseline_github_commit": "feec6fed69040ee585a6f072eb1e638821e55fb1",
+  "baseline_sha256": {
+    "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "author.py": "25680aecbc3738903ae302eb700c8c6b6165049ebcf2752b962f6125204f7bbb",
+    "bark_refinement.py": "e03ba44cfcd10277b99ab9914904f71996dd87ad970bfea25a31f27f6057c476",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "82e5e207684d5612eaeba841cc6e3da67a00a0e1f1941c3cd7797ba100636dc2",
+    "organs.py": "379798010a235cff6ba4f3065267a575cb99ca31954b909350a7b95796a0b74d",
+    "plant_graph.py": "9a022a41639ca4fc48871733633434bb4b4b14f56fdd2ad83e577b1bfabb788e",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+  },
+  "local_native_V26421_or_V268_restored": false,
+  "native_future_command": "blender -b -t 1 --factory-startup --python-exit-code 5 --python author.py -- --species SPECIES --output NEW_DIR",
+  "prepared_source_sha256": {
+    "animation_plan.py": "1f48b0ed913a6e28f6a061eccfaca8f2553104da5d407d5b43dface10953dd8b",
+    "author.py": "a58d04560ea13dacd201f639f2dc893bdc25550d1448303d4525dbb74d7a63c1",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238",
+    "organs.py": "c24299a81e0f37feab326bf298b2ae9a53d4b91fccab2037f811c76c3395b50f",
+    "plant_graph.py": "99b4d01e8bb8ddb7e8df7b40d2e2c8870b30892841e1e913918e234a39190697",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+  },
+  "previous_prepared_source_manifest_sha256": "bb028c868f6f17fb2270277c25543248bfb1b5e8ce7d2760deafb838d7f8f1b2",
+  "previous_prepared_source_sha256": {
+    "animation_plan.py": "fc293e1b68f762e33c1858392e818bc5fa1189a261d63db7f5db1850da6f0fe7",
+    "author.py": "7ba8b285c464ea02183afae6ca8fb6647996a9d9ba1866c1770f6046276a1812",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "8607e5a349eab86a2c9ac0a03aed399d9d1a812a0c05ca09699d214685bf5cf9",
+    "organs.py": "aff9a9ac01a4b6075681bd7932c8fea69a29eec0b44baef2125db3d444cd6ca2",
+    "plant_graph.py": "8633c0298f22dd8f014c0d7c57789339317892114f7e766f6eaf7184bbaa22ff",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "0af1f25cb147b66ae833d272f965ae4890dd5e579c232b6971c08c137933aae6",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3f539ce04fe99716c49f1dd931ace09976474eb46dfc14d510c8d858544beea3"
+  },
+  "scope": "V268R3b practical living upper leaf, fixed renewal seat and individual early anthesis source; no native or ocular claim",
+  "species": [
+    "rhododendron-arboreum",
+    "camellia-japonica"
+  ]
+}

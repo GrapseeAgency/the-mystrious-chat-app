@@ -1,0 +1,23 @@
+{
+  "actual_material_attribute_sha256": "66d678b61355c200a59d3474af760c50f3ba08b7677adde9177175d828ab84ee",
+  "actual_mature_mesh_sha256": "23a3149215608ac73d3420b5a66d5656f625b513f8cdf40edbdc73ee531c7835",
+  "actual_shared_socket_coordinate_witnesses": 191,
+  "buttress_source_proof_sha256": "f953fe352be45be531d6922503fd6ab644c90cd5be8ad106c91168482aaad449",
+  "coordinate_max_m": [
+    0.22927504777908325,
+    0.2084919661283493,
+    5.6645188331604
+  ],
+  "coordinate_min_m": [
+    -0.24684153497219086,
+    -0.2139589488506317,
+    0.0
+  ],
+  "kind": "Measured Redbud actual-native-derived V3 buttress mature bark material coordinates; pure source only, native/render pending",
+  "material_point_count": 99506,
+  "maximum_first_collar_coordinate_change_m": 0.056415282574789435,
+  "nativeStarted": false,
+  "primary_source_manifest_sha256": "f517180f1cdf9fb120da5a96d453d12fcb846303b9b207d7acd91ca4beb6a6ba",
+  "raw_parent_sha256": "327c33f9a0e39716960292734c82d58b949526cffd400d5a43ae6feaed46ac84",
+  "wallSeconds": 8.61
+}
