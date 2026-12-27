@@ -1,0 +1,42 @@
+{
+  "actual_fully_protected_order3_axes": 322,
+  "actual_local_tissue_geometry_source_replay": false,
+  "actual_local_tissue_native_material_author": false,
+  "actual_source_host_safe_order2_axes": 116,
+  "actual_source_host_safe_target_vertices": 4578,
+  "actual_static_host_safe_source_target_pass": true,
+  "files": [
+    {
+      "bytes": 1546,
+      "path": "Sweetgum-Actual-Existing-Physical-Cork-Axis-Tissue-Chronology-Readable-Source-Closure.json",
+      "sha256": "a13905840a4e71af8bcd9440389666a0cd518d586cad519dbfd72db6f0029bb2"
+    },
+    {
+      "bytes": 2992,
+      "path": "audit_sweetgum_v36_cork_host_safe_source_target_domain.py",
+      "sha256": "cfb5f8fa519f95daf658f2d5a1188276ac262f0f407ef716a760afb3cd244a9a"
+    },
+    {
+      "bytes": 69805,
+      "path": "Sweetgum-V36-Actual-Host-Safe-Existing-Cork-Local-Tissue-Source-Target-Domain.json",
+      "sha256": "81cbbdb692fcdc8d188871b811148b626bff1539711769c7a312ecab9d4b7536"
+    },
+    {
+      "bytes": 7667,
+      "path": "sweetgum_v36_local_tissue_existing_cork_wing_source.py",
+      "sha256": "aa7334c968d1dee498119dcc0cc8ed78940f7e1cef7afa79a88d25320424a74c"
+    },
+    {
+      "bytes": 1672,
+      "path": "../sweetgum-f506-visible-bark-material-v2/Sweetgum-V34-Actual-Saved-Fine-Twig-Chronological-Material-Readable-Source-Closure.json",
+      "sha256": "28d5a70f86c90bbc3df4098a81648842cb68949334af8da62dc1b0d1d5269bbe"
+    },
+    {
+      "bytes": 6977,
+      "path": "../sweetgum-f506-visible-bark-material-v2/sweetgum_local_tissue_red_brown_lenticelled_twig_material.py",
+      "sha256": "b7ea0b30a54913dbf1962df15f6b42f604898f1d776da9bef15e55c152192552"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v36-local-tissue-existing-cork-and-twig-material-source-draft-readable-closure",
+  "scope": "Actual source host-safe index proof demonstrates partial existing cork local-age correction possible on order2 only; all322 order3 cork axes have true organ/collar protected bands. Do not claim whole twig geometry fixed via this partial candidate. Source role2 local individual tissue red-brown fine lenticels/refined surface script and actual saved global driver evidence included. Coherent original source full order3 ring/collar/organ attachment rederive and native optics remain."
+}

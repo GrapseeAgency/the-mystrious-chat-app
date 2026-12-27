@@ -1,0 +1,29 @@
+{
+  "actual_fine_twig_saved_global_age_driver_expression": "max(0,min(1,(v-.12)/.52))",
+  "actual_fine_twig_source_scene_target_valid": true,
+  "actual_saved_fine_twig_role": "MAHistorical wood 2 | Liquidambar styraciflua",
+  "files": [
+    {
+      "bytes": 4759,
+      "path": "audit_sweetgum_v34_actual_saved_twig_material_age_sdna.py",
+      "sha256": "29cb429b0bccfb44ba6918b2cf70e041e576dd96d1732545ca07bdbb45db9190"
+    },
+    {
+      "bytes": 40557,
+      "path": "Sweetgum-V34-Actual-Saved-Fine-Twig-Material-Age-Driver-SDNA-Diagnostic.json",
+      "sha256": "b40f132c9164a1670ec8725f4dfee111773dc7b3d6b20d7540c2630dfffa46de"
+    },
+    {
+      "bytes": 1546,
+      "path": "../sweetgum-visible-root-taper-v2/Sweetgum-Actual-Existing-Physical-Cork-Axis-Tissue-Chronology-Readable-Source-Closure.json",
+      "sha256": "a13905840a4e71af8bcd9440389666a0cd518d586cad519dbfd72db6f0029bb2"
+    },
+    {
+      "bytes": 2251,
+      "path": "../sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-V34-Actual-Native-Integrated-Cork-Soil-Full-Stock-Readable-Receipt-Closure.json",
+      "sha256": "c6db172a66040bab364aea03be72acf18969783e8f1a38d7ad3948f6189561ac"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v34-actual-saved-fine-twig-chronological-material-readable-source-closure",
+  "scope": "Actual exact raw V34 saved source role2 material driver target is valid Scene, not null; its driver uses global Growth age, not individual twig age. Existing coarse saved bump distances6,4.3,3.8mm and roughness0.82 on fine material. Distinct biologically local tender twig red-brown smooth/lenticeled material warranted; no runtime evaluation claim or blanket mature bark change."
+}

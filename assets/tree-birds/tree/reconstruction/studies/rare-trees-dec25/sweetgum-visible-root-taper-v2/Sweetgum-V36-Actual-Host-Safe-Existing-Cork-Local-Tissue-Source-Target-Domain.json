@@ -1,0 +1,2761 @@
+{
+  "actual_eligible_existing_cork_axes": [
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 36,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 37,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 39,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 44,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 46,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 54,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 55,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 62,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 63,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 65,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 70,
+      "axis": 66,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        12,
+        13
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 67,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 68,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 70,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 73,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 74,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 75,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 76,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 77,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 81,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 82,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 83,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 84,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 85,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 86,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 87,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 88,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 89,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 90,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 91,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 96,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 97,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 98,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 99,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 100,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 103,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 105,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 106,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 107,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 108,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 111,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 112,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 113,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 115,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 118,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 122,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 127,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 128,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 132,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 134,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 136,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 137,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 138,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 139,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 70,
+      "axis": 140,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        12,
+        13
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 141,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 143,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 146,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 148,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 155,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 156,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 157,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 158,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 159,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 70,
+      "axis": 160,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        12,
+        13
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 163,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 166,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 169,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 172,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 174,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 175,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 179,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 183,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 184,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 185,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 186,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 192,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 193,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 196,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 199,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 201,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 206,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 208,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 210,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 211,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 212,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 70,
+      "axis": 213,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        12,
+        13
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 214,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 215,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 217,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 70,
+      "axis": 218,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        12,
+        13
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 220,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 221,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 222,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 229,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 232,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 236,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 239,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 241,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 244,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 245,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 247,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 249,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 250,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 254,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 256,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 258,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 260,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 261,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 70,
+      "axis": 262,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        12,
+        13
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 42,
+      "axis": 263,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 265,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 269,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 70,
+      "axis": 271,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        12,
+        13
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 56,
+      "axis": 272,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2,
+        6,
+        10
+      ]
+    },
+    {
+      "actual_selected_target_vertices": 28,
+      "axis": 275,
+      "order": 2,
+      "source_safe_ring_stations": [
+        1,
+        2
+      ]
+    }
+  ],
+  "actual_fully_protected_existing_cork_axes": [
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 277,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 283,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 295,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 300,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 304,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 305,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 306,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 308,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 311,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 312,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 313,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 314,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 315,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 316,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 318,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 320,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 324,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 329,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 330,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 333,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 334,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 335,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 341,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 342,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 343,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 344,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 347,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 349,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 350,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 356,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 357,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 362,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 363,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 365,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 370,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 371,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 379,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 387,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 389,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 390,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 393,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 394,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 398,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 399,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 403,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 404,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 409,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 415,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 416,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 417,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 418,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 427,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 429,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 430,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 433,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 435,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 436,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 439,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 445,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 446,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 447,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 448,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 454,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 455,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 456,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 458,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 465,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 466,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 467,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 470,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 472,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 473,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 475,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 487,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 496,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 498,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 499,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 502,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 503,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 504,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 509,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 511,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 517,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 518,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 520,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 524,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 529,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 530,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 531,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 532,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 534,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 539,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 540,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 542,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 549,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 551,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 557,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 560,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 563,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 565,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 566,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 570,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 571,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 578,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 580,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 586,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 588,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 589,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 591,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 598,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 600,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 603,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 604,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 608,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 610,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 616,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 617,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 622,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 623,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 625,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 628,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 630,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 636,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 637,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 648,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 649,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 653,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 664,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 667,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 673,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 679,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 686,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 691,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 692,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 696,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 697,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 701,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 704,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 705,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 709,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 710,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 715,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 719,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 723,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 728,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 732,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 733,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 734,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 735,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 737,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 750,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 756,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 761,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 762,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 764,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 765,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 768,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 770,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 771,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 776,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 779,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 780,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 786,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 787,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 790,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 794,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 803,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 806,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 807,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 810,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 812,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 813,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 814,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 815,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 818,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 821,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 825,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 826,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 827,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 830,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 831,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 835,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 836,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 839,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 840,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 842,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 843,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 854,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 858,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 859,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 860,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 861,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 864,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 868,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 872,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 873,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 875,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 877,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 879,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 881,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 882,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 887,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 898,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 903,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 908,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 911,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 913,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 915,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 918,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 920,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 921,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 926,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 931,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 937,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 941,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 945,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 946,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 947,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 948,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 956,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 959,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 964,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 965,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 966,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 968,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 975,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 976,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 979,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 980,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 981,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 982,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 983,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 986,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 987,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 989,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 990,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 991,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 995,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 998,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 999,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1000,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1003,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1004,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1005,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1008,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1009,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1012,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1018,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1027,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1028,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1029,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1033,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1034,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1037,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1038,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1039,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1041,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1042,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1043,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1047,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1057,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1064,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1065,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1066,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1069,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1071,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1072,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1073,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1080,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1082,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1084,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1094,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1095,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1099,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1100,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1101,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1103,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1107,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1110,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1113,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1114,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1115,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1119,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1121,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1122,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1123,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1125,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1127,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1130,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1131,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1132,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1135,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1136,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1141,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1144,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1145,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1146,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1148,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1153,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1156,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1159,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1160,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1169,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1172,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1173,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1178,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1185,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1187,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1188,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1191,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1195,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1198,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1201,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1202,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1203,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1205,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1209,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1210,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1212,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1215,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1221,
+      "order": 3
+    },
+    {
+      "actual_reason": "original socket/organ and neighboring ring protections cover all source rings",
+      "axis": 1224,
+      "order": 3
+    }
+  ],
+  "actual_original_chronology_audit_sha256": "1a53f4ba80a3752ff37dc4c5e0e89ee6ef6486c805ae96d6ac2f7d09fb5a8b68",
+  "actual_original_host_target_overlap": 0,
+  "actual_target_count": 4578,
+  "actual_target_vertex_ids_sha256": "9c7ac654e843a07bdfe18b681e4d1cdfb4d666ef19b32bb0d068f77df7de43a5",
+  "schema": "anuxeve.sweetgum.v36-actual-host-safe-existing-cork-local-tissue-source-target-domain",
+  "scope": "Actual metadata-only exact original order2/3 selected older cork ring source target domain. Protected all true organ/socket chains and neighboring rings; source shape correction and strict geometry clearance not evaluated."
+}

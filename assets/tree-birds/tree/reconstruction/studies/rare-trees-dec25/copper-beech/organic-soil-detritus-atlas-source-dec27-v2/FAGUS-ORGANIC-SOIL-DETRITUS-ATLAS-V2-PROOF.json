@@ -1,0 +1,32 @@
+{
+  "actualAtlasFileBytes": 1625590,
+  "actualAtlasFileSHA256": "4bfaa4103b63f0e671a187d8ac8b2fdf48e74afda3e75d07b5b699d33e6ec853",
+  "actualAtlasPixels": [
+    2048,
+    2048
+  ],
+  "actualAtlasRGBABytesSHA256": "e7320c16a4acbb5e4260f6dfb24a7829a5262305f5cd2195a516264ecd5bc2d2",
+  "actualAtlasWorldMPerPixel": 0.003125,
+  "actualFragmentVisualMarks": 2600,
+  "actualGroundGradeDepressionAndSlopeComputed": true,
+  "actualLocalExtentM": 3.2,
+  "actualMaterialFragmentSizeRangeM": [
+    0.012002280913293362,
+    0.06099743768572807
+  ],
+  "actualMaterialFragmentSourceXYGradeRowsSHA256": "3cd228ea49333604f93778367c8a7d88911a19765e1c3caf2cb59847e973de99",
+  "actualOnlySubtleSurfacePigmentNoRaisedMesh": true,
+  "actualOriginalNativeTerrainFloat32SHA256": "3845335b016dd01e0aeef48670ff278ca9a95146629a506d7fc66cee6abadfc2",
+  "actualOriginalTerrainGeometryChanged": false,
+  "actualPriorSourceAtlasProofSHA256": "895a9adb7db55b616a404565ba1ed147f34f85fa7094d24b2cccf1cc4e71715c",
+  "actualShortUnder18mmVisualMarks": 473,
+  "actualSourceRuntime": {
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5"
+  },
+  "actualTerrainSourceSHA256": "263bc9ba5541989aacb380140718a5f5b10ad4e5483653dae443c4895abc0f6a",
+  "artAccepted": false,
+  "kind": "Fagus organic actual-grade soil material mask with compressed leaf fragment color and damp humus; no terrain shape/leaf contact modification; native material/optical acceptance pending",
+  "nativeStarted": false,
+  "wallSeconds": 35.816
+}

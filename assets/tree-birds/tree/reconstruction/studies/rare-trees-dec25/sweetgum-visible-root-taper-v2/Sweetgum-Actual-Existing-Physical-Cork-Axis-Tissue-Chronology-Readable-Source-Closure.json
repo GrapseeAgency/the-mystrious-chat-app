@@ -1,0 +1,30 @@
+{
+  "actual_newest_order4_5_cork_trait_axes": 0,
+  "actual_order3_cork_axes": 322,
+  "actual_order3_cork_axes_first_live_key_global_tree_flex_ge_point_75": 280,
+  "actual_original_cork_trait_axes": 457,
+  "files": [
+    {
+      "bytes": 4188,
+      "path": "audit_sweetgum_actual_source_cork_axis_chronology.py",
+      "sha256": "33895cebf1de9924efcfc449167fb0d72753c79c1eb5f0e2bd81e39e3706af8f"
+    },
+    {
+      "bytes": 204173,
+      "path": "Sweetgum-Actual-Original-Physical-Cork-Axis-Tissue-Chronology-Source-Audit.json",
+      "sha256": "1a53f4ba80a3752ff37dc4c5e0e89ee6ef6486c805ae96d6ac2f7d09fb5a8b68"
+    },
+    {
+      "bytes": 1947,
+      "path": "Sweetgum-V22-Actual-Native-Rounded-Root-Optic-Readable-Receipt-Closure.json",
+      "sha256": "99173a26857c2a1c5378cc6c42123f2169509e555840aa8b857e7f64de570da9"
+    },
+    {
+      "bytes": 2251,
+      "path": "../sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-V34-Actual-Native-Integrated-Cork-Soil-Full-Stock-Readable-Receipt-Closure.json",
+      "sha256": "c6db172a66040bab364aea03be72acf18969783e8f1a38d7ad3948f6189561ac"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.actual-existing-physical-cork-axis-tissue-chronology-readable-source-closure",
+  "scope": "Exact source stage formula and original source axis metadata audit, existing genuine physical cork flanges are selective by order but globally gated tree age, so newly growing late twig has near-mature relative cork. No inferred visual acceptance or native geometry correction. Actual V34 independent full stock retained."
+}

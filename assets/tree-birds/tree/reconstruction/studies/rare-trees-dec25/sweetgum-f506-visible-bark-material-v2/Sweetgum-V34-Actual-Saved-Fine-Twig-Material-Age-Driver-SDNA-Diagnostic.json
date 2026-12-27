@@ -1,0 +1,1369 @@
+{
+  "actual_material_rows": [
+    {
+      "actual_material_name": "MAHistorical wood 0 | Liquidambar styraciflua",
+      "actual_saved_drivers": [],
+      "actual_saved_material_nodes": [
+        {
+          "label": "living_bark_radial_metres",
+          "name": "Attribute",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "living_bark_axial_metres",
+          "name": "Attribute.001",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "cambial_bark_axis_flow",
+          "name": "Attribute.002",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "cambial_bark_birth_age",
+          "name": "Attribute.003",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "True native physical radial chart",
+          "name": "Separate XYZ",
+          "node_kind": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "label": "Local original wood tangent",
+          "name": "Vector Math",
+          "node_kind": "ShaderNodeVectorMath"
+        },
+        {
+          "label": "Original tangent on the physical bark",
+          "name": "Vector Math.001",
+          "node_kind": "ShaderNodeVectorMath"
+        },
+        {
+          "label": "Local cross-section tangent",
+          "name": "Separate XYZ.001",
+          "node_kind": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "label": "Actual tangent-axis magnitude",
+          "name": "Math",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Smooth true radial blend",
+          "name": "Math.001",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual tangent-axis magnitude",
+          "name": "Math.002",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Smooth true radial blend",
+          "name": "Math.003",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual tangent-axis magnitude",
+          "name": "Math.004",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Smooth true radial blend",
+          "name": "Math.005",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Physical blend xy",
+          "name": "Math.006",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Physical blend sum",
+          "name": "Math.007",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True rooted chart division floor",
+          "name": "Math.008",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical transverse bark pitch",
+          "name": "Math.009",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent repeat phase",
+          "name": "Math.010",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical axial bark length",
+          "name": "Math.011",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent longitudinal repeat offset",
+          "name": "Math.012",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Real individual stratified fissure tracks",
+          "name": "Image Texture",
+          "node_kind": "ShaderNodeTexImage"
+        },
+        {
+          "label": "Seam-free actual physical bark chart",
+          "name": "Combine XYZ",
+          "node_kind": "ShaderNodeCombineXYZ"
+        },
+        {
+          "label": "Independent height, pigment, and roughness",
+          "name": "Separate Color",
+          "node_kind": "ShaderNodeSeparateColor"
+        },
+        {
+          "label": "Normalized original tangent projection",
+          "name": "Math.013",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.014",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.015",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.016",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical transverse bark pitch",
+          "name": "Math.017",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent repeat phase",
+          "name": "Math.018",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical axial bark length",
+          "name": "Math.019",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent longitudinal repeat offset",
+          "name": "Math.020",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Real individual stratified fissure tracks",
+          "name": "Image Texture.001",
+          "node_kind": "ShaderNodeTexImage"
+        },
+        {
+          "label": "Seam-free actual physical bark chart",
+          "name": "Combine XYZ.001",
+          "node_kind": "ShaderNodeCombineXYZ"
+        },
+        {
+          "label": "Independent height, pigment, and roughness",
+          "name": "Separate Color.001",
+          "node_kind": "ShaderNodeSeparateColor"
+        },
+        {
+          "label": "Normalized original tangent projection",
+          "name": "Math.021",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.022",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.023",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.024",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical transverse bark pitch",
+          "name": "Math.025",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent repeat phase",
+          "name": "Math.026",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical axial bark length",
+          "name": "Math.027",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent longitudinal repeat offset",
+          "name": "Math.028",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Real individual stratified fissure tracks",
+          "name": "Image Texture.002",
+          "node_kind": "ShaderNodeTexImage"
+        },
+        {
+          "label": "Seam-free actual physical bark chart",
+          "name": "Combine XYZ.002",
+          "node_kind": "ShaderNodeCombineXYZ"
+        },
+        {
+          "label": "Independent height, pigment, and roughness",
+          "name": "Separate Color.002",
+          "node_kind": "ShaderNodeSeparateColor"
+        },
+        {
+          "label": "Normalized original tangent projection",
+          "name": "Math.029",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.030",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.031",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.032",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart xy",
+          "name": "Math.033",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart",
+          "name": "Math.034",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart xy",
+          "name": "Math.035",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart",
+          "name": "Math.036",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart xy",
+          "name": "Math.037",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart",
+          "name": "Math.038",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 0.0,
+              "direction": "outputs",
+              "socket": "Value"
+            }
+          ],
+          "label": "Retired NULL Scene shader driver (native defect diagnosed)",
+          "name": "Value",
+          "node_kind": "ShaderNodeValue"
+        },
+        {
+          "label": "Individual actual living wood age",
+          "name": "Math.039",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Slow natural bark maturation",
+          "name": "Map Range",
+          "node_kind": "ShaderNodeMapRange"
+        },
+        {
+          "label": "Real subtle longitudinal weathered cortex",
+          "name": "Mix (Legacy)",
+          "node_kind": "ShaderNodeMixRGB"
+        },
+        {
+          "label": "Natural age-dependent quiet wood colour",
+          "name": "Mix (Legacy).001",
+          "node_kind": "ShaderNodeMixRGB"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 0.0,
+              "direction": "inputs",
+              "socket": "Metallic"
+            },
+            {
+              "actual_saved_float": 0.5,
+              "direction": "inputs",
+              "socket": "Roughness"
+            }
+          ],
+          "label": "Living stratified bark, no paint network",
+          "name": "Principled BSDF",
+          "node_kind": "ShaderNodeBsdfPrincipled"
+        },
+        {
+          "label": "Actual aged roughness",
+          "name": "Math.040",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Natural age roughness",
+          "name": "Math.041",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Young smoother then aged rough bark",
+          "name": "Math.042",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 1.0,
+              "direction": "inputs",
+              "socket": "Strength"
+            },
+            {
+              "actual_saved_float": 0.00419999985024333,
+              "direction": "inputs",
+              "socket": "Distance"
+            }
+          ],
+          "label": "Physical longitudinal fissure and ridge height",
+          "name": "Bump",
+          "node_kind": "ShaderNodeBump"
+        },
+        {
+          "label": "Real age-dependent physical relief",
+          "name": "Math.043",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Original native role only",
+          "name": "Material Output",
+          "node_kind": "ShaderNodeOutputMaterial"
+        },
+        {
+          "label": "Actual evaluated native material age field",
+          "name": "Attribute.004",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "Broad physical 4mm-visible pigment contrast",
+          "name": "Map Range.001",
+          "node_kind": "ShaderNodeMapRange"
+        },
+        {
+          "label": "Low physical sweetgum cork fissure cavity pigment",
+          "name": "Map Range.002",
+          "node_kind": "ShaderNodeMapRange"
+        },
+        {
+          "label": "Weathered mature sweetgum relief pigment",
+          "name": "Mix (Legacy).002",
+          "node_kind": "ShaderNodeMixRGB"
+        }
+      ]
+    },
+    {
+      "actual_material_name": "MAHistorical wood 1 | Liquidambar styraciflua",
+      "actual_saved_drivers": [],
+      "actual_saved_material_nodes": [
+        {
+          "label": "living_bark_radial_metres",
+          "name": "Attribute",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "living_bark_axial_metres",
+          "name": "Attribute.001",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "cambial_bark_axis_flow",
+          "name": "Attribute.002",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "cambial_bark_birth_age",
+          "name": "Attribute.003",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "True native physical radial chart",
+          "name": "Separate XYZ",
+          "node_kind": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "label": "Local original wood tangent",
+          "name": "Vector Math",
+          "node_kind": "ShaderNodeVectorMath"
+        },
+        {
+          "label": "Original tangent on the physical bark",
+          "name": "Vector Math.001",
+          "node_kind": "ShaderNodeVectorMath"
+        },
+        {
+          "label": "Local cross-section tangent",
+          "name": "Separate XYZ.001",
+          "node_kind": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "label": "Actual tangent-axis magnitude",
+          "name": "Math",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Smooth true radial blend",
+          "name": "Math.001",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual tangent-axis magnitude",
+          "name": "Math.002",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Smooth true radial blend",
+          "name": "Math.003",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual tangent-axis magnitude",
+          "name": "Math.004",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Smooth true radial blend",
+          "name": "Math.005",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Physical blend xy",
+          "name": "Math.006",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Physical blend sum",
+          "name": "Math.007",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True rooted chart division floor",
+          "name": "Math.008",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical transverse bark pitch",
+          "name": "Math.009",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent repeat phase",
+          "name": "Math.010",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical axial bark length",
+          "name": "Math.011",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent longitudinal repeat offset",
+          "name": "Math.012",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Real individual stratified fissure tracks",
+          "name": "Image Texture",
+          "node_kind": "ShaderNodeTexImage"
+        },
+        {
+          "label": "Seam-free actual physical bark chart",
+          "name": "Combine XYZ",
+          "node_kind": "ShaderNodeCombineXYZ"
+        },
+        {
+          "label": "Independent height, pigment, and roughness",
+          "name": "Separate Color",
+          "node_kind": "ShaderNodeSeparateColor"
+        },
+        {
+          "label": "Normalized original tangent projection",
+          "name": "Math.013",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.014",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.015",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.016",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical transverse bark pitch",
+          "name": "Math.017",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent repeat phase",
+          "name": "Math.018",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical axial bark length",
+          "name": "Math.019",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent longitudinal repeat offset",
+          "name": "Math.020",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Real individual stratified fissure tracks",
+          "name": "Image Texture.001",
+          "node_kind": "ShaderNodeTexImage"
+        },
+        {
+          "label": "Seam-free actual physical bark chart",
+          "name": "Combine XYZ.001",
+          "node_kind": "ShaderNodeCombineXYZ"
+        },
+        {
+          "label": "Independent height, pigment, and roughness",
+          "name": "Separate Color.001",
+          "node_kind": "ShaderNodeSeparateColor"
+        },
+        {
+          "label": "Normalized original tangent projection",
+          "name": "Math.021",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.022",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.023",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.024",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical transverse bark pitch",
+          "name": "Math.025",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent repeat phase",
+          "name": "Math.026",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical axial bark length",
+          "name": "Math.027",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent longitudinal repeat offset",
+          "name": "Math.028",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Real individual stratified fissure tracks",
+          "name": "Image Texture.002",
+          "node_kind": "ShaderNodeTexImage"
+        },
+        {
+          "label": "Seam-free actual physical bark chart",
+          "name": "Combine XYZ.002",
+          "node_kind": "ShaderNodeCombineXYZ"
+        },
+        {
+          "label": "Independent height, pigment, and roughness",
+          "name": "Separate Color.002",
+          "node_kind": "ShaderNodeSeparateColor"
+        },
+        {
+          "label": "Normalized original tangent projection",
+          "name": "Math.029",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.030",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.031",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.032",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart xy",
+          "name": "Math.033",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart",
+          "name": "Math.034",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart xy",
+          "name": "Math.035",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart",
+          "name": "Math.036",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart xy",
+          "name": "Math.037",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart",
+          "name": "Math.038",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 0.0,
+              "direction": "outputs",
+              "socket": "Value"
+            }
+          ],
+          "label": "Retired NULL Scene shader driver (native defect diagnosed)",
+          "name": "Value",
+          "node_kind": "ShaderNodeValue"
+        },
+        {
+          "label": "Individual actual living wood age",
+          "name": "Math.039",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Slow natural bark maturation",
+          "name": "Map Range",
+          "node_kind": "ShaderNodeMapRange"
+        },
+        {
+          "label": "Real subtle longitudinal weathered cortex",
+          "name": "Mix (Legacy)",
+          "node_kind": "ShaderNodeMixRGB"
+        },
+        {
+          "label": "Natural age-dependent quiet wood colour",
+          "name": "Mix (Legacy).001",
+          "node_kind": "ShaderNodeMixRGB"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 0.0,
+              "direction": "inputs",
+              "socket": "Metallic"
+            },
+            {
+              "actual_saved_float": 0.5,
+              "direction": "inputs",
+              "socket": "Roughness"
+            }
+          ],
+          "label": "Living stratified bark, no paint network",
+          "name": "Principled BSDF",
+          "node_kind": "ShaderNodeBsdfPrincipled"
+        },
+        {
+          "label": "Actual aged roughness",
+          "name": "Math.040",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Natural age roughness",
+          "name": "Math.041",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Young smoother then aged rough bark",
+          "name": "Math.042",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 1.0,
+              "direction": "inputs",
+              "socket": "Strength"
+            },
+            {
+              "actual_saved_float": 0.002856000093743205,
+              "direction": "inputs",
+              "socket": "Distance"
+            }
+          ],
+          "label": "Physical longitudinal fissure and ridge height",
+          "name": "Bump",
+          "node_kind": "ShaderNodeBump"
+        },
+        {
+          "label": "Real age-dependent physical relief",
+          "name": "Math.043",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Original native role only",
+          "name": "Material Output",
+          "node_kind": "ShaderNodeOutputMaterial"
+        },
+        {
+          "label": "Actual evaluated native material age field",
+          "name": "Attribute.004",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "Broad physical 4mm-visible pigment contrast",
+          "name": "Map Range.001",
+          "node_kind": "ShaderNodeMapRange"
+        },
+        {
+          "label": "Low physical sweetgum cork fissure cavity pigment",
+          "name": "Map Range.002",
+          "node_kind": "ShaderNodeMapRange"
+        },
+        {
+          "label": "Weathered mature sweetgum relief pigment",
+          "name": "Mix (Legacy).002",
+          "node_kind": "ShaderNodeMixRGB"
+        }
+      ]
+    },
+    {
+      "actual_material_name": "MAHistorical wood 2 | Liquidambar styraciflua",
+      "actual_saved_drivers": [
+        {
+          "actual_driver_expression": "max(0,min(1,(v-.12)/.52))",
+          "actual_rna_path": "nodes[\"Value\"].outputs[0].default_value",
+          "actual_variables": [
+            {
+              "name": "v",
+              "targets": [
+                {
+                  "actual_data_path": "[\"Growth age\"]",
+                  "actual_target_block_types": [
+                    "Scene"
+                  ],
+                  "actual_target_exact_original_scene": true,
+                  "actual_target_id_null": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "actual_saved_material_nodes": [
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 0.0,
+              "direction": "inputs",
+              "socket": "Metallic"
+            },
+            {
+              "actual_saved_float": 0.8199999928474426,
+              "direction": "inputs",
+              "socket": "Roughness"
+            }
+          ],
+          "label": "",
+          "name": "Principled BSDF",
+          "node_kind": "ShaderNodeBsdfPrincipled"
+        },
+        {
+          "label": "",
+          "name": "Material Output",
+          "node_kind": "ShaderNodeOutputMaterial"
+        },
+        {
+          "label": "",
+          "name": "Texture Coordinate",
+          "node_kind": "ShaderNodeTexCoord"
+        },
+        {
+          "label": "",
+          "name": "Noise Texture",
+          "node_kind": "ShaderNodeTexNoise"
+        },
+        {
+          "label": "",
+          "name": "Vector Math",
+          "node_kind": "ShaderNodeVectorMath"
+        },
+        {
+          "label": "",
+          "name": "Color Ramp",
+          "node_kind": "ShaderNodeValToRGB"
+        },
+        {
+          "label": "",
+          "name": "Noise Texture.001",
+          "node_kind": "ShaderNodeTexNoise"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 0.23000000417232513,
+              "direction": "inputs",
+              "socket": "Strength"
+            },
+            {
+              "actual_saved_float": 0.006000000052154064,
+              "direction": "inputs",
+              "socket": "Distance"
+            }
+          ],
+          "label": "",
+          "name": "Bump",
+          "node_kind": "ShaderNodeBump"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 0.23000000417232513,
+              "direction": "inputs",
+              "socket": "Strength"
+            },
+            {
+              "actual_saved_float": 0.00430000014603138,
+              "direction": "inputs",
+              "socket": "Distance"
+            }
+          ],
+          "label": "",
+          "name": "Bump.001",
+          "node_kind": "ShaderNodeBump"
+        },
+        {
+          "label": "",
+          "name": "Voronoi Texture",
+          "node_kind": "ShaderNodeTexVoronoi"
+        },
+        {
+          "label": "",
+          "name": "Vector Math.001",
+          "node_kind": "ShaderNodeVectorMath"
+        },
+        {
+          "label": "",
+          "name": "Map Range",
+          "node_kind": "ShaderNodeMapRange"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 0.0,
+              "direction": "outputs",
+              "socket": "Value"
+            }
+          ],
+          "label": "",
+          "name": "Value",
+          "node_kind": "ShaderNodeValue"
+        },
+        {
+          "label": "",
+          "name": "Math",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "",
+          "name": "Math.001",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "",
+          "name": "Mix (Legacy)",
+          "node_kind": "ShaderNodeMixRGB"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 1.0,
+              "direction": "inputs",
+              "socket": "Strength"
+            },
+            {
+              "actual_saved_float": 0.003800000064074993,
+              "direction": "inputs",
+              "socket": "Distance"
+            }
+          ],
+          "label": "",
+          "name": "Bump.002",
+          "node_kind": "ShaderNodeBump"
+        }
+      ]
+    },
+    {
+      "actual_material_name": "MALiving mature outer cork | actual mother cortex material",
+      "actual_saved_drivers": [],
+      "actual_saved_material_nodes": [
+        {
+          "label": "living_bark_radial_metres",
+          "name": "Attribute",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "living_bark_axial_metres",
+          "name": "Attribute.001",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "cambial_bark_axis_flow",
+          "name": "Attribute.002",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "cambial_bark_birth_age",
+          "name": "Attribute.003",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "True native physical radial chart",
+          "name": "Separate XYZ",
+          "node_kind": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "label": "Local original wood tangent",
+          "name": "Vector Math",
+          "node_kind": "ShaderNodeVectorMath"
+        },
+        {
+          "label": "Original tangent on the physical bark",
+          "name": "Vector Math.001",
+          "node_kind": "ShaderNodeVectorMath"
+        },
+        {
+          "label": "Local cross-section tangent",
+          "name": "Separate XYZ.001",
+          "node_kind": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "label": "Actual tangent-axis magnitude",
+          "name": "Math",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Smooth true radial blend",
+          "name": "Math.001",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual tangent-axis magnitude",
+          "name": "Math.002",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Smooth true radial blend",
+          "name": "Math.003",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual tangent-axis magnitude",
+          "name": "Math.004",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Smooth true radial blend",
+          "name": "Math.005",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Physical blend xy",
+          "name": "Math.006",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Physical blend sum",
+          "name": "Math.007",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True rooted chart division floor",
+          "name": "Math.008",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical transverse bark pitch",
+          "name": "Math.009",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent repeat phase",
+          "name": "Math.010",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical axial bark length",
+          "name": "Math.011",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent longitudinal repeat offset",
+          "name": "Math.012",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Real individual stratified fissure tracks",
+          "name": "Image Texture",
+          "node_kind": "ShaderNodeTexImage"
+        },
+        {
+          "label": "Seam-free actual physical bark chart",
+          "name": "Combine XYZ",
+          "node_kind": "ShaderNodeCombineXYZ"
+        },
+        {
+          "label": "Independent height, pigment, and roughness",
+          "name": "Separate Color",
+          "node_kind": "ShaderNodeSeparateColor"
+        },
+        {
+          "label": "Normalized original tangent projection",
+          "name": "Math.013",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.014",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.015",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.016",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical transverse bark pitch",
+          "name": "Math.017",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent repeat phase",
+          "name": "Math.018",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical axial bark length",
+          "name": "Math.019",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent longitudinal repeat offset",
+          "name": "Math.020",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Real individual stratified fissure tracks",
+          "name": "Image Texture.001",
+          "node_kind": "ShaderNodeTexImage"
+        },
+        {
+          "label": "Seam-free actual physical bark chart",
+          "name": "Combine XYZ.001",
+          "node_kind": "ShaderNodeCombineXYZ"
+        },
+        {
+          "label": "Independent height, pigment, and roughness",
+          "name": "Separate Color.001",
+          "node_kind": "ShaderNodeSeparateColor"
+        },
+        {
+          "label": "Normalized original tangent projection",
+          "name": "Math.021",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.022",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.023",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.024",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical transverse bark pitch",
+          "name": "Math.025",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent repeat phase",
+          "name": "Math.026",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Actual physical axial bark length",
+          "name": "Math.027",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Independent longitudinal repeat offset",
+          "name": "Math.028",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Real individual stratified fissure tracks",
+          "name": "Image Texture.002",
+          "node_kind": "ShaderNodeTexImage"
+        },
+        {
+          "label": "Seam-free actual physical bark chart",
+          "name": "Combine XYZ.002",
+          "node_kind": "ShaderNodeCombineXYZ"
+        },
+        {
+          "label": "Independent height, pigment, and roughness",
+          "name": "Separate Color.002",
+          "node_kind": "ShaderNodeSeparateColor"
+        },
+        {
+          "label": "Normalized original tangent projection",
+          "name": "Math.029",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.030",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.031",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "True surface blending",
+          "name": "Math.032",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart xy",
+          "name": "Math.033",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart",
+          "name": "Math.034",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart xy",
+          "name": "Math.035",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart",
+          "name": "Math.036",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart xy",
+          "name": "Math.037",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Continuous original chart",
+          "name": "Math.038",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 0.0,
+              "direction": "outputs",
+              "socket": "Value"
+            }
+          ],
+          "label": "Retired NULL Scene shader driver (native defect diagnosed)",
+          "name": "Value",
+          "node_kind": "ShaderNodeValue"
+        },
+        {
+          "label": "Individual actual living wood age",
+          "name": "Math.039",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Slow natural bark maturation",
+          "name": "Map Range",
+          "node_kind": "ShaderNodeMapRange"
+        },
+        {
+          "label": "Real subtle longitudinal weathered cortex",
+          "name": "Mix (Legacy)",
+          "node_kind": "ShaderNodeMixRGB"
+        },
+        {
+          "label": "Natural age-dependent quiet wood colour",
+          "name": "Mix (Legacy).001",
+          "node_kind": "ShaderNodeMixRGB"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 0.0,
+              "direction": "inputs",
+              "socket": "Metallic"
+            },
+            {
+              "actual_saved_float": 0.5,
+              "direction": "inputs",
+              "socket": "Roughness"
+            }
+          ],
+          "label": "Living stratified bark, no paint network",
+          "name": "Principled BSDF",
+          "node_kind": "ShaderNodeBsdfPrincipled"
+        },
+        {
+          "label": "Actual aged roughness",
+          "name": "Math.040",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Natural age roughness",
+          "name": "Math.041",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Young smoother then aged rough bark",
+          "name": "Math.042",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "actual_saved_float_sockets": [
+            {
+              "actual_saved_float": 1.0,
+              "direction": "inputs",
+              "socket": "Strength"
+            },
+            {
+              "actual_saved_float": 0.0027000000700354576,
+              "direction": "inputs",
+              "socket": "Distance"
+            }
+          ],
+          "label": "Physical longitudinal fissure and ridge height",
+          "name": "Bump",
+          "node_kind": "ShaderNodeBump"
+        },
+        {
+          "label": "Real age-dependent physical relief",
+          "name": "Math.043",
+          "node_kind": "ShaderNodeMath"
+        },
+        {
+          "label": "Original native role only",
+          "name": "Material Output",
+          "node_kind": "ShaderNodeOutputMaterial"
+        },
+        {
+          "label": "Actual evaluated native material age field",
+          "name": "Attribute.004",
+          "node_kind": "ShaderNodeAttribute"
+        },
+        {
+          "label": "Broad physical 4mm-visible pigment contrast",
+          "name": "Map Range.001",
+          "node_kind": "ShaderNodeMapRange"
+        },
+        {
+          "label": "Low physical sweetgum cork fissure cavity pigment",
+          "name": "Map Range.002",
+          "node_kind": "ShaderNodeMapRange"
+        },
+        {
+          "label": "Weathered mature sweetgum relief pigment",
+          "name": "Mix (Legacy).002",
+          "node_kind": "ShaderNodeMixRGB"
+        },
+        {
+          "label": "Physical cortex visibility from evaluated tissue age",
+          "name": "Map Range.003",
+          "node_kind": "ShaderNodeMapRange"
+        }
+      ]
+    }
+  ],
+  "actual_native_master_sha256": "44cf603f242ba7646a1ee57d22f5af104ad9f99e5d83da70223d523155bc79f5",
+  "schema": "anuxeve.sweetgum.v34-actual-saved-fine-twig-material-age-driver-sdna-diagnostic",
+  "scope": "Raw actual saved native material driver targets, node identities and roughness/bump values; distinct fine twig roles and mature cortex. Evaluated runtime and visual appearance separately require native evidence."
+}
