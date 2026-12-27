@@ -1,0 +1,194 @@
+{
+  "actual_file_count": 31,
+  "actual_readable_bytes": 321776,
+  "actual_reference_main": "feec6fed69040ee585a6f072eb1e638821e55fb1",
+  "files": [
+    {
+      "bytes": 4117,
+      "git_blob_sha1": "52ab3d89fccef697d5ce7edf3e8e234162cfdfae",
+      "path": "eucalyptus-github-reconstruction-r1/replay_e5_geometry.py",
+      "sha256": "1a5545ee49b9d2de24ef12c1c45f23e722cdb673d8738fc48928a04d47422c73"
+    },
+    {
+      "bytes": 2085,
+      "git_blob_sha1": "60a849dd448da6c6a7561d6742db9e65b8dfcbad",
+      "path": "eucalyptus-github-reconstruction-r1/e5-source-replay-proof.json",
+      "sha256": "21dfcfd3449be25b07deedeb6fb08dffdf98dfa12ebc56159f9b5e08d14b10c1"
+    },
+    {
+      "bytes": 2596,
+      "git_blob_sha1": "293c3838e6693a0cf65852ba723a48788714b174",
+      "path": "eucalyptus-github-reconstruction-r1/replay_spruce_d6_geometry.py",
+      "sha256": "3a072e7d1ab8599b7f9cfd85a397c1c52e910471fd2e68d9e40d40cec3e1038e"
+    },
+    {
+      "bytes": 4178,
+      "git_blob_sha1": "5646548452ee1d1ba98ea81c220a118a292e4260",
+      "path": "eucalyptus-github-reconstruction-r1/spruce-d6-source-replay-proof.json",
+      "sha256": "2bec291588a0babe93b91bb7d12728d9e0685bd43cac15142ec5c07a974cd025"
+    },
+    {
+      "bytes": 8664,
+      "git_blob_sha1": "08a6e196854c97a1f524d8586e005a713b614bc7",
+      "path": "eucalyptus-github-reconstruction-r1/physical_peel_on_replayed_e5.py",
+      "sha256": "861e00b98dd8106ce46866086ed0fd91142e08be6207857fd5a219f818183eed"
+    },
+    {
+      "bytes": 29509,
+      "git_blob_sha1": "1f6b305682e845faaff3f8fe6b0748866c069496",
+      "path": "eucalyptus-github-reconstruction-r1/physical-peel-source-proof.json",
+      "sha256": "7f0ceca0c3247a9e34dbad63757715ce46ee58219d8d3e8fafa4a0de115aefd3"
+    },
+    {
+      "bytes": 8227,
+      "git_blob_sha1": "3d667a7f44496272edf874a8a665f82b6828f086",
+      "path": "eucalyptus-github-reconstruction-r1/positive_root_chart_from_replayed_e5.py",
+      "sha256": "4aaa2f1fa025dfd9fa6e89f591309fb4cedbe4130e0e868dff0d2b84a131edeb"
+    },
+    {
+      "bytes": 9040,
+      "git_blob_sha1": "3df90a7bfa2b7b911a9e2856c1fd82c2828acaf3",
+      "path": "eucalyptus-github-reconstruction-r1/positive_root_chart_from_replayed_e5_v4_timed.py",
+      "sha256": "07e4c7f56f0406ac9415abb4d4f0bee76a1e23eac354023ea26e7f994be4891e"
+    },
+    {
+      "bytes": 86060,
+      "git_blob_sha1": "d9510224897e8906aff143c42848c4b917990191",
+      "path": "eucalyptus-github-reconstruction-r1/root-chart-r4-source-proof.json",
+      "sha256": "242144eb3c4c98dbca9acfaab4a70bc30855fa33a3a47d45fb500852c43bb8d3"
+    },
+    {
+      "bytes": 10120,
+      "git_blob_sha1": "e9bba6458b6f2488a3767c2784c2af97d8d438b0",
+      "path": "eucalyptus-github-reconstruction-r1/late_unsupported_bole_valleys_v2.py",
+      "sha256": "7a4199fe89bcbe15eaf78a4fff425c1774e00f8de0fe1ad90f9a84d185821d94"
+    },
+    {
+      "bytes": 35828,
+      "git_blob_sha1": "cb7d43ee858f03da7be1d766297028f5ad36b164",
+      "path": "eucalyptus-github-reconstruction-r1/late-bole-r2-source-proof.json",
+      "sha256": "104635cf571a61441fbf658c7f1cde786f36f96d9dd278ae3b28b70bff4f0ea0"
+    },
+    {
+      "bytes": 3654,
+      "git_blob_sha1": "2a8acf95414515609abd1ac23d30db7b6458b186",
+      "path": "eucalyptus-github-reconstruction-r1/verify_combined_mature_roll_root_source.py",
+      "sha256": "f392c845860f6b4769143e87af96752c0319d7f6c07bd1c290720204a64fccfb"
+    },
+    {
+      "bytes": 984,
+      "git_blob_sha1": "4819219fd3607fa8bed35402e3f255a610ce8b14",
+      "path": "eucalyptus-github-reconstruction-r1/combined-mature-source-compact-proof.json",
+      "sha256": "a9c07278bdbe81ccd285af595b0890f08601912ae28e2a979d64a6737c3120ac"
+    },
+    {
+      "bytes": 6554,
+      "git_blob_sha1": "794206c01b2da3f498a3a1248d82a0f1e560ee8f",
+      "path": "eucalyptus-github-reconstruction-r1/derive_metric_age_specific_bark_strata.py",
+      "sha256": "0b69c3b172d7602540bfbf6c7913b3b97bc383667b92b25363c15a57084c7e84"
+    },
+    {
+      "bytes": 4883,
+      "git_blob_sha1": "9aa1ccca90352265d95da8f1e6338133c189f74b",
+      "path": "eucalyptus-github-reconstruction-r1/age-specific-strata-source-proof.json",
+      "sha256": "37fadd5be49009fd884f16be2d81c37708deca07425c72a6635b51856d715a43"
+    },
+    {
+      "bytes": 11115,
+      "git_blob_sha1": "ac7302d2fccddf3e3fe810ef28b3ae164826aaca",
+      "path": "eucalyptus-github-reconstruction-r1/native_age_specific_strata_from_exact_fields_v3.py",
+      "sha256": "e6e3fa8778693b2bcafbfd8f4bfcda86b4203b5a6ef510fcb987302d1bcb2f0a"
+    },
+    {
+      "bytes": 9102,
+      "git_blob_sha1": "e90f91291e9321499ca8f6995f10d8b1b5bb5217",
+      "path": "eucalyptus-github-reconstruction-r1/native_rebuild_from_exact_replay_source_v3.py",
+      "sha256": "0d2818db9af0179935612fd5f508d1a3afd75f7e8476675d05108dabfdfbb230"
+    },
+    {
+      "bytes": 8443,
+      "git_blob_sha1": "a9162303ddab765159542b3646cf891ad9248b18",
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source.py",
+      "sha256": "4069062fbdc7ea838c60606b25ab61e0f618e4a48f3d78340622154048b1568e"
+    },
+    {
+      "bytes": 4666,
+      "git_blob_sha1": "0ff69c4caef6f03dfa7f18a1e9e85882e4ed701f",
+      "path": "eucalyptus-github-reconstruction-r1/maple-v16-readable-custody-proof.json",
+      "sha256": "79ad319484a7ade9e8a51abed32220fe03210b3e084a3ce5e47bb9092b7913e1"
+    },
+    {
+      "bytes": 7228,
+      "git_blob_sha1": "560c4d3635b4f2145a86618abad50576f7ff5289",
+      "path": "spruce-github-reconstruction-r1/juvenile_anchored_root_pose.py",
+      "sha256": "36611fe6d41af3361e045761325d12c7851ee621a5ee0503c4e827b7c18c9237"
+    },
+    {
+      "bytes": 7999,
+      "git_blob_sha1": "bb6067c74baa02c595759d0a9dac4ebe8e426c25",
+      "path": "spruce-github-reconstruction-r1/juvenile-root-r1-source-proof.json",
+      "sha256": "1a7c7556b6138c6b1c15bbcb0d6aa6fa8546430e8b3bb755b2ab95ae53ba220f"
+    },
+    {
+      "bytes": 3579,
+      "git_blob_sha1": "4cc04c66c1dcca8c7d862bceb89ebc865a78bc43",
+      "path": "spruce-github-reconstruction-r1/prove_actual_relative_key_age_interpolation.py",
+      "sha256": "09fb6089323e7d6f62cc87b0721b5e27a9640f62597daadc7310f57249ddea49"
+    },
+    {
+      "bytes": 2035,
+      "git_blob_sha1": "26a489bf3e8c9ee85502caedd2fd341dc2a0d87b",
+      "path": "spruce-github-reconstruction-r1/relative-root-key-interpolation-proof.json",
+      "sha256": "6ded51c0071df840aae6704dbba2da146e7138a45ca2a300441e334e29e2207a"
+    },
+    {
+      "bytes": 3675,
+      "git_blob_sha1": "af9c26a8fb0ddb8fe5bff632949b6d32923fbb2d",
+      "path": "spruce-github-reconstruction-r1/derive_replayed_spruce_individual_needle_sweep.py",
+      "sha256": "e2381f5715f4ee1457d8dc63d8f12476f463aa34c11a440d81f511f310777729"
+    },
+    {
+      "bytes": 942,
+      "git_blob_sha1": "a70f7953453503d8f652226a7b4d6f594ab81ab0",
+      "path": "spruce-github-reconstruction-r1/replayed-juvenile-needle-sweep-proof.json",
+      "sha256": "9854c76f0898bfbb2bca039cc0ecd04abbb15baf727a6bf33e2ce675534ff62b"
+    },
+    {
+      "bytes": 6551,
+      "git_blob_sha1": "895a078043d8803169a5f69a21e82674f71830b9",
+      "path": "spruce-github-reconstruction-r1/native_rebuild_replayed_spruce_source.py",
+      "sha256": "db3121f1f9f59c3b6306c6a0f0335d3a1e6647f3f4e53efffe52a2c2377664b2"
+    },
+    {
+      "bytes": 9029,
+      "git_blob_sha1": "f1958cb20e313a1adfadeb60b45c8f048ed903d8",
+      "path": "spruce-github-reconstruction-r1/verify_fresh_replayed_spruce_native.py",
+      "sha256": "055679b274fe830346078d60d8eaf9e37e19df08688abe7f1a5d56738a481452"
+    },
+    {
+      "bytes": 18539,
+      "git_blob_sha1": "b1338a03fa225d0f7b1e1b1aeb64655692444d91",
+      "path": "japanese-maple-independent-reconstruction-r1/author_welded_acer_palmatum_source_v6.py",
+      "sha256": "e4d7a6f11afc5bd6575aa6aa3a79c099ec95eb44b7c250c32be869a0aad10acd"
+    },
+    {
+      "bytes": 7909,
+      "git_blob_sha1": "56d2b12024dd968c6d74fe7fb5f906b528cf92be",
+      "path": "japanese-maple-independent-reconstruction-r1/source-r6-proof.json",
+      "sha256": "4e6bb49169c10eeab53b10e219f0976db965e9719da551c3425b9383c6678938"
+    },
+    {
+      "bytes": 3867,
+      "git_blob_sha1": "0b02591b592ee29d67104a971de623accde7f43d",
+      "path": "japanese-maple-independent-reconstruction-r1/screen_actual_mature_wood_intersections.py",
+      "sha256": "5240ff7ee78b46b3e2d8e1a47143e2bb0f82a6e963b2ee608e3aafee8da43bca"
+    },
+    {
+      "bytes": 598,
+      "git_blob_sha1": "dc1f637e5b5a733e30b8762308e37db2f11beeff",
+      "path": "japanese-maple-independent-reconstruction-r1/source-r6-collision-proof.json",
+      "sha256": "e742a8d4cf03ab2125b9ee3564b427116edbed1cc33d610457fa8b632ffe4a3c"
+    }
+  ],
+  "scope": "Fresh readable post-reset recalculation and source-level improvements. Actual original E5 source geometry/2 atlas digests matched historical, D6 exact source rebuilt, 23 historical distinct Maple V16 readable docs preserved. Native E9/D10/V16 historical bytes not recovered. Eucalyptus and Spruce fresh native author/stock are source only and root-coordinated; Maple independent mature source fallback is additive and actual strict mature topology/triangle intersection gate passed. Native runtime, visual/art acceptance and Maple dynamic source still held/unverified. No opaque binary or raw local cache in this manifest."
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "Independent actual reconstructed structural native source stock all exact archived numeric KeyBlock payloads, actual true source organ seat clocks and phase hinges, real ground basis/pressure keys/fans and camera signature, no source save or render. Structurally original rebuilt scene prior to user realism acceptance; exact historical native file identity unavailable.",
+  "native_source_not_run": true,
+  "prior_structural_rebuild_source_sha256": "2279d4db01d75add44303965746aa9389d9cfd437851925a7db9949e8c2d1c74",
+  "source_members": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_rebuilt_structural_native_stock_v1.py",
+      "sha256": "6e4920482d62b55fd128b78087ef04301b3228b078b6afa926fdd24292f4e005",
+      "bytes": 9586
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_reconstructed_structural_stock_guarded_v1.sh",
+      "sha256": "73a0dbd396b7cb321a530149ac0a95cb5a3887edf1310d3a3081ff3c415977c0",
+      "bytes": 2852
+    }
+  ]
+}

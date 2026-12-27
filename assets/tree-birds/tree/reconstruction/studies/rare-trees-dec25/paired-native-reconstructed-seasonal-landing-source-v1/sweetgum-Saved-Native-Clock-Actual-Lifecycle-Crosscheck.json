@@ -1,0 +1,23 @@
+{
+  "actual_independent_native_lifecycle_sha256": "6cd7cef80a9873e2f1967b70af91254344a6838edb1423227b1e66e67fd9d77d",
+  "actual_native_evaluated_frames": [
+    1,
+    82,
+    233,
+    382,
+    447,
+    506,
+    552,
+    566,
+    585,
+    615,
+    640
+  ],
+  "actual_same_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "actual_saved_clock_donor_sha256": "16ad06a22e877daec7e5b749456211c4e1430c54a2577a08490fe742d2cb686e",
+  "scope": "Pure actual stored native clock Bezier evaluation compared with separately actual native evaluated 11 dates; no arbitrary-time float-bit claim.",
+  "stored_bezier_native_clock_numeric_max_absolute_errors": {
+    "growth_age": 3.621397204334187e-08,
+    "season_clock": 1.7840001298452535e-07
+  }
+}
