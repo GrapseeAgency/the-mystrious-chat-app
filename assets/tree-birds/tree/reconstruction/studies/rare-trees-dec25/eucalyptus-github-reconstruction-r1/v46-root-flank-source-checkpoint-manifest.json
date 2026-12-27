@@ -1,0 +1,140 @@
+{
+  "actual_all_age_valid": true,
+  "actual_changed_only_interior_root_chart_vertex_count": 1344,
+  "actual_exact_prior_clock_age_count": 132,
+  "actual_native_author_pending": true,
+  "actual_old_source_target_sha256": "3431d1a5d43da60444c83d63e390e36ddf63e1183a90a7754d08d88af874a125",
+  "actual_source_accepted": true,
+  "actual_source_new_root_target_bytes": 274956,
+  "actual_source_new_root_target_sha256": "03a93d6b64d4b0b8fd3e926c6112425e52a0dec7878ce344f50cc79c83dfd16a",
+  "actual_source_variant": {
+    "actual_each_individual_core_height_rows": [
+      {
+        "actual_mean_core_height_loss_m": 2.8552820232926237e-06,
+        "actual_measured_owner_peak_support": 0.9993471903184417,
+        "actual_new_max_core_height_m": 0.0872963637011033,
+        "actual_old_max_core_height_m": 0.08731892405915079,
+        "actual_owner": 26
+      },
+      {
+        "actual_mean_core_height_loss_m": 1.525731916716984e-08,
+        "actual_measured_owner_peak_support": 0.9999873850772658,
+        "actual_new_max_core_height_m": 0.10272238539335504,
+        "actual_old_max_core_height_m": 0.10272238539335504,
+        "actual_owner": 27
+      },
+      {
+        "actual_mean_core_height_loss_m": 5.26484855871029e-06,
+        "actual_measured_owner_peak_support": 0.9972852450898811,
+        "actual_new_max_core_height_m": 0.15091340158529723,
+        "actual_old_max_core_height_m": 0.150914921503739,
+        "actual_owner": 28
+      },
+      {
+        "actual_mean_core_height_loss_m": 1.8160257847986796e-05,
+        "actual_measured_owner_peak_support": 0.5240803115944485,
+        "actual_new_max_core_height_m": 0.15199837755021692,
+        "actual_old_max_core_height_m": 0.15199837755021692,
+        "actual_owner": 29
+      },
+      {
+        "actual_mean_core_height_loss_m": 9.51285577748526e-05,
+        "actual_measured_owner_peak_support": 0.6202415793835623,
+        "actual_new_max_core_height_m": 0.17458863668343108,
+        "actual_old_max_core_height_m": 0.17458863668343108,
+        "actual_owner": 30
+      },
+      {
+        "actual_mean_core_height_loss_m": 3.4434499871218386e-06,
+        "actual_measured_owner_peak_support": 0.9999157780525949,
+        "actual_new_max_core_height_m": 0.05253966850559391,
+        "actual_old_max_core_height_m": 0.05256032896558918,
+        "actual_owner": 31
+      },
+      {
+        "actual_mean_core_height_loss_m": 0.0,
+        "actual_measured_owner_peak_support": 0.9962567499280376,
+        "actual_new_max_core_height_m": -0.03042764738294993,
+        "actual_old_max_core_height_m": -0.03042764738294993,
+        "actual_owner": 32
+      },
+      {
+        "actual_mean_core_height_loss_m": 0.0,
+        "actual_measured_owner_peak_support": 0.9999999945833977,
+        "actual_new_max_core_height_m": 0.12154391588125105,
+        "actual_old_max_core_height_m": 0.12154391588125105,
+        "actual_owner": 33
+      }
+    ],
+    "actual_max_lowering_m": 0.03211864495659923,
+    "actual_max_true_core_lowering_m": 0.0003805142310994104,
+    "actual_mean_flank_lowering_m": 0.008594145886608277,
+    "actual_mean_root_supported_lowering_m": 7.992294136040291e-06,
+    "actual_mean_unsupported_lowering_m": 0.0011569073418493828,
+    "actual_min_normal_dot": 0.7703945709868685,
+    "actual_root_metric": {
+      "actual_all_triangle_witness_count": 39424,
+      "actual_max_root_ridge_above_grade_m": 0.1908070864575362,
+      "actual_min_projected_cross_m2": 9.5584389541159e-05,
+      "actual_min_triangle_cross_m2": 0.00022502569549291842,
+      "actual_negative_or_zero_top_projection": 0,
+      "actual_visible_negative_or_zero_top_projection": 0,
+      "actual_visible_projected_area_m2": 0.37333726752895513
+    },
+    "actual_strength": 0.64
+  },
+  "actual_untouched_bole_and_paper_host_vertex_count": 21569,
+  "ordinary_files": [
+    {
+      "bytes": 7110,
+      "path": "derive_v46_actual_root_tube_crest_transition.py",
+      "sha256": "761e9ee12528e8317663d4f41185a4b7044bfe0e59ec57794aa06bab1a820a85"
+    },
+    {
+      "bytes": 7524,
+      "path": "derive_v46_actual_root_tube_crest_transition_v2.py",
+      "sha256": "00830be7248c58bb59acff89deaec7520a1936268b04a5143fbd5b1e10b4b20e"
+    },
+    {
+      "bytes": 8445,
+      "path": "derive_v46_actual_root_tube_crest_transition_v3.py",
+      "sha256": "a1877b452bfa5ec08b73bb4f0bef15b388f8333350e1c19fd37391fd1f3f187f"
+    },
+    {
+      "bytes": 9051,
+      "path": "derive_v46_actual_root_tube_crest_transition_v4.py",
+      "sha256": "31f2bafa6192ac44be5b4b9187cbc86ca050975fa1df60e3f68f52a09c7f8cf0"
+    },
+    {
+      "bytes": 2935,
+      "path": "v46-root-tube-crest-initial-held-proof.json",
+      "sha256": "c848b021fae612b982890f697782d53017db1ecb7cd9a11aad0853e374703088"
+    },
+    {
+      "bytes": 2935,
+      "path": "v46-root-tube-crest-v2-held-proof.json",
+      "sha256": "c848b021fae612b982890f697782d53017db1ecb7cd9a11aad0853e374703088"
+    },
+    {
+      "bytes": 1840,
+      "path": "diagnose_v46_owner_support_relative_core.py",
+      "sha256": "36fe50939c2c70f15c170581839a5eb6ded60aa2f1d2c47cefac1cdf1e599310"
+    },
+    {
+      "bytes": 1976,
+      "path": "v46-v3-actual-owner-support-diagnostic.json",
+      "sha256": "c8ac61e45292f25c63d0c35305f091c2388eec5bef5a13ae9f5dbf1c4693402e"
+    },
+    {
+      "bytes": 24025,
+      "path": "v46-root-tube-crest-v4-source-proof.json",
+      "sha256": "5b8af3cc5fc47707401bdf36456866ad86d963f5821c92bc333590a840e8c258"
+    },
+    {
+      "bytes": 2554,
+      "path": "native_install_v46_actual_root_flank_crest.py",
+      "sha256": "48a223d547b158e89b89a4b2a071dd64d666868a20cdc9f8eb1d41d89195bdee"
+    }
+  ],
+  "scope": "V46 actual source root crest preservation and tapered anatomical flanks checkpoint. Earlier negative source versions retained. No native or visual acceptance."
+}

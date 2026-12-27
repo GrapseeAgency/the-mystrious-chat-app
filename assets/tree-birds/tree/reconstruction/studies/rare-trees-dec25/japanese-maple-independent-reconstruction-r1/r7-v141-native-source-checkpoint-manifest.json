@@ -1,0 +1,164 @@
+{
+  "actual_age_shape_key_data_bytes": 124113600,
+  "actual_age_shape_key_data_sha256": "3583c6a02ce52e56e0bec635846547546a4cc97e595547aa290f03b9fc74c042",
+  "actual_collision_28_source_pose_sha256": "7773ec7b8483bcc228ad3dc9461121c7ec6b79712410debbcc3297d5aec1acc7",
+  "actual_exact_native_candidate_literal_key_count": 325,
+  "actual_face_schedule_sha256": "2a3dee301ac336569d0892d153ce1017fce24906b5535b4d2b4a1ad5bbe027cd",
+  "actual_juvenile_raw_sha256": "9909eaa576afb2798c16544081fa0758e9f8829f59af89db7c5922b42a3719a9",
+  "actual_max_source_interpolation_m": 0.0005169008376066141,
+  "actual_native_pending": true,
+  "actual_reproduction_raw_sha256": "1af240652c4504097302880e4d60920826e2a60d3d93f938fed50ee3347496c4",
+  "actual_source_age_count": 521,
+  "actual_source_first_ring_continuity_sha256": "faa639a8053037ba387f5d5a006c8df4bc64ff5254e4621236402594fcd5382a",
+  "actual_source_geometry_sha256": "0276669d57928cf05ebc0fc6b4f698134f93b3a51d3a5d4ef78de6390a31d48b",
+  "ordinary_files": [
+    {
+      "bytes": 19005,
+      "path": "japanese-maple-independent-reconstruction-r1/author_welded_acer_palmatum_source_v7.py",
+      "sha256": "b79381691c7fb2e39c4b03249b55e1730ae8b7b479390c184a8172210cda32f5"
+    },
+    {
+      "bytes": 3867,
+      "path": "japanese-maple-independent-reconstruction-r1/screen_actual_mature_wood_intersections.py",
+      "sha256": "5240ff7ee78b46b3e2d8e1a47143e2bb0f82a6e963b2ee608e3aafee8da43bca"
+    },
+    {
+      "bytes": 18058,
+      "path": "japanese-maple-independent-reconstruction-r1/maple_source_age_pose_and_organ_clock_v13.py",
+      "sha256": "bc93afcd61881a7333b718233e63e0f48733cd91ea2fd0a3142dea1a34c4bfc9"
+    },
+    {
+      "bytes": 6669,
+      "path": "japanese-maple-independent-reconstruction-r1/maple_source_live_closed_growth_front_v13.py",
+      "sha256": "78ca0afa09eed19f84c321c1203a3d9015dc550a2b6bff6b90c3a2adc1a99497"
+    },
+    {
+      "bytes": 18630,
+      "path": "japanese-maple-independent-reconstruction-r1/maple_source_age_pose_and_organ_clock_v14.py",
+      "sha256": "ce4b31adbdfe27b37932d3c1730e0238b3f24ca36343014b8d66ffcdd5718dd1"
+    },
+    {
+      "bytes": 18854,
+      "path": "japanese-maple-independent-reconstruction-r1/maple_source_age_pose_and_organ_clock_v14_scoped.py",
+      "sha256": "f3785ac0cd0a674d9a6b23d2a4c7320126e7dcf9240bcd64a49ea5e5c231c16d"
+    },
+    {
+      "bytes": 6669,
+      "path": "japanese-maple-independent-reconstruction-r1/maple_source_live_closed_growth_front_v14.py",
+      "sha256": "045bcd03534983144a49f9cbab8c9afb0eb863c678d2f3eca4325eac2684d5f0"
+    },
+    {
+      "bytes": 3527,
+      "path": "japanese-maple-independent-reconstruction-r1/screen_actual_r7_dynamic_wood_source_v14_combined.py",
+      "sha256": "283bd79b71cf52c5d5d90a915e8badbf93f89f0a430921f8c7da3eb118dbc41a"
+    },
+    {
+      "bytes": 2705,
+      "path": "japanese-maple-independent-reconstruction-r1/audit_maple_first_ring_transition_continuity_v14_scoped.py",
+      "sha256": "ba836e8dca94b496e898e0bac168e66f80099f869b51b64061ba591cc456e101"
+    },
+    {
+      "bytes": 6797,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_live_face_clock_source_v13_fast.py",
+      "sha256": "5c1ba572284d1ffaca8907e186fbec5be4a232f271bfa72091df7f87faa56d4a"
+    },
+    {
+      "bytes": 6314,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_juvenile_opposed_leaf_source_r714.py",
+      "sha256": "978ead4c2ebccc918bbd82f109dfebc3e5f96d2710ab43ecfc6ef8e24441a13d"
+    },
+    {
+      "bytes": 6063,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v141_native_age_pose_cache.py",
+      "sha256": "69211326019090bddd702c4b96129d63d913e480153da47bd1ad8d66a910fcfe"
+    },
+    {
+      "bytes": 5739,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v14_native_age_pose_cache.py",
+      "sha256": "d1f7244f5966a51d9c7e90cbcf9255b1da6256d5f98ca7dcb75f8931a97d9733"
+    },
+    {
+      "bytes": 6536,
+      "path": "japanese-maple-independent-reconstruction-r1/native_maple_v14_leaf_fields.py",
+      "sha256": "b7927963aed7731fc70dd28f32cbbb0bbd1119fc1c93d9ae2eaf876beec96cc5"
+    },
+    {
+      "bytes": 3286,
+      "path": "japanese-maple-independent-reconstruction-r1/native_maple_v14_reproductive_fields.py",
+      "sha256": "a508b58abac03de92542b8fb113c0f3b6f565a2626eb8b19d2b7ee49534caaab"
+    },
+    {
+      "bytes": 9932,
+      "path": "japanese-maple-independent-reconstruction-r1/native_author_maple_v141_independent.py",
+      "sha256": "d039f7053dcf7fae79edb317de357bb212724bf1bc6eec9b7f386d17247b584c"
+    },
+    {
+      "bytes": 8106,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v141_independent.py",
+      "sha256": "e1cefb6363d35c7d96fe405e1cc41da33f9ee7ab61d75ea9c88ae965b1c22be4"
+    },
+    {
+      "bytes": 63624,
+      "path": "japanese-maple-independent-reconstruction-r1/r7-native-age-cache-v141-source-proof.json",
+      "sha256": "95d2b9c995964649a2e723cad465058e256fcda4f3afe6f0816979267952eeef"
+    },
+    {
+      "bytes": 4360,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v141b_guarded.sh",
+      "sha256": "2163732c652de4ca95a97109d59c02ef0a7c9c03f9246c396a412a1fe37d8715"
+    }
+  ],
+  "raw_regeneration_sequence": [
+    {
+      "inputs": [],
+      "output_stage": "source",
+      "script": "author_welded_acer_palmatum_source_v7.py"
+    },
+    {
+      "inputs": [
+        "source"
+      ],
+      "output_stage": "collision",
+      "script": "screen_actual_r7_dynamic_wood_source_v14_combined.py"
+    },
+    {
+      "inputs": [
+        "source"
+      ],
+      "output_stage": "continuity",
+      "script": "audit_maple_first_ring_transition_continuity_v14_scoped.py"
+    },
+    {
+      "inputs": [
+        "source"
+      ],
+      "output_stage": "face",
+      "script": "derive_maple_live_face_clock_source_v13_fast.py"
+    },
+    {
+      "inputs": [
+        "source"
+      ],
+      "output_stage": "juvenile",
+      "script": "derive_juvenile_opposed_leaf_source_r714.py"
+    },
+    {
+      "inputs": [
+        "source"
+      ],
+      "output_stage": "repro",
+      "script": "maple_source_age_pose_and_organ_clock_v14.py"
+    },
+    {
+      "inputs": [
+        "source",
+        "face",
+        "collision/source-proof.json",
+        "continuity/source-proof.json"
+      ],
+      "output_stage": "age",
+      "script": "derive_maple_v141_native_age_pose_cache.py"
+    }
+  ],
+  "scope": "Distinct Japanese Maple V141 actual pure source geometry/clock/age key checkpoint. Original four Maple unchanged. Native candidate guard source only, no actual native or photoreal artistic acceptance."
+}

@@ -1,0 +1,189 @@
+{
+  "actual_accepted_broad_source_bytes": 1033950,
+  "actual_accepted_broad_source_sha256": "3dafdc870a98a704ab9507bf993edf94ef186ab4d26cde2cdbac07d4acd6988b",
+  "actual_held_patch_ids": [
+    300041
+  ],
+  "actual_native_pending": true,
+  "actual_new_broad_laminae_accepted": 12,
+  "actual_new_broad_laminae_tested": 13,
+  "actual_older_original_paper_sheets_preserved": 97,
+  "actual_root_source_target_sha256": "03a93d6b64d4b0b8fd3e926c6112425e52a0dec7878ce344f50cc79c83dfd16a",
+  "actual_source_projection_diagnostic": {
+    "actual_broad_primary_source_sha256": "3dafdc870a98a704ab9507bf993edf94ef186ab4d26cde2cdbac07d4acd6988b",
+    "actual_prior_camera_receipt_sha256": "0d6452e1f5bffeb301167cabe72ab90b9e862a403c2a77fd8d3950489aa03d21",
+    "actual_source_bole_silhouette_pixels": 159591,
+    "actual_source_central_half_bole_pixels": 142869,
+    "actual_source_parent_cache_sha256": "89cab99c9e275e21aa06fce865107c757fd8229bc1d36f28fc801c52808e7d2a",
+    "actual_source_secondary_geometry_sha256": "641593ff62b7450df80935918679702909221c347992e3db695c9fcb2574a09a",
+    "actual_v42": {
+      "actual_central_half_pixels": 142869,
+      "actual_central_visible_paper_group_pixels": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      },
+      "actual_projected_bole_and_paper_pixels": 159591,
+      "actual_visible_each_sheet_pixels": {},
+      "actual_visible_paper_group_pixels": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0
+      }
+    },
+    "actual_v432": {
+      "actual_central_half_pixels": 142960,
+      "actual_central_visible_paper_group_pixels": {
+        "1": 0,
+        "2": 1331,
+        "3": 0,
+        "4": 0
+      },
+      "actual_projected_bole_and_paper_pixels": 160554,
+      "actual_visible_each_sheet_pixels": {
+        "212": 1331,
+        "213": 1122
+      },
+      "actual_visible_paper_group_pixels": {
+        "1": 0,
+        "2": 2453,
+        "3": 0,
+        "4": 0
+      }
+    },
+    "actual_v44": {
+      "actual_central_half_pixels": 143045,
+      "actual_central_visible_paper_group_pixels": {
+        "1": 0,
+        "2": 1331,
+        "3": 1133,
+        "4": 0
+      },
+      "actual_projected_bole_and_paper_pixels": 160744,
+      "actual_visible_each_sheet_pixels": {
+        "212": 1331,
+        "213": 1122,
+        "302": 268,
+        "305": 426,
+        "314": 254,
+        "330": 746
+      },
+      "actual_visible_paper_group_pixels": {
+        "1": 0,
+        "2": 2453,
+        "3": 1694,
+        "4": 0
+      }
+    },
+    "actual_v45": {
+      "actual_central_half_pixels": 143667,
+      "actual_central_visible_paper_group_pixels": {
+        "1": 0,
+        "2": 1331,
+        "3": 1133,
+        "4": 3159
+      },
+      "actual_projected_bole_and_paper_pixels": 161369,
+      "actual_visible_each_sheet_pixels": {
+        "212": 1331,
+        "213": 1122,
+        "302": 268,
+        "305": 426,
+        "314": 254,
+        "330": 746,
+        "402": 1940,
+        "407": 1626,
+        "409": 622,
+        "410": 385,
+        "411": 526
+      },
+      "actual_visible_paper_group_pixels": {
+        "1": 0,
+        "2": 2453,
+        "3": 1694,
+        "4": 5099
+      }
+    },
+    "scope": "Pure mature source geometric projection/depth at actual previous f423 source camera, source neutral rest without wind/Hook, original camera aspect projection and actual source clocks, no renderer/optical attribution."
+  },
+  "ordinary_files": [
+    {
+      "bytes": 11979,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v45_broad_primary_weathered_laminae.py",
+      "sha256": "e935ec3d90b08c4e0d5768d2632780406bca2a7da1a9397b5a0b14ea1e620b58"
+    },
+    {
+      "bytes": 4520,
+      "path": "eucalyptus-github-reconstruction-r1/verify_v45_all_lifted_primary_lamina_witnesses.py",
+      "sha256": "213fd9fd1c90a05be57b8df00408beb4e388184af002bd17bc2f0f5260a60c7f"
+    },
+    {
+      "bytes": 15593,
+      "path": "eucalyptus-github-reconstruction-r1/v45-broad-primary-lamina-source-proof.json",
+      "sha256": "559eb2cf2a9ec517fcbeb1818e76adfd1b1df00a93d74a7031d4f12b6d2f6edf"
+    },
+    {
+      "bytes": 43274,
+      "path": "eucalyptus-github-reconstruction-r1/v45-broad-primary-lamina-witness-proof.json",
+      "sha256": "316123c07a9b83d79a8c913878d11b921da51a70c3a3bada4755a5b4817baeb3"
+    },
+    {
+      "bytes": 5858,
+      "path": "eucalyptus-github-reconstruction-r1/forecast_v45_actual_source_face_projection.py",
+      "sha256": "21d01afb7989c0710dcf0cc75a7151ec14ee4d286d4ba4c8c179251010779694"
+    },
+    {
+      "bytes": 2691,
+      "path": "eucalyptus-github-reconstruction-r1/v45-source-f423-projection-proof.json",
+      "sha256": "2cf5b2ce55b4add7f5e4e047bc7830e05f4fff017df2a00a94968e56d58f9921"
+    },
+    {
+      "bytes": 8198,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v45_broad_primary_laminae.py",
+      "sha256": "aff03426ec2803bc58e14e3f47df5624e7e8bbe7bbdcf77a9c09f2bce846b355"
+    },
+    {
+      "bytes": 2554,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v46_actual_root_flank_crest.py",
+      "sha256": "48a223d547b158e89b89a4b2a071dd64d666868a20cdc9f8eb1d41d89195bdee"
+    },
+    {
+      "bytes": 11926,
+      "path": "eucalyptus-github-reconstruction-r1/native_rebuild_from_exact_replay_source_v46.py",
+      "sha256": "beb6d8ac99653a8db2460fa06ec85c9c596ec6714638dc8a226d226448cc1875"
+    },
+    {
+      "bytes": 7557,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v46_core.py",
+      "sha256": "9dd61012192cc9c50b89dbac661c9a88b6424e442f1a69f7b44b64c25ded0d7f"
+    },
+    {
+      "bytes": 12670,
+      "path": "eucalyptus-github-reconstruction-r1/verify_fresh_replayed_native_source_v46.py",
+      "sha256": "98e8b2858ebb7e42d97d97a0d6bab6f97b2abfaa34b8025eed2e7a1fd2ac65a4"
+    },
+    {
+      "bytes": 5796,
+      "path": "eucalyptus-github-reconstruction-r1/v46-root-flank-source-checkpoint-manifest.json",
+      "sha256": "e913d43ea896def6d9e21aed3bc36c211ad8f07fde49051b2f9e7289a9bd5491"
+    },
+    {
+      "bytes": 6799,
+      "path": "fresh-replay-native-root-lane-v1/run_fresh_replay_v46_guarded.sh",
+      "sha256": "b73364dc0a3a43cece3da0021c9a7caa862359aa038868c68e236b2e231ebb4a"
+    },
+    {
+      "bytes": 9291,
+      "path": "fresh-replay-native-root-lane-v1/render_euc_v46_actual_scout.py",
+      "sha256": "58da705d695c872ee82dd5fa8361b52b89d0d3e5436e27ec0999b7840e80f6f4"
+    },
+    {
+      "bytes": 2746,
+      "path": "fresh-replay-native-root-lane-v1/run_euc_v46_actual_scout_guarded.sh",
+      "sha256": "1111ef1910eb7c0a04ec66e676280e2236c9dfd5b81c870fa1ba0d6b71581b3b"
+    }
+  ],
+  "scope": "V45 independently accepted broad primary physical bark laminae plus separate V46 true individual root crest geometry. Source checkpoint, no actual native or final visual acceptance."
+}

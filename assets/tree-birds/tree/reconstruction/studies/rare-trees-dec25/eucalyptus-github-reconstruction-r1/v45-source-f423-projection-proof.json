@@ -1,0 +1,99 @@
+{
+  "actual_broad_primary_source_sha256": "3dafdc870a98a704ab9507bf993edf94ef186ab4d26cde2cdbac07d4acd6988b",
+  "actual_prior_camera_receipt_sha256": "0d6452e1f5bffeb301167cabe72ab90b9e862a403c2a77fd8d3950489aa03d21",
+  "actual_source_bole_silhouette_pixels": 159591,
+  "actual_source_central_half_bole_pixels": 142869,
+  "actual_source_parent_cache_sha256": "89cab99c9e275e21aa06fce865107c757fd8229bc1d36f28fc801c52808e7d2a",
+  "actual_source_secondary_geometry_sha256": "641593ff62b7450df80935918679702909221c347992e3db695c9fcb2574a09a",
+  "actual_v42": {
+    "actual_central_half_pixels": 142869,
+    "actual_central_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "actual_projected_bole_and_paper_pixels": 159591,
+    "actual_visible_each_sheet_pixels": {},
+    "actual_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "actual_v432": {
+    "actual_central_half_pixels": 142960,
+    "actual_central_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 1331,
+      "3": 0,
+      "4": 0
+    },
+    "actual_projected_bole_and_paper_pixels": 160554,
+    "actual_visible_each_sheet_pixels": {
+      "212": 1331,
+      "213": 1122
+    },
+    "actual_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 2453,
+      "3": 0,
+      "4": 0
+    }
+  },
+  "actual_v44": {
+    "actual_central_half_pixels": 143045,
+    "actual_central_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 1331,
+      "3": 1133,
+      "4": 0
+    },
+    "actual_projected_bole_and_paper_pixels": 160744,
+    "actual_visible_each_sheet_pixels": {
+      "212": 1331,
+      "213": 1122,
+      "302": 268,
+      "305": 426,
+      "314": 254,
+      "330": 746
+    },
+    "actual_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 2453,
+      "3": 1694,
+      "4": 0
+    }
+  },
+  "actual_v45": {
+    "actual_central_half_pixels": 143667,
+    "actual_central_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 1331,
+      "3": 1133,
+      "4": 3159
+    },
+    "actual_projected_bole_and_paper_pixels": 161369,
+    "actual_visible_each_sheet_pixels": {
+      "212": 1331,
+      "213": 1122,
+      "302": 268,
+      "305": 426,
+      "314": 254,
+      "330": 746,
+      "402": 1940,
+      "407": 1626,
+      "409": 622,
+      "410": 385,
+      "411": 526
+    },
+    "actual_visible_paper_group_pixels": {
+      "1": 0,
+      "2": 2453,
+      "3": 1694,
+      "4": 5099
+    }
+  },
+  "scope": "Pure mature source geometric projection/depth at actual previous f423 source camera, source neutral rest without wind/Hook, original camera aspect projection and actual source clocks, no renderer/optical attribution."
+}

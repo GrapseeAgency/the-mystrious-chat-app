@@ -1,0 +1,55 @@
+{
+  "actual_owner_rows": [
+    {
+      "actual_interior_owner_count": 183,
+      "actual_max_owner_support": 0.9993471903184417,
+      "actual_owner": 26,
+      "actual_shared_point84_core_count": 19
+    },
+    {
+      "actual_interior_owner_count": 177,
+      "actual_max_owner_support": 0.9999873850772658,
+      "actual_owner": 27,
+      "actual_shared_point84_core_count": 13
+    },
+    {
+      "actual_interior_owner_count": 205,
+      "actual_max_owner_support": 0.9972852450898811,
+      "actual_owner": 28,
+      "actual_shared_point84_core_count": 8
+    },
+    {
+      "actual_interior_owner_count": 144,
+      "actual_max_owner_support": 0.5240803115944485,
+      "actual_owner": 29,
+      "actual_shared_point84_core_count": 0
+    },
+    {
+      "actual_interior_owner_count": 111,
+      "actual_max_owner_support": 0.6202415793835623,
+      "actual_owner": 30,
+      "actual_shared_point84_core_count": 0
+    },
+    {
+      "actual_interior_owner_count": 183,
+      "actual_max_owner_support": 0.9999157780525949,
+      "actual_owner": 31,
+      "actual_shared_point84_core_count": 6
+    },
+    {
+      "actual_interior_owner_count": 153,
+      "actual_max_owner_support": 0.9962567499280376,
+      "actual_owner": 32,
+      "actual_shared_point84_core_count": 4
+    },
+    {
+      "actual_interior_owner_count": 188,
+      "actual_max_owner_support": 0.9999999945833977,
+      "actual_owner": 33,
+      "actual_shared_point84_core_count": 21
+    }
+  ],
+  "actual_parent_geometry_sha256": "89cab99c9e275e21aa06fce865107c757fd8229bc1d36f28fc801c52808e7d2a",
+  "actual_prior_adult_target_sha256": "3431d1a5d43da60444c83d63e390e36ddf63e1183a90a7754d08d88af874a125",
+  "scope": "Actual source geometry diagnosis: V46 v3 shared .84 support-core gate falsely assumes all eight source roots have equal surface chart prominence. Two existing physically partially buried/intersecting owners have measured peaks .524/.620; v4 must preserve each relative true owner core."
+}
