@@ -1,0 +1,26 @@
+{
+  "actual_parent_full_stock_sha256": "ccb12a5cfd6ba49222e211a5cb97e3ccc56fe83514c1910bd5db76cf72ee707e",
+  "candidate_author_sha256": "4dbcde32299c404c3b9fe51a77a6ab3ecd78170c1aa15e133530e5ac2a76e4d4",
+  "candidate_sha256": "fa0a51c4111bed96ff4a51e4f46054cae2a513bbb813e9f906ac31dda45f3218",
+  "effective_guard": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "result": "success",
+  "sampled_peak_rss_kib": 542472,
+  "schema": "anuxeve.sweetgum.v22-rounded-root-native-bounded-author-guard",
+  "scope": "One actual distinct physically tapered root candidate author; full independent stock and optical required.",
+  "source_audit_sha256": "21576fa2a5ff5d6cbef6de9aac5ca1a05ecb44fe533a064a631908e6e12c6091",
+  "source_author_sha256": "103bb1131f2b8b133de4d2c56d17e40db360d6b5175486c8a21603352ef8ca6f",
+  "source_chart_sha256": "1986eb3ed893f9bbc72de45b76d3848a38916be2fc8cce3e41127cacf12e73c1",
+  "source_parent_sha256": "71496ce1369d56bb9043e3affd0d8c6e17884f4698ffe9d2fd522ac3e447bd01",
+  "wall_s": 43.076
+}

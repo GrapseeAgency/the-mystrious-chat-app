@@ -1,0 +1,41 @@
+{
+  "actual_distinct_clean_no_bytecode_manifest_sha256": "5097c42924ba67e92829f7cdb4a5298147c1c33821a0a88412d2310eabbbd24f",
+  "actual_distinct_clean_roster": [
+    "author_rare_tree.py",
+    "botanical_geometry.py",
+    "botanical_nodes.py",
+    "botanical_presets.py",
+    "grounded_bark.py",
+    "paired_root_r4_curvilinear_grain.py",
+    "r7_native_bark_stratified_atlas_v2.py",
+    "reconstructed_bark_assembly.py",
+    "reconstructed_cambial_geometry.py",
+    "reconstructed_source_cache.py",
+    "source-stage-manifest.json"
+  ],
+  "actual_distinct_independent_base_factory_manifest_sha256": "a190bd0ef238646f1b26edfe518d0b7eb5213d6ea7697ba1890d491ef0a506f9",
+  "actual_old_extra_preserved": true,
+  "actual_original_expected_files_all_exact": true,
+  "actual_original_expected_source_manifest_sha256": "5097c42924ba67e92829f7cdb4a5298147c1c33821a0a88412d2310eabbbd24f",
+  "actual_original_extra_bytecode_files": [
+    {
+      "bytes": 20960,
+      "name": "grounded_bark.cpython-312.pyc",
+      "sha256": "8fde6f0e6594142e25636d17515abb9764ff66e951e7321b7396ad89e755db6c"
+    },
+    {
+      "bytes": 27099,
+      "name": "paired_root_r4_curvilinear_grain.cpython-312.pyc",
+      "sha256": "1952f60bf255f00e5f9d1b06eb5e1f17bde730d4e604aa685757d847321448c5"
+    }
+  ],
+  "actual_original_extra_top_level": [
+    "__pycache__"
+  ],
+  "actual_original_v46_full_stock_sha256": "5c5c524f4242a3d6a2dd2c69b17d557f3a8ee4b04edd6dc0399660862fbc0b67",
+  "actual_original_v46_master_sha256": "c5210795f11ca216344755d96bfd94eae059799272d0363eaf3448f27d0c935c",
+  "actual_prior_optic_output_png_absent": true,
+  "actual_unmodified_official_verify_input_passed": true,
+  "schema": "anuxeve.ginkgo.v46-pre-native-optic-stage-roster-hold-distinct-clean-source-proof",
+  "scope": "Exact original all expected sources retained. Two benign pure source chart import bytecodes triggered correct fail closed prior roster. Independently recreate pinned original source factory and exact original no-bytecode derivative; unchanged official full source verification passes distinct clean stage. Old directories preserved; no native launch."
+}

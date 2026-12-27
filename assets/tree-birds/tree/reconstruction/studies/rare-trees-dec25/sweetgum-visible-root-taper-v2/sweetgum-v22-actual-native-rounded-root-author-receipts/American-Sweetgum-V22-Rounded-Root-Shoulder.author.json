@@ -1,0 +1,171 @@
+{
+  "actual_native_chart_source": {
+    "actual_charts": {
+      "Axial.f32le": {
+        "changed_root_chart_rows": 1789,
+        "new_sha256": "e3ef1cbb7418e4979f07ccfcf0e2ab1790e65a889409e921f55aad55095bd799",
+        "old_sha256": "e73cd068f2dcfccc041270966080def9c958353747273fc6e23dbf89ea7d9e3f",
+        "raw_recalc_nonroot_diff_before_exact_preservation": 167162
+      },
+      "Birth.f32le": {
+        "changed_root_chart_rows": 0,
+        "new_sha256": "9d866028775891b1a591f3ef24ff05b69713b6eda1452a332d6d3811a129cc42",
+        "old_sha256": "9d866028775891b1a591f3ef24ff05b69713b6eda1452a332d6d3811a129cc42",
+        "raw_recalc_nonroot_diff_before_exact_preservation": 0
+      },
+      "Flow.f32le": {
+        "changed_root_chart_rows": 1551,
+        "new_sha256": "3eeddd2b9125dfd7539a57458a422f44bf52980c0718215912b8e20a9ff2fd93",
+        "old_sha256": "a756f1384eff42d509b0b5217fda9493e009ef2453a41ff8738216dcbd54b3bf",
+        "raw_recalc_nonroot_diff_before_exact_preservation": 0
+      },
+      "Radial.f32le": {
+        "changed_root_chart_rows": 1551,
+        "new_sha256": "0dde57a2c272c923ff7e1195ba2d079841f697ab4f49142fe454f292685c9ee8",
+        "old_sha256": "3f8b6797465d620a2228e2360c535e3610a92f45c58ccd78c8ccd5b870a0d189",
+        "raw_recalc_nonroot_diff_before_exact_preservation": 0
+      }
+    },
+    "actual_v22_rounded_root_source_sha256": "a016ebb876939f687cdbac58fb98b14452425b4349c871b685a383b090d2af7b",
+    "geometry_audit_sha256": "21576fa2a5ff5d6cbef6de9aac5ca1a05ecb44fe533a064a631908e6e12c6091",
+    "new_adult_sha256": "63b3c26833317295797861d77ecab812bb574377f1eae5ab18c919b2bc8e0235",
+    "retained_nonroot_vertices": 288672,
+    "root_domain_vertices": 1789,
+    "schema": "anuxeve.sweetgum.v22-rounded-root-actual-curvilinear-chart-source",
+    "scope": "Pure recalculation of rooted source material chart from exact new adult geometry. Outside root domain byte-identical. Native and optics pending."
+  },
+  "actual_native_shape_keys": [
+    {
+      "age": 0.0,
+      "changed_vertices": 0,
+      "index": 0,
+      "sha256": "bb6f987c69dbe53bb9dbf7e3b6747c139d4417731a098103a29425efba5cd7f1"
+    },
+    {
+      "age": 0.038,
+      "changed_vertices": 0,
+      "index": 1,
+      "sha256": "7818b093977258f76af64048673f3ccd1953500c038785cf4bf198bc2d90433f"
+    },
+    {
+      "age": 0.083,
+      "changed_vertices": 0,
+      "index": 2,
+      "sha256": "4eff8de3a5ec581a88e39de5853dd7fa0b708f7a8d6faaa586f7b4ba5cc3793c"
+    },
+    {
+      "age": 0.13,
+      "changed_vertices": 0,
+      "index": 3,
+      "sha256": "9771938e8a82a76136ea2cf5499af14348e3acc404e9e3da583a33d8ac2d2de9"
+    },
+    {
+      "age": 0.18,
+      "changed_vertices": 1176,
+      "index": 4,
+      "sha256": "e5d35ed5e7f7599efd2634b34875b3d1678cd5fc8eeb6da79e1e4fe228ff54ac"
+    },
+    {
+      "age": 0.236,
+      "changed_vertices": 1176,
+      "index": 5,
+      "sha256": "16b20d87bdde37f8597c072a5a70178450115b5450c32f12877d939e93427483"
+    },
+    {
+      "age": 0.29,
+      "changed_vertices": 1495,
+      "index": 6,
+      "sha256": "9115aa08919961a39277804b27c7a33908c963a08b9143f5bc6eef5481ae255f"
+    },
+    {
+      "age": 0.345,
+      "changed_vertices": 1495,
+      "index": 7,
+      "sha256": "569874de492c851987123f8d7c28934842bbc94ef97b7624161d0bc7d7561ca5"
+    },
+    {
+      "age": 0.404,
+      "changed_vertices": 1495,
+      "index": 8,
+      "sha256": "56c525382294a413ef4bab8011f03b6d6a2631183f8306aefbf79a44668d6d85"
+    },
+    {
+      "age": 0.46,
+      "changed_vertices": 1495,
+      "index": 9,
+      "sha256": "d768366d66ecd7430f50c05b4e3685b7be6fe0b52e68566104adeff2c83dea55"
+    },
+    {
+      "age": 0.516,
+      "changed_vertices": 1495,
+      "index": 10,
+      "sha256": "bfcab0667959411fe2666d667a1ae5d7bd750db1571ecd6f3e1d112bf10bb9a6"
+    },
+    {
+      "age": 0.576,
+      "changed_vertices": 1495,
+      "index": 11,
+      "sha256": "739e2248ed2ed407f5f20cb9179edabc4e100210eb48a2b0aaa7a1a43e8e7b8f"
+    },
+    {
+      "age": 0.635,
+      "changed_vertices": 1453,
+      "index": 12,
+      "sha256": "f7d20f42ab16a69e50e9b5e121a89c56a7b006c1972ad88d9f4f285ee6175e34"
+    },
+    {
+      "age": 0.691,
+      "changed_vertices": 1453,
+      "index": 13,
+      "sha256": "3725cdc250aa957ad02dd23e6f778e58952532dfe80a2133228c55ddc47133b0"
+    },
+    {
+      "age": 0.748,
+      "changed_vertices": 1411,
+      "index": 14,
+      "sha256": "04d6f38b42b2c6e7583522872b3f989538b8bbb2e6c87372483e09500b187492"
+    },
+    {
+      "age": 0.807,
+      "changed_vertices": 1411,
+      "index": 15,
+      "sha256": "6c4b2fb4dd45903957ffe491f97fc86166bf2b7056360ed8fc332e3f31bf3b79"
+    },
+    {
+      "age": 0.86,
+      "changed_vertices": 1411,
+      "index": 16,
+      "sha256": "b6f0649275a7ca5a127a090bf57cd49df595c2df0b1a7af4910b5e3a5678cc72"
+    },
+    {
+      "age": 0.906,
+      "changed_vertices": 1411,
+      "index": 17,
+      "sha256": "0acd3bae490ba9a9021685f255d22ac4d57a556547e74bd737dc507bc203597a"
+    },
+    {
+      "age": 0.955,
+      "changed_vertices": 1411,
+      "index": 18,
+      "sha256": "1cd683c5739d4e307fa9d23286adc3ec626bba264ca91ac65aad39394684204d"
+    },
+    {
+      "age": 1.0,
+      "changed_vertices": 1411,
+      "index": 19,
+      "sha256": "63b3c26833317295797861d77ecab812bb574377f1eae5ab18c919b2bc8e0235"
+    }
+  ],
+  "actual_rounded_root_source_sha256": "a016ebb876939f687cdbac58fb98b14452425b4349c871b685a383b090d2af7b",
+  "original_native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "output_bytes": 40060366,
+  "output_sha256": "fa0a51c4111bed96ff4a51e4f46054cae2a513bbb813e9f906ac31dda45f3218",
+  "pure_chart_proof_sha256": "1986eb3ed893f9bbc72de45b76d3848a38916be2fc8cce3e41127cacf12e73c1",
+  "pure_geometry_audit_sha256": "21576fa2a5ff5d6cbef6de9aac5ca1a05ecb44fe533a064a631908e6e12c6091",
+  "schema": "anuxeve.sweetgum.visible-root-taper-v22-after-repaired-age-bark-native-author",
+  "scope": "Actual candidate author, independent reopened native stock and matched optics pending; first autumn source root proof must be regenerated on new master.",
+  "source_parent_sha256": "71496ce1369d56bb9043e3affd0d8c6e17884f4698ffe9d2fd522ac3e447bd01",
+  "source_repaired_material_author_sha256": "66bcfd482f1c76b0c6f76050765bab1c2ffc70adb692508f885ff4bbb3c023e6",
+  "source_repaired_material_full_stock_sha256": "ccb12a5cfd6ba49222e211a5cb97e3ccc56fe83514c1910bd5db76cf72ee707e",
+  "source_unchanged": true
+}

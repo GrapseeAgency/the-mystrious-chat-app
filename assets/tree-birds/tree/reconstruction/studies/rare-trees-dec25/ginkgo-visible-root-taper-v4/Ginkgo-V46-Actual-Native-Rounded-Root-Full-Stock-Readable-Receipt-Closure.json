@@ -1,0 +1,31 @@
+{
+  "actual_all_native_evaluated_shader_age_matches_scene": true,
+  "actual_full_stock_native_shape_key_count": 20,
+  "actual_master_sha256": "c5210795f11ca216344755d96bfd94eae059799272d0363eaf3448f27d0c935c",
+  "actual_stock_guard_sha256": "fa4021886ffc0c9d6ef8d7c0e2ee4eecaf1c6556cc1aa440a40488199919a77a",
+  "actual_stock_sha256": "5c5c524f4242a3d6a2dd2c69b17d557f3a8ee4b04edd6dc0399660862fbc0b67",
+  "files": [
+    {
+      "bytes": 1392,
+      "path": "Ginkgo-V46-Actual-Native-Rounded-Root-Author-Readable-Receipt-Closure.json",
+      "sha256": "cb25ac29f68bfb1ac950372857027e76d9f8f993413b0c31007d7eb55a5e9973"
+    },
+    {
+      "bytes": 935,
+      "path": "Ginkgo-V46-Native-Rounded-Root-Same-Ray-Optic-Readable-Source-Closure.json",
+      "sha256": "3f737e4864d2d8917c14fc175f55b360e437854ea7f9b303c020ccc9c07c2b5e"
+    },
+    {
+      "bytes": 4743,
+      "path": "ginkgo-v46-actual-native-rounded-root-full-stock-receipts/Native-V46-Rounded-Root-Full-Readback.json",
+      "sha256": "5c5c524f4242a3d6a2dd2c69b17d557f3a8ee4b04edd6dc0399660862fbc0b67"
+    },
+    {
+      "bytes": 1215,
+      "path": "ginkgo-v46-actual-native-rounded-root-full-stock-receipts/Native-Ginkgo-V46-Rounded-Root-Full-Stock-Guard.json",
+      "sha256": "fa4021886ffc0c9d6ef8d7c0e2ee4eecaf1c6556cc1aa440a40488199919a77a"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v46-actual-native-rounded-root-full-stock-readable-receipt-closure",
+  "scope": "Actual V46 independent reopened full stock with original topology/roles, exact actual new source root keys and charts, unchanged V43 age-corrected material, four actual evaluated root geometry and age frames. Optical artist acceptance pending. Relative source receipt paths."
+}

@@ -1,0 +1,355 @@
+{
+  "actual_metric_leaf_samples": [
+    {
+      "blade_xy_unchanged": true,
+      "dorsal_midrib_additional_depression_m": 0.00021999999999999993,
+      "lower_actual_skin_z_m": 0.0008336117179808887,
+      "native_input_rib_bottom_m": 0.0004429397408844969,
+      "native_input_rib_top_m": 0.0011242836950772805,
+      "upper_actual_skin_z_m": 0.0015336117179808888,
+      "variant": 0
+    },
+    {
+      "blade_xy_unchanged": true,
+      "dorsal_midrib_additional_depression_m": 0.00021999999999999993,
+      "lower_actual_skin_z_m": 0.0008336117179808887,
+      "native_input_rib_bottom_m": 0.0004429397408844969,
+      "native_input_rib_top_m": 0.0011242836950772805,
+      "upper_actual_skin_z_m": 0.0015336117179808888,
+      "variant": 1
+    },
+    {
+      "blade_xy_unchanged": true,
+      "dorsal_midrib_additional_depression_m": 0.00021999999999999993,
+      "lower_actual_skin_z_m": 0.0008336117179808887,
+      "native_input_rib_bottom_m": 0.0004429397408844969,
+      "native_input_rib_top_m": 0.0011242836950772805,
+      "upper_actual_skin_z_m": 0.0015336117179808888,
+      "variant": 2
+    },
+    {
+      "blade_xy_unchanged": true,
+      "dorsal_midrib_additional_depression_m": 0.00021999999999999993,
+      "lower_actual_skin_z_m": 0.0008336117179808887,
+      "native_input_rib_bottom_m": 0.0004429397408844969,
+      "native_input_rib_top_m": 0.0011242836950772805,
+      "upper_actual_skin_z_m": 0.0015336117179808888,
+      "variant": 3
+    },
+    {
+      "blade_xy_unchanged": true,
+      "dorsal_midrib_additional_depression_m": 0.00021999999999999993,
+      "lower_actual_skin_z_m": 0.0008336117179808887,
+      "native_input_rib_bottom_m": 0.0004429397408844969,
+      "native_input_rib_top_m": 0.0011242836950772805,
+      "upper_actual_skin_z_m": 0.0015336117179808888,
+      "variant": 4
+    },
+    {
+      "blade_xy_unchanged": true,
+      "dorsal_midrib_additional_depression_m": 0.00021999999999999993,
+      "lower_actual_skin_z_m": 0.0008336117179808887,
+      "native_input_rib_bottom_m": 0.0004429397408844969,
+      "native_input_rib_top_m": 0.0011242836950772805,
+      "upper_actual_skin_z_m": 0.0015336117179808888,
+      "variant": 5
+    },
+    {
+      "blade_xy_unchanged": true,
+      "dorsal_midrib_additional_depression_m": 0.00021999999999999993,
+      "lower_actual_skin_z_m": 0.0008336117179808887,
+      "native_input_rib_bottom_m": 0.0004429397408844969,
+      "native_input_rib_top_m": 0.0011242836950772805,
+      "upper_actual_skin_z_m": 0.0015336117179808888,
+      "variant": 6
+    },
+    {
+      "blade_xy_unchanged": true,
+      "dorsal_midrib_additional_depression_m": 0.00021999999999999993,
+      "lower_actual_skin_z_m": 0.0008336117179808887,
+      "native_input_rib_bottom_m": 0.0004429397408844969,
+      "native_input_rib_top_m": 0.0011242836950772805,
+      "upper_actual_skin_z_m": 0.0015336117179808888,
+      "variant": 7
+    }
+  ],
+  "bark_geometry_and_graph_source_exact": true,
+  "botanical_sources": [
+    "https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200016337",
+    "https://rhodygarden.org/eb-rhododendron-arboreum/",
+    "https://apps.worldagroforestry.org/treedb2/speciesprofile.php/AFTPDFS/docs?Spid=18106"
+  ],
+  "mature_source_donors": [
+    {
+      "actual_leaf_count": 20,
+      "actual_leaf_field_vertices": 24292,
+      "detached_members_exact_local_fields": 3,
+      "material_face_counts": {
+        "rho_mature_indumentum": 5680,
+        "rho_mature_leaf_dark": 1428,
+        "rho_mature_leaf_deep": 1224,
+        "rho_mature_leaf_green": 1428,
+        "rho_mature_lower_lateral": 11228,
+        "rho_mature_lower_midrib": 1240,
+        "rho_mature_petiole": 280,
+        "rho_mature_shoot": 52
+      },
+      "nonleaf_coordinates_exact": true,
+      "primary_petiole_vertices_exact": true,
+      "topology_exact": true,
+      "variant": 0
+    },
+    {
+      "actual_leaf_count": 25,
+      "actual_leaf_field_vertices": 30549,
+      "detached_members_exact_local_fields": 3,
+      "material_face_counts": {
+        "rho_mature_indumentum": 7100,
+        "rho_mature_leaf_dark": 2040,
+        "rho_mature_leaf_deep": 1836,
+        "rho_mature_leaf_green": 1224,
+        "rho_mature_lower_lateral": 14196,
+        "rho_mature_lower_midrib": 1550,
+        "rho_mature_petiole": 350,
+        "rho_mature_shoot": 78
+      },
+      "nonleaf_coordinates_exact": true,
+      "primary_petiole_vertices_exact": true,
+      "topology_exact": true,
+      "variant": 1
+    },
+    {
+      "actual_leaf_count": 20,
+      "actual_leaf_field_vertices": 24484,
+      "detached_members_exact_local_fields": 3,
+      "material_face_counts": {
+        "rho_mature_indumentum": 5680,
+        "rho_mature_leaf_dark": 1632,
+        "rho_mature_leaf_deep": 1224,
+        "rho_mature_leaf_green": 1224,
+        "rho_mature_lower_lateral": 11396,
+        "rho_mature_lower_midrib": 1240,
+        "rho_mature_petiole": 280,
+        "rho_mature_shoot": 52
+      },
+      "nonleaf_coordinates_exact": true,
+      "primary_petiole_vertices_exact": true,
+      "topology_exact": true,
+      "variant": 2
+    },
+    {
+      "actual_leaf_count": 25,
+      "actual_leaf_field_vertices": 30325,
+      "detached_members_exact_local_fields": 3,
+      "material_face_counts": {
+        "rho_mature_indumentum": 7100,
+        "rho_mature_leaf_dark": 2652,
+        "rho_mature_leaf_deep": 1224,
+        "rho_mature_leaf_green": 1224,
+        "rho_mature_lower_lateral": 14000,
+        "rho_mature_lower_midrib": 1550,
+        "rho_mature_petiole": 350,
+        "rho_mature_shoot": 78
+      },
+      "nonleaf_coordinates_exact": true,
+      "primary_petiole_vertices_exact": true,
+      "topology_exact": true,
+      "variant": 3
+    },
+    {
+      "actual_leaf_count": 19,
+      "actual_leaf_field_vertices": 23335,
+      "detached_members_exact_local_fields": 3,
+      "material_face_counts": {
+        "rho_mature_indumentum": 5396,
+        "rho_mature_leaf_dark": 1428,
+        "rho_mature_leaf_deep": 1020,
+        "rho_mature_leaf_green": 1428,
+        "rho_mature_lower_lateral": 10892,
+        "rho_mature_lower_midrib": 1178,
+        "rho_mature_petiole": 266,
+        "rho_mature_shoot": 52
+      },
+      "nonleaf_coordinates_exact": true,
+      "primary_petiole_vertices_exact": true,
+      "topology_exact": true,
+      "variant": 4
+    },
+    {
+      "actual_leaf_count": 25,
+      "actual_leaf_field_vertices": 30293,
+      "detached_members_exact_local_fields": 3,
+      "material_face_counts": {
+        "rho_mature_indumentum": 7100,
+        "rho_mature_leaf_dark": 1224,
+        "rho_mature_leaf_deep": 2448,
+        "rho_mature_leaf_green": 1428,
+        "rho_mature_lower_lateral": 13972,
+        "rho_mature_lower_midrib": 1550,
+        "rho_mature_petiole": 350,
+        "rho_mature_shoot": 78
+      },
+      "nonleaf_coordinates_exact": true,
+      "primary_petiole_vertices_exact": true,
+      "topology_exact": true,
+      "variant": 5
+    },
+    {
+      "actual_leaf_count": 21,
+      "actual_leaf_field_vertices": 25665,
+      "detached_members_exact_local_fields": 3,
+      "material_face_counts": {
+        "rho_mature_indumentum": 5964,
+        "rho_mature_leaf_dark": 1020,
+        "rho_mature_leaf_deep": 2040,
+        "rho_mature_leaf_green": 1224,
+        "rho_mature_lower_lateral": 11928,
+        "rho_mature_lower_midrib": 1302,
+        "rho_mature_petiole": 294,
+        "rho_mature_shoot": 52
+      },
+      "nonleaf_coordinates_exact": true,
+      "primary_petiole_vertices_exact": true,
+      "topology_exact": true,
+      "variant": 6
+    },
+    {
+      "actual_leaf_count": 26,
+      "actual_leaf_field_vertices": 31634,
+      "detached_members_exact_local_fields": 3,
+      "material_face_counts": {
+        "rho_mature_indumentum": 7384,
+        "rho_mature_leaf_dark": 1428,
+        "rho_mature_leaf_deep": 2040,
+        "rho_mature_leaf_green": 1836,
+        "rho_mature_lower_lateral": 14644,
+        "rho_mature_lower_midrib": 1612,
+        "rho_mature_petiole": 364,
+        "rho_mature_shoot": 78
+      },
+      "nonleaf_coordinates_exact": true,
+      "primary_petiole_vertices_exact": true,
+      "topology_exact": true,
+      "variant": 7
+    }
+  ],
+  "native_material_or_visual_acceptance": false,
+  "preserved_donors": [
+    {
+      "adult_cam_exact": true,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "camellia-japonica",
+      "variant": 0
+    },
+    {
+      "adult_cam_exact": true,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "camellia-japonica",
+      "variant": 1
+    },
+    {
+      "adult_cam_exact": true,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "camellia-japonica",
+      "variant": 2
+    },
+    {
+      "adult_cam_exact": true,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "camellia-japonica",
+      "variant": 3
+    },
+    {
+      "adult_cam_exact": true,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "camellia-japonica",
+      "variant": 4
+    },
+    {
+      "adult_cam_exact": true,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "camellia-japonica",
+      "variant": 5
+    },
+    {
+      "adult_cam_exact": true,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "camellia-japonica",
+      "variant": 6
+    },
+    {
+      "adult_cam_exact": true,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "camellia-japonica",
+      "variant": 7
+    },
+    {
+      "adult_cam_exact": false,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "rhododendron-arboreum",
+      "variant": 0
+    },
+    {
+      "adult_cam_exact": false,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "rhododendron-arboreum",
+      "variant": 1
+    },
+    {
+      "adult_cam_exact": false,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "rhododendron-arboreum",
+      "variant": 2
+    },
+    {
+      "adult_cam_exact": false,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "rhododendron-arboreum",
+      "variant": 3
+    },
+    {
+      "adult_cam_exact": false,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "rhododendron-arboreum",
+      "variant": 4
+    },
+    {
+      "adult_cam_exact": false,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "rhododendron-arboreum",
+      "variant": 5
+    },
+    {
+      "adult_cam_exact": false,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "rhododendron-arboreum",
+      "variant": 6
+    },
+    {
+      "adult_cam_exact": false,
+      "juvenile_and_renewal_and_bud_exact": true,
+      "species": "rhododendron-arboreum",
+      "variant": 7
+    }
+  ],
+  "source_only": true,
+  "source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "f6cf73a70f25f8e071cacb51b650e08be13a0bdcc6e4b7a4bb8af9f3134edafa",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "41464b04b058a11d8f2c0663a1ec1d8f34163881da3b7a2813b9b65ac8ab1a80",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "3ba49129825c021692f867726b1ae6cbd65f9f90e04fb7dac63b54e994f0b0a1",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_mature_surface.py": "e7f44fb86a6fbb9a1730bdc703344f6179ccd5d2c60a46d145419ec25aa80f43",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  }
+}

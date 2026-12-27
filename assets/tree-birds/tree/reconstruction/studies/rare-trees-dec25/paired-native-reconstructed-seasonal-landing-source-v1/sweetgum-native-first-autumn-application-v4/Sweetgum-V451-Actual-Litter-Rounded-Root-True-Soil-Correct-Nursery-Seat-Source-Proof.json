@@ -1,0 +1,4343 @@
+{
+  "actual_all_original_rows": 478,
+  "actual_donor_terrain_triangle_clip_pairs": 2880296,
+  "actual_donors_near_new_physical_bank": 67,
+  "actual_max_raise_m": 0.005490977317094803,
+  "actual_new_terrain_envelope_sha256": "f3342cdc2d07c9e79b94f8b9f111752d8f4f53a9f29c01b7d5ae20622922ecc3",
+  "actual_nursery_donor_rows_corrected": 7,
+  "actual_nursery_rows_raised": 0,
+  "actual_regular_donor_rows_unchanged": 471,
+  "actual_rows_raised": 12,
+  "new_plan_sha256": "d9faaa4d36c1aac93aff39b2123602f7e5892b564fd5380f36342d16c50828b4",
+  "rows": [
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 11
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 13
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 15
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 17
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 20
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 26
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 32
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 41
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 45
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 47
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 57
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 45088,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004262492439973233,
+      "actual_new_worst_clearance_m": 0.0004262492439973233,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.006190503481775522,
+      "stable_id": 65
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 66
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 67
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 68
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 71
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 38552,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004790530978701158,
+      "actual_new_worst_clearance_m": 0.0004790530978701158,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0028796226251870394,
+      "stable_id": 85
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 90
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 93
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 95
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 99
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 100
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 101
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 116
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 124
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 133
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 142
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 143
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 146
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 151
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 155
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 163
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 170
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 172
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 173
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 174
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 48776,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004947044622663141,
+      "actual_new_worst_clearance_m": 0.0004947044622663141,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.00011202972382307053,
+      "stable_id": 178
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 183
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 184
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 185
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 45064,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004867826802244502,
+      "actual_new_worst_clearance_m": 0.0004867826802244502,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0005554049275815487,
+      "stable_id": 192
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 196
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 214
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 216
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 221
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 222
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 224
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 249
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 255
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 257
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 260
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 268
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 30984,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004714209372087962,
+      "actual_new_worst_clearance_m": 0.0004714209372087962,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0005581516306847334,
+      "stable_id": 272
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 305
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 332
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 369
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 372
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1155
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1157
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1158
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1161
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1163
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1169
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1179
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1186
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1187
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1188
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1189
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1193
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1194
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1209
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1215
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1221
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 54456,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0005038532540129642,
+      "actual_new_worst_clearance_m": 0.0005038532540129642,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0005973459337837994,
+      "stable_id": 1382
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1383
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1388
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 38296,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00047812111525709724,
+      "actual_new_worst_clearance_m": 0.00047812111525709724,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 7.72175844758749e-05,
+      "stable_id": 1393
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 44164,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": 0.004385853769329242,
+      "actual_new_worst_clearance_m": 0.00020000000849659024,
+      "actual_source_ground_raise_m": 0.004585853777825832,
+      "source_new_grade_bank_upper_bound_m": 0.0075620225397869945,
+      "stable_id": 1397
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 43976,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00028839983190292106,
+      "actual_new_worst_clearance_m": 0.00028839983190292106,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.001725521608022973,
+      "stable_id": 1398
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1407
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 26240,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00045318648410543104,
+      "actual_new_worst_clearance_m": 0.00045318648410543104,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 5.791557487100363e-05,
+      "stable_id": 1409
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1413
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 47064,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004914902961541639,
+      "actual_new_worst_clearance_m": 0.0004914902961541639,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0025012056139530614,
+      "stable_id": 1420
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1422
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1423
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 35148,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00047370437408408416,
+      "actual_new_worst_clearance_m": 0.00047370437408408416,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0028796226251870394,
+      "stable_id": 1432
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 36784,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": 0.002868799949458412,
+      "actual_new_worst_clearance_m": 0.00020000013483447657,
+      "actual_source_ground_raise_m": 0.0030688000842928886,
+      "source_new_grade_bank_upper_bound_m": 0.005168678326299414,
+      "stable_id": 1438
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 41556,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00048022631731488405,
+      "actual_new_worst_clearance_m": 0.00048022631731488405,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0010405035955045605,
+      "stable_id": 1471
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1629
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1638
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1640
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1650
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1653
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1665
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1667
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1686
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1723
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1731
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1732
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1736
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1784
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1928
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1930
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1931
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 2160
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9589
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9591
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9592
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9593
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9597
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9598
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9599
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9601
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9608
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9609
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9612
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 52552,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.000504606917404689,
+      "actual_new_worst_clearance_m": 0.000504606917404689,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0003785151056945324,
+      "stable_id": 9664
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9667
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9668
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 35576,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00047535487804100567,
+      "actual_new_worst_clearance_m": 0.00047535487804100567,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0008021345129236579,
+      "stable_id": 9670
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9677
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9732
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9735
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9743
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9755
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50098
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50102
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50103
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50107
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50108
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50112
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50113
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50117
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50118
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50122
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50123
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50127
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50128
+    },
+    {
+      "actor": "Leaf and falling cohort 0",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50132
+    },
+    {
+      "actor": "Nursery form 0",
+      "actual_correct_native_nursery_donor": true,
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "actual_source_nursery_donor_position_sha256": "09c98644d2f69bba8eb07099950136c6e42cbd8d20c438c4e6fbd8d120105e0c",
+      "actual_source_nursery_donor_vertex_count": 634,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 0
+    },
+    {
+      "actor": "Nursery form 0",
+      "actual_correct_native_nursery_donor": true,
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "actual_source_nursery_donor_position_sha256": "09c98644d2f69bba8eb07099950136c6e42cbd8d20c438c4e6fbd8d120105e0c",
+      "actual_source_nursery_donor_vertex_count": 634,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 8
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 18
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 22
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 23
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 24
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 25
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 36
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 42
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 49
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 62
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 64
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 48268,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": 0.005290976882583066,
+      "actual_new_worst_clearance_m": 0.000200000434511737,
+      "actual_source_ground_raise_m": 0.005490977317094803,
+      "source_new_grade_bank_upper_bound_m": 0.008341674692928791,
+      "stable_id": 70
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 74
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 75
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 33720,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0005220742053370019,
+      "actual_new_worst_clearance_m": 0.0005220742053370019,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0007456495404767338,
+      "stable_id": 76
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 48760,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004956551583845175,
+      "actual_new_worst_clearance_m": 0.0004956551583845175,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0011908544547623023,
+      "stable_id": 79
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 80
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 82
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 42784,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004832599095769448,
+      "actual_new_worst_clearance_m": 0.0004832599095769448,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0009025221224874258,
+      "stable_id": 84
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 86
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 88
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 92
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 96
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 97
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 105
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 112
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 115
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 118
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 119
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 120
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 126
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 127
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 136
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 137
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 140
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 141
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 152
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 154
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 164
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 169
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 186
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 188
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 200
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 217
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 218
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 219
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 250
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 29032,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00044626966013339934,
+      "actual_new_worst_clearance_m": 0.00044626966013339934,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0005189157091081142,
+      "stable_id": 284
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 329
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 333
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 371
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1156
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1159
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1162
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1164
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1165
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1171
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1174
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1180
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1184
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1190
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1212
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1222
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1240
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1243
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 43272,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00048540222763974756,
+      "actual_new_worst_clearance_m": 0.00048540222763974756,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0029596955282613635,
+      "stable_id": 1385
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 35664,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": 0.00020163070311162215,
+      "actual_new_worst_clearance_m": 0.00020000000350784916,
+      "actual_source_ground_raise_m": 0.0004016307066194713,
+      "source_new_grade_bank_upper_bound_m": 0.00399106414988637,
+      "stable_id": 1386
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1391
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 44624,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004883481296033333,
+      "actual_new_worst_clearance_m": 0.0004883481296033333,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.008540918119251728,
+      "stable_id": 1395
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 51000,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": 0.0006177927671453174,
+      "actual_new_worst_clearance_m": 0.0002000001886406724,
+      "actual_source_ground_raise_m": 0.0008177929557859898,
+      "source_new_grade_bank_upper_bound_m": 0.005322596873156726,
+      "stable_id": 1403
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 48560,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": 0.002357366395794553,
+      "actual_new_worst_clearance_m": 0.0001999999921240385,
+      "actual_source_ground_raise_m": 0.0025573663879185915,
+      "source_new_grade_bank_upper_bound_m": 0.008341674692928791,
+      "stable_id": 1404
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1405
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 43268,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.000488351338406237,
+      "actual_new_worst_clearance_m": 0.000488351338406237,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 6.820796988904476e-05,
+      "stable_id": 1406
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1412
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1415
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 39668,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00047933120659647034,
+      "actual_new_worst_clearance_m": 0.00047933120659647034,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 3.743637353181839e-05,
+      "stable_id": 1416
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1419
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 46424,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.000221250996888724,
+      "actual_new_worst_clearance_m": 0.000221250996888724,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.00518129940610379,
+      "stable_id": 1425
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1430
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1435
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1474
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 35328,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004736056309252866,
+      "actual_new_worst_clearance_m": 0.0004736056309252866,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.00036245258525013924,
+      "stable_id": 1475
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 27568,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00034671622492586434,
+      "actual_new_worst_clearance_m": 0.00034671622492586434,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0029596955282613635,
+      "stable_id": 1481
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1633
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1636
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1641
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1651
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1666
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1701
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1703
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1704
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1705
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1706
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1874
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1878
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 29264,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00044064448445685833,
+      "actual_new_worst_clearance_m": 0.00044064448445685833,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0006551075493916869,
+      "stable_id": 2713
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 26240,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004258557075565365,
+      "actual_new_worst_clearance_m": 0.0004258557075565365,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0013309992500580847,
+      "stable_id": 2724
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9587
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9590
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9600
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9602
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9610
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9611
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9615
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9638
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9663
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9666
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 31432,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00047029375873688267,
+      "actual_new_worst_clearance_m": 0.00047029375873688267,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0005215105484239757,
+      "stable_id": 9671
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9673
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9676
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 36604,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004763056379641557,
+      "actual_new_worst_clearance_m": 0.0004763056379641557,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0031498841126449406,
+      "stable_id": 9686
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9687
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9688
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9734
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9738
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9753
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9757
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9758
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9827
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 12762
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50099
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50104
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50109
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50114
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50119
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50124
+    },
+    {
+      "actor": "Leaf and falling cohort 1",
+      "actual_donor_terrain_triangle_clip_pairs": 51632,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": 0.0008126362669659132,
+      "actual_new_worst_clearance_m": 0.0002000001980545646,
+      "actual_source_ground_raise_m": 0.0010126364650204778,
+      "source_new_grade_bank_upper_bound_m": 0.008540918119251728,
+      "stable_id": 50129
+    },
+    {
+      "actor": "Nursery form 1",
+      "actual_correct_native_nursery_donor": true,
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "actual_source_nursery_donor_position_sha256": "33d813c99a8d7f09d344bccf198a6d5f3addf1a91a6671e6be450f9c9e3e4f35",
+      "actual_source_nursery_donor_vertex_count": 634,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1
+    },
+    {
+      "actor": "Nursery form 1",
+      "actual_correct_native_nursery_donor": true,
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "actual_source_nursery_donor_position_sha256": "33d813c99a8d7f09d344bccf198a6d5f3addf1a91a6671e6be450f9c9e3e4f35",
+      "actual_source_nursery_donor_vertex_count": 634,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 5
+    },
+    {
+      "actor": "Nursery form 1",
+      "actual_correct_native_nursery_donor": true,
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "actual_source_nursery_donor_position_sha256": "33d813c99a8d7f09d344bccf198a6d5f3addf1a91a6671e6be450f9c9e3e4f35",
+      "actual_source_nursery_donor_vertex_count": 634,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 10
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 12
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 14
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 16
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 19
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 21
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 27
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 28
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 31
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 33
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 34
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 35
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 39
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 43
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 44
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 46
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 48
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 51
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 52
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 56
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 62668,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0005293281660456685,
+      "actual_new_worst_clearance_m": 0.0005293281660456685,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.00567653076723218,
+      "stable_id": 59
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 48240,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.000492802342425401,
+      "actual_new_worst_clearance_m": 0.000492802342425401,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0021170114632695913,
+      "stable_id": 60
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 61
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 63
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 69
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 47896,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00049382201106728,
+      "actual_new_worst_clearance_m": 0.00049382201106728,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0019927840221498627,
+      "stable_id": 72
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 81
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 83
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 52532,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": 0.0009154584323000587,
+      "actual_new_worst_clearance_m": 0.00020000000307891005,
+      "actual_source_ground_raise_m": 0.0011154584353789687,
+      "source_new_grade_bank_upper_bound_m": 0.004300311382394284,
+      "stable_id": 89
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 91
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 94
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 98
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 104
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 106
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 107
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 108
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 109
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 110
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 111
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 114
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 117
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 121
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 122
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 125
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 128
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 134
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 144
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 147
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 148
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 149
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 150
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 153
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 156
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 160
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 162
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 165
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 168
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 171
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 60984,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00013102592064672108,
+      "actual_new_worst_clearance_m": 0.00020000013618403072,
+      "actual_source_ground_raise_m": 6.897421553730965e-05,
+      "source_new_grade_bank_upper_bound_m": 0.0033983758185058832,
+      "stable_id": 176
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 177
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 64376,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0005278032432392498,
+      "actual_new_worst_clearance_m": 0.0005278032432392498,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0010450686822878197,
+      "stable_id": 180
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 57724,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0005123477727525289,
+      "actual_new_worst_clearance_m": 0.0005123477727525289,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.00755502050742507,
+      "stable_id": 181
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 182
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 187
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 26400,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004175285209176453,
+      "actual_new_worst_clearance_m": 0.0004175285209176453,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0004297848790884018,
+      "stable_id": 190
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 194
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 36444,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004762071931816397,
+      "actual_new_worst_clearance_m": 0.0004762071931816397,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0003909615334123373,
+      "stable_id": 197
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 198
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 213
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 215
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 220
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 248
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 251
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 254
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 53420,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0005097757737920175,
+      "actual_new_worst_clearance_m": 0.0005097757737920175,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.00010845158249139786,
+      "stable_id": 256
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 59620,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0005262411294945975,
+      "actual_new_worst_clearance_m": 0.0005262411294945975,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.008341674692928791,
+      "stable_id": 259
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 40948,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00048109597751175574,
+      "actual_new_worst_clearance_m": 0.00048109597751175574,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0012176553718745708,
+      "stable_id": 261
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 264
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 277
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 297
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 331
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 367
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 368
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 370
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 376
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1160
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1166
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1170
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1175
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1177
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1181
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1191
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1192
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1219
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1239
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1297
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1379
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1380
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1381
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1384
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 54648,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0005096684604518021,
+      "actual_new_worst_clearance_m": 0.0005096684604518021,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0019927840221498627,
+      "stable_id": 1389
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1396
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 51892,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0005014865070456106,
+      "actual_new_worst_clearance_m": 0.0005014865070456106,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 5.325186066329479e-06,
+      "stable_id": 1399
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1400
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 47584,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004943349774846058,
+      "actual_new_worst_clearance_m": 0.0004943349774846058,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.00029526581056416035,
+      "stable_id": 1401
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 41604,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00048297608598823257,
+      "actual_new_worst_clearance_m": 0.00048297608598823257,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0003785151056945324,
+      "stable_id": 1402
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 33168,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004721519725539641,
+      "actual_new_worst_clearance_m": 0.0004721519725539641,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 5.354173481464386e-05,
+      "stable_id": 1411
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1417
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1421
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 37104,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004766863803190788,
+      "actual_new_worst_clearance_m": 0.0004766863803190788,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0010802666656672955,
+      "stable_id": 1424
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1428
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 32448,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004714616851593757,
+      "actual_new_worst_clearance_m": 0.0004714616851593757,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0009025221224874258,
+      "stable_id": 1433
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1434
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1437
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1439
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1441
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1472
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1476
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1632
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1635
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1637
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1639
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1643
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1645
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1646
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1647
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1649
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1655
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1684
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1702
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1716
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1932
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1934
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 2617
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9588
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9596
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9603
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9604
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9614
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9649
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 47456,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004913231272059206,
+      "actual_new_worst_clearance_m": 0.0004913231272059206,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.000615578202996403,
+      "stable_id": 9665
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 33808,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": 0.0016795055965138504,
+      "actual_new_worst_clearance_m": 0.00020000010019262339,
+      "actual_source_ground_raise_m": 0.0018795056967064738,
+      "source_new_grade_bank_upper_bound_m": 0.005911652464419603,
+      "stable_id": 9674
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9691
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9733
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9752
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9754
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9809
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 10051
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 12800
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50100
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50105
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50110
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50115
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 49984,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004994796885236623,
+      "actual_new_worst_clearance_m": 0.0004994796885236623,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 1.3997778296470642e-06,
+      "stable_id": 50120
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50125
+    },
+    {
+      "actor": "Leaf and falling cohort 2",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50130
+    },
+    {
+      "actor": "Nursery form 2",
+      "actual_correct_native_nursery_donor": true,
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "actual_source_nursery_donor_position_sha256": "9fa1b2f0253cc76a50a7151e4857ef4cc97090b00dae684fe763fcc8fd5a66e1",
+      "actual_source_nursery_donor_vertex_count": 634,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 2
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 40
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 58
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 41864,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00048256823799980655,
+      "actual_new_worst_clearance_m": 0.00048256823799980655,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0014425826375372708,
+      "stable_id": 73
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 87
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 113
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 123
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 135
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 145
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 175
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 179
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 48516,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": 0.003012908896898008,
+      "actual_new_worst_clearance_m": 0.00020000008446993765,
+      "actual_source_ground_raise_m": 0.0032129089813679457,
+      "source_new_grade_bank_upper_bound_m": 0.008540918119251728,
+      "stable_id": 247
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 258
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 269
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 270
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 271
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 330
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 398
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1168
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1236
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 35512,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00047407859336108743,
+      "actual_new_worst_clearance_m": 0.00047407859336108743,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0022632032341789454,
+      "stable_id": 1387
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 41700,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00048216648161350517,
+      "actual_new_worst_clearance_m": 0.00048216648161350517,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0039058999391272664,
+      "stable_id": 1390
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1392
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 51132,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": 0.0030637801252847777,
+      "actual_new_worst_clearance_m": 0.00020000025624574563,
+      "actual_source_ground_raise_m": 0.0032637803815305233,
+      "source_new_grade_bank_upper_bound_m": 0.00807214342057705,
+      "stable_id": 1394
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1408
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1429
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1473
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1479
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1630
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1631
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1644
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1648
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1652
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1692
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1725
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 1938
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 2712
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 45264,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004885790274498634,
+      "actual_new_worst_clearance_m": 0.0004885790274498634,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 1.0353047400712967e-05,
+      "stable_id": 9669
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 41276,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004818267506292743,
+      "actual_new_worst_clearance_m": 0.0004818267506292743,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.00043979519978165627,
+      "stable_id": 9672
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9736
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 9737
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 12827
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 27968,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.00046886591496402897,
+      "actual_new_worst_clearance_m": 0.00046886591496402897,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 3.712717443704605e-05,
+      "stable_id": 40765
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50101
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50106
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50111
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50116
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 48728,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": -0.0004943195578203862,
+      "actual_new_worst_clearance_m": 0.0004943195578203862,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0001593905035406351,
+      "stable_id": 50121
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50126
+    },
+    {
+      "actor": "Leaf and falling cohort 3",
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 50131
+    },
+    {
+      "actor": "Nursery form 3",
+      "actual_correct_native_nursery_donor": true,
+      "actual_donor_terrain_triangle_clip_pairs": 0,
+      "actual_full_donor_vs_new_soil_envelope_max_penetration_m": null,
+      "actual_new_worst_clearance_m": null,
+      "actual_source_ground_raise_m": 0.0,
+      "actual_source_nursery_donor_position_sha256": "bc7e939f571087865cb0d91317a8d2ee10b6be445b765b31765fb210239437cb",
+      "actual_source_nursery_donor_vertex_count": 634,
+      "source_new_grade_bank_upper_bound_m": 0.0,
+      "stable_id": 7
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v451.actual-donor-final-seat-v221-physical-soil-source",
+  "scope": "Prior471 exact regular donor clips retained; seven actual nursery-form donor meshes explicitly rechecked against same V221 physical soil envelope, preserve all original stable IDs/XY/scales/clocks. Continuous early flight and native separate.",
+  "source_physical_new_terrain_proof_sha256": "034461b88c9283d28b9b46c02130cf58adc8631a97d876ca7025e6cecb7fd4ee",
+  "source_prior_v43_plan_sha256": "b47290ce84034d7b82c7d5cffc79bcc882ce0b09b5084fefcf6ec0f230f0c0fe",
+  "source_prior_v45_plan_sha256": "11eae38fbf975c1c9024e1a06ec4a98c1e6fc1a774f5e18cc6f041fbc4462227",
+  "source_prior_v45_proof_sha256": "b74868fdeb933183851c2465e84e488be5db1cdc707b004675d1e58185f961ae"
+}

@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "bytes": 1703,
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-V46-Actual-Native-Rounded-Root-Full-Stock-Readable-Receipt-Closure.json",
+      "sha256": "caf3ba9dd76bcd745c0e39bf90109e617a663d16db3debeb52501ce2f173e739"
+    },
+    {
+      "bytes": 2124,
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-V46-Optic-Stage-Roster-Hold-Distinct-Clean-Source-Proof.json",
+      "sha256": "d7f93e30faf2b50d33a26628ecfeeea44da01e0def005853dd4ff65baebd9514"
+    },
+    {
+      "bytes": 9465,
+      "path": "ginkgo-visible-root-taper-v4/guard_ginkgo_v46_rounded_root_same_rays_exact_clean_stage_v2.py",
+      "sha256": "81f5d06d0bb306ebbbaeae5053060933bc16d60a7f2d465a84a1a11ead993cac"
+    },
+    {
+      "bytes": 12074,
+      "path": "ginkgo-visible-root-taper-v4/guard_ginkgo_v461_rounded_root_variable_soil_author_stock_exact_clean_stage_v2.py",
+      "sha256": "fbfbabc7f42d692953482453112339f8498db3748d5c40d372a4216d959fec92"
+    },
+    {
+      "bytes": 1250,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-V54-Integrated-Cortex-Soil-Native-Source-Closure.json",
+      "sha256": "a82cd05fc2b0b3b2173dac4c6913912252f5a77c1933f29b20a16b3de0a0fb32"
+    },
+    {
+      "bytes": 12702,
+      "path": "ginkgo-physical-cortex-v5/guard_ginkgo_v54_integrated_cortex_soil_author_stock_exact_clean_stage_v2.py",
+      "sha256": "e19ca9d5f2e8a169af68ecdd96e56bdb3e9a4056707e6a8b653f35dbfbfb983c"
+    },
+    {
+      "bytes": 11315,
+      "path": "ginkgo-physical-cortex-v5/guard_ginkgo_physical_cortex_v532_author_stock_exact_clean_stage_v2.py",
+      "sha256": "57a02b456fee9036b3cf0e2d3e690490737bc29277071e722380076218cc4cff"
+    },
+    {
+      "bytes": 6742,
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/prepare_native_ginkgo_stage.py",
+      "sha256": "da54eed665fa79f49de30bbaee6cfe9fbf75397bb2432a8ca2b0ffddb533637e"
+    },
+    {
+      "bytes": 2004,
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/derive_ginkgo_stage_no_embedded_bytecode.py",
+      "sha256": "61e1f846f55cee215195be685b6701f9a5786ecb1221245c66a7353b32dd3f65"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v46-exact-clean-stage-optic-and-next-native-guards-readable-source-closure",
+  "scope": "Actual previous V46 optical preflight source roster hold and independent exact original no-bytecode stage reconstruction. Same historical optics/caps and all source roster predicates preserved. Distinct future physical cortex/soil/integrated guards bound exact clean stage. No native launch. Paths relative project root."
+}

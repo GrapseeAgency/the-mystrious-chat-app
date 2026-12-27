@@ -1,0 +1,72 @@
+{
+  "botanical_sources": [
+    "https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200016337",
+    "https://rhodygarden.org/eb-rhododendron-arboreum/",
+    "https://apps.worldagroforestry.org/treedb2/speciesprofile.php/AFTPDFS/docs?Spid=18106"
+  ],
+  "candidate_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "f6cf73a70f25f8e071cacb51b650e08be13a0bdcc6e4b7a4bb8af9f3134edafa",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "41464b04b058a11d8f2c0663a1ec1d8f34163881da3b7a2813b9b65ac8ab1a80",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "3ba49129825c021692f867726b1ae6cbd65f9f90e04fb7dac63b54e994f0b0a1",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "native_material_or_visual_acceptance": false,
+  "ordinary_changed_source": {
+    "author.py": "f6cf73a70f25f8e071cacb51b650e08be13a0bdcc6e4b7a4bb8af9f3134edafa",
+    "organs.py": "3ba49129825c021692f867726b1ae6cbd65f9f90e04fb7dac63b54e994f0b0a1",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3"
+  },
+  "ordinary_replay_support": {
+    "audit_rhododendron_u1_mature_surface_source.py": "327928fee579d58a26ac2485ee7616365db940a411f58b1d52f4c29d70c94622",
+    "prepare_rhododendron_u1_mature_surface_source.py": "b2029a72c91a3bab9d6725d73ca99a7929e95e01b38564a44e20da40c01557f7",
+    "rhododendron-r3u1-mature-surface-source-audit.json": "2aa3c19ff08b153501109eb573cccf13398d0def779f41264ec5e0bbb6e0721f",
+    "rhododendron-r3u2-added-physical-plate-shader-source-scope.json": "26bf99578921aa3a2286a226cd212c2c915251f3863f026e8d23f7ca7fd1c2ff",
+    "rhododendron-r3u2-independent-cold-source-replay.json": "7dc454a306822df4011df084a815aad563a349ca6fa0c368e0dcb48d0a9f7ac2",
+    "rhododendron_mature_surface.py": "e7f44fb86a6fbb9a1730bdc703344f6179ccd5d2c60a46d145419ec25aa80f43",
+    "rhododendron_mature_surface_u2.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3"
+  },
+  "prior_T2_source_closure_sha256": "2b36768d3a78f83f4af08c958eabc10189c26b2cc6f0accc9984b2cf8bb62752",
+  "prior_T2_specimen_manifest_sha256": "43b60cca27845415c46a8dc505c6ed482b52d73a8d7798668e2125d1032e0ba9",
+  "prior_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "dd7f95de2fd2e3940487e9d7eba263a81f8672e3966edca3f95f01a6d7058ec1",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "41464b04b058a11d8f2c0663a1ec1d8f34163881da3b7a2813b9b65ac8ab1a80",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "20d4d63339441e24d72eb79f0438e16d7c4fef6f27c49c3d675213cb26e743f3",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "source_art_audit_summary": {
+    "actual_dorsal_added_depression_m": 0.00022,
+    "actual_dorsal_midrib_samples": 8,
+    "actual_mature_Rhodo_spray_variants": 8,
+    "actual_mature_leaf_blades": 181,
+    "detached_members_exact_field_remap": 24,
+    "exact_preserved_Cam_and_Rhodo_young_variants": 16,
+    "mature_leaf_local_metric_vertices": 220577,
+    "u2_only_shader_addition_after_u1_geometry_proof": true
+  },
+  "source_only": true
+}

@@ -1,0 +1,25 @@
+{
+  "actual_author_guard_sha256": "b149eb6c6ed42615da610da87d709988f90f9da1fa3b0089f6e718bf2677e825",
+  "actual_author_sha256": "4dbcde32299c404c3b9fe51a77a6ab3ecd78170c1aa15e133530e5ac2a76e4d4",
+  "actual_master_bytes": 40060366,
+  "actual_master_sha256": "fa0a51c4111bed96ff4a51e4f46054cae2a513bbb813e9f906ac31dda45f3218",
+  "files": [
+    {
+      "bytes": 2927,
+      "path": "Sweetgum-V22-Rounded-Root-Physical-Source-Closure.json",
+      "sha256": "6f3ef2c225e29f800b284583affc17b73327864659743a4b4387cd418608ff3e"
+    },
+    {
+      "bytes": 6434,
+      "path": "sweetgum-v22-actual-native-rounded-root-author-receipts/American-Sweetgum-V22-Rounded-Root-Shoulder.author.json",
+      "sha256": "4dbcde32299c404c3b9fe51a77a6ab3ecd78170c1aa15e133530e5ac2a76e4d4"
+    },
+    {
+      "bytes": 1201,
+      "path": "sweetgum-v22-actual-native-rounded-root-author-receipts/Native-Sweetgum-V22-Rounded-Root-Author-Guard.json",
+      "sha256": "b149eb6c6ed42615da610da87d709988f90f9da1fa3b0089f6e718bf2677e825"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v22-actual-native-rounded-root-author-readable-receipt-closure",
+  "scope": "Actual native physically rounded root candidate author after actual V2 full stock. First attempt host memory preflight held (no native run); distinct later eligible author output. Independent actual full stock and native visual separate. Original native binary held local. Paths relative this directory."
+}

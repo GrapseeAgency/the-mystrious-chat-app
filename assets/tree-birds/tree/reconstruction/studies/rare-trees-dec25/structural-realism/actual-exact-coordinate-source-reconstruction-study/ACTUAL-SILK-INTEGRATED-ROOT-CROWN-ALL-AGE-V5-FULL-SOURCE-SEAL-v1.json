@@ -1,0 +1,27 @@
+{
+  "scope": "Actual new V5 integrated root-crown all-age source seal: new continuous radial roof graph exact quadratic no folds, old upper retained, all distal/low branch soil seats, all changed-region other wood, all transition self strict halfdates. No NEW unresolved contact. 1,081 old latent early apex upper-band exact inherited contacts preserved and independently replayed as unchanged prior geometry; old apex defect NOT claimed fixed. Sub-halfdate 3D unrelated collision and native artistic/optical acceptance held.",
+  "actual_new_integrated_crown_full_source_seal_pass": true,
+  "actual_full_halfdate_distal_and_low_branch_seating_pass": true,
+  "actual_full_halfdate_other_wood_pass": true,
+  "actual_full_halfdate_new_transition_self_contact_pass": true,
+  "actual_all_source_halfdates": 1679,
+  "actual_inherited_old_latent_apex_contact_count_not_fixed": 1081,
+  "actual_continuous_xy_roof_source_receipt_sha256": "885ff791053ba101d63c67693c363793e8f4b083e72da2ec5ff7d1c4f43a679a",
+  "actual_full_distal_soil_low_branch_source_seal_sha256": "968f17a3c1ea328e681cc7e73a673d5a681e6f709cd29c0f288ebd53055bcbf5",
+  "actual_full_other_wood_source_seal_sha256": "6dbb46902b90ddca861221f7d4321ede7a7bc6ecd45ea044b0a323b104f6f6f1",
+  "actual_full_transition_source_receipts": {
+    "actual-silk-integrated-root-crown-all-halfdate-transition-self-v1/0-199.json": "20f26948f715c3232691e446d38eae2e35d87f8636f5a04662e8f733807de2e7",
+    "actual-silk-integrated-root-crown-all-halfdate-transition-self-v1/200-399.json": "bdde2fc14165053317f527c7aea140b16dc1844cb9c13dd13777851a802cc111",
+    "actual-silk-integrated-root-crown-all-halfdate-transition-self-v1/400-599.json": "9e62252dacf5bbf6e386157f92e56882a8e7ed2811cab03434a0e24209d72caf",
+    "actual-silk-integrated-root-crown-all-halfdate-transition-self-v1/600-799.json": "b59321bfc2f3f278e07ed21795998dd4a204f768c054f6918023217175fad426",
+    "actual-silk-integrated-root-crown-all-halfdate-transition-self-v1/800-999.json": "3e8d46224b2e2e81289b4ed934aa84d9962a9c7b3fe43495179c72afbf5d996a",
+    "actual-silk-integrated-root-crown-all-halfdate-transition-self-v1/1000-1199.json": "2e1ee6859b1f20153513d3db1a619aae2462e247327eaafde1953b487222a5ac",
+    "actual-silk-integrated-root-crown-all-halfdate-transition-self-v1/1200-1399.json": "97fbb8749d7d5d48db5636c60d1c9ca30e2918d044f525772b7e8a5833576b0a",
+    "actual-silk-integrated-root-crown-all-halfdate-transition-self-v1/1400-1599.json": "54fc3eb98245b52d38451f59679eef89abab61747d7d4ca0fa7f821fe539c780",
+    "actual-silk-integrated-root-crown-all-halfdate-transition-self-v1/1600-1678.json": "a937a5a4e3d7d8bbc7b833fc0bd270cf00afd43f391a114a4c3ff36666d73c16"
+  },
+  "actual_exact_inherited_latent_apex_replay_sha256": "8e04382b8767b1eb7e7b7369477552ec4837a72c4d905e728af9db43ecc75702",
+  "actual_new_transition_narrow_source_checks": 8553895,
+  "actual_continuous_old_upper_above_roof_lower_m": 0.26842549443244934,
+  "actual_continuous_roof_above_buried_under_lower_m": 0.036933320574462414
+}

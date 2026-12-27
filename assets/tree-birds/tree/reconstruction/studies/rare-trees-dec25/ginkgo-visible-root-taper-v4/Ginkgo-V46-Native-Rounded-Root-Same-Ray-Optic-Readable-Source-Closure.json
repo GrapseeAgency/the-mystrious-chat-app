@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "bytes": 1392,
+      "path": "Ginkgo-V46-Actual-Native-Rounded-Root-Author-Readable-Receipt-Closure.json",
+      "sha256": "cb25ac29f68bfb1ac950372857027e76d9f8f993413b0c31007d7eb55a5e9973"
+    },
+    {
+      "bytes": 12258,
+      "path": "render_ginkgo_v46_rounded_root_same_rays.py",
+      "sha256": "c4b08ee7974f8ad6dffff395e18aa682721da0127b8b6e34a866d71bdb24dc0b"
+    },
+    {
+      "bytes": 8829,
+      "path": "guard_ginkgo_v46_rounded_root_same_rays.py",
+      "sha256": "a682ae667cd7eeb4c48a53303a475099349d7a8326d39451ef4473bfc10994e0"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v46-actual-native-rounded-root-same-ray-optic-source-closure",
+  "scope": "Strict same historical camera/rays candidate optical source after actual full independent native root and repaired age material stock. Actual V46 native author receipt pinned, independent stock and render pending. Paths relative this directory."
+}

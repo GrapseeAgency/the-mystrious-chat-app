@@ -1,0 +1,119 @@
+{"kind": "actual-stocked-physical-art-optic", "pinManifestSHA256": "d2cd2588ee2051f1aad4955328548737e9a0d3068391bc5fc6ccf34992e7f7f0", "binarySHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4", "asAndProcessRssUpperBoundBytes": 2684354560, "CPUs": [0, 1], "fileCapBytes": 134217728, "wallBudgetSec": 150, "HostFreeMemoryBefore": 6245998592, "diskBefore": 57560100864, "envKeyCount": 21, "network": "mandatory child unprivileged seccomp; no fallback", "denoising": false}
+MAGNOLIA_OFFLINE_CAPABILITY {"outerFilters":1,"childFilters":2,"seccompMode":2,"noNewPrivileges":1,"twoCPUIds":[0,1],"rawAddressLimitBytes":[2684354560,2684354560],"environmentKeyCount":21,"deniedNativeSyscalls":["socket","socketpair","connect","bind","listen","accept","accept4","sendto","sendmsg","sendmmsg","recvfrom","recvmsg","recvmmsg","shutdown","getsockname","getpeername","setsockopt","getsockopt","io_uring_setup","io_uring_enter","io_uring_register","pidfd_getfd","ptrace","bpf","setns","unshare"],"ordinarySocketProbesErrno":{"IPv4":1,"IPv6":1,"AF_UNIX":1,"socketpair":1},"capabilityRSSKiB":9472,"nativeStarted":false}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/workspace/shared/rare-trees-dec25/rising-sun-redbud/reconstructed-native-local-bark-finish-v2/Redbud-Fresh-Local-Bark-Finish.blend"
+Fra:282 Mem:357.78M (Peak 357.78M) | Time:00:00.97 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • young heart
+Fra:282 Mem:357.84M (Peak 357.84M) | Time:00:01.01 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Rooted perennial cambium; shared-vertex host collars
+Fra:282 Mem:369.34M (Peak 370.19M) | Time:00:01.55 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • dormant bud
+Fra:282 Mem:369.54M (Peak 370.19M) | Time:00:02.54 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • age-fill leaf
+Fra:282 Mem:370.77M (Peak 371.08M) | Time:00:02.59 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • leader lateral winter bud
+Fra:282 Mem:370.81M (Peak 371.08M) | Time:00:02.65 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Garden edge actual canopy 1-9
+Fra:282 Mem:374.52M (Peak 374.52M) | Time:00:02.68 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Garden edge actual canopy 1-4
+Fra:282 Mem:380.16M (Peak 380.16M) | Time:00:02.72 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Garden edge actual canopy 1-2
+Fra:282 Mem:379.81M (Peak 381.16M) | Time:00:02.81 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • nursery leaf
+Fra:282 Mem:380.05M (Peak 381.16M) | Time:00:02.83 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Nursery true leaf | anatomical veins and real petiole
+Fra:282 Mem:380.62M (Peak 381.16M) | Time:00:02.84 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • flower cluster 0
+Fra:282 Mem:380.62M (Peak 381.16M) | Time:00:02.84 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Cercis fascicle 1 | individual 5-part pea flowers
+Fra:282 Mem:380.99M (Peak 381.16M) | Time:00:02.85 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | C2 fine curved meadow blades • rooted gradients
+Fra:282 Mem:382.73M (Peak 382.73M) | Time:00:02.85 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • flower cluster 1
+Fra:282 Mem:382.73M (Peak 382.73M) | Time:00:02.86 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Cercis fascicle 2 | individual 5-part pea flowers
+Fra:282 Mem:391.31M (Peak 391.31M) | Time:00:02.88 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • flower cluster 2
+Fra:282 Mem:391.31M (Peak 391.31M) | Time:00:02.88 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Cercis fascicle 3 | individual 5-part pea flowers
+Fra:282 Mem:396.81M (Peak 396.81M) | Time:00:02.91 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • juvenile leaf
+Fra:282 Mem:396.81M (Peak 396.81M) | Time:00:02.91 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • young heart
+Fra:282 Mem:396.81M (Peak 396.81M) | Time:00:02.91 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • adult leaf 0
+Fra:282 Mem:396.81M (Peak 396.81M) | Time:00:02.91 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Mature lamina donor 1 | distinct anatomy
+Fra:282 Mem:396.86M (Peak 396.86M) | Time:00:02.91 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • adult leaf 1
+Fra:282 Mem:396.86M (Peak 396.86M) | Time:00:02.92 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Mature lamina donor 2 | distinct anatomy
+Fra:282 Mem:396.90M (Peak 396.90M) | Time:00:02.92 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • adult leaf 2
+Fra:282 Mem:396.90M (Peak 396.90M) | Time:00:02.92 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Mature lamina donor 3 | distinct anatomy
+Fra:282 Mem:396.95M (Peak 396.95M) | Time:00:02.92 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • adult leaf 3
+Fra:282 Mem:396.95M (Peak 396.95M) | Time:00:02.92 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Mature lamina donor 4 | distinct anatomy
+Fra:282 Mem:396.99M (Peak 396.99M) | Time:00:02.92 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • dormant bud
+Fra:282 Mem:396.99M (Peak 396.99M) | Time:00:02.92 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Cercis naked red-brown bud on old node
+Fra:282 Mem:397.00M (Peak 397.00M) | Time:00:02.92 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • next-year bud
+Fra:282 Mem:397.00M (Peak 397.00M) | Time:00:02.92 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • age-fill leaf
+Fra:282 Mem:397.00M (Peak 397.00M) | Time:00:02.92 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • flat pods
+Fra:282 Mem:397.00M (Peak 397.00M) | Time:00:02.92 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Cercis leathery flat legumes, paired on short hanging stems
+Fra:282 Mem:400.05M (Peak 400.05M) | Time:00:03.02 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • leader juvenile leaf
+Fra:282 Mem:400.05M (Peak 400.05M) | Time:00:03.03 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Upper leader true young lamina | same measured leaf anatomy
+Fra:282 Mem:400.10M (Peak 400.10M) | Time:00:03.03 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • leader active shoot apex
+Fra:282 Mem:400.10M (Peak 400.10M) | Time:00:03.03 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Advancing live Cercis shoot apex (not dormant terminal bud)
+Fra:282 Mem:400.12M (Peak 400.12M) | Time:00:03.03 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • leader lateral winter bud
+Fra:282 Mem:400.12M (Peak 400.12M) | Time:00:03.03 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Cercis naked red-brown bud on old node.001
+Fra:282 Mem:400.14M (Peak 400.14M) | Time:00:03.04 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Attachment cloud • juvenile node leaf
+Fra:282 Mem:400.14M (Peak 400.14M) | Time:00:03.04 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Additional fixed juvenile nodes | shared exact existing nursery
+Fra:282 Mem:400.17M (Peak 400.17M) | Time:00:03.04 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Synchronizing object | Continuous garden valley to horizon; dense rooted foreground
+Fra:282 Mem:405.90M (Peak 408.89M) | Time:00:03.54 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Initializing
+Fra:282 Mem:296.38M (Peak 408.89M) | Time:00:03.84 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Waiting for render to start
+Fra:282 Mem:296.38M (Peak 408.89M) | Time:00:03.85 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:282 Mem:296.38M (Peak 408.89M) | Time:00:03.85 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Scene
+Fra:282 Mem:296.38M (Peak 408.89M) | Time:00:03.85 | Mem:0.00M, Peak:0.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Shaders
+Fra:282 Mem:296.60M (Peak 408.89M) | Time:00:03.86 | Mem:0.14M, Peak:0.14M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Procedurals
+Fra:282 Mem:296.60M (Peak 408.89M) | Time:00:03.86 | Mem:0.14M, Peak:0.14M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Background
+Fra:282 Mem:296.60M (Peak 408.89M) | Time:00:03.86 | Mem:0.14M, Peak:0.14M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Camera
+Fra:282 Mem:296.60M (Peak 408.89M) | Time:00:03.86 | Mem:0.14M, Peak:0.14M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Meshes Flags
+Fra:282 Mem:296.60M (Peak 408.89M) | Time:00:03.86 | Mem:0.14M, Peak:0.14M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Objects
+Fra:282 Mem:296.60M (Peak 408.89M) | Time:00:03.86 | Mem:0.14M, Peak:0.14M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:282 Mem:298.20M (Peak 408.89M) | Time:00:03.88 | Mem:1.68M, Peak:1.68M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:282 Mem:298.20M (Peak 408.89M) | Time:00:03.88 | Mem:1.68M, Peak:1.68M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Particle Systems
+Fra:282 Mem:298.20M (Peak 408.89M) | Time:00:03.88 | Mem:1.68M, Peak:1.68M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:282 Mem:298.20M (Peak 408.89M) | Time:00:03.88 | Mem:1.68M, Peak:1.68M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Meshes
+Fra:282 Mem:304.69M (Peak 408.89M) | Time:00:03.98 | Mem:1.68M, Peak:1.68M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Mesh | Computing attributes
+Fra:282 Mem:315.69M (Peak 408.89M) | Time:00:04.03 | Mem:1.68M, Peak:1.68M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.04 | Mem:12.21M, Peak:12.21M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Backdrop actual deciduous foliage prototype 3 22/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.04 | Mem:12.21M, Peak:12.21M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Nursery true leaf | anatomical veins and real petiole 1/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.08 | Mem:12.71M, Peak:12.71M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Nursery true leaf | anatomical veins and real petiole 1/22 | Building BVH 0%
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.09 | Mem:12.75M, Peak:12.76M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Cercis fascicle 1 | individual 5-part pea flowers 2/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.10 | Mem:13.50M, Peak:13.58M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Cercis fascicle 2 | individual 5-part pea flowers 3/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.10 | Mem:13.74M, Peak:13.85M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Cercis fascicle 3 | individual 5-part pea flowers 4/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.10 | Mem:13.98M, Peak:14.47M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Backdrop actual deciduous foliage prototype 1 21/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.11 | Mem:14.74M, Peak:14.87M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Nursery true leaf | anatomical veins and real petiole 5/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.11 | Mem:14.78M, Peak:14.87M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Mature lamina donor 1 | distinct anatomy 6/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.12 | Mem:15.08M, Peak:15.10M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Mature lamina donor 2 | distinct anatomy 7/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.12 | Mem:15.12M, Peak:15.13M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Mature lamina donor 3 | distinct anatomy 8/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.13 | Mem:15.16M, Peak:15.17M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Mature lamina donor 4 | distinct anatomy 9/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.13 | Mem:15.51M, Peak:15.52M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Cercis naked red-brown bud on old node 10/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.13 | Mem:15.53M, Peak:15.54M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Cercis naked red-brown bud on old node 11/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.13 | Mem:15.55M, Peak:15.56M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Nursery true leaf | anatomical veins and real petiole 12/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.13 | Mem:15.75M, Peak:15.76M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Cercis leathery flat legumes, paired on short hanging stems 13/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.13 | Mem:15.80M, Peak:15.82M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Upper leader true young lamina | same measured leaf anatomy 14/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.13 | Mem:15.83M, Peak:15.85M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Advancing live Cercis shoot apex (not dormant terminal bud) 15/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.13 | Mem:15.51M, Peak:16.00M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Backdrop actual deciduous foliage prototype 2 20/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.14 | Mem:16.22M, Peak:16.23M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Cercis naked red-brown bud on old node.001 16/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.14 | Mem:16.24M, Peak:16.25M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Cercis naked red-brown bud on old node.001 17/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.14 | Mem:16.26M, Peak:16.27M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH Nursery true leaf | anatomical veins and real petiole 18/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.14 | Mem:16.30M, Peak:16.32M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH C2 fine curved meadow blades • rooted gradients 19/22 | Building BVH
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.33 | Mem:27.62M, Peak:27.62M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Geometry BVH C2 fine curved meadow blades • rooted gradients 19/22 | Building BVH 67%
+Fra:282 Mem:315.22M (Peak 408.89M) | Time:00:04.37 | Mem:26.48M, Peak:30.74M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Scene BVH | Building
+Fra:282 Mem:315.27M (Peak 408.89M) | Time:00:04.37 | Mem:26.48M, Peak:30.74M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Scene BVH | Building BVH
+Fra:282 Mem:315.27M (Peak 408.89M) | Time:00:04.58 | Mem:43.67M, Peak:43.67M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Scene BVH | Building BVH 63%
+Fra:282 Mem:315.27M (Peak 408.89M) | Time:00:04.63 | Mem:41.87M, Peak:48.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:282 Mem:315.27M (Peak 408.89M) | Time:00:04.63 | Mem:41.87M, Peak:48.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Mesh | Computing normals
+Fra:282 Mem:334.81M (Peak 408.89M) | Time:00:04.68 | Mem:41.87M, Peak:48.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:282 Mem:334.81M (Peak 408.89M) | Time:00:04.68 | Mem:61.40M, Peak:61.40M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Objects Flags
+Fra:282 Mem:334.81M (Peak 408.89M) | Time:00:04.68 | Mem:61.46M, Peak:61.46M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Primitive Offsets
+Fra:282 Mem:334.83M (Peak 408.89M) | Time:00:04.68 | Mem:61.48M, Peak:61.48M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Images
+Fra:282 Mem:334.83M (Peak 408.89M) | Time:00:04.68 | Mem:61.48M, Peak:61.48M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Images | Loading sky_nishita
+Fra:282 Mem:335.85M (Peak 408.89M) | Time:00:06.88 | Mem:62.48M, Peak:62.48M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Camera Volume
+Fra:282 Mem:335.85M (Peak 408.89M) | Time:00:06.89 | Mem:62.48M, Peak:62.48M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Lookup Tables
+Fra:282 Mem:335.85M (Peak 408.89M) | Time:00:06.89 | Mem:62.56M, Peak:62.56M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Lights
+Fra:282 Mem:335.85M (Peak 408.89M) | Time:00:06.89 | Mem:62.56M, Peak:62.56M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Lights | Importance map
+Fra:282 Mem:399.88M (Peak 687.85M) | Time:00:13.88 | Mem:126.61M, Peak:286.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Lights | Computing tree
+Fra:282 Mem:399.93M (Peak 687.85M) | Time:00:13.88 | Mem:126.66M, Peak:286.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Integrator
+Fra:282 Mem:399.93M (Peak 687.85M) | Time:00:13.88 | Mem:126.66M, Peak:286.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Film
+Fra:282 Mem:399.93M (Peak 687.85M) | Time:00:13.88 | Mem:126.58M, Peak:286.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Lookup Tables
+Fra:282 Mem:399.93M (Peak 687.85M) | Time:00:13.88 | Mem:126.66M, Peak:286.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Baking
+Fra:282 Mem:399.93M (Peak 687.85M) | Time:00:13.88 | Mem:126.66M, Peak:286.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Updating Device | Writing constant memory
+Fra:282 Mem:400.04M (Peak 687.85M) | Time:00:13.88 | Mem:126.66M, Peak:286.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Sample 0/8
+Fra:282 Mem:403.41M (Peak 687.85M) | Time:00:20.64 | Remaining:00:47.31 | Mem:130.02M, Peak:286.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Sample 1/8
+Fra:282 Mem:403.41M (Peak 687.85M) | Time:00:35.13 | Remaining:00:12.75 | Mem:130.02M, Peak:286.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Sample 5/8
+Fra:282 Mem:404.90M (Peak 687.85M) | Time:00:52.00 | Mem:130.02M, Peak:286.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Sample 8/8
+Fra:282 Mem:404.90M (Peak 687.85M) | Time:00:52.00 | Mem:130.02M, Peak:286.57M | The Rising Sun redbud | Seated growth C3.1.2, ViewLayer | Finished
+Saved: '/workspace/shared/rare-trees-dec25/rising-sun-redbud/reconstructed-native-local-bark-finish-v3-root-original-f282-optic/actual-physical-art-optic.png'
+Time: 00:52.60 (Saving: 00:00.57)
+
+ACTUAL_PHYSICAL_ART_OPTIC 45e38fc97d12eb10a01c97ae151ea06b9a32f65cc3269787fa755f5b661f3c66 00ab09a9f67e1295872f6b5cc6653320f79d3a4ad9184b858c2c2053750cf713
+
+Blender quit
+{"exit": 0, "wallSeconds": 84.163, "outputExists": true}

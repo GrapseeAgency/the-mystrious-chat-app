@@ -1,0 +1,60 @@
+{
+  "actualMatchedBaselineReceiptSHA256": null,
+  "actualNativeFrame": 282,
+  "actualOriginalMatureWoodSHA256": "23a3149215608ac73d3420b5a66d5656f625b513f8cdf40edbdc73ee531c7835",
+  "actualSceneSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "actualStockSHA256": "67727814670c1d0477a54ae18ad6d73fd7905d9f2fefe064eac32417de011fb5",
+  "cameraPlan": {
+    "camera_lens_mm": 39.0,
+    "camera_matrix": [
+      [
+        0.8183155655860901,
+        -0.3174230456352234,
+        0.4791682958602905,
+        2.097205638885498
+      ],
+      [
+        0.5747691988945007,
+        0.4519243836402893,
+        -0.6822057366371155,
+        -2.985852003097534
+      ],
+      [
+        -1.252762871217783e-08,
+        0.8336707949638367,
+        0.5522617697715759,
+        2.51183819770813
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_view": "root-original",
+    "depth_of_field": true,
+    "focus_distance": 4.3767619132995605,
+    "frame": 282,
+    "fstop": 10.0,
+    "original_raster": [
+      360,
+      640
+    ],
+    "ray_border": [
+      0.1,
+      0.95,
+      0.25,
+      0.75
+    ],
+    "sensor_fit": "VERTICAL",
+    "sensor_height": 24.0,
+    "sensor_width": 36.0,
+    "source_arm02_anchor_sha256": null
+  },
+  "kind": "Actual independently stocked native physical art same-ray optical scout; no visual acceptance",
+  "nativeRendered": false,
+  "sourceUnchanged": true,
+  "species": "rising-sun-redbud",
+  "visualAcceptance": false
+}

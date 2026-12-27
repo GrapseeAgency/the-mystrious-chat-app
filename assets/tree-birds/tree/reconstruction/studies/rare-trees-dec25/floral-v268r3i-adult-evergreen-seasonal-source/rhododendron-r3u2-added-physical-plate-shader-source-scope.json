@@ -1,0 +1,16 @@
+{
+  "bark_refinement_prior_source_sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+  "botanical_basis": [
+    "https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200016337",
+    "https://rhodygarden.org/eb-rhododendron-arboreum/",
+    "https://apps.worldagroforestry.org/treedb2/speciesprofile.php/AFTPDFS/docs?Spid=18106"
+  ],
+  "metric_art_calibration_not_microscopic_measurement": true,
+  "native_shader_validation_or_visual_acceptance": false,
+  "physical_flake_geometry_source_sha256": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+  "source_only": true,
+  "u1_geometry_material_assignment_and_graph_source_byte_exact": true,
+  "u1_shader_sha256": "e7f44fb86a6fbb9a1730bdc703344f6179ccd5d2c60a46d145419ec25aa80f43",
+  "u2_only_additive_existing_physical_plate_material": true,
+  "u2_shader_sha256": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3"
+}

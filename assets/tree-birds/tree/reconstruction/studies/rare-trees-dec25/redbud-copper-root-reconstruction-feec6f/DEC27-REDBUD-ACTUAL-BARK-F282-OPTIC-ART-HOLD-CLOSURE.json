@@ -1,0 +1,92 @@
+{
+  "actualIndependentNativeStockSHA256": "67727814670c1d0477a54ae18ad6d73fd7905d9f2fefe064eac32417de011fb5",
+  "actualMatchedCameraPlan": {
+    "camera_lens_mm": 39.0,
+    "camera_matrix": [
+      [
+        0.8183155655860901,
+        -0.3174230456352234,
+        0.4791682958602905,
+        2.097205638885498
+      ],
+      [
+        0.5747691988945007,
+        0.4519243836402893,
+        -0.6822057366371155,
+        -2.985852003097534
+      ],
+      [
+        -1.252762871217783e-08,
+        0.8336707949638367,
+        0.5522617697715759,
+        2.51183819770813
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_view": "root-original",
+    "depth_of_field": true,
+    "focus_distance": 4.3767619132995605,
+    "frame": 282,
+    "fstop": 10.0,
+    "original_raster": [
+      360,
+      640
+    ],
+    "ray_border": [
+      0.1,
+      0.95,
+      0.25,
+      0.75
+    ],
+    "sensor_fit": "VERTICAL",
+    "sensor_height": 24.0,
+    "sensor_width": 36.0,
+    "source_arm02_anchor_sha256": null
+  },
+  "actualNativeSceneSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "actualOpticImage": {
+    "bytes": 225412,
+    "path": "../rising-sun-redbud/reconstructed-native-local-bark-finish-v3-root-original-f282-optic/actual-physical-art-optic.png",
+    "sha256": "00ab09a9f67e1295872f6b5cc6653320f79d3a4ad9184b858c2c2053750cf713"
+  },
+  "actualOpticReceiptSHA256": "45e38fc97d12eb10a01c97ae151ea06b9a32f65cc3269787fa755f5b661f3c66",
+  "actualVisualReview": "Bark grain improved; still pipe-like trunk, harsh swollen fork/collar, spear-like triangular exposed root, repetitive litter. Not natural art accepted. Additive V10 physical shoulder and root03 taper next, same camera match before further art.",
+  "kind": "Actual Redbud f282 native bark finish source stock optic succeeded; artistic realism explicitly held by visual review",
+  "members": [
+    {
+      "bytes": 1861,
+      "path": "../rising-sun-redbud/reconstructed-native-local-bark-finish-v3-root-original-f282-optic/actual-physical-art-optic.json",
+      "sha256": "45e38fc97d12eb10a01c97ae151ea06b9a32f65cc3269787fa755f5b661f3c66"
+    },
+    {
+      "bytes": 1513,
+      "path": "../rising-sun-redbud/reconstructed-native-local-bark-finish-v3-root-original-f282-optic/actual-physical-art-before-optic.json",
+      "sha256": "607764819fcb11e499ebd2fe5c473e77148a13bab697942653b685c763ebea31"
+    },
+    {
+      "bytes": 22548,
+      "path": "../rising-sun-redbud/reconstructed-native-local-bark-finish-v3-root-original-f282-optic/actual-physical-art-optic.log",
+      "sha256": "c342d1a2a912de55de2cbe9c50562007190d2a0a3c45bc7c7dc266b5b4fb327b"
+    },
+    {
+      "bytes": 3831,
+      "path": "DEC27-REDBUD-ACTUAL-SPECIES-BARK-FINISH-V3-STOCK-PASS.json",
+      "sha256": "a0fb9209d63b4b449f5fb9e3309764ac0ca88c800be548a55830e5b96687b1c3"
+    },
+    {
+      "bytes": 15528,
+      "path": "REDBUD-PHYSICAL-BARK-RELIEF-SOURCE-V10-COLLAR-CANDIDATE.json",
+      "sha256": "0dae6a148a2d722a1777c4f27a504d633b550b2886ac1deaac23658be7a784cd"
+    },
+    {
+      "bytes": 22298,
+      "path": "REDBUD-ROOT03-CREST-TAPER-SOURCE-V3-CANDIDATE.json",
+      "sha256": "511f236d6ae15029c461cefa7f41b00c33e4da300cb793e2ec0bacfdf1a7af52"
+    }
+  ]
+}

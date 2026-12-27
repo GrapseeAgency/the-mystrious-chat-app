@@ -1,0 +1,719 @@
+{
+  "actualAllAffectedRestWindAndGradeClear": true,
+  "actualAllAttachedBuriedRootChildAperturesAndOneHopFanExact": true,
+  "actualContactWitnesses": [
+    {
+      "half_frames": 17,
+      "interval": [
+        135,
+        143
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 2481
+    },
+    {
+      "half_frames": 19,
+      "interval": [
+        143,
+        152
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 2775
+    },
+    {
+      "half_frames": 19,
+      "interval": [
+        152,
+        161
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 2713
+    },
+    {
+      "half_frames": 25,
+      "interval": [
+        161,
+        173
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 3695
+    },
+    {
+      "half_frames": 21,
+      "interval": [
+        173,
+        183
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 2564
+    },
+    {
+      "half_frames": 19,
+      "interval": [
+        183,
+        192
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 1743
+    },
+    {
+      "half_frames": 3,
+      "interval": [
+        192,
+        193
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 214
+    },
+    {
+      "half_frames": 25,
+      "interval": [
+        193,
+        205
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 2200
+    },
+    {
+      "half_frames": 23,
+      "interval": [
+        205,
+        216
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 1719
+    },
+    {
+      "half_frames": 19,
+      "interval": [
+        216,
+        225
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 1219
+    },
+    {
+      "half_frames": 3,
+      "interval": [
+        225,
+        226
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 195
+    },
+    {
+      "half_frames": 15,
+      "interval": [
+        226,
+        233
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 735
+    },
+    {
+      "half_frames": 15,
+      "interval": [
+        233,
+        240
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 603
+    },
+    {
+      "half_frames": 17,
+      "interval": [
+        240,
+        248
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 561
+    },
+    {
+      "half_frames": 13,
+      "interval": [
+        248,
+        254
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 347
+    },
+    {
+      "half_frames": 19,
+      "interval": [
+        254,
+        263
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 394
+    },
+    {
+      "half_frames": 15,
+      "interval": [
+        263,
+        270
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 329
+    },
+    {
+      "half_frames": 11,
+      "interval": [
+        270,
+        275
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 254
+    },
+    {
+      "half_frames": 15,
+      "interval": [
+        275,
+        282
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 227
+    },
+    {
+      "half_frames": 781,
+      "interval": [
+        282,
+        672
+      ],
+      "new_contacts_or_grade_changes": [],
+      "old_new_rest_wind_counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swept_nonadjacent_pairs": 173
+    }
+  ],
+  "actualHalfFrameSamples": 1094,
+  "actualMeasuredRootDiagnosticSHA256": "0faa428ed510375fa5bc4e1c9393e2a6e73c36b3f59a57dfa495c0914866fb8b",
+  "actualMeasuredRootTaperWidthsAndGrade": [
+    {
+      "actualNewExposedLateralWidthM": 0.12457950044165214,
+      "actualNewFullLateralWidthM": 0.1312398576733741,
+      "actualNewHighestGradeM": 0.028804901969028344,
+      "actualOldExposedLateralWidthM": 0.12457950044165214,
+      "actualOldFullLateralWidthM": 0.1312398576733741,
+      "actualOldHighestGradeM": 0.028804901969028344,
+      "arcFromOriginalFirstM": 0.0,
+      "sourceRing": 0
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.12165668903516963,
+      "actualNewFullLateralWidthM": 0.1277961622003801,
+      "actualNewHighestGradeM": 0.02648712634652336,
+      "actualOldExposedLateralWidthM": 0.12164490656678068,
+      "actualOldFullLateralWidthM": 0.12778378433249216,
+      "actualOldHighestGradeM": 0.02648712588502979,
+      "arcFromOriginalFirstM": 0.0060589921959650055,
+      "sourceRing": 1
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.11708262362613894,
+      "actualNewFullLateralWidthM": 0.12253257216491217,
+      "actualNewHighestGradeM": 0.023721404643286984,
+      "actualOldExposedLateralWidthM": 0.11708262362613894,
+      "actualOldFullLateralWidthM": 0.12253257216491217,
+      "actualOldHighestGradeM": 0.023721404643286984,
+      "arcFromOriginalFirstM": 0.016183693219869944,
+      "sourceRing": 2
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.11072986548380714,
+      "actualNewFullLateralWidthM": 0.11594912000235195,
+      "actualNewHighestGradeM": 0.02139770733304234,
+      "actualOldExposedLateralWidthM": 0.11072986548380714,
+      "actualOldFullLateralWidthM": 0.11594912000235195,
+      "actualOldHighestGradeM": 0.02139770733304234,
+      "arcFromOriginalFirstM": 0.027772529155013957,
+      "sourceRing": 3
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.10061010353318248,
+      "actualNewFullLateralWidthM": 0.10994032550314126,
+      "actualNewHighestGradeM": 0.019943952431243642,
+      "actualOldExposedLateralWidthM": 0.09921189470146885,
+      "actualOldFullLateralWidthM": 0.10841245358402807,
+      "actualOldHighestGradeM": 0.019943952190258518,
+      "arcFromOriginalFirstM": 0.0392964574655378,
+      "sourceRing": 4
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.09443809003454817,
+      "actualNewFullLateralWidthM": 0.10368278701559915,
+      "actualNewHighestGradeM": 0.018945253440298866,
+      "actualOldExposedLateralWidthM": 0.09067088286407224,
+      "actualOldFullLateralWidthM": 0.0995468055876185,
+      "actualOldHighestGradeM": 0.018945253350844866,
+      "arcFromOriginalFirstM": 0.05179233066797052,
+      "sourceRing": 5
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.08853267277046295,
+      "actualNewFullLateralWidthM": 0.09727642199152,
+      "actualNewHighestGradeM": 0.018027760773602956,
+      "actualOldExposedLateralWidthM": 0.08175039976130441,
+      "actualOldFullLateralWidthM": 0.08982431003439348,
+      "actualOldHighestGradeM": 0.018027760532699617,
+      "arcFromOriginalFirstM": 0.06520285051656634,
+      "sourceRing": 6
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.08058280895782528,
+      "actualNewFullLateralWidthM": 0.08820970033110603,
+      "actualNewHighestGradeM": 0.017431601020695228,
+      "actualOldExposedLateralWidthM": 0.07324075143050493,
+      "actualOldFullLateralWidthM": 0.0801847700302282,
+      "actualOldHighestGradeM": 0.017431601458793983,
+      "arcFromOriginalFirstM": 0.0795479062949317,
+      "sourceRing": 7
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.07215000287047937,
+      "actualNewFullLateralWidthM": 0.07838690563269099,
+      "actualNewHighestGradeM": 0.016847632027461385,
+      "actualOldExposedLateralWidthM": 0.06626076154773602,
+      "actualOldFullLateralWidthM": 0.07201005861155933,
+      "actualOldHighestGradeM": 0.016847632345119042,
+      "arcFromOriginalFirstM": 0.09491646800389938,
+      "sourceRing": 8
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.06232188588405555,
+      "actualNewFullLateralWidthM": 0.07266900469272652,
+      "actualNewHighestGradeM": 0.016024446557399215,
+      "actualOldExposedLateralWidthM": 0.05771112150256457,
+      "actualOldFullLateralWidthM": 0.06692464132973897,
+      "actualOldHighestGradeM": 0.016024446627262438,
+      "arcFromOriginalFirstM": 0.11144069422772793,
+      "sourceRing": 9
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.0586112049476528,
+      "actualNewFullLateralWidthM": 0.06825917656994376,
+      "actualNewHighestGradeM": 0.014945037436759557,
+      "actualOldExposedLateralWidthM": 0.05547223564623263,
+      "actualOldFullLateralWidthM": 0.06434279629512808,
+      "actualOldHighestGradeM": 0.014945037581895361,
+      "arcFromOriginalFirstM": 0.1289279520551079,
+      "sourceRing": 10
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.054970729563131225,
+      "actualNewFullLateralWidthM": 0.06418029010848669,
+      "actualNewHighestGradeM": 0.013798070498882537,
+      "actualOldExposedLateralWidthM": 0.05309687786849084,
+      "actualOldFullLateralWidthM": 0.06183097548731932,
+      "actualOldHighestGradeM": 0.013798069939628,
+      "arcFromOriginalFirstM": 0.14703590394221394,
+      "sourceRing": 11
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.05155935286217536,
+      "actualNewFullLateralWidthM": 0.06050675596865773,
+      "actualNewHighestGradeM": 0.01262551905855297,
+      "actualOldExposedLateralWidthM": 0.05066939519796737,
+      "actualOldFullLateralWidthM": 0.059381677781945044,
+      "actualOldHighestGradeM": 0.012625519017716651,
+      "arcFromOriginalFirstM": 0.16570978204086115,
+      "sourceRing": 12
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.048545036438048125,
+      "actualNewFullLateralWidthM": 0.057305619085509726,
+      "actualNewHighestGradeM": 0.011534341080685146,
+      "actualOldExposedLateralWidthM": 0.0482960424130369,
+      "actualOldFullLateralWidthM": 0.05701167725818006,
+      "actualOldHighestGradeM": 0.0115343408676782,
+      "arcFromOriginalFirstM": 0.18490732847002592,
+      "sourceRing": 13
+    },
+    {
+      "actualNewExposedLateralWidthM": 0.04602125839380958,
+      "actualNewFullLateralWidthM": 0.0546909548164278,
+      "actualNewHighestGradeM": 0.010618533465729132,
+      "actualOldExposedLateralWidthM": 0.04602125839380958,
+      "actualOldFullLateralWidthM": 0.0546909548164278,
+      "actualOldHighestGradeM": 0.010618533465729132,
+      "arcFromOriginalFirstM": 0.20458931049805854,
+      "sourceRing": 14
+    }
+  ],
+  "actualOnlySelectedRoot03IntermediateShaftVerticesChanged": 231,
+  "actualOutsideGeometryExact": 99227,
+  "actualParentV10SourceProofSHA256": "0dae6a148a2d722a1777c4f27a504d633b550b2886ac1deaac23658be7a784cd",
+  "actualPreservedV2HeldChildApertureProofSHA256": "9e41e7d508c54718b0945862bd14d9ffb0caef9ce102d1f9a827fdcfd9685fff",
+  "actualProtectedChildRootSourcePointCount": 104,
+  "actualRoot03NoLivingOrganOwnership": true,
+  "actualRootCenterlineMaximumShiftM": 0.0015855794061470931,
+  "actualRootFirstCollarAndAllDistalEndsExact": true,
+  "held": false,
+  "kind": "Actual selected intermediate root03 shaft width source V3 child-aperture protected candidate after exact V10, visually motivated smoother taper, no native/optical acceptance",
+  "nativeStarted": false,
+  "newShapeKeyHashes": [
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 1,
+      "new": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16",
+      "old": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 9,
+      "new": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488",
+      "old": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 18,
+      "new": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610",
+      "old": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 28,
+      "new": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4",
+      "old": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 37,
+      "new": "147214c93a526500f1ea0333adecc61e1fddb5e87e1cf1a0a47f1eedd31bb846",
+      "old": "147214c93a526500f1ea0333adecc61e1fddb5e87e1cf1a0a47f1eedd31bb846"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 38,
+      "new": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa",
+      "old": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 48,
+      "new": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd",
+      "old": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 58,
+      "new": "66b4a0082331b559d639cb9ef714d6aa3ac993d32198994435a3de98aee88f22",
+      "old": "66b4a0082331b559d639cb9ef714d6aa3ac993d32198994435a3de98aee88f22"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 70,
+      "new": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568",
+      "old": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 82,
+      "new": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e",
+      "old": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 90,
+      "new": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7",
+      "old": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 106,
+      "new": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6",
+      "old": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 119,
+      "new": "baea07823c60e7897b8348e2dfa6b15c0814560332063c81572176e538c918f3",
+      "old": "baea07823c60e7897b8348e2dfa6b15c0814560332063c81572176e538c918f3"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 125,
+      "new": "44517f3d9acd63ee045b42e900514f02abd8359281677bd29080ddc642a2e741",
+      "old": "44517f3d9acd63ee045b42e900514f02abd8359281677bd29080ddc642a2e741"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 132,
+      "new": "88f64bef23e353297247b2e629f89e165e5ec3886df8e8c872b1beff7a97fff3",
+      "old": "88f64bef23e353297247b2e629f89e165e5ec3886df8e8c872b1beff7a97fff3"
+    },
+    {
+      "actualChangedRows": 0,
+      "actualRootMaturityWeight": 0.0,
+      "frame": 135,
+      "new": "da88b8ac422cbcfc70b7518fe435f46b285e51eb86a47fbcbc7df756e5dedffc",
+      "old": "da88b8ac422cbcfc70b7518fe435f46b285e51eb86a47fbcbc7df756e5dedffc"
+    },
+    {
+      "actualChangedRows": 228,
+      "actualRootMaturityWeight": 0.007833366026164378,
+      "frame": 143,
+      "new": "abce51642c898b2482a6501d686c46c583057e1da642e2bfd4103e6d9660ef52",
+      "old": "7ed571bb0840d1e6071ecd688173799218c2b6aee252a71bea516d6fb3c97538"
+    },
+    {
+      "actualChangedRows": 229,
+      "actualRootMaturityWeight": 0.032241598292692165,
+      "frame": 152,
+      "new": "7f7b5bedabb0256cb1592d2d8c7971a27e995f2a081b1e917a3709c9ffd02375",
+      "old": "fdd68a2eb491734db8922093fc573e699ea6ffbc9e074f7ff36bb9074130441b"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.06915648205662445,
+      "frame": 161,
+      "new": "e1afc48f7d65193da36d81cc872a0ac0f68965f0769a58e4e8d9a76eaab930d1",
+      "old": "d55bd130ec9ecabcd3c5a74f6c95abcb3e4182ae8b39905b0668d02d6476272a"
+    },
+    {
+      "actualChangedRows": 229,
+      "actualRootMaturityWeight": 0.1462106697615785,
+      "frame": 173,
+      "new": "078ebba8e3ffa211fda5b4868c1a782c70ffe07de2764099775d14b7dc68e01b",
+      "old": "f23168e2a3285ae235f288881d8eba7790ddf3e927394b813268f90decdfc062"
+    },
+    {
+      "actualChangedRows": 230,
+      "actualRootMaturityWeight": 0.288423547571456,
+      "frame": 183,
+      "new": "8a08ca313bdcb310d73a4dcc4b84f80e249bac712fe1a212e9d25372f9291a98",
+      "old": "c74c11318bffe3d0c7690d3a3858884e117928e093c81d4874a7c538ffce7182"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.41977191785881357,
+      "frame": 192,
+      "new": "2e0101555e8671be64d7bea60b7e35bdf77fcaaa0f2e6334ae2580951025610d",
+      "old": "577a2e2c1ee8c680dca52272861743c7269abd0b7e86d7fdd4ccd01292ee6eb3"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.43351013643663067,
+      "frame": 193,
+      "new": "f16163c2fa4d13d03e76531fc0db8315cc1223559f4b05a84cfa608af992a02d",
+      "old": "ff32fe56afee2c6eaeee79c6e4f19246454d5844df53bafe38ec9ffdac266bf1"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.5998798880326844,
+      "frame": 205,
+      "new": "8b0a1b8dc0d2c5625142e5825bc4daa1dfdc3067068eadb7fee75fe05e1175dd",
+      "old": "219a58615f68662e3110ee6fd50bbd515b988c4b0f75680ddd7c60a49f3fbc9b"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.7429153348531028,
+      "frame": 216,
+      "new": "3088eefbda64d6efac500928298c619f29f007a1c1e58158fc4360e1466f38f3",
+      "old": "f7672e8ca9ae574b4446c3a6233090e6a340eb1b6869e74540fbaa3e2de781f4"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.8399389123115992,
+      "frame": 225,
+      "new": "63097d9319ade72aac935df988882bf8d6429ecc5c94782aaba2227d0007dfb9",
+      "old": "91a9a93aa09a9b09c4140826015d5c9743a6a4f70f2d16021ceac2f95681d870"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.8492546754072454,
+      "frame": 226,
+      "new": "bcb1f02f61641b93c1268b07207dfab04da8e0d374c27869bfc6f8fff278510a",
+      "old": "1672ca18d7c9313de4a3b1b4104c8594847df87efc50e8ffbe754248515819b8"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.9050637608378616,
+      "frame": 233,
+      "new": "0e7c0ab8c07fe4b2b6fd333c9fdfff02d63d61094c7b1bcf931c8a9db5317350",
+      "old": "3b70ac750709fbcb9b25f3a4077097c1f2d3061a2b6e7fce75e404f579e52edd"
+    },
+    {
+      "actualChangedRows": 230,
+      "actualRootMaturityWeight": 0.9450635277590624,
+      "frame": 240,
+      "new": "26e83547537cd179ad58f59b1a4eb37930e9c2a71cba6e88d90a18d63b7f3c8d",
+      "old": "77a943ada2c9b44cfbb551e288840e86c21d2381150a71a60097949255e13bed"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.9735736119872146,
+      "frame": 248,
+      "new": "f37d292c4446044e2bbcd2abf3f895c0d6f9370c3971c2bad5a748db7a85cd15",
+      "old": "8c7fa760fc822edf407d75c6005f08433b66b53b933c488dcddb458d28ee75a5"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.9854330021011424,
+      "frame": 254,
+      "new": "ae8ea4e941b283d0af79f6514dacd0e77537c35ac313fd91b21f15b3c0c164b0",
+      "old": "a03ec876917ab1a914011aeddd98495104a1e81fa7497213130035b7edea4262"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.9955503501886397,
+      "frame": 263,
+      "new": "140c8c95251f4388419b7bc328afc0d529eefc09db3ae6a368003ecb11cac215",
+      "old": "35a908a66b94b6713d2bd59ae422a5093c1e7a52b0f4ca4ff5cca62283df821e"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.9990944737111653,
+      "frame": 270,
+      "new": "16add11e3588372906f82a6c5d7d61a01b4b7d12bc13518c4251eaf9bfc2aa36",
+      "old": "1d4fa3e7acc58bfced85a7e2d28aec1448767f1c9678f07e65f56a0bf6e3dab1"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 0.9998772499506168,
+      "frame": 275,
+      "new": "3614bf6c7e67bc524d3e3983b91156bc53d4687139b801a047dfcb4191212b13",
+      "old": "94aec1f9a333a3166140f7c5fe58468eeff56969066f2957cf5311bb4ccad552"
+    },
+    {
+      "actualChangedRows": 231,
+      "actualRootMaturityWeight": 1.0,
+      "frame": 282,
+      "new": "c245dd27e5943820fcd8a13a678c8d743b76cd2556466e46075abbd1a371b9f4",
+      "old": "24ec90f3d446f268a0adec82d8b9bf95ea98931c486eabd8d6c4506287b1cb64"
+    }
+  ],
+  "wallSeconds": 233.559
+}
