@@ -1,0 +1,45 @@
+{
+  "paths": [
+    {
+      "bytes": 3144,
+      "path": "japanese-maple-independent-reconstruction-r1/native_patch_maple_v178_actual_first_leaf_and_coherent_loam.py",
+      "sha256": "88f7c4f9a7eb2406c6c37109b3b61ab60b99cffcd55014e2bcb470eee970296f"
+    },
+    {
+      "bytes": 5385,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v178_actual_leaf_loam_source.py",
+      "sha256": "c3f81cfa3dac62593308b4bdcc47614b7004a4461de4553323241c8622b8a47d"
+    },
+    {
+      "bytes": 3996,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v178_physical_palmate_combined_date.py",
+      "sha256": "1ef017179c0f42389b4fff8eaf51846a84b72255544c4adc34745b4ba9533120"
+    },
+    {
+      "bytes": 8925,
+      "path": "japanese-maple-independent-reconstruction-r1/verify_native_maple_v178_independent_patch.py",
+      "sha256": "d058fb09b2678975df4c6fc046a3c9726967270c8387d50c13d5477b49fac2b5"
+    },
+    {
+      "bytes": 4763,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v178_direct_author_guarded.sh",
+      "sha256": "a0f29378fe8b3ebf1342ebdb9ea0e1ee80720ccfdc02dcb983c9b0daec64c264"
+    },
+    {
+      "bytes": 12585,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v178_static_date_guarded.sh",
+      "sha256": "f568b32c34c5ef0e877d5a3a76d85743ed8e86191a51acdebf91b4744806bed2"
+    },
+    {
+      "bytes": 5439,
+      "path": "fresh-replay-native-root-lane-v1/render_independent_maple_v178_matched_f43.py",
+      "sha256": "739b971caac9de0a2c5aa2a77441ca40dc33701abfc2a5a59686902dff40fcde"
+    },
+    {
+      "bytes": 2045,
+      "path": "fresh-replay-native-root-lane-v1/run_independent_maple_v178_matched_f43_guarded.sh",
+      "sha256": "4bf271994b2eea226e2406b86355f8f4bf1aad73d1138c3e6aa6a327fc83b043"
+    }
+  ],
+  "scope": "Direct V178 native source author/stock/matched f43 from actual V17522 verified prior source, unexecuted; original other source anatomy retained. V176/V177 source closures required."
+}

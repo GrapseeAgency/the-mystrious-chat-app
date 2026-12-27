@@ -1,0 +1,93 @@
+{
+  "actual_candidate_plan_written": false,
+  "actual_candidate_point_proof_written": false,
+  "actual_completed_earliest_invisible_key_ages": [
+    0,
+    0.038,
+    0.083,
+    0.13,
+    0.18,
+    0.236,
+    0.29
+  ],
+  "actual_completed_visible_key_stdout_rows": [
+    {
+      "actual_adjusted_rows": 7678,
+      "actual_max_extra_local_support_m": 5.3630801691568696e-06,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499709339353033,
+      "age": 0.345
+    },
+    {
+      "actual_adjusted_rows": 7498,
+      "actual_max_extra_local_support_m": 6.4331284486836675e-06,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499563811493186,
+      "age": 0.404
+    },
+    {
+      "actual_adjusted_rows": 7450,
+      "actual_max_extra_local_support_m": 8.195677764539621e-06,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499490039633623,
+      "age": 0.46
+    },
+    {
+      "actual_adjusted_rows": 7413,
+      "actual_max_extra_local_support_m": 9.789307149099244e-06,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499186879342525,
+      "age": 0.516
+    },
+    {
+      "actual_adjusted_rows": 7396,
+      "actual_max_extra_local_support_m": 1.3408508681149021e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499105336755216,
+      "age": 0.576
+    },
+    {
+      "actual_adjusted_rows": 7331,
+      "actual_max_extra_local_support_m": 1.9679811764073494e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499010525539566,
+      "age": 0.635
+    },
+    {
+      "actual_adjusted_rows": 7212,
+      "actual_max_extra_local_support_m": 2.6611337938629066e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010498609053197303,
+      "age": 0.691
+    },
+    {
+      "actual_adjusted_rows": 7127,
+      "actual_max_extra_local_support_m": 3.3146056483215475e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.0001049836379431084,
+      "age": 0.748
+    },
+    {
+      "actual_adjusted_rows": 7057,
+      "actual_max_extra_local_support_m": 3.767492697450082e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010498374566471347,
+      "age": 0.807
+    },
+    {
+      "actual_adjusted_rows": 7038,
+      "actual_max_extra_local_support_m": 3.9028618470252144e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010498318568785865,
+      "age": 0.86
+    },
+    {
+      "actual_adjusted_rows": 7040,
+      "actual_max_extra_local_support_m": 4.017947347929404e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010498379266179504,
+      "age": 0.906
+    }
+  ],
+  "actual_compute_only_exact_host_cache_wrapper_sha256": "5f11abb350fa28d6ba91d8461638211f0c72365dc8316b1e56e3652b3629857e",
+  "actual_initial_host_available_kib": 8168076,
+  "actual_process_exit_code": 7,
+  "actual_source_generator_sha256": "027781bb64105043f069ac77a7c630488b19254fee75c765d89699239f7b0b38",
+  "actual_source_topology_only_pass_sha256": "21f657c40527f5177f6ef5f294770362f6a02401cae5a48884e4d55d61d32c8e",
+  "actual_uncompleted_source_ages": [
+    0.955,
+    1.0
+  ],
+  "actual_watchdog_output": "V572 point bounded 540s wall hold",
+  "schema": "anuxeve.ginkgo.v572.actual-local-point-source-partial-wall-hold",
+  "status": "PARTIAL WALL HOLD. No physical cap or geometry predicate failed in18 completed actual source keys through .906. Actual local support max40.18\u00b5m, minimum clearance.104983mm there. Remaining .955/1.0 not completed. No output candidate source plan or full point proof, no full strict/native. No cap increase; exact host-plane constant cache optimization has been drafted with deterministic scalar bitwise equivalence checks and future full scalar or digest verification, not run."
+}

@@ -1,0 +1,102 @@
+{
+  "actual_complete_source_age_count": 13,
+  "actual_full_strict_result_written": false,
+  "actual_root_proof_sha256": "2dd6f05ac4e61fd26e6ffd3fcc4d89e7913cc16d88c358c42f94ab7e82df073f",
+  "actual_source_plan_sha256": "9ce93a677fde748ed4d6dedca2c594700c6cee41fc87cf1326145c684ae0c0b7",
+  "actual_source_point_proof_sha256": "3e76df01e26247abf986162b331f5bb9f96caaeced78ef992cb1450f8594f956",
+  "actual_source_samples_completed": [
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.0,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.019,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.038,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.0605,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.083,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.10650000000000001,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.13,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.155,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.18,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.208,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.236,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.263,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    },
+    {
+      "actual_native_source_alpha_zero": true,
+      "age": 0.29,
+      "broad_pairs": 0,
+      "strict_ribbon_pair_crossings": 0,
+      "strict_ribbon_wood_crossings": 0
+    }
+  ],
+  "actual_strict_crossing_holds": [],
+  "schema": "anuxeve.ginkgo.connected-physical-cortex-strict-incomplete-progress"
+}

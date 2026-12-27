@@ -1,0 +1,60 @@
+{
+  "actual_all18_scalar_partial_key_stats_exactly_reproduced": true,
+  "actual_all20_source_keys_complete": true,
+  "actual_explicit_local_support_cap_m": 0.00045,
+  "actual_full_strict_interiors_checked": false,
+  "actual_max_extra_true_local_support_m": 4.166123033460541e-05,
+  "actual_min_true_local_plane_clearance_m": 0.00010498233360990532,
+  "actual_prior_scalar_partial_wall_hold_sha256": "d74e05733868838259d8e042b3e13ad3105a98eef667ed9091485895e0503514",
+  "actual_source_connected_ribbons": 199,
+  "actual_source_explicit_skin_triangles": 32202,
+  "actual_source_original_artist_shared_ring_rows_retained": 850,
+  "actual_source_original_artist_vertices_retained": 11095,
+  "actual_source_physical_vertices": 19854,
+  "actual_source_plan_bytes_local_only": 6010329,
+  "actual_source_plan_sha256": "9ce93a677fde748ed4d6dedca2c594700c6cee41fc87cf1326145c684ae0c0b7",
+  "actual_source_point_proof_file": "Ginkgo-V572-Connected-Physical-Cortex-Local-Host-Diagonal-Conforming-Point-Source-Proof-Host-Cache.json",
+  "actual_source_point_proof_sha256": "3e76df01e26247abf986162b331f5bb9f96caaeced78ef992cb1450f8594f956",
+  "actual_source_process_exit_code": 0,
+  "actual_source_topology_only_proof_sha256": "21f657c40527f5177f6ef5f294770362f6a02401cae5a48884e4d55d61d32c8e",
+  "actual_topology_vertex_face_and_source_host_digests_exactly_reproduced": true,
+  "ordinary_readable_source_files": [
+    {
+      "bytes": 13231,
+      "path": "ginkgo_v572_conforming_local_host_diagonal_ribbons_source.py",
+      "sha256": "027781bb64105043f069ac77a7c630488b19254fee75c765d89699239f7b0b38"
+    },
+    {
+      "bytes": 4289,
+      "path": "accelerate_ginkgo_v572_exact_local_support_host_cache.py",
+      "sha256": "5f11abb350fa28d6ba91d8461638211f0c72365dc8316b1e56e3652b3629857e"
+    },
+    {
+      "bytes": 5707,
+      "path": "Ginkgo-V572-Connected-Physical-Cortex-Local-Host-Diagonal-Conforming-Point-Source-Proof-Host-Cache.json",
+      "sha256": "3e76df01e26247abf986162b331f5bb9f96caaeced78ef992cb1450f8594f956"
+    },
+    {
+      "bytes": 1626,
+      "path": "Ginkgo-V572-Actual-Local-Host-Diagonal-Conforming-Topology-Only-Source-Proof.json",
+      "sha256": "21f657c40527f5177f6ef5f294770362f6a02401cae5a48884e4d55d61d32c8e"
+    },
+    {
+      "bytes": 3745,
+      "path": "Ginkgo-V572-Actual-Local-Support-Point-Partial-Wall-Hold-Receipt.json",
+      "sha256": "d74e05733868838259d8e042b3e13ad3105a98eef667ed9091485895e0503514"
+    },
+    {
+      "bytes": 9015,
+      "path": "audit_ginkgo_v572_local_host_diagonal_conforming_ribbon_interiors_source.py",
+      "sha256": "9d842b67c46810cdf15cb4bb3dab7a4f55aa0d041fe1579ccc47941229c42c03"
+    },
+    {
+      "bytes": 1093,
+      "path": "accelerate_ginkgo_v572_exact_strict_source_host_cache.py",
+      "sha256": "1c6571b0f77c1d4d4be0ae04d1aaaf6d6811fb4d3324e2c6f1e2ca18f58c9a2e"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v572.actual-complete-local-support-point-source-readable-closure",
+  "scope": "Actual all20 source keys point geometry completed under same resource and physical caps, exact scalar partial stats and exact pure artist topology digests independently reproduced. Source plan is deterministic local derived ordinary input, not upload/split. Full independent source strict triangle interiors/actual native/optic artist acceptance still mandatory."
+}

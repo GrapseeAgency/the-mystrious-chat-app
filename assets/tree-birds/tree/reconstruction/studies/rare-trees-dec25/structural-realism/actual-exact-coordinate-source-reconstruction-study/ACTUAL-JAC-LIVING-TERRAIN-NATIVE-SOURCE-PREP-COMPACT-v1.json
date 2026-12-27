@@ -1,0 +1,36 @@
+{
+  "scope": "Actual next archival continuous native bed ground/sky/three lights, pure actual old terrain coordinate replay exact. Native after actual reproductive stock.",
+  "exact_files": [
+    {
+      "path": "verify_actual_jac_living_terrain_source_v1.py",
+      "bytes": 2723,
+      "sha256": "8c822efad1ead1fb798f2489c5367343cf4cd428426699e0723c87c399ebf5d6"
+    },
+    {
+      "path": "actual-jac-living-terrain-source-proof-v1.json",
+      "bytes": 973,
+      "sha256": "658f2b16235f2ecf4711f37f9f96f25915ed32a7577c9bff796a9498de3abff5"
+    },
+    {
+      "path": "author_actual_jac_living_terrain_stage_v1.py",
+      "bytes": 6186,
+      "sha256": "06dfdd642405e250939c15d1915b5bc9c8595601d69f146563bd23aa081144cb"
+    },
+    {
+      "path": "verify_actual_jac_living_terrain_stage_stock_v1.py",
+      "bytes": 4010,
+      "sha256": "5a64819c13955e8e877ff8ecbd38644eb0a073c816a3a337dac71cce47d98ab6"
+    },
+    {
+      "path": "run_actual_jac_living_terrain_stage_guarded_v1.sh",
+      "bytes": 3360,
+      "sha256": "85cfe6e9628df42646709fc6d6c34ea0d5a707ff69216fb2b4cad7bdbe048ef2"
+    },
+    {
+      "path": "ACTUAL-JAC-LIVING-REPRODUCTIVE-STAGE-NATIVE-SOURCE-PREP-COMPACT-v1.json",
+      "bytes": 1632,
+      "sha256": "372a3e2f15a9b600c1d0d8941fa9e697b8c9d944b65e446d9f33758d7381ae3a"
+    }
+  ],
+  "actual_native_held": true
+}

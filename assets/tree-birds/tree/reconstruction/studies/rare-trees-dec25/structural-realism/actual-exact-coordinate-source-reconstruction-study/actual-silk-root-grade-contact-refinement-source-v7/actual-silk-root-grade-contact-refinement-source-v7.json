@@ -1,0 +1,4134 @@
+{
+  "scope": "Distinct actual all-age root smoothly bounded physical inter-root collar depression driven by true physical old root dorsal field, preserve old exact mature toe arch ridge and terminal geometry, unchanged XY/upper/buried first and outer roof, no positive displacement. Actual source old full mesh byte-exact replay and new both fans local source topology each key. Full interstage/soil/wood/grass/pruning/native optic held.",
+  "actual_rejected_paired_artist_receipt_sha256": "4be1dd5f5728b193d6e535328ab7889f511c70c94a4fb08a268e23a53deaa5bb",
+  "actual_prior_root_source_sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+  "actual_prior_numeric_sha256": "9fe76871b10e261839c0bcd5a2178e01e88bed0674906506da89b7d8be37179a",
+  "actual_original_root_source_kernel_sha256": "8a373c5da1f0504e84ac3034beafb7e264b5be421e33399bd39ec8b64be7ea3c",
+  "actual_source_old_geometry_exact_all_58_dates": true,
+  "actual_new_source_numeric_sha256": "4c8951b6fb627fbfaa692155c6613eb8ba992ac1191471add1da3bb9c0205277",
+  "actual_source_date_count": 58,
+  "actual_root_only_nonpositive_z": true,
+  "actual_smooth_physical_local_maximum_depression_m": 0.04,
+  "actual_all_six_mature_dorsal_root_regions_retained": true,
+  "actual_native_and_full_physical_source_held": true,
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        3412,
+        3412
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 1.1926995641817815e-10,
+          "actual_old_exact_upper_triangle_min_area": 6.741135427645872e-14,
+          "actual_new_roof_xy_min_double_area": 1.760765566451172e-10,
+          "actual_signed_closed_source_volume": 6.710009208274432e-05
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 1.191017756312086e-10,
+          "actual_old_exact_upper_triangle_min_area": 5.827630045196486e-14,
+          "actual_new_roof_xy_min_double_area": 1.758284309775625e-10,
+          "actual_signed_closed_source_volume": 6.709961656136964e-05
+        }
+      ],
+      "actual_new_geometry_sha256": "c32e4ca9de54915940c8c75af133f5b19f85fc062bdcff62456e05035ba4a386"
+    },
+    {
+      "frame": 15.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        3367,
+        3367
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1710858555518754e-10,
+          "actual_old_exact_upper_triangle_min_area": 9.453549054683208e-14,
+          "actual_new_roof_xy_min_double_area": 3.592052962177574e-10,
+          "actual_signed_closed_source_volume": 0.0002023818243620429
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.1683622443184628e-10,
+          "actual_old_exact_upper_triangle_min_area": 3.0558888752807434e-14,
+          "actual_new_roof_xy_min_double_area": 3.5875286328614347e-10,
+          "actual_signed_closed_source_volume": 0.0002023773047495963
+        }
+      ],
+      "actual_new_geometry_sha256": "797ad0169e830396e36a667b91ddb0a3750ba1ca35541e5a360b413b4f6c9b57"
+    },
+    {
+      "frame": 30.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        3308,
+        3308
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 3.4237685165636625e-10,
+          "actual_old_exact_upper_triangle_min_area": 3.733124920302089e-15,
+          "actual_new_roof_xy_min_double_area": 5.963540422658335e-10,
+          "actual_signed_closed_source_volume": 0.00045415198579653736
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 3.419968914114245e-10,
+          "actual_old_exact_upper_triangle_min_area": 2.333550019884001e-13,
+          "actual_new_roof_xy_min_double_area": 5.956905814159894e-10,
+          "actual_signed_closed_source_volume": 0.000454152908353278
+        }
+      ],
+      "actual_new_geometry_sha256": "6d4722bc4b8710f9cf10b4922872fb728e0fe863a1c9fc33870bc974a5d50ed5"
+    },
+    {
+      "frame": 48.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        3154,
+        3154
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 5.223042439367018e-10,
+          "actual_old_exact_upper_triangle_min_area": 7.618905506490137e-14,
+          "actual_new_roof_xy_min_double_area": 9.419581449207886e-10,
+          "actual_signed_closed_source_volume": 0.0009633269567550615
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 5.217956088750874e-10,
+          "actual_old_exact_upper_triangle_min_area": 3.302913498259841e-14,
+          "actual_new_roof_xy_min_double_area": 9.410390562224116e-10,
+          "actual_signed_closed_source_volume": 0.0009633346918262154
+        }
+      ],
+      "actual_new_geometry_sha256": "2e645a9783a971c846795b03a12d1c0509c87c47c93b06ce9c304ba61de2c575"
+    },
+    {
+      "frame": 70.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        3135,
+        3135
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 8.607768887354714e-10,
+          "actual_old_exact_upper_triangle_min_area": 1.7985612998927536e-14,
+          "actual_new_roof_xy_min_double_area": 1.5970330877516058e-09,
+          "actual_signed_closed_source_volume": 0.001989166395430462
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 8.600665716553035e-10,
+          "actual_old_exact_upper_triangle_min_area": 1.8302026560945706e-13,
+          "actual_new_roof_xy_min_double_area": 1.5957135947341529e-09,
+          "actual_signed_closed_source_volume": 0.001989192301686499
+        }
+      ],
+      "actual_new_geometry_sha256": "8c7286798f3ee4d3f2693e6acb15ba554d57d7c3e15af99e2f21d35b037a2c42"
+    },
+    {
+      "frame": 90.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        3067,
+        3067
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 1.2606411446172415e-09,
+          "actual_old_exact_upper_triangle_min_area": 3.6137759451548845e-14,
+          "actual_new_roof_xy_min_double_area": 2.3663859860349745e-09,
+          "actual_signed_closed_source_volume": 0.0033701623974920925
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 1.2615501908973672e-09,
+          "actual_old_exact_upper_triangle_min_area": 2.836619827917275e-14,
+          "actual_new_roof_xy_min_double_area": 2.368102123249949e-09,
+          "actual_signed_closed_source_volume": 0.00337023092649863
+        }
+      ],
+      "actual_new_geometry_sha256": "17be59ad5271a029b01331890ba5d1bb47696d5ad13d0a8b3d66bf1cdd9a236d"
+    },
+    {
+      "frame": 108.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        3033,
+        3033
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 1.6940135210259329e-09,
+          "actual_old_exact_upper_triangle_min_area": 2.3869795029440866e-14,
+          "actual_new_roof_xy_min_double_area": 3.217362155773923e-09,
+          "actual_signed_closed_source_volume": 0.005512817334535655
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 1.6951982435198495e-09,
+          "actual_old_exact_upper_triangle_min_area": 2.8033131371785203e-14,
+          "actual_new_roof_xy_min_double_area": 3.2194681382630153e-09,
+          "actual_signed_closed_source_volume": 0.0055129502929330025
+        }
+      ],
+      "actual_new_geometry_sha256": "a1d497f43f353bccc2278ceb1ad13ccbd99e2b89f23cb5cdf597899500cb9826"
+    },
+    {
+      "frame": 115.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        3010,
+        3010
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 1.952178897221431e-09,
+          "actual_old_exact_upper_triangle_min_area": 1.2656542480726785e-14,
+          "actual_new_roof_xy_min_double_area": 3.7183725451993277e-09,
+          "actual_signed_closed_source_volume": 0.006516809001288326
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 1.953478100519924e-09,
+          "actual_old_exact_upper_triangle_min_area": 5.856426454897701e-14,
+          "actual_new_roof_xy_min_double_area": 3.7208156449582835e-09,
+          "actual_signed_closed_source_volume": 0.0065169967246532165
+        }
+      ],
+      "actual_new_geometry_sha256": "eedf159f3163d25cc35ad81d5419763151daef3da907d13084ae2f4d25a28075"
+    },
+    {
+      "frame": 132.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        2956,
+        2956
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.7106427883755292e-09,
+          "actual_old_exact_upper_triangle_min_area": 4.884981308350689e-15,
+          "actual_new_roof_xy_min_double_area": 5.197217894329503e-09,
+          "actual_signed_closed_source_volume": 0.009855008993585922
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.7123187490591367e-09,
+          "actual_old_exact_upper_triangle_min_area": 1.0141887329950805e-13,
+          "actual_new_roof_xy_min_double_area": 5.200393754945659e-09,
+          "actual_signed_closed_source_volume": 0.009855361553721716
+        }
+      ],
+      "actual_new_geometry_sha256": "4916d4ada57619e35a2009f8c083b31817ebb05d4b5b8b5fd9f42eebddde39ec"
+    },
+    {
+      "frame": 154.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        2895,
+        2895
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 4.463997187461009e-09,
+          "actual_old_exact_upper_triangle_min_area": 1.4069301279562296e-13,
+          "actual_new_roof_xy_min_double_area": 8.578280732453314e-09,
+          "actual_signed_closed_source_volume": 0.015208892197049803
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 4.4666812342063805e-09,
+          "actual_old_exact_upper_triangle_min_area": 1.4094281297616362e-13,
+          "actual_new_roof_xy_min_double_area": 8.583436046129267e-09,
+          "actual_signed_closed_source_volume": 0.015209689495152669
+        }
+      ],
+      "actual_new_geometry_sha256": "a7eb7a59ae57bdb0c242913e4aa489ecd6a25eb0c4e705029955a16760551cea"
+    },
+    {
+      "frame": 170.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        2847,
+        2847
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 6.637917086171859e-09,
+          "actual_old_exact_upper_triangle_min_area": 2.009226118815377e-13,
+          "actual_new_roof_xy_min_double_area": 1.2737456808048497e-08,
+          "actual_signed_closed_source_volume": 0.020231080553403565
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 6.6422257007007634e-09,
+          "actual_old_exact_upper_triangle_min_area": 4.5063952569535104e-13,
+          "actual_new_roof_xy_min_double_area": 1.2745728225453667e-08,
+          "actual_signed_closed_source_volume": 0.02023252342948381
+        }
+      ],
+      "actual_new_geometry_sha256": "0175b3ae51c594472f441dca2557351015e365cbd18adadab013d93c37580222"
+    },
+    {
+      "frame": 175.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        2831,
+        2831
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 7.531611209749238e-09,
+          "actual_old_exact_upper_triangle_min_area": 1.5459855617905305e-13,
+          "actual_new_roof_xy_min_double_area": 1.443316429913799e-08,
+          "actual_signed_closed_source_volume": 0.021800806229241115
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 7.53667531755506e-09,
+          "actual_old_exact_upper_triangle_min_area": 2.569611190494925e-13,
+          "actual_new_roof_xy_min_double_area": 1.4442883410070717e-08,
+          "actual_signed_closed_source_volume": 0.021802525666933262
+        }
+      ],
+      "actual_new_geometry_sha256": "3a4948e28f970b75ddac5f83c9fee8647b2171ddfa4157d436d1f2bae4443452"
+    },
+    {
+      "frame": 198.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        2731,
+        2731
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0,
+          "new_height_m": 0.0,
+          "old_outer_visible_radius_m": 0.0,
+          "new_outer_visible_radius_m": 0.0
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 1.7674477288356544e-08,
+          "actual_old_exact_upper_triangle_min_area": 9.18709552877317e-14,
+          "actual_new_roof_xy_min_double_area": 3.380523397669699e-08,
+          "actual_signed_closed_source_volume": 0.04124586997647541
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 1.7689523662838428e-08,
+          "actual_old_exact_upper_triangle_min_area": 5.569711358788254e-13,
+          "actual_new_roof_xy_min_double_area": 3.3833487827344966e-08,
+          "actual_signed_closed_source_volume": 0.04125082242325007
+        }
+      ],
+      "actual_new_geometry_sha256": "79a9bb94b35693775e82d632e110f697a7586537fbc1e6f8a9bfd793561a10bd"
+    },
+    {
+      "frame": 220.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        2718,
+        2718
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.004011856397438578,
+          "new_height_m": 0.004011856397438578,
+          "old_outer_visible_radius_m": 0.39221000682667106,
+          "new_outer_visible_radius_m": 0.39221000682667106
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.006538243547954294,
+          "new_height_m": 0.006538243547954294,
+          "old_outer_visible_radius_m": 0.47685439616450703,
+          "new_outer_visible_radius_m": 0.47685439616450703
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.005681043571928552,
+          "new_height_m": 0.005681043571928552,
+          "old_outer_visible_radius_m": 0.5685618182234352,
+          "new_outer_visible_radius_m": 0.5685618182234352
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.004558454518740053,
+          "new_height_m": 0.004558454518740053,
+          "old_outer_visible_radius_m": 0.25560113458401423,
+          "new_outer_visible_radius_m": 0.25560113458401423
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.006710748741181731,
+          "new_height_m": 0.006710748741181731,
+          "old_outer_visible_radius_m": 0.3005953160540756,
+          "new_outer_visible_radius_m": 0.3005953160540756
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.006624612796305671,
+          "new_height_m": 0.006624612796305671,
+          "old_outer_visible_radius_m": 0.3667461464826098,
+          "new_outer_visible_radius_m": 0.3667461464826098
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 4.056327768221906e-08,
+          "actual_old_exact_upper_triangle_min_area": 9.605094497544542e-13,
+          "actual_new_roof_xy_min_double_area": 7.711336046448136e-08,
+          "actual_signed_closed_source_volume": 0.06638573180277911
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 4.0602501130770154e-08,
+          "actual_old_exact_upper_triangle_min_area": 1.1741163596923343e-12,
+          "actual_new_roof_xy_min_double_area": 7.718776961346263e-08,
+          "actual_signed_closed_source_volume": 0.0663961650197437
+        }
+      ],
+      "actual_new_geometry_sha256": "079b4d3e6eafbe0cda545f4e5d23dbc75cbfb50c6244caec5f51a3b4708e2d68"
+    },
+    {
+      "frame": 221.0,
+      "actual_changed_source_roof_vertices": 0,
+      "actual_maximum_local_interroot_lowering_m": -0.0,
+      "actual_old_new_visible_roof_vertices": [
+        2728,
+        2728
+      ],
+      "actual_visible_interroot_collar_points_reburied": 0,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.004256046711537398,
+          "new_height_m": 0.004256046711537398,
+          "old_outer_visible_radius_m": 0.3928365246897553,
+          "new_outer_visible_radius_m": 0.3928365246897553
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.006842793017711835,
+          "new_height_m": 0.006842793017711835,
+          "old_outer_visible_radius_m": 0.47753965891409733,
+          "new_outer_visible_radius_m": 0.47753965891409733
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.00597741862040746,
+          "new_height_m": 0.00597741862040746,
+          "old_outer_visible_radius_m": 0.5694051796509154,
+          "new_outer_visible_radius_m": 0.5694051796509154
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.00478966780137241,
+          "new_height_m": 0.00478966780137241,
+          "old_outer_visible_radius_m": 0.2562117757332501,
+          "new_outer_visible_radius_m": 0.2562117757332501
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.007001972495771235,
+          "new_height_m": 0.007001972495771235,
+          "old_outer_visible_radius_m": 0.30134677248900416,
+          "new_outer_visible_radius_m": 0.30134677248900416
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.006865052722583122,
+          "new_height_m": 0.006865052722583122,
+          "old_outer_visible_radius_m": 0.36720591019574644,
+          "new_outer_visible_radius_m": 0.36720591019574644
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 4.2244307046532965e-08,
+          "actual_old_exact_upper_triangle_min_area": 1.0840993469749627e-10,
+          "actual_new_roof_xy_min_double_area": 8.028619068872755e-08,
+          "actual_signed_closed_source_volume": 0.06709585011714983
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 4.2285551422331856e-08,
+          "actual_old_exact_upper_triangle_min_area": 2.4207497117956223e-10,
+          "actual_new_roof_xy_min_double_area": 8.036439538491869e-08,
+          "actual_signed_closed_source_volume": 0.06710663238906907
+        }
+      ],
+      "actual_new_geometry_sha256": "9b0e08a71a5754207d3ee64677e104331b8e9dcc57e212492cf9b3d6af8b2010"
+    },
+    {
+      "frame": 245.0,
+      "actual_changed_source_roof_vertices": 3423,
+      "actual_maximum_local_interroot_lowering_m": 0.001461472362279892,
+      "actual_old_new_visible_roof_vertices": [
+        2739,
+        2727
+      ],
+      "actual_visible_interroot_collar_points_reburied": 12,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.009518664572506769,
+          "new_height_m": 0.009518664572506769,
+          "old_outer_visible_radius_m": 0.41900873178665604,
+          "new_outer_visible_radius_m": 0.41900873178665604
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.012662675816743166,
+          "new_height_m": 0.012662675816743166,
+          "old_outer_visible_radius_m": 0.4935640061549672,
+          "new_outer_visible_radius_m": 0.4935640061549672
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.01163798593297658,
+          "new_height_m": 0.01163798593297658,
+          "old_outer_visible_radius_m": 0.5888827814176858,
+          "new_outer_visible_radius_m": 0.5888827814176858
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.009846843783840249,
+          "new_height_m": 0.009846843783840249,
+          "old_outer_visible_radius_m": 0.42843948289037526,
+          "new_outer_visible_radius_m": 0.42843948289037526
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.012869928046972753,
+          "new_height_m": 0.012869928046972753,
+          "old_outer_visible_radius_m": 0.395070716176559,
+          "new_outer_visible_radius_m": 0.395070716176559
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.012515833324033524,
+          "new_height_m": 0.012515833324033524,
+          "old_outer_visible_radius_m": 0.3770089100071682,
+          "new_outer_visible_radius_m": 0.3770089100071682
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 1.0622265224659112e-07,
+          "actual_old_exact_upper_triangle_min_area": 2.0659132080358784e-10,
+          "actual_new_roof_xy_min_double_area": 1.9868765523123333e-07,
+          "actual_signed_closed_source_volume": 0.0955457795680149
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 1.063586183645148e-07,
+          "actual_old_exact_upper_triangle_min_area": 3.902937870108498e-10,
+          "actual_new_roof_xy_min_double_area": 1.989436717447779e-07,
+          "actual_signed_closed_source_volume": 0.09556535123839345
+        }
+      ],
+      "actual_new_geometry_sha256": "5de93e98aa1b44e2dd4b36c4312452448cafd6f8c7fc1018fd7dc18ce337094b"
+    },
+    {
+      "frame": 270.0,
+      "actual_changed_source_roof_vertices": 3349,
+      "actual_maximum_local_interroot_lowering_m": 0.005718067288398743,
+      "actual_old_new_visible_roof_vertices": [
+        2737,
+        2680
+      ],
+      "actual_visible_interroot_collar_points_reburied": 57,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.012750614392048831,
+          "new_height_m": 0.012750614392048831,
+          "old_outer_visible_radius_m": 0.6903517188342628,
+          "new_outer_visible_radius_m": 0.6903517188342628
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.016403129078818624,
+          "new_height_m": 0.016403129078818624,
+          "old_outer_visible_radius_m": 0.511326927487949,
+          "new_outer_visible_radius_m": 0.511326927487949
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.01572395567311968,
+          "new_height_m": 0.01572395567311968,
+          "old_outer_visible_radius_m": 0.6143199635870962,
+          "new_outer_visible_radius_m": 0.6143199635870962
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.0128375782751926,
+          "new_height_m": 0.0128375782751926,
+          "old_outer_visible_radius_m": 0.43022794672710396,
+          "new_outer_visible_radius_m": 0.43022794672710396
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.01566844784152398,
+          "new_height_m": 0.01566844784152398,
+          "old_outer_visible_radius_m": 0.384216726095103,
+          "new_outer_visible_radius_m": 0.384216726095103
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.01556253488865288,
+          "new_height_m": 0.01556253488865288,
+          "old_outer_visible_radius_m": 0.37110512023893427,
+          "new_outer_visible_radius_m": 0.37110512023893427
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.784708402746358e-07,
+          "actual_old_exact_upper_triangle_min_area": 5.358903646530806e-07,
+          "actual_new_roof_xy_min_double_area": 5.056785753049242e-07,
+          "actual_signed_closed_source_volume": 0.13115206044366567
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.789724386730712e-07,
+          "actual_old_exact_upper_triangle_min_area": 1.0190704297675305e-06,
+          "actual_new_roof_xy_min_double_area": 5.066236397899271e-07,
+          "actual_signed_closed_source_volume": 0.13118390028811724
+        }
+      ],
+      "actual_new_geometry_sha256": "61ad4c0156ee62b907b0575b067e144295351d12f46b0dc271746d4272343d43"
+    },
+    {
+      "frame": 290.0,
+      "actual_changed_source_roof_vertices": 3243,
+      "actual_maximum_local_interroot_lowering_m": 0.01049947552382946,
+      "actual_old_new_visible_roof_vertices": [
+        2724,
+        2566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 158,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.014918586560913182,
+          "new_height_m": 0.014918586560913182,
+          "old_outer_visible_radius_m": 0.4565060332352808,
+          "new_outer_visible_radius_m": 0.4565060332352808
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.018957463338942902,
+          "new_height_m": 0.018957463338942902,
+          "old_outer_visible_radius_m": 0.5258231531953048,
+          "new_outer_visible_radius_m": 0.5258231531953048
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.01817336175989375,
+          "new_height_m": 0.01817336175989375,
+          "old_outer_visible_radius_m": 0.636579256989348,
+          "new_outer_visible_radius_m": 0.636579256989348
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.014405180919420155,
+          "new_height_m": 0.014405180919420155,
+          "old_outer_visible_radius_m": 0.4429429438912396,
+          "new_outer_visible_radius_m": 0.4429429438912396
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.01669164660721382,
+          "new_height_m": 0.01669164660721382,
+          "old_outer_visible_radius_m": 0.3976496751592632,
+          "new_outer_visible_radius_m": 0.3976496751592632
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.01723775269893147,
+          "new_height_m": 0.01723775269893147,
+          "old_outer_visible_radius_m": 0.385695564046493,
+          "new_outer_visible_radius_m": 0.385695564046493
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 5.90988450730151e-07,
+          "actual_old_exact_upper_triangle_min_area": 7.569037663069795e-07,
+          "actual_new_roof_xy_min_double_area": 1.0280705751847252e-06,
+          "actual_signed_closed_source_volume": 0.16350574287927958
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 5.925103772984552e-07,
+          "actual_old_exact_upper_triangle_min_area": 1.4349801553249072e-06,
+          "actual_new_roof_xy_min_double_area": 1.0308586438773082e-06,
+          "actual_signed_closed_source_volume": 0.16355225874466575
+        }
+      ],
+      "actual_new_geometry_sha256": "5d7d66b6c9b60a8dd8bbf70575ce9f24ff9003db433769f10587a180b23a4dcf"
+    },
+    {
+      "frame": 315.0,
+      "actual_changed_source_roof_vertices": 3135,
+      "actual_maximum_local_interroot_lowering_m": 0.01705046370625496,
+      "actual_old_new_visible_roof_vertices": [
+        2662,
+        2420
+      ],
+      "actual_visible_interroot_collar_points_reburied": 242,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.017941721760337048,
+          "new_height_m": 0.017941721760337048,
+          "old_outer_visible_radius_m": 0.6812490389341199,
+          "new_outer_visible_radius_m": 0.6812490389341199
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.021582660691703493,
+          "new_height_m": 0.021582660691703493,
+          "old_outer_visible_radius_m": 0.544422254602666,
+          "new_outer_visible_radius_m": 0.544422254602666
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.02207809079080739,
+          "new_height_m": 0.02207809079080739,
+          "old_outer_visible_radius_m": 0.6639930016823129,
+          "new_outer_visible_radius_m": 0.6639930016823129
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.01592150363666216,
+          "new_height_m": 0.01592150363666216,
+          "old_outer_visible_radius_m": 0.43897048746416273,
+          "new_outer_visible_radius_m": 0.43897048746416273
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.018136625245390146,
+          "new_height_m": 0.018136625245390146,
+          "old_outer_visible_radius_m": 0.39711811934850166,
+          "new_outer_visible_radius_m": 0.39711811934850166
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.01916953154873385,
+          "new_height_m": 0.01916953154873385,
+          "old_outer_visible_radius_m": 0.3865491482697306,
+          "new_outer_visible_radius_m": 0.3865491482697306
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 1.5308707443028117e-06,
+          "actual_old_exact_upper_triangle_min_area": 1.1303569937505332e-06,
+          "actual_new_roof_xy_min_double_area": 2.46420373703482e-06,
+          "actual_signed_closed_source_volume": 0.2046067713236078
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 1.5350671029195007e-06,
+          "actual_old_exact_upper_triangle_min_area": 2.148856457692207e-06,
+          "actual_new_roof_xy_min_double_area": 2.4738488795805758e-06,
+          "actual_signed_closed_source_volume": 0.20467008840713363
+        }
+      ],
+      "actual_new_geometry_sha256": "1606ff9e7b056bf0a1049e6af98783254cd93c380204d07d6d10f698ca412303"
+    },
+    {
+      "frame": 338.0,
+      "actual_changed_source_roof_vertices": 3102,
+      "actual_maximum_local_interroot_lowering_m": 0.023015083745121956,
+      "actual_old_new_visible_roof_vertices": [
+        2548,
+        2235
+      ],
+      "actual_visible_interroot_collar_points_reburied": 313,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02043686958628677,
+          "new_height_m": 0.02043686958628677,
+          "old_outer_visible_radius_m": 0.670992125864812,
+          "new_outer_visible_radius_m": 0.670992125864812
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.024146457252272484,
+          "new_height_m": 0.024146457252272484,
+          "old_outer_visible_radius_m": 0.5413911923254313,
+          "new_outer_visible_radius_m": 0.5413911923254313
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.026136919164173017,
+          "new_height_m": 0.026136919164173017,
+          "old_outer_visible_radius_m": 0.6622099671330727,
+          "new_outer_visible_radius_m": 0.6622099671330727
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.017922496521988653,
+          "new_height_m": 0.017922496521988653,
+          "old_outer_visible_radius_m": 0.4412311949731928,
+          "new_outer_visible_radius_m": 0.4412311949731928
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.019819425133469733,
+          "new_height_m": 0.019819425133469733,
+          "old_outer_visible_radius_m": 0.3882406641422742,
+          "new_outer_visible_radius_m": 0.3882406641422742
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.019946137224924523,
+          "new_height_m": 0.019946137224924523,
+          "old_outer_visible_radius_m": 0.39323373095845904,
+          "new_outer_visible_radius_m": 0.39323373095845904
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 3.7916384354657428e-06,
+          "actual_old_exact_upper_triangle_min_area": 1.7473346700448768e-06,
+          "actual_new_roof_xy_min_double_area": 5.618250984606998e-06,
+          "actual_signed_closed_source_volume": 0.2707659401987835
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 3.803598466417658e-06,
+          "actual_old_exact_upper_triangle_min_area": 3.3138941091060103e-06,
+          "actual_new_roof_xy_min_double_area": 5.643431899238216e-06,
+          "actual_signed_closed_source_volume": 0.27085617910148546
+        }
+      ],
+      "actual_new_geometry_sha256": "69c20a0aa7caad6b1d6a9af3379aa69598117965a233e00eae4e2f877771c4d4"
+    },
+    {
+      "frame": 362.0,
+      "actual_changed_source_roof_vertices": 3160,
+      "actual_maximum_local_interroot_lowering_m": 0.02847091108560562,
+      "actual_old_new_visible_roof_vertices": [
+        2413,
+        2032
+      ],
+      "actual_visible_interroot_collar_points_reburied": 381,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02226238788928373,
+          "new_height_m": 0.02226238788928373,
+          "old_outer_visible_radius_m": 0.6672212400670507,
+          "new_outer_visible_radius_m": 0.6672212400670507
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.025988378475505995,
+          "new_height_m": 0.025988378475505995,
+          "old_outer_visible_radius_m": 0.5433030978410678,
+          "new_outer_visible_radius_m": 0.5433030978410678
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.028900313881517287,
+          "new_height_m": 0.028900313881517287,
+          "old_outer_visible_radius_m": 0.691185394744521,
+          "new_outer_visible_radius_m": 0.691185394744521
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.01932680555224419,
+          "new_height_m": 0.01932680555224419,
+          "old_outer_visible_radius_m": 0.4322885471440656,
+          "new_outer_visible_radius_m": 0.4322885471440656
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.02125984893321175,
+          "new_height_m": 0.02125984893321175,
+          "old_outer_visible_radius_m": 0.3867762488277097,
+          "new_outer_visible_radius_m": 0.3867762488277097
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.021421698838506295,
+          "new_height_m": 0.021421698838506295,
+          "old_outer_visible_radius_m": 0.39010736775155236,
+          "new_outer_visible_radius_m": 0.39010736775155236
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 8.664570817131806e-06,
+          "actual_old_exact_upper_triangle_min_area": 2.645675044179191e-06,
+          "actual_new_roof_xy_min_double_area": 1.1721133840236764e-05,
+          "actual_signed_closed_source_volume": 0.3541688888837345
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 8.690555120694371e-06,
+          "actual_old_exact_upper_triangle_min_area": 5.027193390951712e-06,
+          "actual_new_roof_xy_min_double_area": 1.1779994951471862e-05,
+          "actual_signed_closed_source_volume": 0.3543015876716408
+        }
+      ],
+      "actual_new_geometry_sha256": "81702cb0d55601dbf2c5c4b4d5c75fc3b0063968377b6eb8e600419e7fcfe3dd"
+    },
+    {
+      "frame": 380.0,
+      "actual_changed_source_roof_vertices": 3223,
+      "actual_maximum_local_interroot_lowering_m": 0.031829506158828735,
+      "actual_old_new_visible_roof_vertices": [
+        2325,
+        1897
+      ],
+      "actual_visible_interroot_collar_points_reburied": 428,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.022637238122111075,
+          "new_height_m": 0.022637238122111075,
+          "old_outer_visible_radius_m": 0.6612266137433316,
+          "new_outer_visible_radius_m": 0.6612266137433316
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.026725269212670322,
+          "new_height_m": 0.026725269212670322,
+          "old_outer_visible_radius_m": 0.5418983213147814,
+          "new_outer_visible_radius_m": 0.5418983213147814
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03130499039444501,
+          "new_height_m": 0.03130499039444501,
+          "old_outer_visible_radius_m": 0.7100344176402736,
+          "new_outer_visible_radius_m": 0.7100344176402736
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.02026464236006071,
+          "new_height_m": 0.02026464236006071,
+          "old_outer_visible_radius_m": 0.43532858412993153,
+          "new_outer_visible_radius_m": 0.43532858412993153
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.02114515715373589,
+          "new_height_m": 0.02114515715373589,
+          "old_outer_visible_radius_m": 0.38263433414573955,
+          "new_outer_visible_radius_m": 0.38263433414573955
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022259171833236585,
+          "new_height_m": 0.022259171833236585,
+          "old_outer_visible_radius_m": 0.3846258677344379,
+          "new_outer_visible_radius_m": 0.3846258677344379
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 1.4326154221738326e-05,
+          "actual_old_exact_upper_triangle_min_area": 3.5414052373138477e-06,
+          "actual_new_roof_xy_min_double_area": 1.8613468121431165e-05,
+          "actual_signed_closed_source_volume": 0.42965839047414733
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 1.4375122523037831e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.7269552981535175e-06,
+          "actual_new_roof_xy_min_double_area": 1.8721443634878154e-05,
+          "actual_signed_closed_source_volume": 0.42983233654959013
+        }
+      ],
+      "actual_new_geometry_sha256": "412366aea015ff3c79a21cb4ab833f2bb7ea20d30fcb0ad10979b8ecc916e2a8"
+    },
+    {
+      "frame": 401.0,
+      "actual_changed_source_roof_vertices": 3250,
+      "actual_maximum_local_interroot_lowering_m": 0.034306250512599945,
+      "actual_old_new_visible_roof_vertices": [
+        2232,
+        1753
+      ],
+      "actual_visible_interroot_collar_points_reburied": 479,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02429847840428306,
+          "new_height_m": 0.02429847840428306,
+          "old_outer_visible_radius_m": 0.654614330376555,
+          "new_outer_visible_radius_m": 0.654614330376555
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027878310999024134,
+          "new_height_m": 0.027878310999024134,
+          "old_outer_visible_radius_m": 0.5391332093088029,
+          "new_outer_visible_radius_m": 0.5391332093088029
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03310296114587341,
+          "new_height_m": 0.03310296114587341,
+          "old_outer_visible_radius_m": 0.7023162733458052,
+          "new_outer_visible_radius_m": 0.7023162733458052
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.020504722811901886,
+          "new_height_m": 0.020504722811901886,
+          "old_outer_visible_radius_m": 0.42275322812553756,
+          "new_outer_visible_radius_m": 0.42275322812553756
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.01974677446627258,
+          "new_height_m": 0.01974677446627258,
+          "old_outer_visible_radius_m": 0.38502285396166186,
+          "new_outer_visible_radius_m": 0.38502285396166186
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022410639489292335,
+          "new_height_m": 0.022410639489292335,
+          "old_outer_visible_radius_m": 0.3780427265004265,
+          "new_outer_visible_radius_m": 0.3780427265004265
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.0888854253334602e-05,
+          "actual_old_exact_upper_triangle_min_area": 4.193634762987062e-06,
+          "actual_new_roof_xy_min_double_area": 2.6734923047500025e-05,
+          "actual_signed_closed_source_volume": 0.4810001291742605
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.0970322579953225e-05,
+          "actual_old_exact_upper_triangle_min_area": 7.954062870868881e-06,
+          "actual_new_roof_xy_min_double_area": 2.6910940397972816e-05,
+          "actual_signed_closed_source_volume": 0.4812089360416613
+        }
+      ],
+      "actual_new_geometry_sha256": "bbe5026405cb378191815af4a4b79ec8dad7686fce9556f4aad872aa9866f4a8"
+    },
+    {
+      "frame": 425.0,
+      "actual_changed_source_roof_vertices": 3298,
+      "actual_maximum_local_interroot_lowering_m": 0.036451105028390884,
+      "actual_old_new_visible_roof_vertices": [
+        2144,
+        1628
+      ],
+      "actual_visible_interroot_collar_points_reburied": 516,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02598626648137905,
+          "new_height_m": 0.02598626648137905,
+          "old_outer_visible_radius_m": 0.6502392974575293,
+          "new_outer_visible_radius_m": 0.6502392974575293
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027900689152330217,
+          "new_height_m": 0.027900689152330217,
+          "old_outer_visible_radius_m": 0.5383420783517349,
+          "new_outer_visible_radius_m": 0.5383420783517349
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03423757740766449,
+          "new_height_m": 0.03423757740766449,
+          "old_outer_visible_radius_m": 0.7168806075824239,
+          "new_outer_visible_radius_m": 0.7168806075824239
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021037031917006593,
+          "new_height_m": 0.021037031917006593,
+          "old_outer_visible_radius_m": 0.41330487864887333,
+          "new_outer_visible_radius_m": 0.41330487864887333
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.020633561717200655,
+          "new_height_m": 0.020633561717200655,
+          "old_outer_visible_radius_m": 0.3798395341721809,
+          "new_outer_visible_radius_m": 0.3798395341721809
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.021530758495161527,
+          "new_height_m": 0.021530758495161527,
+          "old_outer_visible_radius_m": 0.382605369423537,
+          "new_outer_visible_radius_m": 0.382605369423537
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.0864822968641123e-05,
+          "actual_old_exact_upper_triangle_min_area": 5.035455163915749e-06,
+          "actual_new_roof_xy_min_double_area": 3.556285881312071e-05,
+          "actual_signed_closed_source_volume": 0.5505974013291599
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.1004339379077224e-05,
+          "actual_old_exact_upper_triangle_min_area": 9.569213700309404e-06,
+          "actual_new_roof_xy_min_double_area": 3.53791329166242e-05,
+          "actual_signed_closed_source_volume": 0.5508527565644419
+        }
+      ],
+      "actual_new_geometry_sha256": "a71d5588a34e9775a3188c947e9badadc3ee6f80c4d6ac8dc4ffda326f04e424"
+    },
+    {
+      "frame": 451.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.038170285522937775,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479684200240974,
+          "new_height_m": 0.027479684200240974,
+          "old_outer_visible_radius_m": 0.6452461491706216,
+          "new_outer_visible_radius_m": 0.6452461491706216
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027943299131000437,
+          "new_height_m": 0.027943299131000437,
+          "old_outer_visible_radius_m": 0.5370089230441459,
+          "new_outer_visible_radius_m": 0.5370089230441459
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571226816663618,
+          "new_height_m": 0.03571226816663618,
+          "old_outer_visible_radius_m": 0.7094086819201945,
+          "new_outer_visible_radius_m": 0.7094086819201945
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021099340353015583,
+          "new_height_m": 0.021099340353015583,
+          "old_outer_visible_radius_m": 0.40654422376373495,
+          "new_outer_visible_radius_m": 0.40654422376373495
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.01174690587700232,
+          "new_height_m": 0.01174690587700232,
+          "old_outer_visible_radius_m": 0.37764427396175393,
+          "new_outer_visible_radius_m": 0.37764427396175393
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02246118633484446,
+          "new_height_m": 0.02246118633484446,
+          "old_outer_visible_radius_m": 0.3877654502465398,
+          "new_outer_visible_radius_m": 0.3877654502465398
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1935574393576843e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.112289278918228e-06,
+          "actual_new_roof_xy_min_double_area": 3.941596485823595e-05,
+          "actual_signed_closed_source_volume": 0.6347586427481766
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.202357652597901e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.159902583563741e-05,
+          "actual_new_roof_xy_min_double_area": 3.9205006785003604e-05,
+          "actual_signed_closed_source_volume": 0.635067711241606
+        }
+      ],
+      "actual_new_geometry_sha256": "1f69a635fbb6ca60077a52bd0d14e38a41fec62181b726f65f6e9fe4f9aa9a56"
+    },
+    {
+      "frame": 462.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817031532526016,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479836600271985,
+          "new_height_m": 0.027479836600271985,
+          "old_outer_visible_radius_m": 0.6452455889422122,
+          "new_outer_visible_radius_m": 0.6452455889422122
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.02795078802680511,
+          "new_height_m": 0.02795078802680511,
+          "old_outer_visible_radius_m": 0.5369959916100524,
+          "new_outer_visible_radius_m": 0.5369959916100524
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571294721316691,
+          "new_height_m": 0.03571294721316691,
+          "old_outer_visible_radius_m": 0.7093944143206151,
+          "new_outer_visible_radius_m": 0.7093944143206151
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021101701165034306,
+          "new_height_m": 0.021101701165034306,
+          "old_outer_visible_radius_m": 0.4065113183046885,
+          "new_outer_visible_radius_m": 0.4065113183046885
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011757054047371304,
+          "new_height_m": 0.011757054047371304,
+          "old_outer_visible_radius_m": 0.3776383322845927,
+          "new_outer_visible_radius_m": 0.3776383322845927
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022463423497177372,
+          "new_height_m": 0.022463423497177372,
+          "old_outer_visible_radius_m": 0.3877757191574859,
+          "new_outer_visible_radius_m": 0.3877757191574859
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.192471076394041e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.101115126106937e-06,
+          "actual_new_roof_xy_min_double_area": 3.941118339434446e-05,
+          "actual_signed_closed_source_volume": 0.6346712306125086
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2012770283212457e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.159894256534267e-05,
+          "actual_new_roof_xy_min_double_area": 3.920054100925441e-05,
+          "actual_signed_closed_source_volume": 0.6349816070332648
+        }
+      ],
+      "actual_new_geometry_sha256": "45a7db7c15784b02e34f07903f097f68471d8c4383da6b304e822e1e23e3c8f8"
+    },
+    {
+      "frame": 474.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.0381709448993206,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02747952122942996,
+          "new_height_m": 0.02747952122942996,
+          "old_outer_visible_radius_m": 0.6452479896021113,
+          "new_outer_visible_radius_m": 0.6452479896021113
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0279453843654643,
+          "new_height_m": 0.0279453843654643,
+          "old_outer_visible_radius_m": 0.537006006707116,
+          "new_outer_visible_radius_m": 0.537006006707116
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571173631564148,
+          "new_height_m": 0.03571173631564148,
+          "old_outer_visible_radius_m": 0.7094018360228698,
+          "new_outer_visible_radius_m": 0.7094018360228698
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.02110078758518081,
+          "new_height_m": 0.02110078758518081,
+          "old_outer_visible_radius_m": 0.4065265461963322,
+          "new_outer_visible_radius_m": 0.4065265461963322
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011759966261090861,
+          "new_height_m": 0.011759966261090861,
+          "old_outer_visible_radius_m": 0.3776291735831799,
+          "new_outer_visible_radius_m": 0.3776291735831799
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02246624043920291,
+          "new_height_m": 0.02246624043920291,
+          "old_outer_visible_radius_m": 0.3877662374121929,
+          "new_outer_visible_radius_m": 0.3877662374121929
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1912781634622904e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.103012886164381e-06,
+          "actual_new_roof_xy_min_double_area": 3.940304864591404e-05,
+          "actual_signed_closed_source_volume": 0.6347773867144504
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2002351820841517e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1601553834482513e-05,
+          "actual_new_roof_xy_min_double_area": 3.919221976156351e-05,
+          "actual_signed_closed_source_volume": 0.6350867699672538
+        }
+      ],
+      "actual_new_geometry_sha256": "21aec38a8f15cb78d8c473290b54052ee5f775959bb2bc05dc763022f220c080"
+    },
+    {
+      "frame": 486.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.03816991299390793,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02747985428688708,
+          "new_height_m": 0.02747985428688708,
+          "old_outer_visible_radius_m": 0.6452437547238837,
+          "new_outer_visible_radius_m": 0.6452437547238837
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027942651500784815,
+          "new_height_m": 0.027942651500784815,
+          "old_outer_visible_radius_m": 0.537008687579483,
+          "new_outer_visible_radius_m": 0.537008687579483
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571269728504828,
+          "new_height_m": 0.03571269728504828,
+          "old_outer_visible_radius_m": 0.7094105764897917,
+          "new_outer_visible_radius_m": 0.7094105764897917
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021098796728409266,
+          "new_height_m": 0.021098796728409266,
+          "old_outer_visible_radius_m": 0.4065511327564791,
+          "new_outer_visible_radius_m": 0.4065511327564791
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011742275907516211,
+          "new_height_m": 0.011742275907516211,
+          "old_outer_visible_radius_m": 0.3776491675966974,
+          "new_outer_visible_radius_m": 0.3776491675966974
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02245879282975944,
+          "new_height_m": 0.02245879282975944,
+          "old_outer_visible_radius_m": 0.38776242540337946,
+          "new_outer_visible_radius_m": 0.38776242540337946
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1946105687336507e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.115879440714038e-06,
+          "actual_new_roof_xy_min_double_area": 3.942178438554045e-05,
+          "actual_signed_closed_source_volume": 0.6347613977167866
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2034463854072316e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1597594672715212e-05,
+          "actual_new_roof_xy_min_double_area": 3.9210822642132825e-05,
+          "actual_signed_closed_source_volume": 0.6350703156333694
+        }
+      ],
+      "actual_new_geometry_sha256": "8d4f1c28a16fd597511ecb54894b4ffcbb87d6b6542348cfb893643a1364c1d4"
+    },
+    {
+      "frame": 498.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.03816946595907211,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027480054413275765,
+          "new_height_m": 0.027480054413275765,
+          "old_outer_visible_radius_m": 0.6452425377710481,
+          "new_outer_visible_radius_m": 0.6452425377710481
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027946623611385807,
+          "new_height_m": 0.027946623611385807,
+          "old_outer_visible_radius_m": 0.5370015287575476,
+          "new_outer_visible_radius_m": 0.5370015287575476
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571355308839834,
+          "new_height_m": 0.03571355308839834,
+          "old_outer_visible_radius_m": 0.7094053854043063,
+          "new_outer_visible_radius_m": 0.7094053854043063
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.02109943386689444,
+          "new_height_m": 0.02109943386689444,
+          "old_outer_visible_radius_m": 0.4065401024897753,
+          "new_outer_visible_radius_m": 0.4065401024897753
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011739520164721955,
+          "new_height_m": 0.011739520164721955,
+          "old_outer_visible_radius_m": 0.3776569770331592,
+          "new_outer_visible_radius_m": 0.3776569770331592
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02245663208524324,
+          "new_height_m": 0.02245663208524324,
+          "old_outer_visible_radius_m": 0.3877706284307187,
+          "new_outer_visible_radius_m": 0.3877706284307187
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1955339695984062e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.114669392697006e-06,
+          "actual_new_roof_xy_min_double_area": 3.9427903561373157e-05,
+          "actual_signed_closed_source_volume": 0.6347130783389097
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2041944141454194e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1596162065970279e-05,
+          "actual_new_roof_xy_min_double_area": 3.921710220899932e-05,
+          "actual_signed_closed_source_volume": 0.6350227985545095
+        }
+      ],
+      "actual_new_geometry_sha256": "ef0c2794b82d7bc89a9fd9e7700e4354270fbfaa5e11d61107cad7b4e994f69d"
+    },
+    {
+      "frame": 510.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817124292254448,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479394942303968,
+          "new_height_m": 0.027479394942303968,
+          "old_outer_visible_radius_m": 0.6452495577308003,
+          "new_outer_visible_radius_m": 0.6452495577308003
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027945461971616126,
+          "new_height_m": 0.027945461971616126,
+          "old_outer_visible_radius_m": 0.5370067419479394,
+          "new_outer_visible_radius_m": 0.5370067419479394
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571136216020604,
+          "new_height_m": 0.03571136216020604,
+          "old_outer_visible_radius_m": 0.7094009182664206,
+          "new_outer_visible_radius_m": 0.7094009182664206
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.02110110979313702,
+          "new_height_m": 0.02110110979313702,
+          "old_outer_visible_radius_m": 0.4065227557226572,
+          "new_outer_visible_radius_m": 0.4065227557226572
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011763680110356257,
+          "new_height_m": 0.011763680110356257,
+          "old_outer_visible_radius_m": 0.37762464416816616,
+          "new_outer_visible_radius_m": 0.37762464416816616
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022468147481527895,
+          "new_height_m": 0.022468147481527895,
+          "old_outer_visible_radius_m": 0.38776714998220224,
+          "new_outer_visible_radius_m": 0.38776714998220224
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.190419508639058e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.1012901519810165e-06,
+          "actual_new_roof_xy_min_double_area": 3.939843842593049e-05,
+          "actual_signed_closed_source_volume": 0.6347689127482156
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.1994661962074975e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1602585206217283e-05,
+          "actual_new_roof_xy_min_double_area": 3.918746551656582e-05,
+          "actual_signed_closed_source_volume": 0.6350783018552284
+        }
+      ],
+      "actual_new_geometry_sha256": "f55dbc16e0bd7835a4000bb7e2e7e8a9d04fde671bc7627cecbbdcabd71bfff2"
+    },
+    {
+      "frame": 522.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817064315080643,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479743387022373,
+          "new_height_m": 0.027479743387022373,
+          "old_outer_visible_radius_m": 0.6452454720254013,
+          "new_outer_visible_radius_m": 0.6452454720254013
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027947793095742163,
+          "new_height_m": 0.027947793095742163,
+          "old_outer_visible_radius_m": 0.5370007781784634,
+          "new_outer_visible_radius_m": 0.5370007781784634
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571236719073183,
+          "new_height_m": 0.03571236719073183,
+          "old_outer_visible_radius_m": 0.7093978393828527,
+          "new_outer_visible_radius_m": 0.7093978393828527
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021101277114056703,
+          "new_height_m": 0.021101277114056703,
+          "old_outer_visible_radius_m": 0.40651927011736544,
+          "new_outer_visible_radius_m": 0.40651927011736544
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.01176031610538647,
+          "new_height_m": 0.01176031610538647,
+          "old_outer_visible_radius_m": 0.37763058849062936,
+          "new_outer_visible_radius_m": 0.37763058849062936
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022465167457927086,
+          "new_height_m": 0.022465167457927086,
+          "old_outer_visible_radius_m": 0.3877673417065607,
+          "new_outer_visible_radius_m": 0.3877673417065607
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.191808901730939e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.1027401493641664e-06,
+          "actual_new_roof_xy_min_double_area": 3.9406138965247806e-05,
+          "actual_signed_closed_source_volume": 0.6346944173267097
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2006778088062845e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1600001747128417e-05,
+          "actual_new_roof_xy_min_double_area": 3.9195136021241694e-05,
+          "actual_signed_closed_source_volume": 0.6350041221686428
+        }
+      ],
+      "actual_new_geometry_sha256": "fc4742d1e09d149467ab9fd2405fb44d1288bdaa249aee4b8b7bde1fd08f035a"
+    },
+    {
+      "frame": 534.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.03816941753029823,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479969469265814,
+          "new_height_m": 0.027479969469265814,
+          "old_outer_visible_radius_m": 0.6452438099521802,
+          "new_outer_visible_radius_m": 0.6452438099521802
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027945126001581576,
+          "new_height_m": 0.027945126001581576,
+          "old_outer_visible_radius_m": 0.5370046975727047,
+          "new_outer_visible_radius_m": 0.5370046975727047
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571342402470659,
+          "new_height_m": 0.03571342402470659,
+          "old_outer_visible_radius_m": 0.7094089963078792,
+          "new_outer_visible_radius_m": 0.7094089963078792
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021098826152771408,
+          "new_height_m": 0.021098826152771408,
+          "old_outer_visible_radius_m": 0.40654780537641755,
+          "new_outer_visible_radius_m": 0.40654780537641755
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011735073261427593,
+          "new_height_m": 0.011735073261427593,
+          "old_outer_visible_radius_m": 0.37766178378419785,
+          "new_outer_visible_radius_m": 0.37766178378419785
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022455578582683114,
+          "new_height_m": 0.022455578582683114,
+          "old_outer_visible_radius_m": 0.38777148621969626,
+          "new_outer_visible_radius_m": 0.38777148621969626
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1959370909200036e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.115791117483487e-06,
+          "actual_new_roof_xy_min_double_area": 3.943040927167907e-05,
+          "actual_signed_closed_source_volume": 0.6347738999329751
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2046420953692784e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1595525126692078e-05,
+          "actual_new_roof_xy_min_double_area": 3.9219639761833847e-05,
+          "actual_signed_closed_source_volume": 0.6350834955472424
+        }
+      ],
+      "actual_new_geometry_sha256": "ebdeb9eb0231aabfaa52bd7a8ac1230cbc5c8f358beb9f26fe83e6d5d6e91ed0"
+    },
+    {
+      "frame": 546.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.038170382380485535,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479684948399828,
+          "new_height_m": 0.027479684948399828,
+          "old_outer_visible_radius_m": 0.6452451349378557,
+          "new_outer_visible_radius_m": 0.6452451349378557
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027941507048568313,
+          "new_height_m": 0.027941507048568313,
+          "old_outer_visible_radius_m": 0.537011286086988,
+          "new_outer_visible_radius_m": 0.537011286086988
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.035712041426433236,
+          "new_height_m": 0.035712041426433236,
+          "old_outer_visible_radius_m": 0.7094108277053695,
+          "new_outer_visible_radius_m": 0.7094108277053695
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021099002579113804,
+          "new_height_m": 0.021099002579113804,
+          "old_outer_visible_radius_m": 0.40655008868514864,
+          "new_outer_visible_radius_m": 0.40655008868514864
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011748339777355454,
+          "new_height_m": 0.011748339777355454,
+          "old_outer_visible_radius_m": 0.37764004646340993,
+          "new_outer_visible_radius_m": 0.37764004646340993
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022461786381579744,
+          "new_height_m": 0.022461786381579744,
+          "old_outer_visible_radius_m": 0.3877592223017846,
+          "new_outer_visible_radius_m": 0.3877592223017846
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1933218847238757e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.114638785017651e-06,
+          "actual_new_roof_xy_min_double_area": 3.9413856939951586e-05,
+          "actual_signed_closed_source_volume": 0.6347820203059754
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.202258789041448e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1599629209066684e-05,
+          "actual_new_roof_xy_min_double_area": 3.9203035580248624e-05,
+          "actual_signed_closed_source_volume": 0.6350906551630626
+        }
+      ],
+      "actual_new_geometry_sha256": "9e29b0b009f552cdd7fce166fa9f3a8202f8f275d3a4cac52447b9fd78e8e4d0"
+    },
+    {
+      "frame": 558.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817058727145195,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02747978300133646,
+          "new_height_m": 0.02747978300133646,
+          "old_outer_visible_radius_m": 0.645245260017807,
+          "new_outer_visible_radius_m": 0.645245260017807
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027949054181625778,
+          "new_height_m": 0.027949054181625778,
+          "old_outer_visible_radius_m": 0.5369986408821378,
+          "new_outer_visible_radius_m": 0.5369986408821378
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571253122904415,
+          "new_height_m": 0.03571253122904415,
+          "old_outer_visible_radius_m": 0.7093958468252394,
+          "new_outer_visible_radius_m": 0.7093958468252394
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021101586330708966,
+          "new_height_m": 0.021101586330708966,
+          "old_outer_visible_radius_m": 0.4065146821582821,
+          "new_outer_visible_radius_m": 0.4065146821582821
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0117608713937047,
+          "new_height_m": 0.0117608713937047,
+          "old_outer_visible_radius_m": 0.37763114652185126,
+          "new_outer_visible_radius_m": 0.37763114652185126
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022465109839058132,
+          "new_height_m": 0.022465109839058132,
+          "old_outer_visible_radius_m": 0.38776958427365094,
+          "new_outer_visible_radius_m": 0.38776958427365094
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.191811829022634e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.10185762569717e-06,
+          "actual_new_roof_xy_min_double_area": 3.940661058710049e-05,
+          "actual_signed_closed_source_volume": 0.6346616967016611
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.200634509824075e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1600195966414905e-05,
+          "actual_new_roof_xy_min_double_area": 3.919561125931281e-05,
+          "actual_signed_closed_source_volume": 0.634971615449656
+        }
+      ],
+      "actual_new_geometry_sha256": "afd269c76fd32f01df165db6e0452562a6bf0bf52e85b8b596d1bcf805e7ccf8"
+    },
+    {
+      "frame": 570.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.038170453161001205,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479597027966166,
+          "new_height_m": 0.027479597027966166,
+          "old_outer_visible_radius_m": 0.6452489967833622,
+          "new_outer_visible_radius_m": 0.6452489967833622
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027948118953910354,
+          "new_height_m": 0.027948118953910354,
+          "old_outer_visible_radius_m": 0.5370021703443668,
+          "new_outer_visible_radius_m": 0.5370021703443668
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.035712439315672695,
+          "new_height_m": 0.035712439315672695,
+          "old_outer_visible_radius_m": 0.7094001822466132,
+          "new_outer_visible_radius_m": 0.7094001822466132
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021100853534936452,
+          "new_height_m": 0.021100853534936452,
+          "old_outer_visible_radius_m": 0.4065223107045208,
+          "new_outer_visible_radius_m": 0.4065223107045208
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011751917728820761,
+          "new_height_m": 0.011751917728820761,
+          "old_outer_visible_radius_m": 0.37764347920508784,
+          "new_outer_visible_radius_m": 0.37764347920508784
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022462968174427972,
+          "new_height_m": 0.022462968174427972,
+          "old_outer_visible_radius_m": 0.3877777921019188,
+          "new_outer_visible_radius_m": 0.3877777921019188
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1925564280033677e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.102419489991039e-06,
+          "actual_new_roof_xy_min_double_area": 3.94121958608995e-05,
+          "actual_signed_closed_source_volume": 0.6347763920843859
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2014707171096556e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1599051745428282e-05,
+          "actual_new_roof_xy_min_double_area": 3.9201564741020434e-05,
+          "actual_signed_closed_source_volume": 0.6350865442376361
+        }
+      ],
+      "actual_new_geometry_sha256": "d31de43f5708f556ecc2f4c6767383d1288d1ede411974a8a78eb8db2c96f40b"
+    },
+    {
+      "frame": 582.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.03817031905055046,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479802901534726,
+          "new_height_m": 0.027479802901534726,
+          "old_outer_visible_radius_m": 0.6452431116234684,
+          "new_outer_visible_radius_m": 0.6452431116234684
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.02794173489524779,
+          "new_height_m": 0.02794173489524779,
+          "old_outer_visible_radius_m": 0.5370096551081879,
+          "new_outer_visible_radius_m": 0.5370096551081879
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571222200098853,
+          "new_height_m": 0.03571222200098853,
+          "old_outer_visible_radius_m": 0.7094095459649141,
+          "new_outer_visible_radius_m": 0.7094095459649141
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021099139738570034,
+          "new_height_m": 0.021099139738570034,
+          "old_outer_visible_radius_m": 0.4065488981987761,
+          "new_outer_visible_radius_m": 0.4065488981987761
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011750349049748747,
+          "new_height_m": 0.011750349049748747,
+          "old_outer_visible_radius_m": 0.3776368877992603,
+          "new_outer_visible_radius_m": 0.3776368877992603
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02246184851507367,
+          "new_height_m": 0.02246184851507367,
+          "old_outer_visible_radius_m": 0.3877553511141945,
+          "new_outer_visible_radius_m": 0.3877553511141945
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1933801243968612e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.115051408190456e-06,
+          "actual_new_roof_xy_min_double_area": 3.941349034031205e-05,
+          "actual_signed_closed_source_volume": 0.6347626642618259
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2022424737640055e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.159907845328023e-05,
+          "actual_new_roof_xy_min_double_area": 3.9202510183855566e-05,
+          "actual_signed_closed_source_volume": 0.6350712095767218
+        }
+      ],
+      "actual_new_geometry_sha256": "5e39939c4024141af3fd326a55c34672085dfbca06d82010f471d7cc818d9ad5"
+    },
+    {
+      "frame": 594.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.038169559091329575,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479997099977095,
+          "new_height_m": 0.027479997099977095,
+          "old_outer_visible_radius_m": 0.6452429001513901,
+          "new_outer_visible_radius_m": 0.6452429001513901
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.02794527193940416,
+          "new_height_m": 0.02794527193940416,
+          "old_outer_visible_radius_m": 0.5370040404897408,
+          "new_outer_visible_radius_m": 0.5370040404897408
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571331994005418,
+          "new_height_m": 0.03571331994005418,
+          "old_outer_visible_radius_m": 0.7094075345168789,
+          "new_outer_visible_radius_m": 0.7094075345168789
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021099131440384486,
+          "new_height_m": 0.021099131440384486,
+          "old_outer_visible_radius_m": 0.4065447602942943,
+          "new_outer_visible_radius_m": 0.4065447602942943
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011739292690641855,
+          "new_height_m": 0.011739292690641855,
+          "old_outer_visible_radius_m": 0.37765588301340675,
+          "new_outer_visible_radius_m": 0.37765588301340675
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022456924048199385,
+          "new_height_m": 0.022456924048199385,
+          "old_outer_visible_radius_m": 0.38776833823107404,
+          "new_outer_visible_radius_m": 0.38776833823107404
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.195387419327908e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.115327679908449e-06,
+          "actual_new_roof_xy_min_double_area": 3.942682672763986e-05,
+          "actual_signed_closed_source_volume": 0.6347171967597168
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2041164875331654e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1596495306455207e-05,
+          "actual_new_roof_xy_min_double_area": 3.921604980594573e-05,
+          "actual_signed_closed_source_volume": 0.6350266463467867
+        }
+      ],
+      "actual_new_geometry_sha256": "980269ed94b6162af5c8c6b162a15f60ab9a83de9fa2a957ce45385de465d620"
+    },
+    {
+      "frame": 606.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817060962319374,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479559535057235,
+          "new_height_m": 0.027479559535057235,
+          "old_outer_visible_radius_m": 0.645249085979484,
+          "new_outer_visible_radius_m": 0.645249085979484
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027947612011775015,
+          "new_height_m": 0.027947612011775015,
+          "old_outer_visible_radius_m": 0.537003170109054,
+          "new_outer_visible_radius_m": 0.537003170109054
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571221496245838,
+          "new_height_m": 0.03571221496245838,
+          "old_outer_visible_radius_m": 0.7094004716790971,
+          "new_outer_visible_radius_m": 0.7094004716790971
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021100897424776492,
+          "new_height_m": 0.021100897424776492,
+          "old_outer_visible_radius_m": 0.4065224977414016,
+          "new_outer_visible_radius_m": 0.4065224977414016
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011754128054333839,
+          "new_height_m": 0.011754128054333839,
+          "old_outer_visible_radius_m": 0.3776399352361672,
+          "new_outer_visible_radius_m": 0.3776399352361672
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022463982473705166,
+          "new_height_m": 0.022463982473705166,
+          "old_outer_visible_radius_m": 0.38777584925198527,
+          "new_outer_visible_radius_m": 0.38777584925198527
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1921554239320487e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.102191564013778e-06,
+          "actual_new_roof_xy_min_double_area": 3.940975774385791e-05,
+          "actual_signed_closed_source_volume": 0.634764376837583
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2010417880549023e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1600288803191271e-05,
+          "actual_new_roof_xy_min_double_area": 3.9198632952874846e-05,
+          "actual_signed_closed_source_volume": 0.6350743682362193
+        }
+      ],
+      "actual_new_geometry_sha256": "e68af5c4ae4b86cc1094cf294dc5fedb2aeaaeeb2364e37af56b7f74445d9be7"
+    },
+    {
+      "frame": 618.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.0381711944937706,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02747963018805913,
+          "new_height_m": 0.02747963018805913,
+          "old_outer_visible_radius_m": 0.6452453310794835,
+          "new_outer_visible_radius_m": 0.6452453310794835
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.02794623274264585,
+          "new_height_m": 0.02794623274264585,
+          "old_outer_visible_radius_m": 0.5370030441333131,
+          "new_outer_visible_radius_m": 0.5370030441333131
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.035711660471084344,
+          "new_height_m": 0.035711660471084344,
+          "old_outer_visible_radius_m": 0.7093973917277991,
+          "new_outer_visible_radius_m": 0.7093973917277991
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021101594248644877,
+          "new_height_m": 0.021101594248644877,
+          "old_outer_visible_radius_m": 0.4065178858749616,
+          "new_outer_visible_radius_m": 0.4065178858749616
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011769847633985316,
+          "new_height_m": 0.011769847633985316,
+          "old_outer_visible_radius_m": 0.3776157826627388,
+          "new_outer_visible_radius_m": 0.3776157826627388
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022469036566721994,
+          "new_height_m": 0.022469036566721994,
+          "old_outer_visible_radius_m": 0.3877590131059189,
+          "new_outer_visible_radius_m": 0.3877590131059189
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1902294849683834e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.1016958679636074e-06,
+          "actual_new_roof_xy_min_double_area": 3.9395775184969395e-05,
+          "actual_signed_closed_source_volume": 0.6346981482681745
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.1991483527321355e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1602094517614123e-05,
+          "actual_new_roof_xy_min_double_area": 3.918495028210067e-05,
+          "actual_signed_closed_source_volume": 0.6350073509685732
+        }
+      ],
+      "actual_new_geometry_sha256": "7a8d7560e89052447577b757db970dbb3a6d4bda429ed2b6387dc7bbcfe827dc"
+    },
+    {
+      "frame": 630.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.0381695032119751,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02747989918858925,
+          "new_height_m": 0.02747989918858925,
+          "old_outer_visible_radius_m": 0.6452449808258143,
+          "new_outer_visible_radius_m": 0.6452449808258143
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027945187106588137,
+          "new_height_m": 0.027945187106588137,
+          "old_outer_visible_radius_m": 0.5370052554417575,
+          "new_outer_visible_radius_m": 0.5370052554417575
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.035713300285119265,
+          "new_height_m": 0.035713300285119265,
+          "old_outer_visible_radius_m": 0.7094089507284536,
+          "new_outer_visible_radius_m": 0.7094089507284536
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021098889098426152,
+          "new_height_m": 0.021098889098426152,
+          "old_outer_visible_radius_m": 0.40654671663822495,
+          "new_outer_visible_radius_m": 0.40654671663822495
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011735218726994193,
+          "new_height_m": 0.011735218726994193,
+          "old_outer_visible_radius_m": 0.3776619978608567,
+          "new_outer_visible_radius_m": 0.3776619978608567
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02245597135079385,
+          "new_height_m": 0.02245597135079385,
+          "old_outer_visible_radius_m": 0.3877734114334038,
+          "new_outer_visible_radius_m": 0.3877734114334038
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1957214162572984e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.114044654882766e-06,
+          "actual_new_roof_xy_min_double_area": 3.9429461555329226e-05,
+          "actual_signed_closed_source_volume": 0.6347714584274239
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2044273923002808e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1595754673459226e-05,
+          "actual_new_roof_xy_min_double_area": 3.921883977930918e-05,
+          "actual_signed_closed_source_volume": 0.6350811135737376
+        }
+      ],
+      "actual_new_geometry_sha256": "eed4899e82068efda09879bac8e5c542836b7b5eeb66d88da598c9d2bc122459"
+    },
+    {
+      "frame": 642.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.03816981613636017,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479867897103834,
+          "new_height_m": 0.027479867897103834,
+          "old_outer_visible_radius_m": 0.6452440074604658,
+          "new_outer_visible_radius_m": 0.6452440074604658
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027943482976252473,
+          "new_height_m": 0.027943482976252473,
+          "old_outer_visible_radius_m": 0.5370075139940196,
+          "new_outer_visible_radius_m": 0.5370075139940196
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571283691244738,
+          "new_height_m": 0.03571283691244738,
+          "old_outer_visible_radius_m": 0.7094099314387872,
+          "new_outer_visible_radius_m": 0.7094099314387872
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021098881858610335,
+          "new_height_m": 0.021098881858610335,
+          "old_outer_visible_radius_m": 0.40654928438213084,
+          "new_outer_visible_radius_m": 0.40654928438213084
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011740891935949571,
+          "new_height_m": 0.011740891935949571,
+          "old_outer_visible_radius_m": 0.3776520466603493,
+          "new_outer_visible_radius_m": 0.3776520466603493
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.0224582183236128,
+          "new_height_m": 0.0224582183236128,
+          "old_outer_visible_radius_m": 0.38776538832765434,
+          "new_outer_visible_radius_m": 0.38776538832765434
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1947923249364125e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.116271848816867e-06,
+          "actual_new_roof_xy_min_double_area": 3.9423235264290923e-05,
+          "actual_signed_closed_source_volume": 0.6347743037769278
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2036498795021143e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1597592870365912e-05,
+          "actual_new_roof_xy_min_double_area": 3.921243038540467e-05,
+          "actual_signed_closed_source_volume": 0.6350834421853824
+        }
+      ],
+      "actual_new_geometry_sha256": "70b424494d2a4a0f7b3ebb570f72375c3afd853c22849546d5934d5387c41952"
+    },
+    {
+      "frame": 654.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817107528448105,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479650677962236,
+          "new_height_m": 0.027479650677962236,
+          "old_outer_visible_radius_m": 0.6452453046328644,
+          "new_outer_visible_radius_m": 0.6452453046328644
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.02794618397437483,
+          "new_height_m": 0.02794618397437483,
+          "old_outer_visible_radius_m": 0.5370033204518824,
+          "new_outer_visible_radius_m": 0.5370033204518824
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571177387057728,
+          "new_height_m": 0.03571177387057728,
+          "old_outer_visible_radius_m": 0.7093983740564426,
+          "new_outer_visible_radius_m": 0.7093983740564426
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021101381302199934,
+          "new_height_m": 0.021101381302199934,
+          "old_outer_visible_radius_m": 0.406520199878082,
+          "new_outer_visible_radius_m": 0.406520199878082
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011767135585768043,
+          "new_height_m": 0.011767135585768043,
+          "old_outer_visible_radius_m": 0.37761942635265017,
+          "new_outer_visible_radius_m": 0.37761942635265017
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02246805871969603,
+          "new_height_m": 0.02246805871969603,
+          "old_outer_visible_radius_m": 0.3877602613350131,
+          "new_outer_visible_radius_m": 0.3877602613350131
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1905835676349305e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.103085374408665e-06,
+          "actual_new_roof_xy_min_double_area": 3.9398511793020674e-05,
+          "actual_signed_closed_source_volume": 0.6346833550724232
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.199580820558914e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1601946417060764e-05,
+          "actual_new_roof_xy_min_double_area": 3.918734830055115e-05,
+          "actual_signed_closed_source_volume": 0.6349925692162657
+        }
+      ],
+      "actual_new_geometry_sha256": "f371af24ae98567acfa94669779cc6b32caada8efdc3b1d98beeac50f60e6eb7"
+    },
+    {
+      "frame": 666.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817035257816315,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02747960129866258,
+          "new_height_m": 0.02747960129866258,
+          "old_outer_visible_radius_m": 0.6452495834354587,
+          "new_outer_visible_radius_m": 0.6452495834354587
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027949136514428236,
+          "new_height_m": 0.027949136514428236,
+          "old_outer_visible_radius_m": 0.5370009026136492,
+          "new_outer_visible_radius_m": 0.5370009026136492
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571260858906887,
+          "new_height_m": 0.03571260858906887,
+          "old_outer_visible_radius_m": 0.7093991836599848,
+          "new_outer_visible_radius_m": 0.7093991836599848
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.02110098028024629,
+          "new_height_m": 0.02110098028024629,
+          "old_outer_visible_radius_m": 0.4065195698665052,
+          "new_outer_visible_radius_m": 0.4065195698665052
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011750265348692383,
+          "new_height_m": 0.011750265348692383,
+          "old_outer_visible_radius_m": 0.37764702076480977,
+          "new_outer_visible_radius_m": 0.37764702076480977
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022462340583263983,
+          "new_height_m": 0.022462340583263983,
+          "old_outer_visible_radius_m": 0.38778174850893216,
+          "new_outer_visible_radius_m": 0.38778174850893216
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.19283121210838e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.100776744927879e-06,
+          "actual_new_roof_xy_min_double_area": 3.941429730769386e-05,
+          "actual_signed_closed_source_volume": 0.6347578822238881
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2016191949865105e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1598718744689123e-05,
+          "actual_new_roof_xy_min_double_area": 3.9203353759731385e-05,
+          "actual_signed_closed_source_volume": 0.6350682865107784
+        }
+      ],
+      "actual_new_geometry_sha256": "5779b55f7035e16404cf321d967abe3cf8a80db015699e074fa11c832c2152d4"
+    },
+    {
+      "frame": 678.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.03817005082964897,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479906563014744,
+          "new_height_m": 0.027479906563014744,
+          "old_outer_visible_radius_m": 0.645242663414858,
+          "new_outer_visible_radius_m": 0.645242663414858
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.02794386722071649,
+          "new_height_m": 0.02794386722071649,
+          "old_outer_visible_radius_m": 0.5370059017904825,
+          "new_outer_visible_radius_m": 0.5370059017904825
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571271035174159,
+          "new_height_m": 0.03571271035174159,
+          "old_outer_visible_radius_m": 0.7094070001885925,
+          "new_outer_visible_radius_m": 0.7094070001885925
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021099436040913584,
+          "new_height_m": 0.021099436040913584,
+          "old_outer_visible_radius_m": 0.4065435174649523,
+          "new_outer_visible_radius_m": 0.4065435174649523
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011747976948647078,
+          "new_height_m": 0.011747976948647078,
+          "old_outer_visible_radius_m": 0.3776423598742419,
+          "new_outer_visible_radius_m": 0.3776423598742419
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02246039760993119,
+          "new_height_m": 0.02246039760993119,
+          "old_outer_visible_radius_m": 0.3877604794015088,
+          "new_outer_visible_radius_m": 0.3877604794015088
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.193951360974941e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.114024741403584e-06,
+          "actual_new_roof_xy_min_double_area": 3.941761140580091e-05,
+          "actual_signed_closed_source_volume": 0.6347551686212758
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2027935774860172e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1598086287874159e-05,
+          "actual_new_roof_xy_min_double_area": 3.9206638519750925e-05,
+          "actual_signed_closed_source_volume": 0.6350641920952412
+        }
+      ],
+      "actual_new_geometry_sha256": "e9809f02997c5d97b1f4e7d83d24af2ccb569d841c04583141f14967f89b045a"
+    },
+    {
+      "frame": 690.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.03817008435726166,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02747982913390408,
+          "new_height_m": 0.02747982913390408,
+          "old_outer_visible_radius_m": 0.6452435227976693,
+          "new_outer_visible_radius_m": 0.6452435227976693
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.02794210305201699,
+          "new_height_m": 0.02794210305201699,
+          "old_outer_visible_radius_m": 0.5370094585155006,
+          "new_outer_visible_radius_m": 0.5370094585155006
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571247336623143,
+          "new_height_m": 0.03571247336623143,
+          "old_outer_visible_radius_m": 0.7094105619080256,
+          "new_outer_visible_radius_m": 0.7094105619080256
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021098883322231775,
+          "new_height_m": 0.021098883322231775,
+          "old_outer_visible_radius_m": 0.40655096689771086,
+          "new_outer_visible_radius_m": 0.40655096689771086
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011745319693998009,
+          "new_height_m": 0.011745319693998009,
+          "old_outer_visible_radius_m": 0.37764433720444734,
+          "new_outer_visible_radius_m": 0.37764433720444734
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022460009969908018,
+          "new_height_m": 0.022460009969908018,
+          "old_outer_visible_radius_m": 0.3877594125340646,
+          "new_outer_visible_radius_m": 0.3877594125340646
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.194075129229345e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.116497341779131e-06,
+          "actual_new_roof_xy_min_double_area": 3.941845806632038e-05,
+          "actual_signed_closed_source_volume": 0.6347470665001305
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.202997235316112e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.159833371637154e-05,
+          "actual_new_roof_xy_min_double_area": 3.9207344937342015e-05,
+          "actual_signed_closed_source_volume": 0.6350557837095324
+        }
+      ],
+      "actual_new_geometry_sha256": "0cd4504cf5fb3427d7e70b405071aebef793813cc9f550e201dbec886ea89f93"
+    },
+    {
+      "frame": 702.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817017003893852,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479694131385048,
+          "new_height_m": 0.027479694131385048,
+          "old_outer_visible_radius_m": 0.6452482028755964,
+          "new_outer_visible_radius_m": 0.6452482028755964
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027948864523217938,
+          "new_height_m": 0.027948864523217938,
+          "old_outer_visible_radius_m": 0.5370007417833543,
+          "new_outer_visible_radius_m": 0.5370007417833543
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571281055458199,
+          "new_height_m": 0.03571281055458199,
+          "old_outer_visible_radius_m": 0.7094002058387028,
+          "new_outer_visible_radius_m": 0.7094002058387028
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021100717777900353,
+          "new_height_m": 0.021100717777900353,
+          "old_outer_visible_radius_m": 0.40652291876126245,
+          "new_outer_visible_radius_m": 0.40652291876126245
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011748146621407773,
+          "new_height_m": 0.011748146621407773,
+          "old_outer_visible_radius_m": 0.3776492279954928,
+          "new_outer_visible_radius_m": 0.3776492279954928
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022461198163660927,
+          "new_height_m": 0.022461198163660927,
+          "old_outer_visible_radius_m": 0.38778012587743177,
+          "new_outer_visible_radius_m": 0.38778012587743177
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.193395305513866e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.104403458960302e-06,
+          "actual_new_roof_xy_min_double_area": 3.941703869636548e-05,
+          "actual_signed_closed_source_volume": 0.6347366790775576
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.202152370752756e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1598077728940432e-05,
+          "actual_new_roof_xy_min_double_area": 3.9206096971833304e-05,
+          "actual_signed_closed_source_volume": 0.6350469790996508
+        }
+      ],
+      "actual_new_geometry_sha256": "ca8aa52bb271dff7885a05f345c4bbf852b4643bf719d5ff9c52e4d3cb99fbb2"
+    },
+    {
+      "frame": 714.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817107528448105,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479661717291506,
+          "new_height_m": 0.027479661717291506,
+          "old_outer_visible_radius_m": 0.6452455324915982,
+          "new_outer_visible_radius_m": 0.6452455324915982
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027947410681407873,
+          "new_height_m": 0.027947410681407873,
+          "old_outer_visible_radius_m": 0.5370012121143777,
+          "new_outer_visible_radius_m": 0.5370012121143777
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571188335928689,
+          "new_height_m": 0.03571188335928689,
+          "old_outer_visible_radius_m": 0.7093960970901761,
+          "new_outer_visible_radius_m": 0.7093960970901761
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021101760917737966,
+          "new_height_m": 0.021101760917737966,
+          "old_outer_visible_radius_m": 0.4065148240687702,
+          "new_outer_visible_radius_m": 0.4065148240687702
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.01176843961004425,
+          "new_height_m": 0.01176843961004425,
+          "old_outer_visible_radius_m": 0.3776190207491126,
+          "new_outer_visible_radius_m": 0.3776190207491126
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02246834326086526,
+          "new_height_m": 0.02246834326086526,
+          "old_outer_visible_radius_m": 0.38776255088365524,
+          "new_outer_visible_radius_m": 0.38776255088365524
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1904457847316462e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.100699787718867e-06,
+          "actual_new_roof_xy_min_double_area": 3.939788240647779e-05,
+          "actual_signed_closed_source_volume": 0.6347061591216636
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.1994062316336346e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1601878102723427e-05,
+          "actual_new_roof_xy_min_double_area": 3.918703860872341e-05,
+          "actual_signed_closed_source_volume": 0.6350156496437945
+        }
+      ],
+      "actual_new_geometry_sha256": "1774c1d6b140bd4f48c3adcfbb0d363a381ae69602fb7ccccedb725f4d78b0f3"
+    },
+    {
+      "frame": 726.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.038170162588357925,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479705499767845,
+          "new_height_m": 0.027479705499767845,
+          "old_outer_visible_radius_m": 0.6452459955372044,
+          "new_outer_visible_radius_m": 0.6452459955372044
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027942947187881782,
+          "new_height_m": 0.027942947187881782,
+          "old_outer_visible_radius_m": 0.5370093265128865,
+          "new_outer_visible_radius_m": 0.5370093265128865
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571238539725646,
+          "new_height_m": 0.03571238539725646,
+          "old_outer_visible_radius_m": 0.7094097241327648,
+          "new_outer_visible_radius_m": 0.7094097241327648
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.02109908969778218,
+          "new_height_m": 0.02109908969778218,
+          "old_outer_visible_radius_m": 0.4065472290671054,
+          "new_outer_visible_radius_m": 0.4065472290671054
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011744460728503409,
+          "new_height_m": 0.011744460728503409,
+          "old_outer_visible_radius_m": 0.3776471692953993,
+          "new_outer_visible_radius_m": 0.3776471692953993
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02246023612763684,
+          "new_height_m": 0.02246023612763684,
+          "old_outer_visible_radius_m": 0.38776550054386816,
+          "new_outer_visible_radius_m": 0.38776550054386816
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.193921043447211e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.112628363048015e-06,
+          "actual_new_roof_xy_min_double_area": 3.9418278253711136e-05,
+          "actual_signed_closed_source_volume": 0.6347848274871857
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.202767786418907e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.159835867617107e-05,
+          "actual_new_roof_xy_min_double_area": 3.920714630312183e-05,
+          "actual_signed_closed_source_volume": 0.6350938878649874
+        }
+      ],
+      "actual_new_geometry_sha256": "604fe53a86180af4bf6072b73244b1c4a418564989fca4cb59d56aa2c6e7c822"
+    },
+    {
+      "frame": 738.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.03816927969455719,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027480044715146527,
+          "new_height_m": 0.027480044715146527,
+          "old_outer_visible_radius_m": 0.6452428485149525,
+          "new_outer_visible_radius_m": 0.6452428485149525
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.0279454944746372,
+          "new_height_m": 0.0279454944746372,
+          "old_outer_visible_radius_m": 0.5370037189437277,
+          "new_outer_visible_radius_m": 0.5370037189437277
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.035713622204698925,
+          "new_height_m": 0.035713622204698925,
+          "old_outer_visible_radius_m": 0.7094087495075666,
+          "new_outer_visible_radius_m": 0.7094087495075666
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021098793598693974,
+          "new_height_m": 0.021098793598693974,
+          "old_outer_visible_radius_m": 0.4065478998637041,
+          "new_outer_visible_radius_m": 0.4065478998637041
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.01173398953811177,
+          "new_height_m": 0.01173398953811177,
+          "old_outer_visible_radius_m": 0.3776634027215763,
+          "new_outer_visible_radius_m": 0.3776634027215763
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022454847343523217,
+          "new_height_m": 0.022454847343523217,
+          "old_outer_visible_radius_m": 0.38777141761986056,
+          "new_outer_visible_radius_m": 0.38777141761986056
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.196258444694088e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.117427824370209e-06,
+          "actual_new_roof_xy_min_double_area": 3.943244059168016e-05,
+          "actual_signed_closed_source_volume": 0.6347442519677604
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.204975153737004e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1595089436608005e-05,
+          "actual_new_roof_xy_min_double_area": 3.922135311462682e-05,
+          "actual_signed_closed_source_volume": 0.63505387380622
+        }
+      ],
+      "actual_new_geometry_sha256": "bbaaf4ffbd6e77063dec4920d13232a0b9123e80e4ab1cd83b15007a5b2c5ce3"
+    },
+    {
+      "frame": 750.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817097097635269,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479638333992355,
+          "new_height_m": 0.027479638333992355,
+          "old_outer_visible_radius_m": 0.6452456622544965,
+          "new_outer_visible_radius_m": 0.6452456622544965
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027945605534151055,
+          "new_height_m": 0.027945605534151055,
+          "old_outer_visible_radius_m": 0.5370044671578607,
+          "new_outer_visible_radius_m": 0.5370044671578607
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571180975196396,
+          "new_height_m": 0.03571180975196396,
+          "old_outer_visible_radius_m": 0.7094002068069046,
+          "new_outer_visible_radius_m": 0.7094002068069046
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.02110104074551388,
+          "new_height_m": 0.02110104074551388,
+          "old_outer_visible_radius_m": 0.40652428489042647,
+          "new_outer_visible_radius_m": 0.40652428489042647
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011763978847561932,
+          "new_height_m": 0.011763978847561932,
+          "old_outer_visible_radius_m": 0.37762322904012063,
+          "new_outer_visible_radius_m": 0.37762322904012063
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02246706775546154,
+          "new_height_m": 0.02246706775546154,
+          "old_outer_visible_radius_m": 0.3877611342010453,
+          "new_outer_visible_radius_m": 0.3877611342010453
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1910482207145438e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.105027167532413e-06,
+          "actual_new_roof_xy_min_double_area": 3.9400992409177604e-05,
+          "actual_signed_closed_source_volume": 0.6347161813607971
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.1999585494982985e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1601449977542464e-05,
+          "actual_new_roof_xy_min_double_area": 3.918998217056213e-05,
+          "actual_signed_closed_source_volume": 0.635025374951955
+        }
+      ],
+      "actual_new_geometry_sha256": "6df74bbe70418df36c35760c2aab28c5c687293c9654d27404f07bde21dc01fa"
+    },
+    {
+      "frame": 762.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817090392112732,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479480680871464,
+          "new_height_m": 0.027479480680871464,
+          "old_outer_visible_radius_m": 0.6452496249461029,
+          "new_outer_visible_radius_m": 0.6452496249461029
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027947348793368035,
+          "new_height_m": 0.027947348793368035,
+          "old_outer_visible_radius_m": 0.5370037815467895,
+          "new_outer_visible_radius_m": 0.5370037815467895
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571188805103544,
+          "new_height_m": 0.03571188805103544,
+          "old_outer_visible_radius_m": 0.7093993699980298,
+          "new_outer_visible_radius_m": 0.7093993699980298
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021101211643371663,
+          "new_height_m": 0.021101211643371663,
+          "old_outer_visible_radius_m": 0.4065194233823731,
+          "new_outer_visible_radius_m": 0.4065194233823731
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011758998435863317,
+          "new_height_m": 0.011758998435863317,
+          "old_outer_visible_radius_m": 0.3776331218875176,
+          "new_outer_visible_radius_m": 0.3776331218875176
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022466009530300902,
+          "new_height_m": 0.022466009530300902,
+          "old_outer_visible_radius_m": 0.3877736426831646,
+          "new_outer_visible_radius_m": 0.3877736426831646
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1913096989536626e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.0999744802012565e-06,
+          "actual_new_roof_xy_min_double_area": 3.940418937342649e-05,
+          "actual_signed_closed_source_volume": 0.6347485869224054
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2002271384952028e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1601025250030292e-05,
+          "actual_new_roof_xy_min_double_area": 3.9193371484280703e-05,
+          "actual_signed_closed_source_volume": 0.6350584489323702
+        }
+      ],
+      "actual_new_geometry_sha256": "6ae5bd48fef9a945b8a83c4ec1c7362c8bbe782258c12a342b833e1d287e4a53"
+    },
+    {
+      "frame": 774.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.038169585168361664,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027480036503370435,
+          "new_height_m": 0.027480036503370435,
+          "old_outer_visible_radius_m": 0.6452425500891747,
+          "new_outer_visible_radius_m": 0.6452425500891747
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027946836047747614,
+          "new_height_m": 0.027946836047747614,
+          "old_outer_visible_radius_m": 0.5370010727513427,
+          "new_outer_visible_radius_m": 0.5370010727513427
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571345784959554,
+          "new_height_m": 0.03571345784959554,
+          "old_outer_visible_radius_m": 0.7094041875178837,
+          "new_outer_visible_radius_m": 0.7094041875178837
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.02109968527897122,
+          "new_height_m": 0.02109968527897122,
+          "old_outer_visible_radius_m": 0.4065373330594986,
+          "new_outer_visible_radius_m": 0.4065373330594986
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011742323821270002,
+          "new_height_m": 0.011742323821270002,
+          "old_outer_visible_radius_m": 0.3776533319417241,
+          "new_outer_visible_radius_m": 0.3776533319417241
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.02245762250077024,
+          "new_height_m": 0.02245762250077024,
+          "old_outer_visible_radius_m": 0.387769590218144,
+          "new_outer_visible_radius_m": 0.387769590218144
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1950784586346194e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.11245879552977e-06,
+          "actual_new_roof_xy_min_double_area": 3.942533727041564e-05,
+          "actual_signed_closed_source_volume": 0.6347288655414646
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2038012108739438e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1596369922439842e-05,
+          "actual_new_roof_xy_min_double_area": 3.921455474387159e-05,
+          "actual_signed_closed_source_volume": 0.6350386004356577
+        }
+      ],
+      "actual_new_geometry_sha256": "c78c5cccd5ac759c63e0417b1d4081c945afa0c841957a0688e4248745109d27"
+    },
+    {
+      "frame": 786.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.03817019984126091,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479751163388473,
+          "new_height_m": 0.027479751163388473,
+          "old_outer_visible_radius_m": 0.6452441879412643,
+          "new_outer_visible_radius_m": 0.6452441879412643
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.02794088734205003,
+          "new_height_m": 0.02794088734205003,
+          "old_outer_visible_radius_m": 0.5370118055642185,
+          "new_outer_visible_radius_m": 0.5370118055642185
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571221610744699,
+          "new_height_m": 0.03571221610744699,
+          "old_outer_visible_radius_m": 0.7094124886205556,
+          "new_outer_visible_radius_m": 0.7094124886205556
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021098619792368635,
+          "new_height_m": 0.021098619792368635,
+          "old_outer_visible_radius_m": 0.40655499382088434,
+          "new_outer_visible_radius_m": 0.40655499382088434
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011745259350714639,
+          "new_height_m": 0.011745259350714639,
+          "old_outer_visible_radius_m": 0.3776432800979317,
+          "new_outer_visible_radius_m": 0.3776432800979317
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022460435381301408,
+          "new_height_m": 0.022460435381301408,
+          "old_outer_visible_radius_m": 0.38775785344644964,
+          "new_outer_visible_radius_m": 0.38775785344644964
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1939571360176888e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.116883969881078e-06,
+          "actual_new_roof_xy_min_double_area": 3.941711281574278e-05,
+          "actual_signed_closed_source_volume": 0.6347872061178707
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2028090468515773e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1599098644618304e-05,
+          "actual_new_roof_xy_min_double_area": 3.920614377861398e-05,
+          "actual_signed_closed_source_volume": 0.6350957276592964
+        }
+      ],
+      "actual_new_geometry_sha256": "a3e7675b5020376dec197a93ca366f03f69ad61534ba70d3608bd4a1a5b5ae3e"
+    },
+    {
+      "frame": 798.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.038170430809259415,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479690269258075,
+          "new_height_m": 0.027479690269258075,
+          "old_outer_visible_radius_m": 0.6452469237105116,
+          "new_outer_visible_radius_m": 0.6452469237105116
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027947125234391704,
+          "new_height_m": 0.027947125234391704,
+          "old_outer_visible_radius_m": 0.5370029379339544,
+          "new_outer_visible_radius_m": 0.5370029379339544
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.0357124473800388,
+          "new_height_m": 0.0357124473800388,
+          "old_outer_visible_radius_m": 0.7094012974623859,
+          "new_outer_visible_radius_m": 0.7094012974623859
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021100644658386507,
+          "new_height_m": 0.021100644658386507,
+          "old_outer_visible_radius_m": 0.4065261705233981,
+          "new_outer_visible_radius_m": 0.4065261705233981
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011752978479547156,
+          "new_height_m": 0.011752978479547156,
+          "old_outer_visible_radius_m": 0.3776403610691252,
+          "new_outer_visible_radius_m": 0.3776403610691252
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022463002297814352,
+          "new_height_m": 0.022463002297814352,
+          "old_outer_visible_radius_m": 0.3877719667548078,
+          "new_outer_visible_radius_m": 0.3877719667548078
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1926434350880644e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.105556506346489e-06,
+          "actual_new_roof_xy_min_double_area": 3.941196823231685e-05,
+          "actual_signed_closed_source_volume": 0.6347153909768297
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2015089437174238e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1599174014313831e-05,
+          "actual_new_roof_xy_min_double_area": 3.92010099803386e-05,
+          "actual_signed_closed_source_volume": 0.6350251595705033
+        }
+      ],
+      "actual_new_geometry_sha256": "1be2dee77c5712d3731b65b15961e7c5f7a759d08efa93fd8198152bebbe0ba6"
+    },
+    {
+      "frame": 810.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817053884267807,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027479765979619285,
+          "new_height_m": 0.027479765979619285,
+          "old_outer_visible_radius_m": 0.6452460788915255,
+          "new_outer_visible_radius_m": 0.6452460788915255
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027950069040089294,
+          "new_height_m": 0.027950069040089294,
+          "old_outer_visible_radius_m": 0.5369973011053859,
+          "new_outer_visible_radius_m": 0.5369973011053859
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571263996441845,
+          "new_height_m": 0.03571263996441845,
+          "old_outer_visible_radius_m": 0.7093946235850392,
+          "new_outer_visible_radius_m": 0.7093946235850392
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021101780045627787,
+          "new_height_m": 0.021101780045627787,
+          "old_outer_visible_radius_m": 0.4065112986335956,
+          "new_outer_visible_radius_m": 0.4065112986335956
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011760098316571876,
+          "new_height_m": 0.011760098316571876,
+          "old_outer_visible_radius_m": 0.37763350608535023,
+          "new_outer_visible_radius_m": 0.37763350608535023
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022464824908765446,
+          "new_height_m": 0.022464824908765446,
+          "old_outer_visible_radius_m": 0.38777333455551716,
+          "new_outer_visible_radius_m": 0.38777333455551716
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.191872604828196e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.10003873930896e-06,
+          "actual_new_roof_xy_min_double_area": 3.940770318466846e-05,
+          "actual_signed_closed_source_volume": 0.6346989670717785
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2006712462393778e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1599901191894408e-05,
+          "actual_new_roof_xy_min_double_area": 3.9196881409298e-05,
+          "actual_signed_closed_source_volume": 0.6350091881164114
+        }
+      ],
+      "actual_new_geometry_sha256": "e8fbadb0d4cef3db190212eafa16e9727f6655c2876fc3ecb46b1606ceb8d02b"
+    },
+    {
+      "frame": 822.0,
+      "actual_changed_source_roof_vertices": 3339,
+      "actual_maximum_local_interroot_lowering_m": 0.03817059472203255,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02747957777739888,
+          "new_height_m": 0.02747957777739888,
+          "old_outer_visible_radius_m": 0.6452467309426747,
+          "new_outer_visible_radius_m": 0.6452467309426747
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027941883452116324,
+          "new_height_m": 0.027941883452116324,
+          "old_outer_visible_radius_m": 0.5370113019817303,
+          "new_outer_visible_radius_m": 0.5370113019817303
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571182088973411,
+          "new_height_m": 0.03571182088973411,
+          "old_outer_visible_radius_m": 0.7094095497265017,
+          "new_outer_visible_radius_m": 0.7094095497265017
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.02109931782976697,
+          "new_height_m": 0.02109931782976697,
+          "old_outer_visible_radius_m": 0.4065459863950747,
+          "new_outer_visible_radius_m": 0.4065459863950747
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011750804717098912,
+          "new_height_m": 0.011750804717098912,
+          "old_outer_visible_radius_m": 0.3776375610306761,
+          "new_outer_visible_radius_m": 0.3776375610306761
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022463073298156874,
+          "new_height_m": 0.022463073298156874,
+          "old_outer_visible_radius_m": 0.38776123439630167,
+          "new_outer_visible_radius_m": 0.38776123439630167
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1927260952867173e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.11102043122598e-06,
+          "actual_new_roof_xy_min_double_area": 3.941047688948984e-05,
+          "actual_signed_closed_source_volume": 0.6348077151114323
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2016593862324704e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1600155638910508e-05,
+          "actual_new_roof_xy_min_double_area": 3.9199653698585024e-05,
+          "actual_signed_closed_source_volume": 0.6351164876753922
+        }
+      ],
+      "actual_new_geometry_sha256": "3e66d6d5abeedd5b0316097555ecff2d54d0f20a28bc5efc0efad0bf69488668"
+    },
+    {
+      "frame": 834.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.03816942498087883,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.027480060504039727,
+          "new_height_m": 0.027480060504039727,
+          "old_outer_visible_radius_m": 0.6452418512576994,
+          "new_outer_visible_radius_m": 0.6452418512576994
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.02794463967598658,
+          "new_height_m": 0.02794463967598658,
+          "old_outer_visible_radius_m": 0.537004531850336,
+          "new_outer_visible_radius_m": 0.537004531850336
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.035713443664526334,
+          "new_height_m": 0.035713443664526334,
+          "old_outer_visible_radius_m": 0.7094088407533106,
+          "new_outer_visible_radius_m": 0.7094088407533106
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021098828679232268,
+          "new_height_m": 0.021098828679232268,
+          "old_outer_visible_radius_m": 0.40654885783018335,
+          "new_outer_visible_radius_m": 0.40654885783018335
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.0117374570149784,
+          "new_height_m": 0.0117374570149784,
+          "old_outer_visible_radius_m": 0.37765741549337417,
+          "new_outer_visible_radius_m": 0.37765741549337417
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022456019792238616,
+          "new_height_m": 0.022456019792238616,
+          "old_outer_visible_radius_m": 0.38776622488424706,
+          "new_outer_visible_radius_m": 0.38776622488424706
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.195798167560687e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.117752070868539e-06,
+          "actual_new_roof_xy_min_double_area": 3.942904481668563e-05,
+          "actual_signed_closed_source_volume": 0.6347188447605263
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2045487903208147e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1595692306897722e-05,
+          "actual_new_roof_xy_min_double_area": 3.9218239873850536e-05,
+          "actual_signed_closed_source_volume": 0.6350281529536654
+        }
+      ],
+      "actual_new_geometry_sha256": "fc7c6998cf41085c26cf5950536cf7f112309bf2d286efe75fc218cb8703899a"
+    },
+    {
+      "frame": 840.0,
+      "actual_changed_source_roof_vertices": 3338,
+      "actual_maximum_local_interroot_lowering_m": 0.038169510662555695,
+      "actual_old_new_visible_roof_vertices": [
+        2108,
+        1566
+      ],
+      "actual_visible_interroot_collar_points_reburied": 542,
+      "actual_old_new_dorsal_roots": [
+        {
+          "axis": 1,
+          "old_height_m": 0.02748006192814781,
+          "new_height_m": 0.02748006192814781,
+          "old_outer_visible_radius_m": 0.6452424248415323,
+          "new_outer_visible_radius_m": 0.6452424248415323
+        },
+        {
+          "axis": 2,
+          "old_height_m": 0.027947198740923752,
+          "new_height_m": 0.027947198740923752,
+          "old_outer_visible_radius_m": 0.5370005492585781,
+          "new_outer_visible_radius_m": 0.5370005492585781
+        },
+        {
+          "axis": 3,
+          "old_height_m": 0.03571357212058483,
+          "new_height_m": 0.03571357212058483,
+          "old_outer_visible_radius_m": 0.7094040722204831,
+          "new_outer_visible_radius_m": 0.7094040722204831
+        },
+        {
+          "axis": 4,
+          "old_height_m": 0.021099668063361443,
+          "new_height_m": 0.021099668063361443,
+          "old_outer_visible_radius_m": 0.4065370762779259,
+          "new_outer_visible_radius_m": 0.4065370762779259
+        },
+        {
+          "axis": 5,
+          "old_height_m": 0.011741135547154252,
+          "new_height_m": 0.011741135547154252,
+          "old_outer_visible_radius_m": 0.3776553299962584,
+          "new_outer_visible_radius_m": 0.3776553299962584
+        },
+        {
+          "axis": 6,
+          "old_height_m": 0.022457107691165983,
+          "new_height_m": 0.022457107691165983,
+          "old_outer_visible_radius_m": 0.3877708672612203,
+          "new_outer_visible_radius_m": 0.3877708672612203
+        }
+      ],
+      "actual_topology": [
+        {
+          "fan": 0,
+          "actual_new_triangle_min_area": 2.1952742287833304e-05,
+          "actual_old_exact_upper_triangle_min_area": 6.113581359764273e-06,
+          "actual_new_roof_xy_min_double_area": 3.942665938794221e-05,
+          "actual_signed_closed_source_volume": 0.6346987112484322
+        },
+        {
+          "fan": 1,
+          "actual_new_triangle_min_area": 2.2040505346460318e-05,
+          "actual_old_exact_upper_triangle_min_area": 1.1596076403090332e-05,
+          "actual_new_roof_xy_min_double_area": 3.92160300579647e-05,
+          "actual_signed_closed_source_volume": 0.6350085024451557
+        }
+      ],
+      "actual_new_geometry_sha256": "8acf0d79c424a5a7c766d26bd820c7eb35342869b34f6f68fcc85e88d38e81a8"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "actual_completed_source_keys": 18,
+  "actual_full_source_point_proof": false,
+  "actual_max_partial_source_true_local_extra_support_m": 4.017947347929404e-05,
+  "actual_partial_source_min_true_local_triangle_plane_clearance_m": 0.00010498318568785865,
+  "actual_protected_source_limits": {
+    "host_preflight_minimum_available_kib": 7430000,
+    "host_watchdog_minimum_available_kib": 6900000,
+    "last_native_concurrent_source_wall_seconds": 540,
+    "physical_local_extra_lift_maximum_m": 0.00045
+  },
+  "actual_remaining_source_key_ages": [
+    0.955,
+    1.0
+  ],
+  "files": [
+    {
+      "bytes": 13231,
+      "path": "ginkgo_v572_conforming_local_host_diagonal_ribbons_source.py",
+      "sha256": "027781bb64105043f069ac77a7c630488b19254fee75c765d89699239f7b0b38"
+    },
+    {
+      "bytes": 1626,
+      "path": "Ginkgo-V572-Actual-Local-Host-Diagonal-Conforming-Topology-Only-Source-Proof.json",
+      "sha256": "21f657c40527f5177f6ef5f294770362f6a02401cae5a48884e4d55d61d32c8e"
+    },
+    {
+      "bytes": 3745,
+      "path": "Ginkgo-V572-Actual-Local-Support-Point-Partial-Wall-Hold-Receipt.json",
+      "sha256": "d74e05733868838259d8e042b3e13ad3105a98eef667ed9091485895e0503514"
+    },
+    {
+      "bytes": 4289,
+      "path": "accelerate_ginkgo_v572_exact_local_support_host_cache.py",
+      "sha256": "5f11abb350fa28d6ba91d8461638211f0c72365dc8316b1e56e3652b3629857e"
+    },
+    {
+      "bytes": 9015,
+      "path": "audit_ginkgo_v572_local_host_diagonal_conforming_ribbon_interiors_source.py",
+      "sha256": "9d842b67c46810cdf15cb4bb3dab7a4f55aa0d041fe1579ccc47941229c42c03"
+    },
+    {
+      "bytes": 1093,
+      "path": "accelerate_ginkgo_v572_exact_strict_source_host_cache.py",
+      "sha256": "1c6571b0f77c1d4d4be0ae04d1aaaf6d6811fb4d3324e2c6f1e2ca18f58c9a2e"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v572.actual-partial-local-support-and-compute-only-host-cache-readable-source-closure",
+  "scope": "Actual V572 scalar process passed first18 keys incl prior .691 physical failure, stopped by unchanged wall cap while native lane busy. Same exact source artist geometry and math, only memoize immutable local source quad/triangle normal geometry for computation speed. Deterministic scalar bitwise witness check every257 source points per actual key. Full point/digest/source strict proofs and native optics still pending."
+}

@@ -1,0 +1,20 @@
+{
+  "actual_exact_compute_only_strict_wrapper_sha256": "1c6571b0f77c1d4d4be0ae04d1aaaf6d6811fb4d3324e2c6f1e2ca18f58c9a2e",
+  "actual_final_strict_proof_file_exists": false,
+  "actual_full20_point_source_plan_sha256": "9ce93a677fde748ed4d6dedca2c594700c6cee41fc87cf1326145c684ae0c0b7",
+  "actual_full20_point_source_proof_sha256": "3e76df01e26247abf986162b331f5bb9f96caaeced78ef992cb1450f8594f956",
+  "actual_host_preflight_available_kib": 8788452,
+  "actual_mem_floor_kib": 6900000,
+  "actual_process_exit_code": 6,
+  "actual_progress_completed_source_age_count": 13,
+  "actual_progress_completed_visible_source_ages": 0,
+  "actual_progress_file_exists": true,
+  "actual_progress_file_sha256": "db77ac2e4d4642d2e33f6c3d088aa070095f48d204621f1a756002ba1a6d495e",
+  "actual_progress_last_completed_source_age": 0.29,
+  "actual_progress_recorded_strict_crossing_holds": 0,
+  "actual_strict_core_sha256": "9d842b67c46810cdf15cb4bb3dab7a4f55aa0d041fe1579ccc47941229c42c03",
+  "actual_watchdog_final_mem_available_kib": 6444728,
+  "actual_watchdog_stdout": "V572 strict safety margin hold MemAvailable=6444728",
+  "schema": "anuxeve.ginkgo.v572.actual-full-strict-source-host-memory-hold",
+  "status": "Strict source process was stopped by unchanged host memory floor. Actual progressive source receipt retained exactly; completed age count/visibility shown, but no full source strict proof. Actual V572 all20 source point proof stays independently valid; strict not accepted. No restart, no floor weakening or native action. Lower-memory source streaming/position cache can be prepared only as exact-equivalent source work, then future bounded independent strict under source authorization."
+}

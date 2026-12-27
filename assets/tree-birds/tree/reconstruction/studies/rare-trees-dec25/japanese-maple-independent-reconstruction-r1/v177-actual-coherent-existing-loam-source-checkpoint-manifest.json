@@ -1,0 +1,20 @@
+{
+  "paths": [
+    {
+      "bytes": 5811,
+      "path": "japanese-maple-independent-reconstruction-r1/derive_maple_v177_actual_coherent_seedling_loam.py",
+      "sha256": "5e44fc28194994cc5cd61c14b512f550e350a0cde4ce21af944fe62722d6f672"
+    },
+    {
+      "bytes": 1546,
+      "path": "japanese-maple-independent-reconstruction-r1/v177-actual-coherent-seedling-loam-source-proof.json",
+      "sha256": "c04f1d127604e225afe2ba2a5319f167999b3527cf2ae7dad6c575b595323548"
+    },
+    {
+      "bytes": 6375,
+      "path": "japanese-maple-independent-reconstruction-r1/native_install_maple_v177_coherent_existing_seedling_loam.py",
+      "sha256": "f899237c5d0c038fc71030349f58dbea94ffef3fc2782f04eeedab2cafc59aa8"
+    }
+  ],
+  "scope": "Actual existing source actor/context coherent damp soil source material, no new geometry or native execution."
+}

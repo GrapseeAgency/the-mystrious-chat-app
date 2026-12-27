@@ -1,0 +1,87 @@
+{
+  "actualImageBytes": 225454,
+  "actualImageSHA256": "2102c4993d2ef4067332dd9d94fc0848c434ea6fe519211e4c785fe15bfb2875",
+  "actualLocalImagePath": "rising-sun-redbud/reconstructed-native-physical-bark-relief-v10-2-root-original-f282-optic/actual-physical-art-optic.png",
+  "actualNativeFrame": 282,
+  "actualNativeSourceUnchanged": true,
+  "actualOpticCameraPlan": {
+    "camera_lens_mm": 39.0,
+    "camera_matrix": [
+      [
+        0.8183155655860901,
+        -0.3174230456352234,
+        0.4791682958602905,
+        2.097205638885498
+      ],
+      [
+        0.5747691988945007,
+        0.4519243836402893,
+        -0.6822057366371155,
+        -2.985852003097534
+      ],
+      [
+        -1.252762871217783e-08,
+        0.8336707949638367,
+        0.5522617697715759,
+        2.51183819770813
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_view": "root-original",
+    "depth_of_field": true,
+    "focus_distance": 4.3767619132995605,
+    "frame": 282,
+    "fstop": 10.0,
+    "original_raster": [
+      360,
+      640
+    ],
+    "ray_border": [
+      0.1,
+      0.95,
+      0.25,
+      0.75
+    ],
+    "sensor_fit": "VERTICAL",
+    "sensor_height": 24.0,
+    "sensor_width": 36.0,
+    "source_arm02_anchor_sha256": null
+  },
+  "actualOpticExit": 0,
+  "actualOpticSHA256": "eaa7a0cf1748eb22e38a0963c2f2ba9f4b69a68d9cf5ba079b88c80e5ededfa1",
+  "actualOpticWallSeconds": 78.425,
+  "actualOriginalMatchedBaselineReceiptSHA256": "45e38fc97d12eb10a01c97ae151ea06b9a32f65cc3269787fa755f5b661f3c66",
+  "actualRootReviewerArtHeld": true,
+  "actualSceneSHA256": "49801e18bf93be94d825079e3da520fd375716f71909ae096fa7c87989021eca",
+  "actualStockSHA256": "e5a69127668dc5d21bd1d4797753714aafe3e53f225c26a57ab8da58bb986646",
+  "artAccepted": false,
+  "files": [
+    {
+      "bytes": 1922,
+      "path": "rising-sun-redbud/reconstructed-native-physical-bark-relief-v10-2-root-original-f282-optic/actual-physical-art-optic.json",
+      "sha256": "eaa7a0cf1748eb22e38a0963c2f2ba9f4b69a68d9cf5ba079b88c80e5ededfa1"
+    },
+    {
+      "bytes": 22521,
+      "path": "rising-sun-redbud/reconstructed-native-physical-bark-relief-v10-2-root-original-f282-optic/actual-physical-art-optic.log",
+      "sha256": "adb64abef6824d899fc8c6c6f4eaee1cfc588c2370da7ddeb0966ebee73aeee1"
+    },
+    {
+      "bytes": 1575,
+      "path": "rising-sun-redbud/reconstructed-native-physical-bark-relief-v10-2-root-original-f282-optic/actual-physical-art-before-optic.json",
+      "sha256": "dc074d2b5ad804175871e4f20fe3b1e558adffeb8f7e529ec77db313bc333714"
+    },
+    {
+      "bytes": 2533,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-V10-2-ACTUAL-NATIVE-STOCK-PASS-MATCHED-OPTIC-ELIGIBLE-CLOSURE.json",
+      "sha256": "85253afff1d72028a184f4c25ba6d1694238c382224b557a76cc54a2cfac6b9f"
+    }
+  ],
+  "kind": "Actual independently stock-reopened V10.2 matched native f282 physical bark root optic completed, viewed and ART HELD",
+  "rootVisualJudgment": "Actual image viewed by root. Fine bark noisy charcoal granular; lower trunk pipe-like and fork collar swollen; visible root sharply bent and exposed needle toe; sparse ground litter repeated angular flakes. Not accepted as natural tree. Next use Root03 physical taper and natural crest burial, not added shader noise."
+}

@@ -1,0 +1,143 @@
+{
+  "actual_full_strict_interiors_checked": false,
+  "actual_geometry_topology_stats": {
+    "actual_exact_original_shared_ring_vertex_rows_retained": 850,
+    "actual_max_original_triangle_chart_area_error_uv2": 1.3877787807814457e-16,
+    "actual_new_explicit_source_triangles": 32202,
+    "actual_new_source_diagonal_inserted_vertices": 8759,
+    "actual_original_artist_chart_area_uv2": 171.17243746352233,
+    "actual_original_artist_quads": 8080,
+    "actual_original_artist_vertex_rows_retained": 11095,
+    "actual_subdivided_same_chart_area_uv2": 171.17243746352233
+  },
+  "actual_max_extra_local_true_plane_support_m": 4.166123033460541e-05,
+  "actual_original_artist_plan_sha256": "06a6bc0eb15a29236f14189348c1e448ce7ad0cbea86ef043b8ef3f4e49d0fce",
+  "actual_plan_sha256": "9ce93a677fde748ed4d6dedca2c594700c6cee41fc87cf1326145c684ae0c0b7",
+  "actual_prior_actual_v571_lift_cap_hold_sha256": "db1efa43e92b3a089fab25c1423d013ef658dc57956812670fd6df4f16e98774",
+  "actual_root_source_proof_sha256": "2dd6f05ac4e61fd26e6ffd3fcc4d89e7913cc16d88c358c42f94ab7e82df073f",
+  "actual_source_key_stats": [
+    {
+      "actual_adjusted_rows": 0,
+      "actual_max_extra_local_support_m": 0.0,
+      "actual_min_local_true_plane_signed_clearance_m": 9.999999999999912e-05,
+      "age": 0.0
+    },
+    {
+      "actual_adjusted_rows": 0,
+      "actual_max_extra_local_support_m": 0.0,
+      "actual_min_local_true_plane_signed_clearance_m": 9.99999999999991e-05,
+      "age": 0.038
+    },
+    {
+      "actual_adjusted_rows": 0,
+      "actual_max_extra_local_support_m": 0.0,
+      "actual_min_local_true_plane_signed_clearance_m": 9.999999999999904e-05,
+      "age": 0.083
+    },
+    {
+      "actual_adjusted_rows": 0,
+      "actual_max_extra_local_support_m": 0.0,
+      "actual_min_local_true_plane_signed_clearance_m": 9.999999999999881e-05,
+      "age": 0.13
+    },
+    {
+      "actual_adjusted_rows": 0,
+      "actual_max_extra_local_support_m": 0.0,
+      "actual_min_local_true_plane_signed_clearance_m": 9.999999999999818e-05,
+      "age": 0.18
+    },
+    {
+      "actual_adjusted_rows": 0,
+      "actual_max_extra_local_support_m": 0.0,
+      "actual_min_local_true_plane_signed_clearance_m": 9.999999999999751e-05,
+      "age": 0.236
+    },
+    {
+      "actual_adjusted_rows": 0,
+      "actual_max_extra_local_support_m": 0.0,
+      "actual_min_local_true_plane_signed_clearance_m": 9.999999999999582e-05,
+      "age": 0.29
+    },
+    {
+      "actual_adjusted_rows": 7678,
+      "actual_max_extra_local_support_m": 5.3630801691568696e-06,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499709339353033,
+      "age": 0.345
+    },
+    {
+      "actual_adjusted_rows": 7498,
+      "actual_max_extra_local_support_m": 6.4331284486836675e-06,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499563811493186,
+      "age": 0.404
+    },
+    {
+      "actual_adjusted_rows": 7450,
+      "actual_max_extra_local_support_m": 8.195677764539621e-06,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499490039633623,
+      "age": 0.46
+    },
+    {
+      "actual_adjusted_rows": 7413,
+      "actual_max_extra_local_support_m": 9.789307149099244e-06,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499186879342525,
+      "age": 0.516
+    },
+    {
+      "actual_adjusted_rows": 7396,
+      "actual_max_extra_local_support_m": 1.3408508681149021e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499105336755216,
+      "age": 0.576
+    },
+    {
+      "actual_adjusted_rows": 7331,
+      "actual_max_extra_local_support_m": 1.9679811764073494e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010499010525539566,
+      "age": 0.635
+    },
+    {
+      "actual_adjusted_rows": 7212,
+      "actual_max_extra_local_support_m": 2.6611337938629066e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010498609053197303,
+      "age": 0.691
+    },
+    {
+      "actual_adjusted_rows": 7127,
+      "actual_max_extra_local_support_m": 3.3146056483215475e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.0001049836379431084,
+      "age": 0.748
+    },
+    {
+      "actual_adjusted_rows": 7057,
+      "actual_max_extra_local_support_m": 3.767492697450082e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010498374566471347,
+      "age": 0.807
+    },
+    {
+      "actual_adjusted_rows": 7038,
+      "actual_max_extra_local_support_m": 3.9028618470252144e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010498318568785865,
+      "age": 0.86
+    },
+    {
+      "actual_adjusted_rows": 7040,
+      "actual_max_extra_local_support_m": 4.017947347929404e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010498379266179504,
+      "age": 0.906
+    },
+    {
+      "actual_adjusted_rows": 7044,
+      "actual_max_extra_local_support_m": 4.131987573414075e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010498328742422278,
+      "age": 0.955
+    },
+    {
+      "actual_adjusted_rows": 7045,
+      "actual_max_extra_local_support_m": 4.166123033460541e-05,
+      "actual_min_local_true_plane_signed_clearance_m": 0.00010498233360990532,
+      "age": 1.0
+    }
+  ],
+  "actual_visible_source_min_local_true_plane_clearance_m": 0.00010498233360990532,
+  "schema": "anuxeve.ginkgo.v572-actual-connected-physical-cortex-local-host-diagonal-point-source-proof",
+  "scope": "Actual original artist ridge UV chart exact piecewise-triangular coverage, all original tissue/crest rows retained; explicit triangles conform to both original host diagonals, true local physical plane point support. Full independent strict source and native/optical acceptance separate."
+}
