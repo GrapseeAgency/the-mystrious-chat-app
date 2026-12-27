@@ -1,0 +1,105 @@
+{
+  "actual_reconstructed_native_source_cache_inputs": {
+    "ginkgo": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+    "sweetgum": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb"
+  },
+  "files": [
+    {
+      "bytes": 6830,
+      "path": "actual_asymmetric_branch_collar_source.py",
+      "sha256": "fa424e4edc8cda0d3a1f20e6c60c3b5baf29c2c5762dc6dbf4fb1bd11e3adfc4"
+    },
+    {
+      "bytes": 65756,
+      "path": "Ginkgo-Actual-Asymmetric-Branch-Collar-V1-Source-Proof.json",
+      "sha256": "59b3fa112d50e64a4127db58a1dd163674fc21c3e49605653dd4b04bddea00f6"
+    },
+    {
+      "bytes": 83269,
+      "path": "Sweetgum-Actual-Asymmetric-Branch-Collar-V1-Source-Proof.json",
+      "sha256": "c2e80f39aac828d9b7446616b626a14d3ad39c9e87f87af308eb76be3f60f4c1"
+    },
+    {
+      "bytes": 7116,
+      "path": "actual_asymmetric_branch_collar_source_v11.py",
+      "sha256": "86df6e3879a4d5b1c01db3a5cb5a571ccf89031e4badbb500bd62e1c20f0dcf0"
+    },
+    {
+      "bytes": 50101,
+      "path": "Ginkgo-Actual-Asymmetric-Branch-Collar-V11-Source-Proof.json",
+      "sha256": "2e7d87e22d48a069fabc7b54f0499e027feefb7c3e5527781d7ded702e1fa6ee"
+    },
+    {
+      "bytes": 7326,
+      "path": "actual_asymmetric_branch_collar_source_v12.py",
+      "sha256": "559ed8b22c6e120b79e5589c0ceaac08027ece221b0c563c4054675dcf1985c2"
+    },
+    {
+      "bytes": 60001,
+      "path": "Sweetgum-Actual-Asymmetric-Branch-Collar-V12-Source-Proof.json",
+      "sha256": "df3a327f813a82189b79d7159b181baa96c5b1db87aa684e3b62d85eefcd4c55"
+    },
+    {
+      "bytes": 2326,
+      "path": "diagnose_actual_branch_collar_outward_sweep.py",
+      "sha256": "dc691840e6b543414d8d196c00812fd4141801fef2cc60bba6bcbd874a38343e"
+    },
+    {
+      "bytes": 5819,
+      "path": "Ginkgo-Actual-Branch-Collar-Adult-Outward-Sweep-Diagnostic.json",
+      "sha256": "4458ad6c64cdd4053155e9d7bc9a37af48242d27e0eb1df519ea7b1cc64200d7"
+    },
+    {
+      "bytes": 3591,
+      "path": "diagnose_actual_branch_collar_proximal_wood_sweep_v2.py",
+      "sha256": "38980757f593987f982f74e149900d7c141146b9b964e310d7f3893b04f0084d"
+    },
+    {
+      "bytes": 7207,
+      "path": "Ginkgo-Actual-Branch-Collar-Proximal-Adult-Sweep-V2-Diagnostic.json",
+      "sha256": "fc2fc23ffe3e5a0a5a0ca97a3d3927a7bd28467626123117be33990a5103640e"
+    },
+    {
+      "bytes": 4735,
+      "path": "actual_ginkgo_branch_collar_intersection_repair_v2.py",
+      "sha256": "be48754c1a7d61bed2333f9033b25ce1ee86c04abbf95e1b608731aeca72f23a"
+    },
+    {
+      "bytes": 45154,
+      "path": "Ginkgo-Actual-Six-Branch-Collar-Intersection-Repair-V2-Source-Proof.json",
+      "sha256": "71dcf5a07b2d15e811e993c01b60553d1d136476670d97bc2c01d0ecc52dd878"
+    },
+    {
+      "bytes": 4942,
+      "path": "actual_ginkgo_branch_collar_intersection_repair_v21.py",
+      "sha256": "c6261aabdf53aed8e9fd7b02ed2d00cfbdbd702f86baea291bc22fe5598c9693"
+    },
+    {
+      "bytes": 35733,
+      "path": "Ginkgo-Actual-Six-Branch-Collar-Intersection-Repair-V21-Source-Proof.json",
+      "sha256": "47e09f59c0df6dcc8a5ca83da765a1497c00ebb38083ea27d2d6807439c3aa92"
+    },
+    {
+      "bytes": 3430,
+      "path": "actual_ginkgo_branch_emergence_combined_v22.py",
+      "sha256": "b707159fecf510f4f857907db2899818cf56d76e0d9ee35735579d38e44887e2"
+    },
+    {
+      "bytes": 127682,
+      "path": "Ginkgo-Actual-Combined-Branch-Emergence-V22-Source-Proof.json",
+      "sha256": "2b4601dafe66fc3bb2974a45496b90d60b2db09f4d55ec7acdcfcb360264460e"
+    },
+    {
+      "bytes": 8127,
+      "path": "../paired-native-source-reconstruction-basal-roots-v1/audit_exact_local_root_lifecycle.py",
+      "sha256": "3ee970df3049b6af5c55322d8c736005c55a71b07af53be3abf81a5e31e5a7b8"
+    },
+    {
+      "bytes": 8875,
+      "path": "../paired-native-source-reconstruction-basal-roots-v1/audit_reconstructed_basal_roots.py",
+      "sha256": "2d01b0f93301d70e444dcbe33fcb176c88393ebf1c55e701290dcc2b7aafeed1"
+    }
+  ],
+  "schema": "anuxeve.paired.branch-emergence-v22-ginkgo-v12-sweetgum-readable-source-closure",
+  "scope": "Current actual source proofs and negative prior checks preserved; local branch collar sculpt and Ginkgo structural repair only. Native actual/optical and residual original intersections remain."
+}

@@ -1,0 +1,6398 @@
+{
+  "actual_original_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "all_actual_local_intersection_samples": [
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.0
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.038
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.019
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.083
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.0605
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.13
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.10650000000000001
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 6,
+          "old": 6
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.18
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 2,
+          "old": 2
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.155
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.236
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.208
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 2,
+          "old": 2
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.29
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 2,
+          "old": 2
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.263
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 8,
+          "old": 8
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.345
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 4,
+          "old": 4
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.3175
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 10,
+          "old": 10
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 14,
+          "old": 14
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.404
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 14,
+          "old": 14
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 18,
+          "old": 18
+        },
+        {
+          "axis": 17,
+          "new": 10,
+          "old": 10
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.3745
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 14,
+          "old": 14
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 10,
+          "old": 10
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 20,
+          "old": 20
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.46
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 12,
+          "old": 12
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 20,
+          "old": 20
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 10,
+          "old": 10
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.43200000000000005
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 2,
+          "old": 2
+        },
+        {
+          "axis": 21,
+          "new": 2,
+          "old": 2
+        },
+        {
+          "axis": 22,
+          "new": 10,
+          "old": 10
+        },
+        {
+          "axis": 23,
+          "new": 12,
+          "old": 12
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.516
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 12,
+          "old": 12
+        },
+        {
+          "axis": 20,
+          "new": 2,
+          "old": 2
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 10,
+          "old": 10
+        },
+        {
+          "axis": 23,
+          "new": 10,
+          "old": 10
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.488
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 32,
+          "old": 32
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 24,
+          "old": 24
+        },
+        {
+          "axis": 25,
+          "new": 12,
+          "old": 12
+        },
+        {
+          "axis": 26,
+          "new": 8,
+          "old": 8
+        }
+      ],
+      "age": 0.576
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 32,
+          "old": 32
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 29,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 30,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 31,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 8,
+          "old": 8
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 10,
+          "old": 10
+        },
+        {
+          "axis": 24,
+          "new": 16,
+          "old": 16
+        },
+        {
+          "axis": 25,
+          "new": 12,
+          "old": 12
+        },
+        {
+          "axis": 26,
+          "new": 6,
+          "old": 6
+        }
+      ],
+      "age": 0.546
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 22,
+          "old": 22
+        },
+        {
+          "axis": 28,
+          "new": 26,
+          "old": 26
+        },
+        {
+          "axis": 29,
+          "new": 34,
+          "old": 34
+        },
+        {
+          "axis": 30,
+          "new": 32,
+          "old": 32
+        },
+        {
+          "axis": 31,
+          "new": 42,
+          "old": 42
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 24,
+          "old": 24
+        }
+      ],
+      "age": 0.635
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 22,
+          "old": 22
+        },
+        {
+          "axis": 28,
+          "new": 28,
+          "old": 28
+        },
+        {
+          "axis": 29,
+          "new": 38,
+          "old": 38
+        },
+        {
+          "axis": 30,
+          "new": 36,
+          "old": 36
+        },
+        {
+          "axis": 31,
+          "new": 46,
+          "old": 48
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 14,
+          "old": 14
+        },
+        {
+          "axis": 26,
+          "new": 16,
+          "old": 16
+        }
+      ],
+      "age": 0.6054999999999999
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 1,
+          "old": 1
+        },
+        {
+          "axis": 29,
+          "new": 22,
+          "old": 28
+        },
+        {
+          "axis": 30,
+          "new": 24,
+          "old": 32
+        },
+        {
+          "axis": 31,
+          "new": 34,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.691
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 24,
+          "old": 26
+        },
+        {
+          "axis": 28,
+          "new": 24,
+          "old": 26
+        },
+        {
+          "axis": 29,
+          "new": 30,
+          "old": 30
+        },
+        {
+          "axis": 30,
+          "new": 30,
+          "old": 32
+        },
+        {
+          "axis": 31,
+          "new": 36,
+          "old": 38
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 16,
+          "old": 16
+        }
+      ],
+      "age": 0.663
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 15
+        },
+        {
+          "axis": 29,
+          "new": 20,
+          "old": 30
+        },
+        {
+          "axis": 30,
+          "new": 20,
+          "old": 34
+        },
+        {
+          "axis": 31,
+          "new": 34,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.748
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 5
+        },
+        {
+          "axis": 29,
+          "new": 26,
+          "old": 28
+        },
+        {
+          "axis": 30,
+          "new": 22,
+          "old": 32
+        },
+        {
+          "axis": 31,
+          "new": 34,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.7195
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 22
+        },
+        {
+          "axis": 29,
+          "new": 16,
+          "old": 30
+        },
+        {
+          "axis": 30,
+          "new": 20,
+          "old": 28
+        },
+        {
+          "axis": 31,
+          "new": 32,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.807
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 13
+        },
+        {
+          "axis": 29,
+          "new": 18,
+          "old": 28
+        },
+        {
+          "axis": 30,
+          "new": 20,
+          "old": 34
+        },
+        {
+          "axis": 31,
+          "new": 32,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.7775000000000001
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 5
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 24
+        },
+        {
+          "axis": 29,
+          "new": 18,
+          "old": 28
+        },
+        {
+          "axis": 30,
+          "new": 20,
+          "old": 28
+        },
+        {
+          "axis": 31,
+          "new": 32,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.86
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 22
+        },
+        {
+          "axis": 29,
+          "new": 20,
+          "old": 28
+        },
+        {
+          "axis": 30,
+          "new": 20,
+          "old": 28
+        },
+        {
+          "axis": 31,
+          "new": 32,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.8335
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 4
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 17
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 24
+        },
+        {
+          "axis": 29,
+          "new": 18,
+          "old": 28
+        },
+        {
+          "axis": 30,
+          "new": 20,
+          "old": 28
+        },
+        {
+          "axis": 31,
+          "new": 32,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.906
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 1
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 10
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 24
+        },
+        {
+          "axis": 29,
+          "new": 18,
+          "old": 28
+        },
+        {
+          "axis": 30,
+          "new": 20,
+          "old": 28
+        },
+        {
+          "axis": 31,
+          "new": 32,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.883
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 8
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 21
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 26
+        },
+        {
+          "axis": 29,
+          "new": 16,
+          "old": 28
+        },
+        {
+          "axis": 30,
+          "new": 18,
+          "old": 28
+        },
+        {
+          "axis": 31,
+          "new": 30,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.955
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 4
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 19
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 24
+        },
+        {
+          "axis": 29,
+          "new": 16,
+          "old": 28
+        },
+        {
+          "axis": 30,
+          "new": 18,
+          "old": 28
+        },
+        {
+          "axis": 31,
+          "new": 32,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.9305
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 8
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 25
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 28
+        },
+        {
+          "axis": 29,
+          "new": 16,
+          "old": 28
+        },
+        {
+          "axis": 30,
+          "new": 18,
+          "old": 28
+        },
+        {
+          "axis": 31,
+          "new": 30,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 1.0
+    },
+    {
+      "actual_source_local_crossings": [
+        {
+          "axis": 16,
+          "new": 0,
+          "old": 8
+        },
+        {
+          "axis": 27,
+          "new": 0,
+          "old": 23
+        },
+        {
+          "axis": 28,
+          "new": 0,
+          "old": 28
+        },
+        {
+          "axis": 29,
+          "new": 16,
+          "old": 28
+        },
+        {
+          "axis": 30,
+          "new": 18,
+          "old": 28
+        },
+        {
+          "axis": 31,
+          "new": 30,
+          "old": 36
+        },
+        {
+          "axis": 8,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 9,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 10,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 11,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 12,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 13,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 14,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 15,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 17,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 18,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 19,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 20,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 21,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 22,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 23,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 24,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 25,
+          "new": 0,
+          "old": 0
+        },
+        {
+          "axis": 26,
+          "new": 0,
+          "old": 0
+        }
+      ],
+      "age": 0.9775
+    }
+  ],
+  "all_actual_source_key_rows": [
+    {
+      "actual_changed_vertices": 0,
+      "actual_cuff_sculpts": [],
+      "age": 0.0,
+      "candidate_sha256": "c202f87af4caaf23b1ee726863f065845dc9ea902e1cb448ec2f543592fa7028",
+      "original_sha256": "c202f87af4caaf23b1ee726863f065845dc9ea902e1cb448ec2f543592fa7028"
+    },
+    {
+      "actual_changed_vertices": 0,
+      "actual_cuff_sculpts": [],
+      "age": 0.038,
+      "candidate_sha256": "b9fa25075c9dd284f036b0c69b3480f2d66bbd1881f1bfb438737e6034dca003",
+      "original_sha256": "b9fa25075c9dd284f036b0c69b3480f2d66bbd1881f1bfb438737e6034dca003"
+    },
+    {
+      "actual_changed_vertices": 0,
+      "actual_cuff_sculpts": [],
+      "age": 0.083,
+      "candidate_sha256": "55e4c2fd85b053ebc135c9eb3c32138d2872d0f1524bdb1843c8eb75f8684fb7",
+      "original_sha256": "55e4c2fd85b053ebc135c9eb3c32138d2872d0f1524bdb1843c8eb75f8684fb7"
+    },
+    {
+      "actual_changed_vertices": 0,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.13,
+          "actual_wood_radius_m": 0.002960063456270949,
+          "axis": 8,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "age": 0.13,
+      "candidate_sha256": "fc03d63e4d4fed51b2f0565166c8db3394efe79698be167faf6a7ee1f5a23b5a",
+      "original_sha256": "fc03d63e4d4fed51b2f0565166c8db3394efe79698be167faf6a7ee1f5a23b5a"
+    },
+    {
+      "actual_changed_vertices": 80,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.18,
+          "actual_wood_radius_m": 0.009682522342697173,
+          "axis": 8,
+          "max_displacement_m": 1.1186086794623407e-06
+        },
+        {
+          "actual_age": 0.18,
+          "actual_wood_radius_m": 0.006217942674793938,
+          "axis": 9,
+          "max_displacement_m": 3.8399412538581146e-09
+        },
+        {
+          "actual_age": 0.18,
+          "actual_wood_radius_m": 0.005678480843301302,
+          "axis": 10,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.18,
+          "actual_wood_radius_m": 0.0016069808045381252,
+          "axis": 11,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "age": 0.18,
+      "candidate_sha256": "6483e803f4bbe561bdc92fa7861d9dc2b377ca6adcfaf4b844137318c2b2d9a9",
+      "original_sha256": "ba8d204dfa4c0568c6aed6da46c52354062383c931b00d44bfd651ee8ab25de4"
+    },
+    {
+      "actual_changed_vertices": 160,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.236,
+          "actual_wood_radius_m": 0.014951618626270053,
+          "axis": 8,
+          "max_displacement_m": 2.3589585907757282e-05
+        },
+        {
+          "actual_age": 0.236,
+          "actual_wood_radius_m": 0.012467249066694674,
+          "axis": 9,
+          "max_displacement_m": 1.1896317118953448e-05
+        },
+        {
+          "actual_age": 0.236,
+          "actual_wood_radius_m": 0.013397487887222673,
+          "axis": 10,
+          "max_displacement_m": 6.552390004799236e-06
+        },
+        {
+          "actual_age": 0.236,
+          "actual_wood_radius_m": 0.009724393311589872,
+          "axis": 11,
+          "max_displacement_m": 1.5216386373140267e-06
+        }
+      ],
+      "age": 0.236,
+      "candidate_sha256": "48beab78facc4fd58ce8afb0073ed9f6aa29468daedec7fec646d20e371a3d01",
+      "original_sha256": "4a0e81e01f3f1d07ce92de9946fa4903121340ea625f646786f7ede04659ce96"
+    },
+    {
+      "actual_changed_vertices": 160,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.02199436456769122,
+          "axis": 8,
+          "max_displacement_m": 9.580668120179325e-05
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.01835905467239206,
+          "axis": 9,
+          "max_displacement_m": 6.164493970572948e-05
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.019717952366927097,
+          "axis": 10,
+          "max_displacement_m": 5.041621989221312e-05
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.015429489497200702,
+          "axis": 11,
+          "max_displacement_m": 2.7468817279441282e-05
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.007363252983046069,
+          "axis": 12,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.0031208930789387405,
+          "axis": 13,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.00305658169426307,
+          "axis": 14,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "age": 0.29,
+      "candidate_sha256": "99f8d18c3089d699119dba4d483154196116e0797484522a25bb29f1880943ea",
+      "original_sha256": "84b738787c5a026b4c467445cbc9a13af72d526cd8f6f3f7ffb488a8a54cce6e"
+    },
+    {
+      "actual_changed_vertices": 280,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.031143508938407387,
+          "axis": 8,
+          "max_displacement_m": 0.000258265616139397
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.026018092036220568,
+          "axis": 9,
+          "max_displacement_m": 0.00018241163343191147
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.027985281819019985,
+          "axis": 10,
+          "max_displacement_m": 0.00016959835193119943
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.02190277753443091,
+          "axis": 11,
+          "max_displacement_m": 0.00010909655975410715
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.02085588481187033,
+          "axis": 12,
+          "max_displacement_m": 9.475216756982263e-06
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.010246559130607763,
+          "axis": 13,
+          "max_displacement_m": 1.097286144613463e-06
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.008160250586033448,
+          "axis": 14,
+          "max_displacement_m": 6.660799272140139e-07
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.007559835716308474,
+          "axis": 15,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.004411626416526206,
+          "axis": 18,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "age": 0.345,
+      "candidate_sha256": "a8cc3b4505ac6304703f0a9bf7b80502edc2f1d6809c1dafc6e60f932c860473",
+      "original_sha256": "3d91f625d9cbf884e82c2f3d4ac37828b45192b07f2c2d62a7adb8b848d4ef44"
+    },
+    {
+      "actual_changed_vertices": 360,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.04304184727539802,
+          "axis": 8,
+          "max_displacement_m": 0.0005786388646811247
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.0359860497026218,
+          "axis": 9,
+          "max_displacement_m": 0.00043038889998570085
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.03883768181582964,
+          "axis": 10,
+          "max_displacement_m": 0.0004291826917324215
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.030363849915421508,
+          "axis": 11,
+          "max_displacement_m": 0.00029730767710134387
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.03220441583751332,
+          "axis": 12,
+          "max_displacement_m": 8.95804405445233e-05
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.02212339064892178,
+          "axis": 13,
+          "max_displacement_m": 4.1392155253561214e-05
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.01690096550012268,
+          "axis": 14,
+          "max_displacement_m": 2.8829233997385018e-05
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.02314279831841874,
+          "axis": 15,
+          "max_displacement_m": 8.849656296661124e-06
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.010526685120591,
+          "axis": 17,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.012554837170474023,
+          "axis": 18,
+          "max_displacement_m": 4.614395038515795e-06
+        }
+      ],
+      "age": 0.404,
+      "candidate_sha256": "1b211cd8a1deec768b3c1a4d54d7f9e0e3d03fc52e3b6e102a91a3fbda25c2a4",
+      "original_sha256": "3fc644d9e56b815123c896da274e10f9c688000ed7ec713dc5754ae4585d6937"
+    },
+    {
+      "actual_changed_vertices": 440,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.0560634962902241,
+          "axis": 8,
+          "max_displacement_m": 0.0010608264710754156
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.04691295966917276,
+          "axis": 9,
+          "max_displacement_m": 0.0008131095673888922
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.05084706317777732,
+          "axis": 10,
+          "max_displacement_m": 0.0008465965511277318
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.03968896277486901,
+          "axis": 11,
+          "max_displacement_m": 0.0006084138876758516
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.04202733838902293,
+          "axis": 12,
+          "max_displacement_m": 0.00027267829864285886
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.03511549274010568,
+          "axis": 13,
+          "max_displacement_m": 0.00018338816880714148
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.02655016685012353,
+          "axis": 14,
+          "max_displacement_m": 0.00013017615128774196
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.034207417200954056,
+          "axis": 15,
+          "max_displacement_m": 0.00010138021752936766
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.017503783718873928,
+          "axis": 17,
+          "max_displacement_m": 2.413518996036146e-05
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.023384497514638367,
+          "axis": 18,
+          "max_displacement_m": 5.990999852656387e-05
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.01526457471406736,
+          "axis": 19,
+          "max_displacement_m": 2.0458730887185084e-06
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.00681747144321915,
+          "axis": 20,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.006302901455932016,
+          "axis": 21,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "age": 0.46,
+      "candidate_sha256": "8aa12a57f28231adf9972365b502c88bfadf19aaae15e346e5d4ef1a0fc84e36",
+      "original_sha256": "3abe89e78a4ced3b0bc9db415f3386ffcafdc0ce3ba45bbb3ebd461471ea2535"
+    },
+    {
+      "actual_changed_vertices": 660,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.0703591768774642,
+          "axis": 8,
+          "max_displacement_m": 0.0017362467478960752
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.05894736644779708,
+          "axis": 9,
+          "max_displacement_m": 0.0013593187322840095
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.06419267445402767,
+          "axis": 10,
+          "max_displacement_m": 0.001461090985685587
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.05002445730897005,
+          "axis": 11,
+          "max_displacement_m": 0.0010740619618445635
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.052997528755081194,
+          "axis": 12,
+          "max_displacement_m": 0.0005992561927996576
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.045189689834797,
+          "axis": 13,
+          "max_displacement_m": 0.0004431596025824547
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.03675312220499988,
+          "axis": 14,
+          "max_displacement_m": 0.0003448424977250397
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.04284081233552591,
+          "axis": 15,
+          "max_displacement_m": 0.0003232880844734609
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.026333537532913526,
+          "axis": 17,
+          "max_displacement_m": 0.00013734812091570348
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.03436928576288315,
+          "axis": 18,
+          "max_displacement_m": 0.00021841746638529003
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.026488783497046208,
+          "axis": 19,
+          "max_displacement_m": 7.49147729948163e-05
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.012881828281846289,
+          "axis": 20,
+          "max_displacement_m": 8.455555871478282e-06
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.010628372285551486,
+          "axis": 21,
+          "max_displacement_m": 2.6159073058806825e-06
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.011335312403974045,
+          "axis": 22,
+          "max_displacement_m": 5.121427193444106e-07
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.008658095257323443,
+          "axis": 23,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "age": 0.516,
+      "candidate_sha256": "6479a4778a4a1b4e475f0f324607844236d54096cb033ad436129f4d7a005fa6",
+      "original_sha256": "f5207d5139d5c4d904c004c320d1064b8b5ecd3b0fbe8784634b2dff48e801cb"
+    },
+    {
+      "actual_changed_vertices": 740,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.08646537060377578,
+          "axis": 8,
+          "max_displacement_m": 0.002664032392203808
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.07248916043060508,
+          "axis": 9,
+          "max_displacement_m": 0.0021204259246587753
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.07939919632869204,
+          "axis": 10,
+          "max_displacement_m": 0.0023435470648109913
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.06183249623916988,
+          "axis": 11,
+          "max_displacement_m": 0.001753085758537054
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.06565436344159845,
+          "axis": 12,
+          "max_displacement_m": 0.001136898179538548
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.05561599457680153,
+          "axis": 13,
+          "max_displacement_m": 0.0008718183962628245
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.047682014673440624,
+          "axis": 14,
+          "max_displacement_m": 0.0007255977252498269
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.0528028353271366,
+          "axis": 15,
+          "max_displacement_m": 0.000744183489587158
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.03679179960904379,
+          "axis": 17,
+          "max_displacement_m": 0.00041779171442613006
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.042139852534826425,
+          "axis": 18,
+          "max_displacement_m": 0.0004948166315443814
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.04085528255831739,
+          "axis": 19,
+          "max_displacement_m": 0.00035570908221416175
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.02181545255106701,
+          "axis": 20,
+          "max_displacement_m": 0.000105302307929378
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.017905464261943074,
+          "axis": 21,
+          "max_displacement_m": 6.568830576725304e-05
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.02277335545962491,
+          "axis": 22,
+          "max_displacement_m": 6.286970165092498e-05
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.014866897783656177,
+          "axis": 23,
+          "max_displacement_m": 3.38562713295687e-05
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.010684817815246897,
+          "axis": 24,
+          "max_displacement_m": 4.935412221129809e-07
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.01046638624195774,
+          "axis": 25,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.00966770267804444,
+          "axis": 26,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "age": 0.576,
+      "candidate_sha256": "f350deb03f2b44a49cd73fe40b072109655b3f66cefb8843dd06ae67335a7e37",
+      "original_sha256": "f0a68950539d06886a43ec571720089b8445ba5a70552287f150d43f376a7876"
+    },
+    {
+      "actual_changed_vertices": 1020,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.10229852910902608,
+          "axis": 8,
+          "max_displacement_m": 0.00372946891002357
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.08570140973213689,
+          "axis": 9,
+          "max_displacement_m": 0.0030044473242014647
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.09433561924500582,
+          "axis": 10,
+          "max_displacement_m": 0.003395198145881295
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.0734652036968204,
+          "axis": 11,
+          "max_displacement_m": 0.002574449172243476
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.0784180860414508,
+          "axis": 12,
+          "max_displacement_m": 0.0018587656086310744
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.06600655545778053,
+          "axis": 13,
+          "max_displacement_m": 0.0014524374855682254
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.05784620903194717,
+          "axis": 14,
+          "max_displacement_m": 0.0012482346501201391
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.06296574859059687,
+          "axis": 15,
+          "max_displacement_m": 0.0013603315455839038
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.047352905859534083,
+          "axis": 17,
+          "max_displacement_m": 0.0008899703971110284
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.04990718070460363,
+          "axis": 18,
+          "max_displacement_m": 0.000893026648554951
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.05186341618194962,
+          "axis": 19,
+          "max_displacement_m": 0.000866282032802701
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.03163649736427812,
+          "axis": 20,
+          "max_displacement_m": 0.00037326617166399956
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.02615419733957412,
+          "axis": 21,
+          "max_displacement_m": 0.0002634726115502417
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.03624371572724546,
+          "axis": 22,
+          "max_displacement_m": 0.0003197734185960144
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.022646615441706534,
+          "axis": 23,
+          "max_displacement_m": 0.00019756541587412357
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.018730468828934116,
+          "axis": 24,
+          "max_displacement_m": 6.644451786996797e-05
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.019544146181508324,
+          "axis": 25,
+          "max_displacement_m": 4.738502320833504e-05
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.016491800951164426,
+          "axis": 26,
+          "max_displacement_m": 3.8651141949230805e-05
+        }
+      ],
+      "age": 0.635,
+      "candidate_sha256": "2f64a24c0a9e2e05305890437c2cc3becf30f77d9d8cd738ab8ab626831154a9",
+      "original_sha256": "8520410841695045604772ee5c57b3ee419823b5bc090699af35eaf8b91e4ec9"
+    },
+    {
+      "actual_changed_vertices": 1320,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.11619552928325223,
+          "axis": 8,
+          "max_displacement_m": 0.004781123250722885
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.09760214010351133,
+          "axis": 9,
+          "max_displacement_m": 0.003902456723153591
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.10773072239880657,
+          "axis": 10,
+          "max_displacement_m": 0.004484453704208136
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.08401280951028742,
+          "axis": 11,
+          "max_displacement_m": 0.0034422255121171474
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.09027603480492674,
+          "axis": 12,
+          "max_displacement_m": 0.0026957064401358366
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.07564604275598322,
+          "axis": 13,
+          "max_displacement_m": 0.002129953121766448
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.06643057905885404,
+          "axis": 14,
+          "max_displacement_m": 0.0018469096394255757
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.07254718543106844,
+          "axis": 15,
+          "max_displacement_m": 0.0021182687487453222
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.05706464727186907,
+          "axis": 17,
+          "max_displacement_m": 0.0015153058338910341
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.05714551521504143,
+          "axis": 18,
+          "max_displacement_m": 0.001376864849589765
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.05975055329882754,
+          "axis": 19,
+          "max_displacement_m": 0.0015292264288291335
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.04117045084909367,
+          "axis": 20,
+          "max_displacement_m": 0.0008283083443529904
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.03427817117683369,
+          "axis": 21,
+          "max_displacement_m": 0.0006150859990157187
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.04328338101026209,
+          "axis": 22,
+          "max_displacement_m": 0.0007219144026748836
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.03057995927919856,
+          "axis": 23,
+          "max_displacement_m": 0.0005316087044775486
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.028141958211269254,
+          "axis": 24,
+          "max_displacement_m": 0.0003074830456171185
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.03048896327166519,
+          "axis": 25,
+          "max_displacement_m": 0.00027866725577041507
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.024761868537448998,
+          "axis": 26,
+          "max_displacement_m": 0.00022199307568371296
+        }
+      ],
+      "age": 0.691,
+      "candidate_sha256": "131ad6aa7d2ec54f81d4968a2b83acb25eac8fd76e02ca5c5805e825bc367815",
+      "original_sha256": "03c239df3c61d49611a64a44f4612cfd36e337e416935e73132bba5c545beb04"
+    },
+    {
+      "actual_changed_vertices": 1320,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.1291126784696936,
+          "axis": 8,
+          "max_displacement_m": 0.005800347775220871
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.10858073632285647,
+          "axis": 9,
+          "max_displacement_m": 0.004788553807884455
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.11974352249973015,
+          "axis": 10,
+          "max_displacement_m": 0.005567761603742838
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.09356472046672244,
+          "axis": 11,
+          "max_displacement_m": 0.004327351693063974
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.10127908529725045,
+          "axis": 12,
+          "max_displacement_m": 0.0036352549213916063
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.08473408056643807,
+          "axis": 13,
+          "max_displacement_m": 0.002899961080402136
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.07355278905715576,
+          "axis": 14,
+          "max_displacement_m": 0.002495566150173545
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.08177485165097241,
+          "axis": 15,
+          "max_displacement_m": 0.003014827147126198
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.06608846985269731,
+          "axis": 17,
+          "max_displacement_m": 0.0022850099485367537
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.06405210589044073,
+          "axis": 18,
+          "max_displacement_m": 0.0019436863949522376
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.06743241685666382,
+          "axis": 19,
+          "max_displacement_m": 0.0023675609845668077
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.050508619083337015,
+          "axis": 20,
+          "max_displacement_m": 0.001483154483139515
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.04231056952561794,
+          "axis": 21,
+          "max_displacement_m": 0.0011344251688569784
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.04888562825868771,
+          "axis": 22,
+          "max_displacement_m": 0.0012603693176060915
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.038550241807011956,
+          "axis": 23,
+          "max_displacement_m": 0.0010611258912831545
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.037505961392092266,
+          "axis": 24,
+          "max_displacement_m": 0.0007822802872397006
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.03617473312108134,
+          "axis": 25,
+          "max_displacement_m": 0.0006810858612880111
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.03196718195952546,
+          "axis": 26,
+          "max_displacement_m": 0.0005881618126295507
+        }
+      ],
+      "age": 0.748,
+      "candidate_sha256": "41ccbd583d824a18aabf38372439902f4f0ca3dee848927c3b22a8cbfd3bc5c9",
+      "original_sha256": "0db4e26c9a2e752ba3c02a33e14e37244ebe592267ba645a3079bef2fceb68b9"
+    },
+    {
+      "actual_changed_vertices": 1320,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.14079903017170148,
+          "axis": 8,
+          "max_displacement_m": 0.006678116042166948
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.11731029511828014,
+          "axis": 9,
+          "max_displacement_m": 0.005523001309484243
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.1304897955525568,
+          "axis": 10,
+          "max_displacement_m": 0.006554873194545507
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.10205591293353174,
+          "axis": 11,
+          "max_displacement_m": 0.005154668353497982
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.11093195566576348,
+          "axis": 12,
+          "max_displacement_m": 0.004608068615198135
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.09286061252705471,
+          "axis": 13,
+          "max_displacement_m": 0.0037090217228978872
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.0785900374084149,
+          "axis": 14,
+          "max_displacement_m": 0.003115077968686819
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.09020242661266084,
+          "axis": 15,
+          "max_displacement_m": 0.003988121170550585
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.07389745230211017,
+          "axis": 17,
+          "max_displacement_m": 0.0031326687894761562
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.07033013154324753,
+          "axis": 18,
+          "max_displacement_m": 0.0025543528608977795
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.07459071243208887,
+          "axis": 19,
+          "max_displacement_m": 0.0033255750313401222
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.0592109517949566,
+          "axis": 20,
+          "max_displacement_m": 0.0022962926886975765
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.049852466364213394,
+          "axis": 21,
+          "max_displacement_m": 0.001792191294953227
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.05412401596149922,
+          "axis": 22,
+          "max_displacement_m": 0.001911030849441886
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.046101568979126144,
+          "axis": 23,
+          "max_displacement_m": 0.0017619743011891842
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.041715431500147414,
+          "axis": 24,
+          "max_displacement_m": 0.0013509097043424845
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.04036588356087452,
+          "axis": 25,
+          "max_displacement_m": 0.0012175951851531863
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.03576083907590616,
+          "axis": 26,
+          "max_displacement_m": 0.001055205357261002
+        }
+      ],
+      "age": 0.807,
+      "candidate_sha256": "d7fc4f121db18de2cc01c485f9e038e06a44d37a77caaf8356d33b035077c68e",
+      "original_sha256": "8806331c106ee6f306892785ef2de01372660d9997537858d6aaf8199e7a5722"
+    },
+    {
+      "actual_changed_vertices": 1320,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.14934096305730254,
+          "axis": 8,
+          "max_displacement_m": 0.007196241058409214
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.11929122587177965,
+          "axis": 9,
+          "max_displacement_m": 0.005770974326878786
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.13828190557522796,
+          "axis": 10,
+          "max_displacement_m": 0.0072105382569134235
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.10819413388024277,
+          "axis": 11,
+          "max_displacement_m": 0.0057310680858790874
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.11765962052895862,
+          "axis": 12,
+          "max_displacement_m": 0.005387518554925919
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.09860892738772561,
+          "axis": 13,
+          "max_displacement_m": 0.004366056062281132
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.08056819647670668,
+          "axis": 14,
+          "max_displacement_m": 0.0035347617231309414
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.09627764466036166,
+          "axis": 15,
+          "max_displacement_m": 0.004797812085598707
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.07904112296331037,
+          "axis": 17,
+          "max_displacement_m": 0.0038285034243017435
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.07487023257601239,
+          "axis": 18,
+          "max_displacement_m": 0.0030611923430114985
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.07992671370224784,
+          "axis": 19,
+          "max_displacement_m": 0.004158605355769396
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.0656924921269072,
+          "axis": 20,
+          "max_displacement_m": 0.0030411267653107643
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.055509364662131286,
+          "axis": 21,
+          "max_displacement_m": 0.0024051370564848185
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.058030371614392104,
+          "axis": 22,
+          "max_displacement_m": 0.002499273745343089
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.051792052758299886,
+          "axis": 23,
+          "max_displacement_m": 0.0024328804574906826
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.044898775842360863,
+          "axis": 24,
+          "max_displacement_m": 0.0018971019890159369
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.04355947088466582,
+          "axis": 25,
+          "max_displacement_m": 0.00173922348767519
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.038672073685615635,
+          "axis": 26,
+          "max_displacement_m": 0.0015140551840886474
+        }
+      ],
+      "age": 0.86,
+      "candidate_sha256": "b855f654eec2f629f5ca3e96d8ef3c3928a79371f1f7bce4a928e71da2e85489",
+      "original_sha256": "125f88935f67cb3f51521a8aed1c617ae5f42d33037277bec5562dc4c03900cd"
+    },
+    {
+      "actual_changed_vertices": 1320,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.15491758038044642,
+          "axis": 8,
+          "max_displacement_m": 0.0074616894125938416
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.12058861730658521,
+          "axis": 9,
+          "max_displacement_m": 0.005844529718160629
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.14335056333650736,
+          "axis": 10,
+          "max_displacement_m": 0.00753083685413003
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.11218118891035085,
+          "axis": 11,
+          "max_displacement_m": 0.00604080269113183
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.12201601564346029,
+          "axis": 12,
+          "max_displacement_m": 0.0059316218830645084
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.1023019810688727,
+          "axis": 13,
+          "max_displacement_m": 0.004826500080525875
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.08136055451088493,
+          "axis": 14,
+          "max_displacement_m": 0.003798500867560506
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.09999541896985067,
+          "axis": 15,
+          "max_displacement_m": 0.005361160263419151
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.08165442500337107,
+          "axis": 17,
+          "max_displacement_m": 0.004290941171348095
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.07771807947834473,
+          "axis": 18,
+          "max_displacement_m": 0.003416473977267742
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.08341907275081041,
+          "axis": 19,
+          "max_displacement_m": 0.0047661056742072105
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.06874996221571486,
+          "axis": 20,
+          "max_displacement_m": 0.003540622303262353
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.05923675431257347,
+          "axis": 21,
+          "max_displacement_m": 0.0028707224410027266
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.06061784659393771,
+          "axis": 22,
+          "max_displacement_m": 0.002941265469416976
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.0555529375829761,
+          "axis": 23,
+          "max_displacement_m": 0.0029519712552428246
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.04702898627132722,
+          "axis": 24,
+          "max_displacement_m": 0.002322607673704624
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.04570412178301952,
+          "axis": 25,
+          "max_displacement_m": 0.0021499742288142443
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.040635233815858304,
+          "axis": 26,
+          "max_displacement_m": 0.0018765282584354281
+        }
+      ],
+      "age": 0.906,
+      "candidate_sha256": "ffcfd5838b026306362abaedc13bd299917b1d58592b7ad001f10401be4125ae",
+      "original_sha256": "d5356b85052cd3a41ebe3cd8d20d744ab6fb0f86c800d6c7c270cd6b96ed9e5a"
+    },
+    {
+      "actual_changed_vertices": 1320,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.15865921584409576,
+          "axis": 8,
+          "max_displacement_m": 0.007639874238520861
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.1214592848118727,
+          "axis": 9,
+          "max_displacement_m": 0.005886456463485956
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.14675099865286984,
+          "axis": 10,
+          "max_displacement_m": 0.00770844891667366
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.11485770268969424,
+          "axis": 11,
+          "max_displacement_m": 0.006186156999319792
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.12493932320515735,
+          "axis": 12,
+          "max_displacement_m": 0.00631331279873848
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.10478007669963585,
+          "axis": 13,
+          "max_displacement_m": 0.005150130484253168
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.0818920596160954,
+          "axis": 14,
+          "max_displacement_m": 0.00397940119728446
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.10238968244384376,
+          "axis": 15,
+          "max_displacement_m": 0.005755256861448288
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.08253605949638394,
+          "axis": 17,
+          "max_displacement_m": 0.0045726364478468895
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.07959651999023107,
+          "axis": 18,
+          "max_displacement_m": 0.0036667892709374428
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.08568216185123098,
+          "axis": 19,
+          "max_displacement_m": 0.005199197214096785
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.07071804514912025,
+          "axis": 20,
+          "max_displacement_m": 0.003900099778547883
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.061673099184653135,
+          "axis": 21,
+          "max_displacement_m": 0.0032121785916388035
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.062365310750279845,
+          "axis": 22,
+          "max_displacement_m": 0.0032658271957188845
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.05736930138827874,
+          "axis": 23,
+          "max_displacement_m": 0.0033011827617883682
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.04847611186574483,
+          "axis": 24,
+          "max_displacement_m": 0.002644934458658099
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.04716483726818899,
+          "axis": 25,
+          "max_displacement_m": 0.002462092088535428
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.04197419100038655,
+          "axis": 26,
+          "max_displacement_m": 0.0021519185975193977
+        }
+      ],
+      "age": 0.955,
+      "candidate_sha256": "7dcee8d08c85b6e4f9ff948463cc02e597fb9b9ac6ca2f3e084681133a6f8ce6",
+      "original_sha256": "c91db25327ea0e5612351664d138dc4bc2879c68699a9407e9685c72893b1833"
+    },
+    {
+      "actual_changed_vertices": 1320,
+      "actual_cuff_sculpts": [
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.15964553269752607,
+          "axis": 8,
+          "max_displacement_m": 0.007686595898121595
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.12173114559447562,
+          "axis": 9,
+          "max_displacement_m": 0.005899432115256786
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.14781247781187923,
+          "axis": 10,
+          "max_displacement_m": 0.0077638220973312855
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.11541390496216945,
+          "axis": 11,
+          "max_displacement_m": 0.006215436849743128
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.12585206993788353,
+          "axis": 12,
+          "max_displacement_m": 0.0064337896183133125
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.10555399136113083,
+          "axis": 13,
+          "max_displacement_m": 0.005252502392977476
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.08205809730644247,
+          "axis": 14,
+          "max_displacement_m": 0.004035673104226589
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.10313712335527256,
+          "axis": 15,
+          "max_displacement_m": 0.005880284588783979
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.0827648651867673,
+          "axis": 17,
+          "max_displacement_m": 0.004659022204577923
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.0801831013205429,
+          "axis": 18,
+          "max_displacement_m": 0.003746149130165577
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.08631420752533957,
+          "axis": 19,
+          "max_displacement_m": 0.005333243869245052
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.07131054592152569,
+          "axis": 20,
+          "max_displacement_m": 0.0040147071704268456
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.062263050171599,
+          "axis": 21,
+          "max_displacement_m": 0.0033144194167107344
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.0628896950475738,
+          "axis": 22,
+          "max_displacement_m": 0.0033702868968248367
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.0578620363144397,
+          "axis": 23,
+          "max_displacement_m": 0.0034106967505067587
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.04890594540945461,
+          "axis": 24,
+          "max_displacement_m": 0.002749112667515874
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.047595380304426206,
+          "axis": 25,
+          "max_displacement_m": 0.002563795307651162
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.04236628945506612,
+          "axis": 26,
+          "max_displacement_m": 0.002242030343040824
+        }
+      ],
+      "age": 1.0,
+      "candidate_sha256": "085bb95b38d625ab6c8bebd692ef42906a44eca9e0854c31835c36b7dd673e17",
+      "original_sha256": "4698eb615c6c597a41cba432072952c6f9c8b24edcef8786591442e7c54453b6"
+    }
+  ],
+  "exact_prior_sculpt_source_sha256": "2e7d87e22d48a069fabc7b54f0499e027feefb7c3e5527781d7ded702e1fa6ee",
+  "exact_prior_structural_repair_source_sha256": "47e09f59c0df6dcc8a5ca83da765a1497c00ebb38083ea27d2d6807439c3aa92",
+  "held_new_crossing_increases": [],
+  "schema": "anuxeve.ginkgo.combined-actual-branch-emergence-source-v22",
+  "scope": "One combined actual 20 shape keys plus 19 midpoint independent local source check. Six old crossing junction repairs, 18 asymmetric natural lower cuff/upper ridge sculpts. No full nonlocal/native/optical or final artistic claim.",
+  "sculpted_branch_count": 18,
+  "source_original_organ_host_positions_exact": true,
+  "structural_rootward_junction_count": 6,
+  "untouched_original_vertices": 528670
+}

@@ -1,0 +1,25 @@
+{
+  "actual_native_driver_diagnostic_sha256": "9ace576cda5af57b72cefc03df7e2128d78e4197dc0469de708dce605d6c076f",
+  "candidate_author_sha256": "66bcfd482f1c76b0c6f76050765bab1c2ffc70adb692508f885ff4bbb3c023e6",
+  "candidate_sha256": "71496ce1369d56bb9043e3affd0d8c6e17884f4698ffe9d2fd522ac3e447bd01",
+  "effective_guard": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "original_actual_raw_null_driver_diagnostic_sha256": "15018ccd44e663f1f5c16186033c65b4ae0bb2097b98eecbe331057391e90b08",
+  "result": "success",
+  "sampled_peak_rss_kib": 569084,
+  "schema": "anuxeve.sweetgum.v2-evaluated-bark-native-bounded-author-guard",
+  "scope": "Actual repaired material candidate author only; full independent material/age stock required before optics.",
+  "source_author_sha256": "9bfe1402ba45ffc8217dfa3a125bbeae6aa73bbd9bbc58bb5de87b6df6f5a994",
+  "source_parent_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "wall_s": 23.973
+}

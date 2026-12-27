@@ -1,0 +1,3041 @@
+{
+  "actual_branch_collar_count": 28,
+  "actual_local_face_count_by_axis": {
+    "10": 226,
+    "11": 226,
+    "12": 234,
+    "13": 210,
+    "14": 234,
+    "15": 216,
+    "16": 229,
+    "17": 216,
+    "18": 219,
+    "19": 216,
+    "20": 216,
+    "21": 210,
+    "22": 210,
+    "23": 216,
+    "24": 222,
+    "25": 216,
+    "26": 222,
+    "27": 216,
+    "28": 221,
+    "29": 216,
+    "30": 221,
+    "31": 210,
+    "32": 216,
+    "33": 216,
+    "34": 216,
+    "35": 204,
+    "8": 226,
+    "9": 216
+  },
+  "actual_source_cache_sha256": "6fd14674c54216f47101f4df4838010f16abbfa81db5b733e71275784d241ceb",
+  "held_actual_local_crossings": [
+    {
+      "age": 0.691,
+      "axis": 29,
+      "new": 11,
+      "old": 7,
+      "witnesses": [
+        {
+          "face_a": 17295,
+          "face_b": 17869,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17870,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17870,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17850,
+          "face_b": 17852,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 17850,
+          "face_b": 17852,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 17850,
+          "face_b": 17851,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 17850,
+          "face_b": 17852,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 17851,
+          "face_b": 17852,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 17868,
+          "face_b": 17869,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 17868,
+          "face_b": 17870,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 17868,
+          "face_b": 17870,
+          "role_a": 2,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.748,
+      "axis": 29,
+      "new": 47,
+      "old": 43,
+      "witnesses": [
+        {
+          "face_a": 17294,
+          "face_b": 17851,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17294,
+          "face_b": 17851,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17294,
+          "face_b": 17852,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17294,
+          "face_b": 17852,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17294,
+          "face_b": 17853,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17850,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17850,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17851,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17851,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17852,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17852,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17853,
+          "role_a": 1,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.7195,
+      "axis": 27,
+      "new": 15,
+      "old": 13,
+      "witnesses": [
+        {
+          "face_a": 16680,
+          "face_b": 16683,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16680,
+          "face_b": 16683,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16680,
+          "face_b": 16683,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16680,
+          "face_b": 16683,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16681,
+          "face_b": 16683,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16681,
+          "face_b": 16683,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16681,
+          "face_b": 16683,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16681,
+          "face_b": 16683,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16682,
+          "face_b": 16700,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16682,
+          "face_b": 16701,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16682,
+          "face_b": 16700,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16682,
+          "face_b": 16701,
+          "role_a": 2,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.7195,
+      "axis": 32,
+      "new": 30,
+      "old": 28,
+      "witnesses": [
+        {
+          "face_a": 19048,
+          "face_b": 19611,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19048,
+          "face_b": 19611,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19048,
+          "face_b": 19612,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19611,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19628,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19628,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19629,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19629,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19630,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19630,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19631,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19631,
+          "role_a": 1,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.807,
+      "axis": 31,
+      "new": 28,
+      "old": 26,
+      "witnesses": [
+        {
+          "face_a": 18462,
+          "face_b": 19019,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18462,
+          "face_b": 19019,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18462,
+          "face_b": 19020,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18462,
+          "face_b": 19020,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19018,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19018,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19019,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19036,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19037,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19037,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19038,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19038,
+          "role_a": 1,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.7775000000000001,
+      "axis": 29,
+      "new": 41,
+      "old": 35,
+      "witnesses": [
+        {
+          "face_a": 17294,
+          "face_b": 17852,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17294,
+          "face_b": 17852,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17294,
+          "face_b": 17853,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17850,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17850,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17851,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17851,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17852,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17852,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17853,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17869,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17870,
+          "role_a": 1,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.86,
+      "axis": 31,
+      "new": 34,
+      "old": 28,
+      "witnesses": [
+        {
+          "face_a": 18462,
+          "face_b": 19020,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18462,
+          "face_b": 19020,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19019,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19019,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19020,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19036,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19037,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19037,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19038,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19038,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19039,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19039,
+          "role_a": 1,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.8335,
+      "axis": 29,
+      "new": 27,
+      "old": 26,
+      "witnesses": [
+        {
+          "face_a": 17294,
+          "face_b": 17853,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17294,
+          "face_b": 17853,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17850,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17850,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17851,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17851,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17852,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17852,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17853,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17869,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17870,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 17295,
+          "face_b": 17870,
+          "role_a": 1,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.8335,
+      "axis": 31,
+      "new": 32,
+      "old": 26,
+      "witnesses": [
+        {
+          "face_a": 18462,
+          "face_b": 19020,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18462,
+          "face_b": 19020,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19018,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19018,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19019,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19036,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19037,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19037,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19038,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19038,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19019,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19019,
+          "role_a": 1,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.883,
+      "axis": 31,
+      "new": 28,
+      "old": 26,
+      "witnesses": [
+        {
+          "face_a": 18462,
+          "face_b": 19020,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18462,
+          "face_b": 19020,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19019,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19019,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19020,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19036,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19038,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19038,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19039,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19039,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18463,
+          "face_b": 19020,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 18464,
+          "face_b": 19037,
+          "role_a": 1,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.9305,
+      "axis": 32,
+      "new": 30,
+      "old": 28,
+      "witnesses": [
+        {
+          "face_a": 19048,
+          "face_b": 19612,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19611,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19611,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19612,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19628,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19629,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19629,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19630,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19630,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19631,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19631,
+          "role_a": 1,
+          "role_b": 2
+        },
+        {
+          "face_a": 19049,
+          "face_b": 19611,
+          "role_a": 1,
+          "role_b": 2
+        }
+      ]
+    }
+  ],
+  "original_organ_host_geometry_unchanged": true,
+  "rows": [
+    {
+      "age": 0.0,
+      "changed_collars": [],
+      "source_new_sha256": "bb6f987c69dbe53bb9dbf7e3b6747c139d4417731a098103a29425efba5cd7f1",
+      "source_old_sha256": "bb6f987c69dbe53bb9dbf7e3b6747c139d4417731a098103a29425efba5cd7f1"
+    },
+    {
+      "age": 0.038,
+      "changed_collars": [],
+      "source_new_sha256": "7818b093977258f76af64048673f3ccd1953500c038785cf4bf198bc2d90433f",
+      "source_old_sha256": "7818b093977258f76af64048673f3ccd1953500c038785cf4bf198bc2d90433f"
+    },
+    {
+      "age": 0.083,
+      "changed_collars": [],
+      "source_new_sha256": "4eff8de3a5ec581a88e39de5853dd7fa0b708f7a8d6faaa586f7b4ba5cc3793c",
+      "source_old_sha256": "4eff8de3a5ec581a88e39de5853dd7fa0b708f7a8d6faaa586f7b4ba5cc3793c"
+    },
+    {
+      "age": 0.13,
+      "changed_collars": [
+        {
+          "actual_age": 0.13,
+          "actual_wood_radius_m": 0.002100802401794817,
+          "axis": 8,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "source_new_sha256": "9771938e8a82a76136ea2cf5499af14348e3acc404e9e3da583a33d8ac2d2de9",
+      "source_old_sha256": "9771938e8a82a76136ea2cf5499af14348e3acc404e9e3da583a33d8ac2d2de9"
+    },
+    {
+      "age": 0.18,
+      "changed_collars": [
+        {
+          "actual_age": 0.18,
+          "actual_wood_radius_m": 0.007693811358302584,
+          "axis": 8,
+          "max_displacement_m": 1.2715386219497304e-06
+        },
+        {
+          "actual_age": 0.18,
+          "actual_wood_radius_m": 0.006070102574654008,
+          "axis": 9,
+          "max_displacement_m": 5.890201215663637e-09
+        },
+        {
+          "actual_age": 0.18,
+          "actual_wood_radius_m": 0.0038599180323625323,
+          "axis": 10,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.18,
+          "actual_wood_radius_m": 0.002947082319117196,
+          "axis": 11,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "source_new_sha256": "38c3db3ec24f6a8551186ee119a55c85a738c8fce259d4dd3d61a8d222610688",
+      "source_old_sha256": "574f401e3918db696be911129d67cec66f1aed52a0d577296cb94019cf756ab9"
+    },
+    {
+      "age": 0.236,
+      "changed_collars": [
+        {
+          "actual_age": 0.236,
+          "actual_wood_radius_m": 0.015054967371451396,
+          "axis": 8,
+          "max_displacement_m": 3.350756014697254e-05
+        },
+        {
+          "actual_age": 0.236,
+          "actual_wood_radius_m": 0.012618928892876783,
+          "axis": 9,
+          "max_displacement_m": 1.5305915439967066e-05
+        },
+        {
+          "actual_age": 0.236,
+          "actual_wood_radius_m": 0.011274821902170138,
+          "axis": 10,
+          "max_displacement_m": 7.494525107176742e-06
+        },
+        {
+          "actual_age": 0.236,
+          "actual_wood_radius_m": 0.012713109341012541,
+          "axis": 11,
+          "max_displacement_m": 2.5580675355740823e-06
+        },
+        {
+          "actual_age": 0.236,
+          "actual_wood_radius_m": 0.0053239184602194385,
+          "axis": 12,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.236,
+          "actual_wood_radius_m": 0.003333930296632525,
+          "axis": 13,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.236,
+          "actual_wood_radius_m": 0.006031718162042302,
+          "axis": 14,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "source_new_sha256": "15e45ac16d7ef6dec3f2ba6c01007cf49aaa5f9e8f9fab9b4a9a0ed7427119d3",
+      "source_old_sha256": "cb5a5975b949de38cd677d75c78ee84c9d3082284100174f207db3a36c683729"
+    },
+    {
+      "age": 0.29,
+      "changed_collars": [
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.02258393195161186,
+          "axis": 8,
+          "max_displacement_m": 0.00013803050387650728
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.018995633721997206,
+          "axis": 9,
+          "max_displacement_m": 8.09731354820542e-05
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.02024316175029666,
+          "axis": 10,
+          "max_displacement_m": 6.935320561751723e-05
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.019098839913971367,
+          "axis": 11,
+          "max_displacement_m": 4.363765401649289e-05
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.013290848123616772,
+          "axis": 12,
+          "max_displacement_m": 6.433106136682909e-06
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.012231146992871665,
+          "axis": 13,
+          "max_displacement_m": 4.181949861958856e-06
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.014696813537895686,
+          "axis": 14,
+          "max_displacement_m": 1.2237437658768613e-05
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.004112156360286035,
+          "axis": 15,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.006111902993332879,
+          "axis": 16,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.29,
+          "actual_wood_radius_m": 0.004081273599543131,
+          "axis": 17,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "source_new_sha256": "f8003ad6b67bb257d5a78515703c7c430b30c6c3a61a10ca5219515b4875d52b",
+      "source_old_sha256": "b815a5d48d535664184971dde19c6885fe0e88b299f2b80c6f1085c06fcb522b"
+    },
+    {
+      "age": 0.345,
+      "changed_collars": [
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.03238532252424151,
+          "axis": 8,
+          "max_displacement_m": 0.000374000082956627
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.027342803790045667,
+          "axis": 9,
+          "max_displacement_m": 0.0002429064770694822
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.02909600972820111,
+          "axis": 10,
+          "max_displacement_m": 0.00023453270841855556
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.02747792034232398,
+          "axis": 11,
+          "max_displacement_m": 0.0001748847571434453
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.024147129451542862,
+          "axis": 12,
+          "max_displacement_m": 6.784872675780207e-05
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.02146162095577663,
+          "axis": 13,
+          "max_displacement_m": 5.200968371354975e-05
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.024384175633472005,
+          "axis": 14,
+          "max_displacement_m": 9.211219003191218e-05
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.011607459520516946,
+          "axis": 15,
+          "max_displacement_m": 4.213131887809141e-06
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.013471368081928073,
+          "axis": 16,
+          "max_displacement_m": 2.2121323581814067e-06
+        },
+        {
+          "actual_age": 0.345,
+          "actual_wood_radius_m": 0.009407915614537726,
+          "axis": 17,
+          "max_displacement_m": 5.48544448975008e-06
+        }
+      ],
+      "source_new_sha256": "2de244ab3c0e08a5bcf75918636de315620c40abdb119f562372dc3caf266791",
+      "source_old_sha256": "40e40a1fb6ace505c3892d4d2264ad7fd414eb318f1b08f5e79b419d6dd7733a"
+    },
+    {
+      "age": 0.404,
+      "changed_collars": [
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.04516109901878777,
+          "axis": 8,
+          "max_displacement_m": 0.000837991014122963
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.0382883337766449,
+          "axis": 9,
+          "max_displacement_m": 0.0005786875262856483
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.04073123976020048,
+          "axis": 10,
+          "max_displacement_m": 0.0005936321686021984
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.03852179323276939,
+          "axis": 11,
+          "max_displacement_m": 0.00047914995229803026
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.036768037026730135,
+          "axis": 12,
+          "max_displacement_m": 0.00025896073202602565
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.030014837657030075,
+          "axis": 13,
+          "max_displacement_m": 0.0001924869284266606
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.03416085876359727,
+          "axis": 14,
+          "max_displacement_m": 0.00030376645736396313
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.02273690218426066,
+          "axis": 15,
+          "max_displacement_m": 6.679663056274876e-05
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.02645035723719714,
+          "axis": 16,
+          "max_displacement_m": 6.094331183703616e-05
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.017122371781351634,
+          "axis": 17,
+          "max_displacement_m": 6.073683834983967e-05
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.010009005951774334,
+          "axis": 18,
+          "max_displacement_m": 3.0692413588440104e-07
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.010420965567049932,
+          "axis": 19,
+          "max_displacement_m": 1.5401811879200977e-06
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.007993436829649217,
+          "axis": 20,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.404,
+          "actual_wood_radius_m": 0.008233763253241422,
+          "axis": 21,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "source_new_sha256": "3ad2a361237224f4d19f077db24ee78abc78ebf160bd4945053226ef5990e6d5",
+      "source_old_sha256": "049e3496e29d0339031c0fd9ab95b69115dd18dc3e06d384c419be116b81f2a8"
+    },
+    {
+      "age": 0.46,
+      "changed_collars": [
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.05914626326819059,
+          "axis": 8,
+          "max_displacement_m": 0.0015341555699706078
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.050356477331078564,
+          "axis": 9,
+          "max_displacement_m": 0.0010996423661708832
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.05356412701788819,
+          "axis": 10,
+          "max_displacement_m": 0.0011661186581477523
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.050798700516934324,
+          "axis": 11,
+          "max_displacement_m": 0.0009837474208325148
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.048500318037282816,
+          "axis": 12,
+          "max_displacement_m": 0.0005996872787363827
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.0395074676672387,
+          "axis": 13,
+          "max_displacement_m": 0.0004540349473245442
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.04506179312190327,
+          "axis": 14,
+          "max_displacement_m": 0.0006837155087850988
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.0346478964404147,
+          "axis": 15,
+          "max_displacement_m": 0.00025178107898682356
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.03539540406200352,
+          "axis": 16,
+          "max_displacement_m": 0.00022345226898323745
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.025359828234279642,
+          "axis": 17,
+          "max_displacement_m": 0.00020968643366359174
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.020312331444117704,
+          "axis": 18,
+          "max_displacement_m": 3.9710506825940683e-05
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.01969957049518928,
+          "axis": 19,
+          "max_displacement_m": 4.481041105464101e-05
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.015515586710366177,
+          "axis": 20,
+          "max_displacement_m": 2.267082527396269e-05
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.01926661485875583,
+          "axis": 21,
+          "max_displacement_m": 2.6405123207950965e-05
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.008090678333620887,
+          "axis": 22,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.009529406745847622,
+          "axis": 23,
+          "max_displacement_m": 1.0526235882934998e-06
+        },
+        {
+          "actual_age": 0.46,
+          "actual_wood_radius_m": 0.008574365815232462,
+          "axis": 25,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "source_new_sha256": "0741cf8329f3506c3fdaab4266da136917ed39bd8c57061f9a87a2b6f52b8894",
+      "source_old_sha256": "3e834d2d497d309107d272bf4999a1bc49a972164d8d514caf17fda59d64c932"
+    },
+    {
+      "age": 0.516,
+      "changed_collars": [
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.07435653984626181,
+          "axis": 8,
+          "max_displacement_m": 0.002508935984224081
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.06368956546731222,
+          "axis": 9,
+          "max_displacement_m": 0.0018447658512741327
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.0676998163645707,
+          "axis": 10,
+          "max_displacement_m": 0.0019987672567367554
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.06440993464389574,
+          "axis": 11,
+          "max_displacement_m": 0.0017385284882038832
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.06148469123351371,
+          "axis": 12,
+          "max_displacement_m": 0.0011415034532546997
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.04996627445447252,
+          "axis": 13,
+          "max_displacement_m": 0.0008723817300051451
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.05714364984149524,
+          "axis": 14,
+          "max_displacement_m": 0.00128125527407974
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.0443592723948418,
+          "axis": 15,
+          "max_displacement_m": 0.0005782001535408199
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.044646892310489406,
+          "axis": 16,
+          "max_displacement_m": 0.0005288003594614565
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.03394691603928483,
+          "axis": 17,
+          "max_displacement_m": 0.0004889094270765781
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.03256086197853832,
+          "axis": 18,
+          "max_displacement_m": 0.0002088547480525449
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.030512515989360455,
+          "axis": 19,
+          "max_displacement_m": 0.00019784548203460872
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.02486540926678756,
+          "axis": 20,
+          "max_displacement_m": 0.00013613053306471556
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.02977559675653506,
+          "axis": 21,
+          "max_displacement_m": 0.00016942113870754838
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.013927737633143575,
+          "axis": 22,
+          "max_displacement_m": 1.7702090190141462e-05
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.015593851200459715,
+          "axis": 23,
+          "max_displacement_m": 3.9047954487614334e-05
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.011115908568135428,
+          "axis": 24,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.014280619500086411,
+          "axis": 25,
+          "max_displacement_m": 2.3719101591268554e-05
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.00925836237386189,
+          "axis": 26,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.009999046050324553,
+          "axis": 27,
+          "max_displacement_m": 1.087886857931153e-06
+        },
+        {
+          "actual_age": 0.516,
+          "actual_wood_radius_m": 0.008938674512624156,
+          "axis": 28,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "source_new_sha256": "4cdf1f8d598b8d76c537d395caca7365ef87ef9f815e40d290572b56c9f64bbd",
+      "source_old_sha256": "39b97190f487c3206794c4aff243ade94e6d2253ddecc2dceaeb751d6acf25c3"
+    },
+    {
+      "age": 0.576,
+      "changed_collars": [
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.08670681238470734,
+          "axis": 8,
+          "max_displacement_m": 0.0036506596952676773
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.07870299672975531,
+          "axis": 9,
+          "max_displacement_m": 0.002884555608034134
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.07983633047946229,
+          "axis": 10,
+          "max_displacement_m": 0.0030542213935405016
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.08000837824058642,
+          "axis": 11,
+          "max_displacement_m": 0.0028538459446281195
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.07637943637468383,
+          "axis": 12,
+          "max_displacement_m": 0.0019704808946698904
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.061745757134273785,
+          "axis": 13,
+          "max_displacement_m": 0.0015095612034201622
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.07083865989607524,
+          "axis": 14,
+          "max_displacement_m": 0.0021823288407176733
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.054708028441842325,
+          "axis": 15,
+          "max_displacement_m": 0.001112281228415668
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.0551780878487812,
+          "axis": 16,
+          "max_displacement_m": 0.0010476046008989215
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.04304386374114365,
+          "axis": 17,
+          "max_displacement_m": 0.0009502425091341138
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.044890460078046736,
+          "axis": 18,
+          "max_displacement_m": 0.0005974408704787493
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.04188329931404291,
+          "axis": 19,
+          "max_displacement_m": 0.0005337540060281754
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.035746208255531334,
+          "axis": 20,
+          "max_displacement_m": 0.00042667859815992415
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.036628346666982205,
+          "axis": 21,
+          "max_displacement_m": 0.00047150265891104937
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.02217729158935393,
+          "axis": 22,
+          "max_displacement_m": 0.00014682540495414287
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.023398442374259004,
+          "axis": 23,
+          "max_displacement_m": 0.00018765176355373114
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.02100806895163346,
+          "axis": 24,
+          "max_displacement_m": 4.9202579248230904e-05
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.022114314296835934,
+          "axis": 25,
+          "max_displacement_m": 0.00015073390386532992
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.017664668284758732,
+          "axis": 26,
+          "max_displacement_m": 1.270411394216353e-05
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.015034379893797042,
+          "axis": 27,
+          "max_displacement_m": 5.521455386769958e-05
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.012817279985763503,
+          "axis": 28,
+          "max_displacement_m": 1.100868121284293e-05
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.010639700144552915,
+          "axis": 29,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.012351345199498827,
+          "axis": 30,
+          "max_displacement_m": 2.5597055355319753e-06
+        },
+        {
+          "actual_age": 0.576,
+          "actual_wood_radius_m": 0.010507155318794788,
+          "axis": 31,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "source_new_sha256": "a214edf0c8380aa2a02b7e4b893a520ff67ce7072f0b5b34a28cee1aa4216f68",
+      "source_old_sha256": "b34aef0ab7214853e7628d1a52d1e098653f88da77bb58c95a059cb06bc5d520"
+    },
+    {
+      "age": 0.635,
+      "changed_collars": [
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.09522759796366391,
+          "axis": 8,
+          "max_displacement_m": 0.004743978846818209
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.09351404359179569,
+          "axis": 9,
+          "max_displacement_m": 0.004098660312592983
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.08954097462217345,
+          "axis": 10,
+          "max_displacement_m": 0.004177919123321772
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.09540986188814744,
+          "axis": 11,
+          "max_displacement_m": 0.004211912862956524
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.09013577255949715,
+          "axis": 12,
+          "max_displacement_m": 0.0029854492750018835
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.07349355806425463,
+          "axis": 13,
+          "max_displacement_m": 0.0023162432480603456
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.08449018004372495,
+          "axis": 14,
+          "max_displacement_m": 0.0033136734273284674
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.06512270167056552,
+          "axis": 15,
+          "max_displacement_m": 0.0018337732180953026
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.06582185862483021,
+          "axis": 16,
+          "max_displacement_m": 0.0017611889634281397
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.05141987180376138,
+          "axis": 17,
+          "max_displacement_m": 0.0015568105736747384
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.05329763739222519,
+          "axis": 18,
+          "max_displacement_m": 0.0011506822193041444
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.04973249125735606,
+          "axis": 19,
+          "max_displacement_m": 0.0010013889987021685
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.04656451149303657,
+          "axis": 20,
+          "max_displacement_m": 0.0009206637623719871
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.04350679440406359,
+          "axis": 21,
+          "max_displacement_m": 0.0009485879563726485
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.031194172414463244,
+          "axis": 22,
+          "max_displacement_m": 0.00046106791705824435
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.03161893666487026,
+          "axis": 23,
+          "max_displacement_m": 0.0004925301764160395
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.03330018046281137,
+          "axis": 24,
+          "max_displacement_m": 0.00029148758039809763
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.030564571882059723,
+          "axis": 25,
+          "max_displacement_m": 0.0004368289955891669
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.030612561041645482,
+          "axis": 26,
+          "max_displacement_m": 0.00018686320981942117
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.02118831334787371,
+          "axis": 27,
+          "max_displacement_m": 0.00023683614563196898
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.019220432215573416,
+          "axis": 28,
+          "max_displacement_m": 0.00013911865244153887
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.018787749902477176,
+          "axis": 29,
+          "max_displacement_m": 2.801267874019686e-05
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.018879258838236226,
+          "axis": 30,
+          "max_displacement_m": 0.00011115344386780635
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.018020278608796774,
+          "axis": 31,
+          "max_displacement_m": 3.445633774390444e-05
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.012178043378236376,
+          "axis": 32,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.01222754214310558,
+          "axis": 33,
+          "max_displacement_m": 0.0
+        },
+        {
+          "actual_age": 0.635,
+          "actual_wood_radius_m": 0.011264757309891061,
+          "axis": 34,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "source_new_sha256": "e4e6506712becd2b9a011dac03afdd1f18be8d4179b134ab6be10a846bba7694",
+      "source_old_sha256": "c4c7abd26db11f033ff0472fbcc943776c6d83c3a0888473832c9f18a5fae90e"
+    },
+    {
+      "age": 0.691,
+      "changed_collars": [
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.10043143347460945,
+          "axis": 8,
+          "max_displacement_m": 0.005645373836159706
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.10700389785147699,
+          "axis": 9,
+          "max_displacement_m": 0.00534032192081213
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.09633933198659321,
+          "axis": 10,
+          "max_displacement_m": 0.005199145060032606
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.10943420728860678,
+          "axis": 11,
+          "max_displacement_m": 0.005652183201164007
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.09971652777099586,
+          "axis": 12,
+          "max_displacement_m": 0.003980705980211496
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.08431672076412967,
+          "axis": 13,
+          "max_displacement_m": 0.0032071613240987062
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.09701743570479368,
+          "axis": 14,
+          "max_displacement_m": 0.004550216719508171
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.0747920439091962,
+          "axis": 15,
+          "max_displacement_m": 0.0026734517887234688
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.07573765937200656,
+          "axis": 16,
+          "max_displacement_m": 0.002603790257126093
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.05840185017732641,
+          "axis": 17,
+          "max_displacement_m": 0.0022309888154268265
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.06117543252613804,
+          "axis": 18,
+          "max_displacement_m": 0.0018448804039508104
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.057080799128662416,
+          "axis": 19,
+          "max_displacement_m": 0.0015813697827979922
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.05566030169970685,
+          "axis": 20,
+          "max_displacement_m": 0.0015579210594296455
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.04997624372698936,
+          "axis": 21,
+          "max_displacement_m": 0.0015603916253894567
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.03993493907406768,
+          "axis": 22,
+          "max_displacement_m": 0.0009662924567237496
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.0394166185262793,
+          "axis": 23,
+          "max_displacement_m": 0.0009426937322132289
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.042448476395261565,
+          "axis": 24,
+          "max_displacement_m": 0.0007401701295748353
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.03868281217319862,
+          "axis": 25,
+          "max_displacement_m": 0.0008785746758803725
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.03885327675021773,
+          "axis": 26,
+          "max_displacement_m": 0.0005738161271438003
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.02745434850748559,
+          "axis": 27,
+          "max_displacement_m": 0.0005665230564773083
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.026420653557407258,
+          "axis": 28,
+          "max_displacement_m": 0.00046019587898626924
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.02630839838786192,
+          "axis": 29,
+          "max_displacement_m": 0.00025223116972483695
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.025823666507913567,
+          "axis": 30,
+          "max_displacement_m": 0.0004271077923476696
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.021545392664167724,
+          "axis": 31,
+          "max_displacement_m": 0.00023332647106144577
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.015514721548111057,
+          "axis": 32,
+          "max_displacement_m": 1.4088086572883185e-05
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.016380248280109082,
+          "axis": 33,
+          "max_displacement_m": 4.2871306504821405e-05
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.014445743149899886,
+          "axis": 34,
+          "max_displacement_m": 1.197937126562465e-05
+        },
+        {
+          "actual_age": 0.691,
+          "actual_wood_radius_m": 0.013627886200149108,
+          "axis": 35,
+          "max_displacement_m": 0.0
+        }
+      ],
+      "source_new_sha256": "2367fdb7b6c759c047da782d6b69db485ccef708ce8732a26dfaedcbf25a0a77",
+      "source_old_sha256": "8f286a753d0705816ea3adedb3b43ffaefedf1c28db6f25491af3d97964977f6"
+    },
+    {
+      "age": 0.748,
+      "changed_collars": [
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.10439337522452172,
+          "axis": 8,
+          "max_displacement_m": 0.00640454376116395
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.1195702851537674,
+          "axis": 9,
+          "max_displacement_m": 0.0065746004693210125
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.10048766801084472,
+          "axis": 10,
+          "max_displacement_m": 0.006057207006961107
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.12229961146021966,
+          "axis": 11,
+          "max_displacement_m": 0.007127921096980572
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.10660366021803618,
+          "axis": 12,
+          "max_displacement_m": 0.004934967961162329
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.09442718121113984,
+          "axis": 13,
+          "max_displacement_m": 0.004167814273387194
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.1079935826499256,
+          "axis": 14,
+          "max_displacement_m": 0.005829724483191967
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.08393622980660079,
+          "axis": 15,
+          "max_displacement_m": 0.0036264555528759956
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.08511588361743845,
+          "axis": 16,
+          "max_displacement_m": 0.003568231360986829
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.0640580303314917,
+          "axis": 17,
+          "max_displacement_m": 0.0029458552598953247
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.06873760778718314,
+          "axis": 18,
+          "max_displacement_m": 0.0026781621854752302
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.06412302150760447,
+          "axis": 19,
+          "max_displacement_m": 0.0022718256805092096
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.06254774949977213,
+          "axis": 20,
+          "max_displacement_m": 0.0022828569635748863
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.05621374789017882,
+          "axis": 21,
+          "max_displacement_m": 0.002305383328348398
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.04848631808652518,
+          "axis": 22,
+          "max_displacement_m": 0.0016734687378630042
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.04690849649709125,
+          "axis": 23,
+          "max_displacement_m": 0.0015396992675960064
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.04801603937608097,
+          "axis": 24,
+          "max_displacement_m": 0.0013338853605091572
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.0456337936241719,
+          "axis": 25,
+          "max_displacement_m": 0.0014555929228663445
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.04406023491294323,
+          "axis": 26,
+          "max_displacement_m": 0.0011375604663044214
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.03375650813504537,
+          "axis": 27,
+          "max_displacement_m": 0.0010615945793688297
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.03228520754849808,
+          "axis": 28,
+          "max_displacement_m": 0.0009745167335495353
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.030087739059392805,
+          "axis": 29,
+          "max_displacement_m": 0.0006915843696333468
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.029528920822722078,
+          "axis": 30,
+          "max_displacement_m": 0.0009078754228539765
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.02477071866385408,
+          "axis": 31,
+          "max_displacement_m": 0.0006204020464792848
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.020766965338299425,
+          "axis": 32,
+          "max_displacement_m": 0.0002376852644374594
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.019550846714014986,
+          "axis": 33,
+          "max_displacement_m": 0.00028149981517344713
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.01693030353420671,
+          "axis": 34,
+          "max_displacement_m": 0.00016154440527316183
+        },
+        {
+          "actual_age": 0.748,
+          "actual_wood_radius_m": 0.01589426108065825,
+          "axis": 35,
+          "max_displacement_m": 1.4594914318877272e-05
+        }
+      ],
+      "source_new_sha256": "02615928a2c64e3af0cd8edc5e3186db22b4d40567575a3e240a723ab3425984",
+      "source_old_sha256": "88275420f2b5072acbfa8dc05c8e213b9dde324f28aacadb63bbed4536267e97"
+    },
+    {
+      "age": 0.807,
+      "changed_collars": [
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.10799830924484503,
+          "axis": 8,
+          "max_displacement_m": 0.006994939874857664
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.12253471112350903,
+          "axis": 9,
+          "max_displacement_m": 0.007172713987529278
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.10396735812509379,
+          "axis": 10,
+          "max_displacement_m": 0.006769644562155008
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.1337299162179237,
+          "axis": 11,
+          "max_displacement_m": 0.008508063852787018
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.11034841950452193,
+          "axis": 12,
+          "max_displacement_m": 0.0057273744605481625
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.10332024141800984,
+          "axis": 13,
+          "max_displacement_m": 0.005116497166454792
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.1114519292585597,
+          "axis": 14,
+          "max_displacement_m": 0.006716093514114618
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.09210350857073007,
+          "axis": 15,
+          "max_displacement_m": 0.004622372332960367
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.09346722552641586,
+          "axis": 16,
+          "max_displacement_m": 0.0045790779404342175
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.0678051472638934,
+          "axis": 17,
+          "max_displacement_m": 0.003613302716985345
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.07566206724560186,
+          "axis": 18,
+          "max_displacement_m": 0.0035932366736233234
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.07055553507625043,
+          "axis": 19,
+          "max_displacement_m": 0.0030244458466768265
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.0688562817446739,
+          "axis": 20,
+          "max_displacement_m": 0.0030821915715932846
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.06196057474936921,
+          "axis": 21,
+          "max_displacement_m": 0.00313348020426929
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.0564437871765048,
+          "axis": 22,
+          "max_displacement_m": 0.0025375743862241507
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.053720420143798644,
+          "axis": 23,
+          "max_displacement_m": 0.002239825902506709
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.053284598348592185,
+          "axis": 24,
+          "max_displacement_m": 0.002063562860712409
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.05055539723176272,
+          "axis": 25,
+          "max_displacement_m": 0.002081980463117361
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.04904181369133716,
+          "axis": 26,
+          "max_displacement_m": 0.0018621550407260656
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.03973660840849695,
+          "axis": 27,
+          "max_displacement_m": 0.0016962538938969374
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.03607884712967028,
+          "axis": 28,
+          "max_displacement_m": 0.0015994809800758958
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.03384585422432454,
+          "axis": 29,
+          "max_displacement_m": 0.001336128101684153
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.03316090285051744,
+          "axis": 30,
+          "max_displacement_m": 0.0015504080802202225
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.02802991700240996,
+          "axis": 31,
+          "max_displacement_m": 0.0011855156626552343
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.02386822810750369,
+          "axis": 32,
+          "max_displacement_m": 0.0007223784341476858
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.02261382058952969,
+          "axis": 33,
+          "max_displacement_m": 0.0007289925706572831
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.019790650138621923,
+          "axis": 34,
+          "max_displacement_m": 0.0004905356909148395
+        },
+        {
+          "actual_age": 0.807,
+          "actual_wood_radius_m": 0.01880136073483233,
+          "axis": 35,
+          "max_displacement_m": 0.00026283887564204633
+        }
+      ],
+      "source_new_sha256": "8b5e750025bdac4575e7e1d0c9ccfc9e0dc92b215baa55f8870b4cbb653fc63c",
+      "source_old_sha256": "415c11b36adbdc50c6e50a320e0ef028bc9c3ca85ca228cd80182e3c6c961d8f"
+    },
+    {
+      "age": 0.86,
+      "changed_collars": [
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.11064293658654575,
+          "axis": 8,
+          "max_displacement_m": 0.007283005863428116
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.12421343560482287,
+          "axis": 9,
+          "max_displacement_m": 0.007455453276634216
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.10651278711441592,
+          "axis": 10,
+          "max_displacement_m": 0.007199785206466913
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.14196013079010977,
+          "axis": 11,
+          "max_displacement_m": 0.009469428099691868
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.11282564363125672,
+          "axis": 12,
+          "max_displacement_m": 0.006287415977567434
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.1097014664078246,
+          "axis": 13,
+          "max_displacement_m": 0.005840380676090717
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.11386504887016957,
+          "axis": 14,
+          "max_displacement_m": 0.007335911970585585
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.09709532078074598,
+          "axis": 15,
+          "max_displacement_m": 0.00538227241486311
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.09927258255730849,
+          "axis": 16,
+          "max_displacement_m": 0.005389170255511999
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.06923745888601002,
+          "axis": 17,
+          "max_displacement_m": 0.004070514813065529
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.08072710746310272,
+          "axis": 18,
+          "max_displacement_m": 0.004363277927041054
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.07524003421444518,
+          "axis": 19,
+          "max_displacement_m": 0.003652904648333788
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.07348264566262172,
+          "axis": 20,
+          "max_displacement_m": 0.0037574758753180504
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.06619196598726368,
+          "axis": 21,
+          "max_displacement_m": 0.003835381008684635
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.062379500754545535,
+          "axis": 22,
+          "max_displacement_m": 0.003324933350086212
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.058611662927286465,
+          "axis": 23,
+          "max_displacement_m": 0.0028508955147117376
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.05727893903864255,
+          "axis": 24,
+          "max_displacement_m": 0.002731575630605221
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.05425444869336869,
+          "axis": 25,
+          "max_displacement_m": 0.0026319052558392286
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.05286358531206377,
+          "axis": 26,
+          "max_displacement_m": 0.002546280389651656
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.04425198724462927,
+          "axis": 27,
+          "max_displacement_m": 0.002289780182763934
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.03901147770882893,
+          "axis": 28,
+          "max_displacement_m": 0.002190343104302883
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.03681273684831504,
+          "axis": 29,
+          "max_displacement_m": 0.0019936368335038424
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.03599306637006089,
+          "axis": 30,
+          "max_displacement_m": 0.002170200925320387
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.03064085513962785,
+          "axis": 31,
+          "max_displacement_m": 0.0017627880442887545
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.026531061543587954,
+          "axis": 32,
+          "max_displacement_m": 0.0013110925210639834
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.025221945427961474,
+          "axis": 33,
+          "max_displacement_m": 0.0012474512914195657
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.02229866958128002,
+          "axis": 34,
+          "max_displacement_m": 0.0008945685112848878
+        },
+        {
+          "actual_age": 0.86,
+          "actual_wood_radius_m": 0.021669688030283303,
+          "axis": 35,
+          "max_displacement_m": 0.000718343595508486
+        }
+      ],
+      "source_new_sha256": "b39e9a24e5d9d4e2f14e14c8ceb514813f5c7fdf20cd6b8a325c8b2a440f7132",
+      "source_old_sha256": "69d7873a6e5ab73e2fcd5fc812522fea454cf4be5a9935e61f5e99f77b225084"
+    },
+    {
+      "age": 0.906,
+      "changed_collars": [
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.11237259439132721,
+          "axis": 8,
+          "max_displacement_m": 0.007395162712782621
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.12530558854862497,
+          "axis": 9,
+          "max_displacement_m": 0.007525143213570118
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.10817445842219538,
+          "axis": 10,
+          "max_displacement_m": 0.007367379032075405
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.14728998930194287,
+          "axis": 11,
+          "max_displacement_m": 0.009986689314246178
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.11444333358820691,
+          "axis": 12,
+          "max_displacement_m": 0.006623168010264635
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.11383923078275467,
+          "axis": 13,
+          "max_displacement_m": 0.006300881039351225
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.11544150141594083,
+          "axis": 14,
+          "max_displacement_m": 0.007689578924328089
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.09800186071168779,
+          "axis": 15,
+          "max_displacement_m": 0.005774388089776039
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.10298083190904941,
+          "axis": 16,
+          "max_displacement_m": 0.005953699350357056
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.07007577311092264,
+          "axis": 17,
+          "max_displacement_m": 0.004376491066068411
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.08394430032776087,
+          "axis": 18,
+          "max_displacement_m": 0.004909954033792019
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.07818957289971702,
+          "axis": 19,
+          "max_displacement_m": 0.004096373915672302
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.07643658260538208,
+          "axis": 20,
+          "max_displacement_m": 0.0042387982830405235
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.06890367039133992,
+          "axis": 21,
+          "max_displacement_m": 0.004337112884968519
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.0660063206405364,
+          "axis": 22,
+          "max_displacement_m": 0.00390074634924531
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.06161798072920534,
+          "axis": 23,
+          "max_displacement_m": 0.003291533561423421
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.059950672905283386,
+          "axis": 24,
+          "max_displacement_m": 0.003237928729504347
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.05670265754135915,
+          "axis": 25,
+          "max_displacement_m": 0.003037727437913418
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.055440531453635776,
+          "axis": 26,
+          "max_displacement_m": 0.0030740073416382074
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.04709781598947868,
+          "axis": 27,
+          "max_displacement_m": 0.002736062277108431
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.040998937794318666,
+          "axis": 28,
+          "max_displacement_m": 0.002646886743605137
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.038849092914652175,
+          "axis": 29,
+          "max_displacement_m": 0.002525928895920515
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.03792172742853469,
+          "axis": 30,
+          "max_displacement_m": 0.0026555333752185106
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.03245067795131103,
+          "axis": 31,
+          "max_displacement_m": 0.0022315545938909054
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.02847038417164518,
+          "axis": 32,
+          "max_displacement_m": 0.0018366490257903934
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.02710351834105873,
+          "axis": 33,
+          "max_displacement_m": 0.001699379296042025
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.024141301088455143,
+          "axis": 34,
+          "max_displacement_m": 0.0012586393859237432
+        },
+        {
+          "actual_age": 0.906,
+          "actual_wood_radius_m": 0.02391810007290729,
+          "axis": 35,
+          "max_displacement_m": 0.001201971317641437
+        }
+      ],
+      "source_new_sha256": "fd9b6c4884329b03f896fe0b0c7e22d1089ed802fb91c3fe8811d3e0ef9f5303",
+      "source_old_sha256": "c49d1c6c8cfce5dadfbd836785afcdd30a7b25543f84cec7d3cded68acc62e4d"
+    },
+    {
+      "age": 0.955,
+      "changed_collars": [
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.11353391313458235,
+          "axis": 8,
+          "max_displacement_m": 0.0074700540862977505
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.1260383148973387,
+          "axis": 9,
+          "max_displacement_m": 0.007561890874058008
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.10929021207641039,
+          "axis": 10,
+          "max_displacement_m": 0.007441757712513208
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.15086645539164306,
+          "axis": 11,
+          "max_displacement_m": 0.010230588726699352
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.11552897518625649,
+          "axis": 12,
+          "max_displacement_m": 0.0067804111167788506
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.11569830190738448,
+          "axis": 13,
+          "max_displacement_m": 0.006507910788059235
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.11649945974427982,
+          "axis": 14,
+          "max_displacement_m": 0.007833879441022873
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.09861010717416065,
+          "axis": 15,
+          "max_displacement_m": 0.006044307257980108
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.10546829648939568,
+          "axis": 16,
+          "max_displacement_m": 0.006350253242999315
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.07063910786027064,
+          "axis": 17,
+          "max_displacement_m": 0.004587138537317514
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.08599385336517539,
+          "axis": 18,
+          "max_displacement_m": 0.00529064517468214
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.08009118757563585,
+          "axis": 19,
+          "max_displacement_m": 0.004407139960676432
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.07830737218641673,
+          "axis": 20,
+          "max_displacement_m": 0.004574965685606003
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.07061307975146544,
+          "axis": 21,
+          "max_displacement_m": 0.004687405191361904
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.06791570796163592,
+          "axis": 22,
+          "max_displacement_m": 0.004292006604373455
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.06324951763526407,
+          "axis": 23,
+          "max_displacement_m": 0.003589197527617216
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.06175855233573217,
+          "axis": 24,
+          "max_displacement_m": 0.003611590713262558
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.05833535338037458,
+          "axis": 25,
+          "max_displacement_m": 0.003331717336550355
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.05718989014538199,
+          "axis": 26,
+          "max_displacement_m": 0.0034704601857811213
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.048544050241939564,
+          "axis": 27,
+          "max_displacement_m": 0.003039371920749545
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.04235104595618901,
+          "axis": 28,
+          "max_displacement_m": 0.002990033244714141
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.040248242582946805,
+          "axis": 29,
+          "max_displacement_m": 0.002938036108389497
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.03923874564327044,
+          "axis": 30,
+          "max_displacement_m": 0.00302321370691061
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.033696493824833834,
+          "axis": 31,
+          "max_displacement_m": 0.002593994140625
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.029845010538390688,
+          "axis": 32,
+          "max_displacement_m": 0.0022685204166918993
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.028426871702230266,
+          "axis": 33,
+          "max_displacement_m": 0.002065648091956973
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.025449607221483716,
+          "axis": 34,
+          "max_displacement_m": 0.0015592457493767142
+        },
+        {
+          "actual_age": 0.955,
+          "actual_wood_radius_m": 0.02557830935684669,
+          "axis": 35,
+          "max_displacement_m": 0.0016425972571596503
+        }
+      ],
+      "source_new_sha256": "cc940e71ae62f92ee28cd2eb942fa42339926d60b0c704c4b86b2b45e3342d18",
+      "source_old_sha256": "05c050906266bfe1242e15582cb7c6aa524bd336b9c0a9682229b08dcd096dbe"
+    },
+    {
+      "age": 1.0,
+      "changed_collars": [
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.11389654584279647,
+          "axis": 8,
+          "max_displacement_m": 0.007493557408452034
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.12626707286164926,
+          "axis": 9,
+          "max_displacement_m": 0.007573600392788649
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.1096386152002273,
+          "axis": 10,
+          "max_displacement_m": 0.007465321104973555
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.15198320379666547,
+          "axis": 11,
+          "max_displacement_m": 0.01030566357076168
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.11586794023541518,
+          "axis": 12,
+          "max_displacement_m": 0.0068018073216080666
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.11587934651605562,
+          "axis": 13,
+          "max_displacement_m": 0.006519172340631485
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.1168297655448598,
+          "axis": 14,
+          "max_displacement_m": 0.00785807240754366
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.09880006160783075,
+          "axis": 15,
+          "max_displacement_m": 0.006128069944679737
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.10624473342984561,
+          "axis": 16,
+          "max_displacement_m": 0.006476091220974922
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.07081510369953528,
+          "axis": 17,
+          "max_displacement_m": 0.0046528056263923645
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.0866316835921753,
+          "axis": 18,
+          "max_displacement_m": 0.005412591155618429
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.08068506726204903,
+          "axis": 19,
+          "max_displacement_m": 0.0045058936811983585
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.07888535253541114,
+          "axis": 20,
+          "max_displacement_m": 0.004681623075157404
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.07113673564199195,
+          "axis": 21,
+          "max_displacement_m": 0.00479865912348032
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.06848830872453922,
+          "axis": 22,
+          "max_displacement_m": 0.0044159372337162495
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.06344979147887947,
+          "axis": 23,
+          "max_displacement_m": 0.0036661841440945864
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.06229688134781587,
+          "axis": 24,
+          "max_displacement_m": 0.0037324298173189163
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.05880568051066879,
+          "axis": 25,
+          "max_displacement_m": 0.0034233909100294113
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.0577062631659252,
+          "axis": 26,
+          "max_displacement_m": 0.00359761668369174
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.04897264872314164,
+          "axis": 27,
+          "max_displacement_m": 0.0031354748643934727
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.04274655298398951,
+          "axis": 28,
+          "max_displacement_m": 0.0031003740150481462
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.04065188751485614,
+          "axis": 29,
+          "max_displacement_m": 0.003072173800319433
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.039619519320587215,
+          "axis": 30,
+          "max_displacement_m": 0.00314176338724792
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.03405143468824909,
+          "axis": 31,
+          "max_displacement_m": 0.0027115431148558855
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.03022796153311281,
+          "axis": 32,
+          "max_displacement_m": 0.0024147459771484137
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.028793649176075974,
+          "axis": 33,
+          "max_displacement_m": 0.002188645536080003
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.025807921384040384,
+          "axis": 34,
+          "max_displacement_m": 0.0016601586248725653
+        },
+        {
+          "actual_age": 1.0,
+          "actual_wood_radius_m": 0.026030947643619035,
+          "axis": 35,
+          "max_displacement_m": 0.0018001275602728128
+        }
+      ],
+      "source_new_sha256": "5a7c78e2e68d0b717ca006f965a6f26f90916a0f8ff72dc91bbc5135aa950752",
+      "source_old_sha256": "963b0a97e15861d880360e7a1a19e49cf67925518d96b47808af95c079467eee"
+    }
+  ],
+  "schema": "anuxeve.paired.actual-asymmetric-branch-collar-source-v1",
+  "scope": "Original first-order collar lofts only; living asymmetric lower cuff and upper bark ridge. All 20 exact keys and 19 interpolated midpoints local strict comparison. Full nonlocal collision/actual native author/optical acceptance not claimed.",
+  "species": "sweetgum",
+  "touched_exact_original_loft_vertices": 1120,
+  "untouched_other_original_vertices": 289341
+}

@@ -1,0 +1,72 @@
+{
+  "actual_original_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "files": [
+    {
+      "bytes": 4261,
+      "path": "Paired-Branch-Emergence-Ginkgo-V22-Sweetgum-V12-Readable-Source-Closure-Exact.json",
+      "sha256": "5923c100e524a11c3b703b6f45d99869886d8481b9e2206ef10c53e525ec4820"
+    },
+    {
+      "bytes": 3168,
+      "path": "diagnose_ginkgo_upper_collar_ring_orientation_v3.py",
+      "sha256": "30d6c0affb80ff5ca616f7d5f7b9a21a493083eb0edf52aa21ea18d4cfdb9fc9"
+    },
+    {
+      "bytes": 9390,
+      "path": "Ginkgo-Actual-Upper-Collar-Ring-Orientation-V3-Adult-Diagnostic.json",
+      "sha256": "7857c94d93b24a0da507f1ac9dd2a88b6d3d05fdbc214dd1c5801e49f6df78f5"
+    },
+    {
+      "bytes": 2435,
+      "path": "diagnose_ginkgo_upper_collar_axial_folds_v4.py",
+      "sha256": "0f522ba62015b635a8a43cf336f1ed507e4194c78988e5262e8f1c05b640ec13"
+    },
+    {
+      "bytes": 7599,
+      "path": "Ginkgo-Actual-Upper-Collar-Axial-Folds-V4-Adult-Diagnostic.json",
+      "sha256": "1677eea1be138bfa5d43d06026774fa798b4b10d4d7c1296a8e5e11de11c6f11"
+    },
+    {
+      "bytes": 2463,
+      "path": "diagnose_ginkgo_upper_collar_axial_folds_v41.py",
+      "sha256": "32cd7f5c3750a918535a0454643377ad309bb3d86fe0305d7751a1644d9868c0"
+    },
+    {
+      "bytes": 2779,
+      "path": "Ginkgo-Actual-Upper-Collar-Axial-Folds-V41-Adult-Diagnostic.json",
+      "sha256": "f26c3a26a68cb8964f8ac65beb1a9dd9dccaddd96517e910e8b7236a40df2c0e"
+    },
+    {
+      "bytes": 4038,
+      "path": "actual_ginkgo_branch_emergence_combined_v23_axial.py",
+      "sha256": "a3d82201296e10ed5af57701aa077ace802413328e1a8e0540e5a949f82b02cf"
+    },
+    {
+      "bytes": 4047,
+      "path": "actual_ginkgo_branch_emergence_combined_v231_axial.py",
+      "sha256": "b272ee40c3f137f65a7483cf4133d36f67e4e06461e27168c75c6d0a1fe813d5"
+    },
+    {
+      "bytes": 111236,
+      "path": "Ginkgo-Actual-Combined-Branch-Emergence-V231-Axial-Source-Proof.json",
+      "sha256": "f7863118eb36b205ee03011bd60ff26358456c0b6a40eed520112514e2bab01e"
+    },
+    {
+      "bytes": 6022,
+      "path": "apply_ginkgo_v231_combined_branch_emergence_native.py",
+      "sha256": "49afe2e6a5b77927c616e6d41a853cac167afb2a382e2aaa9fd55870e10df7ae"
+    },
+    {
+      "bytes": 5429,
+      "path": "stock_ginkgo_v231_combined_branch_emergence_topology.py",
+      "sha256": "99eee48b68c0530e353749aa41b0973804b04780a24d4b82812c856ba534359f"
+    },
+    {
+      "bytes": 12159,
+      "path": "guard_ginkgo_v231_combined_branch_emergence_author_stock.py",
+      "sha256": "3c39b19347af24ba1ee4f8198112b0702b0603a9c18a8651050cb299dd6ec661"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.actual-v231-branch-emergence-readable-source-closure",
+  "scope": "Complete ordinary source dependency closure for V231 actual source branch collar and axial un-fold corrections including old negative attempts, independent future native author stock guard only. Actual native/optical pending."
+}

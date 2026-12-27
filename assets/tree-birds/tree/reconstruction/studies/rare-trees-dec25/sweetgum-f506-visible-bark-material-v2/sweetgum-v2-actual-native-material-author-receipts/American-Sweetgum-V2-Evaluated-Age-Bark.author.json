@@ -1,0 +1,119 @@
+{
+  "actual_native_driver_diagnostic_guard_sha256": "9c185ef8a9ff198f00924414af8a208a0b5d0e08da0e983f2e535193007552ff",
+  "actual_native_driver_diagnostic_sha256": "9ace576cda5af57b72cefc03df7e2128d78e4197dc0469de708dce605d6c076f",
+  "actual_old_root_shape_key_sha256s": [
+    "bb6f987c69dbe53bb9dbf7e3b6747c139d4417731a098103a29425efba5cd7f1",
+    "7818b093977258f76af64048673f3ccd1953500c038785cf4bf198bc2d90433f",
+    "4eff8de3a5ec581a88e39de5853dd7fa0b708f7a8d6faaa586f7b4ba5cc3793c",
+    "9771938e8a82a76136ea2cf5499af14348e3acc404e9e3da583a33d8ac2d2de9",
+    "574f401e3918db696be911129d67cec66f1aed52a0d577296cb94019cf756ab9",
+    "cb5a5975b949de38cd677d75c78ee84c9d3082284100174f207db3a36c683729",
+    "b815a5d48d535664184971dde19c6885fe0e88b299f2b80c6f1085c06fcb522b",
+    "40e40a1fb6ace505c3892d4d2264ad7fd414eb318f1b08f5e79b419d6dd7733a",
+    "049e3496e29d0339031c0fd9ab95b69115dd18dc3e06d384c419be116b81f2a8",
+    "3e834d2d497d309107d272bf4999a1bc49a972164d8d514caf17fda59d64c932",
+    "39b97190f487c3206794c4aff243ade94e6d2253ddecc2dceaeb751d6acf25c3",
+    "b34aef0ab7214853e7628d1a52d1e098653f88da77bb58c95a059cb06bc5d520",
+    "c4c7abd26db11f033ff0472fbcc943776c6d83c3a0888473832c9f18a5fae90e",
+    "8f286a753d0705816ea3adedb3b43ffaefedf1c28db6f25491af3d97964977f6",
+    "88275420f2b5072acbfa8dc05c8e213b9dde324f28aacadb63bbed4536267e97",
+    "415c11b36adbdc50c6e50a320e0ef028bc9c3ca85ca228cd80182e3c6c961d8f",
+    "69d7873a6e5ab73e2fcd5fc812522fea454cf4be5a9935e61f5e99f77b225084",
+    "c49d1c6c8cfce5dadfbd836785afcdd30a7b25543f84cec7d3cded68acc62e4d",
+    "05c050906266bfe1242e15582cb7c6aa524bd336b9c0a9682229b08dcd096dbe",
+    "963b0a97e15861d880360e7a1a19e49cf67925518d96b47808af95c079467eee"
+  ],
+  "actual_physical_charts_sha256s": {
+    "cambial_bark_axis_flow": "a756f1384eff42d509b0b5217fda9493e009ef2453a41ff8738216dcbd54b3bf",
+    "cambial_bark_birth_age": "9d866028775891b1a591f3ef24ff05b69713b6eda1452a332d6d3811a129cc42",
+    "living_bark_axial_metres": "e73cd068f2dcfccc041270966080def9c958353747273fc6e23dbf89ea7d9e3f",
+    "living_bark_radial_metres": "3f8b6797465d620a2228e2360c535e3610a92f45c58ccd78c8ccd5b870a0d189"
+  },
+  "actual_post_repair_eval_geometry_and_age": [
+    {
+      "actual_evaluated_wood_coordinates_sha256": "96bad0e0d1778ef9acf2f236bc9da1f044932149cfd4cbb5c92815873cf739c5",
+      "actual_material_age_attribute": "anuxeve_actual_evaluated_wood_growth_age",
+      "actual_per_vertex_age_max": 0.0,
+      "actual_per_vertex_age_min": 0.0,
+      "actual_per_vertex_age_sha256": "73beeb28d1df1315128ddaf48b26c201cc3a0dd92ed3629a233650fba9f6b0f6",
+      "actual_scene_age": 0.0,
+      "frame": 1
+    },
+    {
+      "actual_evaluated_wood_coordinates_sha256": "0ff61203beaa34efe484ced52c57653247151e7b537f82ba97ab968b14456447",
+      "actual_material_age_attribute": "anuxeve_actual_evaluated_wood_growth_age",
+      "actual_per_vertex_age_max": 0.22100000083446503,
+      "actual_per_vertex_age_min": 0.22100000083446503,
+      "actual_per_vertex_age_sha256": "2b96cbcc462186b37d4952421725b52e559d2a05181f9d226255336ca46c379f",
+      "actual_scene_age": 0.22100000083446503,
+      "frame": 82
+    },
+    {
+      "actual_evaluated_wood_coordinates_sha256": "39d35e4e6c23c9e99da4f87c2b302f1af2ea1c2106c9639fa4fb2e3518340f83",
+      "actual_material_age_attribute": "anuxeve_actual_evaluated_wood_growth_age",
+      "actual_per_vertex_age_max": 1.0,
+      "actual_per_vertex_age_min": 1.0,
+      "actual_per_vertex_age_sha256": "b4da21e6fb6d29dbfc7261fbd31ba5dc2cab72404f203237ee0106e3a72a0724",
+      "actual_scene_age": 1.0,
+      "frame": 506
+    },
+    {
+      "actual_evaluated_wood_coordinates_sha256": "abe26f5660f9c48eea0c5a1eb4095f4c581ad63ed993b84dab79002fc9a1a968",
+      "actual_material_age_attribute": "anuxeve_actual_evaluated_wood_growth_age",
+      "actual_per_vertex_age_max": 1.0,
+      "actual_per_vertex_age_min": 1.0,
+      "actual_per_vertex_age_sha256": "b4da21e6fb6d29dbfc7261fbd31ba5dc2cab72404f203237ee0106e3a72a0724",
+      "actual_scene_age": 1.0,
+      "frame": 615
+    }
+  ],
+  "actual_pre_repair_eval_geometry": [
+    {
+      "actual_evaluated_wood_coordinates_sha256": "96bad0e0d1778ef9acf2f236bc9da1f044932149cfd4cbb5c92815873cf739c5",
+      "actual_scene_age": 0.0,
+      "frame": 1
+    },
+    {
+      "actual_evaluated_wood_coordinates_sha256": "0ff61203beaa34efe484ced52c57653247151e7b537f82ba97ab968b14456447",
+      "actual_scene_age": 0.22100000083446503,
+      "frame": 82
+    },
+    {
+      "actual_evaluated_wood_coordinates_sha256": "39d35e4e6c23c9e99da4f87c2b302f1af2ea1c2106c9639fa4fb2e3518340f83",
+      "actual_scene_age": 1.0,
+      "frame": 506
+    },
+    {
+      "actual_evaluated_wood_coordinates_sha256": "abe26f5660f9c48eea0c5a1eb4095f4c581ad63ed993b84dab79002fc9a1a968",
+      "actual_scene_age": 1.0,
+      "frame": 615
+    }
+  ],
+  "actual_raw_null_driver_diagnostic_sha256": "15018ccd44e663f1f5c16186033c65b4ae0bb2097b98eecbe331057391e90b08",
+  "actual_roles": [
+    {
+      "actual_attribute_to_maturity_subtract": "anuxeve_actual_evaluated_wood_growth_age",
+      "actual_retired_saved_null_driver_removed": true,
+      "new_bump_m": 0.01600000075995922,
+      "new_material_atlas_rgba_sha256": "5a4bc67cb99898c2d8d957ba0a7ed257c023b8214d2e306410242b82766254bf",
+      "role": 0
+    },
+    {
+      "actual_attribute_to_maturity_subtract": "anuxeve_actual_evaluated_wood_growth_age",
+      "actual_retired_saved_null_driver_removed": true,
+      "new_bump_m": 0.010879999957978725,
+      "new_material_atlas_rgba_sha256": "5a4bc67cb99898c2d8d957ba0a7ed257c023b8214d2e306410242b82766254bf",
+      "role": 1
+    }
+  ],
+  "new_atlas_source_proof_sha256": "48b43140507533dee81e4f5fcaf97df8a76b2edd873b8815d8782fe5961a30f5",
+  "new_physical_atlas_rgba_sha256": "5a4bc67cb99898c2d8d957ba0a7ed257c023b8214d2e306410242b82766254bf",
+  "output_bytes": 40055910,
+  "output_sha256": "71496ce1369d56bb9043e3affd0d8c6e17884f4698ffe9d2fd522ac3e447bd01",
+  "schema": "anuxeve.sweetgum.v2.evaluated-material-age-bark-native-author",
+  "scope": "Native material author: actual per-vertex material age field and all evaluated original root geometry positions verified. Full independent reopened geometry/material/age stock and same-ray optics still required.",
+  "source_parent_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "source_root_author_guard_sha256": "d8e3b6e219b503ac9fc18a33e13dd5ff09440f50fc2b89528fc6b8e5dc2ac219",
+  "source_root_author_sha256": "5824ebd7a9b159461315838c6d832ed2422782c9577a9d1958a0db13f84bf13f",
+  "source_unchanged": true
+}

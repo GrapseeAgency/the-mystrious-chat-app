@@ -1,0 +1,44 @@
+{
+  "actual_all_eval_age_vertices_match_scene": true,
+  "actual_native_master_sha256": "71496ce1369d56bb9043e3affd0d8c6e17884f4698ffe9d2fd522ac3e447bd01",
+  "actual_native_original_face_topology_and_roles_exact": true,
+  "files": [
+    {
+      "bytes": 2136,
+      "path": "Sweetgum-V2-Actual-Native-Repaired-Material-Author-Readable-Closure.json",
+      "sha256": "da12c51dfc88d4859e0c5b81c619e92cf42188becd1018998be2fd5edff16e7f"
+    },
+    {
+      "bytes": 5004,
+      "path": "sweetgum-v2-actual-native-full-stock-receipts/Native-V2-Full-Readback.json",
+      "sha256": "ccb12a5cfd6ba49222e211a5cb97e3ccc56fe83514c1910bd5db76cf72ee707e"
+    },
+    {
+      "bytes": 1388,
+      "path": "sweetgum-v2-actual-native-full-stock-receipts/Native-Sweetgum-V2-Bark-Full-Stock-Guard.json",
+      "sha256": "6ffeb1cfe4743230d58e2a77d31dfca3b067660d65a59a95987520cc86a319e4"
+    },
+    {
+      "bytes": 8693,
+      "path": "guard_sweetgum_v2_evaluated_bark_same_rays_receipt_field_v2.py",
+      "sha256": "a1cc515c86b43af23100c601eb8fa125b392e998f4e2f83c615e9a7a095ebf80"
+    },
+    {
+      "bytes": 10629,
+      "path": "render_sweetgum_v2_evaluated_bark_same_rays_receipt_field_v2.py",
+      "sha256": "6c73fe3c83ef58fabe298c8c50abd3f5bbdb1a4432dd26912a7e64f6311e0533"
+    },
+    {
+      "bytes": 3597,
+      "path": "../paired-native-r10C-decisive-root-bark-same-rays-source/sweetgum-R10C-Decisive-Root-Crest-Bark-Original-Ray-Plan.json",
+      "sha256": "e451d46e1ac1e14b6dc7798a7188ac57f8118950a867faea53913a6aa984ab4e"
+    },
+    {
+      "bytes": 18809,
+      "path": "../paired-r6-side-root-mantle-matched-optical-source/cambial_close_review_plan_v2.json",
+      "sha256": "77fac29fc899614d66c0ace2cd4b4396197dc9640886787787680a81571f4755"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.actual-v2-repaired-material-full-native-stock-readable-closure",
+  "scope": "Actual repaired material/geometry full independent native reopen stock, exact prior author source closure. New same-ray optical guard/source only; visual acceptance pending."
+}

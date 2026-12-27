@@ -1,0 +1,2011 @@
+{
+  "actual_local_crossings_all_39": [
+    {
+      "age": 0.0,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.038,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.019,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.083,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.0605,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.13,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.10650000000000001,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.18,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.155,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.236,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.208,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.29,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.263,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.345,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 8,
+          "old_strict_crossings": 8
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.3175,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 4,
+          "old_strict_crossings": 4
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.404,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 12,
+          "old_strict_crossings": 10
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.3745,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 12,
+          "old_strict_crossings": 14
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.46,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 14
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.43200000000000005,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 20,
+          "old_strict_crossings": 12
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.516,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.488,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.576,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 34,
+          "old_strict_crossings": 32
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.546,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 32,
+          "old_strict_crossings": 32
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        }
+      ]
+    },
+    {
+      "age": 0.635,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 22,
+          "old_strict_crossings": 22
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 26,
+          "old_strict_crossings": 26
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 34,
+          "old_strict_crossings": 34
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 32,
+          "old_strict_crossings": 32
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 42,
+          "old_strict_crossings": 42
+        }
+      ]
+    },
+    {
+      "age": 0.6054999999999999,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 24,
+          "old_strict_crossings": 22
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 32,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 40,
+          "old_strict_crossings": 38
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 36,
+          "old_strict_crossings": 36
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 46,
+          "old_strict_crossings": 48
+        }
+      ]
+    },
+    {
+      "age": 0.691,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 1
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 18,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 24,
+          "old_strict_crossings": 32
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 34,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 0.663,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 16,
+          "old_strict_crossings": 26
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 25,
+          "old_strict_crossings": 26
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 24,
+          "old_strict_crossings": 30
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 30,
+          "old_strict_crossings": 32
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 36,
+          "old_strict_crossings": 38
+        }
+      ]
+    },
+    {
+      "age": 0.748,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 15
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 18,
+          "old_strict_crossings": 30
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 20,
+          "old_strict_crossings": 34
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 34,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 0.7195,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 5
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 14,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 22,
+          "old_strict_crossings": 32
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 34,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 0.807,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 22
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 20,
+          "old_strict_crossings": 30
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 20,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 32,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 0.7775000000000001,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 13
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 20,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 20,
+          "old_strict_crossings": 34
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 32,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 0.86,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 5
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 24
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 18,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 20,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 32,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 0.8335,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 0
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 22
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 18,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 20,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 32,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 0.906,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 4
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 17
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 24
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 18,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 20,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 32,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 0.883,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 1
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 10
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 24
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 18,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 20,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 32,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 0.955,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 8
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 21
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 26
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 16,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 18,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 30,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 0.9305,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 4
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 19
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 24
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 16,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 18,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 32,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 1.0,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 8
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 25
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 16,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 18,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 30,
+          "old_strict_crossings": 36
+        }
+      ]
+    },
+    {
+      "age": 0.9775,
+      "axes": [
+        {
+          "axis": 16,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 8
+        },
+        {
+          "axis": 27,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 23
+        },
+        {
+          "axis": 28,
+          "new_strict_crossings": 0,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 29,
+          "new_strict_crossings": 16,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 30,
+          "new_strict_crossings": 18,
+          "old_strict_crossings": 28
+        },
+        {
+          "axis": 31,
+          "new_strict_crossings": 30,
+          "old_strict_crossings": 36
+        }
+      ]
+    }
+  ],
+  "actual_source_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "held_new_crossing_increases": [
+    {
+      "age": 0.404,
+      "axis": 16,
+      "new_strict_crossings": 12,
+      "old_strict_crossings": 10,
+      "witnesses": [
+        {
+          "face_a": 9408,
+          "face_b": 9957,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9957,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9976,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9977,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9977,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9957,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9957,
+          "face_b": 9974,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9957,
+          "face_b": 9974,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9957,
+          "face_b": 9975,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9957,
+          "face_b": 9975,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9957,
+          "face_b": 9976,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9976,
+          "face_b": 9977,
+          "role_a": 2,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.43200000000000005,
+      "axis": 16,
+      "new_strict_crossings": 20,
+      "old_strict_crossings": 12,
+      "witnesses": [
+        {
+          "face_a": 9408,
+          "face_b": 9957,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9408,
+          "face_b": 9975,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9408,
+          "face_b": 9976,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9408,
+          "face_b": 9976,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9957,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9976,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9977,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9977,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9957,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9975,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9976,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 9409,
+          "face_b": 9976,
+          "role_a": 2,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.576,
+      "axis": 27,
+      "new_strict_crossings": 34,
+      "old_strict_crossings": 32,
+      "witnesses": [
+        {
+          "face_a": 15704,
+          "face_b": 16266,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16266,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16266,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16266,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15705,
+          "face_b": 16265,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15705,
+          "face_b": 16266,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15705,
+          "face_b": 16267,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15705,
+          "face_b": 16268,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15705,
+          "face_b": 16268,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15705,
+          "face_b": 16265,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15705,
+          "face_b": 16265,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15705,
+          "face_b": 16266,
+          "role_a": 2,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.6054999999999999,
+      "axis": 27,
+      "new_strict_crossings": 24,
+      "old_strict_crossings": 22,
+      "witnesses": [
+        {
+          "face_a": 15703,
+          "face_b": 16267,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15703,
+          "face_b": 16267,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16248,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16264,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16265,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16265,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16266,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16247,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16247,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16248,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16266,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 15704,
+          "face_b": 16266,
+          "role_a": 2,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.6054999999999999,
+      "axis": 28,
+      "new_strict_crossings": 32,
+      "old_strict_crossings": 28,
+      "witnesses": [
+        {
+          "face_a": 16276,
+          "face_b": 16823,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16276,
+          "face_b": 16823,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16276,
+          "face_b": 16824,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16276,
+          "face_b": 16824,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16276,
+          "face_b": 16825,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16276,
+          "face_b": 16825,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16276,
+          "face_b": 16824,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16276,
+          "face_b": 16824,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16277,
+          "face_b": 16805,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16277,
+          "face_b": 16821,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16277,
+          "face_b": 16822,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16277,
+          "face_b": 16825,
+          "role_a": 2,
+          "role_b": 2
+        }
+      ]
+    },
+    {
+      "age": 0.6054999999999999,
+      "axis": 29,
+      "new_strict_crossings": 40,
+      "old_strict_crossings": 38,
+      "witnesses": [
+        {
+          "face_a": 16833,
+          "face_b": 17393,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16833,
+          "face_b": 17393,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16834,
+          "face_b": 17393,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16834,
+          "face_b": 17393,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16835,
+          "face_b": 17389,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16835,
+          "face_b": 17390,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16835,
+          "face_b": 17390,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16853,
+          "face_b": 17392,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16853,
+          "face_b": 17392,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16853,
+          "face_b": 17393,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16853,
+          "face_b": 17393,
+          "role_a": 2,
+          "role_b": 2
+        },
+        {
+          "face_a": 16853,
+          "face_b": 17392,
+          "role_a": 2,
+          "role_b": 2
+        }
+      ]
+    }
+  ],
+  "original_organ_hosts_unchanged": true,
+  "parameters": {
+    "16": [
+      0.08,
+      0,
+      0
+    ],
+    "27": [
+      0.17,
+      0,
+      0
+    ],
+    "28": [
+      0.36,
+      0,
+      0
+    ],
+    "29": [
+      0.46,
+      0,
+      0.3
+    ],
+    "30": [
+      0.6,
+      0,
+      0.3
+    ],
+    "31": [
+      0.17,
+      0.6,
+      0.3
+    ]
+  },
+  "prior_exact_adult_diagnostic_sha256": "fc2fc23ffe3e5a0a5a0ca97a3d3927a7bd28467626123117be33990a5103640e",
+  "schema": "anuxeve.ginkgo.actual-six-old-branch-collar-intersection-repair-source-v2",
+  "scope": "Exact 20 original keys and 19 midpoint local strict comparison. Six known old intersecting upper junctions; reductions, not complete clearance; native/optic/nonlocal pending.",
+  "source_key_rows": [
+    {
+      "actual_changed_vertices": 0,
+      "age": 0.0,
+      "candidate_sha256": "c202f87af4caaf23b1ee726863f065845dc9ea902e1cb448ec2f543592fa7028",
+      "original_sha256": "c202f87af4caaf23b1ee726863f065845dc9ea902e1cb448ec2f543592fa7028"
+    },
+    {
+      "actual_changed_vertices": 0,
+      "age": 0.038,
+      "candidate_sha256": "b9fa25075c9dd284f036b0c69b3480f2d66bbd1881f1bfb438737e6034dca003",
+      "original_sha256": "b9fa25075c9dd284f036b0c69b3480f2d66bbd1881f1bfb438737e6034dca003"
+    },
+    {
+      "actual_changed_vertices": 0,
+      "age": 0.083,
+      "candidate_sha256": "55e4c2fd85b053ebc135c9eb3c32138d2872d0f1524bdb1843c8eb75f8684fb7",
+      "original_sha256": "55e4c2fd85b053ebc135c9eb3c32138d2872d0f1524bdb1843c8eb75f8684fb7"
+    },
+    {
+      "actual_changed_vertices": 0,
+      "age": 0.13,
+      "candidate_sha256": "fc03d63e4d4fed51b2f0565166c8db3394efe79698be167faf6a7ee1f5a23b5a",
+      "original_sha256": "fc03d63e4d4fed51b2f0565166c8db3394efe79698be167faf6a7ee1f5a23b5a"
+    },
+    {
+      "actual_changed_vertices": 0,
+      "age": 0.18,
+      "candidate_sha256": "ba8d204dfa4c0568c6aed6da46c52354062383c931b00d44bfd651ee8ab25de4",
+      "original_sha256": "ba8d204dfa4c0568c6aed6da46c52354062383c931b00d44bfd651ee8ab25de4"
+    },
+    {
+      "actual_changed_vertices": 0,
+      "age": 0.236,
+      "candidate_sha256": "4a0e81e01f3f1d07ce92de9946fa4903121340ea625f646786f7ede04659ce96",
+      "original_sha256": "4a0e81e01f3f1d07ce92de9946fa4903121340ea625f646786f7ede04659ce96"
+    },
+    {
+      "actual_changed_vertices": 0,
+      "age": 0.29,
+      "candidate_sha256": "84b738787c5a026b4c467445cbc9a13af72d526cd8f6f3f7ffb488a8a54cce6e",
+      "original_sha256": "84b738787c5a026b4c467445cbc9a13af72d526cd8f6f3f7ffb488a8a54cce6e"
+    },
+    {
+      "actual_changed_vertices": 100,
+      "age": 0.345,
+      "candidate_sha256": "d80c6ae55bbaf3029e8eaea03d370bf9599c0a058117fc47a7cbad4ef2779758",
+      "original_sha256": "3d91f625d9cbf884e82c2f3d4ac37828b45192b07f2c2d62a7adb8b848d4ef44"
+    },
+    {
+      "actual_changed_vertices": 100,
+      "age": 0.404,
+      "candidate_sha256": "27b873b6e026c102a385f9f69be1193471ff6f82d46a5c234d7c1412c43a8b50",
+      "original_sha256": "3fc644d9e56b815123c896da274e10f9c688000ed7ec713dc5754ae4585d6937"
+    },
+    {
+      "actual_changed_vertices": 100,
+      "age": 0.46,
+      "candidate_sha256": "840e02e040cf0d3573780d08624013e59a243e3836a9a77fbc0bf9e20c6f4e57",
+      "original_sha256": "3abe89e78a4ced3b0bc9db415f3386ffcafdc0ce3ba45bbb3ebd461471ea2535"
+    },
+    {
+      "actual_changed_vertices": 100,
+      "age": 0.516,
+      "candidate_sha256": "3f24f448b842378533e7e58238ef3cb5a58b0f105be3b56fac34ac964549e55b",
+      "original_sha256": "f5207d5139d5c4d904c004c320d1064b8b5ecd3b0fbe8784634b2dff48e801cb"
+    },
+    {
+      "actual_changed_vertices": 200,
+      "age": 0.576,
+      "candidate_sha256": "1aeb15c01033bff52eaf3a6ccd2409603c42a79b0bc74083dd743cb2db11a718",
+      "original_sha256": "f0a68950539d06886a43ec571720089b8445ba5a70552287f150d43f376a7876"
+    },
+    {
+      "actual_changed_vertices": 600,
+      "age": 0.635,
+      "candidate_sha256": "f58ed915b652c6ba0eb51e50412818b7a749edc434f7644f0de266b24974a19a",
+      "original_sha256": "8520410841695045604772ee5c57b3ee419823b5bc090699af35eaf8b91e4ec9"
+    },
+    {
+      "actual_changed_vertices": 600,
+      "age": 0.691,
+      "candidate_sha256": "119e0bb127eccc7145c8a11df1d5d0e5411b2bce3bc35e1610a2b5f0726052c0",
+      "original_sha256": "03c239df3c61d49611a64a44f4612cfd36e337e416935e73132bba5c545beb04"
+    },
+    {
+      "actual_changed_vertices": 600,
+      "age": 0.748,
+      "candidate_sha256": "a0721b25591eb3a587d38de47979ab60c42a6f94345ca56f009a4e2e794807b9",
+      "original_sha256": "0db4e26c9a2e752ba3c02a33e14e37244ebe592267ba645a3079bef2fceb68b9"
+    },
+    {
+      "actual_changed_vertices": 600,
+      "age": 0.807,
+      "candidate_sha256": "0f5116420f39d15f311a19a10e45caab95554cecbab0d1bdabefd81e05975355",
+      "original_sha256": "8806331c106ee6f306892785ef2de01372660d9997537858d6aaf8199e7a5722"
+    },
+    {
+      "actual_changed_vertices": 600,
+      "age": 0.86,
+      "candidate_sha256": "a1678b09b4b40cf1e875f81cf714058f6c066d3e0b7f0a6af6bee1f69d19d9d8",
+      "original_sha256": "125f88935f67cb3f51521a8aed1c617ae5f42d33037277bec5562dc4c03900cd"
+    },
+    {
+      "actual_changed_vertices": 600,
+      "age": 0.906,
+      "candidate_sha256": "43f1e9a36a18ee9fb8efbf985defaffa445bfb31923b413ead92e65e8ab57b0b",
+      "original_sha256": "d5356b85052cd3a41ebe3cd8d20d744ab6fb0f86c800d6c7c270cd6b96ed9e5a"
+    },
+    {
+      "actual_changed_vertices": 600,
+      "age": 0.955,
+      "candidate_sha256": "01d7b6da92927b8339be9c0f418518295211e563cb1113abb18b107c328a37c5",
+      "original_sha256": "c91db25327ea0e5612351664d138dc4bc2879c68699a9407e9685c72893b1833"
+    },
+    {
+      "actual_changed_vertices": 600,
+      "age": 1.0,
+      "candidate_sha256": "a92bab255014c2e2aa5e2951e0312923e695dafbb980bb18602665e5df747077",
+      "original_sha256": "4698eb615c6c597a41cba432072952c6f9c8b24edcef8786591442e7c54453b6"
+    }
+  ],
+  "untouched_other_vertices": 529390
+}

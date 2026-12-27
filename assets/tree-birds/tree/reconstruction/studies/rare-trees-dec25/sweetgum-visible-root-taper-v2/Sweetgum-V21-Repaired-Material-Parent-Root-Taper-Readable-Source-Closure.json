@@ -1,0 +1,53 @@
+{
+  "actual_full_stocked_native_material_parent_sha256": "71496ce1369d56bb9043e3affd0d8c6e17884f4698ffe9d2fd522ac3e447bd01",
+  "actual_parent_full_stock_sha256": "ccb12a5cfd6ba49222e211a5cb97e3ccc56fe83514c1910bd5db76cf72ee707e",
+  "files": [
+    {
+      "bytes": 4493,
+      "path": "Sweetgum-Visible-Bark-Root-V2-Readable-Closure.json",
+      "sha256": "2f70ae9b29f41286ca6a18c61d5ecd45f9a4e8f03de60b3e892d9ced9e6873d2"
+    },
+    {
+      "bytes": 7744,
+      "path": "root_taper_source.py",
+      "sha256": "6657b1bd079049a32989adee303f80d097707777b886b9a9016ba8cc6b131851"
+    },
+    {
+      "bytes": 3341,
+      "path": "root_taper_recomputed_chart.py",
+      "sha256": "06376804b4e237e1d2edb2db8fa7219e75bee023c411f225ac40c2b991bd86f0"
+    },
+    {
+      "bytes": 166314,
+      "path": "Sweetgum-Root-Taper-Source-Audit.json",
+      "sha256": "21576fa2a5ff5d6cbef6de9aac5ca1a05ecb44fe533a064a631908e6e12c6091"
+    },
+    {
+      "bytes": 1742,
+      "path": "Sweetgum-Root-Taper-Recomputed-Chart-Proof.json",
+      "sha256": "8042f19eb29de96c552578d2855617fabfe064700ed2d24a3dd241d5cf028529"
+    },
+    {
+      "bytes": 5012,
+      "path": "apply_sweetgum_root_taper_native_v21_after_repaired_age_bark.py",
+      "sha256": "5a67de993fc93f3a02e9a822ae47b56aa4c957524f5f652feddf251f6e9e67a7"
+    },
+    {
+      "bytes": 9345,
+      "path": "stock_sweetgum_root_taper_v21_repaired_age.py",
+      "sha256": "425c23e4c1d9c1500112efc92ab675b688d6be53a3127ba62137bf6950b04b44"
+    },
+    {
+      "bytes": 10848,
+      "path": "guard_sweetgum_root_taper_v21_after_repaired_age_author_stock.py",
+      "sha256": "d93902243b82ce891121fcfbaa1636feb5937fc2bebd17cff8d23fc8d76b37d7"
+    },
+    {
+      "bytes": 2034,
+      "path": "../sweetgum-f506-visible-bark-material-v2/Sweetgum-V2-Actual-Native-Repaired-Material-Full-Stock-Readable-Closure.json",
+      "sha256": "2f051de7b4112ff672d2950795c679143c123727f8bffc0b91fe526f2e63fb3f"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v21-actual-full-stocked-material-parent-root-taper-readable-source",
+  "scope": "Physically tapered original root source and exact native bounded author/full stock on actual repaired V2 parent. Native V21 and optical pending."
+}

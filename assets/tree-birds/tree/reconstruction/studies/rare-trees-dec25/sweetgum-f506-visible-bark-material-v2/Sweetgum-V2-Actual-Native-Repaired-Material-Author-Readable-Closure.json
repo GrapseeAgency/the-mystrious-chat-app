@@ -1,0 +1,49 @@
+{
+  "actual_new_native_master_bytes": 40055910,
+  "actual_new_native_master_sha256": "71496ce1369d56bb9043e3affd0d8c6e17884f4698ffe9d2fd522ac3e447bd01",
+  "files": [
+    {
+      "bytes": 2036,
+      "path": "Sweetgum-V1-Actual-Native-Age-Driver-Diagnostic-Readable-Closure.json",
+      "sha256": "18c18e26abeb224cdae15e0bdc49d6478231fff6e62135d0c55b629b001f490a"
+    },
+    {
+      "bytes": 5701,
+      "path": "age_specific_visible_bark_atlas.py",
+      "sha256": "1a537da3bd8c58fcef7c80f7c89f6908dd776597e4d79f80dda078cef044245f"
+    },
+    {
+      "bytes": 3435,
+      "path": "Sweetgum-Visible-Physical-Bark-Atlas-Source.json",
+      "sha256": "48b43140507533dee81e4f5fcaf97df8a76b2edd873b8815d8782fe5961a30f5"
+    },
+    {
+      "bytes": 12158,
+      "path": "apply_sweetgum_v2_evaluated_wood_age_bark.py",
+      "sha256": "9bfe1402ba45ffc8217dfa3a125bbeae6aa73bbd9bbc58bb5de87b6df6f5a994"
+    },
+    {
+      "bytes": 8343,
+      "path": "stock_sweetgum_v2_evaluated_wood_age_bark.py",
+      "sha256": "f57dc1b7347c084070a1bd5b63b0b812769b9d04528c6f892f55185ad2040908"
+    },
+    {
+      "bytes": 10797,
+      "path": "guard_sweetgum_v2_evaluated_wood_age_bark_author_stock.py",
+      "sha256": "4e7a8159649716135b7f357f520c677f3b8c817158e13620e8fdb56c3246a6e3"
+    },
+    {
+      "bytes": 6574,
+      "path": "sweetgum-v2-actual-native-material-author-receipts/American-Sweetgum-V2-Evaluated-Age-Bark.author.json",
+      "sha256": "66bcfd482f1c76b0c6f76050765bab1c2ffc70adb692508f885ff4bbb3c023e6"
+    },
+    {
+      "bytes": 1147,
+      "path": "sweetgum-v2-actual-native-material-author-receipts/Native-Sweetgum-V2-Bark-Author-Guard.json",
+      "sha256": "def6dfa0ca9a0d233fee76a4d653fafe9d6a7a9cd635ce403287cc553ba094e7"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.actual-v2-repaired-material-author-readable-closure",
+  "scope": "Actual guarded native V2 species-specific repaired material author, all source and actual author receipts. Independent full native stock and optics pending; binary not ordinary source.",
+  "source_previous_native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8"
+}

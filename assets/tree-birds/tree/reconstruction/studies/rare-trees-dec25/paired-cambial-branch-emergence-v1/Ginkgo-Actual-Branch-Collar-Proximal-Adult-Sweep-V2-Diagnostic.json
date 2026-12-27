@@ -1,0 +1,426 @@
+{
+  "rows": [
+    {
+      "actual_changed_proximal_rows": 100,
+      "actual_local_triangles": 538,
+      "actual_outward_normal": [
+        0.9895520037943795,
+        0.1439429597930939,
+        -0.008200982412616862
+      ],
+      "actual_radius_m": 0.08229075394497867,
+      "axis": 16,
+      "baseline_adult_strict_local_pairs": 8,
+      "candidate_lowest_counts": [
+        [
+          0,
+          0.08,
+          0.08,
+          0,
+          0
+        ],
+        [
+          0,
+          0.17,
+          0.17,
+          0,
+          0
+        ],
+        [
+          0,
+          0.25,
+          0.25,
+          0,
+          0
+        ],
+        [
+          0,
+          0.3,
+          0,
+          0,
+          0.3
+        ],
+        [
+          0,
+          0.36,
+          0.36,
+          0,
+          0
+        ],
+        [
+          0,
+          0.38,
+          0.08,
+          0,
+          0.3
+        ],
+        [
+          0,
+          0.46,
+          0.46,
+          0,
+          0
+        ],
+        [
+          0,
+          0.47,
+          0.17,
+          0,
+          0.3
+        ]
+      ]
+    },
+    {
+      "actual_changed_proximal_rows": 100,
+      "actual_local_triangles": 524,
+      "actual_outward_normal": [
+        -0.517499935891812,
+        0.7943174922862416,
+        -0.3182036106018709
+      ],
+      "actual_radius_m": 0.03507181050718506,
+      "axis": 27,
+      "baseline_adult_strict_local_pairs": 25,
+      "candidate_lowest_counts": [
+        [
+          0,
+          0.17,
+          0.17,
+          0,
+          0
+        ],
+        [
+          0,
+          0.25,
+          0.25,
+          0,
+          0
+        ],
+        [
+          0,
+          0.36,
+          0.36,
+          0,
+          0
+        ],
+        [
+          0,
+          0.46,
+          0.46,
+          0,
+          0
+        ],
+        [
+          0,
+          0.47,
+          0.17,
+          0,
+          0.3
+        ],
+        [
+          0,
+          0.54,
+          0.36,
+          0.18,
+          0
+        ],
+        [
+          0,
+          0.55,
+          0.25,
+          0,
+          0.3
+        ],
+        [
+          0,
+          0.6,
+          0.6,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "actual_changed_proximal_rows": 100,
+      "actual_local_triangles": 528,
+      "actual_outward_normal": [
+        -0.6854597381612688,
+        -0.535392887219053,
+        -0.49345658742703125
+      ],
+      "actual_radius_m": 0.028990016950179977,
+      "axis": 28,
+      "baseline_adult_strict_local_pairs": 28,
+      "candidate_lowest_counts": [
+        [
+          0,
+          0.36,
+          0.36,
+          0,
+          0
+        ],
+        [
+          0,
+          0.46,
+          0.46,
+          0,
+          0
+        ],
+        [
+          0,
+          0.6,
+          0.6,
+          0,
+          0
+        ],
+        [
+          0,
+          0.6599999999999999,
+          0.36,
+          0,
+          0.3
+        ],
+        [
+          0,
+          0.76,
+          0.46,
+          0,
+          0.3
+        ],
+        [
+          0,
+          0.78,
+          0.6,
+          0.18,
+          0
+        ],
+        [
+          0,
+          0.8999999999999999,
+          0.6,
+          0,
+          0.3
+        ],
+        [
+          0,
+          0.96,
+          0.36,
+          0,
+          0.6
+        ]
+      ]
+    },
+    {
+      "actual_changed_proximal_rows": 100,
+      "actual_local_triangles": 514,
+      "actual_outward_normal": [
+        0.7196377709813494,
+        0.29959160088064785,
+        -0.6263915319181489
+      ],
+      "actual_radius_m": 0.02421505009099585,
+      "axis": 29,
+      "baseline_adult_strict_local_pairs": 28,
+      "candidate_lowest_counts": [
+        [
+          16,
+          0.76,
+          0.46,
+          0,
+          0.3
+        ],
+        [
+          16,
+          0.94,
+          0.46,
+          0.18,
+          0.3
+        ],
+        [
+          16,
+          0.96,
+          0.36,
+          0,
+          0.6
+        ],
+        [
+          16,
+          1.06,
+          0.46,
+          0,
+          0.6
+        ],
+        [
+          16,
+          1.08,
+          0.6,
+          0.18,
+          0.3
+        ],
+        [
+          16,
+          1.17,
+          0.17,
+          0,
+          1.0
+        ],
+        [
+          16,
+          1.2,
+          0.6,
+          0,
+          0.6
+        ],
+        [
+          16,
+          1.24,
+          0.46,
+          0.18,
+          0.6
+        ]
+      ]
+    },
+    {
+      "actual_changed_proximal_rows": 100,
+      "actual_local_triangles": 524,
+      "actual_outward_normal": [
+        -0.5930526607765464,
+        0.4879992887122215,
+        -0.6404258237783861
+      ],
+      "actual_radius_m": 0.023267860495395504,
+      "axis": 30,
+      "baseline_adult_strict_local_pairs": 28,
+      "candidate_lowest_counts": [
+        [
+          18,
+          0.8999999999999999,
+          0.6,
+          0,
+          0.3
+        ],
+        [
+          18,
+          1.2,
+          0.6,
+          0,
+          0.6
+        ],
+        [
+          18,
+          1.3599999999999999,
+          0.36,
+          0,
+          1.0
+        ],
+        [
+          18,
+          1.38,
+          0.6,
+          0.18,
+          0.6
+        ],
+        [
+          18,
+          1.46,
+          0.46,
+          0,
+          1.0
+        ],
+        [
+          18,
+          1.56,
+          0.6,
+          0.36,
+          0.6
+        ],
+        [
+          18,
+          1.64,
+          0.46,
+          0.18,
+          1.0
+        ],
+        [
+          18,
+          1.65,
+          0.25,
+          0,
+          1.4
+        ]
+      ]
+    },
+    {
+      "actual_changed_proximal_rows": 100,
+      "actual_local_triangles": 514,
+      "actual_outward_normal": [
+        -0.16092887481709126,
+        -0.2343590825921813,
+        -0.9587375645382089
+      ],
+      "actual_radius_m": 0.02077689916570048,
+      "axis": 31,
+      "baseline_adult_strict_local_pairs": 36,
+      "candidate_lowest_counts": [
+        [
+          30,
+          1.0699999999999998,
+          0.17,
+          0.6,
+          0.3
+        ],
+        [
+          30,
+          1.15,
+          0.25,
+          0.6,
+          0.3
+        ],
+        [
+          30,
+          1.2599999999999998,
+          0.36,
+          0.6,
+          0.3
+        ],
+        [
+          30,
+          1.3599999999999999,
+          0.46,
+          0.6,
+          0.3
+        ],
+        [
+          30,
+          1.5,
+          0.6,
+          0.6,
+          0.3
+        ],
+        [
+          30,
+          1.87,
+          0.17,
+          1.1,
+          0.6
+        ],
+        [
+          30,
+          1.9500000000000002,
+          0.25,
+          1.1,
+          0.6
+        ],
+        [
+          30,
+          2.3000000000000003,
+          0.6,
+          1.1,
+          0.6
+        ]
+      ]
+    }
+  ],
+  "schema": "anuxeve.ginkgo.actual-original-branch-loft-proximal-adult-corrective-sweep-v2",
+  "scope": "Exact adult local collar and first three host-free original child wood rings. Local strict triangle pairs in actual expanded neighborhood. No native or developmental claim. Existing pre-fix intersections preserved as negative evidence."
+}
