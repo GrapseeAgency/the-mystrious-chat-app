@@ -1,0 +1,369 @@
+{
+  "scope": "Actual source graph physical stations and original actor visibility; no native optics.",
+  "species": [
+    {
+      "actual_visible_source_counts": [
+        {
+          "actual_new_visible_true_individual_leaves": 0,
+          "candidate_visible_true_individual_leaves": 3,
+          "frame": 65,
+          "prior_visible_true_individual_leaves": 3
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 3,
+          "candidate_visible_true_individual_leaves": 12,
+          "frame": 85,
+          "prior_visible_true_individual_leaves": 9
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 4,
+          "candidate_visible_true_individual_leaves": 21,
+          "frame": 100,
+          "prior_visible_true_individual_leaves": 17
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 9,
+          "candidate_visible_true_individual_leaves": 37,
+          "frame": 115,
+          "prior_visible_true_individual_leaves": 28
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 12,
+          "candidate_visible_true_individual_leaves": 57,
+          "frame": 140,
+          "prior_visible_true_individual_leaves": 45
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 12,
+          "candidate_visible_true_individual_leaves": 60,
+          "frame": 180,
+          "prior_visible_true_individual_leaves": 48
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 12,
+          "candidate_visible_true_individual_leaves": 60,
+          "frame": 205,
+          "prior_visible_true_individual_leaves": 48
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 12,
+          "candidate_visible_true_individual_leaves": 60,
+          "frame": 365,
+          "prior_visible_true_individual_leaves": 48
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 12,
+          "candidate_visible_true_individual_leaves": 57,
+          "frame": 430,
+          "prior_visible_true_individual_leaves": 45
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 9,
+          "candidate_visible_true_individual_leaves": 32,
+          "frame": 500,
+          "prior_visible_true_individual_leaves": 23
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 0,
+          "candidate_visible_true_individual_leaves": 0,
+          "frame": 720,
+          "prior_visible_true_individual_leaves": 0
+        }
+      ],
+      "existing_axis_and_site_prefix_exact": true,
+      "individual_new_leaves": [
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.04484318103527026,
+          "actual_scale_f115": 0.6077777777777778,
+          "birth": 108,
+          "drop": 487,
+          "host": 0,
+          "site": 4678,
+          "station": 0.178
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.029895586526806583,
+          "actual_scale_f115": 0.3,
+          "birth": 112,
+          "drop": 506,
+          "host": 0,
+          "site": 4679,
+          "station": 0.19
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.029895586526806583,
+          "actual_scale_f115": 0.06,
+          "birth": 115,
+          "drop": 446,
+          "host": 0,
+          "site": 4680,
+          "station": 0.194
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.04107528341904136,
+          "actual_scale_f115": 1.0,
+          "birth": 70,
+          "drop": 465,
+          "host": 3446,
+          "site": 4681,
+          "station": 0.32
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.04621155235951127,
+          "actual_scale_f115": 1.0,
+          "birth": 74,
+          "drop": 484,
+          "host": 3446,
+          "site": 4682,
+          "station": 0.57
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.02824552888772675,
+          "actual_scale_f115": 1.0,
+          "birth": 83,
+          "drop": 503,
+          "host": 3446,
+          "site": 4683,
+          "station": 0.965
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.050326017850315465,
+          "actual_scale_f115": 1.0,
+          "birth": 96,
+          "drop": 522,
+          "host": 3447,
+          "site": 4684,
+          "station": 0.32
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.05661045721073509,
+          "actual_scale_f115": 0.9173469387755102,
+          "birth": 101,
+          "drop": 462,
+          "host": 3447,
+          "site": 4685,
+          "station": 0.57
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.03460407459427125,
+          "actual_scale_f115": 0.38,
+          "birth": 111,
+          "drop": 481,
+          "host": 3447,
+          "site": 4686,
+          "station": 0.965
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.0486224018651694,
+          "actual_scale_f115": 0.22,
+          "birth": 113,
+          "drop": 500,
+          "host": 3448,
+          "site": 4687,
+          "station": 0.32
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.054695669930886086,
+          "actual_scale_f115": 1e-05,
+          "birth": 118,
+          "drop": 519,
+          "host": 3448,
+          "site": 4688,
+          "station": 0.57
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.03343316075502348,
+          "actual_scale_f115": 1e-05,
+          "birth": 128,
+          "drop": 459,
+          "host": 3448,
+          "site": 4689,
+          "station": 0.965
+        }
+      ],
+      "species": "rhododendron-arboreum"
+    },
+    {
+      "actual_visible_source_counts": [
+        {
+          "actual_new_visible_true_individual_leaves": 0,
+          "candidate_visible_true_individual_leaves": 3,
+          "frame": 65,
+          "prior_visible_true_individual_leaves": 3
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 3,
+          "candidate_visible_true_individual_leaves": 14,
+          "frame": 85,
+          "prior_visible_true_individual_leaves": 11
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 4,
+          "candidate_visible_true_individual_leaves": 21,
+          "frame": 100,
+          "prior_visible_true_individual_leaves": 17
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 9,
+          "candidate_visible_true_individual_leaves": 37,
+          "frame": 115,
+          "prior_visible_true_individual_leaves": 28
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 12,
+          "candidate_visible_true_individual_leaves": 56,
+          "frame": 140,
+          "prior_visible_true_individual_leaves": 44
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 12,
+          "candidate_visible_true_individual_leaves": 60,
+          "frame": 180,
+          "prior_visible_true_individual_leaves": 48
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 12,
+          "candidate_visible_true_individual_leaves": 60,
+          "frame": 205,
+          "prior_visible_true_individual_leaves": 48
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 12,
+          "candidate_visible_true_individual_leaves": 60,
+          "frame": 365,
+          "prior_visible_true_individual_leaves": 48
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 12,
+          "candidate_visible_true_individual_leaves": 49,
+          "frame": 430,
+          "prior_visible_true_individual_leaves": 37
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 12,
+          "candidate_visible_true_individual_leaves": 29,
+          "frame": 500,
+          "prior_visible_true_individual_leaves": 17
+        },
+        {
+          "actual_new_visible_true_individual_leaves": 0,
+          "candidate_visible_true_individual_leaves": 0,
+          "frame": 720,
+          "prior_visible_true_individual_leaves": 0
+        }
+      ],
+      "existing_axis_and_site_prefix_exact": true,
+      "individual_new_leaves": [
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.014543906991548996,
+          "actual_scale_f115": 0.6837037037037037,
+          "birth": 107,
+          "drop": 523,
+          "host": 0,
+          "site": 3799,
+          "station": 0.175
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.01939187598873201,
+          "actual_scale_f115": 0.38,
+          "birth": 111,
+          "drop": 542,
+          "host": 0,
+          "site": 3800,
+          "station": 0.188
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.009695937994365965,
+          "actual_scale_f115": 1e-05,
+          "birth": 119,
+          "drop": 482,
+          "host": 0,
+          "site": 3801,
+          "station": 0.198
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.016870203261113232,
+          "actual_scale_f115": 1.0,
+          "birth": 64,
+          "drop": 501,
+          "host": 2608,
+          "site": 3802,
+          "station": 0.35
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.02699232776815972,
+          "actual_scale_f115": 1.0,
+          "birth": 68,
+          "drop": 520,
+          "host": 2608,
+          "site": 3803,
+          "station": 0.58
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.010123315655577536,
+          "actual_scale_f115": 1.0,
+          "birth": 76,
+          "drop": 539,
+          "host": 2608,
+          "site": 3804,
+          "station": 0.94
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.037666307823203356,
+          "actual_scale_f115": 1.0,
+          "birth": 94,
+          "drop": 558,
+          "host": 2609,
+          "site": 3805,
+          "station": 0.31
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.033487008133313304,
+          "actual_scale_f115": 0.9724489795918367,
+          "birth": 99,
+          "drop": 498,
+          "host": 2609,
+          "site": 3806,
+          "station": 0.58
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.012559404509367659,
+          "actual_scale_f115": 0.6837037037037037,
+          "birth": 107,
+          "drop": 517,
+          "host": 2609,
+          "site": 3807,
+          "station": 0.94
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.035768763118039656,
+          "actual_scale_f115": 0.22,
+          "birth": 113,
+          "drop": 536,
+          "host": 2610,
+          "site": 3808,
+          "station": 0.31
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.03179532894833037,
+          "actual_scale_f115": 1e-05,
+          "birth": 119,
+          "drop": 555,
+          "host": 2610,
+          "site": 3809,
+          "station": 0.58
+        },
+        {
+          "actual_nearest_individual_leaf_seat_distance_m": 0.011925853378346915,
+          "actual_scale_f115": 1e-05,
+          "birth": 127,
+          "drop": 495,
+          "host": 2610,
+          "site": 3810,
+          "station": 0.94
+        }
+      ],
+      "species": "camellia-japonica"
+    }
+  ]
+}

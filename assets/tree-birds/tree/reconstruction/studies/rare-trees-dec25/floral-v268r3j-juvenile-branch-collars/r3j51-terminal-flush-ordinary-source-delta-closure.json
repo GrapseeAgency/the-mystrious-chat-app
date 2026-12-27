@@ -1,0 +1,115 @@
+{
+  "actual_final_source": {
+    "animation_plan.py": {
+      "bytes": 7266,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/animation_plan.py",
+      "sha256": "0358381717868db064e9269a46560b4588ab69363dd21d5a187fca3ae2f70979"
+    },
+    "author.py": {
+      "bytes": 43979,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/author.py",
+      "sha256": "0c9de8462d9fd4711de6a2884b35334dbc878e3cbc1a15874e97bfaa8fc3698d"
+    },
+    "bark_refinement.py": {
+      "bytes": 7917,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/bark_refinement.py",
+      "sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5"
+    },
+    "graph_text_codec.py": {
+      "bytes": 2882,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/graph_text_codec.py",
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    "legacy_plant_graph.py": {
+      "bytes": 10733,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/legacy_plant_graph.py",
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    "native_anatomy.py": {
+      "bytes": 6841,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/native_anatomy.py",
+      "sha256": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238"
+    },
+    "organs.py": {
+      "bytes": 22482,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/organs.py",
+      "sha256": "a4a3063a12acae32ffeb643d0bf48280ec119e7295e68df28bbe26cc637ad986"
+    },
+    "plant_graph.py": {
+      "bytes": 21575,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/plant_graph.py",
+      "sha256": "fc29b7bb4d9e15daecf6f9641ae1b3ed87688c11177a11627e1159a1d7de6d05"
+    },
+    "prior_plant_graph.py": {
+      "bytes": 8262,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/prior_plant_graph.py",
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    "root_refinement.py": {
+      "bytes": 5220,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/root_refinement.py",
+      "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    "surface_floor.py": {
+      "bytes": 7556,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/surface_floor.py",
+      "sha256": "bbd367b63279bf89123ae7c68e68a62a9b798557d4848ada20baf9fff3bda3ce"
+    },
+    "vascular_skin.py": {
+      "bytes": 13424,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/vascular_skin.py",
+      "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+    },
+    "vascular_skin_final.py": {
+      "bytes": 28548,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-35-r3j51-cam-terminal-seat/vascular_skin_final.py",
+      "sha256": "04470d91429a2a64f764e8330b9dd64f362e6ab54985c9ba4fa7c7e553cf5613"
+    }
+  },
+  "base_closure": {
+    "bytes": 1226,
+    "sha256": "fd524ec3e1faf7d8c87a336210a7d0ceec78514db7061fa0f541910174d287aa"
+  },
+  "base_closure_relative": "floral-v268r3j-juvenile-branch-collars/r3j4-both-species-final-source-supplement.json",
+  "ordinary_source_bytes": 27446,
+  "ordinary_source_count": 9,
+  "ordinary_source_files": {
+    "floral-v268r3j-juvenile-branch-collars/actual-r3j51-independent-source-replay.json": {
+      "bytes": 2740,
+      "sha256": "fd75936ffa4b041c9064623d56f48ecd94aa44836352850b7f672976c67d3006"
+    },
+    "floral-v268r3j-juvenile-branch-collars/actual-r3j51-terminal-flush-source-audit.json": {
+      "bytes": 11512,
+      "sha256": "59e15d3c956612fb65badab645f5f46774c51f88b4b9fda14a93f692a1c247e2"
+    },
+    "floral-v268r3j-juvenile-branch-collars/audit_actual_terminal_flush_source.py": {
+      "bytes": 2344,
+      "sha256": "c75848b00cb73cec81e385d19d74827e826c6f5a7b338499f3f830ccfadb24c8"
+    },
+    "floral-v268r3j-juvenile-branch-collars/camellia-r3j51-raw-petiole-audit.json": {
+      "bytes": 443,
+      "sha256": "07ef0f20776780f7ac652da3e20b02d0c6b19b3ecfca418f8a0d3fa307e14317"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_cam_terminal_flush_seating_source.py": {
+      "bytes": 1649,
+      "sha256": "08d4cf4c41fd1a023c65b61e2dcb955021b1a1f61b22aad1b96b5f84f19b8c7b"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepare_species_terminal_flush_density_source.py": {
+      "bytes": 2850,
+      "sha256": "433a9aea8dac52fa6120024b90136fedccd8d98b116285be70319a2e78998b75"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3j5-terminal-flush-source-hashes.json": {
+      "bytes": 2721,
+      "sha256": "368a607636464f48348c427c4fefa826d609fcbfad250085b0ff677bab6c123e"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3j51-cam-terminal-seat-source-hashes.json": {
+      "bytes": 2740,
+      "sha256": "fd75936ffa4b041c9064623d56f48ecd94aa44836352850b7f672976c67d3006"
+    },
+    "floral-v268r3j-juvenile-branch-collars/rhododendron-r3j5-raw-petiole-audit.json": {
+      "bytes": 447,
+      "sha256": "5f6e277a8758e40f6b521b76f3490aba6d5da0f549162a027afa0f832b6eddbf"
+    }
+  },
+  "scope": "Both species exact cold source J51, 12 real extra individual leaves, original axes/sites exact, actual raw support gates. No native/optical claim."
+}

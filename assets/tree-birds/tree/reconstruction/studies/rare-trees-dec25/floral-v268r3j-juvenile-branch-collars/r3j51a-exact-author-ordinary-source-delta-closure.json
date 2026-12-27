@@ -1,0 +1,116 @@
+{
+  "actual_final_source": {
+    "animation_plan.py": {
+      "bytes": 7266,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/animation_plan.py",
+      "sha256": "0358381717868db064e9269a46560b4588ab69363dd21d5a187fca3ae2f70979"
+    },
+    "author.py": {
+      "bytes": 44034,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/author.py",
+      "sha256": "31dba3b4c93645450e564a811b05960870bda746a877b6611864d71b82666262"
+    },
+    "bark_refinement.py": {
+      "bytes": 7917,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/bark_refinement.py",
+      "sha256": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5"
+    },
+    "graph_text_codec.py": {
+      "bytes": 2882,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/graph_text_codec.py",
+      "sha256": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641"
+    },
+    "legacy_plant_graph.py": {
+      "bytes": 10733,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/legacy_plant_graph.py",
+      "sha256": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406"
+    },
+    "native_anatomy.py": {
+      "bytes": 6841,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/native_anatomy.py",
+      "sha256": "71d9368915ac1633dc361c063c60161b836bd67510a502cad6454a6b3017f238"
+    },
+    "organs.py": {
+      "bytes": 22482,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/organs.py",
+      "sha256": "a4a3063a12acae32ffeb643d0bf48280ec119e7295e68df28bbe26cc637ad986"
+    },
+    "plant_graph.py": {
+      "bytes": 22065,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/plant_graph.py",
+      "sha256": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733"
+    },
+    "prior_plant_graph.py": {
+      "bytes": 8262,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/prior_plant_graph.py",
+      "sha256": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8"
+    },
+    "root_refinement.py": {
+      "bytes": 5220,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/root_refinement.py",
+      "sha256": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f"
+    },
+    "surface_floor.py": {
+      "bytes": 7556,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/surface_floor.py",
+      "sha256": "bbd367b63279bf89123ae7c68e68a62a9b798557d4848ada20baf9fff3bda3ce"
+    },
+    "vascular_skin.py": {
+      "bytes": 13424,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/vascular_skin.py",
+      "sha256": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0"
+    },
+    "vascular_skin_final.py": {
+      "bytes": 28872,
+      "path": "/workspace/scratch/95c7f6fd97aa/floral-recovery-cold-rebuild-v268r3/engine-stage-36-r3j51a-exact-author-acceleration/vascular_skin_final.py",
+      "sha256": "cacf1806435df4f88a559ff82e58570b03eea6038d89f8d290b91c55582fd844"
+    }
+  },
+  "base_closures": {
+    "floral-v268r3j-juvenile-branch-collars/r3j4a-exact-author-acceleration-ordinary-source-delta-closure.json": {
+      "bytes": 5528,
+      "sha256": "c6d25884ee5971552f260de6c1d4829166b2c389b4b6da0e94577cec3e590b2d"
+    },
+    "floral-v268r3j-juvenile-branch-collars/r3j51-terminal-flush-ordinary-source-delta-closure.json": {
+      "bytes": 6013,
+      "sha256": "63643851cbbfff23dfd770e095515df1870f15d6f0cd4f937070be76ab2f77ca"
+    }
+  },
+  "ordinary_source_bytes": 47520,
+  "ordinary_source_count": 8,
+  "ordinary_source_files": {
+    "floral-v268r3j-juvenile-branch-collars/actual-camellia-r3j51a-owner-source-audit.json": {
+      "bytes": 9436,
+      "sha256": "508d4263b53d1ae01425b21cfd6f47104ff109208913aa65b20461a9dfe2b0ed"
+    },
+    "floral-v268r3j-juvenile-branch-collars/actual-r3j51a-independent-source-replay.json": {
+      "bytes": 2705,
+      "sha256": "36f8f9aca7149ecc3183f1c77ffd0cfef7c29bafe19b2e85c2cf9652db07a235"
+    },
+    "floral-v268r3j-juvenile-branch-collars/actual-rhododendron-r3j51a-owner-source-audit.json": {
+      "bytes": 9539,
+      "sha256": "1e0a94dcb04ed4e95809688493b1ec6164061ecaeac5b7efdadd4ca8e760ea06"
+    },
+    "floral-v268r3j-juvenile-branch-collars/audit_terminal_flush_accelerated_owner_source.py": {
+      "bytes": 1723,
+      "sha256": "2f4eb490ee3b888972bcdf559bce86bad6144089804742200f0b4043e627a73b"
+    },
+    "floral-v268r3j-juvenile-branch-collars/guard_r3j51_candidate_author_reopen.py": {
+      "bytes": 7092,
+      "sha256": "463b23451684e26076b7f9d529b2cc37b8c1c2afd4ba5bf3857578b3a7089b68"
+    },
+    "floral-v268r3j-juvenile-branch-collars/prepared-r3j51a-exact-author-acceleration-source-hashes.json": {
+      "bytes": 2705,
+      "sha256": "36f8f9aca7149ecc3183f1c77ffd0cfef7c29bafe19b2e85c2cf9652db07a235"
+    },
+    "floral-v268r3j-juvenile-branch-collars/seal_j51a_native_source_contract.py": {
+      "bytes": 2239,
+      "sha256": "636c799bb025429d77f83af18c9f9564db12c5c39353db997ca6fe18a463d88b"
+    },
+    "floral-v268r3j-juvenile-branch-collars/verify_r3j51_native.py": {
+      "bytes": 12081,
+      "sha256": "337af552e0988d45f854f40bc2a76cf0bb3268ff5b3336c333c05d7d655c59dc"
+    }
+  },
+  "scope": "Exact accelerated J51 ordinary source cold, 84\u00d761 actual owner tracks exact both species, J4a wood source identical, native guard distinct and no cap change"
+}

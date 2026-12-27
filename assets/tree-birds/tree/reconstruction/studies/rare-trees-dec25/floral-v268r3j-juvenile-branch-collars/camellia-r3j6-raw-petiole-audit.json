@@ -1,0 +1,16 @@
+{
+  "exact_candidate_actual_raw_triangle_rays": 4980,
+  "raw_triangle_holds": [],
+  "scope": "Actual source raw faces two quad diagonals; no renderer/subdivision or native proof. Source mount holds retained if found.",
+  "signed_depth_ranges_by_triangulation_m": [
+    [
+      0.00010271461707690777,
+      0.0013918322956150968
+    ],
+    [
+      9.99999999999951e-05,
+      0.0013896016487448383
+    ]
+  ],
+  "species": "camellia-japonica"
+}
