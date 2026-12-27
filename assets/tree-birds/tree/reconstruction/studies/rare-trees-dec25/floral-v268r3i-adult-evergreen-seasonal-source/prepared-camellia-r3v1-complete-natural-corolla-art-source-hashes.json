@@ -1,0 +1,82 @@
+{
+  "actual_source_summary": {
+    "actual_camellia_variants": 8,
+    "actual_petals_total": 52,
+    "cohesive_corolla_release": true,
+    "folded_radial_envelope_range_m": [
+      0.03015400000365577,
+      0.03228813082941879
+    ],
+    "full_open_diameter_range_m": [
+      0.08067168431786483,
+      0.08858706011277247
+    ],
+    "maximum_endpoint_001_step_m": 1.4862673795192935e-07,
+    "minimum_actual_basal_annular_seat_clearance_m": 0.0007036163845401786,
+    "minimum_actual_opening_sample_shell_thickness_m": 0.00039616229958967363,
+    "minimum_actual_opening_sample_triangle_area_m2": 1.0799999999999975e-07,
+    "original_first_detachment_threshold": 0.64,
+    "original_global_clock_sha256": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7"
+  },
+  "botanical_sources": [
+    "https://efloras.org/florataxon.aspx?flora_id=2&taxon_id=200014034",
+    "https://camellia.iflora.cn/Species/Detail?latin=Camellia+japonica",
+    "https://hortflora.rbg.vic.gov.au/taxon/ad910c4c-5340-11e7-b82b-005056b0018f",
+    "https://www.rhodogroup-rhs.org/media/docs/publications/Camellias%20and%20Magnolias%20Conference%20Report%201950.pdf"
+  ],
+  "candidate_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "c63d2b6c8fe425fa42a0005e8117f6ec5249f07a5e1cf2780cbec4ee50ceba59",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "camellia_flower_surface.py": "fadc94afd701873a3f2813d80070e2302ff290303013288e2d3823581e942359",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "69d3ce16e9e2ca355719aae82567c689d18d3c6e3bcb01b39499700d7dab176e",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "d778442727cf73b29ffa2099caad7489b2bc1369728c5289f171ff896bcd9913",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "native_material_or_visual_acceptance": false,
+  "ordinary_changed_source": {
+    "author.py": "c63d2b6c8fe425fa42a0005e8117f6ec5249f07a5e1cf2780cbec4ee50ceba59",
+    "camellia_flower_surface.py": "fadc94afd701873a3f2813d80070e2302ff290303013288e2d3823581e942359",
+    "native_anatomy.py": "69d3ce16e9e2ca355719aae82567c689d18d3c6e3bcb01b39499700d7dab176e",
+    "organs.py": "d778442727cf73b29ffa2099caad7489b2bc1369728c5289f171ff896bcd9913"
+  },
+  "ordinary_replay_support": {
+    "audit_camellia_v1_natural_corolla_source.py": "f27c3f2b239feb6a0bc0e11afd4962d284ccc76e2ab9299f988929aae8c75be8",
+    "camellia-r3v1-independent-cold-source-replay.json": "41581e7e6e2641fedd9662473bcdd75ed71a0445bf3e2a8af7145679258c3634",
+    "camellia-r3v1-natural-corolla-source-audit.json": "ecb10072334da1e40cb826fde81b2ac4193db7c1d485cf8d10ee1d16cda17b49",
+    "camellia_flower_surface.py": "fadc94afd701873a3f2813d80070e2302ff290303013288e2d3823581e942359",
+    "prepare_camellia_v1_natural_corolla_source.py": "c50560bf27e73fbd0442e7fe0de0c9e2b8458fda12e40a868d1422916d0262d3"
+  },
+  "prior_U2_source_closure_sha256": "ee8197c46c9f69eb57d9c3d0b4e33f903f7053c572e4b9e583fd668ca8effbad",
+  "prior_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "f6cf73a70f25f8e071cacb51b650e08be13a0bdcc6e4b7a4bb8af9f3134edafa",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "41464b04b058a11d8f2c0663a1ec1d8f34163881da3b7a2813b9b65ac8ab1a80",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "3ba49129825c021692f867726b1ae6cbd65f9f90e04fb7dac63b54e994f0b0a1",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "rhododendron_mature_surface.py": "8ce89da519cee18ec3d65b25d47081cb968058464993d7f92ef6284b868e4ff3",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "source_only": true
+}

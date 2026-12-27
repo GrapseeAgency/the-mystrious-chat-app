@@ -1,0 +1,30 @@
+{
+  "kind": "Actual five Fagus true juvenile anatomical age geometry source V12.2 replay pass, one actual mature reactivation removed, all22 other prior exact source keys preserved, original late226/254/282 exact. Full age local/global contact/actor/native/optics pending",
+  "members": [
+    {
+      "bytes": 3230,
+      "path": "DEC27-COPPER-FAGUS-FIVE-JUVENILE-LOCAL-PASS-PROJECTION-AGE-HOLD-REPAIR-SOURCE-CLOSURE.json",
+      "sha256": "ba6291186c2ad17ac36f49ea746aa8233812b5a9873f35c5e859bec2c650e864"
+    },
+    {
+      "bytes": 39486,
+      "path": "COPPER-FAGUS-JUVENILE-APERTURE-AGE-SOURCE-V12-2.json",
+      "sha256": "3a85234714ff960a41b57447357e7c01b244093947a42d27edee4cd66689f0c9"
+    },
+    {
+      "bytes": 10000,
+      "path": "copper_fagus_juvenile_aperture_age_source_v12_2.py",
+      "sha256": "521cbc61e8bd79c0abab722b9ecae6e5f6dc47a21687c9cfb0e8ac0d5fa595a2"
+    },
+    {
+      "bytes": 7703,
+      "path": "audit_copper_fagus_juvenile_age_local_contact_v12_2.py",
+      "sha256": "8206c122d9e0e8968728c5f8fcb6b69c950a11f842b6c04cb9b330bedbfef320"
+    },
+    {
+      "bytes": 8864,
+      "path": "audit_copper_fagus_juvenile_age_actual_owner_transfer_v12_2.py",
+      "sha256": "3749893c20af9393da0ff980116a15a0e578cfe26cb62e6deeb2275b88748c4a"
+    }
+  ]
+}

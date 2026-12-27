@@ -1,0 +1,195 @@
+{
+  "scope": "Actual source V2 safe apical bud expressed as additive temporal source vectors on unchanged exact integrated V5 absolute vertex mesh. Zero displacement on all basal roof/arch/underside vertices and all ages after f22; independent all source halfdate numerical replay, no native GN or art assertion.",
+  "actual_v5_source_numeric_sha256": "9fe76871b10e261839c0bcd5a2178e01e88bed0674906506da89b7d8be37179a",
+  "actual_v2_safe_apex_source_numeric_sha256": "c09686963d964dc45d2adfc61a5eb43cfa4724cf3089db1b60cdde769facce01",
+  "actual_v2_safe_apex_contact_sha256": "dfd04ee6a4b76d952a30d59aab9e300ff21f4a863e2f4c6df8f4c02200fa380a",
+  "actual_source_delta_date_count": 6,
+  "actual_source_delta_dates": [
+    1.0,
+    15.0,
+    17.0,
+    19.0,
+    21.0,
+    22.0
+  ],
+  "actual_source_delta_archive_sha256": "6175073363cc205f897b275c482025048b66aa8821fd5505b00b530d64d46fd7",
+  "actual_source_delta_archive_bytes": 6877,
+  "actual_source_deltas_sha256": "00028d287e79dd86511f2ba1922b2f436046fedec2d5341fb7ab0ac3e09d6cd3",
+  "actual_original_basal_root_geometry_exact": true,
+  "actual_source_delta_replay_halfdates": 43,
+  "actual_max_delta_replay_geometry_residual": 1.1920928955078125e-07,
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 0.0
+    },
+    {
+      "frame": 1.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 2.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 2.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 3.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 3.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 4.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 4.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 5.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 5.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 6.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 6.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 7.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 7.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 8.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 8.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 9.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 9.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 10.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 10.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 2.9802322387695312e-08
+    },
+    {
+      "frame": 11.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 11.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 12.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 12.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 13.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 13.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 14.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 14.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 15.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 0.0
+    },
+    {
+      "frame": 15.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 16.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 16.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 17.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 0.0
+    },
+    {
+      "frame": 17.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 18.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 18.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 19.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 0.0
+    },
+    {
+      "frame": 19.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 20.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 1.1920928955078125e-07
+    },
+    {
+      "frame": 20.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 21.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 0.0
+    },
+    {
+      "frame": 21.5,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 5.960464477539063e-08
+    },
+    {
+      "frame": 22.0,
+      "actual_source_geometry_node_equivalent_max_coordinate_residual": 0.0
+    }
+  ]
+}

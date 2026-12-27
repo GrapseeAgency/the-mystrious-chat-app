@@ -1,0 +1,36 @@
+{
+  "actual_all_native_evaluated_shader_age_matches_scene": true,
+  "actual_full_stock_native_shape_key_count": 20,
+  "actual_master_sha256": "fa0a51c4111bed96ff4a51e4f46054cae2a513bbb813e9f906ac31dda45f3218",
+  "actual_stock_guard_sha256": "0b03709944b7e55d77f5ee2e4bcadc4566e22ccd2bf8a50f06566bb7bf547657",
+  "actual_stock_sha256": "9a09577aa9a2b0675df6bc145d876b8bea2a7d3be80a995440aa53df08323231",
+  "files": [
+    {
+      "bytes": 1432,
+      "path": "Sweetgum-V22-Actual-Native-Rounded-Root-Author-Readable-Receipt-Closure.json",
+      "sha256": "bb450a2950dc4f4fe633e0846ea88124411af336da8ceb469f9b786e3162c8fa"
+    },
+    {
+      "bytes": 7832,
+      "path": "sweetgum-v22-actual-native-rounded-root-full-stock-receipts/Native-V22-Rounded-Root-Full-Readback.json",
+      "sha256": "9a09577aa9a2b0675df6bc145d876b8bea2a7d3be80a995440aa53df08323231"
+    },
+    {
+      "bytes": 1117,
+      "path": "sweetgum-v22-actual-native-rounded-root-full-stock-receipts/Native-Sweetgum-V22-Rounded-Root-Full-Stock-Guard.json",
+      "sha256": "0b03709944b7e55d77f5ee2e4bcadc4566e22ccd2bf8a50f06566bb7bf547657"
+    },
+    {
+      "bytes": 12051,
+      "path": "../sweetgum-f506-visible-bark-material-v2/render_sweetgum_v22_rounded_root_same_rays.py",
+      "sha256": "e32193688429b9e4ceb7a0b4356139dfae7fd833da9d4396b90d19d36490daa6"
+    },
+    {
+      "bytes": 10286,
+      "path": "../sweetgum-f506-visible-bark-material-v2/guard_sweetgum_v22_rounded_root_same_rays_exact_clean_stage.py",
+      "sha256": "90a7956f20372734200a56f258d4f1e6a7470fe093b6eda5fe25253a3d6b2f3d"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v22-actual-native-rounded-root-full-stock-readable-receipt-closure",
+  "scope": "Actual V22 cold full stock with source exact actual rounded root keys/chart, original topology/roles and age-corrected material retained. Native same-camera source ready, visual not yet accepted. Relative source receipt paths."
+}

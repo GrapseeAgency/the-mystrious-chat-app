@@ -1,0 +1,306 @@
+{
+  "scope": "Actual early growing Silk tip candidate every changed source halfdate through f22 before actual old leaf emergence; old trunk upper source active centerline, visible old root0 donor leaves, and all old existing living wood both actual native fans. New bud strict contacts and source organ support. Optical and native held.",
+  "actual_source_plan_sha256": "f02427fb28b8457ce3ea0e127cf3b28f1ad4b2c2cb8c20c5d14832fa848c003e",
+  "actual_changed_source_halfdates": 42,
+  "actual_old_active_organ_station_checks": 149,
+  "actual_max_old_station_seat_error_m": 1.9389716923344487e-08,
+  "actual_strict_narrow_triangle_checks": 2952146,
+  "actual_new_apical_bud_source_pass": true,
+  "actual_held_rows": [],
+  "rows": [
+    {
+      "frame": 1.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 0,
+      "actual_source_max_centerline_seat_error_m": 0.0,
+      "actual_changed_triangle_narrow_checks": 539,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 1.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 0,
+      "actual_source_max_centerline_seat_error_m": 0.0,
+      "actual_changed_triangle_narrow_checks": 539,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 2.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 1,
+      "actual_source_max_centerline_seat_error_m": 5.948388095215754e-10,
+      "actual_changed_triangle_narrow_checks": 25849,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 2.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 3,
+      "actual_source_max_centerline_seat_error_m": 1.823347755771157e-09,
+      "actual_changed_triangle_narrow_checks": 90634,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 3.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 3,
+      "actual_source_max_centerline_seat_error_m": 1.6577089725020177e-09,
+      "actual_changed_triangle_narrow_checks": 84588,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 3.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 3,
+      "actual_source_max_centerline_seat_error_m": 1.4920783453997134e-09,
+      "actual_changed_triangle_narrow_checks": 80527,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 4.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 3,
+      "actual_source_max_centerline_seat_error_m": 1.3264586460793804e-09,
+      "actual_changed_triangle_narrow_checks": 60739,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 4.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 3,
+      "actual_source_max_centerline_seat_error_m": 1.1608544638416056e-09,
+      "actual_changed_triangle_narrow_checks": 53093,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 5.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 3,
+      "actual_source_max_centerline_seat_error_m": 9.952739607731945e-10,
+      "actual_changed_triangle_narrow_checks": 42505,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 5.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 3,
+      "actual_source_max_centerline_seat_error_m": 8.297309915456295e-10,
+      "actual_changed_triangle_narrow_checks": 39949,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 6.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 3,
+      "actual_source_max_centerline_seat_error_m": 6.642537709466355e-10,
+      "actual_changed_triangle_narrow_checks": 39854,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 6.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 9.465256719565154e-10,
+      "actual_changed_triangle_narrow_checks": 137767,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 7.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 6.33449670486223e-10,
+      "actual_changed_triangle_narrow_checks": 131486,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 7.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 3.2279553087634446e-10,
+      "actual_changed_triangle_narrow_checks": 126154,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 8.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 6.874853811233983e-11,
+      "actual_changed_triangle_narrow_checks": 123072,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 8.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 3.2069705352049535e-10,
+      "actual_changed_triangle_narrow_checks": 121749,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 9.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 6.31314325442403e-10,
+      "actual_changed_triangle_narrow_checks": 121627,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 9.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 9.443831165093647e-10,
+      "actual_changed_triangle_narrow_checks": 121430,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 10.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 1.258074926871699e-09,
+      "actual_changed_triangle_narrow_checks": 120976,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 10.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 1.572016501121226e-09,
+      "actual_changed_triangle_narrow_checks": 120215,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 11.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 1.8860833455763067e-09,
+      "actual_changed_triangle_narrow_checks": 119243,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 11.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 2.200221752155846e-09,
+      "actual_changed_triangle_narrow_checks": 118162,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 12.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 2.514404899543637e-09,
+      "actual_changed_triangle_narrow_checks": 116676,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 12.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 2.828617990161651e-09,
+      "actual_changed_triangle_narrow_checks": 114433,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 13.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 3.1428517988488536e-09,
+      "actual_changed_triangle_narrow_checks": 112015,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 13.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 3.4571007417098902e-09,
+      "actual_changed_triangle_narrow_checks": 109246,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 14.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 3.771361243766831e-09,
+      "actual_changed_triangle_narrow_checks": 106090,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 14.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 4.085630398560908e-09,
+      "actual_changed_triangle_narrow_checks": 103073,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 15.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 4.3999065502120516e-09,
+      "actual_changed_triangle_narrow_checks": 99765,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 15.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 4.4257673330106496e-09,
+      "actual_changed_triangle_narrow_checks": 69637,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 16.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 4.452405825976363e-09,
+      "actual_changed_triangle_narrow_checks": 52025,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 16.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 4.479808211720349e-09,
+      "actual_changed_triangle_narrow_checks": 40054,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 17.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 4.507960396221839e-09,
+      "actual_changed_triangle_narrow_checks": 30629,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 17.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 8.227161798910582e-09,
+      "actual_changed_triangle_narrow_checks": 24160,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 18.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 1.1947702399537525e-08,
+      "actual_changed_triangle_narrow_checks": 19918,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 18.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 1.5668627870101274e-08,
+      "actual_changed_triangle_narrow_checks": 16764,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 19.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 1.9389716923344487e-08,
+      "actual_changed_triangle_narrow_checks": 14022,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 19.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 1.4907587646304582e-08,
+      "actual_changed_triangle_narrow_checks": 11909,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 20.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 1.0442679917461705e-08,
+      "actual_changed_triangle_narrow_checks": 10197,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 20.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 7.345202207527876e-09,
+      "actual_changed_triangle_narrow_checks": 8314,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 21.0,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 6.1844482292836255e-09,
+      "actual_changed_triangle_narrow_checks": 6848,
+      "actual_held_rows": []
+    },
+    {
+      "frame": 21.5,
+      "actual_old_active_branch_or_leaf_centerline_checks": 4,
+      "actual_source_max_centerline_seat_error_m": 6.6515196579019155e-09,
+      "actual_changed_triangle_narrow_checks": 5674,
+      "actual_held_rows": []
+    }
+  ]
+}

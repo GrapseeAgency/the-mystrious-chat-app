@@ -1,0 +1,25 @@
+{
+  "actual_full_stock_sha256": "9a09577aa9a2b0675df6bc145d876b8bea2a7d3be80a995440aa53df08323231",
+  "candidate_author_guard_sha256": "b149eb6c6ed42615da610da87d709988f90f9da1fa3b0089f6e718bf2677e825",
+  "candidate_author_sha256": "4dbcde32299c404c3b9fe51a77a6ab3ecd78170c1aa15e133530e5ac2a76e4d4",
+  "candidate_sha256": "fa0a51c4111bed96ff4a51e4f46054cae2a513bbb813e9f906ac31dda45f3218",
+  "effective_guard": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "result": "success",
+  "sampled_peak_rss_kib": 554544,
+  "schema": "anuxeve.sweetgum.v22-rounded-root-native-bounded-full-stock-guard",
+  "scope": "Actual independent full native taper geometry plus corrected material age; optical/artist acceptance separate.",
+  "source_parent_sha256": "71496ce1369d56bb9043e3affd0d8c6e17884f4698ffe9d2fd522ac3e447bd01",
+  "source_stock_sha256": "5a0adee9d0a14e2bd04763c5fdb77842d7aafb37e595d4da771978d0d9f91aba",
+  "wall_s": 35.751
+}

@@ -1,0 +1,61 @@
+{
+  "files": [
+    {
+      "bytes": 6898,
+      "path": "seat_sweetgum_v43_litter_on_v221_actual_rounded_soil_source.py",
+      "sha256": "cbe483d24e486ec7e1be071e3b06d48eda51a9ef328926d30d0f6cc968a64335"
+    },
+    {
+      "bytes": 534440,
+      "path": "Sweetgum-First-Autumn-Native-GN-Plan-v45-Rounded-Root-True-Soil-Seating.json",
+      "sha256": "11eae38fbf975c1c9024e1a06ec4a98c1e6fc1a774f5e18cc6f041fbc4462227"
+    },
+    {
+      "bytes": 168723,
+      "path": "Sweetgum-V45-Actual-Litter-Rounded-Root-True-Soil-Seat-Source-Proof.json",
+      "sha256": "b74868fdeb933183851c2465e84e488be5db1cdc707b004675d1e58185f961ae"
+    },
+    {
+      "bytes": 6115,
+      "path": "correct_sweetgum_v451_actual_nursery_soil_seating_source.py",
+      "sha256": "e0caf8c23807a36fc180e9a09b47d6cf991e8ba5915a9e63a4f7f97d96a2ecb2"
+    },
+    {
+      "bytes": 534740,
+      "path": "Sweetgum-First-Autumn-Native-GN-Plan-v451-Rounded-Root-True-Soil-Correct-Nursery-Seating.json",
+      "sha256": "d9faaa4d36c1aac93aff39b2123602f7e5892b564fd5380f36342d16c50828b4"
+    },
+    {
+      "bytes": 170543,
+      "path": "Sweetgum-V451-Actual-Litter-Rounded-Root-True-Soil-Correct-Nursery-Seat-Source-Proof.json",
+      "sha256": "f646fe7b5fe79a199966722b6fcc55939e296def9daefddd24d074aa510ae0b0"
+    },
+    {
+      "bytes": 9945,
+      "path": "prove_continuous_early_root_terrain_v451_rounded_physical_soil.py",
+      "sha256": "447f6dc18366ad3e6ea3dcb3ae164dc557dbf9e8c146941b4296a1bbfdc71219"
+    },
+    {
+      "bytes": 125838,
+      "path": "Sweetgum-Early-Descent-V451-Rounded-Root-Physical-Soil-Continuous-Source-Proof.json",
+      "sha256": "a92ea2b2febfb8e6ad534b0a1dede873684b6b900e5b447c3672536ae68ebf88"
+    },
+    {
+      "bytes": 15557,
+      "path": "apply_sweetgum_first_autumn_native_gn_v451_physical_soil_nursery.py",
+      "sha256": "ba352b56ccf16f7134cadfcbd66e7392393c93eb37d7adc2ecb039096d8c4d8d"
+    },
+    {
+      "bytes": 11415,
+      "path": "stock_sweetgum_first_autumn_native_gn_v451_physical_soil_nursery.py",
+      "sha256": "5d0a79cfffd75b01886659af3bfedc1b5ad66a5d4b26896c372fec9970ac8c65"
+    },
+    {
+      "bytes": 12628,
+      "path": "guard_sweetgum_v451_first_autumn_physical_soil_nursery_author_or_frame_stock.py",
+      "sha256": "00cf92d80d554005aaa56cd3e78159018b8debe407fd7277b87960e453417851"
+    }
+  ],
+  "schema": "anuxeve.actual-rounded-root-physical-soil-nursery-seasonal-source-closure",
+  "scope": "Actual full original first-autumn donor IDs and correct physical donor shape, exact new root/soil final seating and continuous early source proof, source native nursery birth/flight/winter persistence author and one-frame stock guards conditioned on actual integrated root/soil full native stock. No native launch or visual acceptance; paths relative this directory."
+}

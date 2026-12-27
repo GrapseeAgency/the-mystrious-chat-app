@@ -1,0 +1,35 @@
+{
+  "kind": "Actual Redbud exact post-V10/root03 measured source topology diagnosis confirms visible pointed root and juvenile branch birth large fixed-aperture defect, stronger root/flare/crotch/juvenile and plate source candidates prepared. Mature/age/actor/native/optics still pending",
+  "members": [
+    {
+      "bytes": 1437,
+      "path": "DEC27-REDBUD-ART-HOLD-STRONGER-BASAL-FLARE-ROOT-BURIAL-SOURCE-CLOSURE.json",
+      "sha256": "36cd53b92dacd3fb69fbc8ef0008527e132518de79bf54042e6829d93035c76a"
+    },
+    {
+      "bytes": 66201,
+      "path": "REDBUD-POST-V10-ROOT03-BASAL-AND-AERIAL-GEOMETRY-DIAGNOSTIC-V4-1.json",
+      "sha256": "3aba8baad1e6ec556a1d47bd87cb6ed77671c2e36cc3b4ea55b49f6c012f808f"
+    },
+    {
+      "bytes": 8134,
+      "path": "redbud_true_cambial_arm02_crotch_fairing_search_v12.py",
+      "sha256": "8a9b45c6a36054b388a21370ef5f91cd8d30c475d952cb7c8be090061f67c4b4"
+    },
+    {
+      "bytes": 5958,
+      "path": "redbud_true_juvenile_primary_aperture_search_v13.py",
+      "sha256": "25b5522244822a537549d4f2ac9971c98775f30c1af22fecb9cf6881e4b25355"
+    },
+    {
+      "bytes": 3303,
+      "path": "bark_redbud_plate_visibility_source_v2.py",
+      "sha256": "9dc9cb96f173a0b51c5f1750a6d7aeea3bfe3badb90fbfba3eddb28fc6dbe8d6"
+    },
+    {
+      "bytes": 1661,
+      "path": "REDBUD-BARK-PLATE-VISIBILITY-SOURCE-V2.json",
+      "sha256": "5aa5d0701496053976eeac7c2236a2768f1a4fe269fd2d655c4ce9461f52604a"
+    }
+  ]
+}

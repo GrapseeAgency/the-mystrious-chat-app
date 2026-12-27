@@ -1,0 +1,47 @@
+{
+  "actualApproximateReferenceWorldPixelScaleM": 0.004208424916634193,
+  "actualEstimatedNewNominalTransversePixels": 4.56958829294015,
+  "actualEstimatedOldNominalTransversePixels": 2.1601690112080703,
+  "actualNewSourcePolicySHA256": "9dc9cb96f173a0b51c5f1750a6d7aeea3bfe3badb90fbfba3eddb28fc6dbe8d6",
+  "actualOriginalSpeciesBarkFinishSourceSHA256": "2f209604f01dea07bf4916f4a7bef5d390d093431b124cb542be91d502b81a28",
+  "actualRejectedOpticReceiptSHA256": "45e38fc97d12eb10a01c97ae151ea06b9a32f65cc3269787fa755f5b661f3c66",
+  "kind": "Measured actual f282 raw optic camera-scale Redbud mature bark plate visibility source policy; physical geometry shape improvements take priority. Native execution and visual acceptance pending",
+  "nativeStarted": false,
+  "newNominalAxialPlateScaleM": 0.06896551724137931,
+  "newNominalTransversePlateScaleM": 0.019230769230769232,
+  "originalNominalAxialPlateScaleM": 0.043478260869565216,
+  "originalNominalTransversePlateScaleM": 0.00909090909090909,
+  "policy": {
+    "newBroadScalePerMetre": [
+      15.0,
+      15.0,
+      4.8
+    ],
+    "newBumpM": 0.0023,
+    "newBumpStrength": 0.32,
+    "newEdgeScalePerMetre": [
+      52.0,
+      52.0,
+      14.5
+    ],
+    "newInheritedMatureBumpStrength": 0.3,
+    "newOldColorStrength": 0.53,
+    "newWarpM": 0.0095,
+    "priorBroadScalePerMetre": [
+      20.0,
+      20.0,
+      6.0
+    ],
+    "priorBumpM": 0.0016,
+    "priorBumpStrength": 0.27,
+    "priorEdgeScalePerMetre": [
+      110.0,
+      110.0,
+      23.0
+    ],
+    "priorInheritedMatureBumpStrength": 0.45,
+    "priorOldColorStrength": 0.46,
+    "priorWarpM": 0.0065,
+    "species": "rising-sun-redbud"
+  }
+}

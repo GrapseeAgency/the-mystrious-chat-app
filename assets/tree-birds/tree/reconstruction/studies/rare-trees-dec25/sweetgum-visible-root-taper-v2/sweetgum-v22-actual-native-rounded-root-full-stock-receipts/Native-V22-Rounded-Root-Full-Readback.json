@@ -1,0 +1,168 @@
+{
+  "actual_author_sha256": "4dbcde32299c404c3b9fe51a77a6ab3ecd78170c1aa15e133530e5ac2a76e4d4",
+  "actual_chart_source_sha256": "1986eb3ed893f9bbc72de45b76d3848a38916be2fc8cce3e41127cacf12e73c1",
+  "actual_failed_old_null_driver_replaced_with_verified_shader_field": true,
+  "actual_master_sha256": "fa0a51c4111bed96ff4a51e4f46054cae2a513bbb813e9f906ac31dda45f3218",
+  "actual_native_evaluated_geometry_and_age_frames": [
+    {
+      "actual_evaluated_root_geometry_sha256": "96bad0e0d1778ef9acf2f236bc9da1f044932149cfd4cbb5c92815873cf739c5",
+      "actual_scene_age": 0.0,
+      "actual_shader_age_attribute_max": 0.0,
+      "actual_shader_age_attribute_min": 0.0,
+      "actual_shader_age_attribute_sha256": "73beeb28d1df1315128ddaf48b26c201cc3a0dd92ed3629a233650fba9f6b0f6",
+      "actual_tapered_roots": [],
+      "frame": 1
+    },
+    {
+      "actual_evaluated_root_geometry_sha256": "10f94e47e1b5860f25b6ec84d0bddc5cf4e6820b690cfc4fa8928b60dfaa1fb8",
+      "actual_scene_age": 0.22100000083446503,
+      "actual_shader_age_attribute_max": 0.22100000083446503,
+      "actual_shader_age_attribute_min": 0.22100000083446503,
+      "actual_shader_age_attribute_sha256": "2b96cbcc462186b37d4952421725b52e559d2a05181f9d226255336ca46c379f",
+      "actual_tapered_roots": [],
+      "frame": 82
+    },
+    {
+      "actual_evaluated_root_geometry_sha256": "bc3c2a734c6348f414f007de53e67ee8a5dcb77260983de76cf75fa5ee190a33",
+      "actual_scene_age": 1.0,
+      "actual_shader_age_attribute_max": 1.0,
+      "actual_shader_age_attribute_min": 1.0,
+      "actual_shader_age_attribute_sha256": "b4da21e6fb6d29dbfc7261fbd31ba5dc2cab72404f203237ee0106e3a72a0724",
+      "actual_tapered_roots": [
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18665380645357554,
+          "actual_visible_crest_m": 0.11309902758842015,
+          "axis": 1
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18715207251441038,
+          "actual_visible_crest_m": 0.09623749736079652,
+          "axis": 2
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18753182475716101,
+          "actual_visible_crest_m": 0.08339384887329811,
+          "axis": 3
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18737734267879264,
+          "actual_visible_crest_m": 0.09042272759310895,
+          "axis": 4
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18707124350642362,
+          "actual_visible_crest_m": 0.10235000720916784,
+          "axis": 5
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18716944573905858,
+          "actual_visible_crest_m": 0.0975437168870244,
+          "axis": 6
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.1864311572296936,
+          "actual_visible_crest_m": 0.06897746613622864,
+          "axis": 7
+        }
+      ],
+      "frame": 506
+    },
+    {
+      "actual_evaluated_root_geometry_sha256": "de1ae2499b7d2603a6c17ea9a1b6e78929ea285daf47e502849fbfd5b6dd95ae",
+      "actual_scene_age": 1.0,
+      "actual_shader_age_attribute_max": 1.0,
+      "actual_shader_age_attribute_min": 1.0,
+      "actual_shader_age_attribute_sha256": "b4da21e6fb6d29dbfc7261fbd31ba5dc2cab72404f203237ee0106e3a72a0724",
+      "actual_tapered_roots": [
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18665380645357554,
+          "actual_visible_crest_m": 0.113098912730539,
+          "axis": 1
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18715207251441038,
+          "actual_visible_crest_m": 0.09623744048636547,
+          "axis": 2
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18753182475716101,
+          "actual_visible_crest_m": 0.08339386456061627,
+          "axis": 3
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18737734267879264,
+          "actual_visible_crest_m": 0.09042281764161535,
+          "axis": 4
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18707124350642362,
+          "actual_visible_crest_m": 0.10235008517215269,
+          "axis": 5
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.18716944573905858,
+          "actual_visible_crest_m": 0.09754373181712468,
+          "axis": 6
+        },
+        {
+          "actual_distal_tip_max_above_grade_m": -0.1864311572296936,
+          "actual_visible_crest_m": 0.06897744823019712,
+          "axis": 7
+        }
+      ],
+      "frame": 615
+    }
+  ],
+  "actual_native_material_roles": [
+    {
+      "actual_atlas_rgba_sha256": "5a4bc67cb99898c2d8d957ba0a7ed257c023b8214d2e306410242b82766254bf",
+      "actual_attribute_to_age_tissue_gate": "anuxeve_actual_evaluated_wood_growth_age",
+      "actual_dead_driver_removed": true,
+      "bump_m": 0.01600000075995922,
+      "role": 0
+    },
+    {
+      "actual_atlas_rgba_sha256": "5a4bc67cb99898c2d8d957ba0a7ed257c023b8214d2e306410242b82766254bf",
+      "actual_attribute_to_age_tissue_gate": "anuxeve_actual_evaluated_wood_growth_age",
+      "actual_dead_driver_removed": true,
+      "bump_m": 0.010879999957978725,
+      "role": 1
+    }
+  ],
+  "actual_native_physical_charts": {
+    "cambial_bark_axis_flow": "3eeddd2b9125dfd7539a57458a422f44bf52980c0718215912b8e20a9ff2fd93",
+    "cambial_bark_birth_age": "9d866028775891b1a591f3ef24ff05b69713b6eda1452a332d6d3811a129cc42",
+    "living_bark_axial_metres": "e3ef1cbb7418e4979f07ccfcf0e2ab1790e65a889409e921f55aad55095bd799",
+    "living_bark_radial_metres": "0dde57a2c272c923ff7e1195ba2d079841f697ab4f49142fe454f292685c9ee8"
+  },
+  "actual_native_shape_key_sha256s": [
+    "bb6f987c69dbe53bb9dbf7e3b6747c139d4417731a098103a29425efba5cd7f1",
+    "7818b093977258f76af64048673f3ccd1953500c038785cf4bf198bc2d90433f",
+    "4eff8de3a5ec581a88e39de5853dd7fa0b708f7a8d6faaa586f7b4ba5cc3793c",
+    "9771938e8a82a76136ea2cf5499af14348e3acc404e9e3da583a33d8ac2d2de9",
+    "e5d35ed5e7f7599efd2634b34875b3d1678cd5fc8eeb6da79e1e4fe228ff54ac",
+    "16b20d87bdde37f8597c072a5a70178450115b5450c32f12877d939e93427483",
+    "9115aa08919961a39277804b27c7a33908c963a08b9143f5bc6eef5481ae255f",
+    "569874de492c851987123f8d7c28934842bbc94ef97b7624161d0bc7d7561ca5",
+    "56c525382294a413ef4bab8011f03b6d6a2631183f8306aefbf79a44668d6d85",
+    "d768366d66ecd7430f50c05b4e3685b7be6fe0b52e68566104adeff2c83dea55",
+    "bfcab0667959411fe2666d667a1ae5d7bd750db1571ecd6f3e1d112bf10bb9a6",
+    "739e2248ed2ed407f5f20cb9179edabc4e100210eb48a2b0aaa7a1a43e8e7b8f",
+    "f7d20f42ab16a69e50e9b5e121a89c56a7b006c1972ad88d9f4f285ee6175e34",
+    "3725cdc250aa957ad02dd23e6f778e58952532dfe80a2133228c55ddc47133b0",
+    "04d6f38b42b2c6e7583522872b3f989538b8bbb2e6c87372483e09500b187492",
+    "6c4b2fb4dd45903957ffe491f97fc86166bf2b7056360ed8fc332e3f31bf3b79",
+    "b6f0649275a7ca5a127a090bf57cd49df595c2df0b1a7af4910b5e3a5678cc72",
+    "0acd3bae490ba9a9021685f255d22ac4d57a556547e74bd737dc507bc203597a",
+    "1cd683c5739d4e307fa9d23286adc3ec626bba264ca91ac65aad39394684204d",
+    "63b3c26833317295797861d77ecab812bb574377f1eae5ab18c919b2bc8e0235"
+  ],
+  "actual_original_face_topology_and_roles_exact": true,
+  "actual_original_v1_parent_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "actual_repaired_material_parent_sha256": "71496ce1369d56bb9043e3affd0d8c6e17884f4698ffe9d2fd522ac3e447bd01",
+  "actual_rounded_root_source_sha256": "a016ebb876939f687cdbac58fb98b14452425b4349c871b685a383b090d2af7b",
+  "all_actual_evaluated_material_age_vertices_match_scene": true,
+  "schema": "anuxeve.sweetgum.v22.rounded-root-evaluated-age-independent-full-stock",
+  "scope": "Independent full actual native stored root geometry + shader age field, physical chart, texture, wiring and evaluated age source. Actual same-ray optics and artistic acceptance separate.",
+  "source_unchanged": true
+}
