@@ -1,0 +1,1520 @@
+{
+  "actualAerialWoodySilhouetteMeasurements": [
+    {
+      "actualLivingAerialAxisCount": 1,
+      "actualMaximumProjectedHorizontalWidthM": 0.010612768586724997,
+      "actualMedianProjectedHorizontalWidthM": 0.00970874634671428,
+      "actualStemBasePhysicalRadiusM": 0.0047912204819614,
+      "actualStemCenterlineLengthM": 0.10443870846950158,
+      "actualStemTipPhysicalRadiusM": 0.0009957199618733246,
+      "actualWoodMinMaxZ": [
+        -0.00023071627947501838,
+        0.10437684506177902
+      ],
+      "frame": 1
+    },
+    {
+      "actualLivingAerialAxisCount": 1,
+      "actualMaximumProjectedHorizontalWidthM": 0.027951860800385475,
+      "actualMedianProjectedHorizontalWidthM": 0.02374911849720433,
+      "actualStemBasePhysicalRadiusM": 0.011307047319384226,
+      "actualStemCenterlineLengthM": 0.295608728218603,
+      "actualStemTipPhysicalRadiusM": 0.001286553705850652,
+      "actualWoodMinMaxZ": [
+        -0.0005447496077977121,
+        0.2952755093574524
+      ],
+      "frame": 9
+    },
+    {
+      "actualLivingAerialAxisCount": 1,
+      "actualMaximumProjectedHorizontalWidthM": 0.05089842900633812,
+      "actualMedianProjectedHorizontalWidthM": 0.042424735174892494,
+      "actualStemBasePhysicalRadiusM": 0.01908623670405723,
+      "actualStemCenterlineLengthM": 0.5469706785965979,
+      "actualStemTipPhysicalRadiusM": 0.001421791487362355,
+      "actualWoodMinMaxZ": [
+        -0.0009200742933899164,
+        0.546192467212677
+      ],
+      "frame": 18
+    },
+    {
+      "actualLivingAerialAxisCount": 1,
+      "actualMaximumProjectedHorizontalWidthM": 0.08056523650884628,
+      "actualMedianProjectedHorizontalWidthM": 0.06635486306771737,
+      "actualStemBasePhysicalRadiusM": 0.028448688386226696,
+      "actualStemCenterlineLengthM": 0.8831025134789592,
+      "actualStemTipPhysicalRadiusM": 0.0015781254339540755,
+      "actualWoodMinMaxZ": [
+        -0.0013723598094657063,
+        0.8817188739776611
+      ],
+      "frame": 28
+    },
+    {
+      "actualLivingAerialAxisCount": 1,
+      "actualMaximumProjectedHorizontalWidthM": 0.11507245525717735,
+      "actualMedianProjectedHorizontalWidthM": 0.09421669542934105,
+      "actualStemBasePhysicalRadiusM": 0.03926067993449252,
+      "actualStemCenterlineLengthM": 1.3038523166670453,
+      "actualStemTipPhysicalRadiusM": 0.0017532003654500304,
+      "actualWoodMinMaxZ": [
+        -0.0018954345723614097,
+        1.3018062114715576
+      ],
+      "frame": 38
+    },
+    {
+      "actualLivingAerialAxisCount": 1,
+      "actualMaximumProjectedHorizontalWidthM": 0.15242906659841537,
+      "actualMedianProjectedHorizontalWidthM": 0.12509687831891897,
+      "actualStemBasePhysicalRadiusM": 0.05196731579448098,
+      "actualStemCenterlineLengthM": 1.8226602384933528,
+      "actualStemTipPhysicalRadiusM": 0.0019535504752833466,
+      "actualWoodMinMaxZ": [
+        -0.0025110626593232155,
+        1.8200244903564453
+      ],
+      "frame": 48
+    },
+    {
+      "actualLivingAerialAxisCount": 1,
+      "actualMaximumProjectedHorizontalWidthM": 0.1873016208410263,
+      "actualMedianProjectedHorizontalWidthM": 0.15706279962869998,
+      "actualStemBasePhysicalRadiusM": 0.06640069400171542,
+      "actualStemCenterlineLengthM": 2.416112664347178,
+      "actualStemTipPhysicalRadiusM": 0.00217560353272199,
+      "actualWoodMinMaxZ": [
+        -0.0032116081565618515,
+        2.41310453414917
+      ],
+      "frame": 58
+    },
+    {
+      "actualLivingAerialAxisCount": 1,
+      "actualMaximumProjectedHorizontalWidthM": 0.22653492540121078,
+      "actualMedianProjectedHorizontalWidthM": 0.19663879871100107,
+      "actualStemBasePhysicalRadiusM": 0.08585322713057743,
+      "actualStemCenterlineLengthM": 3.1754602751779575,
+      "actualStemTipPhysicalRadiusM": 0.0024673556712828818,
+      "actualWoodMinMaxZ": [
+        -0.004157830495387316,
+        3.1719884872436523
+      ],
+      "frame": 70
+    },
+    {
+      "actualLivingAerialAxisCount": 1,
+      "actualMaximumProjectedHorizontalWidthM": 0.2674630954861641,
+      "actualMedianProjectedHorizontalWidthM": 0.23808412807495494,
+      "actualStemBasePhysicalRadiusM": 0.10744681145044402,
+      "actualStemCenterlineLengthM": 4.007780864509268,
+      "actualStemTipPhysicalRadiusM": 0.002782799124029279,
+      "actualWoodMinMaxZ": [
+        -0.005210890434682369,
+        4.0012335777282715
+      ],
+      "frame": 82
+    },
+    {
+      "actualLivingAerialAxisCount": 2,
+      "actualMaximumProjectedHorizontalWidthM": 0.32023030519485474,
+      "actualMedianProjectedHorizontalWidthM": 0.3077112267739651,
+      "actualStemBasePhysicalRadiusM": 0.13591617134919134,
+      "actualStemCenterlineLengthM": 5.136840304676282,
+      "actualStemTipPhysicalRadiusM": 0.0031872729573960068,
+      "actualWoodMinMaxZ": [
+        -0.00660344073548913,
+        5.122840881347656
+      ],
+      "frame": 96
+    },
+    {
+      "actualLivingAerialAxisCount": 2,
+      "actualMaximumProjectedHorizontalWidthM": 0.88022854877907,
+      "actualMedianProjectedHorizontalWidthM": 0.6964628540787887,
+      "actualStemBasePhysicalRadiusM": 0.1587546722751631,
+      "actualStemCenterlineLengthM": 6.063711157621872,
+      "actualStemTipPhysicalRadiusM": 0.0035035772894069783,
+      "actualWoodMinMaxZ": [
+        -0.007723870687186718,
+        6.045620441436768
+      ],
+      "frame": 106
+    },
+    {
+      "actualLivingAerialAxisCount": 3,
+      "actualMaximumProjectedHorizontalWidthM": 1.731384404062279,
+      "actualMedianProjectedHorizontalWidthM": 1.3016113390531021,
+      "actualStemBasePhysicalRadiusM": 0.17092377454761734,
+      "actualStemCenterlineLengthM": 6.56455151593401,
+      "actualStemTipPhysicalRadiusM": 0.0036694327772584462,
+      "actualWoodMinMaxZ": [
+        -0.008322034031152725,
+        6.545547008514404
+      ],
+      "frame": 111
+    },
+    {
+      "actualLivingAerialAxisCount": 4,
+      "actualMaximumProjectedHorizontalWidthM": 2.7271445388518427,
+      "actualMedianProjectedHorizontalWidthM": 1.9876560345292091,
+      "actualStemBasePhysicalRadiusM": 0.18616394255843155,
+      "actualStemCenterlineLengthM": 7.206273126196697,
+      "actualStemTipPhysicalRadiusM": 0.003874688503315026,
+      "actualWoodMinMaxZ": [
+        -0.009072261862456799,
+        7.186357498168945
+      ],
+      "frame": 117
+    },
+    {
+      "actualLivingAerialAxisCount": 8,
+      "actualMaximumProjectedHorizontalWidthM": 5.489832349832292,
+      "actualMedianProjectedHorizontalWidthM": 3.9502602724202336,
+      "actualStemBasePhysicalRadiusM": 0.2186414788736909,
+      "actualStemCenterlineLengthM": 8.645035376612915,
+      "actualStemTipPhysicalRadiusM": 0.004303627647198441,
+      "actualWoodMinMaxZ": [
+        -0.010675019584596157,
+        8.619523048400879
+      ],
+      "frame": 129
+    },
+    {
+      "actualLivingAerialAxisCount": 9,
+      "actualMaximumProjectedHorizontalWidthM": 6.136826971206682,
+      "actualMedianProjectedHorizontalWidthM": 4.512431647535523,
+      "actualStemBasePhysicalRadiusM": 0.22715898710391033,
+      "actualStemCenterlineLengthM": 9.027391104415228,
+      "actualStemTipPhysicalRadiusM": 0.004414320715088881,
+      "actualWoodMinMaxZ": [
+        -0.0110962288454175,
+        8.999753952026367
+      ],
+      "frame": 132
+    },
+    {
+      "actualLivingAerialAxisCount": 15,
+      "actualMaximumProjectedHorizontalWidthM": 7.66655116887863,
+      "actualMedianProjectedHorizontalWidthM": 5.6704554676338015,
+      "actualStemBasePhysicalRadiusM": 0.24542194381295526,
+      "actualStemCenterlineLengthM": 9.838226582308817,
+      "actualStemTipPhysicalRadiusM": 0.00464931216922717,
+      "actualWoodMinMaxZ": [
+        -0.012000570073723793,
+        9.805948257446289
+      ],
+      "frame": 138
+    },
+    {
+      "actualLivingAerialAxisCount": 28,
+      "actualMaximumProjectedHorizontalWidthM": 10.382530212402344,
+      "actualMedianProjectedHorizontalWidthM": 8.22712802567094,
+      "actualStemBasePhysicalRadiusM": 0.2799006830777453,
+      "actualStemCenterlineLengthM": 11.280644633404052,
+      "actualStemTipPhysicalRadiusM": 0.005084649619838415,
+      "actualWoodMinMaxZ": [
+        -0.013712214305996895,
+        11.242355346679688
+      ],
+      "frame": 148
+    },
+    {
+      "actualLivingAerialAxisCount": 71,
+      "actualMaximumProjectedHorizontalWidthM": 13.522486209869385,
+      "actualMedianProjectedHorizontalWidthM": 12.01915213436471,
+      "actualStemBasePhysicalRadiusM": 0.32961179423147857,
+      "actualStemCenterlineLengthM": 13.19655270024506,
+      "actualStemTipPhysicalRadiusM": 0.005694772218898216,
+      "actualWoodMinMaxZ": [
+        -0.016189467161893845,
+        13.153179168701172
+      ],
+      "frame": 161
+    },
+    {
+      "actualLivingAerialAxisCount": 123,
+      "actualMaximumProjectedHorizontalWidthM": 14.978711903835364,
+      "actualMedianProjectedHorizontalWidthM": 14.081534683349032,
+      "actualStemBasePhysicalRadiusM": 0.36119573778992153,
+      "actualStemCenterlineLengthM": 14.330130507119751,
+      "actualStemTipPhysicalRadiusM": 0.006072581480497536,
+      "actualWoodMinMaxZ": [
+        -0.017768828198313713,
+        14.283565521240234
+      ],
+      "frame": 169
+    },
+    {
+      "actualLivingAerialAxisCount": 601,
+      "actualMaximumProjectedHorizontalWidthM": 18.901017548219926,
+      "actualMedianProjectedHorizontalWidthM": 17.91681906607659,
+      "actualStemBasePhysicalRadiusM": 0.4472634374734443,
+      "actualStemCenterlineLengthM": 16.987834560385235,
+      "actualStemTipPhysicalRadiusM": 0.00706751272940169,
+      "actualWoodMinMaxZ": [
+        -0.02209223434329033,
+        16.917213439941406
+      ],
+      "frame": 193
+    }
+  ],
+  "actualAgePrimaryBranchMeasurements": [
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 0.0048949253508031865,
+      "actualBranchSlendernessLengthOverDiameter": 0.4545285325285588,
+      "actualBranchSourceBirth": 95,
+      "actualFirstShaftCenterNormalOffsetM": 0.006632197978346773,
+      "actualFirstShaftRadiusM": 0.005384618346809317,
+      "actualFirstShaftToHostRadiusRatio": 0.09495072428516457,
+      "actualHostLocalRadiusM": 0.05670960792924282,
+      "actualHostRing": 38,
+      "actualMinimumAxialChordM": -0.13296365617888944,
+      "actualOriginalOwnerActorEarliestBirth": 101.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 96,
+      "actualTransitionMeanRadiiM": [
+        0.23736239903723017,
+        0.07702671494041627
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 44.081564142402115,
+      "branch": "arm/00",
+      "frame": 96
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 0.763297375001464,
+      "actualBranchSlendernessLengthOverDiameter": 11.3576313435774,
+      "actualBranchSourceBirth": 95,
+      "actualFirstShaftCenterNormalOffsetM": 0.014786996053989514,
+      "actualFirstShaftRadiusM": 0.033602841645018665,
+      "actualFirstShaftToHostRadiusRatio": 0.4424448623809063,
+      "actualHostLocalRadiusM": 0.07594808868204138,
+      "actualHostRing": 38,
+      "actualMinimumAxialChordM": -0.20956342911119008,
+      "actualOriginalOwnerActorEarliestBirth": 101.0,
+      "actualOwnerOriginallyBornActorCount": 5,
+      "actualSwitch": 96,
+      "actualTransitionMeanRadiiM": [
+        0.24124317632731404,
+        0.08741239444822294
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 7.179249269327086,
+      "branch": "arm/00",
+      "frame": 106
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 1.7495575194721709,
+      "actualBranchSlendernessLengthOverDiameter": 16.482403039731906,
+      "actualBranchSourceBirth": 95,
+      "actualFirstShaftCenterNormalOffsetM": 0.020510793806602926,
+      "actualFirstShaftRadiusM": 0.05307349648151269,
+      "actualFirstShaftToHostRadiusRatio": 0.6170934251922233,
+      "actualHostLocalRadiusM": 0.0860056100338136,
+      "actualHostRing": 38,
+      "actualMinimumAxialChordM": -0.21076448559141206,
+      "actualOriginalOwnerActorEarliestBirth": 101.0,
+      "actualOwnerOriginallyBornActorCount": 12,
+      "actualSwitch": 96,
+      "actualTransitionMeanRadiiM": [
+        0.24434034100589766,
+        0.09733259277622161
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 4.603810888755176,
+      "branch": "arm/00",
+      "frame": 111
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 0.006792819398374135,
+      "actualBranchSlendernessLengthOverDiameter": 0.4968421941532719,
+      "actualBranchSourceBirth": 110,
+      "actualFirstShaftCenterNormalOffsetM": 0.0025464774404551148,
+      "actualFirstShaftRadiusM": 0.006835992874911308,
+      "actualFirstShaftToHostRadiusRatio": 0.09312813504454218,
+      "actualHostLocalRadiusM": 0.07340416375396895,
+      "actualHostRing": 40,
+      "actualMinimumAxialChordM": -0.3318908639173445,
+      "actualOriginalOwnerActorEarliestBirth": 116.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 111,
+      "actualTransitionMeanRadiiM": [
+        0.24737204085784015,
+        0.08094495708790536
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 36.1867025587047,
+      "branch": "arm/01",
+      "frame": 111
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 2.9261295489622587,
+      "actualBranchSlendernessLengthOverDiameter": 19.272042682635476,
+      "actualBranchSourceBirth": 95,
+      "actualFirstShaftCenterNormalOffsetM": 0.027186819993250833,
+      "actualFirstShaftRadiusM": 0.07591643494020393,
+      "actualFirstShaftToHostRadiusRatio": 0.7710904689343829,
+      "actualHostLocalRadiusM": 0.09845334367200452,
+      "actualHostRing": 38,
+      "actualMinimumAxialChordM": -0.21238589345732103,
+      "actualOriginalOwnerActorEarliestBirth": 101.0,
+      "actualOwnerOriginallyBornActorCount": 21,
+      "actualSwitch": 96,
+      "actualTransitionMeanRadiiM": [
+        0.24839867580635017,
+        0.11100344089259798
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 3.27200132622143,
+      "branch": "arm/00",
+      "frame": 117
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 0.20422673952251622,
+      "actualBranchSlendernessLengthOverDiameter": 3.9080660430995944,
+      "actualBranchSourceBirth": 110,
+      "actualFirstShaftCenterNormalOffsetM": 0.008979305689364997,
+      "actualFirstShaftRadiusM": 0.026128875161042363,
+      "actualFirstShaftToHostRadiusRatio": 0.3037312730511636,
+      "actualHostLocalRadiusM": 0.08602629192101977,
+      "actualHostRing": 40,
+      "actualMinimumAxialChordM": -0.27245534856073467,
+      "actualOriginalOwnerActorEarliestBirth": 116.0,
+      "actualOwnerOriginallyBornActorCount": 1,
+      "actualSwitch": 111,
+      "actualTransitionMeanRadiiM": [
+        0.25044687271418825,
+        0.08781341968988546
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 9.585061399336455,
+      "branch": "arm/01",
+      "frame": 117
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 0.016955927729241947,
+      "actualBranchSlendernessLengthOverDiameter": 1.640402643302862,
+      "actualBranchSourceBirth": 116,
+      "actualFirstShaftCenterNormalOffsetM": -5.319383052918827e-05,
+      "actualFirstShaftRadiusM": 0.005168221289592079,
+      "actualFirstShaftToHostRadiusRatio": 0.07796382492335611,
+      "actualHostLocalRadiusM": 0.06628999147582615,
+      "actualHostRing": 43,
+      "actualMinimumAxialChordM": -0.3294465083714742,
+      "actualOriginalOwnerActorEarliestBirth": 122.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 117,
+      "actualTransitionMeanRadiiM": [
+        0.17880822883041447,
+        0.0595942090129713
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 34.59763404297411,
+      "branch": "arm/02",
+      "frame": 117
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 5.442012346393013,
+      "actualBranchSlendernessLengthOverDiameter": 28.23306890830074,
+      "actualBranchSourceBirth": 95,
+      "actualFirstShaftCenterNormalOffsetM": 0.03255394462737153,
+      "actualFirstShaftRadiusM": 0.09637656402264189,
+      "actualFirstShaftToHostRadiusRatio": 0.7739486078706544,
+      "actualHostLocalRadiusM": 0.12452579285309438,
+      "actualHostRing": 38,
+      "actualMinimumAxialChordM": -0.22598679361165142,
+      "actualOriginalOwnerActorEarliestBirth": 101.0,
+      "actualOwnerOriginallyBornActorCount": 39,
+      "actualSwitch": 96,
+      "actualTransitionMeanRadiiM": [
+        0.25285163942624866,
+        0.12508425693078795
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.6235801409857884,
+      "branch": "arm/00",
+      "frame": 129
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 1.9584263374873572,
+      "actualBranchSlendernessLengthOverDiameter": 11.413260756790018,
+      "actualBranchSourceBirth": 110,
+      "actualFirstShaftCenterNormalOffsetM": 0.029041227979737634,
+      "actualFirstShaftRadiusM": 0.08579609189784974,
+      "actualFirstShaftToHostRadiusRatio": 0.763768581880591,
+      "actualHostLocalRadiusM": 0.11233257551207214,
+      "actualHostRing": 40,
+      "actualMinimumAxialChordM": -0.27171989632830384,
+      "actualOriginalOwnerActorEarliestBirth": 116.0,
+      "actualOwnerOriginallyBornActorCount": 14,
+      "actualSwitch": 111,
+      "actualTransitionMeanRadiiM": [
+        0.2613786385665682,
+        0.12063931469310588
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 3.046509844268547,
+      "branch": "arm/01",
+      "frame": 129
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 1.207643633753883,
+      "actualBranchSlendernessLengthOverDiameter": 14.41322461848768,
+      "actualBranchSourceBirth": 116,
+      "actualFirstShaftCenterNormalOffsetM": 0.011609361436775285,
+      "actualFirstShaftRadiusM": 0.04189359653095436,
+      "actualFirstShaftToHostRadiusRatio": 0.44919638697986214,
+      "actualHostLocalRadiusM": 0.09326343164205479,
+      "actualHostRing": 43,
+      "actualMinimumAxialChordM": -0.27380532048702644,
+      "actualOriginalOwnerActorEarliestBirth": 122.0,
+      "actualOwnerOriginallyBornActorCount": 8,
+      "actualSwitch": 117,
+      "actualTransitionMeanRadiiM": [
+        0.18468009085737605,
+        0.074080663473681
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 4.408313111072227,
+      "branch": "arm/02",
+      "frame": 129
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 0.0022261922140952087,
+      "actualBranchSlendernessLengthOverDiameter": 0.16160990010771425,
+      "actualBranchSourceBirth": 128,
+      "actualFirstShaftCenterNormalOffsetM": 0.0044159045274861,
+      "actualFirstShaftRadiusM": 0.006887549007243474,
+      "actualFirstShaftToHostRadiusRatio": 0.09441311630144472,
+      "actualHostLocalRadiusM": 0.07295118810878695,
+      "actualHostRing": 46,
+      "actualMinimumAxialChordM": -0.4532275481734366,
+      "actualOriginalOwnerActorEarliestBirth": 134.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 129,
+      "actualTransitionMeanRadiiM": [
+        0.2735482451575143,
+        0.08838213040371444
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 39.71634101911,
+      "branch": "arm/03",
+      "frame": 129
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 6.140851905517204,
+      "actualBranchSlendernessLengthOverDiameter": 30.199796584172738,
+      "actualBranchSourceBirth": 95,
+      "actualFirstShaftCenterNormalOffsetM": 0.0339388200648449,
+      "actualFirstShaftRadiusM": 0.10167041834870393,
+      "actualFirstShaftToHostRadiusRatio": 0.7744906943493295,
+      "actualHostLocalRadiusM": 0.13127390566534822,
+      "actualHostRing": 38,
+      "actualMinimumAxialChordM": -0.22930025969162907,
+      "actualOriginalOwnerActorEarliestBirth": 101.0,
+      "actualOwnerOriginallyBornActorCount": 44,
+      "actualSwitch": 96,
+      "actualTransitionMeanRadiiM": [
+        0.2541058937908164,
+        0.1288957515488302
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.499310004993755,
+      "branch": "arm/00",
+      "frame": 132
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 2.509577994394632,
+      "actualBranchSlendernessLengthOverDiameter": 13.76921499910358,
+      "actualBranchSourceBirth": 110,
+      "actualFirstShaftCenterNormalOffsetM": 0.03077287736887092,
+      "actualFirstShaftRadiusM": 0.09113003154348355,
+      "actualFirstShaftToHostRadiusRatio": 0.7650112273011798,
+      "actualHostLocalRadiusM": 0.11912247597329219,
+      "actualHostRing": 40,
+      "actualMinimumAxialChordM": -0.2750219470213129,
+      "actualOriginalOwnerActorEarliestBirth": 116.0,
+      "actualOwnerOriginallyBornActorCount": 18,
+      "actualSwitch": 111,
+      "actualTransitionMeanRadiiM": [
+        0.2627204293161447,
+        0.1243283074077042
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.8829182308664643,
+      "branch": "arm/01",
+      "frame": 132
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 1.7747143958751694,
+      "actualBranchSlendernessLengthOverDiameter": 16.414889545352814,
+      "actualBranchSourceBirth": 116,
+      "actualFirstShaftCenterNormalOffsetM": 0.015477523534032077,
+      "actualFirstShaftRadiusM": 0.054058066945007414,
+      "actualFirstShaftToHostRadiusRatio": 0.5396611737139129,
+      "actualHostLocalRadiusM": 0.10017038389659078,
+      "actualHostRing": 43,
+      "actualMinimumAxialChordM": -0.27536481779076194,
+      "actualOriginalOwnerActorEarliestBirth": 122.0,
+      "actualOwnerOriginallyBornActorCount": 12,
+      "actualSwitch": 117,
+      "actualTransitionMeanRadiiM": [
+        0.18695697938904304,
+        0.08084354209718984
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 3.4584473688123554,
+      "branch": "arm/02",
+      "frame": 132
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 0.026451573767469982,
+      "actualBranchSlendernessLengthOverDiameter": 0.8369686750803704,
+      "actualBranchSourceBirth": 128,
+      "actualFirstShaftCenterNormalOffsetM": 0.006591015483355794,
+      "actualFirstShaftRadiusM": 0.015802009415065595,
+      "actualFirstShaftToHostRadiusRatio": 0.1973141493015188,
+      "actualHostLocalRadiusM": 0.08008553603988278,
+      "actualHostRing": 46,
+      "actualMinimumAxialChordM": -0.29268217562078946,
+      "actualOriginalOwnerActorEarliestBirth": 134.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 129,
+      "actualTransitionMeanRadiiM": [
+        0.27473640564552254,
+        0.09098177993982294
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 17.386168963017422,
+      "branch": "arm/03",
+      "frame": 132
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 7.473521335244235,
+      "actualBranchSlendernessLengthOverDiameter": 33.08894349582672,
+      "actualBranchSourceBirth": 95,
+      "actualFirstShaftCenterNormalOffsetM": 0.03688085015529683,
+      "actualFirstShaftRadiusM": 0.11293079418185138,
+      "actualFirstShaftToHostRadiusRatio": 0.7754640400527525,
+      "actualHostLocalRadiusM": 0.14562995619264182,
+      "actualHostRing": 38,
+      "actualMinimumAxialChordM": -0.23618959780417983,
+      "actualOriginalOwnerActorEarliestBirth": 101.0,
+      "actualOwnerOriginallyBornActorCount": 55,
+      "actualSwitch": 96,
+      "actualTransitionMeanRadiiM": [
+        0.2569086667687427,
+        0.13718626850401738
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.274921279266354,
+      "branch": "arm/00",
+      "frame": 138
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 3.659069399443628,
+      "actualBranchSlendernessLengthOverDiameter": 17.856130244563893,
+      "actualBranchSourceBirth": 110,
+      "actualFirstShaftCenterNormalOffsetM": 0.03444997621786877,
+      "actualFirstShaftRadiusM": 0.10245975329838312,
+      "actualFirstShaftToHostRadiusRatio": 0.7672005837471267,
+      "actualHostLocalRadiusM": 0.13355015033741735,
+      "actualHostRing": 40,
+      "actualMinimumAxialChordM": -0.28127288416831386,
+      "actualOriginalOwnerActorEarliestBirth": 116.0,
+      "actualOwnerOriginallyBornActorCount": 26,
+      "actualSwitch": 111,
+      "actualTransitionMeanRadiiM": [
+        0.2657023856215774,
+        0.13239311079914995
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.5932366326102634,
+      "branch": "arm/01",
+      "frame": 138
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 3.0468241381548395,
+      "actualBranchSlendernessLengthOverDiameter": 19.076880202843657,
+      "actualBranchSourceBirth": 116,
+      "actualFirstShaftCenterNormalOffsetM": 0.02367635661588629,
+      "actualFirstShaftRadiusM": 0.07985645728646634,
+      "actualFirstShaftToHostRadiusRatio": 0.6956144372643114,
+      "actualHostLocalRadiusM": 0.114799884833505,
+      "actualHostRing": 43,
+      "actualMinimumAxialChordM": -0.278653759833134,
+      "actualOriginalOwnerActorEarliestBirth": 122.0,
+      "actualOwnerOriginallyBornActorCount": 21,
+      "actualSwitch": 117,
+      "actualTransitionMeanRadiiM": [
+        0.19230291135604724,
+        0.0973345629255566
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.4081072200110953,
+      "branch": "arm/02",
+      "frame": 138
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 0.4906863942811055,
+      "actualBranchSlendernessLengthOverDiameter": 5.851588406931393,
+      "actualBranchSourceBirth": 128,
+      "actualFirstShaftCenterNormalOffsetM": 0.013081201354595656,
+      "actualFirstShaftRadiusM": 0.04192762376279506,
+      "actualFirstShaftToHostRadiusRatio": 0.4408945197339111,
+      "actualHostLocalRadiusM": 0.09509672242716749,
+      "actualHostRing": 46,
+      "actualMinimumAxialChordM": -0.39400792883710284,
+      "actualOriginalOwnerActorEarliestBirth": 134.0,
+      "actualOwnerOriginallyBornActorCount": 4,
+      "actualSwitch": 129,
+      "actualTransitionMeanRadiiM": [
+        0.2784742496755532,
+        0.10142276124817622
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 6.641784691901867,
+      "branch": "arm/03",
+      "frame": 138
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 0.010231224413272899,
+      "actualBranchSlendernessLengthOverDiameter": 1.1503760696140926,
+      "actualBranchSourceBirth": 137,
+      "actualFirstShaftCenterNormalOffsetM": 0.002632013495278878,
+      "actualFirstShaftRadiusM": 0.004446904227025987,
+      "actualFirstShaftToHostRadiusRatio": 0.06668122624011116,
+      "actualHostLocalRadiusM": 0.06668899895471649,
+      "actualHostRing": 50,
+      "actualMinimumAxialChordM": -0.34666344837100027,
+      "actualOriginalOwnerActorEarliestBirth": 143.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 138,
+      "actualTransitionMeanRadiiM": [
+        0.2041939478040241,
+        0.06773035971251354
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 45.91822476477878,
+      "branch": "arm/04",
+      "frame": 138
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 9.202873803893691,
+      "actualBranchSlendernessLengthOverDiameter": 34.370216015775405,
+      "actualBranchSourceBirth": 95,
+      "actualFirstShaftCenterNormalOffsetM": 0.04234285544902611,
+      "actualFirstShaftRadiusM": 0.13387861454914501,
+      "actualFirstShaftToHostRadiusRatio": 0.7768053266032793,
+      "actualHostLocalRadiusM": 0.17234512942200497,
+      "actualHostRing": 38,
+      "actualMinimumAxialChordM": -0.24812300376103774,
+      "actualOriginalOwnerActorEarliestBirth": 101.0,
+      "actualOwnerOriginallyBornActorCount": 68,
+      "actualSwitch": 96,
+      "actualTransitionMeanRadiiM": [
+        0.2625889863772565,
+        0.15314272472985674
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.9613960546392093,
+      "branch": "arm/00",
+      "frame": 148
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 5.609065924147656,
+      "actualBranchSlendernessLengthOverDiameter": 22.709507221120294,
+      "actualBranchSourceBirth": 110,
+      "actualFirstShaftCenterNormalOffsetM": 0.041272602550312114,
+      "actualFirstShaftRadiusM": 0.12349598495318986,
+      "actualFirstShaftToHostRadiusRatio": 0.7701540121556444,
+      "actualHostLocalRadiusM": 0.16035232304708416,
+      "actualHostRing": 40,
+      "actualMinimumAxialChordM": -0.29055487382598977,
+      "actualOriginalOwnerActorEarliestBirth": 116.0,
+      "actualOwnerOriginallyBornActorCount": 40,
+      "actualSwitch": 111,
+      "actualTransitionMeanRadiiM": [
+        0.27169946563129393,
+        0.14803477098335596
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.2000671984136115,
+      "branch": "arm/01",
+      "frame": 148
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 5.464630857409841,
+      "actualBranchSlendernessLengthOverDiameter": 24.770471991205536,
+      "actualBranchSourceBirth": 116,
+      "actualFirstShaftCenterNormalOffsetM": 0.033282819543376155,
+      "actualFirstShaftRadiusM": 0.11030534378493057,
+      "actualFirstShaftToHostRadiusRatio": 0.7775616994334148,
+      "actualHostLocalRadiusM": 0.14186056729042423,
+      "actualHostRing": 43,
+      "actualMinimumAxialChordM": -0.28349123502141704,
+      "actualOriginalOwnerActorEarliestBirth": 122.0,
+      "actualOwnerOriginallyBornActorCount": 36,
+      "actualSwitch": 117,
+      "actualTransitionMeanRadiiM": [
+        0.20006251215331783,
+        0.11960160460283989
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.8137155036059958,
+      "branch": "arm/02",
+      "frame": 148
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 2.267125379360573,
+      "actualBranchSlendernessLengthOverDiameter": 11.894232012282211,
+      "actualBranchSourceBirth": 128,
+      "actualFirstShaftCenterNormalOffsetM": 0.02642220647481658,
+      "actualFirstShaftRadiusM": 0.09530356297991731,
+      "actualFirstShaftToHostRadiusRatio": 0.7771423895716312,
+      "actualHostLocalRadiusM": 0.12263333497024864,
+      "actualHostRing": 46,
+      "actualMinimumAxialChordM": -0.4239304629796948,
+      "actualOriginalOwnerActorEarliestBirth": 134.0,
+      "actualOwnerOriginallyBornActorCount": 16,
+      "actualSwitch": 129,
+      "actualTransitionMeanRadiiM": [
+        0.2876605439631422,
+        0.131503487415871
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 3.0183608562857094,
+      "branch": "arm/03",
+      "frame": 148
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 0.8910023063567862,
+      "actualBranchSlendernessLengthOverDiameter": 14.244619165312525,
+      "actualBranchSourceBirth": 137,
+      "actualFirstShaftCenterNormalOffsetM": 0.011435666945364568,
+      "actualFirstShaftRadiusM": 0.0312750483539248,
+      "actualFirstShaftToHostRadiusRatio": 0.32752509535377594,
+      "actualHostLocalRadiusM": 0.09548901381172971,
+      "actualHostRing": 50,
+      "actualMinimumAxialChordM": -0.29290635097691625,
+      "actualOriginalOwnerActorEarliestBirth": 143.0,
+      "actualOwnerOriginallyBornActorCount": 6,
+      "actualSwitch": 138,
+      "actualTransitionMeanRadiiM": [
+        0.20822939996068565,
+        0.0765725828248509
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 6.658004093367111,
+      "branch": "arm/04",
+      "frame": 148
+    },
+    {
+      "actualBackwardChordCount": 9,
+      "actualBranchCenterlineLengthM": 0.0054159566589438565,
+      "actualBranchSlendernessLengthOverDiameter": 0.5892426622654996,
+      "actualBranchSourceBirth": 147,
+      "actualFirstShaftCenterNormalOffsetM": 0.0029440867860132053,
+      "actualFirstShaftRadiusM": 0.00459569291717675,
+      "actualFirstShaftToHostRadiusRatio": 0.06250773736071502,
+      "actualHostLocalRadiusM": 0.0735219848169558,
+      "actualHostRing": 53,
+      "actualMinimumAxialChordM": -0.37688057632966115,
+      "actualOriginalOwnerActorEarliestBirth": 153.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 148,
+      "actualTransitionMeanRadiiM": [
+        0.21816433668267074,
+        0.07230568494640141
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 47.471478319899276,
+      "branch": "arm/05",
+      "frame": 148
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 10.574444411278577,
+      "actualBranchSlendernessLengthOverDiameter": 32.35079994219749,
+      "actualBranchSourceBirth": 95,
+      "actualFirstShaftCenterNormalOffsetM": 0.050026803382521835,
+      "actualFirstShaftRadiusM": 0.1634340484651442,
+      "actualFirstShaftToHostRadiusRatio": 0.7780207144166221,
+      "actualHostLocalRadiusM": 0.2100638780391481,
+      "actualHostRing": 38,
+      "actualMinimumAxialChordM": -0.26115294540679285,
+      "actualOriginalOwnerActorEarliestBirth": 101.0,
+      "actualOwnerOriginallyBornActorCount": 80,
+      "actualSwitch": 96,
+      "actualTransitionMeanRadiiM": [
+        0.27154496187445865,
+        0.1764880237115217
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.6614956578792173,
+      "branch": "arm/00",
+      "frame": 161
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 7.732720400716043,
+      "actualBranchSlendernessLengthOverDiameter": 25.25015085983558,
+      "actualBranchSourceBirth": 110,
+      "actualFirstShaftCenterNormalOffsetM": 0.05086425213158385,
+      "actualFirstShaftRadiusM": 0.15312226140035023,
+      "actualFirstShaftToHostRadiusRatio": 0.7728723156896391,
+      "actualHostLocalRadiusM": 0.19812103279144916,
+      "actualHostRing": 40,
+      "actualMinimumAxialChordM": -0.2994807393426614,
+      "actualOriginalOwnerActorEarliestBirth": 116.0,
+      "actualOwnerOriginallyBornActorCount": 57,
+      "actualSwitch": 111,
+      "actualTransitionMeanRadiiM": [
+        0.2810914278505624,
+        0.17111172711349681
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.8357319522314701,
+      "branch": "arm/01",
+      "frame": 161
+    },
+    {
+      "actualBackwardChordCount": 9,
+      "actualBranchCenterlineLengthM": 8.304468267364497,
+      "actualBranchSlendernessLengthOverDiameter": 29.638269938955425,
+      "actualBranchSourceBirth": 116,
+      "actualFirstShaftCenterNormalOffsetM": 0.04260135452972761,
+      "actualFirstShaftRadiusM": 0.14009704824992866,
+      "actualFirstShaftToHostRadiusRatio": 0.7790063150028106,
+      "actualHostLocalRadiusM": 0.17984070931366353,
+      "actualHostRing": 43,
+      "actualMinimumAxialChordM": -0.28736218952668097,
+      "actualOriginalOwnerActorEarliestBirth": 122.0,
+      "actualOwnerOriginallyBornActorCount": 58,
+      "actualSwitch": 117,
+      "actualTransitionMeanRadiiM": [
+        0.20951692754745585,
+        0.1433258608079068
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.4955127903457632,
+      "branch": "arm/02",
+      "frame": 161
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 5.415026474164623,
+      "actualBranchSlendernessLengthOverDiameter": 21.588921320130368,
+      "actualBranchSourceBirth": 128,
+      "actualFirstShaftCenterNormalOffsetM": 0.033657818285929245,
+      "actualFirstShaftRadiusM": 0.12541215917803725,
+      "actualFirstShaftToHostRadiusRatio": 0.778920867906114,
+      "actualHostLocalRadiusM": 0.1610075738696907,
+      "actualHostRing": 46,
+      "actualMinimumAxialChordM": -0.45848186153291287,
+      "actualOriginalOwnerActorEarliestBirth": 134.0,
+      "actualOwnerOriginallyBornActorCount": 37,
+      "actualSwitch": 129,
+      "actualTransitionMeanRadiiM": [
+        0.2951682604535867,
+        0.15258256858835423
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.353585668153283,
+      "branch": "arm/03",
+      "frame": 161
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 3.709657984903488,
+      "actualBranchSlendernessLengthOverDiameter": 23.052516070447126,
+      "actualBranchSourceBirth": 137,
+      "actualFirstShaftCenterNormalOffsetM": 0.027389116089795315,
+      "actualFirstShaftRadiusM": 0.08046102155545609,
+      "actualFirstShaftToHostRadiusRatio": 0.5967568090486319,
+      "actualHostLocalRadiusM": 0.1348305043787092,
+      "actualHostRing": 50,
+      "actualMinimumAxialChordM": -0.306121429782167,
+      "actualOriginalOwnerActorEarliestBirth": 143.0,
+      "actualOwnerOriginallyBornActorCount": 24,
+      "actualSwitch": 138,
+      "actualTransitionMeanRadiiM": [
+        0.21781658392690806,
+        0.10411923593210573
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.7071068663574263,
+      "branch": "arm/04",
+      "frame": 161
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 1.3795213092521823,
+      "actualBranchSlendernessLengthOverDiameter": 15.442241291709632,
+      "actualBranchSourceBirth": 147,
+      "actualFirstShaftCenterNormalOffsetM": 0.013706351042418321,
+      "actualFirstShaftRadiusM": 0.044667133584837725,
+      "actualFirstShaftToHostRadiusRatio": 0.39121119312893987,
+      "actualHostLocalRadiusM": 0.11417652247520386,
+      "actualHostRing": 53,
+      "actualMinimumAxialChordM": -0.2614906214211449,
+      "actualOriginalOwnerActorEarliestBirth": 153.0,
+      "actualOwnerOriginallyBornActorCount": 7,
+      "actualSwitch": 148,
+      "actualTransitionMeanRadiiM": [
+        0.22434589783304076,
+        0.0869831543804894
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 5.022616851088808,
+      "branch": "arm/05",
+      "frame": 161
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 0.00815714107275989,
+      "actualBranchSlendernessLengthOverDiameter": 0.9575548532084117,
+      "actualBranchSourceBirth": 160,
+      "actualFirstShaftCenterNormalOffsetM": 0.004739862395474614,
+      "actualFirstShaftRadiusM": 0.004259359683379146,
+      "actualFirstShaftToHostRadiusRatio": 0.05027682819742605,
+      "actualHostLocalRadiusM": 0.08471814623336175,
+      "actualHostRing": 57,
+      "actualMinimumAxialChordM": -0.23868646397415505,
+      "actualOriginalOwnerActorEarliestBirth": 187.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 161,
+      "actualTransitionMeanRadiiM": [
+        0.21728723877502476,
+        0.07204010400797556
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 51.01406195464592,
+      "branch": "arm/06",
+      "frame": 161
+    },
+    {
+      "actualBackwardChordCount": 9,
+      "actualBranchCenterlineLengthM": 10.692656166254679,
+      "actualBranchSlendernessLengthOverDiameter": 29.39991173921446,
+      "actualBranchSourceBirth": 95,
+      "actualFirstShaftCenterNormalOffsetM": 0.05480122113013654,
+      "actualFirstShaftRadiusM": 0.1818484399052209,
+      "actualFirstShaftToHostRadiusRatio": 0.7784947117067587,
+      "actualHostLocalRadiusM": 0.23358982041963966,
+      "actualHostRing": 38,
+      "actualMinimumAxialChordM": -0.2672171978287541,
+      "actualOriginalOwnerActorEarliestBirth": 101.0,
+      "actualOwnerOriginallyBornActorCount": 80,
+      "actualSwitch": 96,
+      "actualTransitionMeanRadiiM": [
+        0.27761266854601424,
+        0.19135061901340294
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.5266156184276616,
+      "branch": "arm/00",
+      "frame": 169
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 8.698513733496645,
+      "actualBranchSlendernessLengthOverDiameter": 25.350955044866726,
+      "actualBranchSourceBirth": 110,
+      "actualFirstShaftCenterNormalOffsetM": 0.05681903678364534,
+      "actualFirstShaftRadiusM": 0.1715618547329244,
+      "actualFirstShaftToHostRadiusRatio": 0.7740524244755116,
+      "actualHostLocalRadiusM": 0.22164113089520082,
+      "actualHostRing": 40,
+      "actualMinimumAxialChordM": -0.3030557979269539,
+      "actualOriginalOwnerActorEarliestBirth": 116.0,
+      "actualOwnerOriginallyBornActorCount": 57,
+      "actualSwitch": 111,
+      "actualTransitionMeanRadiiM": [
+        0.2874411010015719,
+        0.18589635032904822
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.6754371270294335,
+      "branch": "arm/01",
+      "frame": 169
+    },
+    {
+      "actualBackwardChordCount": 9,
+      "actualBranchCenterlineLengthM": 9.570319149783375,
+      "actualBranchSlendernessLengthOverDiameter": 30.17101312143047,
+      "actualBranchSourceBirth": 116,
+      "actualFirstShaftCenterNormalOffsetM": 0.04838898994600718,
+      "actualFirstShaftRadiusM": 0.15860122282379668,
+      "actualFirstShaftToHostRadiusRatio": 0.7796131351674547,
+      "actualHostLocalRadiusM": 0.20343580125767174,
+      "actualHostRing": 43,
+      "actualMinimumAxialChordM": -0.28853147383113015,
+      "actualOriginalOwnerActorEarliestBirth": 122.0,
+      "actualOwnerOriginallyBornActorCount": 59,
+      "actualSwitch": 117,
+      "actualTransitionMeanRadiiM": [
+        0.21595641285843528,
+        0.15847061433473927
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.3616314490737518,
+      "branch": "arm/02",
+      "frame": 169
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 7.070589945691105,
+      "actualBranchSlendernessLengthOverDiameter": 24.543506855625484,
+      "actualBranchSourceBirth": 128,
+      "actualFirstShaftCenterNormalOffsetM": 0.03814530817568933,
+      "actualFirstShaftRadiusM": 0.1440419657077345,
+      "actualFirstShaftToHostRadiusRatio": 0.7796241115578579,
+      "actualHostLocalRadiusM": 0.18475822331855213,
+      "actualHostRing": 46,
+      "actualMinimumAxialChordM": -0.47071186277149246,
+      "actualOriginalOwnerActorEarliestBirth": 134.0,
+      "actualOwnerOriginallyBornActorCount": 37,
+      "actualSwitch": 129,
+      "actualTransitionMeanRadiiM": [
+        0.30036302408980214,
+        0.16637747573799888
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.085246633604319,
+      "branch": "arm/03",
+      "frame": 169
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 5.675820515505806,
+      "actualBranchSlendernessLengthOverDiameter": 25.54636569927875,
+      "actualBranchSourceBirth": 137,
+      "actualFirstShaftCenterNormalOffsetM": 0.03732508176064707,
+      "actualFirstShaftRadiusM": 0.1110886100653067,
+      "actualFirstShaftToHostRadiusRatio": 0.6988752633590907,
+      "actualHostLocalRadiusM": 0.15895341542261457,
+      "actualHostRing": 50,
+      "actualMinimumAxialChordM": -0.3129941203036422,
+      "actualOriginalOwnerActorEarliestBirth": 143.0,
+      "actualOwnerOriginallyBornActorCount": 25,
+      "actualSwitch": 138,
+      "actualTransitionMeanRadiiM": [
+        0.2250675704904264,
+        0.125573401885405
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.0260184222137068,
+      "branch": "arm/04",
+      "frame": 169
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 3.235951426300401,
+      "actualBranchSlendernessLengthOverDiameter": 20.99374555323015,
+      "actualBranchSourceBirth": 147,
+      "actualFirstShaftCenterNormalOffsetM": 0.02261684333192244,
+      "actualFirstShaftRadiusM": 0.07706941617672673,
+      "actualFirstShaftToHostRadiusRatio": 0.555382671135734,
+      "actualHostLocalRadiusM": 0.1387681326446917,
+      "actualHostRing": 53,
+      "actualMinimumAxialChordM": -0.2835409766651687,
+      "actualOriginalOwnerActorEarliestBirth": 153.0,
+      "actualOwnerOriginallyBornActorCount": 7,
+      "actualSwitch": 148,
+      "actualTransitionMeanRadiiM": [
+        0.2305837715383795,
+        0.10537119411000423
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.991897213930248,
+      "branch": "arm/05",
+      "frame": 169
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 0.6875528033991789,
+      "actualBranchSlendernessLengthOverDiameter": 13.71559922990574,
+      "actualBranchSourceBirth": 160,
+      "actualFirstShaftCenterNormalOffsetM": 0.011571844712334776,
+      "actualFirstShaftRadiusM": 0.025064628671127485,
+      "actualFirstShaftToHostRadiusRatio": 0.22704959939497574,
+      "actualHostLocalRadiusM": 0.11039274562878673,
+      "actualHostRing": 57,
+      "actualMinimumAxialChordM": -0.13625510951543685,
+      "actualOriginalOwnerActorEarliestBirth": 187.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 161,
+      "actualTransitionMeanRadiiM": [
+        0.22061204047634866,
+        0.07863016242811295
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 8.801727860045128,
+      "branch": "arm/06",
+      "frame": 169
+    },
+    {
+      "actualBackwardChordCount": 9,
+      "actualBranchCenterlineLengthM": 0.01995763330676773,
+      "actualBranchSlendernessLengthOverDiameter": 2.560930088584237,
+      "actualBranchSourceBirth": 168,
+      "actualFirstShaftCenterNormalOffsetM": -0.0015094599110951348,
+      "actualFirstShaftRadiusM": 0.003896559573362063,
+      "actualFirstShaftToHostRadiusRatio": 0.044481467478732876,
+      "actualHostLocalRadiusM": 0.087599618318012,
+      "actualHostRing": 60,
+      "actualMinimumAxialChordM": -0.38790699603200984,
+      "actualOriginalOwnerActorEarliestBirth": 193.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 169,
+      "actualTransitionMeanRadiiM": [
+        0.20430636252161782,
+        0.06754598602713663
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 52.43250069068916,
+      "branch": "arm/07",
+      "frame": 169
+    },
+    {
+      "actualBackwardChordCount": 9,
+      "actualBranchCenterlineLengthM": 10.628092210822002,
+      "actualBranchSlendernessLengthOverDiameter": 23.031757116092074,
+      "actualBranchSourceBirth": 95,
+      "actualFirstShaftCenterNormalOffsetM": 0.06745713444045953,
+      "actualFirstShaftRadiusM": 0.23072690800903448,
+      "actualFirstShaftToHostRadiusRatio": 0.7789102042860184,
+      "actualHostLocalRadiusM": 0.29621759573753226,
+      "actualHostRing": 38,
+      "actualMinimumAxialChordM": -0.2769295457439023,
+      "actualOriginalOwnerActorEarliestBirth": 101.0,
+      "actualOwnerOriginallyBornActorCount": 80,
+      "actualSwitch": 96,
+      "actualTransitionMeanRadiiM": [
+        0.2952961863869893,
+        0.23158006333212092
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.2798515306911082,
+      "branch": "arm/00",
+      "frame": 193
+    },
+    {
+      "actualBackwardChordCount": 9,
+      "actualBranchCenterlineLengthM": 9.075999114395948,
+      "actualBranchSlendernessLengthOverDiameter": 20.583361526236136,
+      "actualBranchSourceBirth": 110,
+      "actualFirstShaftCenterNormalOffsetM": 0.07250812092143141,
+      "actualFirstShaftRadiusM": 0.22046931213901633,
+      "actualFirstShaftToHostRadiusRatio": 0.7760324959490066,
+      "actualHostLocalRadiusM": 0.2840980413705555,
+      "actualHostRing": 40,
+      "actualMinimumAxialChordM": -0.3068055679001235,
+      "actualOriginalOwnerActorEarliestBirth": 116.0,
+      "actualOwnerOriginallyBornActorCount": 57,
+      "actualSwitch": 111,
+      "actualTransitionMeanRadiiM": [
+        0.30583552324454566,
+        0.22599168208319848
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.387202238158669,
+      "branch": "arm/01",
+      "frame": 193
+    },
+    {
+      "actualBackwardChordCount": 9,
+      "actualBranchCenterlineLengthM": 10.490858295207493,
+      "actualBranchSlendernessLengthOverDiameter": 25.266566601899243,
+      "actualBranchSourceBirth": 116,
+      "actualFirstShaftCenterNormalOffsetM": 0.0637189856443002,
+      "actualFirstShaftRadiusM": 0.2076035588946801,
+      "actualFirstShaftToHostRadiusRatio": 0.7806440780488104,
+      "actualHostLocalRadiusM": 0.2659388122351189,
+      "actualHostRing": 43,
+      "actualMinimumAxialChordM": -0.2876950740618561,
+      "actualOriginalOwnerActorEarliestBirth": 122.0,
+      "actualOwnerOriginallyBornActorCount": 59,
+      "actualSwitch": 117,
+      "actualTransitionMeanRadiiM": [
+        0.23482546427462136,
+        0.19941845015441342
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.131124463977765,
+      "branch": "arm/02",
+      "frame": 193
+    },
+    {
+      "actualBackwardChordCount": 10,
+      "actualBranchCenterlineLengthM": 9.80073155989486,
+      "actualBranchSlendernessLengthOverDiameter": 25.358781103534312,
+      "actualBranchSourceBirth": 128,
+      "actualFirstShaftCenterNormalOffsetM": 0.049997833475521836,
+      "actualFirstShaftRadiusM": 0.19324137701809552,
+      "actualFirstShaftToHostRadiusRatio": 0.7807905761423624,
+      "actualHostLocalRadiusM": 0.2474945048297581,
+      "actualHostRing": 46,
+      "actualMinimumAxialChordM": -0.4854668823035405,
+      "actualOriginalOwnerActorEarliestBirth": 134.0,
+      "actualOwnerOriginallyBornActorCount": 38,
+      "actualSwitch": 129,
+      "actualTransitionMeanRadiiM": [
+        0.31587282993716753,
+        0.20454977222975224
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.6346024583937246,
+      "branch": "arm/03",
+      "frame": 193
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 9.570392323517618,
+      "actualBranchSlendernessLengthOverDiameter": 27.73271283481957,
+      "actualBranchSourceBirth": 137,
+      "actualFirstShaftCenterNormalOffsetM": 0.057531963574575844,
+      "actualFirstShaftRadiusM": 0.1725469913549459,
+      "actualFirstShaftToHostRadiusRatio": 0.7762802290972942,
+      "actualHostLocalRadiusM": 0.22227410268530734,
+      "actualHostRing": 50,
+      "actualMinimumAxialChordM": -0.32550305369538235,
+      "actualOriginalOwnerActorEarliestBirth": 143.0,
+      "actualOwnerOriginallyBornActorCount": 26,
+      "actualSwitch": 138,
+      "actualTransitionMeanRadiiM": [
+        0.24338419927721094,
+        0.17350445937753953
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.4105386443774384,
+      "branch": "arm/04",
+      "frame": 193
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 8.508817459740353,
+      "actualBranchSlendernessLengthOverDiameter": 26.54143370906476,
+      "actualBranchSourceBirth": 147,
+      "actualFirstShaftCenterNormalOffsetM": 0.04555946166609085,
+      "actualFirstShaftRadiusM": 0.1602931015899551,
+      "actualFirstShaftToHostRadiusRatio": 0.790393045318285,
+      "actualHostLocalRadiusM": 0.2028017611483491,
+      "actualHostRing": 53,
+      "actualMinimumAxialChordM": -0.3294651971675531,
+      "actualOriginalOwnerActorEarliestBirth": 153.0,
+      "actualOwnerOriginallyBornActorCount": 9,
+      "actualSwitch": 148,
+      "actualTransitionMeanRadiiM": [
+        0.251196048541178,
+        0.16504758162588054
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 1.56710454816553,
+      "branch": "arm/05",
+      "frame": 193
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 6.304452977142,
+      "actualBranchSlendernessLengthOverDiameter": 27.753523063661348,
+      "actualBranchSourceBirth": 160,
+      "actualFirstShaftCenterNormalOffsetM": 0.04069162424159273,
+      "actualFirstShaftRadiusM": 0.11357932761690784,
+      "actualFirstShaftToHostRadiusRatio": 0.6455389249214752,
+      "actualHostLocalRadiusM": 0.17594497129777864,
+      "actualHostRing": 57,
+      "actualMinimumAxialChordM": -0.17630725696615332,
+      "actualOriginalOwnerActorEarliestBirth": 187.0,
+      "actualOwnerOriginallyBornActorCount": 1,
+      "actualSwitch": 161,
+      "actualTransitionMeanRadiiM": [
+        0.23920377425105357,
+        0.13114547430529816
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.1060502757849116,
+      "branch": "arm/06",
+      "frame": 193
+    },
+    {
+      "actualBackwardChordCount": 9,
+      "actualBranchCenterlineLengthM": 4.124381797139396,
+      "actualBranchSlendernessLengthOverDiameter": 26.011759742172135,
+      "actualBranchSourceBirth": 168,
+      "actualFirstShaftCenterNormalOffsetM": 0.016018745152782447,
+      "actualFirstShaftRadiusM": 0.07927917676505083,
+      "actualFirstShaftToHostRadiusRatio": 0.5115165571697948,
+      "actualHostLocalRadiusM": 0.15498848601050189,
+      "actualHostRing": 60,
+      "actualMinimumAxialChordM": -0.3754934912946557,
+      "actualOriginalOwnerActorEarliestBirth": 193.0,
+      "actualOwnerOriginallyBornActorCount": 1,
+      "actualSwitch": 169,
+      "actualTransitionMeanRadiiM": [
+        0.21789295705589018,
+        0.10371246584864866
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 2.7484260804275324,
+      "branch": "arm/07",
+      "frame": 193
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 2.522283100945877,
+      "actualBranchSlendernessLengthOverDiameter": 29.08989316503887,
+      "actualBranchSourceBirth": 176,
+      "actualFirstShaftCenterNormalOffsetM": 0.014392222486759353,
+      "actualFirstShaftRadiusM": 0.04335325479945788,
+      "actualFirstShaftToHostRadiusRatio": 0.3450529186536064,
+      "actualHostLocalRadiusM": 0.1256423361628759,
+      "actualHostRing": 64,
+      "actualMinimumAxialChordM": -0.2972511445342746,
+      "actualOriginalOwnerActorEarliestBirth": 200.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 177,
+      "actualTransitionMeanRadiiM": [
+        0.2052150325075777,
+        0.08120139246064867
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 4.733555380255875,
+      "branch": "arm/08",
+      "frame": 193
+    },
+    {
+      "actualBackwardChordCount": 8,
+      "actualBranchCenterlineLengthM": 0.471142947326881,
+      "actualBranchSlendernessLengthOverDiameter": 10.776796224126008,
+      "actualBranchSourceBirth": 186,
+      "actualFirstShaftCenterNormalOffsetM": 0.006025730138767151,
+      "actualFirstShaftRadiusM": 0.021859137796079578,
+      "actualFirstShaftToHostRadiusRatio": 0.2324096084524269,
+      "actualHostLocalRadiusM": 0.09405436350775505,
+      "actualHostRing": 68,
+      "actualMinimumAxialChordM": -0.2506657118580099,
+      "actualOriginalOwnerActorEarliestBirth": 209.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 187,
+      "actualTransitionMeanRadiiM": [
+        0.18904459211649166,
+        0.06749255103134555
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 8.648309639660019,
+      "branch": "arm/09",
+      "frame": 193
+    },
+    {
+      "actualBackwardChordCount": 9,
+      "actualBranchCenterlineLengthM": 0.039831317439595816,
+      "actualBranchSlendernessLengthOverDiameter": 5.924781534535049,
+      "actualBranchSourceBirth": 192,
+      "actualFirstShaftCenterNormalOffsetM": -0.000627599063463677,
+      "actualFirstShaftRadiusM": 0.0033614165524435326,
+      "actualFirstShaftToHostRadiusRatio": 0.050201714181386255,
+      "actualHostLocalRadiusM": 0.06695820266810482,
+      "actualHostRing": 72,
+      "actualMinimumAxialChordM": -0.08506932351662364,
+      "actualOriginalOwnerActorEarliestBirth": 213.0,
+      "actualOwnerOriginallyBornActorCount": 0,
+      "actualSwitch": 193,
+      "actualTransitionMeanRadiiM": [
+        0.046377063841342325,
+        0.015935034341063487
+      ],
+      "actualTransitionToFirstShaftDiameterRatioMax": 13.796880903567038,
+      "branch": "arm/10",
+      "frame": 193
+    }
+  ],
+  "actualPrimaryBranchSourceRoster": [
+    {
+      "actualActorEarliestBirth": 101.0,
+      "branch": "arm/00",
+      "hostSeat": 0.17,
+      "physicalBirth": 96,
+      "sourceBirth": 95
+    },
+    {
+      "actualActorEarliestBirth": 116.0,
+      "branch": "arm/01",
+      "hostSeat": 0.204,
+      "physicalBirth": 111,
+      "sourceBirth": 110
+    },
+    {
+      "actualActorEarliestBirth": 122.0,
+      "branch": "arm/02",
+      "hostSeat": 0.246,
+      "physicalBirth": 117,
+      "sourceBirth": 116
+    },
+    {
+      "actualActorEarliestBirth": 134.0,
+      "branch": "arm/03",
+      "hostSeat": 0.292,
+      "physicalBirth": 129,
+      "sourceBirth": 128
+    },
+    {
+      "actualActorEarliestBirth": 143.0,
+      "branch": "arm/04",
+      "hostSeat": 0.351,
+      "physicalBirth": 138,
+      "sourceBirth": 137
+    },
+    {
+      "actualActorEarliestBirth": 153.0,
+      "branch": "arm/05",
+      "hostSeat": 0.392,
+      "physicalBirth": 148,
+      "sourceBirth": 147
+    },
+    {
+      "actualActorEarliestBirth": 187.0,
+      "branch": "arm/06",
+      "hostSeat": 0.454,
+      "physicalBirth": 161,
+      "sourceBirth": 160
+    },
+    {
+      "actualActorEarliestBirth": 193.0,
+      "branch": "arm/07",
+      "hostSeat": 0.508,
+      "physicalBirth": 169,
+      "sourceBirth": 168
+    },
+    {
+      "actualActorEarliestBirth": 200.0,
+      "branch": "arm/08",
+      "hostSeat": 0.57,
+      "physicalBirth": 177,
+      "sourceBirth": 176
+    },
+    {
+      "actualActorEarliestBirth": 209.0,
+      "branch": "arm/09",
+      "hostSeat": 0.628,
+      "physicalBirth": 187,
+      "sourceBirth": 186
+    },
+    {
+      "actualActorEarliestBirth": 213.0,
+      "branch": "arm/10",
+      "hostSeat": 0.686,
+      "physicalBirth": 193,
+      "sourceBirth": 192
+    },
+    {
+      "actualActorEarliestBirth": 223.0,
+      "branch": "arm/11",
+      "hostSeat": 0.742,
+      "physicalBirth": 204,
+      "sourceBirth": 203
+    },
+    {
+      "actualActorEarliestBirth": 230.0,
+      "branch": "arm/12",
+      "hostSeat": 0.799,
+      "physicalBirth": 212,
+      "sourceBirth": 211
+    },
+    {
+      "actualActorEarliestBirth": 241.0,
+      "branch": "arm/13",
+      "hostSeat": 0.856,
+      "physicalBirth": 225,
+      "sourceBirth": 224
+    },
+    {
+      "actualActorEarliestBirth": null,
+      "branch": "arm/14",
+      "hostSeat": 0.918,
+      "physicalBirth": 243,
+      "sourceBirth": 242
+    }
+  ],
+  "actualV4SourceSHA256": "45136eb5b9eaf26983469c263163035e3ff96ee04fa3ace59f923f7195726b56",
+  "kind": "Actual Copper Fagus juvenile woody source emergence dimensional diagnosis from exact V4 stored shape deck, no native or optical acceptance",
+  "nativeStarted": false
+}

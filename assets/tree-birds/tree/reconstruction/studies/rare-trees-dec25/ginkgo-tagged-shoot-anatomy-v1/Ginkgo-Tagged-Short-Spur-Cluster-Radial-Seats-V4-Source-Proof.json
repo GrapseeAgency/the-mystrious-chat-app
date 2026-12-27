@@ -1,0 +1,11 @@
+{
+  "actual_live_petiole_frame_witnesses": 3388,
+  "actual_max_leaf_host_shift_m": 0.001428295507817467,
+  "actual_new_min_live_petiole_outward_dot": 0.7857183759550536,
+  "actual_original_leaf_ids_scale_phase_preserved": true,
+  "actual_original_stable_leaf_ids": 12,
+  "actual_plan_sha256": "b3ce2c30bb891907eccbb20146a649d6a6a1563eeef1f29cacbf9d007f96d0cb",
+  "actual_tagged_spur_axes": 3,
+  "schema": "anuxeve.ginkgo.actual-tagged-short-spur-cluster-radial-seats-v4-source-proof",
+  "scope": "Actual original three tagged spurs, 12 distinct physical petiole seats, source all actual 640 clocks and attached flutter direction. Full donor against actual wood, annual scar geometry and native optical still pending."
+}

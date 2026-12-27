@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "bytes": 7002,
+      "path": "audit_ginkgo_tagged_long_short_shoot_lifecycle.py",
+      "sha256": "9d4f9c2eda415d13ae6f2dda9cf9453ac6b9c79aedcea3fa17a491cd135375fd"
+    },
+    {
+      "bytes": 82651,
+      "path": "Ginkgo-Actual-Tagged-Long-Short-Shoot-Lifecycle-V1-Source-Proof.json",
+      "sha256": "80e2916c418bb5b513080b9df9f179afd44d9d18404724e2548b0a8e71ac2510"
+    },
+    {
+      "bytes": 6112,
+      "path": "ginkgo_long_shoot_annual_cohort_source_v2.py",
+      "sha256": "013baea9d511f062db2d5fcf7f368aec8365c93fbc4d664e2d597557b93f358e"
+    },
+    {
+      "bytes": 2413535,
+      "path": "Ginkgo-Annual-Long-Shoot-Leaf-Cohort-V2-Source-Plan.json",
+      "sha256": "34184d104be7fb7902503ccf2ecdb01ec04b049ddb9fc8c8200511683e76a307"
+    },
+    {
+      "bytes": 4796,
+      "path": "Ginkgo-Annual-Long-Shoot-Leaf-Cohort-V2-Source-Proof.json",
+      "sha256": "bc7cbeb1a354c1cd2cb91a22e0ae6ebf1f5db94d6dc58c6abd6b1f6a2be6fdaa"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.annual-long-shoot-source-closure",
+  "scope": "Actual tagged biological source diagnostic and complete annual long-shoot cohort plan over all 640 saved source clock frames. Native application and actual new distal renewal axes pending; original short-spur rows untouched. Paths relative this directory."
+}

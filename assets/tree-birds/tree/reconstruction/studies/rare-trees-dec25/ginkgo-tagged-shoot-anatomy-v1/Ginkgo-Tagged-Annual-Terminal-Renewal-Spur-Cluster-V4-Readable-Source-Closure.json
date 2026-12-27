@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "bytes": 1306,
+      "path": "Ginkgo-Annual-Long-Shoot-V2-Readable-Source-Closure.json",
+      "sha256": "5c4126bdae90ebb447d108dddfafa10594749b9452083d7fb9768f81b43524c1"
+    },
+    {
+      "bytes": 10105,
+      "path": "ginkgo_tagged_terminal_annual_renewal_source_v3.py",
+      "sha256": "76db23515eae83822ff3bfe08fa8a02346238fe428af7b1abe5f711e38417fbd"
+    },
+    {
+      "bytes": 362749,
+      "path": "Ginkgo-Tagged-Actual-Terminal-Annual-Renewal-V3-Source-Plan.json",
+      "sha256": "96ab967893f0970e37706e81e58b1b122a4f672c8874147f2ab6bd3b6d525bfc"
+    },
+    {
+      "bytes": 19746,
+      "path": "Ginkgo-Tagged-Actual-Terminal-Annual-Renewal-V3-Source-Proof.json",
+      "sha256": "97eb1e557973ca131d3fcb98f53fd8735076c33e94635a3513d02976baeed8cd"
+    },
+    {
+      "bytes": 6268,
+      "path": "audit_ginkgo_tagged_terminal_renewal_v3_native_source.py",
+      "sha256": "588a7076b5d991f50fd9849a3af0ccd8831f46226432c61408c7366073de2ab0"
+    },
+    {
+      "bytes": 6288,
+      "path": "audit_ginkgo_tagged_terminal_renewal_v31_native_source.py",
+      "sha256": "7c7683b7f58e0051abaf0725ede52f9cb48cbae2d81f52bd67d2aad0600f25bb"
+    },
+    {
+      "bytes": 62084,
+      "path": "Ginkgo-Tagged-Actual-Terminal-Annual-Renewal-V31-Strict-Source-Collision-Proof.json",
+      "sha256": "1dd469850bab26d22ce11cbb8aad8c4e5c57718c93411ef1274e835d91bfbc6b"
+    },
+    {
+      "bytes": 8306,
+      "path": "ginkgo_tagged_short_spur_cluster_seats_v4.py",
+      "sha256": "244aea9823c6fb59df581cf9a0d4109e577a97e792df0e7c5c24c8afd82e292e"
+    },
+    {
+      "bytes": 54351,
+      "path": "Ginkgo-Tagged-Short-Spur-Cluster-Radial-Seats-V4-Source-Plan.json",
+      "sha256": "b3ce2c30bb891907eccbb20146a649d6a6a1563eeef1f29cacbf9d007f96d0cb"
+    },
+    {
+      "bytes": 720,
+      "path": "Ginkgo-Tagged-Short-Spur-Cluster-Radial-Seats-V4-Source-Proof.json",
+      "sha256": "a716ff2a0d549c7ba22e6c036cd94112afd59b44ca8506b1fc2364e9ceed881b"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.tagged-actual-annual-renewal-and-spur-cluster-source-closure",
+  "scope": "Actual tagged full annual terminal extension source strict collision PASS and tagged distinct spur petiole point/direction support. Source original first full screen serialization defect preserved by script and corrected independent replay. Full donor source intersections, actual native branch/annual source and optics pending. Paths relative this directory."
+}

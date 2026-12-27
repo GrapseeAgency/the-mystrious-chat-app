@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/copper_fagus_whole_primary_anchor_search_v10.py", line 79, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/copper_fagus_whole_primary_anchor_search_v10.py", line 73, in main
+    rows=[search(mature,L,tree,G,k) for k in ('arm/01','arm/02','arm/03')]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/copper_fagus_whole_primary_anchor_search_v10.py", line 73, in <listcomp>
+    rows=[search(mature,L,tree,G,k) for k in ('arm/01','arm/02','arm/03')]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/copper_fagus_whole_primary_anchor_search_v10.py", line 39, in search
+    original=contacts();best=(len(original),0.,None,None,original);hist={};valid=0
+             ^^^^^^^^^^
+  File "/workspace/shared/rare-trees-dec25/redbud-copper-root-reconstruction-feec6f/copper_fagus_whole_primary_anchor_search_v10.py", line 37, in contacts
+    u,v=np.nonzero(((al[i:i+48,None]<=ch[None]+1e-9)&(ah[i:i+48,None]>=cl[None]-1e-9)).all(2));ii=loc[u+i];jj=near[v];keep=~np.any(T[ii,:,None]==T[jj,None,:],axis=(1,2));u,v,ii,jj=u[keep],v[keep],ii[keep],jj[keep];yes=exact_sat(A[u+i],C[v]);found.update(tuple(sorted((int(m),int(n))) for m,n in zip(ii[yes],jj[yes])))
+                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'

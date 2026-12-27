@@ -1,0 +1,58 @@
+{
+  "base_manifest_sha256": "658bc8b4448fcb0ae3296e1cf9ce66bcdb410fb101b51df8054149f443831294",
+  "botanical_character_sources": [
+    "https://camellia.iflora.cn/Species/Detail?latin=Camellia+japonica",
+    "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=486",
+    "https://plants.ces.ncsu.edu/plants/camellia-japonica/"
+  ],
+  "candidate_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "f194ed00df6b4b9775b203e333f7f9992184f86433d3ceca2ef61e37a7757fd5",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "41464b04b058a11d8f2c0663a1ec1d8f34163881da3b7a2813b9b65ac8ab1a80",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "b174994e61effbd3da134f8e31a319d1cdd6c00ce3b3bf294b14b0b64ab75986",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "57ecae021d0027abe1269a87e9306f1db8ec556a44b273d4667b13313edb9ee2"
+  },
+  "native_author_or_visual_acceptance": false,
+  "ordinary_changed_source": {
+    "author.py": "f194ed00df6b4b9775b203e333f7f9992184f86433d3ceca2ef61e37a7757fd5",
+    "organs.py": "b174994e61effbd3da134f8e31a319d1cdd6c00ce3b3bf294b14b0b64ab75986"
+  },
+  "ordinary_replay_support": {
+    "audit_camellia_s1_bud_actual_skin.py": "9e65a99147a5f610a72c03492489ed460eb9c8486249632fdade54f3c81ab5d9",
+    "audit_camellia_species_leaf_bud_art_source.py": "baa9a4da2bd0e45c737f871d9a6fcc8df6c6044fa4ce964167f9b5c7ade01035",
+    "camellia-r3s1-bud-actual-skin-negative-receipt.json": "a56e4de2a23fb71b95657befeb28ca79bc0af82aa7a9bc8c235af7cb8c62556c",
+    "camellia-r3s2-bud-actual-skin-receipt.json": "6cb9268f3fef2a107fc6120a51c35e461a7da500ab873de0ff4d3653812b1134",
+    "camellia-r3s2-independent-cold-source-replay.json": "9e5a8f3a16e53b2dc5df9756cbb0fd3c6e38d5e77a3ecc23e52e745d324b2c96",
+    "prepare_camellia_species_leaf_bud_art_s2_source.py": "bdec1e9503de38d142a04f110c72ecd33bccde52e727a41360565ed6d21133b3"
+  },
+  "prior_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "157eee2f7cb1ed718da7b88bc16e67d9b6c1bf8eb2ccdd41d0e7cc8b3a4d7b1f",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "41464b04b058a11d8f2c0663a1ec1d8f34163881da3b7a2813b9b65ac8ab1a80",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "f53f4df78f40275e4b4fbc679161a7235101bfbfbceb952d51d06d341f40212f",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "57ecae021d0027abe1269a87e9306f1db8ec556a44b273d4667b13313edb9ee2"
+  },
+  "source_only": true
+}

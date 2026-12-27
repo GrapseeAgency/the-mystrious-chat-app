@@ -1,0 +1,18 @@
+{
+  "actual_body_triangles_each": 624,
+  "actual_command_exit": 1,
+  "actual_skin_audit_sha256": "9e65a99147a5f610a72c03492489ed460eb9c8486249632fdade54f3c81ab5d9",
+  "failed_all_8_variants_basals_max_support_distance_m": [
+    3.368578202776545e-05,
+    4.3165252451145286e-05,
+    4.336127524924582e-05,
+    4.280131795258128e-05,
+    3.5457333071147834e-05,
+    3.8957098691818335e-05,
+    4.449140098829627e-05,
+    4.544114712005454e-05
+  ],
+  "source_only": true,
+  "source_organs_sha256": "793f465a71981122c3a0d8a7fc9ea5ec541c88425601f1ade06ebaea3d09780d",
+  "superseded_by_s2": true
+}

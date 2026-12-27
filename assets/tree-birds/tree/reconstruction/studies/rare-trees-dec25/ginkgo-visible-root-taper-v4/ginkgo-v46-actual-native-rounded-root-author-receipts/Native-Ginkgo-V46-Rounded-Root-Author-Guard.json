@@ -1,0 +1,26 @@
+{
+  "actual_parent_full_stock_sha256": "6ba981d8b997d64832e7f5cbbe996e4fe94da8b5ca5b143be3e8fb80f9f8051e",
+  "candidate_author_sha256": "63b572a7b4e954f2aea2c442adb4bc9adfa8700495e04a7b8824cf64422372c5",
+  "candidate_sha256": "c5210795f11ca216344755d96bfd94eae059799272d0363eaf3448f27d0c935c",
+  "effective_guard": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "prior_held_optical_log_sha256": "6b3c8125fe74b72c6e9e8e70abaa24e3323eff405f16d9436141fd9fd94c15be",
+  "prior_held_raw_preview_sha256": "adc41d76624e47f870eef5d1f60d5b1f0e9e014aabe342775ca8f63f3ad4cbf4",
+  "result": "success",
+  "sampled_peak_rss_kib": 788632,
+  "schema": "anuxeve.ginkgo.v46-rounded-root-native-bounded-author-guard",
+  "scope": "Actual new physical rounded roots, not a retry of held old optic. Full independent stock and new candidate optics required.",
+  "source_artist_author_sha256": "4296c6b5bf7a29f93dc55aaf2e23b85d4d85bab5c00abdef5058689bc4d491b3",
+  "source_parent_sha256": "a7d4957a2940c0dc4d63a5b0b0a47b62dc4571d60ff3c119dd13b7527e4c61d1",
+  "wall_s": 84.627
+}

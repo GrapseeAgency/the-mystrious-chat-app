@@ -1,0 +1,694 @@
+{
+  "actual_all_640_saved_clock_frames": true,
+  "actual_host_free_original_tip_vertices": [
+    143174,
+    143175,
+    143176,
+    143177,
+    143178
+  ],
+  "actual_new_annual_leaf_ids": [
+    9100010,
+    9100011,
+    9100012,
+    9100020,
+    9100021,
+    9100022,
+    9100030,
+    9100031,
+    9100032
+  ],
+  "actual_new_source_bounds_m": [
+    [
+      0.7064996957778931,
+      0.7521882653236389,
+      2.5790328979492188
+    ],
+    [
+      0.9407440423965454,
+      1.0416815280914307,
+      3.7865800857543945
+    ]
+  ],
+  "actual_original_cap_face_id": 174362,
+  "actual_plan_sha256": "96ab967893f0970e37706e81e58b1b122a4f672c8874147f2ab6bd3b6d525bfc",
+  "actual_source_renewal_witnesses": [
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_season_clock": 0.9819999933242798,
+      "frame": 175,
+      "new_annual_sections": []
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_season_clock": 1.1330000162124634,
+      "frame": 196,
+      "new_annual_sections": []
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_season_clock": 1.2280478376812405,
+      "frame": 210,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.7437946723301365,
+              0.7809973622628293,
+              2.799036741256714
+            ],
+            [
+              0.7433086321142154,
+              0.7857040379018118,
+              2.8031530380249023
+            ],
+            [
+              0.7407062612766386,
+              0.7903667053082167,
+              2.806502342224121
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.024793390184640884,
+          "actual_world_new_shoot_geometry_sha256": "0cb5d43b664a3ca768756f7a38e1a933c029de6ed05e42b66f3b319507cf8887",
+          "growth_fraction": 0.1768522321138014,
+          "year": 1
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100010,
+        9100011,
+        9100012
+      ],
+      "actual_season_clock": 1.3300000429153442,
+      "frame": 226,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.8089773843982508,
+              0.8238656396662672,
+              3.090820074081421
+            ],
+            [
+              0.8046296913887415,
+              0.8407136453677279,
+              3.1051766872406006
+            ],
+            [
+              0.7968336657425299,
+              0.8571102099868937,
+              3.1188559532165527
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.09019306302070618,
+          "actual_world_new_shoot_geometry_sha256": "d998566cf43698fb3a2d5dcb284f3cf2e0c0bb198e31664b5e97d0b7bd11d509",
+          "growth_fraction": 0.6433488622236135,
+          "year": 1
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100010,
+        9100011,
+        9100012
+      ],
+      "actual_season_clock": 1.4543632025247715,
+      "frame": 250,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.8996447646364077,
+              0.8567285818331372,
+              3.4468424320220947
+            ],
+            [
+              0.8920478856879337,
+              0.8827998887931572,
+              3.468960762023926
+            ],
+            [
+              0.8804624109782345,
+              0.908101328273522,
+              3.490699529647827
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.14019137620925903,
+          "actual_world_new_shoot_geometry_sha256": "dfd82c5dc0e4b11fdaddca4b2ca5f9828814c2c84ba0c46cc711538c47ff43fc",
+          "growth_fraction": 0.999987358302979,
+          "year": 1
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100010,
+        9100011,
+        9100012
+      ],
+      "actual_season_clock": 1.5140000581741333,
+      "frame": 264,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9249180883256938,
+              0.8589063297430634,
+              3.566490650177002
+            ],
+            [
+              0.9174816795346777,
+              0.8848335635114757,
+              3.5886075496673584
+            ],
+            [
+              0.9060729753990842,
+              0.9099863593820223,
+              3.6103389263153076
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.14019319415092468,
+          "actual_world_new_shoot_geometry_sha256": "a925f6ce1945602cdd52b70b42715ef0ecf519e48d61fb4c46d2f2a830704c4e",
+          "growth_fraction": 1.0,
+          "year": 1
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100010,
+        9100011,
+        9100012
+      ],
+      "actual_season_clock": 1.656999945640564,
+      "frame": 304,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.934185040089595,
+              0.8789792629169081,
+              3.6307976245880127
+            ],
+            [
+              0.9268657798093828,
+              0.9048403332348013,
+              3.652916193008423
+            ],
+            [
+              0.9156209817125915,
+              0.9298591371901395,
+              3.6746551990509033
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.1401931643486023,
+          "actual_world_new_shoot_geometry_sha256": "8f156be85019ec2dc350dbec872d39f8133e14c9bf4b96f00224c8047a7b96e4",
+          "growth_fraction": 1.0,
+          "year": 1
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100010,
+        9100011,
+        9100012
+      ],
+      "actual_season_clock": 1.809999942779541,
+      "frame": 352,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9272144737004111,
+              0.8721166491837063,
+              3.6307976245880127
+            ],
+            [
+              0.9196506048386608,
+              0.8981690190870217,
+              3.652916193008423
+            ],
+            [
+              0.9080981578461903,
+              0.9234544869638984,
+              3.6746551990509033
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.1401931643486023,
+          "actual_world_new_shoot_geometry_sha256": "871e0e523d7cdf19af1fe1d860d4b68512ad4da73b5ed0ec4ff560e25a16ef1c",
+          "growth_fraction": 1.0,
+          "year": 1
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_season_clock": 1.8839947655413356,
+      "frame": 375,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.953777409799705,
+              0.8622885876781524,
+              3.6307976245880127
+            ],
+            [
+              0.9464648976790841,
+              0.8880882834082493,
+              3.652916193008423
+            ],
+            [
+              0.9351508792935478,
+              0.9130823569754225,
+              3.6746551990509033
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.1401931643486023,
+          "actual_world_new_shoot_geometry_sha256": "264889b93c5fa37f99a97938f2d8c3b6fb39049429f8b3824488b473aa1328b5",
+          "growth_fraction": 1.0,
+          "year": 1
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_season_clock": 1.940000057220459,
+      "frame": 390,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9528615509271604,
+              0.8689992687791769,
+              3.6307976245880127
+            ],
+            [
+              0.9455723601500605,
+              0.8947655683147611,
+              3.652916193008423
+            ],
+            [
+              0.9343209751991236,
+              0.9196953412220905,
+              3.6746551990509033
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.1401931643486023,
+          "actual_world_new_shoot_geometry_sha256": "c6e4209d1aca49faa5cef799b4d8665fe138f4a6a5e019d2c0cb988c70ad7ed3",
+          "growth_fraction": 1.0,
+          "year": 1
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_season_clock": 2.049999952316284,
+      "frame": 414,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9222311906828308,
+              0.8861321747570631,
+              3.6307976245880127
+            ],
+            [
+              0.9149493393417165,
+              0.9121288950738742,
+              3.652916193008423
+            ],
+            [
+              0.903734506801523,
+              0.937298094441184,
+              3.6746551990509033
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.1401931643486023,
+          "actual_world_new_shoot_geometry_sha256": "89614eb4bfa84d9de9930f184578da1669e53e96958f5dcb3d05c3969a4dfe46",
+          "growth_fraction": 1.0,
+          "year": 1
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_season_clock": 2.1710000038146973,
+      "frame": 438,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9240387928747592,
+              0.8819907700069136,
+              3.6307976245880127
+            ],
+            [
+              0.9166048192482182,
+              0.9081281950935131,
+              3.652916193008423
+            ],
+            [
+              0.9052121037083907,
+              0.9334906138098582,
+              3.6746551990509033
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.1401931643486023,
+          "actual_world_new_shoot_geometry_sha256": "ccebf701edab62b697c597a3d9f575960ff61457eba6ff084674f26fbdac2541",
+          "growth_fraction": 1.0,
+          "year": 1
+        },
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.8933670334847068,
+              0.9574713550566358,
+              3.6989119052886963
+            ],
+            [
+              0.8932560164699768,
+              0.9578477677046064,
+              3.699280261993408
+            ],
+            [
+              0.8928995620473573,
+              0.9582039297259994,
+              3.699481248855591
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.0020898249931633472,
+          "actual_world_new_shoot_geometry_sha256": "0ef57d73f2c3b4f63032a7cac92ab4c9a77052d3ebea7340a7989cf2016ca29d",
+          "growth_fraction": 0.019923069685688896,
+          "year": 2
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100020,
+        9100021,
+        9100022
+      ],
+      "actual_season_clock": 2.312999963760376,
+      "frame": 467,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9189439460225918,
+              0.8627363086733821,
+              3.6307976245880127
+            ],
+            [
+              0.9111325279322395,
+              0.8885971747882542,
+              3.652916193008423
+            ],
+            [
+              0.8993201277711654,
+              0.913668011195052,
+              3.6746551990509033
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.1401931643486023,
+          "actual_world_new_shoot_geometry_sha256": "f41cb401647c994bd7b84aa77c8430d9b838ae182e41545013dd5be10f9dabcb",
+          "growth_fraction": 1.0,
+          "year": 1
+        },
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.881075354778306,
+              0.94630924845269,
+              3.7079107761383057
+            ],
+            [
+              0.8750949355507165,
+              0.9560192493212302,
+              3.7171785831451416
+            ],
+            [
+              0.8665583116437267,
+              0.9655391506301935,
+              3.7249085903167725
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.05902902036905289,
+          "actual_world_new_shoot_geometry_sha256": "de17e766c1eb4f09463de4e91ff085fff6a7a1bab29feaa5b31dc089b8d18090",
+          "growth_fraction": 0.5627555574772605,
+          "year": 2
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100020,
+        9100021,
+        9100022
+      ],
+      "actual_season_clock": 2.5299602704892923,
+      "frame": 506,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9535955183216779,
+              0.8825364296970345,
+              3.6307976245880127
+            ],
+            [
+              0.9464850340523128,
+              0.908453699805811,
+              3.652916193008423
+            ],
+            [
+              0.9354162853002735,
+              0.9335329011334969,
+              3.6746551990509033
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.1401931643486023,
+          "actual_world_new_shoot_geometry_sha256": "f27d27181d6ef9e2115d4da5016c28c71e7e314aaf9bd49839407c2ab264a6e5",
+          "growth_fraction": 1.0,
+          "year": 1
+        },
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9140838260995334,
+              0.9735627677615476,
+              3.715209484100342
+            ],
+            [
+              0.9033619703118524,
+              0.9905806090008212,
+              3.7313897609710693
+            ],
+            [
+              0.889220155237828,
+              1.0073002550240078,
+              3.7456462383270264
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.10489282011985779,
+          "actual_world_new_shoot_geometry_sha256": "38d7f53807deff6dd8593df4bde6dda3d481c362a15dc7231d55230b942d2cec",
+          "growth_fraction": 1.0,
+          "year": 2
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_season_clock": 2.8310000896453857,
+      "frame": 585,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9410257416746332,
+              0.8675260228119926,
+              3.6307976245880127
+            ],
+            [
+              0.9334847760671086,
+              0.8932866814853934,
+              3.652916193008423
+            ],
+            [
+              0.9219435036707324,
+              0.918213985796397,
+              3.6746551990509033
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.1401931643486023,
+          "actual_world_new_shoot_geometry_sha256": "24880790331ef44efaeeb7930421ede818d8d21dd734ebbb13623cd7f477e8b3",
+          "growth_fraction": 1.0,
+          "year": 1
+        },
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.8997303971987669,
+              0.9579665492744639,
+              3.715209484100342
+            ],
+            [
+              0.8886242327140691,
+              0.9748775087599212,
+              3.7313897609710693
+            ],
+            [
+              0.8740836794653756,
+              0.9915083838070807,
+              3.7456462383270264
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.10489282011985779,
+          "actual_world_new_shoot_geometry_sha256": "39ab246a9222a358bae090dd9401020c1cc104fee115f728956219abbd730434",
+          "growth_fraction": 1.0,
+          "year": 2
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [],
+      "actual_season_clock": 2.971362227229056,
+      "frame": 615,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9416217113876035,
+              0.8873864837264522,
+              3.6307976245880127
+            ],
+            [
+              0.934277724458117,
+              0.9134272558624805,
+              3.652916193008423
+            ],
+            [
+              0.9229545176754533,
+              0.9386487357883538,
+              3.6746551990509033
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.1401931643486023,
+          "actual_world_new_shoot_geometry_sha256": "6768e8a50e77ee46e116112af415ee08f5d456b8d4898e156cf25011fc35bc93",
+          "growth_fraction": 1.0,
+          "year": 1
+        },
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9011512926815899,
+              0.9789503970793391,
+              3.715209484100342
+            ],
+            [
+              0.8902250779282502,
+              0.9960884528754993,
+              3.7313897609710693
+            ],
+            [
+              0.8758700368180624,
+              1.012937087442741,
+              3.7456462383270264
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.10489282011985779,
+          "actual_world_new_shoot_geometry_sha256": "f10b8f5a9fe3a10008070aa10d59f5e0767e8835f45b56b71c6322516b1246c4",
+          "growth_fraction": 1.0,
+          "year": 2
+        }
+      ]
+    },
+    {
+      "actual_attached_new_leaf_ids": [
+        9100030,
+        9100031,
+        9100032
+      ],
+      "actual_season_clock": 3.319999933242798,
+      "frame": 640,
+      "new_annual_sections": [
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9404076864485695,
+              0.8783463261234356,
+              3.6307976245880127
+            ],
+            [
+              0.9333165896796923,
+              0.9044627647381867,
+              3.652916193008423
+            ],
+            [
+              0.9222961211843503,
+              0.9298100860992983,
+              3.6746551990509033
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.1401931643486023,
+          "actual_world_new_shoot_geometry_sha256": "13b14755996c915b06335c5921739df9e0000b6a450386dbd79551a2b07a5c2f",
+          "growth_fraction": 1.0,
+          "year": 1
+        },
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.9010600042733224,
+              0.9703695840169083,
+              3.715209484100342
+            ],
+            [
+              0.8903984513060755,
+              0.9876430590604117,
+              3.7313897609710693
+            ],
+            [
+              0.8763477065687987,
+              1.0046721250426858,
+              3.7456462383270264
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.10489282011985779,
+          "actual_world_new_shoot_geometry_sha256": "692f31552a35a785907874df2754f1057f064e7bd19a11958417c4b1c0ce75cc",
+          "growth_fraction": 1.0,
+          "year": 2
+        },
+        {
+          "actual_attached_new_leaf_host_xyz": [
+            [
+              0.8533662845906579,
+              1.028315149063148,
+              3.7663047313690186
+            ],
+            [
+              0.8458998958562839,
+              1.0352259429607902,
+              3.7731363773345947
+            ],
+            [
+              0.83706754695942,
+              1.0412732285824098,
+              3.7793006896972656
+            ]
+          ],
+          "actual_new_shoot_length_m": 0.04948962479829788,
+          "actual_world_new_shoot_geometry_sha256": "ba046aedfc7cb7c34e09b15c3fc331ee12003c3a9cbcf2bd06f41118ed759fb2",
+          "growth_fraction": 0.5962368009521685,
+          "year": 3
+        }
+      ]
+    }
+  ],
+  "schema": "anuxeve.ginkgo.tagged-actual-terminal-renewal-v3-source-proof",
+  "scope": "Exact original terminal shape repair and source shared-ring annual extension chronology. Whole existing crown source strict collision and native author/stock/optical review pending."
+}

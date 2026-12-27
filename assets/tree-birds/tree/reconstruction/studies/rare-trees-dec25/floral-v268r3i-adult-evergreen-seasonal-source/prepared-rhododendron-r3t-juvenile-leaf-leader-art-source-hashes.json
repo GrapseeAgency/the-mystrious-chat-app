@@ -1,0 +1,54 @@
+{
+  "candidate_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "dd7f95de2fd2e3940487e9d7eba263a81f8672e3966edca3f95f01a6d7058ec1",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "41464b04b058a11d8f2c0663a1ec1d8f34163881da3b7a2813b9b65ac8ab1a80",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "20d4d63339441e24d72eb79f0438e16d7c4fef6f27c49c3d675213cb26e743f3",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "native_author_or_visual_acceptance": false,
+  "ordinary_changed_source": {
+    "author.py": "dd7f95de2fd2e3940487e9d7eba263a81f8672e3966edca3f95f01a6d7058ec1",
+    "organs.py": "20d4d63339441e24d72eb79f0438e16d7c4fef6f27c49c3d675213cb26e743f3",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "ordinary_replay_support": {
+    "audit_rhododendron_t_interpolated_raw_leaf_seats.py": "0c11891118fb1598fab8d8e42033f0be1c8fa8dab338d14a66a29f4de0d27bd8",
+    "audit_rhododendron_t_juvenile_leaf_leader_art.py": "544878103528dea3daa554fe0a9d676961f46bd07401acf313cf62bc6d6aaa16",
+    "prepare_rhododendron_t_juvenile_leaf_leader_art.py": "92c26b18dc69091f1e19f276b8166968b23e131a5b3e4f94b3c50cbd3b2e6e23",
+    "rhododendron-r3t-independent-cold-source-replay.json": "139d9b7b1de0e7c9901d051a25a984ba8832fff3fe6829a8a81da8187c10964d",
+    "rhododendron-r3t-juvenile-leaf-leader-source-audit.json": "a0f56d94d1a50c76c26e462c186b2e13373f4bf766fdb1b409666ccec0616442"
+  },
+  "parent_s2_closure_sha256": "07921eecbb5471cacb34523b3c57b239dfb38a42e3140d1af313c3f843a5353d",
+  "prior_source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "f194ed00df6b4b9775b203e333f7f9992184f86433d3ceca2ef61e37a7757fd5",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "41464b04b058a11d8f2c0663a1ec1d8f34163881da3b7a2813b9b65ac8ab1a80",
+    "native_metric_source_cache.py": "5774e76cfefe0239ef2a7f55e633a9e35b6d962914255739f18e8c2b7be5671d",
+    "organs.py": "b174994e61effbd3da134f8e31a319d1cdd6c00ce3b3bf294b14b0b64ab75986",
+    "physical_bark_flakes.py": "2fbfe1b636cbc22354f9ce2b678aca98178649a70d0c14c2784801080e1f5517",
+    "plant_graph.py": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "seasonal_tip_renewal.py": "6806a4e247b98f3d0219def9aad6e83cb927721ec2ead651027f164923c17ffb",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "57ecae021d0027abe1269a87e9306f1db8ec556a44b273d4667b13313edb9ee2"
+  },
+  "raw_interpolated_seat_gate_pending": true,
+  "source_only": true
+}

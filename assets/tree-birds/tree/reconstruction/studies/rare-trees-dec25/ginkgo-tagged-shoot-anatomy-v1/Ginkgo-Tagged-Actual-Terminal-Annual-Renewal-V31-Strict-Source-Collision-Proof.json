@@ -1,0 +1,2673 @@
+{
+  "actual_broad_triangle_pairs": 109694,
+  "actual_checked_active_source_frames": 443,
+  "actual_frame_results": [
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 476,
+      "frame": 198,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 248,
+      "frame": 199,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 188,
+      "frame": 200,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 174,
+      "frame": 201,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 170,
+      "frame": 202,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 203,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 204,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 205,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 206,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 207,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 208,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 209,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 210,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 211,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 212,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 213,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 214,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 215,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 216,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 217,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 218,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 219,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 220,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 221,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 222,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 223,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 224,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 225,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 226,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 227,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 228,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 229,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 230,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 231,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 232,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 233,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 234,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 235,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 236,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 237,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 238,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 239,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 240,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 241,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 242,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 243,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 244,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 245,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 246,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 247,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 248,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 249,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 250,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 251,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 252,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 253,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 254,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 255,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 256,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 257,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 258,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 259,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 260,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 261,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 262,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 263,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 264,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 265,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 266,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 267,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 268,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 269,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 270,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 271,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 272,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 273,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 274,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 275,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 276,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 277,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 278,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 279,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 280,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 281,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 282,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 283,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 284,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 285,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 286,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 287,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 288,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 289,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 290,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 291,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 292,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 293,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 294,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 295,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 296,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 297,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 298,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 299,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 300,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 301,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 302,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 303,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 304,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 305,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 306,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 307,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 308,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 309,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 310,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 311,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 312,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 313,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 314,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 315,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 316,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 317,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 318,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 319,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 320,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 321,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 322,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 323,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 324,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 325,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 326,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 327,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 328,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 329,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 330,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 331,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 332,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 333,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 334,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 335,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 336,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 337,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 338,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 339,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 340,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 341,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 342,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 343,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 344,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 345,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 346,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 347,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 348,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 349,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 350,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 351,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 352,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 353,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 354,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 355,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 356,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 357,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 358,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 359,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 360,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 361,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 362,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 363,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 364,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 365,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 366,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 367,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 368,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 369,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 370,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 371,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 372,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 373,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 374,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 375,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 376,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 377,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 378,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 379,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 380,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 381,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 382,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 383,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 384,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 385,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 386,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 387,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 388,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 389,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 390,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 391,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 392,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 393,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 394,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 395,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 396,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 397,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 398,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 399,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 400,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 401,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 402,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 403,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 404,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 405,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 406,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 407,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 408,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 409,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 410,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 411,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 412,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 413,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 414,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 415,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 416,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 417,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 418,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 419,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 420,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 421,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 422,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 423,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 424,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 425,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 426,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 427,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 428,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 429,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 430,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 431,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 1,
+      "actual_broad_triangle_pairs": 164,
+      "frame": 432,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 340,
+      "frame": 433,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 340,
+      "frame": 434,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 340,
+      "frame": 435,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 334,
+      "frame": 436,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 332,
+      "frame": 437,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 332,
+      "frame": 438,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 332,
+      "frame": 439,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 440,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 441,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 442,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 443,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 444,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 445,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 446,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 447,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 448,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 449,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 450,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 451,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 452,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 453,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 454,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 455,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 456,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 457,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 458,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 459,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 460,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 461,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 462,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 463,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 464,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 465,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 466,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 467,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 468,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 469,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 470,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 471,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 472,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 473,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 474,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 475,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 476,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 477,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 478,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 479,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 480,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 481,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 482,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 483,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 484,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 485,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 486,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 487,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 488,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 489,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 490,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 491,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 492,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 493,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 494,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 495,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 496,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 497,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 498,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 499,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 500,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 501,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 502,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 503,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 504,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 505,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 506,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 507,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 508,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 509,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 510,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 511,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 512,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 513,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 514,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 515,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 516,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 517,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 518,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 519,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 520,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 521,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 522,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 523,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 524,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 525,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 526,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 527,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 528,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 529,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 530,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 531,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 532,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 533,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 534,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 535,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 536,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 537,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 538,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 539,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 540,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 541,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 542,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 543,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 544,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 545,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 546,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 547,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 548,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 549,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 550,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 551,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 552,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 553,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 554,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 555,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 556,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 557,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 558,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 559,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 560,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 561,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 562,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 563,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 564,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 565,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 566,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 567,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 568,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 569,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 570,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 571,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 572,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 573,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 574,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 575,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 576,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 577,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 578,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 579,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 580,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 581,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 582,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 583,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 584,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 585,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 586,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 587,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 588,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 589,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 590,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 591,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 592,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 593,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 594,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 595,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 596,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 597,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 598,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 599,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 600,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 601,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 602,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 603,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 604,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 605,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 606,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 607,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 608,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 609,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 610,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 611,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 612,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 613,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 614,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 615,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 616,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 617,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 618,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 619,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 620,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 621,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 622,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 623,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 624,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 625,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 626,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 2,
+      "actual_broad_triangle_pairs": 328,
+      "frame": 627,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 796,
+      "frame": 628,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 496,
+      "frame": 629,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 492,
+      "frame": 630,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 492,
+      "frame": 631,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 492,
+      "frame": 632,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 492,
+      "frame": 633,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 492,
+      "frame": 634,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 492,
+      "frame": 635,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 492,
+      "frame": 636,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 492,
+      "frame": 637,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 492,
+      "frame": 638,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 492,
+      "frame": 639,
+      "strict_crossings": 0
+    },
+    {
+      "actual_active_sections": 3,
+      "actual_broad_triangle_pairs": 492,
+      "frame": 640,
+      "strict_crossings": 0
+    }
+  ],
+  "actual_plan_sha256": "96ab967893f0970e37706e81e58b1b122a4f672c8874147f2ab6bd3b6d525bfc",
+  "actual_point_source_proof_sha256": "97eb1e557973ca131d3fcb98f53fd8735076c33e94635a3513d02976baeed8cd",
+  "actual_source_crossings": [],
+  "actual_source_local_vertices": 2606,
+  "actual_source_shell_faces": 2607,
+  "actual_swept_margin_m": 0.065,
+  "elapsed_s": 38.014,
+  "schema": "anuxeve.ginkgo.tagged-terminal-annual-renewal-v3-strict-source-collision",
+  "scope": "Actual original mother wood/near other crown source strict triangle crossing, true source wind, both source/new diagonal choices, all active integer source frames. Original terminal cap excluded only after actual extension exists; welded shared ring preserved. Arbitrary continuous dates, native optical and eventual V24 combined mother stock not yet verified."
+}

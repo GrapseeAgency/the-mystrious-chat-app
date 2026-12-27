@@ -1,0 +1,70 @@
+{
+  "actual_source_organ_sha256": "b174994e61effbd3da134f8e31a319d1cdd6c00ce3b3bf294b14b0b64ab75986",
+  "source_only": true,
+  "variants": [
+    {
+      "actual_body_triangles": 624,
+      "all_bases_inside_actual_faces": true,
+      "all_free_edges_outside_actual_faces": true,
+      "max_perule_basal_vertex_signed_support_distance_m": -0.00012630384194810425,
+      "min_perule_free_edge_signed_support_distance_m": 0.00038479774212991057,
+      "variant": 0
+    },
+    {
+      "actual_body_triangles": 624,
+      "all_bases_inside_actual_faces": true,
+      "all_free_edges_outside_actual_faces": true,
+      "max_perule_basal_vertex_signed_support_distance_m": -0.0001168185833293668,
+      "min_perule_free_edge_signed_support_distance_m": 0.0003932123353655344,
+      "variant": 1
+    },
+    {
+      "actual_body_triangles": 624,
+      "all_bases_inside_actual_faces": true,
+      "all_free_edges_outside_actual_faces": true,
+      "max_perule_basal_vertex_signed_support_distance_m": -0.0001162583637699127,
+      "min_perule_free_edge_signed_support_distance_m": 0.0003825003794099036,
+      "variant": 2
+    },
+    {
+      "actual_body_triangles": 624,
+      "all_bases_inside_actual_faces": true,
+      "all_free_edges_outside_actual_faces": true,
+      "max_perule_basal_vertex_signed_support_distance_m": -0.00011717418947172948,
+      "min_perule_free_edge_signed_support_distance_m": 0.00037867961400811566,
+      "variant": 3
+    },
+    {
+      "actual_body_triangles": 624,
+      "all_bases_inside_actual_faces": true,
+      "all_free_edges_outside_actual_faces": true,
+      "max_perule_basal_vertex_signed_support_distance_m": -0.00012453932817199227,
+      "min_perule_free_edge_signed_support_distance_m": 0.0003808422980702533,
+      "variant": 4
+    },
+    {
+      "actual_body_triangles": 624,
+      "all_bases_inside_actual_faces": true,
+      "all_free_edges_outside_actual_faces": true,
+      "max_perule_basal_vertex_signed_support_distance_m": -0.00012100809260286318,
+      "min_perule_free_edge_signed_support_distance_m": 0.00038336567833201224,
+      "variant": 5
+    },
+    {
+      "actual_body_triangles": 624,
+      "all_bases_inside_actual_faces": true,
+      "all_free_edges_outside_actual_faces": true,
+      "max_perule_basal_vertex_signed_support_distance_m": -0.00011550664541748083,
+      "min_perule_free_edge_signed_support_distance_m": 0.0003785184117151573,
+      "variant": 6
+    },
+    {
+      "actual_body_triangles": 624,
+      "all_bases_inside_actual_faces": true,
+      "all_free_edges_outside_actual_faces": true,
+      "max_perule_basal_vertex_signed_support_distance_m": -0.00011454663030648505,
+      "min_perule_free_edge_signed_support_distance_m": 0.0003869133794608872,
+      "variant": 7
+    }
+  ]
+}

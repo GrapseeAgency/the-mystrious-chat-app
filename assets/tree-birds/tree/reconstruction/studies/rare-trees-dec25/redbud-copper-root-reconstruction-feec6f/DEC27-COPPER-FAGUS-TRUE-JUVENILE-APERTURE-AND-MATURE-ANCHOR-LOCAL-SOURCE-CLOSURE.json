@@ -1,0 +1,60 @@
+{
+  "kind": "Actual source primary branch anatomy diagnosis: juvenile fixed mature socket physically huge, mature V10.1 local whole-subtree anchor search removes 179 local intersections; global/chronology/actor transfer/native/optics still pending, actual juvenile local search running",
+  "members": [
+    {
+      "bytes": 31060,
+      "path": "COPPER-FAGUS-COLLAR-SADDLE-GEOMETRY-DIAGNOSTIC-V1.json",
+      "sha256": "3e86727404a13022ee3830863643a4c4b5178db092228862a914df3cca619bcd"
+    },
+    {
+      "bytes": 3959,
+      "path": "copper_fagus_collar_saddle_geometry_diagnostic_v1.py",
+      "sha256": "316fb671444a7a7c59476d790bf5f8bcfa825076dddb38d537188c2cbf5304c0"
+    },
+    {
+      "bytes": 58601,
+      "path": "COPPER-FAGUS-JUVENILE-BRANCH-EMERGENCE-DIAGNOSTIC-V1.json",
+      "sha256": "8c219df61031e8ec32c312a8793d4feae29a30beb610edcf1f956ed5a16d2249"
+    },
+    {
+      "bytes": 5373,
+      "path": "copper_fagus_juvenile_branch_emergence_diagnostic_v1.py",
+      "sha256": "fc1606adadc9f00b3b0e45d1cabd53a0054ed0f6b1914beeb02ad1ee074d1699"
+    },
+    {
+      "bytes": 5578,
+      "path": "copper_fagus_juvenile_branch_emergence_diagnostic_v2_all_switches.py",
+      "sha256": "1a11f2de9d8b7723629e774b667f708e3e7c3097fdbd403fa540d690a56a8d11"
+    },
+    {
+      "bytes": 7952,
+      "path": "copper_fagus_whole_primary_anchor_search_v10.py",
+      "sha256": "3dd658bc6c3e31ea0211988e6be6f3cedd6fc566c7d1927ade3aa26a322b03b4"
+    },
+    {
+      "bytes": 1915,
+      "path": "copper-fagus-whole-primary-anchor-search-v10.log",
+      "sha256": "55f67fd9972f67c2fab46e24be7eebef60fb4471ce5d06f86117b897fe5a48d5"
+    },
+    {
+      "bytes": 7952,
+      "path": "copper_fagus_whole_primary_anchor_search_v10_1.py",
+      "sha256": "62840538b639a53d8269520e8baf66ef4f2ebf3f72ec6d52457723ca5f2963c6"
+    },
+    {
+      "bytes": 50615,
+      "path": "COPPER-FAGUS-WHOLE-PRIMARY-ANCHOR-SEARCH-V10-1.json",
+      "sha256": "df6586728584f8d8cd961ec48e8dbdb2c733a0ca030a94b5188e8fe538cb509c"
+    },
+    {
+      "bytes": 8557,
+      "path": "copper_fagus_whole_primary_anchor_global_static_v10_2.py",
+      "sha256": "3947ffe83801975005d58209b9dfb4b774ef10af361d6cf0c0d00a69fc7a6e72"
+    },
+    {
+      "bytes": 9917,
+      "path": "copper_fagus_true_juvenile_aperture_search_v11.py",
+      "sha256": "26c29a4074613d39b697d569a2ae4979dc58443f3e5f8d6e44db19ac264ad961"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "actual_native_evaluated_geometry_and_age_frames": [
+    {
+      "actual_evaluated_root_geometry_sha256": "52dde8c36df879b242efa85c2567b2e71dea243b2100090f5ba448a2072cfc96",
+      "actual_scene_age": 0.0,
+      "actual_shader_age_attribute_sha256": "d44ceb58eb2f387f6f27e3eeb8f271a7d077848357525fe633489914e8c43c39",
+      "frame": 1
+    },
+    {
+      "actual_evaluated_root_geometry_sha256": "6bc7e3631683d441e3082fb7c4655455bbc099b080fef6100812802fa7dabe35",
+      "actual_scene_age": 0.22100000083446503,
+      "actual_shader_age_attribute_sha256": "7d752cfc98153cc6a0129f1e53d208f3c5aae2479e416248985caaa759ca3369",
+      "frame": 82
+    },
+    {
+      "actual_evaluated_root_geometry_sha256": "86a91b6755e624a2650ccbf0d2692101d8c52568979ba37559ed9da7f2813c4a",
+      "actual_scene_age": 1.0,
+      "actual_shader_age_attribute_sha256": "3334a164ae5b54ab8f9baf187c6f469406ce68b18f7ab03dc665e1f1fa383938",
+      "frame": 506
+    },
+    {
+      "actual_evaluated_root_geometry_sha256": "1dfef24d3aa1112bab93ca92d559d5d891f14714b13575d311183d89f570a221",
+      "actual_scene_age": 1.0,
+      "actual_shader_age_attribute_sha256": "3334a164ae5b54ab8f9baf187c6f469406ce68b18f7ab03dc665e1f1fa383938",
+      "frame": 615
+    }
+  ],
+  "actual_new_native_physical_charts": {
+    "cambial_bark_axis_flow": "76b6a396a3c4a62a2415bd12adc6a52e21f1a9c266357e60ab606de0be8d916b",
+    "cambial_bark_birth_age": "718e7bdf05181483677aa0ab36bd01e9c35f5272e94661afae39f1050bb463fc",
+    "living_bark_axial_metres": "0f137c8bda305db2dac3e20492aca63bb8bce0365f34f35867587f10b573cdc3",
+    "living_bark_radial_metres": "e07de3e9df07907ced63d89a10ac209906eb4d7b23672d7ea9b7aab251011fb2"
+  },
+  "actual_new_native_shape_key_sha256s": [
+    "c202f87af4caaf23b1ee726863f065845dc9ea902e1cb448ec2f543592fa7028",
+    "b9fa25075c9dd284f036b0c69b3480f2d66bbd1881f1bfb438737e6034dca003",
+    "55e4c2fd85b053ebc135c9eb3c32138d2872d0f1524bdb1843c8eb75f8684fb7",
+    "fc03d63e4d4fed51b2f0565166c8db3394efe79698be167faf6a7ee1f5a23b5a",
+    "ba8d204dfa4c0568c6aed6da46c52354062383c931b00d44bfd651ee8ab25de4",
+    "4a0e81e01f3f1d07ce92de9946fa4903121340ea625f646786f7ede04659ce96",
+    "6c8eefe28f119e9305e4d74f699fa99232a6f12cea8088040ed9fea401bf03c3",
+    "c7e7e7da69afa6af9a3b0ab26db9c2dc82ad6332dc7719ebfd67eaa9ad4e4f98",
+    "312e7e0aabb44248486fb7db7fbdd63e4940c197c689e5f858a2eb3e1515f744",
+    "6164061e35ebe254819837e4e7f0d583ee912c09acca593bf166935acb97328e",
+    "a681c44d9af2376a7fa84453d3fb7abb158de5a24f10619e401bbba39c9605a7",
+    "44db8ee61fa57b8d4b89574ae7d89f24e9a439625cee7c36a4f6a92d0c1ab868",
+    "5de3237148446abac11bac8d33fa4a81776519855667982aba44f6ac353fc94c",
+    "fd34792fb38744202f85d95322a17233ec701d4a7cf0df1bd58a8c4ec3f4cdeb",
+    "73e314361b19a8752b6cdfe58e2cde7ae970023e4a50c6697b50d12b3652e074",
+    "3db67192fe1eff563ef933723b6c1a3ca1789fe4eadbab91d4123a3c343e9ae2",
+    "736cff61215dcd33d4a4d55ca86471ef15c144fd37a8f75d644ef8d667004c9a",
+    "62aa95932aba2793fa9d2d421bee5ac8f030d1531edba383b276302c34bb9b42",
+    "95d8e119e21a1880e4bc908edcc9a7051427bcda8fc7341c4497eba9ba12ad3a",
+    "d74c89fd2cc9760a8ded13c0230201d30a627aec0fe541a3ca37c4005ce8efe9"
+  ],
+  "actual_nonbasal_original_vertices_unchanged": 528200,
+  "output_bytes": 63355410,
+  "output_sha256": "c5210795f11ca216344755d96bfd94eae059799272d0363eaf3448f27d0c935c",
+  "schema": "anuxeve.ginkgo.v46.rounded-root-shoulder-native-author",
+  "scope": "Actual physically rounded root shoulder and basal cambial flare candidate after V43 visual critique. Root source/physical charts and actual age material verified in author. Independent full stock and actual optic separate.",
+  "source_actual_v46_physical_chart_proof_sha256": "5a3c48ff635474246cbe81d087644894e85fbbeeaa757a89ea8626d73fc41339",
+  "source_actual_v46_root_proof_sha256": "e8dd21f1cff029a1ed1023a7219b99bf352f85e5d00151819597f5986c625416",
+  "source_parent_author_sha256": "875e252f3b8d81f270fb80b3dd5f19daf206df9e903850c3cf69884fbe036e81",
+  "source_parent_full_stock_sha256": "6ba981d8b997d64832e7f5cbbe996e4fe94da8b5ca5b143be3e8fb80f9f8051e",
+  "source_parent_sha256": "a7d4957a2940c0dc4d63a5b0b0a47b62dc4571d60ff3c119dd13b7527e4c61d1",
+  "source_unchanged": true
+}

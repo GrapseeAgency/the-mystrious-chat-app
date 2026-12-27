@@ -1,0 +1,25 @@
+{
+  "actual_author_guard_sha256": "c92dcff09d9bd17f0d5a73f258d87217d097edac1d29a57f1199db9d43d24bde",
+  "actual_author_sha256": "63b572a7b4e954f2aea2c442adb4bc9adfa8700495e04a7b8824cf64422372c5",
+  "actual_master_bytes": 63355410,
+  "actual_master_sha256": "c5210795f11ca216344755d96bfd94eae059799272d0363eaf3448f27d0c935c",
+  "files": [
+    {
+      "bytes": 3287,
+      "path": "Ginkgo-V46-V461-Rounded-Root-Physical-Source-Closure.json",
+      "sha256": "2c2faecc1857b44948fefbb6d40fda98684ec2019308d2eb917a049a283519e1"
+    },
+    {
+      "bytes": 4199,
+      "path": "ginkgo-v46-actual-native-rounded-root-author-receipts/Autumn-Gold-Ginkgo-V46-Rounded-Root-Shoulder.author.json",
+      "sha256": "63b572a7b4e954f2aea2c442adb4bc9adfa8700495e04a7b8824cf64422372c5"
+    },
+    {
+      "bytes": 1243,
+      "path": "ginkgo-v46-actual-native-rounded-root-author-receipts/Native-Ginkgo-V46-Rounded-Root-Author-Guard.json",
+      "sha256": "c92dcff09d9bd17f0d5a73f258d87217d097edac1d29a57f1199db9d43d24bde"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v46-actual-native-rounded-root-author-readable-receipt-closure",
+  "scope": "Actual native distinct root shoulder candidate author from V43 full stock; independent reopen full soil/material/root stock pending, visual not yet accepted. Original actual prior source master retained. Native binary unuploaded. Paths relative this source directory."
+}
