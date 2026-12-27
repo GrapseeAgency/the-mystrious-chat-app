@@ -1,0 +1,13 @@
+{
+  "scope": "Actual original 1290 flowers+236 fruit actor source pose/visibility/owner and immutable exact donor bound, all persistent detached branch halfdate AABB vs donor enclosing sphere. No reproductive mesh reconstruction, unresolved overlap held.",
+  "actual_flower_source_sha256": "3686e79dd622b07fa5eb3b75ce97c5eea709671d9171c3b42b43f396b8223c22",
+  "actual_fruit_source_sha256": "ddeaa3282a1e67e1eecf9f728c4709123457bd0f9523562147f98da6c04810a7",
+  "actual_branch_source_sha256": "19dd5c15321b8cbcb7d078e767664902fdcd5594e177d8c9e145aadd4921469f",
+  "actual_reproductive_actors": 1526,
+  "actual_halfdates": 685,
+  "actual_visible_reproductive_vs_branch_bounds": 775595,
+  "actual_minimum_conservative_gap_m": 3.188172115450478,
+  "actual_held_count": 0,
+  "actual_held_rows": [],
+  "actual_pass": true
+}

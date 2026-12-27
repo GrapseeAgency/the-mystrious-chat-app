@@ -1,0 +1,32 @@
+{
+  "actualMatureTrialCount": 36,
+  "actualOriginalLocalContacts": 0,
+  "actualOriginalMatureGeometrySHA256": "c245dd27e5943820fcd8a13a678c8d743b76cd2556466e46075abbd1a371b9f4",
+  "actualPostV10Root03DiagnosisSHA256": "3aba8baad1e6ec556a1d47bd87cb6ed77671c2e36cc3b4ea55b49f6c012f808f",
+  "actualSelected": null,
+  "actualSelectedOriginalRootSectors": [
+    "root/00",
+    "root/01",
+    "root/02",
+    "root/03"
+  ],
+  "actualTrialHistogram": {
+    "(0, 103)": 3,
+    "(0, 104)": 3,
+    "(0, 109)": 3,
+    "(0, 134)": 3,
+    "(0, 136)": 3,
+    "(0, 138)": 3,
+    "(0, 144)": 3,
+    "(0, 145)": 3,
+    "(0, 158)": 3,
+    "(0, 73)": 3,
+    "(0, 87)": 3,
+    "(0, 97)": 3
+  },
+  "actualValidNoNewMatureTrialCount": 0,
+  "held": true,
+  "kind": "Actual Redbud mature source rooted basal flare search with four unequal measured root-size direction sectors and continuous vertical taper. Local mature contact/grade strict, root shafts and aerial host exact; full age/actor/native/optics pending",
+  "nativeStarted": false,
+  "wallSeconds": 258.318
+}

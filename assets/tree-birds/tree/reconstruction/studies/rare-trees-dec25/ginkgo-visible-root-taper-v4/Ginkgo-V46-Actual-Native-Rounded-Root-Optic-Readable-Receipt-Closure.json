@@ -1,0 +1,32 @@
+{
+  "actual_native_master_sha256": "c5210795f11ca216344755d96bfd94eae059799272d0363eaf3448f27d0c935c",
+  "actual_native_optic_bytes": 90951,
+  "actual_native_optic_guard_sha256": "e98d05d23edb2ed72506f0eb1bf2cc7d424726b5ef227d41f1a6599f4b47f0a9",
+  "actual_native_optic_sha256": "98294a9367ec8f5f8d8b1b81d8928c0cdcc8dcf86541aba113f8e82d1f1dc3c8",
+  "actual_visual_accepted": false,
+  "actual_visual_review": "Personally viewed actual f506 288x252 native same-ray optic: proximal shoulders slightly rounder, but grey rubber/fabric trunk surface, six/equal radial broad root fingers visually terminate as pointed fins against relatively flat ground. Front axis7 and1 overly broad; physical layered cortical relief, root taper/flush terrain integration and actual contact soil next. Not photorealism.",
+  "files": [
+    {
+      "bytes": 1703,
+      "path": "Ginkgo-V46-Actual-Native-Rounded-Root-Full-Stock-Readable-Receipt-Closure.json",
+      "sha256": "caf3ba9dd76bcd745c0e39bf90109e617a663d16db3debeb52501ce2f173e739"
+    },
+    {
+      "bytes": 2556,
+      "path": "Ginkgo-V46-Exact-Clean-Stage-Optic-And-Next-Guards-Readable-Source-Closure.json",
+      "sha256": "7af2a846cca4ffbf6b485d2d4b6a4440409d07c0fa6538d450f3f1c790f51e57"
+    },
+    {
+      "bytes": 7366,
+      "path": "ginkgo-v46-actual-native-rounded-root-optic-receipts/Native-V46-Rounded-Root-Optic-Guard-Receipt.json",
+      "sha256": "e98d05d23edb2ed72506f0eb1bf2cc7d424726b5ef227d41f1a6599f4b47f0a9"
+    },
+    {
+      "bytes": 6713,
+      "path": "ginkgo-v46-actual-native-rounded-root-optic-receipts/Native-Optic-Witness.json",
+      "sha256": "a0d06cf8be65f15787075092d81c9e1c7724777f0051d13cf6f3feb162c144b3"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v46-actual-native-rounded-root-optic-readable-receipt-closure",
+  "scope": "Actual guarded same-ray optical receipt, source stage hold and distinct clean proof retained. Technical native optic passes, actual artistic rejection recorded. Relative source receipt paths."
+}

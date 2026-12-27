@@ -1,0 +1,46 @@
+{
+  "actual_changed_stable_ids": [
+    21644,
+    21645,
+    21648
+  ],
+  "actual_old_negative_controls_reproduced_exactly_by_new_search": {
+    "21644": 928,
+    "21645": 328,
+    "21646": 0,
+    "21647": 0,
+    "21648": 34648,
+    "21649": 0,
+    "21650": 0,
+    "21651": 0,
+    "21652": 0,
+    "21653": 0,
+    "21654": 0,
+    "21655": 0
+  },
+  "actual_original_old_full_donor_frame_witnesses": 3388,
+  "actual_original_spur_mother_geometry_and_all12_stable_hosts_scale_phase_exact": true,
+  "actual_prior_unchanged_nine_safe_donor_frames": 2543,
+  "actual_source_pins": {
+    "new_plan": "9f097db469ac7b5a0c9d25c0522354b06d70d2c78028de0d0cc14cde01994895",
+    "new_proof": "b7297f78471605a4a6fe5886194f292fee426cd939468970c6e12b943f65f627",
+    "old_full": "f19178ecce8623f3b0d0f7e1727a1ff125e1414d3f35afa05bdfe5b2c1ad8069",
+    "old_plan": "b3ce2c30bb891907eccbb20146a649d6a6a1563eeef1f29cacbf9d007f96d0cb"
+  },
+  "actual_three_changed_full_donor_frame_witnesses": 845,
+  "actual_total_far_intersections_new_composed": 0,
+  "actual_total_far_intersections_old": 35904,
+  "actual_unchanged_stable_ids": [
+    21646,
+    21647,
+    21649,
+    21650,
+    21651,
+    21652,
+    21653,
+    21654,
+    21655
+  ],
+  "schema": "anuxeve.ginkgo.tagged-spur-v41-all12-composed-actual-donor-wood-source-clearance",
+  "scope": "Exact compositional evidence: each original stable actor same true wood source geometry; nine fully screened unchanged V4 rows plus three V41 targeted full source attached integer frames. Old controls reproduced exact prior counts. Independent end-to-end V41 rerun and pair donor-vs-donor/native/optical separate; no broad acceptance."
+}

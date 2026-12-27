@@ -1,0 +1,117 @@
+{
+  "actual_branch_source_ids_sha256": "7cfea318647508fb243c3edf4924580121d056a3fc93230003f7f38ddf4d0f21",
+  "actual_branch_target_cortex_host_overlap": 0,
+  "actual_branch_target_cortex_local_wood_triangle_source_overlap": 20,
+  "actual_branch_target_root_local_support_overlap": 0,
+  "actual_branch_target_vertices": 1320,
+  "actual_cortex_original_host_ids_sha256": "2b2df10688be85df80590ec08ee4e75fafa7ee375922a103ebf4d749e927f7d3",
+  "actual_exact_source_inputs": {
+    "branch": "9893c872c1b82f7e00aa56f3765c6b106f5fc58562ff65f9bd384e15a93eb884",
+    "cortex": "41e4964b8d30f0438ec993fe329e85b854607976234d89339440f92d1d73c9d5",
+    "root": "e8dd21f1cff029a1ed1023a7219b99bf352f85e5d00151819597f5986c625416"
+  },
+  "actual_physical_cortex_original_host_vertices": 492,
+  "actual_root_branch_target_overlap": 0,
+  "actual_root_source_ids_sha256": "8e5dbc8b6111a0baff33921a7f919a5496e54b0e3011445b676d1cf6105eae84",
+  "actual_root_target_branch_local_support_overlaps": [
+    {
+      "axis": 16,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 27,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 28,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 29,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 30,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 31,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 8,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 9,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 10,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 11,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 12,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 13,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 14,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 15,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 17,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 18,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 19,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 20,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 21,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 22,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 23,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 24,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 25,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 26,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    }
+  ],
+  "actual_root_target_vertices": 1790,
+  "schema": "anuxeve.ginkgo.actual-rounded-root-branch-cortex-domain-composition-source",
+  "scope": "Exact actual source target/local support sets from same immutable raw original masters; disjoint target IDs permit composition, but any affected local source triangle predicate separately replayed on combined wood before native. Source feasibility only, not native or artistic acceptance."
+}

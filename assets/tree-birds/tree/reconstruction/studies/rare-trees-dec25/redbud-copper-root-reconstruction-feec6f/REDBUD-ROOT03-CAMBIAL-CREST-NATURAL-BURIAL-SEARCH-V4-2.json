@@ -1,0 +1,836 @@
+{
+  "actualOriginalLocalWoodyContacts": 0,
+  "actualOriginalMatureGeometrySHA256": "c245dd27e5943820fcd8a13a678c8d743b76cd2556466e46075abbd1a371b9f4",
+  "actualOriginalRootProfile": {
+    "actualAboveGradeVertexCount": 184,
+    "actualCrestByRingM": [
+      0.028804901969028344,
+      0.02648712634652336,
+      0.023721404643286984,
+      0.02139770733304234,
+      0.019943952431243642,
+      0.018945253440298866,
+      0.018027760773602956,
+      0.017431601020695228,
+      0.016847632027461385,
+      0.016024446557399215,
+      0.014945037436759557,
+      0.013798070498882537,
+      0.01262551905855297,
+      0.011534341080685146,
+      0.010618533465729132,
+      0.009666107288195034,
+      0.008967056475984923,
+      0.008108729020814838,
+      0.005563867060489776,
+      0.0007162320783698928,
+      -0.005747722238747919,
+      -0.013422650814083007,
+      -0.02256973945099298,
+      -0.032858828494306824,
+      -0.0432128996216027,
+      -0.053698245654312686,
+      -0.06428676805408629,
+      -0.07408880688209157,
+      -0.08321555737621053,
+      -0.0915874789427945,
+      -0.09831084002007807,
+      -0.10280735759592556,
+      -0.1056882176869446,
+      -0.10801781241367811
+    ],
+    "actualLastExposedRing": 19,
+    "actualPositiveCrestMonotoneNoReemergence": true,
+    "actualVisibleCrestArcM": 0.3094813151141492
+  },
+  "actualParentRoot03TaperSHA256": "511f236d6ae15029c461cefa7f41b00c33e4da300cb793e2ec0bacfdf1a7af52",
+  "actualParentV10SourceSHA256": "0dae6a148a2d722a1777c4f27a504d633b550b2886ac1deaac23658be7a784cd",
+  "actualPostV10Root03DiagnosisSHA256": "3aba8baad1e6ec556a1d47bd87cb6ed77671c2e36cc3b4ea55b49f6c012f808f",
+  "actualPriorBurialHoldSHA256": "e86d35f9bd49a0638662475e0339c3e5591207757ef019cf0987cc7a314baf94",
+  "actualProtectedChildFanCount": 104,
+  "actualSelected": {
+    "actualCandidateMatureGeometrySHA256": "5661ee0ea07bc59707056cd23bffeb8942d1e19f0cc3c03834ab8f831037a6d3",
+    "actualIntentionallyNewlyBuriedOriginalRootVertices": 24,
+    "actualMaximumPhysicalDisplacementM": 0.009699027985334396,
+    "actualNewRootProfile": {
+      "actualAboveGradeVertexCount": 160,
+      "actualCrestByRingM": [
+        0.028804901969028344,
+        0.02648712634652336,
+        0.023721404643286984,
+        0.02139770733304234,
+        0.01981321895615457,
+        0.01841961311654074,
+        0.016848312444690698,
+        0.015322247590126056,
+        0.013544532603814458,
+        0.012487197749846603,
+        0.011377193738794412,
+        0.010296709855320125,
+        0.003961771868358868,
+        0.0018353130953507493,
+        0.0014977035966674225,
+        0.0014977035304589463,
+        0.0014977036755858576,
+        0.0014977035942780395,
+        0.001497703647064699,
+        -0.0016114041542187943,
+        -0.007833432166322166,
+        -0.014693131191130498,
+        -0.022979824994983116,
+        -0.032858828494306824,
+        -0.0432128996216027,
+        -0.053698245654312686,
+        -0.06428676805408629,
+        -0.07408880688209157,
+        -0.08321555737621053,
+        -0.0915874789427945,
+        -0.09831084002007807,
+        -0.10280735759592556,
+        -0.1056882176869446,
+        -0.10801781241367811
+      ],
+      "actualLastExposedRing": 18,
+      "actualPositiveCrestMonotoneNoReemergence": true,
+      "actualVisibleCrestArcM": 0.2876010446641478
+    },
+    "actualParameters": [
+      19,
+      1.22,
+      1.0
+    ],
+    "actualRemovedOriginalWoodyContactPairs": []
+  },
+  "actualSelectedScopeVertexCount": 428,
+  "actualTrialCount": 60,
+  "actualTrialHistogram": {
+    "(0, 0)": 60
+  },
+  "actualTrialProfiles": [
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 21,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        0.72,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 20,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        0.72,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 16,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        0.72,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        1.0,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        1.0,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        1.22,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        1.22,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        1.22,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        1.45,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        1.45,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        15,
+        1.45,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 20,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        0.72,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 18,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        0.72,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 15,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        0.72,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        1.0,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        1.0,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        1.22,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        1.22,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        1.22,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        1.45,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        1.45,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        16,
+        1.45,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 19,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        0.72,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        0.72,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 14,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        0.72,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        1.0,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        1.0,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        1.22,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        1.22,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        1.22,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        1.45,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        1.45,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        17,
+        1.45,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        0.72,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 15,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        0.72,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 13,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        0.72,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 21,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        1.0,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 15,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        1.0,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        1.22,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        1.22,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        1.22,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        1.45,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        1.45,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        18,
+        1.45,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 16,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        0.72,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 13,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        0.72,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 12,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        0.72,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 21,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 19,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        1.0,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 15,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        1.0,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        1.22,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        1.22,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 16,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        1.22,
+        1.7
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 24,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        1.45,
+        1.0
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 22,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        1.45,
+        1.35
+      ]
+    },
+    {
+      "actualLastExposedRing": 18,
+      "actualMonotoneCrest": true,
+      "actualNewWoodyPairCount": 0,
+      "actualNewlyBuriedPointCount": 17,
+      "actualNewlyEmergingPointCount": 0,
+      "actualParameters": [
+        19,
+        1.45,
+        1.7
+      ]
+    }
+  ],
+  "actualValidTrialCount": 60,
+  "held": false,
+  "kind": "Actual mature Redbud root03 V4.2 feasible monotone upper crest burial source candidate; continuously sinking root tissue rather than pointed above-grade support, all original child/root apertures and distal ends exact, zero new local woody contact and no old buried point reemergence gate. Full age/wind/grass/native pending",
+  "nativeStarted": false,
+  "wallSeconds": 101.743
+}

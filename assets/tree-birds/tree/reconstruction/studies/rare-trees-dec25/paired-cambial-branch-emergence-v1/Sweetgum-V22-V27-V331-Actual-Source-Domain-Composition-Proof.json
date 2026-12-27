@@ -1,0 +1,133 @@
+{
+  "actual_branch_source_ids_sha256": "62113e9a2037b06703d273129cb28148a6183a0339b54c40ce9e4e92a326f450",
+  "actual_branch_target_cortex_host_overlap": 0,
+  "actual_branch_target_cortex_local_wood_triangle_source_overlap": 20,
+  "actual_branch_target_root_local_support_overlap": 0,
+  "actual_branch_target_vertices": 1540,
+  "actual_cortex_original_host_ids_sha256": "d4d4cd630074cf531da9896b746e64c6f5f69afaa096e4cbd1a85149161fa5d8",
+  "actual_exact_source_inputs": {
+    "branch": "d6216fb7903840a3e7c6c532a3b62c3955530e5eb11124f1f4455aa1cbe0f6f5",
+    "cortex": "6cfd7af4fedc6b394274c0ab4af1760eafdc6822fc2d1e2724e4e92b2dc8131e",
+    "root": "a016ebb876939f687cdbac58fb98b14452425b4349c871b685a383b090d2af7b"
+  },
+  "actual_physical_cortex_original_host_vertices": 452,
+  "actual_root_branch_target_overlap": 0,
+  "actual_root_source_ids_sha256": "100cb890469e15d541a2695cecc932c390f4b9e24015981605f6a120aefb0439",
+  "actual_root_target_branch_local_support_overlaps": [
+    {
+      "axis": 27,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 29,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 31,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 32,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 33,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 34,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 35,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 8,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 9,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 10,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 11,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 12,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 13,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 14,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 15,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 16,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 17,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 18,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 19,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 20,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 21,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 22,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 23,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 24,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 25,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 26,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 28,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    },
+    {
+      "axis": 30,
+      "local_source_vertices_changed_by_actual_rounded_root": 0
+    }
+  ],
+  "actual_root_target_vertices": 1789,
+  "schema": "anuxeve.sweetgum.actual-rounded-root-branch-cortex-domain-composition-source",
+  "scope": "Exact actual source target/local support sets from same immutable raw original masters; disjoint target IDs permit composition, but any affected local source triangle predicate separately replayed on combined wood before native. Source feasibility only, not native or artistic acceptance."
+}
