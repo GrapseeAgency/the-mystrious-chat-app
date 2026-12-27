@@ -1,0 +1,26 @@
+{
+  "actual_parent_full_stock_sha256": "d5f554fd6cda72587d006bb944e00f50ee8831dfd857b84c85bbdc7a9537e316",
+  "candidate_author_sha256": "875e252f3b8d81f270fb80b3dd5f19daf206df9e903850c3cf69884fbe036e81",
+  "candidate_sha256": "a7d4957a2940c0dc4d63a5b0b0a47b62dc4571d60ff3c119dd13b7527e4c61d1",
+  "effective_guard": {
+    "address_space_bytes": 5368709120,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "author",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 80000000,
+    "socket_eperm_proofs": 3
+  },
+  "prior_held_optical_log_sha256": "6b3c8125fe74b72c6e9e8e70abaa24e3323eff405f16d9436141fd9fd94c15be",
+  "prior_held_raw_preview_sha256": "adc41d76624e47f870eef5d1f60d5b1f0e9e014aabe342775ca8f63f3ad4cbf4",
+  "result": "success",
+  "sampled_peak_rss_kib": 679820,
+  "schema": "anuxeve.ginkgo.v43-weathered-bark-native-bounded-author-guard",
+  "scope": "Actual new material artist author, not a retry of held old optic. Full independent stock and new candidate optics required.",
+  "source_artist_author_sha256": "0f2f85084cf675d9e761e123e332621c1487ff60cf7fc88c139c35c3870e4dcf",
+  "source_parent_sha256": "f9599aa118c9b3b1c010841bd5ed3116d3790e0ec5ecec9edce48c3a773201c7",
+  "wall_s": 25.271
+}

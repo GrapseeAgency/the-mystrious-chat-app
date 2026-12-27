@@ -1,0 +1,2695 @@
+{
+  "actualAll282SavedPointsAndLinearSourceExact": true,
+  "actualAll563SampleRequestsSameAfterFloat32Representation": true,
+  "actualAuthorFullInventorySHA256": "e65a446b6af521a682f0a6c24d929c9edcf50058af48fc96986d05bb01bc4bdd",
+  "actualAuthorNativeRepresentableSampleViolations": [],
+  "actualAuthorSHA256": "553fb55d5e56a8bb8b80bb73296cfc14a7ff513c0206a9458d24b43399884015",
+  "actualFailedV62StockLogSHA256": "a0877a558e8b7c2fe13c86e50e46243576a9e52968fa499d8fee3cf27ea812ad",
+  "actualMasterSHA256": "6ef398886330de352df72ce1a5a86a35db35e6a6ca5bbac2d361b3d331a28881",
+  "actualMaximumAuthorRepresentableExpectedError": 4.301852607468959e-08,
+  "actualMaximumNativeReturnDifferenceBothRequests": 0.0,
+  "actualMaximumTheoreticalExpectedError": 0.00010699033737182617,
+  "actualNativeRepresentationDiagnosisPass": true,
+  "actualNativeReturnParityViolations": [],
+  "actualRealSceneFrameWitnesses": [
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 0.0,
+      "actualNativeSceneFinalFrame": 101.0,
+      "actualNonzeroKeys": [
+        [
+          136,
+          1.0
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 101.0,
+      "expectedNonzeroKeys": [
+        [
+          136,
+          1.0
+        ]
+      ],
+      "requestedTheoreticalFrame": 101.0
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 1.9368744608172506e-08,
+      "actualNativeSceneFinalFrame": 101.48724365234375,
+      "actualNonzeroKeys": [
+        [
+          136,
+          0.5000039339065552
+        ],
+        [
+          137,
+          0.4999960958957672
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 101.48724365234375,
+      "expectedNonzeroKeys": [
+        [
+          136,
+          0.5000039145378106
+        ],
+        [
+          137,
+          0.4999960854621895
+        ]
+      ],
+      "requestedTheoreticalFrame": 101.48724746704102
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 1.923101677903105e-08,
+      "actualNativeSceneFinalFrame": 102.6473388671875,
+      "actualNonzeroKeys": [
+        [
+          138,
+          0.5000045299530029
+        ],
+        [
+          139,
+          0.49999549984931946
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 102.6473388671875,
+      "expectedNonzeroKeys": [
+        [
+          138,
+          0.5000045107219862
+        ],
+        [
+          139,
+          0.4999954892780138
+        ]
+      ],
+      "requestedTheoreticalFrame": 102.64734268188477
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 0.0,
+      "actualNativeSceneFinalFrame": 109.15625,
+      "actualNonzeroKeys": [
+        [
+          176,
+          1.0
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 109.15625,
+      "expectedNonzeroKeys": [
+        [
+          176,
+          1.0
+        ]
+      ],
+      "requestedTheoreticalFrame": 109.15625
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 0.0,
+      "actualNativeSceneFinalFrame": 109.16015625,
+      "actualNonzeroKeys": [
+        [
+          176,
+          0.5
+        ],
+        [
+          177,
+          0.5
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 109.16015625,
+      "expectedNonzeroKeys": [
+        [
+          176,
+          0.5
+        ],
+        [
+          177,
+          0.5
+        ]
+      ],
+      "requestedTheoreticalFrame": 109.16015625
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 0.0,
+      "actualNativeSceneFinalFrame": 109.1640625,
+      "actualNonzeroKeys": [
+        [
+          177,
+          1.0
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 109.1640625,
+      "expectedNonzeroKeys": [
+        [
+          177,
+          1.0
+        ]
+      ],
+      "requestedTheoreticalFrame": 109.1640625
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 0.0,
+      "actualNativeSceneFinalFrame": 109.16796875,
+      "actualNonzeroKeys": [
+        [
+          177,
+          0.5
+        ],
+        [
+          178,
+          0.5
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 109.16796875,
+      "expectedNonzeroKeys": [
+        [
+          177,
+          0.5
+        ],
+        [
+          178,
+          0.5
+        ]
+      ],
+      "requestedTheoreticalFrame": 109.16796875
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 0.0,
+      "actualNativeSceneFinalFrame": 109.171875,
+      "actualNonzeroKeys": [
+        [
+          178,
+          1.0
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 109.171875,
+      "expectedNonzeroKeys": [
+        [
+          178,
+          1.0
+        ]
+      ],
+      "requestedTheoreticalFrame": 109.171875
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 0.0,
+      "actualNativeSceneFinalFrame": 109.1796875,
+      "actualNonzeroKeys": [
+        [
+          178,
+          0.5
+        ],
+        [
+          179,
+          0.5
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 109.1796875,
+      "expectedNonzeroKeys": [
+        [
+          178,
+          0.5
+        ],
+        [
+          179,
+          0.5
+        ]
+      ],
+      "requestedTheoreticalFrame": 109.1796875
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 1.1227085816578608e-08,
+      "actualNativeSceneFinalFrame": 110.27969360351562,
+      "actualNonzeroKeys": [
+        [
+          187,
+          0.49993574619293213
+        ],
+        [
+          188,
+          0.5000642538070679
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 110.27969360351562,
+      "expectedNonzeroKeys": [
+        [
+          187,
+          0.49993575742001795
+        ],
+        [
+          188,
+          0.500064242579982
+        ]
+      ],
+      "requestedTheoreticalFrame": 110.27968978881836
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 7.30867999454432e-09,
+      "actualNativeSceneFinalFrame": 118.982177734375,
+      "actualNonzeroKeys": [
+        [
+          193,
+          0.4998930096626282
+        ],
+        [
+          194,
+          0.5001069903373718
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 118.982177734375,
+      "expectedNonzeroKeys": [
+        [
+          193,
+          0.4998930023539482
+        ],
+        [
+          194,
+          0.5001069976460518
+        ]
+      ],
+      "requestedTheoreticalFrame": 118.98217391967773
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 4.0752529795184955e-08,
+      "actualNativeSceneFinalFrame": 129.087646484375,
+      "actualNonzeroKeys": [
+        [
+          203,
+          0.5000065565109253
+        ],
+        [
+          204,
+          0.4999934136867523
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 129.087646484375,
+      "expectedNonzeroKeys": [
+        [
+          203,
+          0.5000065972634551
+        ],
+        [
+          204,
+          0.49999340273654486
+        ]
+      ],
+      "requestedTheoreticalFrame": 129.08765411376953
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 2.710967317298696e-08,
+      "actualNativeSceneFinalFrame": 130.33294677734375,
+      "actualNonzeroKeys": [
+        [
+          205,
+          0.49999088048934937
+        ],
+        [
+          206,
+          0.5000091195106506
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 130.33294677734375,
+      "expectedNonzeroKeys": [
+        [
+          205,
+          0.4999908533796762
+        ],
+        [
+          206,
+          0.5000091466203238
+        ]
+      ],
+      "requestedTheoreticalFrame": 130.33293914794922
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 1.2967353191228881e-08,
+      "actualNativeSceneFinalFrame": 132.62481689453125,
+      "actualNonzeroKeys": [
+        [
+          214,
+          0.4999694228172302
+        ],
+        [
+          215,
+          0.5000305771827698
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 132.62481689453125,
+      "expectedNonzeroKeys": [
+        [
+          214,
+          0.4999694357845834
+        ],
+        [
+          215,
+          0.5000305642154166
+        ]
+      ],
+      "requestedTheoreticalFrame": 132.62480926513672
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 2.503959894983865e-08,
+      "actualNativeSceneFinalFrame": 133.37481689453125,
+      "actualNonzeroKeys": [
+        [
+          216,
+          0.4999898076057434
+        ],
+        [
+          217,
+          0.5000101923942566
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 133.37481689453125,
+      "expectedNonzeroKeys": [
+        [
+          216,
+          0.49998983264534236
+        ],
+        [
+          217,
+          0.5000101673546576
+        ]
+      ],
+      "requestedTheoreticalFrame": 133.37480926513672
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 5.8501882227446345e-09,
+      "actualNativeSceneFinalFrame": 157.75390625,
+      "actualNonzeroKeys": [
+        [
+          248,
+          0.5000047087669373
+        ],
+        [
+          249,
+          0.49999529123306274
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 157.75390625,
+      "expectedNonzeroKeys": [
+        [
+          248,
+          0.500004702916749
+        ],
+        [
+          249,
+          0.49999529708325097
+        ]
+      ],
+      "requestedTheoreticalFrame": 157.75391387939453
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 4.7029478089655186e-09,
+      "actualNativeSceneFinalFrame": 159.4620361328125,
+      "actualNonzeroKeys": [
+        [
+          250,
+          0.49999409914016724
+        ],
+        [
+          251,
+          0.5000059008598328
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 159.4620361328125,
+      "expectedNonzeroKeys": [
+        [
+          250,
+          0.49999410384311505
+        ],
+        [
+          251,
+          0.500005896156885
+        ]
+      ],
+      "requestedTheoreticalFrame": 159.46202850341797
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 4.301852607468959e-08,
+      "actualNativeSceneFinalFrame": 191.31387329101562,
+      "actualNonzeroKeys": [
+        [
+          261,
+          0.5000056028366089
+        ],
+        [
+          262,
+          0.4999944269657135
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 191.31387329101562,
+      "expectedNonzeroKeys": [
+        [
+          261,
+          0.5000055598180828
+        ],
+        [
+          262,
+          0.4999944401819172
+        ]
+      ],
+      "requestedTheoreticalFrame": 191.31388092041016
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 1.4235703615916862e-08,
+      "actualNativeSceneFinalFrame": 196.97067260742188,
+      "actualNonzeroKeys": [
+        [
+          266,
+          0.5000449419021606
+        ],
+        [
+          267,
+          0.49995505809783936
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 196.97067260742188,
+      "expectedNonzeroKeys": [
+        [
+          266,
+          0.500044927666457
+        ],
+        [
+          267,
+          0.49995507233354297
+        ]
+      ],
+      "requestedTheoreticalFrame": 196.9706802368164
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 1.846553032702758e-08,
+      "actualNativeSceneFinalFrame": 197.09567260742188,
+      "actualNonzeroKeys": [
+        [
+          267,
+          0.5000951290130615
+        ],
+        [
+          268,
+          0.4999048411846161
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 197.09567260742188,
+      "expectedNonzeroKeys": [
+        [
+          267,
+          0.5000951474785919
+        ],
+        [
+          268,
+          0.49990485252140815
+        ]
+      ],
+      "requestedTheoreticalFrame": 197.0956802368164
+    },
+    {
+      "actualMaximumSceneValueErrorAtNativeFrame": 1.4235703615916862e-08,
+      "actualNativeSceneFinalFrame": 197.22067260742188,
+      "actualNonzeroKeys": [
+        [
+          268,
+          0.5000449419021606
+        ],
+        [
+          269,
+          0.49995505809783936
+        ]
+      ],
+      "actualRepresentableFloat32Frame": 197.22067260742188,
+      "expectedNonzeroKeys": [
+        [
+          268,
+          0.500044927666457
+        ],
+        [
+          269,
+          0.49995507233354297
+        ]
+      ],
+      "requestedTheoreticalFrame": 197.2206802368164
+    }
+  ],
+  "actualSavedCurveSourceRows": [
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 2,
+      "station": 0
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 1
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 2
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 3
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 4
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 5
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 6
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 7
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 8
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 9
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 10
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 11
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 12
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 13
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 14
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 15
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 16
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 17
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 18
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 19
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 20
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 21
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 22
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 23
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 24
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 25
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 26
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 27
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 28
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 29
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 30
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 31
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 32
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 33
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 34
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 35
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 36
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 37
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 38
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 39
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 40
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 41
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 42
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 43
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 44
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 45
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 46
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 47
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 48
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 49
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 50
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 51
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 52
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 53
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 54
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 55
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 56
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 57
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 58
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 59
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 60
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 61
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 62
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 63
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 64
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 65
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 66
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 67
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 68
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 69
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 70
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 71
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 72
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 73
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 74
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 75
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 76
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 77
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 78
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 79
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 80
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 81
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 82
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 83
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 84
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 85
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 86
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 87
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 88
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 89
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 90
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 91
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 92
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 93
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 94
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 95
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 96
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 97
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 98
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 99
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 100
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 101
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 102
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 103
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 104
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 105
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 106
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 107
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 108
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 109
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 110
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 111
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 112
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 113
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 114
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 115
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 116
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 117
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 118
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 119
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 120
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 121
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 122
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 123
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 124
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 125
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 126
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 127
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 128
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 129
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 130
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 131
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 132
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 133
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 134
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 135
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 136
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 137
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 138
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 139
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 140
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 141
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 142
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 143
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 144
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 145
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 146
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 147
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 148
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 149
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 150
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 151
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 152
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 153
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 154
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 155
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 156
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 157
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 158
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 159
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 160
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 161
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 162
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 163
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 164
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 165
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 166
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 167
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 168
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 169
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 170
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 171
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 172
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 173
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 174
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 175
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 176
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 177
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 178
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 179
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 180
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 181
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 182
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 183
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 184
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 185
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 186
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 187
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 188
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 189
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 190
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 191
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 192
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 193
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 194
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 195
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 196
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 197
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 198
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 199
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 200
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 201
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 202
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 203
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 204
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 205
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 206
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 207
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 208
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 209
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 210
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 211
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 212
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 213
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 214
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 215
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 216
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 217
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 218
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 219
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 220
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 221
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 222
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 223
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 224
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 225
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 226
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 227
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 228
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 229
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 230
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 231
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 232
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 233
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 234
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 235
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 236
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 237
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 238
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 239
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 240
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 241
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 242
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 243
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 244
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 245
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 246
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 247
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 248
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 249
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 250
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 251
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 252
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 253
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 254
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 255
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 256
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 257
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 258
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 259
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 260
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 261
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 262
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 263
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 264
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 265
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 266
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 267
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 268
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 269
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 270
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 271
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 272
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 273
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 274
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 275
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 276
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 277
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 278
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 279
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 3,
+      "station": 280
+    },
+    {
+      "actualAllPointsAndLinearExact": true,
+      "actualCurvePointCount": 2,
+      "station": 281
+    }
+  ],
+  "actualSavedFullInventorySHA256": "e65a446b6af521a682f0a6c24d929c9edcf50058af48fc96986d05bb01bc4bdd",
+  "actualSavedInventoryMatchesAuthor": true,
+  "actualSourceProofSHA256": "7c4a35481777b245fd5aa61c7b1f89e01ddb1adf80a1bcbb4067f08a4207888b",
+  "actualTheoreticalFloat64SampleViolations": [
+    {
+      "actualSourcePoints": [
+        [
+          100.75,
+          0.0
+        ],
+        [
+          101.0,
+          1.0
+        ],
+        [
+          101.97449493408203,
+          0.0
+        ]
+      ],
+      "maxError": 3.933906555175781e-06,
+      "path": "key_blocks[\"Primary living material station 136\"].value",
+      "samples": [
+        {
+          "actualError": 3.933906555175781e-06,
+          "actualNativeReturned": 0.5000039339065552,
+          "actualRepresentableFrame": 101.48724365234375,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 101.48724746704102
+        }
+      ],
+      "station": 136
+    },
+    {
+      "actualSourcePoints": [
+        [
+          101.0,
+          0.0
+        ],
+        [
+          101.97449493408203,
+          1.0
+        ],
+        [
+          102.22449493408203,
+          0.0
+        ]
+      ],
+      "maxError": 3.904104232788086e-06,
+      "path": "key_blocks[\"Primary living material station 137\"].value",
+      "samples": [
+        {
+          "actualError": 3.904104232788086e-06,
+          "actualNativeReturned": 0.4999960958957672,
+          "actualRepresentableFrame": 101.48724365234375,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 101.48724746704102
+        }
+      ],
+      "station": 137
+    },
+    {
+      "actualSourcePoints": [
+        [
+          101.97449493408203,
+          0.0
+        ],
+        [
+          102.22449493408203,
+          1.0
+        ],
+        [
+          103.0701904296875,
+          0.0
+        ]
+      ],
+      "maxError": 4.5299530029296875e-06,
+      "path": "key_blocks[\"Primary living material station 138\"].value",
+      "samples": [
+        {
+          "actualError": 4.5299530029296875e-06,
+          "actualNativeReturned": 0.5000045299530029,
+          "actualRepresentableFrame": 102.6473388671875,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 102.64734268188477
+        }
+      ],
+      "station": 138
+    },
+    {
+      "actualSourcePoints": [
+        [
+          102.22449493408203,
+          0.0
+        ],
+        [
+          103.0701904296875,
+          1.0
+        ],
+        [
+          103.3201904296875,
+          0.0
+        ]
+      ],
+      "maxError": 4.500150680486481e-06,
+      "path": "key_blocks[\"Primary living material station 139\"].value",
+      "samples": [
+        {
+          "actualError": 4.500150680486481e-06,
+          "actualNativeReturned": 0.49999549984931946,
+          "actualRepresentableFrame": 102.6473388671875,
+          "expectedValue": 0.49999999999999994,
+          "requestedTheoreticalFrame": 102.64734268188477
+        }
+      ],
+      "station": 139
+    },
+    {
+      "actualSourcePoints": [
+        [
+          110.0,
+          0.0
+        ],
+        [
+          110.25,
+          1.0
+        ],
+        [
+          110.30937957763672,
+          0.0
+        ]
+      ],
+      "maxError": 6.42538070678711e-05,
+      "path": "key_blocks[\"Primary living material station 187\"].value",
+      "samples": [
+        {
+          "actualError": 6.42538070678711e-05,
+          "actualNativeReturned": 0.49993574619293213,
+          "actualRepresentableFrame": 110.27969360351562,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 110.27968978881836
+        }
+      ],
+      "station": 187
+    },
+    {
+      "actualSourcePoints": [
+        [
+          110.25,
+          0.0
+        ],
+        [
+          110.30937957763672,
+          1.0
+        ],
+        [
+          110.55937957763672,
+          0.0
+        ]
+      ],
+      "maxError": 6.42538070678711e-05,
+      "path": "key_blocks[\"Primary living material station 188\"].value",
+      "samples": [
+        {
+          "actualError": 6.42538070678711e-05,
+          "actualNativeReturned": 0.5000642538070679,
+          "actualRepresentableFrame": 110.27969360351562,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 110.27968978881836
+        }
+      ],
+      "station": 188
+    },
+    {
+      "actualSourcePoints": [
+        [
+          118.71434783935547,
+          0.0
+        ],
+        [
+          118.96434783935547,
+          1.0
+        ],
+        [
+          119.0,
+          0.0
+        ]
+      ],
+      "maxError": 0.00010699033737182617,
+      "path": "key_blocks[\"Primary living material station 193\"].value",
+      "samples": [
+        {
+          "actualError": 0.00010699033737182617,
+          "actualNativeReturned": 0.4998930096626282,
+          "actualRepresentableFrame": 118.982177734375,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 118.98217391967773
+        }
+      ],
+      "station": 193
+    },
+    {
+      "actualSourcePoints": [
+        [
+          118.96434783935547,
+          0.0
+        ],
+        [
+          119.0,
+          1.0
+        ],
+        [
+          121.13212585449219,
+          0.0
+        ]
+      ],
+      "maxError": 0.00010699033737182617,
+      "path": "key_blocks[\"Primary living material station 194\"].value",
+      "samples": [
+        {
+          "actualError": 0.00010699033737182617,
+          "actualNativeReturned": 0.5001069903373718,
+          "actualRepresentableFrame": 118.982177734375,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 118.98217391967773
+        }
+      ],
+      "station": 194
+    },
+    {
+      "actualSourcePoints": [
+        [
+          128.25942993164062,
+          0.0
+        ],
+        [
+          128.50942993164062,
+          1.0
+        ],
+        [
+          129.66587829589844,
+          0.0
+        ]
+      ],
+      "maxError": 6.556510925292969e-06,
+      "path": "key_blocks[\"Primary living material station 203\"].value",
+      "samples": [
+        {
+          "actualError": 6.556510925292969e-06,
+          "actualNativeReturned": 0.5000065565109253,
+          "actualRepresentableFrame": 129.087646484375,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 129.08765411376953
+        }
+      ],
+      "station": 203
+    },
+    {
+      "actualSourcePoints": [
+        [
+          128.50942993164062,
+          0.0
+        ],
+        [
+          129.66587829589844,
+          1.0
+        ],
+        [
+          129.91587829589844,
+          0.0
+        ]
+      ],
+      "maxError": 6.586313247625153e-06,
+      "path": "key_blocks[\"Primary living material station 204\"].value",
+      "samples": [
+        {
+          "actualError": 6.586313247625153e-06,
+          "actualNativeReturned": 0.4999934136867523,
+          "actualRepresentableFrame": 129.087646484375,
+          "expectedValue": 0.49999999999999994,
+          "requestedTheoreticalFrame": 129.08765411376953
+        }
+      ],
+      "station": 204
+    },
+    {
+      "actualSourcePoints": [
+        [
+          129.66587829589844,
+          0.0
+        ],
+        [
+          129.91587829589844,
+          1.0
+        ],
+        [
+          130.75,
+          0.0
+        ]
+      ],
+      "maxError": 9.119510650634766e-06,
+      "path": "key_blocks[\"Primary living material station 205\"].value",
+      "samples": [
+        {
+          "actualError": 9.119510650634766e-06,
+          "actualNativeReturned": 0.49999088048934937,
+          "actualRepresentableFrame": 130.33294677734375,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 130.33293914794922
+        }
+      ],
+      "station": 205
+    },
+    {
+      "actualSourcePoints": [
+        [
+          129.91587829589844,
+          0.0
+        ],
+        [
+          130.75,
+          1.0
+        ],
+        [
+          131.0,
+          0.0
+        ]
+      ],
+      "maxError": 9.119510650634766e-06,
+      "path": "key_blocks[\"Primary living material station 206\"].value",
+      "samples": [
+        {
+          "actualError": 9.119510650634766e-06,
+          "actualNativeReturned": 0.5000091195106506,
+          "actualRepresentableFrame": 130.33294677734375,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 130.33293914794922
+        }
+      ],
+      "station": 206
+    },
+    {
+      "actualSourcePoints": [
+        [
+          132.37481689453125,
+          0.0
+        ],
+        [
+          132.5,
+          1.0
+        ],
+        [
+          132.74961853027344,
+          0.0
+        ]
+      ],
+      "maxError": 3.057718276977539e-05,
+      "path": "key_blocks[\"Primary living material station 214\"].value",
+      "samples": [
+        {
+          "actualError": 3.057718276977539e-05,
+          "actualNativeReturned": 0.4999694228172302,
+          "actualRepresentableFrame": 132.62481689453125,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 132.62480926513672
+        }
+      ],
+      "station": 214
+    },
+    {
+      "actualSourcePoints": [
+        [
+          132.5,
+          0.0
+        ],
+        [
+          132.74961853027344,
+          1.0
+        ],
+        [
+          132.99961853027344,
+          0.0
+        ]
+      ],
+      "maxError": 3.05771827698309e-05,
+      "path": "key_blocks[\"Primary living material station 215\"].value",
+      "samples": [
+        {
+          "actualError": 3.05771827698309e-05,
+          "actualNativeReturned": 0.5000305771827698,
+          "actualRepresentableFrame": 132.62481689453125,
+          "expectedValue": 0.49999999999999994,
+          "requestedTheoreticalFrame": 132.62480926513672
+        }
+      ],
+      "station": 215
+    },
+    {
+      "actualSourcePoints": [
+        [
+          132.74961853027344,
+          0.0
+        ],
+        [
+          132.99961853027344,
+          1.0
+        ],
+        [
+          133.75,
+          0.0
+        ]
+      ],
+      "maxError": 1.0192394256591797e-05,
+      "path": "key_blocks[\"Primary living material station 216\"].value",
+      "samples": [
+        {
+          "actualError": 1.0192394256591797e-05,
+          "actualNativeReturned": 0.4999898076057434,
+          "actualRepresentableFrame": 133.37481689453125,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 133.37480926513672
+        }
+      ],
+      "station": 216
+    },
+    {
+      "actualSourcePoints": [
+        [
+          132.99961853027344,
+          0.0
+        ],
+        [
+          133.75,
+          1.0
+        ],
+        [
+          134.0,
+          0.0
+        ]
+      ],
+      "maxError": 1.0192394256591797e-05,
+      "path": "key_blocks[\"Primary living material station 217\"].value",
+      "samples": [
+        {
+          "actualError": 1.0192394256591797e-05,
+          "actualNativeReturned": 0.5000101923942566,
+          "actualRepresentableFrame": 133.37481689453125,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 133.37480926513672
+        }
+      ],
+      "station": 217
+    },
+    {
+      "actualSourcePoints": [
+        [
+          156.69277954101562,
+          0.0
+        ],
+        [
+          156.94277954101562,
+          1.0
+        ],
+        [
+          158.56504821777344,
+          0.0
+        ]
+      ],
+      "maxError": 4.708766937255859e-06,
+      "path": "key_blocks[\"Primary living material station 248\"].value",
+      "samples": [
+        {
+          "actualError": 4.708766937255859e-06,
+          "actualNativeReturned": 0.5000047087669373,
+          "actualRepresentableFrame": 157.75390625,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 157.75391387939453
+        }
+      ],
+      "station": 248
+    },
+    {
+      "actualSourcePoints": [
+        [
+          156.94277954101562,
+          0.0
+        ],
+        [
+          158.56504821777344,
+          1.0
+        ],
+        [
+          158.81504821777344,
+          0.0
+        ]
+      ],
+      "maxError": 4.708766937200348e-06,
+      "path": "key_blocks[\"Primary living material station 249\"].value",
+      "samples": [
+        {
+          "actualError": 4.708766937200348e-06,
+          "actualNativeReturned": 0.49999529123306274,
+          "actualRepresentableFrame": 157.75390625,
+          "expectedValue": 0.49999999999999994,
+          "requestedTheoreticalFrame": 157.75391387939453
+        }
+      ],
+      "station": 249
+    },
+    {
+      "actualSourcePoints": [
+        [
+          158.56504821777344,
+          0.0
+        ],
+        [
+          158.81504821777344,
+          1.0
+        ],
+        [
+          160.1090087890625,
+          0.0
+        ]
+      ],
+      "maxError": 5.900859832763672e-06,
+      "path": "key_blocks[\"Primary living material station 250\"].value",
+      "samples": [
+        {
+          "actualError": 5.900859832763672e-06,
+          "actualNativeReturned": 0.49999409914016724,
+          "actualRepresentableFrame": 159.4620361328125,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 159.46202850341797
+        }
+      ],
+      "station": 250
+    },
+    {
+      "actualSourcePoints": [
+        [
+          158.81504821777344,
+          0.0
+        ],
+        [
+          160.1090087890625,
+          1.0
+        ],
+        [
+          160.3590087890625,
+          0.0
+        ]
+      ],
+      "maxError": 5.900859832763672e-06,
+      "path": "key_blocks[\"Primary living material station 251\"].value",
+      "samples": [
+        {
+          "actualError": 5.900859832763672e-06,
+          "actualNativeReturned": 0.5000059008598328,
+          "actualRepresentableFrame": 159.4620361328125,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 159.46202850341797
+        }
+      ],
+      "station": 251
+    },
+    {
+      "actualSourcePoints": [
+        [
+          190.3777618408203,
+          0.0
+        ],
+        [
+          190.6277618408203,
+          1.0
+        ],
+        [
+          192.0,
+          0.0
+        ]
+      ],
+      "maxError": 5.602836608886719e-06,
+      "path": "key_blocks[\"Primary living material station 261\"].value",
+      "samples": [
+        {
+          "actualError": 5.602836608886719e-06,
+          "actualNativeReturned": 0.5000056028366089,
+          "actualRepresentableFrame": 191.31387329101562,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 191.31388092041016
+        }
+      ],
+      "station": 261
+    },
+    {
+      "actualSourcePoints": [
+        [
+          190.6277618408203,
+          0.0
+        ],
+        [
+          192.0,
+          1.0
+        ],
+        [
+          193.0,
+          0.0
+        ]
+      ],
+      "maxError": 5.573034286443512e-06,
+      "path": "key_blocks[\"Primary living material station 262\"].value",
+      "samples": [
+        {
+          "actualError": 5.573034286443512e-06,
+          "actualNativeReturned": 0.4999944269657135,
+          "actualRepresentableFrame": 191.31387329101562,
+          "expectedValue": 0.49999999999999994,
+          "requestedTheoreticalFrame": 191.31388092041016
+        }
+      ],
+      "station": 262
+    },
+    {
+      "actualSourcePoints": [
+        [
+          193.87631225585938,
+          0.0
+        ],
+        [
+          196.88577270507812,
+          1.0
+        ],
+        [
+          197.0555877685547,
+          0.0
+        ]
+      ],
+      "maxError": 4.494190216064453e-05,
+      "path": "key_blocks[\"Primary living material station 266\"].value",
+      "samples": [
+        {
+          "actualError": 4.494190216064453e-05,
+          "actualNativeReturned": 0.5000449419021606,
+          "actualRepresentableFrame": 196.97067260742188,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 196.9706802368164
+        }
+      ],
+      "station": 266
+    },
+    {
+      "actualSourcePoints": [
+        [
+          196.88577270507812,
+          0.0
+        ],
+        [
+          197.0555877685547,
+          1.0
+        ],
+        [
+          197.13577270507812,
+          0.0
+        ]
+      ],
+      "maxError": 9.512901306152344e-05,
+      "path": "key_blocks[\"Primary living material station 267\"].value",
+      "samples": [
+        {
+          "actualError": 4.494190216058902e-05,
+          "actualNativeReturned": 0.49995505809783936,
+          "actualRepresentableFrame": 196.97067260742188,
+          "expectedValue": 0.49999999999999994,
+          "requestedTheoreticalFrame": 196.9706802368164
+        },
+        {
+          "actualError": 9.512901306152344e-05,
+          "actualNativeReturned": 0.5000951290130615,
+          "actualRepresentableFrame": 197.09567260742188,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 197.0956802368164
+        }
+      ],
+      "station": 267
+    },
+    {
+      "actualSourcePoints": [
+        [
+          197.0555877685547,
+          0.0
+        ],
+        [
+          197.13577270507812,
+          1.0
+        ],
+        [
+          197.3055877685547,
+          0.0
+        ]
+      ],
+      "maxError": 9.515881538391113e-05,
+      "path": "key_blocks[\"Primary living material station 268\"].value",
+      "samples": [
+        {
+          "actualError": 9.515881538391113e-05,
+          "actualNativeReturned": 0.4999048411846161,
+          "actualRepresentableFrame": 197.09567260742188,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 197.0956802368164
+        },
+        {
+          "actualError": 4.494190216064453e-05,
+          "actualNativeReturned": 0.5000449419021606,
+          "actualRepresentableFrame": 197.22067260742188,
+          "expectedValue": 0.5,
+          "requestedTheoreticalFrame": 197.2206802368164
+        }
+      ],
+      "station": 268
+    },
+    {
+      "actualSourcePoints": [
+        [
+          197.13577270507812,
+          0.0
+        ],
+        [
+          197.3055877685547,
+          1.0
+        ],
+        [
+          205.0,
+          0.0
+        ]
+      ],
+      "maxError": 4.494190216058902e-05,
+      "path": "key_blocks[\"Primary living material station 269\"].value",
+      "samples": [
+        {
+          "actualError": 4.494190216058902e-05,
+          "actualNativeReturned": 0.49995505809783936,
+          "actualRepresentableFrame": 197.22067260742188,
+          "expectedValue": 0.49999999999999994,
+          "requestedTheoreticalFrame": 197.2206802368164
+        }
+      ],
+      "station": 269
+    }
+  ],
+  "kind": "Actual read-only persisted adaptive native FCurve source diagnostic: exact points and interpolation, exact native representable midpoint domain versus V6.2 unrepresentable theoretical request, same 2e-6 threshold; no native save/render",
+  "nativeRendered": false,
+  "nativeSaved": false,
+  "originalSourceUnchanged": true,
+  "processRssPeakKiB": 536992,
+  "wallSeconds": 11.224
+}

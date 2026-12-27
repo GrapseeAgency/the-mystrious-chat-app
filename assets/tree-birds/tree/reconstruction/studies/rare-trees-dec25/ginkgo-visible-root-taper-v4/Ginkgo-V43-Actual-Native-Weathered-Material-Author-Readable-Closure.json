@@ -1,0 +1,34 @@
+{
+  "actual_native_candidate_bytes": 63357014,
+  "actual_native_candidate_sha256": "a7d4957a2940c0dc4d63a5b0b0a47b62dc4571d60ff3c119dd13b7527e4c61d1",
+  "actual_prior_full_native_parent_sha256": "f9599aa118c9b3b1c010841bd5ed3116d3790e0ec5ecec9edce48c3a773201c7",
+  "files": [
+    {
+      "bytes": 2910,
+      "path": "Ginkgo-V43-Weathered-V44-Contact-Readable-Source-Closure.json",
+      "sha256": "644b49713147046fa993a6638d4c355c63388db473b3f261a977c66f0b90eeac"
+    },
+    {
+      "bytes": 3147,
+      "path": "ginkgo-v43-actual-native-weathered-material-author-receipts/Autumn-Gold-Ginkgo-V43-Weathered-Lamellar-Bark.author.json",
+      "sha256": "875e252f3b8d81f270fb80b3dd5f19daf206df9e903850c3cf69884fbe036e81"
+    },
+    {
+      "bytes": 1245,
+      "path": "ginkgo-v43-actual-native-weathered-material-author-receipts/Native-Ginkgo-V43-Weathered-Bark-Author-Guard.json",
+      "sha256": "adad4ca74adbba1fd6cb7d7ebf2c78db1261f5fc073f2bbd59c4cc5b4f8bea15"
+    },
+    {
+      "bytes": 8805,
+      "path": "guard_ginkgo_v43_weathered_lamellar_bark_same_rays.py",
+      "sha256": "a4965ee866aef324b2728bbc68c6452699fff107f48078c867de10de678b2159"
+    },
+    {
+      "bytes": 10840,
+      "path": "render_ginkgo_v43_weathered_lamellar_bark_same_rays.py",
+      "sha256": "9f8a32e5f6c722580cbdbdbdbe84036c1e8d7059bddfac9b61b486f2a1edd11a"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v43-actual-native-weathered-material-author-readable-closure",
+  "scope": "Actual distinct weathered V43 native author and exact source dependencies; prior held V42 optic not accepted/retried. Full independent actual V43 stock then distinct optics pending."
+}

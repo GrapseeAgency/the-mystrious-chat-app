@@ -1,0 +1,29 @@
+{
+  "actualAll282SavedSourceCurvesExactRawPointTables": true,
+  "actualAllSavedInterpolationCodesUniform": true,
+  "actualNativeReturnedValueDiagnosisPending": true,
+  "actualOriginalSourceScheduleAndToleranceUnchanged": true,
+  "kind": "Actual persisted V3 Redbud source raw SDNA FCurve/BezTriple byte-level data proof and current V6.2 stock failure source diagnosis in preparation; actual native runtime evaluation diagnosis remains pending; no native mutation",
+  "members": [
+    {
+      "bytes": 7196,
+      "path": "redbud-copper-root-reconstruction-feec6f/audit_redbud_adaptive_persisted_sdna_source_v1.py",
+      "sha256": "7c119367ffd5c6d6ceb7015e711ca708c7c9da1b73aa4be9572da90ffe0dafca"
+    },
+    {
+      "bytes": 223478,
+      "path": "redbud-copper-root-reconstruction-feec6f/REDBUD-ADAPTIVE-PERSISTED-SDNA-SOURCE-V1.json",
+      "sha256": "dbc7a6e7f35693f7b340695d4a24890b80fcbe4f0d9978834a2cd7890e56433f"
+    },
+    {
+      "bytes": 2562,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-V62-SAVED-STOCK-HOLD-FLOAT-INPUT-DIAGNOSTIC-SOURCE.json",
+      "sha256": "b825d79790e6726f7f6f7339372d7ea016a4464a9afcebf9e152d55bb66ae4e1"
+    },
+    {
+      "bytes": 3195,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-ACTUAL-NO-DEDUP-NATIVE-AUTHOR-PASS.json",
+      "sha256": "c131fb7f53a97e000ec8f1848eea3871dbe7c1ac0c8e84261adfc76f22702d23"
+    }
+  ]
+}

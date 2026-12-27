@@ -1,0 +1,42 @@
+{
+  "exact_original_stage_manifest_sha256": "90be7489da8dcb5c5b2dd5763491ea86b28f24059553744da936e503ddde91bb",
+  "files": [
+    {
+      "bytes": 2034,
+      "path": "Sweetgum-V2-Actual-Native-Repaired-Material-Full-Stock-Readable-Closure.json",
+      "sha256": "2f051de7b4112ff672d2950795c679143c123727f8bffc0b91fe526f2e63fb3f"
+    },
+    {
+      "bytes": 3866,
+      "path": "prepare_sweetgum_v2_optic_exact_clean_source_stage_v3.py",
+      "sha256": "4ff993dfc2fdb6fd688268536d7158f71edd991a0e7e54145a50fb76be142647"
+    },
+    {
+      "bytes": 4677,
+      "path": "Sweetgum-V2-Optic-PreNative-Roster-Hold-Distinct-Clean-Stage-V3-Proof.json",
+      "sha256": "345b0a7667392e8a7c7e5c44ba52d407dd25ce8e8c5a0c978ca1eb64f18226ab"
+    },
+    {
+      "bytes": 9976,
+      "path": "guard_sweetgum_v2_evaluated_bark_same_rays_exact_clean_stage_v3.py",
+      "sha256": "a9bef07f0546d28c3d41f774374c7a158229ebbb06c69088f735badb7429c6f9"
+    },
+    {
+      "bytes": 10629,
+      "path": "render_sweetgum_v2_evaluated_bark_same_rays_receipt_field_v2.py",
+      "sha256": "6c73fe3c83ef58fabe298c8c50abd3f5bbdb1a4432dd26912a7e64f6311e0533"
+    },
+    {
+      "bytes": 1704,
+      "path": "../paired-native-source-reconstruction-basal-roots-v1/sweetgum-main872-source-only-independent-reproduction-receipt.json",
+      "sha256": "5dc35e73ce158ab637a6e81c97c59c67e86b239651e3e16433d5551cb56b0c70"
+    },
+    {
+      "bytes": 11359,
+      "path": "../sweetgum-visible-root-taper-v2/guard_sweetgum_root_taper_v21_after_repaired_age_exact_clean_stage_author_stock.py",
+      "sha256": "7ce17ca50a00069ce781397fdc2ecb737ab5098d832b552ab439b024fbe942c5"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v2-optic-exact-clean-stage-v3-readable-closure",
+  "scope": "Distinct clean-stage source prepared and original unchanged source/cache/bark verifier passed before native. Historical eight original pyc roster extras preserved. Same actual full stock and optics/caps; old pre-native hold empty; no optical native result yet."
+}

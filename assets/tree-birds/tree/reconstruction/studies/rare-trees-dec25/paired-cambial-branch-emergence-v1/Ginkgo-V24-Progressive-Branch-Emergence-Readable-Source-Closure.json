@@ -1,0 +1,47 @@
+{
+  "actual_original_cache_sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+  "files": [
+    {
+      "bytes": 2964,
+      "path": "Ginkgo-V231-Branch-Emergence-Readable-Source-Closure.json",
+      "sha256": "167766490d57ff6a0de4e311d02813d928e2a9c27e762d6141ee22724d8c4e27"
+    },
+    {
+      "bytes": 6267,
+      "path": "optimize_ginkgo_developmental_upper_collar_path_v24.py",
+      "sha256": "d2a342698d6b39d1746262637714980d4320125d5426929a6be4d639e7794afa"
+    },
+    {
+      "bytes": 43893,
+      "path": "Ginkgo-Actual-Developmental-Upper-Collar-Path-V24-Source-Proof.json",
+      "sha256": "ba54c77815c3f005d873c3df059b90c8a007fd191a324b504c3fdd00e83c1b58"
+    },
+    {
+      "bytes": 3885,
+      "path": "replay_ginkgo_developmental_branch_v24_all24.py",
+      "sha256": "2d73b5bc4976dea7d7e99ea98aa36747d680beb93d89f74e44a90b5f35fd811e"
+    },
+    {
+      "bytes": 112855,
+      "path": "Ginkgo-V24-Actual-Cold-Replay-All24-Branch-Source-Proof.json",
+      "sha256": "9893c872c1b82f7e00aa56f3765c6b106f5fc58562ff65f9bd384e15a93eb884"
+    },
+    {
+      "bytes": 6191,
+      "path": "apply_ginkgo_v24_combined_branch_emergence_native.py",
+      "sha256": "a0f3087449a3dd62a94b22bdd4ccfd3fac88101a9b7a654c7c1ba100e9906241"
+    },
+    {
+      "bytes": 5530,
+      "path": "stock_ginkgo_v24_combined_branch_emergence_topology.py",
+      "sha256": "98038e12a2207828f07d34fb1502e099c895fdfdf114f2583c9a334ef59cc04b"
+    },
+    {
+      "bytes": 12587,
+      "path": "guard_ginkgo_v24_combined_branch_emergence_author_stock.py",
+      "sha256": "caecef3a9baef9d5306bd2aed3cafbad37ab985cd1d8307bf7c66324a5eb54cc"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v24-progressive-branch-emergence-readable-source-closure",
+  "scope": "Deterministic optimized progressive actual original source collar cold replay; original 2575\u2192728 local strict pair count and adult24 zero, residual immature contacts not waived. Future native author/full-stock/optical source bounded; actual native not yet."
+}

@@ -1,0 +1,55 @@
+{
+  "actualOriginalSourceScheduleUnchanged": true,
+  "actualPotentialRepresentationDifferenceMeasuredFromSourceOnly": {
+    "actualAuthorFloat32MidpointSample": 101.48724365234375,
+    "exactSourceTheoreticalMidpoint": 101.48724746704102,
+    "nativeReturnDiagnosisPending": true
+  },
+  "actualSavedNativeDiagnosisPending": true,
+  "actualToleranceUnchanged": 2e-06,
+  "actualV62FailedPredicate": "actual reopened full exact adaptive FCurve evaluation Primary living material station 136",
+  "actualV62Held": true,
+  "kind": "Actual V6.2 saved native stock hold at station136 precise FCurve evaluation source, no root or artist acceptance; representable input diagnosis and same-threshold conditional V6.3 stock only",
+  "members": [
+    {
+      "bytes": 3001,
+      "path": "rising-sun-redbud/reconstructed-native-primary-adaptive-v3-stock-v62/actual-native-stock.log",
+      "sha256": "a0877a558e8b7c2fe13c86e50e46243576a9e52968fa499d8fee3cf27ea812ad"
+    },
+    {
+      "bytes": 20032,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_2.py",
+      "sha256": "45495e41e4d6bd9c64ea38a7a34aaca9463d4da973a5b21ecc2c26a61fdb0644"
+    },
+    {
+      "bytes": 5881,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_native_stock_v6_2.py",
+      "sha256": "0860bc33f43fd288e629d9e199f0498d28eb1ac35b5dbf009d199fbbf663d9d2"
+    },
+    {
+      "bytes": 8602,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_redbud_adaptive_saved_float_input_diagnostic_v3.py",
+      "sha256": "a4cdd269f9852939c9aad0fcdb7bb033bbb95e218f9366a102a64e0ac9940190"
+    },
+    {
+      "bytes": 3099,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_redbud_adaptive_saved_float_input_diagnostic_v3.py",
+      "sha256": "1544d89181313fa7c288c35fad3f7fcd84b6fbc64c4335abf099aad6b757d06a"
+    },
+    {
+      "bytes": 22230,
+      "path": "redbud-copper-root-reconstruction-feec6f/probe_reconstructed_native_stock_v6_3_float_input_candidate.py",
+      "sha256": "5e35c44d54dda72a4e8516ea0847340ed55ff580ea27362156bfc005ea593852"
+    },
+    {
+      "bytes": 7180,
+      "path": "redbud-copper-root-reconstruction-feec6f/run_reconstructed_native_stock_v6_3_float_input_candidate.py",
+      "sha256": "7c89be10a49e0dfc0547a2aac9e6e3e1d705a2a5333c2e2a35a7d80b065c71fa"
+    },
+    {
+      "bytes": 3195,
+      "path": "redbud-copper-root-reconstruction-feec6f/DEC27-REDBUD-ACTUAL-NO-DEDUP-NATIVE-AUTHOR-PASS.json",
+      "sha256": "c131fb7f53a97e000ec8f1848eea3871dbe7c1ac0c8e84261adfc76f22702d23"
+    }
+  ]
+}

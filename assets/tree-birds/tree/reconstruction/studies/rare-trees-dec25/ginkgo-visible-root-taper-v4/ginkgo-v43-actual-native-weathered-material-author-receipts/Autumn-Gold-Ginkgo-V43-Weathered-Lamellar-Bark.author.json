@@ -1,0 +1,62 @@
+{
+  "actual_material_roles": [
+    {
+      "actual_age_field": "anuxeve_actual_evaluated_wood_growth_age",
+      "atlas_rgba_sha256": "4c966dd58cc81ae8d4ab38b5e251a15d6b6fbb3c351b20e3ba8d94b2a37036f1",
+      "bump_distance_m": 0.007499999832361937,
+      "role": 0,
+      "strength_max": 0.7200000286102295
+    },
+    {
+      "actual_age_field": "anuxeve_actual_evaluated_wood_growth_age",
+      "atlas_rgba_sha256": "4c966dd58cc81ae8d4ab38b5e251a15d6b6fbb3c351b20e3ba8d94b2a37036f1",
+      "bump_distance_m": 0.005100000184029341,
+      "role": 1,
+      "strength_max": 0.7200000286102295
+    }
+  ],
+  "actual_preserved_v42_root_geometry_and_age_frames": [
+    {
+      "actual_evaluated_root_geometry_sha256": "52dde8c36df879b242efa85c2567b2e71dea243b2100090f5ba448a2072cfc96",
+      "actual_scene_age": 0.0,
+      "actual_shader_age_attribute_max": 0.0,
+      "actual_shader_age_attribute_min": 0.0,
+      "actual_shader_age_attribute_sha256": "d44ceb58eb2f387f6f27e3eeb8f271a7d077848357525fe633489914e8c43c39",
+      "frame": 1
+    },
+    {
+      "actual_evaluated_root_geometry_sha256": "6bc7e3631683d441e3082fb7c4655455bbc099b080fef6100812802fa7dabe35",
+      "actual_scene_age": 0.22100000083446503,
+      "actual_shader_age_attribute_max": 0.22100000083446503,
+      "actual_shader_age_attribute_min": 0.22100000083446503,
+      "actual_shader_age_attribute_sha256": "7d752cfc98153cc6a0129f1e53d208f3c5aae2479e416248985caaa759ca3369",
+      "frame": 82
+    },
+    {
+      "actual_evaluated_root_geometry_sha256": "a77db726ba19a5f4ded0ac3d79cf595c8d18ade2890fb3bd527a926e9c4506d5",
+      "actual_scene_age": 1.0,
+      "actual_shader_age_attribute_max": 1.0,
+      "actual_shader_age_attribute_min": 1.0,
+      "actual_shader_age_attribute_sha256": "3334a164ae5b54ab8f9baf187c6f469406ce68b18f7ab03dc665e1f1fa383938",
+      "frame": 506
+    },
+    {
+      "actual_evaluated_root_geometry_sha256": "8273bb2c2b59dcddeda8952489e5ef3884c1e4fcea2501c31f4a24780367c3ec",
+      "actual_scene_age": 1.0,
+      "actual_shader_age_attribute_max": 1.0,
+      "actual_shader_age_attribute_min": 1.0,
+      "actual_shader_age_attribute_sha256": "3334a164ae5b54ab8f9baf187c6f469406ce68b18f7ab03dc665e1f1fa383938",
+      "frame": 615
+    }
+  ],
+  "output_bytes": 63357014,
+  "output_sha256": "a7d4957a2940c0dc4d63a5b0b0a47b62dc4571d60ff3c119dd13b7527e4c61d1",
+  "schema": "anuxeve.ginkgo.v43.weathered-lamellar-bark-native-author",
+  "scope": "Actual material-only artist correction after observed overstrong V42 grooves; same repaired root geometry and per-vertex age field. Independent full native stock and same-ray optics pending.",
+  "source_atlas_proof_sha256": "61b1d521ae660067f3d45ecefa7369a29da4389f0c3cd3cefab0512edc741b93",
+  "source_parent_author_sha256": "2f7b5b1e2bd22d24b3d3fae8f60fdf4e1261546e4c9b1cc2827f97261b1a2c04",
+  "source_parent_full_stock_sha256": "d5f554fd6cda72587d006bb944e00f50ee8831dfd857b84c85bbdc7a9537e316",
+  "source_parent_sha256": "f9599aa118c9b3b1c010841bd5ed3116d3790e0ec5ecec9edce48c3a773201c7",
+  "source_rgba_sha256": "4c966dd58cc81ae8d4ab38b5e251a15d6b6fbb3c351b20e3ba8d94b2a37036f1",
+  "source_unchanged": true
+}
