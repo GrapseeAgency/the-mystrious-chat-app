@@ -1,0 +1,25 @@
+{
+  "actual_157_packed_wood_actor_count": 157,
+  "actual_direct_needle_source_rows": {
+    "actual_all_1570_direct_source_rows_sha256": "53dc5d3ecc197429bc382c70a826248e1b679beb61dc2b0dff528009ceda4bad",
+    "actual_exact_826_new_first_flush_source_sha256": "2c6c25eb595d6a6cd8f3fd33af6851ad77f793b73fbf02abcb1d2c3e58c36174",
+    "actual_new_826_source_count": 826,
+    "actual_old_744_native_prefix_sha256": "65f15c4d951d38d79d54df75b62843d91f6ff6a1180bfe4079193713f6dc11d3",
+    "actual_old_original_native_prefix_unchanged": true
+  },
+  "actual_existing_native_non_direction_fields_exact_count": 10416,
+  "actual_formal_art_acceptance": false,
+  "actual_guard_exit_zero_root_confirmed": true,
+  "actual_native_157_packed_rows_digest": "fd7fd434f2a78bdd5bcbc9816e7bb5e8b1018d56a6e2d6b5b9fa75b3e8c4d644",
+  "actual_native_author_json_line_sha256": "0dd5f00e77e4460eb6e82ce650e65fd15c007028469cb2839e590ab1bfbb87b2",
+  "actual_native_author_log_bytes": 184145,
+  "actual_native_author_log_sha256": "19cdfe1e89336e20c21d5985d605a7b1a338923e95b016874b0597cb40949ab9",
+  "actual_native_direct_needle_true_host_owner_count": 30,
+  "actual_native_master_bytes": 53093029,
+  "actual_native_master_sha256": "52cc02874ba546351337dfc3567746f6701c71ff2915363e141987d3e1567465",
+  "actual_old_interwhorl_source_twig_count": 18,
+  "actual_original_744_direction_rows_exact_count": 744,
+  "actual_original_root_socket_driver_count": 7,
+  "actual_packed_source_proof_sha256": "01065f3fccb6b4b33659efcf18e69fa3ba522a5fa5f57da8f928746d9b7b61b6",
+  "scope": "Actual root-confirmed native author exit0, preserved original shape keys and real packed juvenile cambium/direct needle source; independent stock/optic pending."
+}

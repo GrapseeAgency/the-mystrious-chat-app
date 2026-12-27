@@ -1,0 +1,35 @@
+{
+  "paths": [
+    {
+      "bytes": 2902,
+      "path": "spruce-github-reconstruction-r1/native_patch_spruce_r551_actual_young_needle_shapes.py",
+      "sha256": "20eb63774c675519e6634cdceb5cfd9b48af4bc6c0b4db7d8cdc4b3728f2d69c"
+    },
+    {
+      "bytes": 10118,
+      "path": "spruce-github-reconstruction-r1/verify_native_spruce_r551_preserved_packed_cambium_stock.py",
+      "sha256": "05cc6c8c8bbe7d86a01596c1fc72a5210d87729b3f6fa38f10cb03274716f8f1"
+    },
+    {
+      "bytes": 9831,
+      "path": "spruce-github-reconstruction-r1/verify_fresh_replayed_spruce_native_r551.py",
+      "sha256": "903b091cd548335633a1e1b4bc78c7ad4d7db587a4bde1a550f1e3c24fe4f865"
+    },
+    {
+      "bytes": 10247,
+      "path": "fresh-replay-native-root-lane-v1/run_spruce_r551_direct_native_guarded.sh",
+      "sha256": "38bfc15abbd08b606d2368a99bca9cd7af9df0448e0dc652d0df066fc6657271"
+    },
+    {
+      "bytes": 6271,
+      "path": "fresh-replay-native-root-lane-v1/render_spruce_r551_actual_matched_f43.py",
+      "sha256": "14e2eeb701c1e593c1de9e4303a4a6f7cf7154f0ef7574de6e35e916358f1de8"
+    },
+    {
+      "bytes": 2445,
+      "path": "fresh-replay-native-root-lane-v1/run_spruce_r551_actual_matched_f43_guarded.sh",
+      "sha256": "489a1dd885ca5fd1d47d18fb6a5eefb399673373d33faf28a3e86519314bfb73"
+    }
+  ],
+  "scope": "Direct R551 native source author/stock/matched scout unexecuted; actual R54 source native master/static/date required and all original packed geometry/needles preserved."
+}

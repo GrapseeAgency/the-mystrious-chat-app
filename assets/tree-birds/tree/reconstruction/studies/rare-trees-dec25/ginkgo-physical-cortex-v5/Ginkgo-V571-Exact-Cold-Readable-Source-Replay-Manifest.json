@@ -1,0 +1,183 @@
+{
+  "cold_replay_steps": [
+    "Materialize the exact prior G V3 source cache from repository ordinary readable stock and candidate geometry: python -B paired-native-source-reconstruction-basal-roots-v3-ginkgo/reconstructed_source_cache.py --species ginkgo --stock autumn-gold-ginkgo-v51-cambial-crown/ --cache <fresh-source-cache> --mode write. Require exact manifest def3f09a... .",
+    "From ginkgo-physical-cortex-v5/ run python -B ginkgo_v57_connected_longitudinal_physical_cortex_ribbons_source.py --cache <fresh-source-cache> --root-proof ../ginkgo-visible-root-taper-v4/Ginkgo-V47-Gradual-Root-Grade-Recession-Source-Proof.json --out <fresh-v57-plan> --proof <fresh-v57-point>. Require actual original V57 hashes 06a6bc0e... and 8b17f0aa... . No large derived source plan needs upload.",
+    "The preserved partial negative and exact two-date forensic are readable ordinary source receipts. The prior strict process was not a success; reproduce the two-date forensic from exact regenerated V57 input if needed.",
+    "Run new V571 geometry source with exact V57 plan/point proof, actual negative+forensics and actual root proof, fresh output/point paths. No result is claimed until run. Then separately run full strict39 source geometry audit with new exact plan/point pins, fresh progress and final receipt paths. Native stock/optics distinct."
+  ],
+  "files": [
+    {
+      "bytes": 29444,
+      "path": "autumn-gold-ginkgo-v51-cambial-crown/author_rare_tree.py",
+      "sha256": "a1919ab9d2f48249529746ce8b5f12adf7529f24d86956ee02a7913756dbc23e"
+    },
+    {
+      "bytes": 23491,
+      "path": "autumn-gold-ginkgo-v51-cambial-crown/botanical_geometry.py",
+      "sha256": "28a00283b473f557006f3e994c641035f9fd81fb9d8f79e711765611333d0dc4"
+    },
+    {
+      "bytes": 8002,
+      "path": "autumn-gold-ginkgo-v51-cambial-crown/botanical_nodes.py",
+      "sha256": "c96dc43a3639a5c87a79cb49212adb1eec776b8288ca36c549ee0d2e80e9d937"
+    },
+    {
+      "bytes": 5832,
+      "path": "autumn-gold-ginkgo-v51-cambial-crown/botanical_presets.py",
+      "sha256": "5e93cdef93fb6f8a27ba070d703ded6cf38a36e5465bd84d9999993d8fef4d74"
+    },
+    {
+      "bytes": 17913,
+      "path": "autumn-gold-ginkgo-v51-cambial-crown/cambial_geometry.py",
+      "sha256": "c60c94e35358a8b8d5da2cf6ee58672907bb214e302c9bd2efac711069f3ec67"
+    },
+    {
+      "bytes": 8127,
+      "path": "paired-native-source-reconstruction-basal-roots-v1/audit_exact_local_root_lifecycle.py",
+      "sha256": "3ee970df3049b6af5c55322d8c736005c55a71b07af53be3abf81a5e31e5a7b8"
+    },
+    {
+      "bytes": 8875,
+      "path": "paired-native-source-reconstruction-basal-roots-v1/audit_reconstructed_basal_roots.py",
+      "sha256": "2d01b0f93301d70e444dcbe33fcb176c88393ebf1c55e701290dcc2b7aafeed1"
+    },
+    {
+      "bytes": 22389,
+      "path": "paired-native-source-reconstruction-basal-roots-v1/reconstructed_cambial_geometry.py",
+      "sha256": "f1cbf956abc7b5de86c64159af77c5259f5b1e0487bf658109695de205ee4cd8"
+    },
+    {
+      "bytes": 10766,
+      "path": "paired-native-source-reconstruction-basal-roots-v1/reconstructed_source_cache.py",
+      "sha256": "0ea00ed0ec3066d2689a3162b82da05c5bf5456df2ba4f25549ed2b73c310ca6"
+    },
+    {
+      "bytes": 1508,
+      "path": "paired-native-source-reconstruction-basal-roots-v2-ginkgo/derive_ginkgo_v2_source.py",
+      "sha256": "3c05d14dcfdf5c791790d9622191fec7886008db91c1be4f56bd41c6b580b926"
+    },
+    {
+      "bytes": 22641,
+      "path": "paired-native-source-reconstruction-basal-roots-v2-ginkgo/reconstructed_cambial_geometry.py",
+      "sha256": "da1d9cd76dab85053fa06b97471511786b0c6ab7771cecf6d4c9f2a4b2d960bd"
+    },
+    {
+      "bytes": 1716,
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/derive_ginkgo_v3_source.py",
+      "sha256": "9364df9eb370524a71c98233c3993d94b636729a0d34e516a340eb534167957e"
+    },
+    {
+      "bytes": 1260,
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/derive_ginkgo_v3_cache.py",
+      "sha256": "00e63f1822e5809de0ae06cecae7f37a8d42b1ba8e585b4e6f62281d98d2607e"
+    },
+    {
+      "bytes": 23056,
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/reconstructed_cambial_geometry.py",
+      "sha256": "6584e881c827799b022c0c0979e124aa83c1a7f3e9eff954f19aaf89eaa6e1ce"
+    },
+    {
+      "bytes": 10779,
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/reconstructed_source_cache.py",
+      "sha256": "f6de99b6d07babd8d8180b538ce6b180e4a60f5a756f0fa520face74d7e7d014"
+    },
+    {
+      "bytes": 5014,
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/ginkgo-Reconstructed-Cambial-Source-Cache-Manifest.json",
+      "sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a"
+    },
+    {
+      "bytes": 29406,
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/ginkgo-reconstructed-basal-roots-v3-source-audit.json",
+      "sha256": "856e2edfc74fcde780650de17bcbbe2f2ffb9724a73d0465fa2450dd5ba5e443"
+    },
+    {
+      "bytes": 167829,
+      "path": "paired-native-source-reconstruction-basal-roots-v3-ginkgo/ginkgo-exact-local-root-lifecycle-v3.json",
+      "sha256": "e5b16c7e8995ecba83bd2da6f15a284a2e74a819e3f40e5e082384e8079f2009"
+    },
+    {
+      "bytes": 10057,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_root_taper_v41_monotone.py",
+      "sha256": "025a02e2cb3581e5d18bc0f8d571a4525cf4613c3fbf2a58589145b012a5f276"
+    },
+    {
+      "bytes": 172355,
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-Root-Taper-v41-Monotone-Source-Audit.json",
+      "sha256": "0de9202069b7f86899fbea67449ff683c17341a73495bf0ca8dc5ae7718ba1c1"
+    },
+    {
+      "bytes": 8317,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v46_rounded_root_shoulder_source.py",
+      "sha256": "e3092fc04c004a42e91b59336248df8f7cfac7fa533da8bd4c05de8f166cf77a"
+    },
+    {
+      "bytes": 333338,
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-V46-Rounded-Root-Shoulder-Basal-Cambial-Source-Proof.json",
+      "sha256": "e8dd21f1cff029a1ed1023a7219b99bf352f85e5d00151819597f5986c625416"
+    },
+    {
+      "bytes": 5869,
+      "path": "ginkgo-visible-root-taper-v4/ginkgo_v47_gradual_root_grade_recession_source.py",
+      "sha256": "0c1151f428d4ac57ac23bc32fc8fca1a4ced77e4a341ea8888d7298bccc41152"
+    },
+    {
+      "bytes": 651257,
+      "path": "ginkgo-visible-root-taper-v4/Ginkgo-V47-Gradual-Root-Grade-Recession-Source-Proof.json",
+      "sha256": "2dd6f05ac4e61fd26e6ffd3fcc4d89e7913cc16d88c358c42f94ab7e82df073f"
+    },
+    {
+      "bytes": 9897,
+      "path": "ginkgo-physical-cortex-v5/ginkgo_physical_cortex_v51_prebirth.py",
+      "sha256": "a0f0d1d7f32ced9790738f2f4476681bfc50f5ab73c59d2ee0690bbe2684be49"
+    },
+    {
+      "bytes": 9984,
+      "path": "ginkgo-physical-cortex-v5/ginkgo_v57_connected_longitudinal_physical_cortex_ribbons_source.py",
+      "sha256": "9453da2fd356ccc4c5a2e5832f6478e09876590c8e1822f95a65af1b988499b1"
+    },
+    {
+      "bytes": 965,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-V57-Connected-Longitudinal-Physical-Cortex-Ribbons-Source-Proof.json",
+      "sha256": "8b17f0aaec8e5e3edb31b3c789ff94bdeb8a747e3aca517e8434648add659e1c"
+    },
+    {
+      "bytes": 7986,
+      "path": "ginkgo-physical-cortex-v5/audit_pair_connected_physical_cortex_ribbon_interiors_source.py",
+      "sha256": "d3c2f1a3c27ae689eff1fbde3d0ca91335b9923ca796f3e630be64cd812a98db"
+    },
+    {
+      "bytes": 3368,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-V57-Actual-Strict-Source-Partial-Negative-And-Safety-Hold-Receipt.json",
+      "sha256": "4813ffb8209890f3474b44cf8624c94c0c365e3f98ad52941af5e2663ade49d9"
+    },
+    {
+      "bytes": 6987,
+      "path": "ginkgo-physical-cortex-v5/diagnose_ginkgo_v57_actual_partial_held_dates_only_wood_faces_source.py",
+      "sha256": "a15d7a8df058730b59d702c0de64703edce94a4cbb26587d2ba2d762e40cdce5"
+    },
+    {
+      "bytes": 13214,
+      "path": "ginkgo-physical-cortex-v5/Ginkgo-V57-Actual-Partial-Held-Dates-Wood-Face-Forensics-Source-Receipt.json",
+      "sha256": "e9440090a7a629f77268570e5bff24fd8a2e6603fa49f581df2c5776533f47e5"
+    },
+    {
+      "bytes": 7257,
+      "path": "ginkgo-physical-cortex-v5/ginkgo_v571_connected_cortex_true_triangle_halfspace_support_source.py",
+      "sha256": "34b0d690918a356a82a37852e09c3b38f13ea1e49c7f73048c096455915d0669"
+    },
+    {
+      "bytes": 8733,
+      "path": "ginkgo-physical-cortex-v5/audit_ginkgo_v571_connected_true_halfspace_ribbon_interiors_source.py",
+      "sha256": "4f9b7695e4430a5610581b54ccae7fd744c3c089afb14597f6753b97f96cd738"
+    }
+  ],
+  "local_derived_only": {
+    "Ginkgo V3 actual source cache manifest sha256": "def3f09abc1a1358c6ea6cb9e690f29174df01df7db9214a0a8b7b97cd4f941a",
+    "Ginkgo V57 actual source plan exact sha256": "06a6bc0eb15a29236f14189348c1e448ce7ad0cbea86ef043b8ef3f4e49d0fce",
+    "Ginkgo V57 actual source point proof sha256": "8b17f0aaec8e5e3edb31b3c789ff94bdeb8a747e3aca517e8434648add659e1c"
+  },
+  "schema": "anuxeve.ginkgo.v571-readable-cold-source-closure",
+  "source_root": "Rare tree source root relative paths; no absolute sandbox paths and no native/binary materials. The earlier source proofs are exact prior dependencies, not future artist acceptance.",
+  "status": "Prior actual source cache and V57 plan were generated and hash verified locally; this manifest lists cold replay dependencies and required exact results. No separate clean GitHub replay of V57 or V571 claimed here. V571 corrected points and full strict source proof pending. No native or optical acceptance."
+}

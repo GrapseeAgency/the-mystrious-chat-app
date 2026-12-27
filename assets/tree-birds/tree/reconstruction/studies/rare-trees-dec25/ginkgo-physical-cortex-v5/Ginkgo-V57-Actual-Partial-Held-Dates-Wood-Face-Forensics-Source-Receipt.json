@@ -1,0 +1,533 @@
+{
+  "actual_original_root_source_sha256": "2dd6f05ac4e61fd26e6ffd3fcc4d89e7913cc16d88c358c42f94ab7e82df073f",
+  "actual_partial_negative_strict_receipt_sha256": "4813ffb8209890f3474b44cf8624c94c0c365e3f98ad52941af5e2663ade49d9",
+  "actual_source_plan_sha256": "06a6bc0eb15a29236f14189348c1e448ce7ad0cbea86ef043b8ef3f4e49d0fce",
+  "actual_wood_hit_rows": [
+    {
+      "actual_intersecting_wood_and_ribbon_triangle_witnesses": [
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            0,
+            1,
+            5
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": false,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 80,
+          "actual_wood_triangle_vertex_ids": [
+            110,
+            111,
+            153
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            0,
+            1,
+            5
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": false,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 80,
+          "actual_wood_triangle_vertex_ids": [
+            110,
+            153,
+            152
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            1,
+            6,
+            5
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": false,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 80,
+          "actual_wood_triangle_vertex_ids": [
+            110,
+            111,
+            153
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            1,
+            6,
+            5
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": false,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 80,
+          "actual_wood_triangle_vertex_ids": [
+            110,
+            153,
+            152
+          ]
+        }
+      ],
+      "actual_strict_original_hold": {
+        "age": 0.576,
+        "physical_ribbon": 0,
+        "ribbon_diagonal": 1,
+        "strict_ribbon_wood_crossings": 4,
+        "wood_diagonal": 0
+      }
+    },
+    {
+      "actual_intersecting_wood_and_ribbon_triangle_witnesses": [
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            5,
+            6,
+            10
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": true,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 176,
+          "actual_wood_triangle_vertex_ids": [
+            206,
+            207,
+            249
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            5,
+            6,
+            10
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": true,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 176,
+          "actual_wood_triangle_vertex_ids": [
+            206,
+            249,
+            248
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            6,
+            11,
+            10
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": true,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 176,
+          "actual_wood_triangle_vertex_ids": [
+            206,
+            207,
+            249
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            6,
+            11,
+            10
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": true,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 176,
+          "actual_wood_triangle_vertex_ids": [
+            206,
+            249,
+            248
+          ]
+        }
+      ],
+      "actual_strict_original_hold": {
+        "age": 0.576,
+        "physical_ribbon": 56,
+        "ribbon_diagonal": 1,
+        "strict_ribbon_wood_crossings": 4,
+        "wood_diagonal": 0
+      }
+    },
+    {
+      "actual_intersecting_wood_and_ribbon_triangle_witnesses": [
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            0,
+            1,
+            5
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": false,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 80,
+          "actual_wood_triangle_vertex_ids": [
+            110,
+            111,
+            153
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            0,
+            1,
+            5
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": false,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 80,
+          "actual_wood_triangle_vertex_ids": [
+            110,
+            153,
+            152
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            1,
+            6,
+            5
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": false,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 80,
+          "actual_wood_triangle_vertex_ids": [
+            110,
+            111,
+            153
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            1,
+            6,
+            5
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ],
+            [
+              80,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": false,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 80,
+          "actual_wood_triangle_vertex_ids": [
+            110,
+            153,
+            152
+          ]
+        }
+      ],
+      "actual_strict_original_hold": {
+        "age": 0.6054999999999999,
+        "physical_ribbon": 0,
+        "ribbon_diagonal": 1,
+        "strict_ribbon_wood_crossings": 4,
+        "wood_diagonal": 0
+      }
+    },
+    {
+      "actual_intersecting_wood_and_ribbon_triangle_witnesses": [
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            5,
+            6,
+            10
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": true,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 176,
+          "actual_wood_triangle_vertex_ids": [
+            206,
+            207,
+            249
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            5,
+            6,
+            10
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": true,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 176,
+          "actual_wood_triangle_vertex_ids": [
+            206,
+            249,
+            248
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            6,
+            11,
+            10
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": true,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 176,
+          "actual_wood_triangle_vertex_ids": [
+            206,
+            207,
+            249
+          ]
+        },
+        {
+          "actual_ribbon_triangle_local_vertex_ids": [
+            6,
+            11,
+            10
+          ],
+          "actual_ribbon_triangle_source_quad_roles": [
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ],
+            [
+              176,
+              null
+            ]
+          ],
+          "actual_wood_is_ribbon_primary_host": true,
+          "actual_wood_is_ribbon_secondary_shared_host": true,
+          "actual_wood_material_role": 0,
+          "actual_wood_source_face_id": 176,
+          "actual_wood_triangle_vertex_ids": [
+            206,
+            249,
+            248
+          ]
+        }
+      ],
+      "actual_strict_original_hold": {
+        "age": 0.6054999999999999,
+        "physical_ribbon": 56,
+        "ribbon_diagonal": 1,
+        "strict_ribbon_wood_crossings": 4,
+        "wood_diagonal": 0
+      }
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v57-actual-connected-cortex-source-negative-wood-face-forensics",
+  "scope": "Forensic actual original negative only. True source wood face IDs, source triangle indices and host relationships; no positive correction claim."
+}

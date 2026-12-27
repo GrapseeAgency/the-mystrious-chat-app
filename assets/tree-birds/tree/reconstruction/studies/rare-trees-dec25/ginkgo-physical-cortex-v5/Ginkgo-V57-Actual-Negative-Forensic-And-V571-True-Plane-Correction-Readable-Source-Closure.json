@@ -1,0 +1,44 @@
+{
+  "actual_exact_forensics": "Two exact held dates, age.576 and age.6055, independently recovered all8+8 original hits. Ribbons0 and56 against their actual original primary trunk faces80 and176, wood diagonal0 and ribbon diagonal1. No foreign wood/root near contact.",
+  "actual_held_point_proof_sha256": "8b17f0aaec8e5e3edb31b3c789ff94bdeb8a747e3aca517e8434648add659e1c",
+  "actual_held_source_plan_sha256": "06a6bc0eb15a29236f14189348c1e448ce7ad0cbea86ef043b8ef3f4e49d0fce",
+  "actual_source_files": [
+    {
+      "bytes": 3368,
+      "path": "Ginkgo-V57-Actual-Strict-Source-Partial-Negative-And-Safety-Hold-Receipt.json",
+      "sha256": "4813ffb8209890f3474b44cf8624c94c0c365e3f98ad52941af5e2663ade49d9"
+    },
+    {
+      "bytes": 6987,
+      "path": "diagnose_ginkgo_v57_actual_partial_held_dates_only_wood_faces_source.py",
+      "sha256": "a15d7a8df058730b59d702c0de64703edce94a4cbb26587d2ba2d762e40cdce5"
+    },
+    {
+      "bytes": 13214,
+      "path": "Ginkgo-V57-Actual-Partial-Held-Dates-Wood-Face-Forensics-Source-Receipt.json",
+      "sha256": "e9440090a7a629f77268570e5bff24fd8a2e6603fa49f581df2c5776533f47e5"
+    },
+    {
+      "bytes": 9984,
+      "path": "ginkgo_v57_connected_longitudinal_physical_cortex_ribbons_source.py",
+      "sha256": "9453da2fd356ccc4c5a2e5832f6478e09876590c8e1822f95a65af1b988499b1"
+    },
+    {
+      "bytes": 7986,
+      "path": "audit_pair_connected_physical_cortex_ribbon_interiors_source.py",
+      "sha256": "d3c2f1a3c27ae689eff1fbde3d0ca91335b9923ca796f3e630be64cd812a98db"
+    },
+    {
+      "bytes": 7257,
+      "path": "ginkgo_v571_connected_cortex_true_triangle_halfspace_support_source.py",
+      "sha256": "34b0d690918a356a82a37852e09c3b38f13ea1e49c7f73048c096455915d0669"
+    },
+    {
+      "bytes": 8733,
+      "path": "audit_ginkgo_v571_connected_true_halfspace_ribbon_interiors_source.py",
+      "sha256": "4f9b7695e4430a5610581b54ccae7fd744c3c089afb14597f6753b97f96cd738"
+    }
+  ],
+  "corrected_source_status": "V571 readable geometric correction only, not yet run. Exact old radial shape/width/height/host rows and faces maintained. Actual per-point exterior support uses all four exact possible mother triangle planes and shared host planes, extra lift capped1.8mm. Full independent strict source proof and later native stock/optics are mandatory.",
+  "schema": "anuxeve.ginkgo.v57-actual-source-negative-root-cause-and-v571-correction-readable-closure"
+}

@@ -1,0 +1,30 @@
+{
+  "paths": [
+    {
+      "bytes": 5767,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v67_actual_juvenile_ovate_leaf_source.py",
+      "sha256": "07aebb7d19dbc0f7029bc0ca5c0874bebaf7a05eb4fb731a58e1aee98c689729"
+    },
+    {
+      "bytes": 2807,
+      "path": "eucalyptus-github-reconstruction-r1/audit_v67_actual_early_leaf_owner_scope.py",
+      "sha256": "05928d5f58ae0c1d7c94be45c8947e75cd086ebd3559ef608458e90332ad5fbf"
+    },
+    {
+      "bytes": 1350,
+      "path": "eucalyptus-github-reconstruction-r1/v67-actual-physical-juvenile-ovate-leaf-source-proof.json",
+      "sha256": "8432d5b7909005cd669b6f21e95a4db8ee0740d264b1d86c889cd908107c3118"
+    },
+    {
+      "bytes": 12061,
+      "path": "eucalyptus-github-reconstruction-r1/v67-actual-early-leaf-owner-scope-proof.json",
+      "sha256": "78ea7bfe8e5f4bf864b79d8384b92d129c054ab98051b6a6831b43e1cac8bcde"
+    },
+    {
+      "bytes": 5387,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v67_early_closed_ovate_leaf.py",
+      "sha256": "b3d57b8bf4c131098a804bc0b7f6e0704a34dc4b138da044a949e30a80ece4c9"
+    }
+  ],
+  "scope": "Actual genuine closed physical early juvenile ovate leaf donor, bounded original early owner scope; native helper unexecuted, no visual acceptance."
+}

@@ -1,0 +1,498 @@
+{
+  "scope": "Distinct physically motivated rigid falling twig landing direction and roll search against all actually mature old/new grass and mineral donor surfaces, conservative continuous per-triangle envelope. Uses 10 resolved local rooted blade direction candidates; original held variant preserved. Wood/terrain face/leaf/flower/fruit/native held.",
+  "actual_original_twig_plan_sha256": "19dd5c15321b8cbcb7d078e767664902fdcd5594e177d8c9e145aadd4921469f",
+  "actual_original_grass_source_sha256": "adc9be9918318f44d911e8f20126a023abcb7236667bd5808079b4b9cce86f79",
+  "actual_local_candidate_grass_source_sha256": "a189ec37312bf73e62ee711910856cf63bd345623b776981aeb3ceec036b6c06",
+  "actual_original_ground_source_sha256": "3dec1a25965445a7ed62f2def8a44ae1fe234d407c72488327d9f56e3b8873ef",
+  "actual_native_mature_grass_clock_readback_sha256": "d8eca2ed02230a832f3ba6076c4ee2478a145d3fcb8726d6fba890927bee2f5e",
+  "actual_route_numeric_sha256": "62a650e1b17b07a45bcee51524b1b58b8be15f27a563f7976f3d02869e4cd40a",
+  "actual_all_grass_and_mineral_candidate_disjoint": true,
+  "actual_rows": [
+    {
+      "actual_axis": 451,
+      "actual_best": {
+        "actual_drift_angle_deg": 0.0,
+        "actual_drift_distance_m": 0.24,
+        "actual_terminal_roll_deg": 0.0,
+        "actual_potential_new_blades": [],
+        "actual_potential_old_faces": [],
+        "actual_combined_potential_count": 0
+      },
+      "actual_variants_screened": 1,
+      "actual_source_all_mature_grass_and_mineral_disjoint": true,
+      "actual_all_screened": [
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.24,
+          "actual_terminal_roll_deg": 0.0,
+          "actual_potential_new_blades": [],
+          "actual_potential_old_faces": [],
+          "actual_combined_potential_count": 0
+        }
+      ]
+    },
+    {
+      "actual_axis": 453,
+      "actual_best": {
+        "actual_drift_angle_deg": 0.0,
+        "actual_drift_distance_m": 0.28,
+        "actual_terminal_roll_deg": -90.0,
+        "actual_potential_new_blades": [],
+        "actual_potential_old_faces": [],
+        "actual_combined_potential_count": 0
+      },
+      "actual_variants_screened": 15,
+      "actual_source_all_mature_grass_and_mineral_disjoint": true,
+      "actual_all_screened": [
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.33999999999999997,
+          "actual_terminal_roll_deg": 0.0,
+          "actual_potential_new_blades": [
+            116,
+            120,
+            793,
+            796,
+            797,
+            799
+          ],
+          "actual_potential_old_faces": [
+            515,
+            517,
+            700,
+            701,
+            702,
+            703,
+            740,
+            741,
+            742,
+            743,
+            930,
+            938,
+            939,
+            940,
+            941,
+            942,
+            943,
+            944,
+            1147,
+            1148,
+            1149
+          ],
+          "actual_combined_potential_count": 27
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.2,
+          "actual_terminal_roll_deg": 0.0,
+          "actual_potential_new_blades": [
+            116,
+            120
+          ],
+          "actual_potential_old_faces": [
+            515,
+            517,
+            700,
+            701,
+            702,
+            703,
+            740,
+            743,
+            939,
+            940,
+            941,
+            942,
+            944,
+            1148
+          ],
+          "actual_combined_potential_count": 16
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.2,
+          "actual_terminal_roll_deg": 30.0,
+          "actual_potential_new_blades": [
+            111,
+            112,
+            113,
+            114,
+            115,
+            118,
+            119,
+            983,
+            986,
+            987
+          ],
+          "actual_potential_old_faces": [
+            176,
+            177,
+            178,
+            517,
+            701,
+            702,
+            703,
+            939,
+            940,
+            941,
+            942,
+            944
+          ],
+          "actual_combined_potential_count": 22
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.2,
+          "actual_terminal_roll_deg": -30.0,
+          "actual_potential_new_blades": [],
+          "actual_potential_old_faces": [
+            515,
+            517,
+            700,
+            701,
+            702,
+            703,
+            740,
+            743,
+            940,
+            942,
+            944,
+            1148,
+            1149
+          ],
+          "actual_combined_potential_count": 13
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.2,
+          "actual_terminal_roll_deg": 60.0,
+          "actual_potential_new_blades": [
+            110,
+            111,
+            113,
+            114,
+            115,
+            117,
+            119,
+            980,
+            981,
+            982,
+            983,
+            986,
+            987
+          ],
+          "actual_potential_old_faces": [
+            16,
+            175,
+            176,
+            177,
+            178,
+            515,
+            703,
+            939,
+            941,
+            942
+          ],
+          "actual_combined_potential_count": 23
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.2,
+          "actual_terminal_roll_deg": -60.0,
+          "actual_potential_new_blades": [
+            1090,
+            1093,
+            1094
+          ],
+          "actual_potential_old_faces": [
+            777,
+            778
+          ],
+          "actual_combined_potential_count": 5
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.2,
+          "actual_terminal_roll_deg": 90.0,
+          "actual_potential_new_blades": [
+            110,
+            113,
+            980,
+            981,
+            982,
+            985,
+            986,
+            1090,
+            1099
+          ],
+          "actual_potential_old_faces": [
+            13,
+            15,
+            16,
+            17,
+            18,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            703,
+            893,
+            939,
+            941
+          ],
+          "actual_combined_potential_count": 24
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.2,
+          "actual_terminal_roll_deg": -90.0,
+          "actual_potential_new_blades": [
+            1090,
+            1093
+          ],
+          "actual_potential_old_faces": [
+            777,
+            778,
+            779
+          ],
+          "actual_combined_potential_count": 5
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.28,
+          "actual_terminal_roll_deg": 0.0,
+          "actual_potential_new_blades": [
+            111,
+            116,
+            120,
+            796,
+            799
+          ],
+          "actual_potential_old_faces": [
+            515,
+            517,
+            700,
+            701,
+            702,
+            703,
+            740,
+            741,
+            742,
+            743,
+            939,
+            940,
+            941,
+            942,
+            943,
+            944,
+            1147,
+            1148,
+            1149
+          ],
+          "actual_combined_potential_count": 24
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.28,
+          "actual_terminal_roll_deg": 30.0,
+          "actual_potential_new_blades": [
+            111,
+            114,
+            115,
+            116,
+            117,
+            119,
+            120,
+            792,
+            793,
+            794,
+            795,
+            796,
+            797,
+            798,
+            799,
+            800,
+            801,
+            802,
+            983,
+            986,
+            987
+          ],
+          "actual_potential_old_faces": [
+            16,
+            176,
+            177,
+            178,
+            515,
+            517,
+            701,
+            702,
+            703,
+            742,
+            743,
+            927,
+            928,
+            929,
+            930,
+            939,
+            940,
+            941,
+            942,
+            943,
+            944
+          ],
+          "actual_combined_potential_count": 42
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.28,
+          "actual_terminal_roll_deg": -30.0,
+          "actual_potential_new_blades": [
+            111,
+            114,
+            116,
+            120,
+            796
+          ],
+          "actual_potential_old_faces": [
+            515,
+            517,
+            700,
+            701,
+            702,
+            740,
+            741,
+            742,
+            743,
+            843,
+            845,
+            939,
+            940,
+            941,
+            942,
+            943,
+            944,
+            1147,
+            1148,
+            1149
+          ],
+          "actual_combined_potential_count": 25
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.28,
+          "actual_terminal_roll_deg": 60.0,
+          "actual_potential_new_blades": [
+            110,
+            111,
+            113,
+            114,
+            115,
+            117,
+            119,
+            792,
+            800,
+            801,
+            980,
+            981,
+            982,
+            983,
+            984,
+            985,
+            986,
+            987
+          ],
+          "actual_potential_old_faces": [
+            13,
+            16,
+            17,
+            174,
+            175,
+            176,
+            177,
+            178,
+            702,
+            703,
+            779,
+            926,
+            927,
+            928,
+            929,
+            930,
+            939,
+            940,
+            941,
+            944
+          ],
+          "actual_combined_potential_count": 38
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.28,
+          "actual_terminal_roll_deg": -60.0,
+          "actual_potential_new_blades": [
+            111,
+            117
+          ],
+          "actual_potential_old_faces": [
+            777,
+            779
+          ],
+          "actual_combined_potential_count": 4
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.28,
+          "actual_terminal_roll_deg": 90.0,
+          "actual_potential_new_blades": [
+            110,
+            111,
+            113,
+            114,
+            115,
+            117,
+            980,
+            981,
+            982,
+            984,
+            985,
+            1099,
+            1105
+          ],
+          "actual_potential_old_faces": [
+            13,
+            14,
+            16,
+            17,
+            18,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            703,
+            777,
+            779,
+            893,
+            926,
+            928,
+            930,
+            939,
+            941
+          ],
+          "actual_combined_potential_count": 33
+        },
+        {
+          "actual_drift_angle_deg": 0.0,
+          "actual_drift_distance_m": 0.28,
+          "actual_terminal_roll_deg": -90.0,
+          "actual_potential_new_blades": [],
+          "actual_potential_old_faces": [],
+          "actual_combined_potential_count": 0
+        }
+      ]
+    }
+  ]
+}
