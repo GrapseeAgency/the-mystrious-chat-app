@@ -1,0 +1,213 @@
+{
+  "actual_source_raw_sha256": "62f40d6c22055c6e668d2b9bffb8eb50a587cb5d3f07a6d99f76ff373c82dc51",
+  "candidate_module_sha256": "fbbee79a46b7143a8404ef3251ab3b9467db8ec61e8e6d21372a0e2121174a96",
+  "candidate_raw_sha256": "bb35a5f761f1d51fde513f877db19f70f8a135e0276e61d6258f235e5c6716a3",
+  "exact_old_prefix_sha256": "62f40d6c22055c6e668d2b9bffb8eb50a587cb5d3f07a6d99f76ff373c82dc51",
+  "holds": [],
+  "metrics": [
+    {
+      "axis": 4,
+      "candidate_grade_exposure": {
+        "grade_queries": 6144,
+        "sampled_certain_exposed_area_m2": 0.0011723301551850595,
+        "sampled_max_exposed_radius_m": 0.06401684593797373,
+        "sampled_possible_exposed_area_m2": 0.0011810434935337858
+      },
+      "diagonal": 0,
+      "new_contacts": {},
+      "new_self": 0,
+      "old_contacts": {},
+      "old_self": 0,
+      "original_grade_exposure": {
+        "grade_queries": 2048,
+        "sampled_certain_exposed_area_m2": 0.0020185558388904103,
+        "sampled_max_exposed_radius_m": 0.08162491772324373,
+        "sampled_possible_exposed_area_m2": 0.0020275335362691604
+      }
+    },
+    {
+      "axis": 6,
+      "candidate_grade_exposure": {
+        "grade_queries": 6144,
+        "sampled_certain_exposed_area_m2": 0.000858459370161633,
+        "sampled_max_exposed_radius_m": 0.06865444585582854,
+        "sampled_possible_exposed_area_m2": 0.0008627176679601684
+      },
+      "diagonal": 0,
+      "new_contacts": {},
+      "new_self": 0,
+      "old_contacts": {},
+      "old_self": 0,
+      "original_grade_exposure": {
+        "grade_queries": 2048,
+        "sampled_certain_exposed_area_m2": 0.0012604177481607556,
+        "sampled_max_exposed_radius_m": 0.08096143186589198,
+        "sampled_possible_exposed_area_m2": 0.0012799770602926197
+      }
+    },
+    {
+      "axis": 4,
+      "candidate_grade_exposure": {
+        "grade_queries": 6144,
+        "sampled_certain_exposed_area_m2": 0.0011707445556335585,
+        "sampled_max_exposed_radius_m": 0.06399724861000569,
+        "sampled_possible_exposed_area_m2": 0.001183274534601172
+      },
+      "diagonal": 1,
+      "new_contacts": {},
+      "new_self": 0,
+      "old_contacts": {},
+      "old_self": 0,
+      "original_grade_exposure": {
+        "grade_queries": 2048,
+        "sampled_certain_exposed_area_m2": 0.0020226614540390267,
+        "sampled_max_exposed_radius_m": 0.08160359046961807,
+        "sampled_possible_exposed_area_m2": 0.0020242537209285657
+      }
+    },
+    {
+      "axis": 6,
+      "candidate_grade_exposure": {
+        "grade_queries": 6144,
+        "sampled_certain_exposed_area_m2": 0.000857256822648352,
+        "sampled_max_exposed_radius_m": 0.06868707329267996,
+        "sampled_possible_exposed_area_m2": 0.0008621121262710188
+      },
+      "diagonal": 1,
+      "new_contacts": {},
+      "new_self": 0,
+      "old_contacts": {},
+      "old_self": 0,
+      "original_grade_exposure": {
+        "grade_queries": 2048,
+        "sampled_certain_exposed_area_m2": 0.0012633026073683674,
+        "sampled_max_exposed_radius_m": 0.0810943553732968,
+        "sampled_possible_exposed_area_m2": 0.0012808728354743132
+      }
+    }
+  ],
+  "original_root_host_and_original_clocks_retained": true,
+  "scope": "Actual AP3 Cam root raw f115 candidate, sampled grade exposure, both raw triangulation strict local contacts. All old wood points and mixed root-host zipper faces exact. No native, subdivision, all-date shape, foliage, or art acceptance.",
+  "source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+  },
+  "topology": {
+    "connected_components": 1,
+    "edges": 71450,
+    "euler_characteristic": 2,
+    "faces": 35853,
+    "nonmanifold_edges": 0,
+    "orientation_errors": 0,
+    "vertices": 35599
+  },
+  "witnesses": [
+    {
+      "axis": 4,
+      "interval_fraction": 0.25,
+      "lowering_m": 0.006038436720047331,
+      "new_crest_m": 0.0035235000000000006,
+      "new_indices": [
+        35535,
+        35536,
+        35537,
+        35538,
+        35539,
+        35540,
+        35541,
+        35542,
+        35543,
+        35544,
+        35545,
+        35546,
+        35547,
+        35548,
+        35549,
+        35550
+      ],
+      "old_interpolated_max_crest_m": 0.00956193672004733,
+      "root_grade_target_m": 0.0035234999999999997
+    },
+    {
+      "axis": 4,
+      "interval_fraction": 0.5,
+      "lowering_m": 0.004862099690889106,
+      "new_crest_m": 0.0002936249999999996,
+      "new_indices": [
+        35551,
+        35552,
+        35553,
+        35554,
+        35555,
+        35556,
+        35557,
+        35558,
+        35559,
+        35560,
+        35561,
+        35562,
+        35563,
+        35564,
+        35565,
+        35566
+      ],
+      "old_interpolated_max_crest_m": 0.005155724690889106,
+      "root_grade_target_m": 0.000293625
+    },
+    {
+      "axis": 6,
+      "interval_fraction": 0.25,
+      "lowering_m": 0.003012119419808998,
+      "new_crest_m": 0.0035234999999999997,
+      "new_indices": [
+        35567,
+        35568,
+        35569,
+        35570,
+        35571,
+        35572,
+        35573,
+        35574,
+        35575,
+        35576,
+        35577,
+        35578,
+        35579,
+        35580,
+        35581,
+        35582
+      ],
+      "old_interpolated_max_crest_m": 0.006535619419808998,
+      "root_grade_target_m": 0.0035234999999999997
+    },
+    {
+      "axis": 6,
+      "interval_fraction": 0.5,
+      "lowering_m": 0.00271596855800469,
+      "new_crest_m": 0.0002936249999999996,
+      "new_indices": [
+        35583,
+        35584,
+        35585,
+        35586,
+        35587,
+        35588,
+        35589,
+        35590,
+        35591,
+        35592,
+        35593,
+        35594,
+        35595,
+        35596,
+        35597,
+        35598
+      ],
+      "old_interpolated_max_crest_m": 0.00300959355800469,
+      "root_grade_target_m": 0.000293625
+    }
+  ]
+}

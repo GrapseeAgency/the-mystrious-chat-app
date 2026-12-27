@@ -1,0 +1,361 @@
+{
+  "scope": "One actual f115 cyclic correspondence feasibility. Not integrated topology, native or all-date acceptance. No remapped vertices or host stations.",
+  "species": [
+    {
+      "actual_frame": 115,
+      "no_host_positions_modified": true,
+      "no_vertices_modified": true,
+      "raw_wood_vertex_count": 35535,
+      "selected": [
+        {
+          "active_owner_count": 10,
+          "actual": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.04125949516952233,
+            "rms_cross_edge_m": 0.029772027878623115,
+            "smallest_face_area_m2": 1.577944640415707e-05,
+            "total_patch_area_m2": 0.001619246552377652
+          },
+          "actual_phase": 11,
+          "axis": 2608,
+          "best_f115_phase": 8,
+          "birth": 53,
+          "live_first_ring_radius_m": 0.00766606843613011,
+          "live_fraction": 1.0,
+          "max_edge_reduction_fraction": 0.07087950905838702,
+          "original_mixed_face_sha256": "bde6ea9628235657fab3310e70be41850e941faedf7b0602133dd2e831001ac5",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.03833504240790969,
+            "rms_cross_edge_m": 0.028721036016114726,
+            "smallest_face_area_m2": 1.6301271668414644e-05,
+            "total_patch_area_m2": 0.001608691137650972
+          }
+        },
+        {
+          "active_owner_count": 6,
+          "actual": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.03286342222022745,
+            "rms_cross_edge_m": 0.02669873936352887,
+            "smallest_face_area_m2": 1.2545587391158645e-05,
+            "total_patch_area_m2": 0.0008671439563124768
+          },
+          "actual_phase": 12,
+          "axis": 2614,
+          "best_f115_phase": 7,
+          "birth": 96,
+          "live_first_ring_radius_m": 0.004937018855598592,
+          "live_fraction": 1.0,
+          "max_edge_reduction_fraction": 0.06291848104205788,
+          "original_mixed_face_sha256": "f3233629aaa818ee1eb07c7623e56537129ae25dcb77cf6fc6e3c12454cc3b90",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.030795705612286926,
+            "rms_cross_edge_m": 0.025853607882468013,
+            "smallest_face_area_m2": 1.244974149611734e-05,
+            "total_patch_area_m2": 0.0008580757609039619
+          }
+        },
+        {
+          "active_owner_count": 10,
+          "actual": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.030859562635551653,
+            "rms_cross_edge_m": 0.026058996302111916,
+            "smallest_face_area_m2": 1.8982119899255098e-05,
+            "total_patch_area_m2": 0.0015034683749799622
+          },
+          "actual_phase": 10,
+          "axis": 2609,
+          "best_f115_phase": 7,
+          "birth": 83,
+          "live_first_ring_radius_m": 0.007236655275212827,
+          "live_fraction": 1.0,
+          "max_edge_reduction_fraction": 0.0860657106696675,
+          "original_mixed_face_sha256": "d13d6fa007d3effa6ff1a7d686f89170c9bc0ae5ff266dae9bbbbc5c65848ac0",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.028203612446367782,
+            "rms_cross_edge_m": 0.025524631918561594,
+            "smallest_face_area_m2": 1.9290980532401303e-05,
+            "total_patch_area_m2": 0.0014986245276312862
+          }
+        },
+        {
+          "active_owner_count": 3,
+          "actual": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.026664952413242175,
+            "rms_cross_edge_m": 0.02001272980239871,
+            "smallest_face_area_m2": 7.253345680803971e-06,
+            "total_patch_area_m2": 0.0007323830603847071
+          },
+          "actual_phase": 10,
+          "axis": 2610,
+          "best_f115_phase": 7,
+          "birth": 101,
+          "live_first_ring_radius_m": 0.004645346869992587,
+          "live_fraction": 0.4746740333757022,
+          "max_edge_reduction_fraction": 0.06535158076983005,
+          "original_mixed_face_sha256": "bc6111ef6185ee2eaaea745fa287df3b16814549f79effa106db658c90ab50d2",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.024922355621884506,
+            "rms_cross_edge_m": 0.019448282004065866,
+            "smallest_face_area_m2": 7.271115835271988e-06,
+            "total_patch_area_m2": 0.0007309688883224625
+          }
+        },
+        {
+          "active_owner_count": 2,
+          "actual": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.025759104640830893,
+            "rms_cross_edge_m": 0.021516113699988917,
+            "smallest_face_area_m2": 5.159689188873501e-06,
+            "total_patch_area_m2": 0.0005556989924111105
+          },
+          "actual_phase": 12,
+          "axis": 2611,
+          "best_f115_phase": 7,
+          "birth": 105,
+          "live_first_ring_radius_m": 0.0026910410550046583,
+          "live_fraction": 0.5834074074074075,
+          "max_edge_reduction_fraction": 0.04420206981397168,
+          "original_mixed_face_sha256": "dc7f044774a0913e3ed3210392542b94c6e3b720611d35e83dff2cb42a04fd5f",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.024620498899151484,
+            "rms_cross_edge_m": 0.02092116077582548,
+            "smallest_face_area_m2": 5.175350988759283e-06,
+            "total_patch_area_m2": 0.000551969505907948
+          }
+        },
+        {
+          "active_owner_count": 6,
+          "actual": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.02462673046963257,
+            "rms_cross_edge_m": 0.018579113668492908,
+            "smallest_face_area_m2": 8.140004095305683e-06,
+            "total_patch_area_m2": 0.0005926132098341332
+          },
+          "actual_phase": 10,
+          "axis": 2613,
+          "best_f115_phase": 6,
+          "birth": 71,
+          "live_first_ring_radius_m": 0.005366235590041964,
+          "live_fraction": 1.0,
+          "max_edge_reduction_fraction": 0.0994388917645378,
+          "original_mixed_face_sha256": "9977a7cb68e47bff98c18ce9e6d14e5dc6c2750a24a55758dcf6b7e2c7c9cc80",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.02217787568394833,
+            "rms_cross_edge_m": 0.01759565539149627,
+            "smallest_face_area_m2": 8.164877647837579e-06,
+            "total_patch_area_m2": 0.0005815167173844753
+          }
+        },
+        {
+          "active_owner_count": 0,
+          "actual": {
+            "matched_cross_edge_count": 36,
+            "max_cross_edge_m": 0.018526907426517233,
+            "rms_cross_edge_m": 0.016888301162308002,
+            "smallest_face_area_m2": 5.0726901521384625e-08,
+            "total_patch_area_m2": 0.0002818990347204349
+          },
+          "actual_phase": 10,
+          "axis": 7,
+          "best_f115_phase": 8,
+          "birth": 117,
+          "live_first_ring_radius_m": 3.8508799362451677e-05,
+          "live_fraction": 0.0,
+          "max_edge_reduction_fraction": 0.00030195403232269324,
+          "original_mixed_face_sha256": "1c68171cdd83311765e2a208d8455fda4ec59983c997105e523a3a1b67071573",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 36,
+            "max_cross_edge_m": 0.018521313152113326,
+            "rms_cross_edge_m": 0.016883765089415834,
+            "smallest_face_area_m2": 4.961595767694922e-08,
+            "total_patch_area_m2": 0.0002818940129669988
+          }
+        }
+      ],
+      "species": "camellia-japonica"
+    },
+    {
+      "actual_frame": 115,
+      "no_host_positions_modified": true,
+      "no_vertices_modified": true,
+      "raw_wood_vertex_count": 37618,
+      "selected": [
+        {
+          "active_owner_count": 10,
+          "actual": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.061928599536281374,
+            "rms_cross_edge_m": 0.04436671413855168,
+            "smallest_face_area_m2": 3.91222295637152e-05,
+            "total_patch_area_m2": 0.003698192010938127
+          },
+          "actual_phase": 11,
+          "axis": 3446,
+          "best_f115_phase": 8,
+          "birth": 58,
+          "live_first_ring_radius_m": 0.011391110736838014,
+          "live_fraction": 1.0,
+          "max_edge_reduction_fraction": 0.06855587968285648,
+          "original_mixed_face_sha256": "f75639ce01c80926085e5f786c022ddd2aa7cd86920187f13e68a97b38141227",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.057683029917544267,
+            "rms_cross_edge_m": 0.04303845457368092,
+            "smallest_face_area_m2": 3.92651450659758e-05,
+            "total_patch_area_m2": 0.0036969610625926562
+          }
+        },
+        {
+          "active_owner_count": 9,
+          "actual": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.051323252703567246,
+            "rms_cross_edge_m": 0.040699986066079503,
+            "smallest_face_area_m2": 4.2863975135868835e-05,
+            "total_patch_area_m2": 0.0035103987065514515
+          },
+          "actual_phase": 10,
+          "axis": 3447,
+          "best_f115_phase": 7,
+          "birth": 84,
+          "live_first_ring_radius_m": 0.011010061247721758,
+          "live_fraction": 1.0,
+          "max_edge_reduction_fraction": 0.07667381946486618,
+          "original_mixed_face_sha256": "9724c9566e5d66aafa6f68f1288b17df89fdbc2a1a0684bad22648e22e728c99",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.04738810289142423,
+            "rms_cross_edge_m": 0.039805182420535455,
+            "smallest_face_area_m2": 4.296385673708523e-05,
+            "total_patch_area_m2": 0.0035048454028082524
+          }
+        },
+        {
+          "active_owner_count": 3,
+          "actual": {
+            "matched_cross_edge_count": 32,
+            "max_cross_edge_m": 0.04920501274611173,
+            "rms_cross_edge_m": 0.0339266932541782,
+            "smallest_face_area_m2": 1.4144641897961016e-05,
+            "total_patch_area_m2": 0.0017183418052592581
+          },
+          "actual_phase": 10,
+          "axis": 3448,
+          "best_f115_phase": 6,
+          "birth": 100,
+          "live_first_ring_radius_m": 0.007734806821712929,
+          "live_fraction": 0.5005,
+          "max_edge_reduction_fraction": 0.0728143669528204,
+          "original_mixed_face_sha256": "50d4404a1d62d5139a3ba4b827d87b5fef1f5dae9ea038acb33e3fc5d0e9a70c",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 32,
+            "max_cross_edge_m": 0.045622180892098144,
+            "rms_cross_edge_m": 0.03235202224765712,
+            "smallest_face_area_m2": 1.378785051051286e-05,
+            "total_patch_area_m2": 0.0016754281940606296
+          }
+        },
+        {
+          "active_owner_count": 5,
+          "actual": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.040122186355174165,
+            "rms_cross_edge_m": 0.028989562089858662,
+            "smallest_face_area_m2": 1.4994381518258287e-05,
+            "total_patch_area_m2": 0.0011592292706954586
+          },
+          "actual_phase": 12,
+          "axis": 3452,
+          "best_f115_phase": 7,
+          "birth": 96,
+          "live_first_ring_radius_m": 0.006843720014939813,
+          "live_fraction": 0.9493369646882044,
+          "max_edge_reduction_fraction": 0.09419218427594422,
+          "original_mixed_face_sha256": "5c1e0c180096f7938d8750c0d196b9fdb94900071d8b3c720882b9a5e26852e2",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.03634298998445382,
+            "rms_cross_edge_m": 0.027492942763821342,
+            "smallest_face_area_m2": 1.484584978769289e-05,
+            "total_patch_area_m2": 0.0011338046363900767
+          }
+        },
+        {
+          "active_owner_count": 2,
+          "actual": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.03683607951234321,
+            "rms_cross_edge_m": 0.025221230835194494,
+            "smallest_face_area_m2": 5.326111321518006e-06,
+            "total_patch_area_m2": 0.0008243451174048775
+          },
+          "actual_phase": 12,
+          "axis": 3449,
+          "best_f115_phase": 7,
+          "birth": 103,
+          "live_first_ring_radius_m": 0.005006629318063313,
+          "live_fraction": 0.6931195509549496,
+          "max_edge_reduction_fraction": 0.09535371513378332,
+          "original_mixed_face_sha256": "1dc934ef9427fae058a847d51df43e830b99c7b9f1b1818864e66949a5836355",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.03332362247987784,
+            "rms_cross_edge_m": 0.02337490598333528,
+            "smallest_face_area_m2": 5.554804013267706e-06,
+            "total_patch_area_m2": 0.0007884482839291792
+          }
+        },
+        {
+          "active_owner_count": 6,
+          "actual": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.026998237615450647,
+            "rms_cross_edge_m": 0.016579411660673008,
+            "smallest_face_area_m2": 7.996450400852007e-06,
+            "total_patch_area_m2": 0.0006673814901636522
+          },
+          "actual_phase": 11,
+          "axis": 3451,
+          "best_f115_phase": 7,
+          "birth": 73,
+          "live_first_ring_radius_m": 0.007505489480518922,
+          "live_fraction": 1.0,
+          "max_edge_reduction_fraction": 0.16137542322081877,
+          "original_mixed_face_sha256": "bbffd1af48715195fdb726e398d955bde3134c1978cb6f910094d909d36742f6",
+          "parent": 0,
+          "phase_only": {
+            "matched_cross_edge_count": 24,
+            "max_cross_edge_m": 0.02264138559404107,
+            "rms_cross_edge_m": 0.014891998756101567,
+            "smallest_face_area_m2": 7.639841909974812e-06,
+            "total_patch_area_m2": 0.0006586516363042249
+          }
+        }
+      ],
+      "species": "rhododendron-arboreum"
+    }
+  ]
+}

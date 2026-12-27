@@ -1,0 +1,216 @@
+{
+  "candidate_module_sha256": "4cc7b9e2a2c57517123bb6dfdd287f815f6405443957eb8b1e5ba206ab0cf3b5",
+  "contact_proof_sha256": "e1011f0d9590d0606f5c748b1ce5a5b8948ed94ca9393cc3ea591a834f2e1d42",
+  "exact_f115_candidate_sha256": "2aa9ba1cf336d6ceae6df07748346e6fb3b108bcdb2cb9235da94b90bd9cd2c7",
+  "scope": "Three sampled AP3 geometry dates. Candidate compact topology and field interpolation feasibility, not integrated, native, continuous or lifecycle acceptance. Old actor source untouched; original source owner tracks used unmodified with exact old vertex prefix.",
+  "species": [
+    {
+      "accepted_sample_only": [
+        2608,
+        2614,
+        2609,
+        2610,
+        2611,
+        2613,
+        7
+      ],
+      "actual_old_axis_and_leaf_scale_clock_sha256": "cedadc33a4a49dd7eaee9be290fd6e16a1ada712bf07cbc8ff842fce3a419f05",
+      "all_original_sites": 3811,
+      "excluded_held": [],
+      "field_hashes": {
+        "cam_bark_axis_tangent": {
+          "exact_old_prefix_sha256": "a484d518160ce4a6fef1946246bbc2b22d9ebd36b80beac52327aefc1c756b22",
+          "new_sha256": "b64b7a90edf38d4178062bdb3b8ef5c534e05619b3edf0dd7f12cc4b2a67e06c",
+          "old_sha256": "a484d518160ce4a6fef1946246bbc2b22d9ebd36b80beac52327aefc1c756b22"
+        },
+        "cam_collar_tissue": {
+          "exact_old_prefix_sha256": "e6b97d71a29e2c0a6a68a7d2a7ba0435b26d0bd36bf47c8bc4c246565717e9cd",
+          "new_sha256": "09b355069ba114c773cfb85bd84deca492f0c73452ae7bbfc24a87046b3e23e0",
+          "old_sha256": "e6b97d71a29e2c0a6a68a7d2a7ba0435b26d0bd36bf47c8bc4c246565717e9cd"
+        },
+        "juvenile_branch_birth": {
+          "exact_old_prefix_sha256": "5e92c4720d00b5e6618235d0e50a5b806a57e6b161d1e1739c610ff7e6d477c2",
+          "new_sha256": "a9d214aef7db7f01fdeff06d94b1943e9e1ee71cf66c78736897b8ef5767901f",
+          "old_sha256": "5e92c4720d00b5e6618235d0e50a5b806a57e6b161d1e1739c610ff7e6d477c2"
+        },
+        "juvenile_distal_tissue": {
+          "exact_old_prefix_sha256": "4c53d843e2ca0bdb99c547e35a0136ed27b6003bd915157332866b082bb1946b",
+          "new_sha256": "e742dda4b1436bded06b991e3dec160c8e90ccb410847333dcf51c797ddc4266",
+          "old_sha256": "4c53d843e2ca0bdb99c547e35a0136ed27b6003bd915157332866b082bb1946b"
+        },
+        "juvenile_emerging_collar": {
+          "exact_old_prefix_sha256": "14ee61f2f15d6f5a821325ed19febe016ba528a4dfc4cabf96567f14967e33c7",
+          "new_sha256": "80b4cc07c70e0f453cef5ada88806252ee225ac26dfe0654720374bb005257ea",
+          "old_sha256": "14ee61f2f15d6f5a821325ed19febe016ba528a4dfc4cabf96567f14967e33c7"
+        },
+        "living_tissue_birth": {
+          "exact_old_prefix_sha256": "04a8bcf8eee95ceaba7f8865a6bc858eb21601d7ae5be957c181a223ece44494",
+          "new_sha256": "65c353b2455e272385191af6acc0f5e33be63558d7e383879578968c2c6a5cff",
+          "old_sha256": "04a8bcf8eee95ceaba7f8865a6bc858eb21601d7ae5be957c181a223ece44494"
+        },
+        "source_axis_id": {
+          "exact_old_prefix_sha256": "443f92bc953121b87404bb7ca78afe789666b6a1d2883feae1df16b9206a5467",
+          "new_sha256": "be28d6897af79ce4a1941ee03e07fe05dc61ae9cbac1df05d296dafefc16d430",
+          "old_sha256": "443f92bc953121b87404bb7ca78afe789666b6a1d2883feae1df16b9206a5467"
+        }
+      },
+      "new_topology": {
+        "connected_components": 1,
+        "edges": 71466,
+        "euler_characteristic": 2,
+        "faces": 35861,
+        "nonmanifold_edges": 0,
+        "orientation_errors": 0,
+        "vertices": 35607
+      },
+      "new_topology_sha256": "c3681a69a0c9414f6fca3c9d2cfef2ecd49dcb74d0a568857b426f7602c80eeb",
+      "original": {
+        "axis_records_sha256": "0cfdc4a03ed0ea15f0f4c99570425cbfcec132533716372286120774dd42ddbc",
+        "descriptors_sha256": "5efe8c9d042f5996d43eac20698dab8c25b4d74f17b021a262cce30238799a6b",
+        "faces_sha256": "8dba8153b542624b76f9eb8d82e399b9c74402369f78bb1a44d333bd5c12f682",
+        "site_records_sha256": "7e842ff205cf901a69aa110dddf8917420df1e0fe27c287e41dd53852ae60535"
+      },
+      "original_graph_and_actor_source_sha256": {
+        "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+        "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+        "organs.py": "44847b84c143e6d3a0ef01118e4a80dd732290ce6b9ed07475a9a7cd802cf847",
+        "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+        "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+        "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+      },
+      "removed_original_mixed_faces": 180,
+      "rows": [
+        {
+          "added_skin_vertices": 72,
+          "frame": 105,
+          "identical_old_prefix_sha256": "417a4258a8854691f6a618a1e2376f54f7bbcbbdce50c6b15dc21928838ab528",
+          "new_raw_f32_sha256": "b7f47b712577c168bb017a2e2c7cf195c833664823fdd4aebd6508a2f083fe55",
+          "original_owner_count": 84,
+          "original_owner_track_sha256": "7e21f37f730335699a84c5e9f413f9a2097ddfcf59d5d507d250b79b6824c4e4",
+          "original_raw_f32_sha256": "417a4258a8854691f6a618a1e2376f54f7bbcbbdce50c6b15dc21928838ab528",
+          "unchanged_owner_track_sha256": "7e21f37f730335699a84c5e9f413f9a2097ddfcf59d5d507d250b79b6824c4e4"
+        },
+        {
+          "added_skin_vertices": 72,
+          "frame": 115,
+          "identical_old_prefix_sha256": "62f40d6c22055c6e668d2b9bffb8eb50a587cb5d3f07a6d99f76ff373c82dc51",
+          "new_raw_f32_sha256": "bfb8393a3d0689ee5c52e02c48e60eac852cb22647fee145ef87c4ab4f321e0e",
+          "original_owner_count": 84,
+          "original_owner_track_sha256": "6fdb13e9c2d06febc7996afdf59fe94edcecf0f697e003fa4723bf2237d28abb",
+          "original_raw_f32_sha256": "62f40d6c22055c6e668d2b9bffb8eb50a587cb5d3f07a6d99f76ff373c82dc51",
+          "unchanged_owner_track_sha256": "6fdb13e9c2d06febc7996afdf59fe94edcecf0f697e003fa4723bf2237d28abb"
+        },
+        {
+          "added_skin_vertices": 72,
+          "frame": 129,
+          "identical_old_prefix_sha256": "8d3e7b9a7b152576d7fac6a16f1c44d70b330f42e8383e874eeb9be654f44eb3",
+          "new_raw_f32_sha256": "184396822420832f59eec3389dcbaed4cc68e194ae01215b695813573601d1fc",
+          "original_owner_count": 84,
+          "original_owner_track_sha256": "d27b12e64969c62845eab5dc2d6927a8ef4dd72feeb6673ea19c2b6a774ce003",
+          "original_raw_f32_sha256": "8d3e7b9a7b152576d7fac6a16f1c44d70b330f42e8383e874eeb9be654f44eb3",
+          "unchanged_owner_track_sha256": "d27b12e64969c62845eab5dc2d6927a8ef4dd72feeb6673ea19c2b6a774ce003"
+        }
+      ],
+      "species": "camellia-japonica"
+    },
+    {
+      "accepted_sample_only": [
+        3446,
+        3447,
+        3449,
+        3451
+      ],
+      "actual_old_axis_and_leaf_scale_clock_sha256": "5eb776b3cf5b256f43ce0c29d96f19614a9d8b00ab9bc3534646b89baf422f2f",
+      "all_original_sites": 4690,
+      "excluded_held": [
+        3448,
+        3452
+      ],
+      "field_hashes": {
+        "juvenile_branch_birth": {
+          "exact_old_prefix_sha256": "861606fd9c29c9434038d804779f42dc49880b3c27e36a1118a81f7c24dcf309",
+          "new_sha256": "da6f940a58c6214d5622e14ea4f753d1052a21433b6fb83fdc0cd93b01d5f9f3",
+          "old_sha256": "861606fd9c29c9434038d804779f42dc49880b3c27e36a1118a81f7c24dcf309"
+        },
+        "juvenile_distal_tissue": {
+          "exact_old_prefix_sha256": "2d148b0141a6bb7efba1afdef6b9b9c44ccc4e164c5a1d7d0191a905193d7af9",
+          "new_sha256": "67bef5a08393840178ed5052481597a2d926dc443265fb4f0330decd1bb7eef3",
+          "old_sha256": "2d148b0141a6bb7efba1afdef6b9b9c44ccc4e164c5a1d7d0191a905193d7af9"
+        },
+        "juvenile_emerging_collar": {
+          "exact_old_prefix_sha256": "b16544f0f92df238c450401aa6c194c7f9cc3dde5d8b2153efb66977aa2065e5",
+          "new_sha256": "a56aa4ceb285eb4f891fe2d98566b6e2f933cd8e9135af2f37bb3a4e7b77635d",
+          "old_sha256": "b16544f0f92df238c450401aa6c194c7f9cc3dde5d8b2153efb66977aa2065e5"
+        },
+        "living_tissue_birth": {
+          "exact_old_prefix_sha256": "32ee03aebd3e57930a7183408a51cac0dc493ae2d2a5aa2ca0d84871773a1750",
+          "new_sha256": "d22df9231e3f0365701b60c242da2c0736ab62d7f6b6f9c877a99a9b52339541",
+          "old_sha256": "32ee03aebd3e57930a7183408a51cac0dc493ae2d2a5aa2ca0d84871773a1750"
+        },
+        "source_axis_id": {
+          "exact_old_prefix_sha256": "452d6785dd4c52129d44b7a699e3c71faeffae69623e528b0b6e638bb33d6730",
+          "new_sha256": "e526f697f76d672460500b02a670e986554cb233947918b56a6a3efc1553e3ed",
+          "old_sha256": "452d6785dd4c52129d44b7a699e3c71faeffae69623e528b0b6e638bb33d6730"
+        }
+      },
+      "new_topology": {
+        "connected_components": 1,
+        "edges": 75746,
+        "euler_characteristic": 2,
+        "faces": 38092,
+        "nonmanifold_edges": 0,
+        "orientation_errors": 0,
+        "vertices": 37656
+      },
+      "new_topology_sha256": "6c689abdbb4db82093decb2a90b97fb6e08a3a6ac173fe3ce664ea08000c9f45",
+      "original": {
+        "axis_records_sha256": "075b68d26cb24f703579517faa2bf66a9ff1759ff38e993f32384ef7141b1c3b",
+        "descriptors_sha256": "763495d92dc73d0977028eb4a54220b59bb8ba73c8e2284450dea5df8b6f6bf8",
+        "faces_sha256": "896a0ccca69946e950df4e42e22d7205f673f3dc9449ace5fce83f8266b3df52",
+        "site_records_sha256": "dbbf880b91d2ab43ff76ae346729159e3df5ae39526ae26c91ea23f31ddf97e0"
+      },
+      "original_graph_and_actor_source_sha256": {
+        "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+        "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+        "organs.py": "44847b84c143e6d3a0ef01118e4a80dd732290ce6b9ed07475a9a7cd802cf847",
+        "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+        "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+        "vascular_skin_final.py": "3ef18c09a4ca868dea7a85df2baeadb7446fccf97e11886f276168311979cc4f"
+      },
+      "removed_original_mixed_faces": 96,
+      "rows": [
+        {
+          "added_skin_vertices": 38,
+          "frame": 105,
+          "identical_old_prefix_sha256": "c1db3e3f28bea4c51340de62cb9dad7bef85e95e570bb9941d6c6443f47880a2",
+          "new_raw_f32_sha256": "9c4458eb4205dfaf7f7ec0b91411c1b90e846be66ae9b3ee2d55403368b332d1",
+          "original_owner_count": 84,
+          "original_owner_track_sha256": "99a6f2db07616a83dba158dcab8c5db50727261e22c3a1c78dac7f4ff473ced8",
+          "original_raw_f32_sha256": "c1db3e3f28bea4c51340de62cb9dad7bef85e95e570bb9941d6c6443f47880a2",
+          "unchanged_owner_track_sha256": "99a6f2db07616a83dba158dcab8c5db50727261e22c3a1c78dac7f4ff473ced8"
+        },
+        {
+          "added_skin_vertices": 38,
+          "frame": 115,
+          "identical_old_prefix_sha256": "b906784d772b6c700a1474d1583cef8214777fc37c2495bd307d9245f533d44c",
+          "new_raw_f32_sha256": "4c046ddad39cb695751746d964adaa8e886f9f10cad2a5b476773a5a487ea39c",
+          "original_owner_count": 84,
+          "original_owner_track_sha256": "3410b2d4fcb5f4712f87fb79c82ade1ae9c0f798ad97fa1337cb056482230c7f",
+          "original_raw_f32_sha256": "b906784d772b6c700a1474d1583cef8214777fc37c2495bd307d9245f533d44c",
+          "unchanged_owner_track_sha256": "3410b2d4fcb5f4712f87fb79c82ade1ae9c0f798ad97fa1337cb056482230c7f"
+        },
+        {
+          "added_skin_vertices": 38,
+          "frame": 129,
+          "identical_old_prefix_sha256": "35d8016bdc9eea61faf2c2c99d9a83cbf4e56d6c1971a6bf0fdb6a930946fde1",
+          "new_raw_f32_sha256": "31e790421fa0b82f0d3ad5df4674422a952d2133c4405f964ec3622f19aec7c4",
+          "original_owner_count": 84,
+          "original_owner_track_sha256": "c27e02fc72af7f9b13cc4d7a5ab37ed77788928240570ff81e10180253e862c7",
+          "original_raw_f32_sha256": "35d8016bdc9eea61faf2c2c99d9a83cbf4e56d6c1971a6bf0fdb6a930946fde1",
+          "unchanged_owner_track_sha256": "c27e02fc72af7f9b13cc4d7a5ab37ed77788928240570ff81e10180253e862c7"
+        }
+      ],
+      "species": "rhododendron-arboreum"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "AP_engine_manifest_sha256": "c4e2edf969f467873c8c213e0363ceeef1ad92daafa48b54beb6520a6253396d",
+  "baseline_author_receipt_path": "ap3-rooted-f115-camellia-native-author-v1/artist-specimen-receipt.json",
+  "baseline_author_receipt_sha256": "4640f7eebc0e1e71f2a1789efcf7f0a24426363fe19196f15827ccb456915682",
+  "baseline_optic_receipt_sha256": "7f42a9b8670d0bc4e5b3514bcd65e5b50ed2bf5c6d773fe83d39e7cad0ec84bb",
+  "baseline_stock_receipt_sha256": "7956f3f255387d35001747640bf56089e6757dde8994716989d53f76e48c1abb",
+  "compact_source_sha256": {
+    "ap3-collar-inset-f115-feasibility.json": "2aa9ba1cf336d6ceae6df07748346e6fb3b108bcdb2cb9235da94b90bd9cd2c7",
+    "ap3-collar-inset-juvenile-dates-proof.json": "e1011f0d9590d0606f5c748b1ce5a5b8948ed94ca9393cc3ea591a834f2e1d42",
+    "ap3-passed-11-collar-integration-feasibility.json": "7bdc2f46c8892c5c08c078157a0a7dbb6d9cc24ac1323b7323b92844c7925280",
+    "ap3-rooted-f115-camellia-native-author-v1/artist-specimen-receipt.json": "4640f7eebc0e1e71f2a1789efcf7f0a24426363fe19196f15827ccb456915682",
+    "ap3-rooted-f115-camellia-native-optic-v1/artist-optic-receipt.json": "7f42a9b8670d0bc4e5b3514bcd65e5b50ed2bf5c6d773fe83d39e7cad0ec84bb",
+    "ap3-rooted-f115-camellia-native-reopen-v1/artist-specimen-reopen-receipt.json": "7956f3f255387d35001747640bf56089e6757dde8994716989d53f76e48c1abb",
+    "ap3_collar_inset_feasibility.py": "89fe32b47ad1a3cf7ddaecb67f6de07070bdbbf6eca8dfe53e1e4abaf5c64854",
+    "ap4_rooted_f115_artist_specimen_author.py": "6c4e7f664470228a13bb1e8a171a56a113d6b269ac1c90c71e5a6979d70d534f",
+    "audit_ap3_collar_inset_juvenile_dates.py": "41f11bf7d2bca9c6dc505db974ef4f1c9e4ac70d53cb7ffc020d606bedc1251e",
+    "audit_juvenile_collar_inset_integration_feasibility.py": "df471b87a7b514888851f03a5be915b83172615f6e9eb90943cd7073e8e768e2",
+    "guard_ap4_rooted_f115_artist_specimen.py": "592acd7879a232cd8925870f2499fff1b2d3a7e47d36b56c9178393d89c7f480",
+    "juvenile_collar_inset_candidate.py": "4cc7b9e2a2c57517123bb6dfdd287f815f6405443957eb8b1e5ba206ab0cf3b5",
+    "prepare_ap4_camellia_collar_compact_source.py": "3cdb58a021caddbf2c59fc51dbbd4c229b369d095ec34073c0cfe86bbb727302",
+    "render_ap4_rooted_f115_artist_specimen.py": "0245742b90c6383f961415ff29c9659e06cfc37bf57625ca29a3dee08a9574a1",
+    "verify_ap4_rooted_f115_artist_specimen.py": "a8e1cf2cc9f84c29c512ceaca0936076ff872be749e06893e55489f195fb8832"
+  },
+  "inset_collars": [
+    2608,
+    2614,
+    2609,
+    2610,
+    2611,
+    2613,
+    7
+  ],
+  "inset_raw_faces_sha256": "c3681a69a0c9414f6fca3c9d2cfef2ecd49dcb74d0a568857b426f7602c80eeb",
+  "inset_raw_wood_sha256": "bfb8393a3d0689ee5c52e02c48e60eac852cb22647fee145ef87c4ab4f321e0e",
+  "inset_topology": {
+    "connected_components": 1,
+    "edges": 71466,
+    "euler_characteristic": 2,
+    "faces": 35861,
+    "nonmanifold_edges": 0,
+    "orientation_errors": 0,
+    "vertices": 35607
+  },
+  "native_or_art_acceptance": false,
+  "no_old_retry": true,
+  "original_native_limits_unchanged": true,
+  "original_raw_wood_sha256": "62f40d6c22055c6e668d2b9bffb8eb50a587cb5d3f07a6d99f76ff373c82dc51",
+  "revision": "AP4 Camellia only seven physically inset juvenile collars, exact AP3 absolute camera and original actor/wood prefixes"
+}

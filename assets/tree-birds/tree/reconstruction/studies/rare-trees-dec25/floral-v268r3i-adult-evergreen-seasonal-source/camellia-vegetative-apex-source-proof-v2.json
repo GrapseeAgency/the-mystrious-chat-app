@@ -1,0 +1,436 @@
+{
+  "actual_candidate_face_hash": "c157ddda4b76151389b36fa0283b7792535403b87bbff8c903d4f28cabc4f56e",
+  "actual_candidate_material_hash": "b5fd18998ef529acdbbd3136ce0ff6bc9c2e2905a522f13dc341587083a346bf",
+  "actual_original_apex_witnesses": [
+    {
+      "frame": 1,
+      "point": [
+        0.011587674675473158,
+        0.010228471072504887,
+        0.08095316147413004
+      ],
+      "tangent": [
+        0.14006931642979928,
+        0.12413434667878426,
+        0.9823295020356053
+      ]
+    },
+    {
+      "frame": 85,
+      "point": [
+        0.06857278655364459,
+        0.06396443733562632,
+        0.5150952708799473
+      ],
+      "tangent": [
+        0.11694125743345493,
+        0.11124277929999318,
+        0.9868889432775583
+      ]
+    },
+    {
+      "frame": 105,
+      "point": [
+        0.10256429995645579,
+        0.09329651556199048,
+        0.8242529618077573
+      ],
+      "tangent": [
+        0.10175107585706351,
+        0.07257514373788194,
+        0.992159043235184
+      ]
+    },
+    {
+      "frame": 115,
+      "point": [
+        0.11343278445642219,
+        0.10013720511012,
+        0.9328418569637855
+      ],
+      "tangent": [
+        0.09723145969359155,
+        0.052973985824826215,
+        0.993850994904007
+      ]
+    },
+    {
+      "frame": 129,
+      "point": [
+        0.1390911950442596,
+        0.10758937885680316,
+        1.2087602917894222
+      ],
+      "tangent": [
+        0.08790645473171743,
+        -0.0010937969782903781,
+        0.9961281337381607
+      ]
+    },
+    {
+      "frame": 180,
+      "point": [
+        0.1955623990457817,
+        0.017135793298291513,
+        2.3798721130862415
+      ],
+      "tangent": [
+        -0.02442520986462809,
+        -0.09791269976870944,
+        0.9948952268189206
+      ]
+    },
+    {
+      "frame": 258,
+      "point": [
+        0.04911705706621574,
+        -0.19571277634917136,
+        4.8
+      ],
+      "tangent": [
+        0.1766759500725084,
+        0.019484084174310197,
+        0.9840762059565636
+      ]
+    }
+  ],
+  "actual_three_primordia": [
+    {
+      "actual_inner_core_base": [
+        0.0012956149510752189,
+        0.0,
+        0.00125
+      ],
+      "member": 0,
+      "new_leaf_bounds": {
+        "maximum": [
+          0.0054632889213710135,
+          0.0016737871296923093,
+          0.008907243378205296
+        ],
+        "minimum": [
+          0.0007471195982818911,
+          -0.0016342344812017584,
+          0.0011565671340010605
+        ],
+        "span": [
+          0.004716169323089122,
+          0.0033080216108940675,
+          0.007750676244204235
+        ]
+      },
+      "new_length_m": 0.0077,
+      "new_min_shell_thickness_m": 0.00023527777777777596,
+      "original_base": [
+        0,
+        0,
+        0.006
+      ],
+      "original_leaf_bounds": {
+        "maximum": [
+          0.014448353610937149,
+          0.003912749134345658,
+          0.020472217601454623
+        ],
+        "minimum": [
+          -0.0007992215374407762,
+          -0.0038202883976144997,
+          0.005989285048270158
+        ],
+        "span": [
+          0.015247575148377926,
+          0.007733037531960158,
+          0.014482932553184464
+        ]
+      },
+      "original_length_m": 0.018,
+      "original_min_shell_thickness_m": 0.0005499999999999972
+    },
+    {
+      "actual_inner_core_base": [
+        -0.0009763778154521333,
+        0.000894442471970632,
+        0.00245
+      ],
+      "member": 1,
+      "new_leaf_bounds": {
+        "maximum": [
+          -0.0004865425219582139,
+          0.0030885861426632427,
+          0.010031254954943619
+        ],
+        "minimum": [
+          -0.0034698690692696365,
+          0.0004248231916963024,
+          0.0023458976376825474
+        ],
+        "span": [
+          0.0029833265473114224,
+          0.0026637629509669403,
+          0.007685357317261072
+        ]
+      },
+      "new_length_m": 0.0073999999999999995,
+      "new_min_shell_thickness_m": 0.00019380952380952204,
+      "original_base": [
+        0,
+        0,
+        0.008
+      ],
+      "original_leaf_bounds": {
+        "maximum": [
+          0.0008722962889615834,
+          0.012683379951863756,
+          0.022256395848528825
+        ],
+        "minimum": [
+          -0.01382453215383258,
+          -0.0008524489516773899,
+          0.007884037563806389
+        ],
+        "span": [
+          0.014696828442794165,
+          0.013535828903541146,
+          0.014372358284722437
+        ]
+      },
+      "original_length_m": 0.020999999999999998,
+      "original_min_shell_thickness_m": 0.000549999999999998
+    },
+    {
+      "actual_inner_core_base": [
+        0.00012170958273616405,
+        -0.001386825236463723,
+        0.0036
+      ],
+      "member": 2,
+      "new_leaf_bounds": {
+        "maximum": [
+          0.0013039410429296402,
+          -0.0009284930800168968,
+          0.010826059136824107
+        ],
+        "minimum": [
+          -0.0009460526499729717,
+          -0.003568832413441648,
+          0.003493854997500226
+        ],
+        "span": [
+          0.0022499936929026116,
+          0.0026403393334247516,
+          0.007332204139323881
+        ]
+      },
+      "new_length_m": 0.0069,
+      "new_min_shell_thickness_m": 0.00015812499999999873,
+      "original_base": [
+        0,
+        0,
+        0.01
+      ],
+      "original_leaf_bounds": {
+        "maximum": [
+          0.004701558115862743,
+          0.0008473173936693497,
+          0.028747053216511272
+        ],
+        "minimum": [
+          -0.003215377802693317,
+          -0.018608130376167768,
+          0.009992585681100761
+        ],
+        "span": [
+          0.00791693591855606,
+          0.01945544776983712,
+          0.01875446753541051
+        ]
+      },
+      "original_length_m": 0.024,
+      "original_min_shell_thickness_m": 0.0005499999999999971
+    }
+  ],
+  "candidate_sha256": "ade14e7ab4463c89ed2cd487c65dd3455dd55a9bbf38b4184a4f8dcc42961ade",
+  "contact_metrics": [
+    {
+      "diagonal": 0,
+      "member": 0,
+      "new_actual_core_seat_m": 0.0001200000000000001,
+      "new_core_blade_crossings": 31,
+      "old_core_blade_crossings": 74
+    },
+    {
+      "diagonal": 0,
+      "members": [
+        0,
+        1
+      ],
+      "new_strict_contacts": 0,
+      "old_strict_contacts": 0
+    },
+    {
+      "diagonal": 0,
+      "members": [
+        0,
+        2
+      ],
+      "new_strict_contacts": 0,
+      "old_strict_contacts": 0
+    },
+    {
+      "diagonal": 0,
+      "member": 1,
+      "new_actual_core_seat_m": 0.00012000000000000037,
+      "new_core_blade_crossings": 41,
+      "old_core_blade_crossings": 48
+    },
+    {
+      "diagonal": 0,
+      "members": [
+        1,
+        2
+      ],
+      "new_strict_contacts": 0,
+      "old_strict_contacts": 0
+    },
+    {
+      "diagonal": 0,
+      "member": 2,
+      "new_actual_core_seat_m": 0.00011999999999999996,
+      "new_core_blade_crossings": 31,
+      "old_core_blade_crossings": 48
+    },
+    {
+      "diagonal": 1,
+      "member": 0,
+      "new_actual_core_seat_m": 0.00012000000000000007,
+      "new_core_blade_crossings": 33,
+      "old_core_blade_crossings": 72
+    },
+    {
+      "diagonal": 1,
+      "members": [
+        0,
+        1
+      ],
+      "new_strict_contacts": 0,
+      "old_strict_contacts": 0
+    },
+    {
+      "diagonal": 1,
+      "members": [
+        0,
+        2
+      ],
+      "new_strict_contacts": 0,
+      "old_strict_contacts": 0
+    },
+    {
+      "diagonal": 1,
+      "member": 1,
+      "new_actual_core_seat_m": 0.00012412281599789396,
+      "new_core_blade_crossings": 47,
+      "old_core_blade_crossings": 50
+    },
+    {
+      "diagonal": 1,
+      "members": [
+        1,
+        2
+      ],
+      "new_strict_contacts": 0,
+      "old_strict_contacts": 0
+    },
+    {
+      "diagonal": 1,
+      "member": 2,
+      "new_actual_core_seat_m": 0.00012,
+      "new_core_blade_crossings": 37,
+      "old_core_blade_crossings": 48
+    }
+  ],
+  "exact_original_face_hash": "c157ddda4b76151389b36fa0283b7792535403b87bbff8c903d4f28cabc4f56e",
+  "exact_original_meristem_apex_path_sha256": "53f12c4860e8ad0301226fb0b8891f444369173284161c195bda68af41817686",
+  "exact_original_scale_clock_sha256": "71814ef679addc9a56f12826681e52a8ce0d7535213ab0e46fd8e346c2e3f4ea",
+  "holds": [],
+  "new_body": {
+    "maximum": [
+      0.001824867497081292,
+      0.0015326464135764829,
+      0.00945
+    ],
+    "minimum": [
+      -0.001824867497081292,
+      -0.0015326464135764829,
+      -0.00044999999999999966
+    ],
+    "span": [
+      0.003649734994162584,
+      0.0030652928271529658,
+      0.009899999999999999
+    ]
+  },
+  "new_primitive_geometry_sha256": "68680a282ebf0079fd6467835082c76f6cdd5000e94a90b0a0327129504b4247",
+  "new_whole_apex": {
+    "maximum": [
+      0.0054632889213710135,
+      0.0030885861426632427,
+      0.010826059136824107
+    ],
+    "minimum": [
+      -0.0034698690692696365,
+      -0.003568832413441648,
+      -0.00044999999999999966
+    ],
+    "span": [
+      0.00893315799064065,
+      0.006657418556104891,
+      0.011276059136824106
+    ]
+  },
+  "old_body": {
+    "maximum": [
+      0.00536210351700003,
+      0.004636057718992763,
+      0.025
+    ],
+    "minimum": [
+      -0.00536210351700003,
+      -0.004636057718992763,
+      -0.0009999999999999992
+    ],
+    "span": [
+      0.01072420703400006,
+      0.009272115437985525,
+      0.026000000000000002
+    ]
+  },
+  "old_material_hash": "b5fd18998ef529acdbbd3136ce0ff6bc9c2e2905a522f13dc341587083a346bf",
+  "old_whole_apex": {
+    "maximum": [
+      0.014448353610937149,
+      0.012683379951863756,
+      0.028747053216511272
+    ],
+    "minimum": [
+      -0.01382453215383258,
+      -0.018608130376167768,
+      -0.0009999999999999992
+    ],
+    "span": [
+      0.02827288576476973,
+      0.03129151032803153,
+      0.02974705321651127
+    ]
+  },
+  "original_leaf_uv_exact": true,
+  "original_primitive_geometry_sha256": "450d0035840fc057b225d0fa3119f2dcdcb2c40002f03796c0ce9e2c870cdd1d",
+  "original_rng_state_exact": true,
+  "prior_host_source_proof_sha256": "95f9835bfdd8d572c21a89bb0fbf594f3aa55232a3d46b9df7b589392faba035",
+  "scope": "Actual original three-member Camellia source meristem donor in source-vector fixture. No native, no graph/actor origin or clock change, no flower bud, local physical contacts only. AP4 collar optics separate.",
+  "source_sha256": {
+    "animation_plan.py": "fc286cef68ade8728156a4d23569d6ec23b43d9ecb20d93f6b25d7508444e1c7",
+    "author.py": "28beab2cde6f9bcaba75434310eb836d8b4cdd8dbf02c562da1ceaa9cc0da472",
+    "organs.py": "44847b84c143e6d3a0ef01118e4a80dd732290ce6b9ed07475a9a7cd802cf847",
+    "plant_graph.py": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686"
+  }
+}

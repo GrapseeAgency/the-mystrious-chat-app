@@ -1,0 +1,1543 @@
+{
+  "f115_candidate_sha256": "2aa9ba1cf336d6ceae6df07748346e6fb3b108bcdb2cb9235da94b90bd9cd2c7",
+  "scope": "Three actual source dates, both raw quad diagonals; strict noncoplanar raw wood contact and exact original upper owner petiole insertion rays. Source only, no subdivision, coplanar crossing, blades or temporal/full life clearance.",
+  "species": [
+    {
+      "all_existing_xyz_and_owner_bracket_indices_unchanged": true,
+      "original_wood_vertex_count": 35535,
+      "rows": [
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0009677990458788299,
+            "max_cross_edge_m": 0.030808082209716092,
+            "minimum_face_area_m2": 1.49637527536228e-05,
+            "rms_cross_edge_m": 0.02403888298135453
+          },
+          "annulus_outward_min_cosine": 0.9882998887027263,
+          "axis": 2608,
+          "before": {
+            "actual_bridge_area_m2": 0.001420215355316143,
+            "max_cross_edge_m": 0.03885922833590545,
+            "minimum_face_area_m2": 1.2863659149120077e-05,
+            "rms_cross_edge_m": 0.027699039819161792
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.00019944649638948509,
+            "max_cross_edge_m": 0.01519171216307582,
+            "minimum_face_area_m2": 3.8018134178931764e-06,
+            "rms_cross_edge_m": 0.01261936624601592
+          },
+          "annulus_outward_min_cosine": 0.9936711897847859,
+          "axis": 2614,
+          "before": {
+            "actual_bridge_area_m2": 0.0002712911922809302,
+            "max_cross_edge_m": 0.017880809239291525,
+            "minimum_face_area_m2": 3.489605070214506e-06,
+            "rms_cross_edge_m": 0.013789506225873245
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0008016394023421976,
+            "max_cross_edge_m": 0.023359595906792766,
+            "minimum_face_area_m2": 1.3578093303592936e-05,
+            "rms_cross_edge_m": 0.021602213563639075
+          },
+          "annulus_outward_min_cosine": 0.9787644165762194,
+          "axis": 2609,
+          "before": {
+            "actual_bridge_area_m2": 0.0012103359410651539,
+            "max_cross_edge_m": 0.027978149298199265,
+            "minimum_face_area_m2": 1.3718360531934326e-05,
+            "rms_cross_edge_m": 0.024455194067432566
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 6.012616712173045e-05,
+            "max_cross_edge_m": 0.006693533616160948,
+            "minimum_face_area_m2": 4.3104156334568657e-07,
+            "rms_cross_edge_m": 0.005653064891033689
+          },
+          "annulus_outward_min_cosine": 0.9206223892696367,
+          "axis": 2610,
+          "before": {
+            "actual_bridge_area_m2": 9.710196322880576e-05,
+            "max_cross_edge_m": 0.00835357288585925,
+            "minimum_face_area_m2": 3.8538929489548304e-07,
+            "rms_cross_edge_m": 0.007220578281362948
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 5.888514371272641e-05,
+            "max_cross_edge_m": 0.011801651869194322,
+            "minimum_face_area_m2": 9.73002127802458e-08,
+            "rms_cross_edge_m": 0.011433521870795311
+          },
+          "annulus_outward_min_cosine": 0.9829909727793991,
+          "axis": 2611,
+          "before": {
+            "actual_bridge_area_m2": 0.00010125120288538456,
+            "max_cross_edge_m": 0.012378521484333355,
+            "minimum_face_area_m2": 9.401693530778393e-08,
+            "rms_cross_edge_m": 0.01189922214089577
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.00046311368159280284,
+            "max_cross_edge_m": 0.02072226598437843,
+            "minimum_face_area_m2": 9.046223154273178e-06,
+            "rms_cross_edge_m": 0.017217535361247652
+          },
+          "annulus_outward_min_cosine": 0.984887607363662,
+          "axis": 2613,
+          "before": {
+            "actual_bridge_area_m2": 0.0005987539876468258,
+            "max_cross_edge_m": 0.024462234832676195,
+            "minimum_face_area_m2": 8.408006992624707e-06,
+            "rms_cross_edge_m": 0.01869976269664008
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 4.594874282906296e-09,
+            "max_cross_edge_m": 4.320049333839112e-05,
+            "minimum_face_area_m2": 3.7395232869693795e-11,
+            "rms_cross_edge_m": 3.4358286556694205e-05
+          },
+          "annulus_outward_min_cosine": 0.03516326932551797,
+          "axis": 7,
+          "before": {
+            "actual_bridge_area_m2": 5.03335976164429e-09,
+            "max_cross_edge_m": 4.937283514340673e-05,
+            "minimum_face_area_m2": 4.2820628880205004e-11,
+            "rms_cross_edge_m": 3.6295544888549405e-05
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0011187274737968881,
+            "max_cross_edge_m": 0.03326663764702128,
+            "minimum_face_area_m2": 1.8182799776550653e-05,
+            "rms_cross_edge_m": 0.026325744678828353
+          },
+          "annulus_outward_min_cosine": 0.9882836873637236,
+          "axis": 2608,
+          "before": {
+            "actual_bridge_area_m2": 0.001619246552377652,
+            "max_cross_edge_m": 0.04125949516952233,
+            "minimum_face_area_m2": 1.577944640415707e-05,
+            "rms_cross_edge_m": 0.029772027878623115
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0006554780158161248,
+            "max_cross_edge_m": 0.029028782117584407,
+            "minimum_face_area_m2": 1.3466428159625719e-05,
+            "rms_cross_edge_m": 0.02527163623250033
+          },
+          "annulus_outward_min_cosine": 0.9969451032171468,
+          "axis": 2614,
+          "before": {
+            "actual_bridge_area_m2": 0.0008671439563124768,
+            "max_cross_edge_m": 0.03286342222022745,
+            "minimum_face_area_m2": 1.2545587391158645e-05,
+            "rms_cross_edge_m": 0.02669873936352887
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0010305480909741562,
+            "max_cross_edge_m": 0.025720408634809695,
+            "minimum_face_area_m2": 1.892008921816561e-05,
+            "rms_cross_edge_m": 0.023573698011440918
+          },
+          "annulus_outward_min_cosine": 0.9797997480985238,
+          "axis": 2609,
+          "before": {
+            "actual_bridge_area_m2": 0.0015034683749799622,
+            "max_cross_edge_m": 0.030859562635551653,
+            "minimum_face_area_m2": 1.8982119899255098e-05,
+            "rms_cross_edge_m": 0.026058996302111916
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0005246783393875856,
+            "max_cross_edge_m": 0.021605206430935803,
+            "minimum_face_area_m2": 7.97542492559204e-06,
+            "rms_cross_edge_m": 0.017855631932544434
+          },
+          "annulus_outward_min_cosine": 0.9898041397865082,
+          "axis": 2610,
+          "before": {
+            "actual_bridge_area_m2": 0.0007323830603847071,
+            "max_cross_edge_m": 0.026664952413242175,
+            "minimum_face_area_m2": 7.253345680803971e-06,
+            "rms_cross_edge_m": 0.02001272980239871
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0003791812312091097,
+            "max_cross_edge_m": 0.021937177086951223,
+            "minimum_face_area_m2": 5.346012220369626e-06,
+            "rms_cross_edge_m": 0.019563865209692447
+          },
+          "annulus_outward_min_cosine": 0.9840159040555665,
+          "axis": 2611,
+          "before": {
+            "actual_bridge_area_m2": 0.0005556989924111105,
+            "max_cross_edge_m": 0.025759104640830893,
+            "minimum_face_area_m2": 5.159689188873501e-06,
+            "rms_cross_edge_m": 0.021516113699988917
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0004597370950827787,
+            "max_cross_edge_m": 0.020786141163740477,
+            "minimum_face_area_m2": 8.805722579262025e-06,
+            "rms_cross_edge_m": 0.017053266084631157
+          },
+          "annulus_outward_min_cosine": 0.9850851686537987,
+          "axis": 2613,
+          "before": {
+            "actual_bridge_area_m2": 0.0005926132098341332,
+            "max_cross_edge_m": 0.02462673046963257,
+            "minimum_face_area_m2": 8.140004095305683e-06,
+            "rms_cross_edge_m": 0.018579113668492908
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.00015314638913908448,
+            "max_cross_edge_m": 0.01549624618552064,
+            "minimum_face_area_m2": 5.5803089830392123e-08,
+            "rms_cross_edge_m": 0.01478731897095394
+          },
+          "annulus_outward_min_cosine": 0.9703045129986613,
+          "axis": 7,
+          "before": {
+            "actual_bridge_area_m2": 0.0002818990347204349,
+            "max_cross_edge_m": 0.018526907426517233,
+            "minimum_face_area_m2": 5.0726901521384625e-08,
+            "rms_cross_edge_m": 0.016888301162308002
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {
+                "772": 93
+              },
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {
+                "772": 91
+              },
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.002287402746270725,
+            "max_cross_edge_m": 0.05217688764808227,
+            "minimum_face_area_m2": 3.659812692172613e-05,
+            "rms_cross_edge_m": 0.04435807965311252
+          },
+          "annulus_outward_min_cosine": 0.9883044711898112,
+          "axis": 2608,
+          "before": {
+            "actual_bridge_area_m2": 0.0033241903624598662,
+            "max_cross_edge_m": 0.06146983460556875,
+            "minimum_face_area_m2": 3.338502890485359e-05,
+            "rms_cross_edge_m": 0.04801033095657059
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0009260214330541484,
+            "max_cross_edge_m": 0.03819189365350156,
+            "minimum_face_area_m2": 1.5978059011155878e-05,
+            "rms_cross_edge_m": 0.03327664793783757
+          },
+          "annulus_outward_min_cosine": 0.9985809753076571,
+          "axis": 2614,
+          "before": {
+            "actual_bridge_area_m2": 0.0012726543095927985,
+            "max_cross_edge_m": 0.04337637798825475,
+            "minimum_face_area_m2": 1.4770278017320455e-05,
+            "rms_cross_edge_m": 0.03527583368078424
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0021218170875309415,
+            "max_cross_edge_m": 0.04298644262491835,
+            "minimum_face_area_m2": 3.80073557337793e-05,
+            "rms_cross_edge_m": 0.04034856158883428
+          },
+          "annulus_outward_min_cosine": 0.9796715044319213,
+          "axis": 2609,
+          "before": {
+            "actual_bridge_area_m2": 0.003079516203955771,
+            "max_cross_edge_m": 0.04835993513204179,
+            "minimum_face_area_m2": 3.8135836357905905e-05,
+            "rms_cross_edge_m": 0.04272792735141344
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.002335019666115622,
+            "max_cross_edge_m": 0.05141876894543223,
+            "minimum_face_area_m2": 3.61285364490961e-05,
+            "rms_cross_edge_m": 0.04440159704526315
+          },
+          "annulus_outward_min_cosine": 0.9957545168806444,
+          "axis": 2610,
+          "before": {
+            "actual_bridge_area_m2": 0.0031516883210926205,
+            "max_cross_edge_m": 0.05982114783660743,
+            "minimum_face_area_m2": 3.313480409045778e-05,
+            "rms_cross_edge_m": 0.047379983838612034
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0014784842425930027,
+            "max_cross_edge_m": 0.04548638818300572,
+            "minimum_face_area_m2": 2.5106977576392228e-05,
+            "rms_cross_edge_m": 0.040287800097802154
+          },
+          "annulus_outward_min_cosine": 0.9866985616491454,
+          "axis": 2611,
+          "before": {
+            "actual_bridge_area_m2": 0.002003323863670656,
+            "max_cross_edge_m": 0.0516700835844699,
+            "minimum_face_area_m2": 2.3437252594016026e-05,
+            "rms_cross_edge_m": 0.04276420064782413
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0007573420543728588,
+            "max_cross_edge_m": 0.029078782899592825,
+            "minimum_face_area_m2": 1.2404617622845333e-05,
+            "rms_cross_edge_m": 0.025078708262174433
+          },
+          "annulus_outward_min_cosine": 0.985076549005661,
+          "axis": 2613,
+          "before": {
+            "actual_bridge_area_m2": 0.0010158084443583374,
+            "max_cross_edge_m": 0.03381031164847687,
+            "minimum_face_area_m2": 1.1626250183012352e-05,
+            "rms_cross_edge_m": 0.027047559273371654
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0005667680247860355,
+            "max_cross_edge_m": 0.02157754411028705,
+            "minimum_face_area_m2": 3.1783520370809e-06,
+            "rms_cross_edge_m": 0.01410420132545063
+          },
+          "annulus_outward_min_cosine": 0.950323279449306,
+          "axis": 7,
+          "before": {
+            "actual_bridge_area_m2": 0.0009066832407194775,
+            "max_cross_edge_m": 0.029703225723964118,
+            "minimum_face_area_m2": 3.922554690121243e-06,
+            "rms_cross_edge_m": 0.018710708080805796
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 4,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 4,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        }
+      ],
+      "sampled_pass_axes": [
+        2608,
+        2614,
+        2609,
+        2610,
+        2611,
+        2613,
+        7
+      ],
+      "species": "camellia-japonica"
+    },
+    {
+      "all_existing_xyz_and_owner_bracket_indices_unchanged": true,
+      "original_wood_vertex_count": 37618,
+      "rows": [
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0022409902672285115,
+            "max_cross_edge_m": 0.0468717965420382,
+            "minimum_face_area_m2": 3.687461866393082e-05,
+            "rms_cross_edge_m": 0.03675554363394546
+          },
+          "annulus_outward_min_cosine": 0.9906024693784702,
+          "axis": 3446,
+          "before": {
+            "actual_bridge_area_m2": 0.003236741602713603,
+            "max_cross_edge_m": 0.05817552259282311,
+            "minimum_face_area_m2": 3.201957169796807e-05,
+            "rms_cross_edge_m": 0.04113904019269107
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.001584524101583583,
+            "max_cross_edge_m": 0.034145281447203774,
+            "minimum_face_area_m2": 2.462248030962437e-05,
+            "rms_cross_edge_m": 0.02860688270301983
+          },
+          "annulus_outward_min_cosine": 0.9808611258537189,
+          "axis": 3447,
+          "before": {
+            "actual_bridge_area_m2": 0.0024275610150990084,
+            "max_cross_edge_m": 0.043191594822753386,
+            "minimum_face_area_m2": 2.318173586063917e-05,
+            "rms_cross_edge_m": 0.032988184348718655
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.00015786149128277135,
+            "max_cross_edge_m": 0.012312145205878363,
+            "minimum_face_area_m2": 1.1103647717864644e-06,
+            "rms_cross_edge_m": 0.008473598239670236
+          },
+          "annulus_outward_min_cosine": 0.9276511310610622,
+          "axis": 3448,
+          "before": {
+            "actual_bridge_area_m2": 0.00029816203597257966,
+            "max_cross_edge_m": 0.01715567658965264,
+            "minimum_face_area_m2": 8.027634860475146e-07,
+            "rms_cross_edge_m": 0.011865042301649002
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {
+                "3448": 64
+              },
+              "new_self": 0,
+              "old_contacts": {
+                "3448": 56
+              },
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {
+                "3448": 60
+              },
+              "new_self": 0,
+              "old_contacts": {
+                "3448": 42
+              },
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": [
+            "increased strict raw wood contacts diagonal 0",
+            "increased strict raw wood contacts diagonal 1"
+          ]
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.00014315825439313373,
+            "max_cross_edge_m": 0.015433022754186973,
+            "minimum_face_area_m2": 5.513811661437415e-07,
+            "rms_cross_edge_m": 0.010213954373003854
+          },
+          "annulus_outward_min_cosine": 0.9932919312907639,
+          "axis": 3452,
+          "before": {
+            "actual_bridge_area_m2": 0.00021876071397212716,
+            "max_cross_edge_m": 0.018908112819293058,
+            "minimum_face_area_m2": 8.505448723898827e-07,
+            "rms_cross_edge_m": 0.012021978464929063
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {
+                "3452": 25
+              },
+              "new_self": 9,
+              "old_contacts": {
+                "3452": 31
+              },
+              "old_self": 8
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {
+                "3452": 24
+              },
+              "new_self": 7,
+              "old_contacts": {
+                "3452": 31
+              },
+              "old_self": 5
+            }
+          ],
+          "frame": 105,
+          "holds": [
+            "increased strict raw wood contacts diagonal 0",
+            "increased strict raw wood contacts diagonal 1"
+          ]
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 6.759294556734258e-05,
+            "max_cross_edge_m": 0.00858920330804602,
+            "minimum_face_area_m2": 2.554512696554737e-07,
+            "rms_cross_edge_m": 0.0070328292893537744
+          },
+          "annulus_outward_min_cosine": 0.9349898408535096,
+          "axis": 3449,
+          "before": {
+            "actual_bridge_area_m2": 0.0001105472203053747,
+            "max_cross_edge_m": 0.01035768045983894,
+            "minimum_face_area_m2": 2.440833099945307e-07,
+            "rms_cross_edge_m": 0.00871408251690449
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0005397834347076468,
+            "max_cross_edge_m": 0.021027240717468167,
+            "minimum_face_area_m2": 9.901203551706883e-06,
+            "rms_cross_edge_m": 0.014820514302837264
+          },
+          "annulus_outward_min_cosine": 0.9901409216195168,
+          "axis": 3451,
+          "before": {
+            "actual_bridge_area_m2": 0.0006942689929717046,
+            "max_cross_edge_m": 0.02689868747175176,
+            "minimum_face_area_m2": 8.566098770639217e-06,
+            "rms_cross_edge_m": 0.01689196129670888
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 105,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0025936630299754075,
+            "max_cross_edge_m": 0.050701706318459154,
+            "minimum_face_area_m2": 4.467903010896497e-05,
+            "rms_cross_edge_m": 0.04035055345718105
+          },
+          "annulus_outward_min_cosine": 0.9905598835292521,
+          "axis": 3446,
+          "before": {
+            "actual_bridge_area_m2": 0.003698192010938127,
+            "max_cross_edge_m": 0.061928599536281374,
+            "minimum_face_area_m2": 3.91222295637152e-05,
+            "rms_cross_edge_m": 0.04436671413855168
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.002432578042648971,
+            "max_cross_edge_m": 0.04314797137174574,
+            "minimum_face_area_m2": 4.3839878308285285e-05,
+            "rms_cross_edge_m": 0.037475409242846563
+          },
+          "annulus_outward_min_cosine": 0.9807958096259701,
+          "axis": 3447,
+          "before": {
+            "actual_bridge_area_m2": 0.0035103987065514515,
+            "max_cross_edge_m": 0.051323252703567246,
+            "minimum_face_area_m2": 4.2863975135868835e-05,
+            "rms_cross_edge_m": 0.040699986066079503
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0011660928712996642,
+            "max_cross_edge_m": 0.03909579498432022,
+            "minimum_face_area_m2": 1.750431882381172e-05,
+            "rms_cross_edge_m": 0.028875033962279303
+          },
+          "annulus_outward_min_cosine": 0.9845724906621445,
+          "axis": 3448,
+          "before": {
+            "actual_bridge_area_m2": 0.0017183418052592581,
+            "max_cross_edge_m": 0.04920501274611173,
+            "minimum_face_area_m2": 1.4144641897961016e-05,
+            "rms_cross_edge_m": 0.0339266932541782
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0008552102615411109,
+            "max_cross_edge_m": 0.033604351985935456,
+            "minimum_face_area_m2": 1.739119590522657e-05,
+            "rms_cross_edge_m": 0.02624219513008354
+          },
+          "annulus_outward_min_cosine": 0.993765339598233,
+          "axis": 3452,
+          "before": {
+            "actual_bridge_area_m2": 0.0011592292706954586,
+            "max_cross_edge_m": 0.040122186355174165,
+            "minimum_face_area_m2": 1.4994381518258287e-05,
+            "rms_cross_edge_m": 0.028989562089858662
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0005776045645570051,
+            "max_cross_edge_m": 0.028053408729268575,
+            "minimum_face_area_m2": 7.2448022912518005e-06,
+            "rms_cross_edge_m": 0.020009236123642696
+          },
+          "annulus_outward_min_cosine": 0.978509232891987,
+          "axis": 3449,
+          "before": {
+            "actual_bridge_area_m2": 0.0008243451174048775,
+            "max_cross_edge_m": 0.03683607951234321,
+            "minimum_face_area_m2": 5.326111321518006e-06,
+            "rms_cross_edge_m": 0.025221230835194494
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0005208311740773045,
+            "max_cross_edge_m": 0.021005045926744036,
+            "minimum_face_area_m2": 9.216535860340495e-06,
+            "rms_cross_edge_m": 0.014452439279910342
+          },
+          "annulus_outward_min_cosine": 0.9901008452644187,
+          "axis": 3451,
+          "before": {
+            "actual_bridge_area_m2": 0.0006673814901636522,
+            "max_cross_edge_m": 0.026998237615450647,
+            "minimum_face_area_m2": 7.996450400852007e-06,
+            "rms_cross_edge_m": 0.016579411660673008
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 115,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0053522025800573905,
+            "max_cross_edge_m": 0.08076728805077969,
+            "minimum_face_area_m2": 8.760477851626241e-05,
+            "rms_cross_edge_m": 0.06859966254677732
+          },
+          "annulus_outward_min_cosine": 0.9905744590605159,
+          "axis": 3446,
+          "before": {
+            "actual_bridge_area_m2": 0.007731830808012462,
+            "max_cross_edge_m": 0.09424570889891883,
+            "minimum_face_area_m2": 8.02402948857577e-05,
+            "rms_cross_edge_m": 0.07291998447167387
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.005210951274290227,
+            "max_cross_edge_m": 0.0723206442791558,
+            "minimum_face_area_m2": 9.143053241204351e-05,
+            "rms_cross_edge_m": 0.06588862274961896
+          },
+          "annulus_outward_min_cosine": 0.9808238051912711,
+          "axis": 3447,
+          "before": {
+            "actual_bridge_area_m2": 0.007514531446652648,
+            "max_cross_edge_m": 0.0813149481076138,
+            "minimum_face_area_m2": 9.10423958963557e-05,
+            "rms_cross_edge_m": 0.06915895352833978
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.005897178615433344,
+            "max_cross_edge_m": 0.0947606636359533,
+            "minimum_face_area_m2": 9.062237609174145e-05,
+            "rms_cross_edge_m": 0.08144911751337723
+          },
+          "annulus_outward_min_cosine": 0.985705700263915,
+          "axis": 3448,
+          "before": {
+            "actual_bridge_area_m2": 0.008453720850658653,
+            "max_cross_edge_m": 0.10978488323427589,
+            "minimum_face_area_m2": 8.776790875389603e-05,
+            "rms_cross_edge_m": 0.08738273644661174
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 1,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.001444399511286323,
+            "max_cross_edge_m": 0.04752062937985026,
+            "minimum_face_area_m2": 2.5665977075337064e-05,
+            "rms_cross_edge_m": 0.03931972654380233
+          },
+          "annulus_outward_min_cosine": 0.993762978593383,
+          "axis": 3452,
+          "before": {
+            "actual_bridge_area_m2": 0.0020418447824333266,
+            "max_cross_edge_m": 0.055673709005931986,
+            "minimum_face_area_m2": 2.2716764925618378e-05,
+            "rms_cross_edge_m": 0.04266915219975383
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0021735878833825544,
+            "max_cross_edge_m": 0.05505306574826912,
+            "minimum_face_area_m2": 3.539251159140816e-05,
+            "rms_cross_edge_m": 0.0447305376496129
+          },
+          "annulus_outward_min_cosine": 0.98198850205887,
+          "axis": 3449,
+          "before": {
+            "actual_bridge_area_m2": 0.002901837574060122,
+            "max_cross_edge_m": 0.06602847077466249,
+            "minimum_face_area_m2": 3.0139882051552058e-05,
+            "rms_cross_edge_m": 0.04961942623174464
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 2,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        },
+        {
+          "after": {
+            "actual_bridge_area_m2": 0.0009077090067201717,
+            "max_cross_edge_m": 0.029539012307426362,
+            "minimum_face_area_m2": 1.4113044808223745e-05,
+            "rms_cross_edge_m": 0.02196062889542669
+          },
+          "annulus_outward_min_cosine": 0.9903004336306626,
+          "axis": 3451,
+          "before": {
+            "actual_bridge_area_m2": 0.0012169509732177968,
+            "max_cross_edge_m": 0.03710937931316446,
+            "minimum_face_area_m2": 1.2340013097825501e-05,
+            "rms_cross_edge_m": 0.024713973281891184
+          },
+          "checks": [
+            {
+              "changed_rays": [],
+              "diagonal": 0,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            },
+            {
+              "changed_rays": [],
+              "diagonal": 1,
+              "nearby_actual_upper_petiole_rays": 0,
+              "new_contacts": {},
+              "new_self": 0,
+              "old_contacts": {},
+              "old_self": 0
+            }
+          ],
+          "frame": 129,
+          "holds": []
+        }
+      ],
+      "sampled_pass_axes": [
+        3446,
+        3447,
+        3449,
+        3451
+      ],
+      "species": "rhododendron-arboreum"
+    }
+  ]
+}
