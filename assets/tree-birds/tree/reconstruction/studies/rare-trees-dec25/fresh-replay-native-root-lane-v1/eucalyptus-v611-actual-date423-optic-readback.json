@@ -1,0 +1,23 @@
+{
+  "actual_composed_static_sha256": "cc33f9d03ddfe5a9488d18ff284eb597f3228bfbe2ef010893db76f469adad96",
+  "actual_date_stock_sha256": "7fd9ae1f1cd6ab0a12b5418a7ef6bc12fd1d32bab17f3b129a72f73eacf41e1a",
+  "actual_exact_ordinary_receipts": [
+    {
+      "bytes": 23615,
+      "path": "eucalyptus-v611-actual-date423-stock.json",
+      "sha256": "7fd9ae1f1cd6ab0a12b5418a7ef6bc12fd1d32bab17f3b129a72f73eacf41e1a"
+    },
+    {
+      "bytes": 2277,
+      "path": "eucalyptus-v611-actual-f423-composed-optic-receipt.json",
+      "sha256": "cd1263c23177841e9a49e88cb539ac5631219b0088b338c17df36a19c70d340f"
+    }
+  ],
+  "actual_guard_exit_status": "Pending root independent wrapper confirmation; actual stock/optic files and native Blender quit log exist.",
+  "actual_image_bytes": 417799,
+  "actual_image_sha256": "3d4304eb7a99f59598cfd77edb9321690ed6bd02195ad41def450e07725fbf68",
+  "actual_native_master_sha256": "bb91aa852331a356f2d78c11b53b8c0590ee4e08639518a6b31f18bcce11d8af",
+  "actual_source_clock_conflict_count": 0,
+  "actual_source_visible_shells": 11,
+  "actual_viewed_art_assessment": "More visible physical curling pale cortex but central long streaks remain painterly, unconvincing smooth gray blobs, insufficient coherent lifted long fibrous paper layers. No art acceptance."
+}

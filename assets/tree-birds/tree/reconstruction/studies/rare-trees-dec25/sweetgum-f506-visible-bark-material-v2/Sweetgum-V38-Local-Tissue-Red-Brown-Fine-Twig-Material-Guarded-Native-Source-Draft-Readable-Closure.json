@@ -1,0 +1,38 @@
+{
+  "actual_native_role2_author_stock_executed": false,
+  "actual_parent_v34_full_stock_pass": true,
+  "files": [
+    {
+      "bytes": 1672,
+      "path": "Sweetgum-V34-Actual-Saved-Fine-Twig-Chronological-Material-Readable-Source-Closure.json",
+      "sha256": "28d5a70f86c90bbc3df4098a81648842cb68949334af8da62dc1b0d1d5269bbe"
+    },
+    {
+      "bytes": 7084,
+      "path": "sweetgum_v38_local_tissue_red_brown_lenticelled_twig_material.py",
+      "sha256": "2bd2e65e31979ee990c778c0d417c490e50757a21b0a2a446046b11bf86018b4"
+    },
+    {
+      "bytes": 7981,
+      "path": "apply_sweetgum_v38_local_tissue_twig_material_native.py",
+      "sha256": "7144c948ed67d3d1df7641e61fa5c7efad6717759f5b8fff8d8c6ca9b7fd8bd1"
+    },
+    {
+      "bytes": 8533,
+      "path": "stock_sweetgum_v38_local_tissue_twig_material_native.py",
+      "sha256": "16ab992f70671c96d1cfa3ce73eae636b563260a81e7ee8c2dbeff8b7d4aa018"
+    },
+    {
+      "bytes": 10963,
+      "path": "guard_sweetgum_v38_local_tissue_twig_material_author_stock.py",
+      "sha256": "942f0de5e8c708f72a7e6a7b715982cdd344ae8c479d57bdd4c0e84bd4f7923f"
+    },
+    {
+      "bytes": 2251,
+      "path": "../sweetgum-trunk-physical-cork-geometry-v3/Sweetgum-V34-Actual-Native-Integrated-Cork-Soil-Full-Stock-Readable-Receipt-Closure.json",
+      "sha256": "c6db172a66040bab364aea03be72acf18969783e8f1a38d7ad3948f6189561ac"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v38-local-tissue-red-brown-fine-twig-material-guarded-native-source-draft-readable-closure",
+  "scope": "Source guarded actual role2-only local-tissue red-brown smooth fine twig material driven by actual evaluated native growth age minus true original source birth attribute and local tangent/rest physical metre lenticel map; subtle 0.22mm bump, species appropriate. Exact actual V34 mother/cork/soil and original separate material roles preserved, independent native stock validates actual local age distributions, topology and other geometry against exact parent. Same original native caps. No new native author or stock/visual actual acceptance yet."
+}

@@ -1,0 +1,56 @@
+{
+  "actualFullLifeAndActorProofPending": true,
+  "actualV13AlignmentSourceHeldAllSixPolicies": true,
+  "actualV13_2FixedCurrentOwnerAndHostCoordinates": true,
+  "actualV13_2Narrow13HalfdateRestWindGradeSourceScreenPreparedNotRun": true,
+  "actualV13_2OnlyTwoOriginalTransitionRingsScope": true,
+  "kind": "actual Fagus age-dependent arm00 alignment negative preserved; distinct physical prior-accepted saddle transport ring-only source candidate prepared",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 5858,
+      "path": "fagus_arm00_age_dependent_cambial_bridge_v13.py",
+      "sha256": "d1bbbc3477d1284a65d9cb99a1419b5a8c9e283f698078c688a70110e333537d"
+    },
+    {
+      "bytes": 10864,
+      "path": "screen_fagus_arm00_age_dependent_cambial_bridge_v13.py",
+      "sha256": "fcb9473bdffe816392c8e7a6fa7c1a86f39377fec618a81a8ed669b7f5a7a511"
+    },
+    {
+      "bytes": 207999,
+      "path": "COPPER-FAGUS-ARM00-AGE-DEPENDENT-CAMBIAL-BRIDGE-V13-LOCAL-PROOF.json",
+      "sha256": "97d1b54103e87b25888a88eec824a4c647ddcf8fc5b34369a8a7938166f4a560"
+    },
+    {
+      "bytes": 464,
+      "path": "copper-fagus-arm00-age-dependent-cambial-bridge-v13.log",
+      "sha256": "80e199d2996633d19fc5660a20ceeee0083cbbb45b1cb8dc45e8842a6264d348"
+    },
+    {
+      "bytes": 6893,
+      "path": "replay_fagus_arm00_age_bridge_into_original_v12_v13_1.py",
+      "sha256": "066a962f98906447f5aaa44141e9cc91c9e06b3391c6d0d36d3690489df492be"
+    },
+    {
+      "bytes": 3039,
+      "path": "fagus_arm00_living_saddle_transition_v13_2.py",
+      "sha256": "cbae130d7b8ffe5df70fff5bc56c312c792f06a37a3b5e22a6b16e4a5e8e6a14"
+    },
+    {
+      "bytes": 10879,
+      "path": "screen_fagus_arm00_living_saddle_transition_v13_2.py",
+      "sha256": "79b60d5d60e06e2a65d82c0b6295c5a4491c0fdb3abc04a9484fac02e3adc6c7"
+    },
+    {
+      "bytes": 17953,
+      "path": "COPPER-FAGUS-JUVENILE-V12-2-HELD-INTERSTAGE-OWNER-DIAGNOSTIC-V1.json",
+      "sha256": "d690cbffca695309191ce0429d6b87a270f9617c4bf596709863e20e5b9bd9bc"
+    },
+    {
+      "bytes": 20281,
+      "path": "COPPER-FAGUS-JUVENILE-AGE-LOCAL-CONTACT-V12-2.json",
+      "sha256": "e81f798bb430aab0b75d7af9dfea7b4b51778103eed50d5ac90999eb7b0eb71f"
+    }
+  ]
+}

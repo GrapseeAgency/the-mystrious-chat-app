@@ -1,0 +1,79 @@
+{
+  "frame": 115,
+  "native_or_full_lifecycle_acceptance": false,
+  "rows": [
+    {
+      "active_kind_counts": {
+        "foliage": 7,
+        "pioneer": 7,
+        "upper": 41
+      },
+      "actual_active_sites": 55,
+      "contact_pairs": [
+        [
+          2159,
+          "foliage",
+          3752,
+          "upper",
+          100
+        ],
+        [
+          2159,
+          "foliage",
+          3753,
+          "upper",
+          52
+        ],
+        [
+          2159,
+          "foliage",
+          3802,
+          "upper",
+          112
+        ],
+        [
+          2160,
+          "foliage",
+          3754,
+          "upper",
+          476
+        ],
+        [
+          2161,
+          "foliage",
+          3757,
+          "upper",
+          210
+        ]
+      ],
+      "species": "camellia-japonica"
+    },
+    {
+      "active_kind_counts": {
+        "foliage": 6,
+        "pioneer": 7,
+        "upper": 41
+      },
+      "actual_active_sites": 54,
+      "contact_pairs": [
+        [
+          2287,
+          "foliage",
+          4666,
+          "upper",
+          100
+        ],
+        [
+          4623,
+          "pioneer",
+          4685,
+          "upper",
+          170
+        ]
+      ],
+      "species": "rhododendron-arboreum"
+    }
+  ],
+  "source_only": true,
+  "strict_noncoplanar_crossings": true
+}

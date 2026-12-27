@@ -1,0 +1,34 @@
+{
+  "actualConditionalRetirementAndProjectionPreparedNotRun": true,
+  "actualFullAgeGlobalActorAndNativePending": true,
+  "actualV13_2LocalScreenPreparedNotRun": true,
+  "kind": "distinct actual arm00 indexed two-ring saddle source candidate and conditional age retirement/matched projection; no new scans during native lane memory pressure",
+  "nativeStarted": false,
+  "roster": [
+    {
+      "bytes": 2218,
+      "path": "DEC27-COPPER-FAGUS-ARM00-V13-ACTUAL-ALIGNMENT-HOLD-AND-RING-ONLY-V13-2-SOURCE-CLOSURE.json",
+      "sha256": "47ff328416ca5657705fdaf8005687f68fee318f5d0986a1d99403bbe36f02ec"
+    },
+    {
+      "bytes": 3039,
+      "path": "fagus_arm00_living_saddle_transition_v13_2.py",
+      "sha256": "cbae130d7b8ffe5df70fff5bc56c312c792f06a37a3b5e22a6b16e4a5e8e6a14"
+    },
+    {
+      "bytes": 10879,
+      "path": "screen_fagus_arm00_living_saddle_transition_v13_2.py",
+      "sha256": "79b60d5d60e06e2a65d82c0b6295c5a4491c0fdb3abc04a9484fac02e3adc6c7"
+    },
+    {
+      "bytes": 6917,
+      "path": "replay_fagus_arm00_living_saddle_retirement_v13_3.py",
+      "sha256": "c828eae8487b3f8344a7b6eb15576294ac10928a4dafb1b193a40027222f647a"
+    },
+    {
+      "bytes": 5209,
+      "path": "render_fagus_arm00_living_saddle_matched_source_v13_2.py",
+      "sha256": "a82ab433f1f82d36cef8f03788f69e1496fe6fe4eb15d8fbdd673d3deb9a6fc9"
+    }
+  ]
+}

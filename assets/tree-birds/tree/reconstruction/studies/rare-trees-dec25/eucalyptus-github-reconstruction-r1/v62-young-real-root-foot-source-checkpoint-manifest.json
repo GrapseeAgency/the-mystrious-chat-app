@@ -1,0 +1,30 @@
+{
+  "paths": [
+    {
+      "bytes": 6446,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v62_young_true_root_foot_source.py",
+      "sha256": "d77a42812283863865fcebbec89d050c98539460c5baef40dada3ebca8cd6967"
+    },
+    {
+      "bytes": 17969,
+      "path": "eucalyptus-github-reconstruction-r1/v62-young-true-root-foot-source-proof.json",
+      "sha256": "ea1207e170f214744d6f6dad0c79f88386dad59b77ee94b8f9f782dfa6808148"
+    },
+    {
+      "bytes": 3696,
+      "path": "eucalyptus-github-reconstruction-r1/audit_v62_young_root_foot_3d_source.py",
+      "sha256": "f35045a051427e13cc62ea68792fbbb7cb22d0d0aef5950a6c934355250f8c2c"
+    },
+    {
+      "bytes": 30698,
+      "path": "eucalyptus-github-reconstruction-r1/v62-young-root-foot-independent-3d-source-proof.json",
+      "sha256": "a9256db21345f6ed28f5be2c85765498507780f1b68bf521da87ad0bd7542dc3"
+    },
+    {
+      "bytes": 2699,
+      "path": "eucalyptus-github-reconstruction-r1/native_install_v62_young_root_foot.py",
+      "sha256": "f2aa69e31b946e0a714aa1d143fe753181bd7990d55de039ce9eb4ff037ca3b3"
+    }
+  ],
+  "scope": "Source-only young root physical patch; root author helper unexecuted, no native/optical acceptance."
+}

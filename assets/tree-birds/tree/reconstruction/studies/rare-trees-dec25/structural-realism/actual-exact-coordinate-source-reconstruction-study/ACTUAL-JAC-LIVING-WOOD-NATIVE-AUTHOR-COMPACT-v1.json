@@ -1,0 +1,45 @@
+{
+  "scope": "Actual native standalone Jac wood/cambium anatomy author passed. Genuine exact original source23,484 old wood radius/taper keys and209 new subordinate branchlets, old3783 foliage/reproductive actor metadata retained, old camera and terrain. Distinct editable living woody stage, foliage/reproduction still not applied; independent native stock pending. No historical missing binary or visual final claim.",
+  "actual_saved_native_master_sha256": "e6921f907bf1bb4ed015826dc2454d5a4c307e7e75d84dc70f88c6a6cc483d2c",
+  "actual_saved_native_master_bytes": 38368836,
+  "actual_native_author_sidecar_sha256": "8f04fdd98aed7fac81510b43a400658483ac7af324c4f5248de1f5adc68acfcd",
+  "actual_native_author_receipt_sha256": "c3fc4b4b4472f1bf8254cc2a21282f35bec000a74c7edc777d0072b2b8a501a3",
+  "actual_native_wood_author_pass": true,
+  "ordinary_files": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/author_actual_jac_living_wood_stage_v1.py",
+      "bytes": 5232,
+      "sha256": "ccc44331adba315f20d24a74236263c28ed1a90bdcd458b58d5aec067a64e44f"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_jac_living_wood_stage_stock_v1.py",
+      "bytes": 7185,
+      "sha256": "9b60f7945131543a206bbc1b2f3877e955a6185c94c40f7998dbed5bb033c500"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_actual_jac_living_wood_stage_guarded_v1.sh",
+      "bytes": 2947,
+      "sha256": "69085c2b938b73ecd9a2a2c651666bef54916f4ea231a8ffef6a7a1389161881"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-living-wood-stage-native-v1/Cerrado-Jacaranda-Living-Wood-Stage-v1.author.json",
+      "bytes": 771940,
+      "sha256": "8f04fdd98aed7fac81510b43a400658483ac7af324c4f5248de1f5adc68acfcd"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-living-wood-stage-native-v1/actual-jac-living-wood-stage-author-receipt.json",
+      "bytes": 2993,
+      "sha256": "c3fc4b4b4472f1bf8254cc2a21282f35bec000a74c7edc777d0072b2b8a501a3"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-living-wood-stage-native-v1-state/native.log",
+      "bytes": 423,
+      "sha256": "884b41734eeed51311e3944cdf53189bd54343eb67322ed8861117688d1f8941"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-living-wood-stage-native-v1-state/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  ]
+}

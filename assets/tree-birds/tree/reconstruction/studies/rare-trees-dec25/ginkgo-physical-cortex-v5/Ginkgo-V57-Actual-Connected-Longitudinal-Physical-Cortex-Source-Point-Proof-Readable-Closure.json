@@ -1,0 +1,42 @@
+{
+  "actual_connected_physical_ribbons": 199,
+  "actual_full_strict_interiors_checked": false,
+  "actual_mature_peak_relief_range_m": [
+    0.003468236125473706,
+    0.00842077763279362
+  ],
+  "actual_physical_faces": 8080,
+  "actual_physical_vertices": 11095,
+  "actual_shared_original_ring_edge_stations": 170,
+  "actual_source_point_support_pass": true,
+  "actual_unique_original_trunk_host_quads": 369,
+  "files": [
+    {
+      "bytes": 2374,
+      "path": "Ginkgo-V57-V472-V581-Mature-Stump-Physical-Ridge-Earth-Source-Draft-Readable-Closure.json",
+      "sha256": "3926604b4c08d51831e2a855bc52e51d998edb7770dcaf2bd5819aef1d22e724"
+    },
+    {
+      "bytes": 9984,
+      "path": "ginkgo_v57_connected_longitudinal_physical_cortex_ribbons_source.py",
+      "sha256": "9453da2fd356ccc4c5a2e5832f6478e09876590c8e1822f95a65af1b988499b1"
+    },
+    {
+      "bytes": 2852478,
+      "path": "Ginkgo-V57-Connected-Longitudinal-Physical-Cortex-Ribbons-Source-Plan.json",
+      "sha256": "06a6bc0eb15a29236f14189348c1e448ce7ad0cbea86ef043b8ef3f4e49d0fce"
+    },
+    {
+      "bytes": 965,
+      "path": "Ginkgo-V57-Connected-Longitudinal-Physical-Cortex-Ribbons-Source-Proof.json",
+      "sha256": "8b17f0aaec8e5e3edb31b3c789ff94bdeb8a747e3aca517e8434648add659e1c"
+    },
+    {
+      "bytes": 7986,
+      "path": "audit_pair_connected_physical_cortex_ribbon_interiors_source.py",
+      "sha256": "d3c2f1a3c27ae689eff1fbde3d0ca91335b9923ca796f3e630be64cd812a98db"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.v57-actual-connected-longitudinal-physical-cortex-source-point-proof-readable-closure",
+  "scope": "Actual new continuous broken physical cortex strips spanning multiple actual source trunk faces and original shared ring edges, not isolated plate/paint; all20 actual V47 root/mother source keys and both source quad diagonal vertex support proved. A mandatory independent full actual source strict interior/wood/other ribbons collision audit remains, native and optical separate. Original V54 optical rejection preserved via draft closure."
+}

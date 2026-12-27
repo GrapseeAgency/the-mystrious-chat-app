@@ -1,0 +1,17 @@
+{
+  "actual_full_strict_interiors_checked": false,
+  "actual_mature_peak_relief_range_m": [
+    0.003468236125473706,
+    0.00842077763279362
+  ],
+  "actual_plan_sha256": "06a6bc0eb15a29236f14189348c1e448ce7ad0cbea86ef043b8ef3f4e49d0fce",
+  "actual_root_source_proof_sha256": "2dd6f05ac4e61fd26e6ffd3fcc4d89e7913cc16d88c358c42f94ab7e82df073f",
+  "actual_shared_original_ring_edge_stations": 170,
+  "actual_source_faces": 8080,
+  "actual_source_key_dates": 20,
+  "actual_source_ribbons": 199,
+  "actual_source_vertices": 11095,
+  "actual_unique_original_trunk_host_quads": 369,
+  "schema": "anuxeve.ginkgo.v57-connected-mature-physical-cortex-ribbon-source-proof",
+  "scope": "Actual connected longitudinal cortex ridge geometry spanning shared original source ring quad edges; source point support to both true native triangle choices, original wood/root untouched. Full strict interior/other ribbon collision and current native age/optics separately mandatory."
+}
