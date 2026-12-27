@@ -1,0 +1,3670 @@
+[
+  {
+    "actual_45_or_3_valves_per_donor": 45,
+    "actual_native_input_donors": [
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009313719420496674,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.010466717323838231,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009015227790228385,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.008229824498605131,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.00988931383925405,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.010292658742953069,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009811699908518049,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.0081995392187443,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009100994625093669,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.01047468374823196,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010371288422923756,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008694241014522272,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008409468033545586,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010162143943275767,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.009994858938790785,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009478324940056999,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008142776558799355,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009449677139523615,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.010441495515263553,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008885477687757538,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.00842819336858781,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008669818184553854,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.01035901526835758,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.009685680255336252,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008165082575328254,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008190938969775298,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00978548768997938,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.010307880987353354,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00858265646780814,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008502406316601487,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008987313328517717,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.010462667567792266,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00934263019308044,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008149086305457118,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00958366856590778,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010078575464335623,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010085522834906584,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008344858940197571,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008788141634622996,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.01041114914698777,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010464045860646835,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.00899626407342411,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.008237441209127352,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.009906228676483603,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010230933386815199,
+            "valve": 4
+          }
+        ],
+        "actual_new_total_faces": 6750,
+        "actual_new_total_vertices": 6048,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 135,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.611558280818387,
+        "original_closed_capsule_faces": 765,
+        "variant": 0
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009313719420496674,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.010466717323838231,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009015227790228385,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.008229824498605131,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.00988931383925405,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.010292658742953069,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009811699908518049,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.0081995392187443,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009100994625093669,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.01047468374823196,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010371288422923756,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008694241014522272,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008409468033545586,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010162143943275767,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.009994858938790785,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009478324940056999,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008142776558799355,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009449677139523615,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.010441495515263553,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008885477687757538,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.00842819336858781,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008669818184553854,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.01035901526835758,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.009685680255336252,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008165082575328254,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008190938969775298,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00978548768997938,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.010307880987353354,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00858265646780814,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008502406316601487,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008987313328517717,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.010462667567792266,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00934263019308044,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008149086305457118,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00958366856590778,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010078575464335623,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010085522834906584,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008344858940197571,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008788141634622996,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.01041114914698777,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010464045860646835,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.00899626407342411,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.008237441209127352,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.009906228676483603,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010230933386815199,
+            "valve": 4
+          }
+        ],
+        "actual_new_total_faces": 6750,
+        "actual_new_total_vertices": 6048,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 135,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.611558280818387,
+        "original_closed_capsule_faces": 765,
+        "variant": 1
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009313719420496674,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.010466717323838231,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009015227790228385,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.008229824498605131,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.00988931383925405,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.010292658742953069,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009811699908518049,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.0081995392187443,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009100994625093669,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.01047468374823196,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010371288422923756,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008694241014522272,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008409468033545586,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010162143943275767,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.009994858938790785,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009478324940056999,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008142776558799355,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009449677139523615,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.010441495515263553,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008885477687757538,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.00842819336858781,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008669818184553854,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.01035901526835758,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.009685680255336252,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008165082575328254,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008190938969775298,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00978548768997938,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.010307880987353354,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00858265646780814,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008502406316601487,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008987313328517717,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.010462667567792266,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00934263019308044,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008149086305457118,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00958366856590778,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010078575464335623,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010085522834906584,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008344858940197571,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008788141634622996,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.01041114914698777,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010464045860646835,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.00899626407342411,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.008237441209127352,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.009906228676483603,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010230933386815199,
+            "valve": 4
+          }
+        ],
+        "actual_new_total_faces": 6750,
+        "actual_new_total_vertices": 6048,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 135,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.611558280818387,
+        "original_closed_capsule_faces": 765,
+        "variant": 2
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009313719420496674,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.010466717323838231,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009015227790228385,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.008229824498605131,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.00988931383925405,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.010292658742953069,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009811699908518049,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.0081995392187443,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009100994625093669,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.01047468374823196,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010371288422923756,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008694241014522272,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008409468033545586,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010162143943275767,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.009994858938790785,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009478324940056999,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008142776558799355,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009449677139523615,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.010441495515263553,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008885477687757538,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.00842819336858781,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008669818184553854,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.01035901526835758,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.009685680255336252,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008165082575328254,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008190938969775298,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00978548768997938,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.010307880987353354,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00858265646780814,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008502406316601487,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008987313328517717,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.010462667567792266,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00934263019308044,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008149086305457118,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00958366856590778,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010078575464335623,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010085522834906584,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008344858940197571,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008788141634622996,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.01041114914698777,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010464045860646835,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.00899626407342411,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.008237441209127352,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.009906228676483603,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010230933386815199,
+            "valve": 4
+          }
+        ],
+        "actual_new_total_faces": 6750,
+        "actual_new_total_vertices": 6048,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 135,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.611558280818387,
+        "original_closed_capsule_faces": 765,
+        "variant": 3
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009313719420496674,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.010466717323838231,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009015227790228385,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.008229824498605131,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.00988931383925405,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.010292658742953069,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009811699908518049,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.0081995392187443,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009100994625093669,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.01047468374823196,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010371288422923756,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008694241014522272,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008409468033545586,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010162143943275767,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.009994858938790785,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009478324940056999,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008142776558799355,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009449677139523615,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.010441495515263553,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008885477687757538,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.00842819336858781,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008669818184553854,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.01035901526835758,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.009685680255336252,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008165082575328254,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008190938969775298,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00978548768997938,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.010307880987353354,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00858265646780814,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008502406316601487,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008987313328517717,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.010462667567792266,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00934263019308044,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008149086305457118,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00958366856590778,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010078575464335623,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010085522834906584,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008344858940197571,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008788141634622996,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.01041114914698777,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010464045860646835,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.00899626407342411,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.008237441209127352,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.009906228676483603,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010230933386815199,
+            "valve": 4
+          }
+        ],
+        "actual_new_total_faces": 6750,
+        "actual_new_total_vertices": 6048,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 135,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.611558280818387,
+        "original_closed_capsule_faces": 765,
+        "variant": 4
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009313719420496674,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.010466717323838231,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009015227790228385,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.008229824498605131,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.00988931383925405,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.010292658742953069,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009811699908518049,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.0081995392187443,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009100994625093669,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.01047468374823196,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010371288422923756,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008694241014522272,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008409468033545586,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010162143943275767,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.009994858938790785,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009478324940056999,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008142776558799355,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009449677139523615,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.010441495515263553,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008885477687757538,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.00842819336858781,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008669818184553854,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.01035901526835758,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.009685680255336252,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008165082575328254,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008190938969775298,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00978548768997938,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.010307880987353354,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00858265646780814,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008502406316601487,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008987313328517717,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.010462667567792266,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00934263019308044,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008149086305457118,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00958366856590778,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010078575464335623,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010085522834906584,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008344858940197571,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008788141634622996,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.01041114914698777,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010464045860646835,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.00899626407342411,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.008237441209127352,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.009906228676483603,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010230933386815199,
+            "valve": 4
+          }
+        ],
+        "actual_new_total_faces": 6750,
+        "actual_new_total_vertices": 6048,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 135,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.611558280818387,
+        "original_closed_capsule_faces": 765,
+        "variant": 5
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009313719420496674,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.010466717323838231,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009015227790228385,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.008229824498605131,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.00988931383925405,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.010292658742953069,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009811699908518049,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.0081995392187443,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009100994625093669,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.01047468374823196,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010371288422923756,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008694241014522272,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008409468033545586,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010162143943275767,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.009994858938790785,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009478324940056999,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008142776558799355,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009449677139523615,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.010441495515263553,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008885477687757538,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.00842819336858781,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008669818184553854,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.01035901526835758,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.009685680255336252,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008165082575328254,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008190938969775298,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00978548768997938,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.010307880987353354,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00858265646780814,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008502406316601487,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008987313328517717,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.010462667567792266,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00934263019308044,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008149086305457118,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00958366856590778,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010078575464335623,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010085522834906584,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008344858940197571,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008788141634622996,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.01041114914698777,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010464045860646835,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.00899626407342411,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.008237441209127352,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.009906228676483603,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010230933386815199,
+            "valve": 4
+          }
+        ],
+        "actual_new_total_faces": 6750,
+        "actual_new_total_vertices": 6048,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 135,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.611558280818387,
+        "original_closed_capsule_faces": 765,
+        "variant": 6
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009313719420496674,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.010466717323838231,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.009015227790228385,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.008229824498605131,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.00988931383925405,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.010292658742953069,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009811699908518049,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.0081995392187443,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.009100994625093669,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 1,
+            "max_open_outer_source_displacement_m": 0.01047468374823196,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010371288422923756,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008694241014522272,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.008409468033545586,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.010162143943275767,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 2,
+            "max_open_outer_source_displacement_m": 0.009994858938790785,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009478324940056999,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008142776558799355,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.009449677139523615,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.010441495515263553,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 3,
+            "max_open_outer_source_displacement_m": 0.008885477687757538,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.00842819336858781,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008669818184553854,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.01035901526835758,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.009685680255336252,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 4,
+            "max_open_outer_source_displacement_m": 0.008165082575328254,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008190938969775298,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00978548768997938,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.010307880987353354,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.00858265646780814,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 5,
+            "max_open_outer_source_displacement_m": 0.008502406316601487,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008987313328517717,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.010462667567792266,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00934263019308044,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.008149086305457118,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 6,
+            "max_open_outer_source_displacement_m": 0.00958366856590778,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010078575464335623,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.010085522834906584,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008344858940197571,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.008788141634622996,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 7,
+            "max_open_outer_source_displacement_m": 0.01041114914698777,
+            "valve": 4
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010464045860646835,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.00899626407342411,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.008237441209127352,
+            "valve": 2
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.009906228676483603,
+            "valve": 3
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 42,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 8,
+            "max_open_outer_source_displacement_m": 0.010230933386815199,
+            "valve": 4
+          }
+        ],
+        "actual_new_total_faces": 6750,
+        "actual_new_total_vertices": 6048,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 135,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.611558280818387,
+        "original_closed_capsule_faces": 765,
+        "variant": 7
+      }
+    ],
+    "actual_original_donor_faces_preserved": true,
+    "actual_source_dry_valves_shed_after_release_range": [
+      627,
+      640
+    ],
+    "actual_source_seed_release_date_range": [
+      600,
+      613
+    ],
+    "all_actual_woody_valves_closed_oriented_manifold": true,
+    "representative_actual_seed_count_per_donor": 135,
+    "scope": "Exact external closed original donor source geometry; real independent woody valve topology and fixed hinge targets; representative small seeds inside conservative original capsule interior. No native Blender or visual acceptance.",
+    "species": "rhododendron-arboreum"
+  },
+  {
+    "actual_45_or_3_valves_per_donor": 3,
+    "actual_native_input_donors": [
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.025510996991003062,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.027804248994088874,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.026295178270929583,
+            "valve": 2
+          }
+        ],
+        "actual_new_total_faces": 893,
+        "actual_new_total_vertices": 816,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 3,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.9815471874108681,
+        "original_closed_capsule_faces": 368,
+        "variant": 0
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.027471804650274344,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.02708736534290215,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.024066962449686355,
+            "valve": 2
+          }
+        ],
+        "actual_new_total_faces": 893,
+        "actual_new_total_vertices": 816,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 3,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.9815471874108681,
+        "original_closed_capsule_faces": 368,
+        "variant": 1
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.027628528880624226,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.024909707841753077,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.023152541523928503,
+            "valve": 2
+          }
+        ],
+        "actual_new_total_faces": 893,
+        "actual_new_total_vertices": 816,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 3,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.9815471874108681,
+        "original_closed_capsule_faces": 368,
+        "variant": 2
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.025841914484902327,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.023258858343072657,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.024415847947610904,
+            "valve": 2
+          }
+        ],
+        "actual_new_total_faces": 893,
+        "actual_new_total_vertices": 816,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 3,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.9815471874108681,
+        "original_closed_capsule_faces": 368,
+        "variant": 3
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.02372273703756115,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.023684780337469114,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.02666603266475754,
+            "valve": 2
+          }
+        ],
+        "actual_new_total_faces": 893,
+        "actual_new_total_vertices": 816,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 3,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.9815471874108681,
+        "original_closed_capsule_faces": 368,
+        "variant": 4
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.0232413941796032,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.025784356411754836,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.027834436336349085,
+            "valve": 2
+          }
+        ],
+        "actual_new_total_faces": 893,
+        "actual_new_total_vertices": 816,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 3,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.9815471874108681,
+        "original_closed_capsule_faces": 368,
+        "variant": 5
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.024853397393679966,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.027604073844401805,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.02687717532605713,
+            "valve": 2
+          }
+        ],
+        "actual_new_total_faces": 893,
+        "actual_new_total_vertices": 816,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 3,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.9815471874108681,
+        "original_closed_capsule_faces": 368,
+        "variant": 6
+      },
+      {
+        "actual_independent_woody_valves": [
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.027044503273288414,
+            "valve": 0
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 6.938893903907228e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.02750215470912219,
+            "valve": 1
+          },
+          {
+            "actual_closed_valve_euler": 2,
+            "actual_closed_valve_faces": 260,
+            "actual_fixed_hinge_vertices": 1,
+            "actual_hinge_rotation_isometry_error_m": 3.469446951953614e-18,
+            "capsule": 0,
+            "max_open_outer_source_displacement_m": 0.024647856372986637,
+            "valve": 2
+          }
+        ],
+        "actual_new_total_faces": 893,
+        "actual_new_total_vertices": 816,
+        "actual_original_closed_outer_coordinate_winding_material_faces_exact": true,
+        "actual_representative_seed_count": 3,
+        "actual_seed_vertices_conservative_inner_chamber_normalized_max": 0.9815471874108681,
+        "original_closed_capsule_faces": 368,
+        "variant": 7
+      }
+    ],
+    "actual_original_donor_faces_preserved": true,
+    "actual_source_dry_valves_shed_after_release_range": [
+      620,
+      633
+    ],
+    "actual_source_seed_release_date_range": [
+      593,
+      606
+    ],
+    "all_actual_woody_valves_closed_oriented_manifold": true,
+    "representative_actual_seed_count_per_donor": 3,
+    "scope": "Exact external closed original donor source geometry; real independent woody valve topology and fixed hinge targets; representative small seeds inside conservative original capsule interior. No native Blender or visual acceptance.",
+    "species": "camellia-japonica"
+  }
+]

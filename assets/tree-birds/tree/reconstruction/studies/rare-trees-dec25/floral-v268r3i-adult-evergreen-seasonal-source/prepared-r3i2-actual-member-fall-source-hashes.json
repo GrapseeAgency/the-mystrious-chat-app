@@ -1,0 +1,34 @@
+{
+  "prepared_source_sha256": {
+    "animation_plan.py": "cd26c9902cf1aeda319137d1e9e28847965a94d6e40bd86f5e113cab2276cb74",
+    "author.py": "096bcd581a94748c41bd83a5dbb58e500396f04c7a209854c5b40a1be0207f56",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "056938059d851fd4b29fe54d80c7a6fca95b2c83a9479768c8879d8c004a7f46",
+    "organs.py": "f3eff6ea90106722d95cc9897574422abb845bdedb123b59615e54567ac6f23b",
+    "plant_graph.py": "5c3ec5f2e18e3acce0d81b5e25179561b66c8d7ccf45c2f176ff07df1245adca",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "98dd5e07f431ba2f7357839c8a01618757fa52fd90f198f38cc41a611f39a3bd",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "a5c92d270674eac7fe215c312ed1d4ca64feecf276351d5477cdd34f21dde12e"
+  },
+  "previous_manifest_sha256": "c4125aa94d19c1c68ed8a7a94a8e96374554ecb49aa8f63638915e773993db21",
+  "previous_source_sha256": {
+    "animation_plan.py": "42889c864f55ef351cbe8d17bee61c237a9e06df11fdbaf53a04fa61409f5e89",
+    "author.py": "11324b0a0beb0ee99aff3e3413aebbc9004952fbc504827aa71080b6f11343a2",
+    "bark_refinement.py": "4a61bcdecfade2b094d6121974581b73b49b037dfd218cf9ba813e01e67a1ac5",
+    "graph_text_codec.py": "b9d15c3f33d4b5e5794023c1b51928971722b50e47f4ad6207431681f3e7c641",
+    "legacy_plant_graph.py": "2d300beca75c3ebbffc29b8ed2fb0c132fe28f17ec5ac581ce801db62147a406",
+    "native_anatomy.py": "056938059d851fd4b29fe54d80c7a6fca95b2c83a9479768c8879d8c004a7f46",
+    "organs.py": "58646d712068e1af980d524847787b94f0bc9074d6fe1a9968fb2cc04c249270",
+    "plant_graph.py": "5c3ec5f2e18e3acce0d81b5e25179561b66c8d7ccf45c2f176ff07df1245adca",
+    "prior_plant_graph.py": "820dec2fde34c8165bfdd5aac2d513ff3c9ba6934748bdd6b95dd693fa9e6fb8",
+    "root_refinement.py": "17ad7b95a7eebeb0ecc6fb231287a208777d96d3a1200523b27abb7eb57d976f",
+    "surface_floor.py": "bbd367b63279bf89123ae7c68e68a62a9b798557d4848ada20baf9fff3bda3ce",
+    "vascular_skin.py": "42334478690845a255257e9b7a308e5daaa2888b897ce9e4a578b41f28d964a0",
+    "vascular_skin_final.py": "a5c92d270674eac7fe215c312ed1d4ca64feecf276351d5477cdd34f21dde12e"
+  },
+  "scope": "Representative 8 real old leaves plus 8 true original corolla/petal members per species; actual native attached pose capture, strict abscission threshold, exact soil-grade shell seating and flight keys. Native not executed, optical pending."
+}

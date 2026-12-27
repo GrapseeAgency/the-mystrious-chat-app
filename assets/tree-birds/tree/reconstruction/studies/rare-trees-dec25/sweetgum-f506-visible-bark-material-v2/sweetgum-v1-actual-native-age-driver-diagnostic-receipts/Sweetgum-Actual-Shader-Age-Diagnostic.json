@@ -1,0 +1,1061 @@
+{
+  "candidate": "v1",
+  "frames": [
+    {
+      "actual_scene_fcurve_evaluated_value": 0.0,
+      "autoexec_fail": false,
+      "autoexec_fail_message": "",
+      "frame": 1,
+      "material_roles": [
+        {
+          "direct_evaluated_node_tree": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 1.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 1.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_mesh_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 1.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "material_evaluated_is_evaluated": true,
+          "original_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 1.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": false,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "original_material_is_evaluated": false,
+          "role": 0
+        },
+        {
+          "direct_evaluated_node_tree": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 1.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 1.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_mesh_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 1.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "material_evaluated_is_evaluated": true,
+          "original_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 1.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": false,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "original_material_is_evaluated": false,
+          "role": 1
+        }
+      ],
+      "scene_evaluated_growth_age": 0.0,
+      "scene_original_growth_age": 0.0,
+      "wood_gn_age_socket_identifier": "Socket_2",
+      "wood_gn_evaluated_age_input": 0.0,
+      "wood_gn_original_age_input": 0.0
+    },
+    {
+      "actual_scene_fcurve_evaluated_value": 0.22100000083446503,
+      "autoexec_fail": false,
+      "autoexec_fail_message": "",
+      "frame": 82,
+      "material_roles": [
+        {
+          "direct_evaluated_node_tree": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 82.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 82.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_mesh_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 82.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "material_evaluated_is_evaluated": true,
+          "original_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 82.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": false,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "original_material_is_evaluated": false,
+          "role": 0
+        },
+        {
+          "direct_evaluated_node_tree": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 82.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 82.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_mesh_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 82.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "material_evaluated_is_evaluated": true,
+          "original_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 82.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": false,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "original_material_is_evaluated": false,
+          "role": 1
+        }
+      ],
+      "scene_evaluated_growth_age": 0.22100000083446503,
+      "scene_original_growth_age": 0.22100000083446503,
+      "wood_gn_age_socket_identifier": "Socket_2",
+      "wood_gn_evaluated_age_input": 0.22100000083446503,
+      "wood_gn_original_age_input": 0.22100000083446503
+    },
+    {
+      "actual_scene_fcurve_evaluated_value": 1.0,
+      "autoexec_fail": false,
+      "autoexec_fail_message": "",
+      "frame": 506,
+      "material_roles": [
+        {
+          "direct_evaluated_node_tree": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 506.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 506.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_mesh_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 506.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "material_evaluated_is_evaluated": true,
+          "original_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 506.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": false,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "original_material_is_evaluated": false,
+          "role": 0
+        },
+        {
+          "direct_evaluated_node_tree": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 506.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 506.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_mesh_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 506.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "material_evaluated_is_evaluated": true,
+          "original_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 506.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": false,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "original_material_is_evaluated": false,
+          "role": 1
+        }
+      ],
+      "scene_evaluated_growth_age": 1.0,
+      "scene_original_growth_age": 1.0,
+      "wood_gn_age_socket_identifier": "Socket_2",
+      "wood_gn_evaluated_age_input": 1.0,
+      "wood_gn_original_age_input": 1.0
+    },
+    {
+      "actual_scene_fcurve_evaluated_value": 1.0,
+      "autoexec_fail": false,
+      "autoexec_fail_message": "",
+      "frame": 615,
+      "material_roles": [
+        {
+          "direct_evaluated_node_tree": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 615.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 615.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_mesh_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 615.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "material_evaluated_is_evaluated": true,
+          "original_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 615.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": false,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "original_material_is_evaluated": false,
+          "role": 0
+        },
+        {
+          "direct_evaluated_node_tree": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 615.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 615.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "evaluated_mesh_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 615.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": true,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "material_evaluated_is_evaluated": true,
+          "original_material": {
+            "actual_path": "nodes[\"Value\"].outputs[0].default_value",
+            "age_socket_value": 0.0,
+            "driver_info": [
+              {
+                "driver_type": "SCRIPTED",
+                "driver_valid": false,
+                "expression": "v",
+                "fcurve_evaluate_value_not_driver_guarantee": 615.0,
+                "fcurve_valid": true,
+                "variables": [
+                  {
+                    "name": "v",
+                    "targets": [
+                      {
+                        "data_path": "[\"Growth age\"]",
+                        "id_name": null,
+                        "id_type": "SCENE"
+                      }
+                    ],
+                    "type": "SINGLE_PROP"
+                  }
+                ]
+              }
+            ],
+            "matching_driver_count": 1,
+            "node_tree_is_evaluated": false,
+            "node_tree_name": "Shader Nodetree",
+            "path_resolved_value": 0.0
+          },
+          "original_material_is_evaluated": false,
+          "role": 1
+        }
+      ],
+      "scene_evaluated_growth_age": 1.0,
+      "scene_original_growth_age": 1.0,
+      "wood_gn_age_socket_identifier": "Socket_2",
+      "wood_gn_evaluated_age_input": 1.0,
+      "wood_gn_original_age_input": 1.0
+    }
+  ],
+  "native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "schema": "anuxeve.sweetgum.actual-shader-age-driver-readonly-diagnostic",
+  "scope": "Actual observed original/evaluated material and shader age driver values and scene/GN inputs. Diagnostic only; no stock acceptance or optic.",
+  "source_unchanged": true
+}

@@ -1,0 +1,664 @@
+[
+  {
+    "actual_all_16_source_seat_checks_pass": true,
+    "actual_source_original_member_counts": {
+      "corolla": 8,
+      "leaf": 8
+    },
+    "actual_source_representative_members": [
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 493,
+        "actual_source_site_id": 0,
+        "donor_variant": 0,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 1180,
+        "original_selected_leaf_or_corolla_vertices": 1277,
+        "source_landing": [
+          1.2316017418125524,
+          0.2775223806822982,
+          0.008207917978033935
+        ],
+        "source_terrain_contact_m": 0.00015000000000000083
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 480,
+        "actual_source_site_id": 425,
+        "donor_variant": 2,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 1180,
+        "original_selected_leaf_or_corolla_vertices": 1277,
+        "source_landing": [
+          0.05634142191778724,
+          1.7374536592824472,
+          0.01199872094270791
+        ],
+        "source_terrain_contact_m": 0.00015000000000000083
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 513,
+        "actual_source_site_id": 846,
+        "donor_variant": 2,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 1180,
+        "original_selected_leaf_or_corolla_vertices": 1277,
+        "source_landing": [
+          -0.2063724871517139,
+          1.9573113635263175,
+          0.01455118470643473
+        ],
+        "source_terrain_contact_m": 0.00015000000000000083
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 507,
+        "actual_source_site_id": 1264,
+        "donor_variant": 2,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 1180,
+        "original_selected_leaf_or_corolla_vertices": 1277,
+        "source_landing": [
+          -1.136829011995831,
+          1.0432929247676967,
+          -0.0006776203252887255
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 490,
+        "actual_source_site_id": 1685,
+        "donor_variant": 6,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 1124,
+        "original_selected_leaf_or_corolla_vertices": 1213,
+        "source_landing": [
+          1.3928906212094854,
+          0.12904871787678399,
+          0.010787881904670086
+        ],
+        "source_terrain_contact_m": 0.00015000000000000083
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 510,
+        "actual_source_site_id": 2134,
+        "donor_variant": 1,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 1180,
+        "original_selected_leaf_or_corolla_vertices": 1277,
+        "source_landing": [
+          0.8135226232940169,
+          0.8013786219190737,
+          0.005343508388099125
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 509,
+        "actual_source_site_id": 4205,
+        "donor_variant": 5,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 1180,
+        "original_selected_leaf_or_corolla_vertices": 1277,
+        "source_landing": [
+          -0.4082625022911099,
+          -0.241879935222708,
+          0.004993568014548422
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 500,
+        "actual_source_site_id": 4625,
+        "donor_variant": 4,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 1068,
+        "original_selected_leaf_or_corolla_vertices": 1149,
+        "source_landing": [
+          -0.6012543541661802,
+          -0.34920106182537136,
+          0.005732670898094361
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 457,
+        "actual_source_site_id": 5,
+        "donor_variant": 5,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 800,
+        "original_selected_leaf_or_corolla_vertices": 800,
+        "source_landing": [
+          0.6628029899167005,
+          -0.5071431399788386,
+          0.021158088525717298
+        ],
+        "source_terrain_contact_m": 0.0001499999999999991
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 431,
+        "actual_source_site_id": 335,
+        "donor_variant": 0,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 800,
+        "original_selected_leaf_or_corolla_vertices": 800,
+        "source_landing": [
+          1.0235814886307268,
+          -1.8493741550845972,
+          0.035893892120192075
+        ],
+        "source_terrain_contact_m": 0.00015000000000000083
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 457,
+        "actual_source_site_id": 678,
+        "donor_variant": 0,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 800,
+        "original_selected_leaf_or_corolla_vertices": 800,
+        "source_landing": [
+          2.078526215815531,
+          0.06649935822710012,
+          0.07754238993248665
+        ],
+        "source_terrain_contact_m": 0.00014999999999999042
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 438,
+        "actual_source_site_id": 1022,
+        "donor_variant": 0,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 800,
+        "original_selected_leaf_or_corolla_vertices": 800,
+        "source_landing": [
+          0.21794492252834147,
+          -0.5022834710652337,
+          0.03029275749503898
+        ],
+        "source_terrain_contact_m": 0.00015000000000000083
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 452,
+        "actual_source_site_id": 1414,
+        "donor_variant": 6,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 800,
+        "original_selected_leaf_or_corolla_vertices": 800,
+        "source_landing": [
+          1.2719875249535186,
+          0.820714778508977,
+          0.028961667387406593
+        ],
+        "source_terrain_contact_m": 0.00015000000000000083
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 431,
+        "actual_source_site_id": 1756,
+        "donor_variant": 7,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 800,
+        "original_selected_leaf_or_corolla_vertices": 800,
+        "source_landing": [
+          1.0459974973255988,
+          -1.8206273314017154,
+          0.03662719561256486
+        ],
+        "source_terrain_contact_m": 0.00014999999999999736
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 439,
+        "actual_source_site_id": 2069,
+        "donor_variant": 0,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 800,
+        "original_selected_leaf_or_corolla_vertices": 800,
+        "source_landing": [
+          -0.3741042840835148,
+          0.9681026983962979,
+          0.0233257464560207
+        ],
+        "source_terrain_contact_m": 0.0001500000000000017
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 454,
+        "actual_source_site_id": 4603,
+        "donor_variant": 4,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 800,
+        "original_selected_leaf_or_corolla_vertices": 800,
+        "source_landing": [
+          -0.2554264758609628,
+          0.8933253790115574,
+          0.021961684447196612
+        ],
+        "source_terrain_contact_m": 0.00015000000000000083
+      }
+    ],
+    "scope": "True actual source mesh member subset, source release clock and deterministic original grade seat. Native evaluated actual world-pose capture and complete flight keys remain unexecuted.",
+    "species": "rhododendron-arboreum"
+  },
+  {
+    "actual_all_16_source_seat_checks_pass": true,
+    "actual_source_original_member_counts": {
+      "corolla": 8,
+      "leaf": 8
+    },
+    "actual_source_representative_members": [
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 486,
+        "actual_source_site_id": 2,
+        "donor_variant": 6,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 956,
+        "original_selected_leaf_or_corolla_vertices": 993,
+        "source_landing": [
+          0.3828220619870802,
+          -0.70055475444917,
+          0.004999791817574862
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 470,
+        "actual_source_site_id": 323,
+        "donor_variant": 3,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 1012,
+        "original_selected_leaf_or_corolla_vertices": 1057,
+        "source_landing": [
+          -0.34524885116332704,
+          -0.18815213347758053,
+          0.0022274414538857416
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 492,
+        "actual_source_site_id": 628,
+        "donor_variant": 3,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 1012,
+        "original_selected_leaf_or_corolla_vertices": 1057,
+        "source_landing": [
+          -0.8162601005980674,
+          0.2098472805181983,
+          0.004041984298563834
+        ],
+        "source_terrain_contact_m": 0.0001500000000000004
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 491,
+        "actual_source_site_id": 928,
+        "donor_variant": 6,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 956,
+        "original_selected_leaf_or_corolla_vertices": 993,
+        "source_landing": [
+          0.36469630864751834,
+          -0.11835401740636757,
+          0.0017919452883376225
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 483,
+        "actual_source_site_id": 1232,
+        "donor_variant": 7,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 984,
+        "original_selected_leaf_or_corolla_vertices": 1025,
+        "source_landing": [
+          -0.9891512273080773,
+          -0.4757216664602524,
+          -0.007238081499473911
+        ],
+        "source_terrain_contact_m": 0.0001499999999999991
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 471,
+        "actual_source_site_id": 1528,
+        "donor_variant": 6,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 956,
+        "original_selected_leaf_or_corolla_vertices": 993,
+        "source_landing": [
+          0.32167744812241733,
+          0.460277369434067,
+          0.004840716336077669
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 497,
+        "actual_source_site_id": 1851,
+        "donor_variant": 0,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 1012,
+        "original_selected_leaf_or_corolla_vertices": 1057,
+        "source_landing": [
+          0.12562857188810672,
+          0.4803208390786706,
+          0.00549077847585622
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.68,
+        "actual_source_release_frame": 495,
+        "actual_source_site_id": 3746,
+        "donor_variant": 4,
+        "exact_member_index": 0,
+        "following_progress": 0.6913265306122449,
+        "kind": "leaf",
+        "last_attached_progress": 0.6775510204081633,
+        "original_selected_faces": 956,
+        "original_selected_leaf_or_corolla_vertices": 993,
+        "source_landing": [
+          -0.18522965508735073,
+          -0.22907634766946483,
+          0.005914573145531167
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 426,
+        "actual_source_site_id": 5,
+        "donor_variant": 7,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 286,
+        "original_selected_leaf_or_corolla_vertices": 288,
+        "source_landing": [
+          0.3052905796707644,
+          -0.3672240040843683,
+          0.004106298951688016
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 439,
+        "actual_source_site_id": 310,
+        "donor_variant": 3,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 286,
+        "original_selected_leaf_or_corolla_vertices": 288,
+        "source_landing": [
+          -0.4971079773646633,
+          -0.26828548926677065,
+          0.00437291608723235
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 441,
+        "actual_source_site_id": 627,
+        "donor_variant": 5,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 286,
+        "original_selected_leaf_or_corolla_vertices": 288,
+        "source_landing": [
+          -1.3773226525277944,
+          0.6283320223752273,
+          -0.040376729186925184
+        ],
+        "source_terrain_contact_m": 0.00014999999999999736
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 409,
+        "actual_source_site_id": 920,
+        "donor_variant": 1,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 286,
+        "original_selected_leaf_or_corolla_vertices": 288,
+        "source_landing": [
+          0.28740180055158526,
+          -0.6086160291310662,
+          0.004413443816871881
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 413,
+        "actual_source_site_id": 1224,
+        "donor_variant": 0,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 286,
+        "original_selected_leaf_or_corolla_vertices": 288,
+        "source_landing": [
+          -1.5698633024385207,
+          0.022869715805833565,
+          -0.05283994138763049
+        ],
+        "source_terrain_contact_m": 0.00014999999999999736
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 444,
+        "actual_source_site_id": 1522,
+        "donor_variant": 0,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 286,
+        "original_selected_leaf_or_corolla_vertices": 288,
+        "source_landing": [
+          0.30446143852094953,
+          1.3006111692693367,
+          0.01981688055812014
+        ],
+        "source_terrain_contact_m": 0.00015000000000000083
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 419,
+        "actual_source_site_id": 1849,
+        "donor_variant": 3,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 286,
+        "original_selected_leaf_or_corolla_vertices": 288,
+        "source_landing": [
+          -0.3934404586695442,
+          1.030603617707853,
+          0.004106274672693388
+        ],
+        "source_terrain_contact_m": 0.00014999999999999953
+      },
+      {
+        "actual_analytic_last_attached_geometry_exact": true,
+        "actual_original_face_material_subset_exact": true,
+        "actual_selected_threshold": 0.64,
+        "actual_source_release_frame": 410,
+        "actual_source_site_id": 3738,
+        "donor_variant": 0,
+        "exact_member_index": 0,
+        "following_progress": 0.6618655692729767,
+        "kind": "corolla",
+        "last_attached_progress": 0.5775308641975309,
+        "original_selected_faces": 286,
+        "original_selected_leaf_or_corolla_vertices": 288,
+        "source_landing": [
+          0.21065478588142797,
+          -0.7470085811665046,
+          0.004357794742992566
+        ],
+        "source_terrain_contact_m": 0.00014999999999999996
+      }
+    ],
+    "scope": "True actual source mesh member subset, source release clock and deterministic original grade seat. Native evaluated actual world-pose capture and complete flight keys remain unexecuted.",
+    "species": "camellia-japonica"
+  }
+]

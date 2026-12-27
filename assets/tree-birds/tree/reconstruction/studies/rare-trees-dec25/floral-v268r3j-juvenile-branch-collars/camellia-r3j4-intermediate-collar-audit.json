@@ -1,0 +1,1933 @@
+{
+  "actual_raw_juvenile_collar_metrics": [
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.000679891353380722,
+          "candidate_max_edge_m": 0.03084828316673678,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0008704916562300008,
+          "new_gap_m": 0.013312141667383768,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0005334042712421856,
+          "prior_collar_area_m2": 0.007146945986834383,
+          "prior_gap_m": 0.10514190974189898,
+          "prior_max_edge_m": 0.12339903271641352,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 69
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0007428050717211518,
+          "candidate_max_edge_m": 0.030836801730250114,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0013680123716941358,
+          "new_gap_m": 0.015555129698794815,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.000861761818331285,
+          "prior_collar_area_m2": 0.006466892568562213,
+          "prior_gap_m": 0.10437018789479222,
+          "prior_max_edge_m": 0.12032340374724582,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 73
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0007647606367018866,
+          "candidate_max_edge_m": 0.03100430442368351,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0015254039291208302,
+          "new_gap_m": 0.016180306002341917,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0009659084532865161,
+          "prior_collar_area_m2": 0.006353407666273963,
+          "prior_gap_m": 0.10409838031833545,
+          "prior_max_edge_m": 0.11963771121336751,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 74
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0008444512754799645,
+          "candidate_max_edge_m": 0.031885393229211224,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0020298127407488323,
+          "new_gap_m": 0.018126257392881467,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0013068363472676552,
+          "prior_collar_area_m2": 0.006115054286025676,
+          "prior_gap_m": 0.10318018447364695,
+          "prior_max_edge_m": 0.11778309018949669,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 7.051143776599497e-05,
+          "candidate_max_edge_m": 0.008273875319494818,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0010314478793538,
+          "new_gap_m": 0.0058465341112862905,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 1.9061699103970263e-05,
+          "prior_collar_area_m2": 0.0017956961293107542,
+          "prior_gap_m": 0.05822096129167989,
+          "prior_max_edge_m": 0.06421497865718037,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 77
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0009492108703743498,
+          "candidate_max_edge_m": 0.0332546413494785,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0026283128610124803,
+          "new_gap_m": 0.020388143539246992,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0017262333633657066,
+          "prior_collar_area_m2": 0.00594367673001848,
+          "prior_gap_m": 0.1020435345159415,
+          "prior_max_edge_m": 0.11589026717480434,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.0002592798590593325,
+          "candidate_max_edge_m": 0.016928514237870573,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0013429695786380672,
+          "new_gap_m": 0.012152706299960314,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0009036330462861457,
+          "prior_collar_area_m2": 0.00210943499769016,
+          "prior_gap_m": 0.06884001078823215,
+          "prior_max_edge_m": 0.07420833399432324,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 81
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0010467132082060985,
+          "candidate_max_edge_m": 0.03450043163866397,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.003254090328504795,
+          "new_gap_m": 0.022405466770210592,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0021784188955352828,
+          "prior_collar_area_m2": 0.005792092745552527,
+          "prior_gap_m": 0.10087210254311017,
+          "prior_max_edge_m": 0.114009889964695,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 9.239919214408936e-05,
+          "candidate_max_edge_m": 0.010251955948160545,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0006894107814808624,
+          "new_gap_m": 0.006279039569799543,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 1.4608919570473578e-05,
+          "prior_collar_area_m2": 0.002614553860533461,
+          "prior_gap_m": 0.05392114620285573,
+          "prior_max_edge_m": 0.06024173224777148,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.00037201292149121755,
+          "candidate_max_edge_m": 0.020565929855732638,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0017923584453785712,
+          "new_gap_m": 0.01584278859104057,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0012590431556688045,
+          "prior_collar_area_m2": 0.0019862264307756077,
+          "prior_gap_m": 0.06779686864455264,
+          "prior_max_edge_m": 0.07256221496480589,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 89
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0011912168762683516,
+          "candidate_max_edge_m": 0.0364629421134831,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.003936464433222468,
+          "new_gap_m": 0.024213707948384934,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0026880541888464776,
+          "prior_collar_area_m2": 0.005920918752560274,
+          "prior_gap_m": 0.09936691074494818,
+          "prior_max_edge_m": 0.112751433672479,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.0001464050692655528,
+          "candidate_max_edge_m": 0.011207319296261887,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0009994370840405167,
+          "new_gap_m": 0.008580340725578289,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 6.527551392811002e-05,
+          "prior_collar_area_m2": 0.005039649295075878,
+          "prior_gap_m": 0.10379391141931481,
+          "prior_max_edge_m": 0.1086534338549517,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.0004496442613623201,
+          "candidate_max_edge_m": 0.022462604715632526,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0023733800579332867,
+          "new_gap_m": 0.01767527773392948,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0017185159535498045,
+          "prior_collar_area_m2": 0.0020519615364867775,
+          "prior_gap_m": 0.06638726085184549,
+          "prior_max_edge_m": 0.07122666646917762,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 92
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0014781616619691728,
+          "candidate_max_edge_m": 0.040249875839083286,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005131663483118928,
+          "new_gap_m": 0.02759014479146848,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.00363535476116703,
+          "prior_collar_area_m2": 0.00615072395077306,
+          "prior_gap_m": 0.09656500907802007,
+          "prior_max_edge_m": 0.11061389068587206,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.0004780381919471415,
+          "candidate_max_edge_m": 0.019928920157543415,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0019340393835828734,
+          "new_gap_m": 0.015337319395533087,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.001350260627523838,
+          "prior_collar_area_m2": 0.005456977127624976,
+          "prior_gap_m": 0.10169694224683683,
+          "prior_max_edge_m": 0.1065261844329893,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.0006367616036504484,
+          "candidate_max_edge_m": 0.026559657338984355,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0035729371945760965,
+          "new_gap_m": 0.021499682006764533,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0027188097729755447,
+          "prior_collar_area_m2": 0.002191943690645663,
+          "prior_gap_m": 0.06332038142292494,
+          "prior_max_edge_m": 0.0684972206861642,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 96
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0020312043230745207,
+          "candidate_max_edge_m": 0.047719699660049575,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.006742537256807131,
+          "new_gap_m": 0.03436752258402426,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0050409301565724806,
+          "prior_collar_area_m2": 0.006397434231600226,
+          "prior_gap_m": 0.0923490347320246,
+          "prior_max_edge_m": 0.10782477512235769,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.0016945613109373378,
+          "candidate_max_edge_m": 0.035781944446638715,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005315228599182598,
+          "new_gap_m": 0.030036591010367854,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.004224656059981322,
+          "prior_collar_area_m2": 0.006239831839967621,
+          "prior_gap_m": 0.09282987560960115,
+          "prior_max_edge_m": 0.09867259939362452,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2610,
+          "candidate_collar_area_m2": 9.710265821897274e-05,
+          "candidate_max_edge_m": 0.008353603854557986,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.001001347542993514,
+          "new_gap_m": 0.004873723467558196,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 4.9371820632714376e-05,
+          "prior_collar_area_m2": 0.0012194238592654167,
+          "prior_gap_m": 0.022613900549218514,
+          "prior_max_edge_m": 0.03855676159464161,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.0009697267459362755,
+          "candidate_max_edge_m": 0.03269472670566169,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005083023618264544,
+          "new_gap_m": 0.025393712876720792,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.004158704827101002,
+          "prior_collar_area_m2": 0.002256599455276926,
+          "prior_gap_m": 0.05600236502512242,
+          "prior_max_edge_m": 0.06246739680505537,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2614,
+          "candidate_collar_area_m2": 0.0003455600346449236,
+          "candidate_max_edge_m": 0.020671903766520987,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0028178797078589127,
+          "new_gap_m": 0.015714759216190168,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0019243696039322855,
+          "prior_collar_area_m2": 0.0023602462276075494,
+          "prior_gap_m": 0.07316240626872385,
+          "prior_max_edge_m": 0.08025629509561502,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 105
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0021614672789574724,
+          "candidate_max_edge_m": 0.04930264850692124,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0069709190073957514,
+          "new_gap_m": 0.03597136600942511,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005272544282700673,
+          "prior_collar_area_m2": 0.00644415287717387,
+          "prior_gap_m": 0.09167038056296806,
+          "prior_max_edge_m": 0.10729463477677106,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.0019284911960220227,
+          "candidate_max_edge_m": 0.038069059398321496,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.006151647550100369,
+          "new_gap_m": 0.03205812176104376,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0050018353601561415,
+          "prior_collar_area_m2": 0.006404684871110838,
+          "prior_gap_m": 0.09039505259162496,
+          "prior_max_edge_m": 0.09677715923157795,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2610,
+          "candidate_collar_area_m2": 9.513266521748317e-05,
+          "candidate_max_edge_m": 0.010095418364240426,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0030911547561779038,
+          "new_gap_m": 0.0035976515380977386,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 6.599302216637613e-05,
+          "prior_collar_area_m2": 0.002764368759716089,
+          "prior_gap_m": 0.052970742910647906,
+          "prior_max_edge_m": 0.06719780361365446,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.0009783543441362194,
+          "candidate_max_edge_m": 0.03300282116757068,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005066675586055345,
+          "new_gap_m": 0.025373426066373155,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0041659926556239756,
+          "prior_collar_area_m2": 0.0022286569832285184,
+          "prior_gap_m": 0.05514467235580714,
+          "prior_max_edge_m": 0.06180819645833631,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2614,
+          "candidate_collar_area_m2": 0.0008639669817451742,
+          "candidate_max_edge_m": 0.03512556491589243,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0035346660484710316,
+          "new_gap_m": 0.028728695913991378,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.002708730784415588,
+          "prior_collar_area_m2": 0.0024909904841544112,
+          "prior_gap_m": 0.07079993930186186,
+          "prior_max_edge_m": 0.07828004408706954,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 108
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0023397239512727157,
+          "candidate_max_edge_m": 0.05139130171125705,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.007199066319870193,
+          "new_gap_m": 0.037611307246200994,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005511511238229637,
+          "prior_collar_area_m2": 0.006490802953150593,
+          "prior_gap_m": 0.09097170690666971,
+          "prior_max_edge_m": 0.10675104439517721,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.0021394777461765237,
+          "candidate_max_edge_m": 0.04032783711312011,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.006812637416536581,
+          "new_gap_m": 0.033916538107044786,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.00562293770208234,
+          "prior_collar_area_m2": 0.006519359828608522,
+          "prior_gap_m": 0.08842382241006148,
+          "prior_max_edge_m": 0.09543148890745662,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2610,
+          "candidate_collar_area_m2": 0.0005771902248092542,
+          "candidate_max_edge_m": 0.022990848116595144,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.004545842509091365,
+          "new_gap_m": 0.016159658455416514,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.003190666418738635,
+          "prior_collar_area_m2": 0.006223412972162606,
+          "prior_gap_m": 0.10091682022312573,
+          "prior_max_edge_m": 0.11434383183355706,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2611,
+          "candidate_collar_area_m2": 0.00039347041484833097,
+          "candidate_max_edge_m": 0.02159895248198564,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.002628708756097657,
+          "new_gap_m": 0.017121131147369975,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0017367713208776248,
+          "prior_collar_area_m2": 0.0033396024577336146,
+          "prior_gap_m": 0.08653185458312809,
+          "prior_max_edge_m": 0.09462096455179483,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.0009979693069725251,
+          "candidate_max_edge_m": 0.0333919214516434,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005057114471844559,
+          "new_gap_m": 0.02553977361693961,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0041806812814420705,
+          "prior_collar_area_m2": 0.0022103018179292573,
+          "prior_gap_m": 0.05440986722624493,
+          "prior_max_edge_m": 0.06116152849949309,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2614,
+          "candidate_collar_area_m2": 0.001275122340486501,
+          "candidate_max_edge_m": 0.04273974188469272,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.004498587865974399,
+          "new_gap_m": 0.034656761082138145,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0036417906946578076,
+          "prior_collar_area_m2": 0.0026337609741429228,
+          "prior_gap_m": 0.06845298588240824,
+          "prior_max_edge_m": 0.0764431559481682,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 113
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0026364818280402882,
+          "candidate_max_edge_m": 0.05472760309382959,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0075323467706208845,
+          "new_gap_m": 0.040059180049276985,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005868330248359763,
+          "prior_collar_area_m2": 0.0065575361843317765,
+          "prior_gap_m": 0.08993142689645081,
+          "prior_max_edge_m": 0.1059458727028543,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.002439304062269224,
+          "candidate_max_edge_m": 0.043344782384619765,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.007261241731704495,
+          "new_gap_m": 0.036050865683103006,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.006082667840476663,
+          "prior_collar_area_m2": 0.006593433241503031,
+          "prior_gap_m": 0.0868345863454881,
+          "prior_max_edge_m": 0.09440677287620447,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2610,
+          "candidate_collar_area_m2": 0.0021281517543654586,
+          "candidate_max_edge_m": 0.049162905094773834,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0057593295427765855,
+          "new_gap_m": 0.03770269725630197,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.004601211857203551,
+          "prior_collar_area_m2": 0.006572953578066611,
+          "prior_gap_m": 0.09721213035190017,
+          "prior_max_edge_m": 0.11137817429637563,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2611,
+          "candidate_collar_area_m2": 0.001220172316089115,
+          "candidate_max_edge_m": 0.040909147508721884,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0037996208221687095,
+          "new_gap_m": 0.033816607210988,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.002898722077512682,
+          "prior_collar_area_m2": 0.0035519438091745,
+          "prior_gap_m": 0.082616693776104,
+          "prior_max_edge_m": 0.09118657733513849,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.0010305499339461,
+          "candidate_max_edge_m": 0.03402788266885175,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005050524226948971,
+          "new_gap_m": 0.025836509082150776,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.004210495011471064,
+          "prior_collar_area_m2": 0.002183483333625258,
+          "prior_gap_m": 0.053315986150101136,
+          "prior_max_edge_m": 0.06020572208256362,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2614,
+          "candidate_collar_area_m2": 0.001294005781794309,
+          "candidate_max_edge_m": 0.04326185520882681,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.004564986383415639,
+          "new_gap_m": 0.0341511080129642,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0037490706045883297,
+          "prior_collar_area_m2": 0.0025702695867487724,
+          "prior_gap_m": 0.0657529035586886,
+          "prior_max_edge_m": 0.07431512993302052,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 121
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0035696967135529344,
+          "candidate_max_edge_m": 0.0642990552505552,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.008419410437776149,
+          "new_gap_m": 0.04706378418701513,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.006886349161871825,
+          "prior_collar_area_m2": 0.006728819113823689,
+          "prior_gap_m": 0.08698401069163832,
+          "prior_max_edge_m": 0.10369299362660868,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.003316934005487209,
+          "candidate_max_edge_m": 0.05090103857558841,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.008195151295958414,
+          "new_gap_m": 0.042303874279819464,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.007137869344848206,
+          "prior_collar_area_m2": 0.006761467928680973,
+          "prior_gap_m": 0.08354844986897274,
+          "prior_max_edge_m": 0.09159593209486722,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2610,
+          "candidate_collar_area_m2": 0.00338391360535837,
+          "candidate_max_edge_m": 0.06260836205843501,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.00815672047668274,
+          "new_gap_m": 0.04678092569962753,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.006916530997699743,
+          "prior_collar_area_m2": 0.006946047690546801,
+          "prior_gap_m": 0.09095641063674424,
+          "prior_max_edge_m": 0.10720739750823743,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2611,
+          "candidate_collar_area_m2": 0.0021505748884604963,
+          "candidate_max_edge_m": 0.05406786966280255,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005951380806975726,
+          "new_gap_m": 0.04209403950181947,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005037125730126346,
+          "prior_collar_area_m2": 0.0037311704062779135,
+          "prior_gap_m": 0.07349750185290803,
+          "prior_max_edge_m": 0.08420176173475086,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.0011070527778305498,
+          "candidate_max_edge_m": 0.03556961557160586,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.004980962782043951,
+          "new_gap_m": 0.026433336245883312,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.004247596032929239,
+          "prior_collar_area_m2": 0.002095565419199581,
+          "prior_gap_m": 0.05021916944988694,
+          "prior_max_edge_m": 0.057522333376821125,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2614,
+          "candidate_collar_area_m2": 0.0013720506690263908,
+          "candidate_max_edge_m": 0.045455591472094894,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.004458432053017121,
+          "new_gap_m": 0.03510208625168963,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.003761597160691008,
+          "prior_collar_area_m2": 0.002468044495333871,
+          "prior_gap_m": 0.06266745520915722,
+          "prior_max_edge_m": 0.0718875521612126,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 129
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.004442075908828517,
+          "candidate_max_edge_m": 0.07228283940557949,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0090706957255693,
+          "new_gap_m": 0.05291279370244557,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.007735480145031578,
+          "prior_collar_area_m2": 0.006850272893077144,
+          "prior_gap_m": 0.08455060907041795,
+          "prior_max_edge_m": 0.10186647184607162,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.004145002337286812,
+          "candidate_max_edge_m": 0.05724674895640527,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.008932787445694073,
+          "new_gap_m": 0.04751219839891252,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008018014378448315,
+          "prior_collar_area_m2": 0.006876771543280374,
+          "prior_gap_m": 0.08080850182884365,
+          "prior_max_edge_m": 0.08926740604824882,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2610,
+          "candidate_collar_area_m2": 0.00422472305741518,
+          "candidate_max_edge_m": 0.07045147766308961,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.008902709022655468,
+          "new_gap_m": 0.05259262204998963,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.007769383594639169,
+          "prior_collar_area_m2": 0.007091628449654496,
+          "prior_gap_m": 0.08872210039647739,
+          "prior_max_edge_m": 0.10545464098979045,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2611,
+          "candidate_collar_area_m2": 0.002292524809516441,
+          "candidate_max_edge_m": 0.05661713604245075,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005853487562361941,
+          "new_gap_m": 0.04355807246283266,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005055060087824577,
+          "prior_collar_area_m2": 0.003635393477429762,
+          "prior_gap_m": 0.07117808304565602,
+          "prior_max_edge_m": 0.08239153013118147,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2612,
+          "candidate_collar_area_m2": 0.0006994946749145553,
+          "candidate_max_edge_m": 0.028017266669043774,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0037249773365872173,
+          "new_gap_m": 0.02147686402424291,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0029293273567014473,
+          "prior_collar_area_m2": 0.003551685164278154,
+          "prior_gap_m": 0.07954094220959658,
+          "prior_max_edge_m": 0.08714688331892805,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.001177622670950383,
+          "candidate_max_edge_m": 0.03700627488782828,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.004937674744895012,
+          "new_gap_m": 0.027036113625786506,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.00429143436155743,
+          "prior_collar_area_m2": 0.0020198355648992122,
+          "prior_gap_m": 0.047667150365073956,
+          "prior_max_edge_m": 0.05535653677840995,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2614,
+          "candidate_collar_area_m2": 0.0014694395232612784,
+          "candidate_max_edge_m": 0.04760000965104568,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.004391703536614941,
+          "new_gap_m": 0.036400010106231444,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.003783414013413371,
+          "prior_collar_area_m2": 0.002408718466293927,
+          "prior_gap_m": 0.06052829215008029,
+          "prior_max_edge_m": 0.07010154650488445,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 137
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.0047123582093926445,
+          "candidate_max_edge_m": 0.07471796329091636,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.009273105499788336,
+          "new_gap_m": 0.055080297533346846,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008030540388684436,
+          "prior_collar_area_m2": 0.0068818806454036445,
+          "prior_gap_m": 0.08356812095819773,
+          "prior_max_edge_m": 0.10112976513756965,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.004499992445435119,
+          "candidate_max_edge_m": 0.05981517515488846,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.009231159971160193,
+          "new_gap_m": 0.04962638202916976,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008375940383577571,
+          "prior_collar_area_m2": 0.006917206496938893,
+          "prior_gap_m": 0.07969454513691138,
+          "prior_max_edge_m": 0.08832491990666065,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2610,
+          "candidate_collar_area_m2": 0.0045908184064449705,
+          "candidate_max_edge_m": 0.07363925848808689,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.00918981417778059,
+          "new_gap_m": 0.0549573597244351,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008116210664421298,
+          "prior_collar_area_m2": 0.00714595217310061,
+          "prior_gap_m": 0.08781879645708365,
+          "prior_max_edge_m": 0.10475332304611742,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2611,
+          "candidate_collar_area_m2": 0.002366576844342481,
+          "candidate_max_edge_m": 0.05777404904545324,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0058362752289288665,
+          "new_gap_m": 0.04436734352375682,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005086259258474987,
+          "prior_collar_area_m2": 0.0036084831630578103,
+          "prior_gap_m": 0.07030528173888935,
+          "prior_max_edge_m": 0.08167445800489438,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2612,
+          "candidate_collar_area_m2": 0.0025535058518938764,
+          "candidate_max_edge_m": 0.05752350608878005,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.006006005050852234,
+          "new_gap_m": 0.04735715735715208,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005382333673541292,
+          "prior_collar_area_m2": 0.004000820890271882,
+          "prior_gap_m": 0.07607272169711349,
+          "prior_max_edge_m": 0.08475048650240928,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.0012059720324640356,
+          "candidate_max_edge_m": 0.03758712359942743,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0049506434845132015,
+          "new_gap_m": 0.027477135268514728,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.004341460013097408,
+          "prior_collar_area_m2": 0.001992289369291876,
+          "prior_gap_m": 0.04663847075824256,
+          "prior_max_edge_m": 0.05450511179832421,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2614,
+          "candidate_collar_area_m2": 0.0015151487068965435,
+          "candidate_max_edge_m": 0.04857189633064369,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0043847968672525205,
+          "new_gap_m": 0.03709127671620724,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.003813851591827791,
+          "prior_collar_area_m2": 0.0023877779010506354,
+          "prior_gap_m": 0.059669280256622596,
+          "prior_max_edge_m": 0.06939634289338277,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 145
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.005046035923308669,
+          "candidate_max_edge_m": 0.07828526157476891,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.00908942707401136,
+          "new_gap_m": 0.05835431849893626,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008137457557791038,
+          "prior_collar_area_m2": 0.006753160498302004,
+          "prior_gap_m": 0.08014964578897099,
+          "prior_max_edge_m": 0.09844681965228033,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.0048830576604404225,
+          "candidate_max_edge_m": 0.06306349454512782,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.00925119984354481,
+          "new_gap_m": 0.052683163431921566,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008595348016668163,
+          "prior_collar_area_m2": 0.006793575617068889,
+          "prior_gap_m": 0.0757762501042673,
+          "prior_max_edge_m": 0.08495632344273177,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2610,
+          "candidate_collar_area_m2": 0.00516548519391338,
+          "candidate_max_edge_m": 0.07906698285277468,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.00937431559687283,
+          "new_gap_m": 0.05990359133820578,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008526754624649956,
+          "prior_collar_area_m2": 0.007115979134640788,
+          "prior_gap_m": 0.08466894034072649,
+          "prior_max_edge_m": 0.10222260299390636,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2611,
+          "candidate_collar_area_m2": 0.002499287791457138,
+          "candidate_max_edge_m": 0.06048879516680963,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005709923198339353,
+          "new_gap_m": 0.046873925101383426,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005129731480361546,
+          "prior_collar_area_m2": 0.0034958874039902966,
+          "prior_gap_m": 0.0672686582951369,
+          "prior_max_edge_m": 0.07919492309487569,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2612,
+          "candidate_collar_area_m2": 0.0027260257721936376,
+          "candidate_max_edge_m": 0.060694094177053445,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.006151595860063413,
+          "new_gap_m": 0.04916665692782723,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005669284049867109,
+          "prior_collar_area_m2": 0.003825200141526056,
+          "prior_gap_m": 0.0708483130915213,
+          "prior_max_edge_m": 0.08091288424479948,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.001252545987753407,
+          "candidate_max_edge_m": 0.03880074735273595,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.004876919356138826,
+          "new_gap_m": 0.028388122118643437,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.004397123003289993,
+          "prior_collar_area_m2": 0.0018739627413964224,
+          "prior_gap_m": 0.043070022971493635,
+          "prior_max_edge_m": 0.051577897448165655,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2614,
+          "candidate_collar_area_m2": 0.0015976593616604754,
+          "candidate_max_edge_m": 0.05083577042730493,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.004292682351494289,
+          "new_gap_m": 0.039099576786254565,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.0038522403250067475,
+          "prior_collar_area_m2": 0.0022978651589009276,
+          "prior_gap_m": 0.05670356682275679,
+          "prior_max_edge_m": 0.0669777070271357,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 153
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.005763784166282706,
+          "candidate_max_edge_m": 0.0857630408009939,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0086571397195119,
+          "new_gap_m": 0.06516452637020846,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008311886066000604,
+          "prior_collar_area_m2": 0.0064227399747249945,
+          "prior_gap_m": 0.07311259558769247,
+          "prior_max_edge_m": 0.09308264999288365,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.005572188009209441,
+          "candidate_max_edge_m": 0.06891061026574764,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.009018513548767709,
+          "new_gap_m": 0.057917845866496794,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008760697979383765,
+          "prior_collar_area_m2": 0.006403893414210349,
+          "prior_gap_m": 0.067474411595006,
+          "prior_max_edge_m": 0.0779483450007389,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2610,
+          "candidate_collar_area_m2": 0.005930041044518516,
+          "candidate_max_edge_m": 0.0869214015344283,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.009035366615902343,
+          "new_gap_m": 0.06730352961562083,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008653406420598421,
+          "prior_collar_area_m2": 0.006825009237629297,
+          "prior_gap_m": 0.07814648101923953,
+          "prior_max_edge_m": 0.09701395495949254,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2611,
+          "candidate_collar_area_m2": 0.0027930072181073925,
+          "candidate_max_edge_m": 0.06634116370514548,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005459208722697084,
+          "new_gap_m": 0.052297911575927385,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005215782305504698,
+          "prior_collar_area_m2": 0.0032382907293076915,
+          "prior_gap_m": 0.06102781916597732,
+          "prior_max_edge_m": 0.07426375022989967,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2612,
+          "candidate_collar_area_m2": 0.003051110456474709,
+          "candidate_max_edge_m": 0.06646018458694791,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005934154432585484,
+          "new_gap_m": 0.05457253162830599,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005710182162608581,
+          "prior_collar_area_m2": 0.0035722129741168687,
+          "prior_gap_m": 0.06453061863009106,
+          "prior_max_edge_m": 0.07567319741265398,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.0013498008676418333,
+          "candidate_max_edge_m": 0.04138329820265573,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.00467986973800606,
+          "new_gap_m": 0.030353547852656215,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.004489984407986348,
+          "prior_collar_area_m2": 0.0015984139388702302,
+          "prior_gap_m": 0.0358416171787011,
+          "prior_max_edge_m": 0.04599457189777674,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2614,
+          "candidate_collar_area_m2": 0.0017824463329831294,
+          "candidate_max_edge_m": 0.055715744074195585,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.00410427114400643,
+          "new_gap_m": 0.04348584605138765,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.003923267153554725,
+          "prior_collar_area_m2": 0.002089756906670823,
+          "prior_gap_m": 0.05075582784814185,
+          "prior_max_edge_m": 0.06229880805938988,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 165
+    },
+    {
+      "active_recovery_branch_comparison": [
+        {
+          "axis": 2608,
+          "candidate_collar_area_m2": 0.006192460284442154,
+          "candidate_max_edge_m": 0.09002577241358484,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.008454416105972638,
+          "new_gap_m": 0.06904578618570241,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008436238414449267,
+          "prior_collar_area_m2": 0.006227488773043384,
+          "prior_gap_m": 0.0694558388208144,
+          "prior_max_edge_m": 0.0904017852077717,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2609,
+          "candidate_collar_area_m2": 0.005984412315194776,
+          "candidate_max_edge_m": 0.07231573660008762,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.008943858999355082,
+          "new_gap_m": 0.06092007192687924,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.00888707668085682,
+          "prior_collar_area_m2": 0.0061696756638988095,
+          "prior_gap_m": 0.06299588294577944,
+          "prior_max_edge_m": 0.07427067439920776,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2610,
+          "candidate_collar_area_m2": 0.0063864166344154505,
+          "candidate_max_edge_m": 0.09138548995430323,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.008878055732636352,
+          "new_gap_m": 0.07152179116669126,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.008761586097662507,
+          "prior_collar_area_m2": 0.006656812959596387,
+          "prior_gap_m": 0.07472729074119619,
+          "prior_max_edge_m": 0.09437193975644836,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2611,
+          "candidate_collar_area_m2": 0.0029715586213454447,
+          "candidate_max_edge_m": 0.06969086804241545,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005349943129438548,
+          "new_gap_m": 0.055440246822067385,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.00528559819797348,
+          "prior_collar_area_m2": 0.0030943223117728185,
+          "prior_gap_m": 0.057793543478749695,
+          "prior_max_edge_m": 0.07181933657801327,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2612,
+          "candidate_collar_area_m2": 0.0032461605387292913,
+          "candidate_max_edge_m": 0.06973751076353354,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.005839697815245212,
+          "new_gap_m": 0.05767997372052596,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.005759906655000575,
+          "prior_collar_area_m2": 0.0034320937890141984,
+          "prior_gap_m": 0.06118419969477822,
+          "prior_max_edge_m": 0.07297798805852843,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2613,
+          "candidate_collar_area_m2": 0.0014128436914966763,
+          "candidate_max_edge_m": 0.04293128795457531,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.004579359540620468,
+          "new_gap_m": 0.03160184683480684,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.004557334563678235,
+          "prior_collar_area_m2": 0.0014418072058016871,
+          "prior_gap_m": 0.03221555503450326,
+          "prior_max_edge_m": 0.04343587727619508,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        },
+        {
+          "axis": 2614,
+          "candidate_collar_area_m2": 0.001898030291955552,
+          "candidate_max_edge_m": 0.058526003611083094,
+          "candidate_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "new_first_ring_radius_m": 0.0040205329335928006,
+          "new_gap_m": 0.04606907737981312,
+          "newly_introduced_strict_cross_pairs": [
+            0,
+            0
+          ],
+          "old_first_ring_radius_m": 0.003978604400837017,
+          "prior_collar_area_m2": 0.001972868606818674,
+          "prior_gap_m": 0.04778455468149597,
+          "prior_max_edge_m": 0.060074154655287704,
+          "prior_strict_cross_pairs": [
+            0,
+            0
+          ]
+        }
+      ],
+      "actual_root_and_parent_root_face_max_coordinate_change_m": 0.0,
+      "frame": 173
+    }
+  ],
+  "all_mature_source_vertices_exact_from_f365": true,
+  "scope": "Actual source active recovery collar noncoplanar strict raw triangle crossing screen both diagonals; no native subdivision or optical approval.",
+  "species": "camellia-japonica",
+  "topology_exact": true
+}

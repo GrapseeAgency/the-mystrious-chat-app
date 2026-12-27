@@ -1,0 +1,28 @@
+{
+  "base_closure": {
+    "bytes": 8635,
+    "sha256": "a27d5c3db8bdd8de6b307de64b719a653009ad22dc99a85398ada27a1b9c4b7e"
+  },
+  "base_closure_relative": "floral-v268r3j-juvenile-branch-collars/r3j4-ordinary-source-delta-closure.json",
+  "ordinary_source_bytes": 68299,
+  "ordinary_source_count": 4,
+  "ordinary_source_files": {
+    "floral-v268r3j-juvenile-branch-collars/camellia-r3j4-intermediate-collar-audit.json": {
+      "bytes": 61335,
+      "sha256": "cd52a57d91b5e0165960d92d1fb99e5f9f1c7841b9fc17fef186014eef2888cb"
+    },
+    "floral-v268r3j-juvenile-branch-collars/camellia-r3j4-raw-petiole-audit.json": {
+      "bytes": 444,
+      "sha256": "7410b7c0b7f0d8804de2b38d89184846e8cbdfbfc804b7fd8144ba7b0d511217"
+    },
+    "floral-v268r3j-juvenile-branch-collars/r3j4-camellia-native-contract.json": {
+      "bytes": 3234,
+      "sha256": "c126f02b6d0913ad00a87331044127c78bd6bd8fd7ab35ab0cdb77d83a4f9a4a"
+    },
+    "floral-v268r3j-juvenile-branch-collars/r3j4-rhododendron-native-contract.json": {
+      "bytes": 3286,
+      "sha256": "6f4df09d2b359c9ba59dd74d8cc928038c51fdef9afb197ae472a917040c9099"
+    }
+  },
+  "scope": "Both actual raw and intermediate source gates completed; author/native review pending"
+}

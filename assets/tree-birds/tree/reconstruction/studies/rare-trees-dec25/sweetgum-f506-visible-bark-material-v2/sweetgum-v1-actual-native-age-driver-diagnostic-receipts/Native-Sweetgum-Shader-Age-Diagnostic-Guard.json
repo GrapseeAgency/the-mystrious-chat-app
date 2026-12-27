@@ -1,0 +1,22 @@
+{
+  "actual_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "actual_native_diagnostic_sha256": "9ace576cda5af57b72cefc03df7e2128d78e4197dc0469de708dce605d6c076f",
+  "effective_guard": {
+    "address_space_bytes": 6442450944,
+    "cpus": [
+      0,
+      1
+    ],
+    "mode": "reopen",
+    "network_seccomp_deny_rules": 21,
+    "no_new_privileges": true,
+    "per_file_bytes": 1000000,
+    "socket_eperm_proofs": 3
+  },
+  "sampled_peak_rss_kib": 486372,
+  "schema": "anuxeve.sweetgum.shader-age-readonly-native-diagnostic-guard",
+  "scope": "Actual native driver diagnostic only; repair and independent full stock remain required.",
+  "source_raw_diagnostic_sha256": "15018ccd44e663f1f5c16186033c65b4ae0bb2097b98eecbe331057391e90b08",
+  "source_script_sha256": "3990e0449bc2db2e9eee7f156e11189250d0211758ca539cfb6ad052c95640cd",
+  "wall_s": 6.87
+}

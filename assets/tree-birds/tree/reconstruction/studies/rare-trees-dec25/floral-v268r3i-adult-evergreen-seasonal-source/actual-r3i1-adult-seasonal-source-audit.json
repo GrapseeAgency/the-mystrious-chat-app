@@ -1,0 +1,962 @@
+[
+  {
+    "actual_capsule_full_size_release_range": [
+      603,
+      616
+    ],
+    "actual_first_corolla_member_abscission_frame_range": [
+      427,
+      461
+    ],
+    "actual_fruiting_sites": 175,
+    "actual_individual_old_leaf_units_removed": 7404,
+    "actual_mature_canopy_calendar": [
+      {
+        "actual_combined_visible_leaf_units": 67175,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 365,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 0,
+        "new_visible_replacement_individual_leaves": 0,
+        "original_mature_leaf_units": 67175
+      },
+      {
+        "actual_combined_visible_leaf_units": 67175,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 390,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 0,
+        "new_visible_replacement_individual_leaves": 0,
+        "original_mature_leaf_units": 67175
+      },
+      {
+        "actual_combined_visible_leaf_units": 67175,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 407,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 0,
+        "new_visible_replacement_individual_leaves": 0,
+        "original_mature_leaf_units": 67175
+      },
+      {
+        "actual_combined_visible_leaf_units": 67175,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 430,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 0,
+        "new_visible_replacement_individual_leaves": 0,
+        "original_mature_leaf_units": 67175
+      },
+      {
+        "actual_combined_visible_leaf_units": 69296,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 450,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 0,
+        "new_visible_replacement_individual_leaves": 2121,
+        "original_mature_leaf_units": 67175
+      },
+      {
+        "actual_combined_visible_leaf_units": 71846,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 465,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 0,
+        "new_visible_replacement_individual_leaves": 4671,
+        "original_mature_leaf_units": 67175
+      },
+      {
+        "actual_combined_visible_leaf_units": 73539,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 480,
+        "new_active_old_leaf_loss": 809,
+        "new_near_full_replacement_individual_leaves": 2121,
+        "new_visible_replacement_individual_leaves": 7173,
+        "original_mature_leaf_units": 67175
+      },
+      {
+        "actual_combined_visible_leaf_units": 70406,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 500,
+        "new_active_old_leaf_loss": 4173,
+        "new_near_full_replacement_individual_leaves": 5463,
+        "new_visible_replacement_individual_leaves": 7404,
+        "original_mature_leaf_units": 67175
+      },
+      {
+        "actual_combined_visible_leaf_units": 67175,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 533,
+        "new_active_old_leaf_loss": 7404,
+        "new_near_full_replacement_individual_leaves": 7404,
+        "new_visible_replacement_individual_leaves": 7404,
+        "original_mature_leaf_units": 67175
+      },
+      {
+        "actual_combined_visible_leaf_units": 67175,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 594,
+        "new_active_old_leaf_loss": 7404,
+        "new_near_full_replacement_individual_leaves": 7404,
+        "new_visible_replacement_individual_leaves": 7404,
+        "original_mature_leaf_units": 67175
+      },
+      {
+        "actual_combined_visible_leaf_units": 67175,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 648,
+        "new_active_old_leaf_loss": 7404,
+        "new_near_full_replacement_individual_leaves": 7404,
+        "new_visible_replacement_individual_leaves": 7404,
+        "original_mature_leaf_units": 67175
+      },
+      {
+        "actual_combined_visible_leaf_units": 67175,
+        "former_H3_renewal_shoots": 1245,
+        "frame": 720,
+        "new_active_old_leaf_loss": 7404,
+        "new_near_full_replacement_individual_leaves": 7404,
+        "new_visible_replacement_individual_leaves": 7404,
+        "original_mature_leaf_units": 67175
+      }
+    ],
+    "actual_mature_shoot_sites": 2974,
+    "actual_new_renewal_shoot_sites": 2468,
+    "actual_source_donors": [
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.7683333333333333,
+            0.8966666666666667,
+            0.6766666666666666,
+            0.805,
+            0.9333333333333333,
+            0.7133333333333334,
+            0.8416666666666667,
+            0.97,
+            0.75,
+            0.8783333333333334,
+            0.6583333333333333,
+            0.7866666666666666,
+            0.915,
+            0.6950000000000001,
+            0.8233333333333334,
+            0.9516666666666667,
+            0.7316666666666667,
+            0.86
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 19,
+          "actual_selected_vertices": 15200,
+          "all_original_base_ring_vertices_exact": 1900,
+          "maximum_distal_wilt_displacement_m": 0.013832468926537049,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.8150000000000001,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 3,
+          "actual_selected_vertices": 3831,
+          "all_original_base_ring_vertices_exact": 18,
+          "maximum_distal_wilt_displacement_m": 0.04334716115381701,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 20,
+        "variant": 0
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.7683333333333333,
+            0.8966666666666667,
+            0.6766666666666666,
+            0.805,
+            0.9333333333333333,
+            0.7133333333333334,
+            0.8416666666666667,
+            0.97,
+            0.75,
+            0.8783333333333334,
+            0.6583333333333333,
+            0.7866666666666666,
+            0.915,
+            0.6950000000000001,
+            0.8233333333333334,
+            0.9516666666666667,
+            0.7316666666666667,
+            0.86
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 19,
+          "actual_selected_vertices": 15200,
+          "all_original_base_ring_vertices_exact": 1900,
+          "maximum_distal_wilt_displacement_m": 0.014236192526194328,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.8150000000000001,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 3,
+          "actual_selected_vertices": 3767,
+          "all_original_base_ring_vertices_exact": 18,
+          "maximum_distal_wilt_displacement_m": 0.042974956397000795,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 25,
+        "variant": 1
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.7683333333333333,
+            0.8966666666666667,
+            0.6766666666666666,
+            0.805,
+            0.9333333333333333,
+            0.7133333333333334,
+            0.8416666666666667,
+            0.97,
+            0.75,
+            0.8783333333333334,
+            0.6583333333333333,
+            0.7866666666666666,
+            0.915,
+            0.6950000000000001,
+            0.8233333333333334,
+            0.9516666666666667,
+            0.7316666666666667,
+            0.86
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 19,
+          "actual_selected_vertices": 15200,
+          "all_original_base_ring_vertices_exact": 1900,
+          "maximum_distal_wilt_displacement_m": 0.014113860239995417,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.8150000000000001,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 3,
+          "actual_selected_vertices": 3703,
+          "all_original_base_ring_vertices_exact": 18,
+          "maximum_distal_wilt_displacement_m": 0.04708933809752767,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 20,
+        "variant": 2
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.7683333333333333,
+            0.8966666666666667,
+            0.6766666666666666,
+            0.805,
+            0.9333333333333333,
+            0.7133333333333334,
+            0.8416666666666667,
+            0.97,
+            0.75,
+            0.8783333333333334,
+            0.6583333333333333,
+            0.7866666666666666,
+            0.915,
+            0.6950000000000001,
+            0.8233333333333334,
+            0.9516666666666667,
+            0.7316666666666667,
+            0.86
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 19,
+          "actual_selected_vertices": 15200,
+          "all_original_base_ring_vertices_exact": 1900,
+          "maximum_distal_wilt_displacement_m": 0.014446636757920489,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.8150000000000001,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 3,
+          "actual_selected_vertices": 3607,
+          "all_original_base_ring_vertices_exact": 18,
+          "maximum_distal_wilt_displacement_m": 0.04273117463137635,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 25,
+        "variant": 3
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.7683333333333333,
+            0.8966666666666667,
+            0.6766666666666666,
+            0.805,
+            0.9333333333333333,
+            0.7133333333333334,
+            0.8416666666666667,
+            0.97,
+            0.75,
+            0.8783333333333334,
+            0.6583333333333333,
+            0.7866666666666666,
+            0.915,
+            0.6950000000000001,
+            0.8233333333333334,
+            0.9516666666666667,
+            0.7316666666666667,
+            0.86
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 19,
+          "actual_selected_vertices": 15200,
+          "all_original_base_ring_vertices_exact": 1900,
+          "maximum_distal_wilt_displacement_m": 0.014447942721766851,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.8150000000000001,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 3,
+          "actual_selected_vertices": 3607,
+          "all_original_base_ring_vertices_exact": 18,
+          "maximum_distal_wilt_displacement_m": 0.043775185770491096,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 19,
+        "variant": 4
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.7683333333333333,
+            0.8966666666666667,
+            0.6766666666666666,
+            0.805,
+            0.9333333333333333,
+            0.7133333333333334,
+            0.8416666666666667,
+            0.97,
+            0.75,
+            0.8783333333333334,
+            0.6583333333333333,
+            0.7866666666666666,
+            0.915,
+            0.6950000000000001,
+            0.8233333333333334,
+            0.9516666666666667,
+            0.7316666666666667,
+            0.86
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 19,
+          "actual_selected_vertices": 15200,
+          "all_original_base_ring_vertices_exact": 1900,
+          "maximum_distal_wilt_displacement_m": 0.01411266833691497,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.8150000000000001,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 3,
+          "actual_selected_vertices": 3607,
+          "all_original_base_ring_vertices_exact": 18,
+          "maximum_distal_wilt_displacement_m": 0.04063028835610756,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 25,
+        "variant": 5
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.7683333333333333,
+            0.8966666666666667,
+            0.6766666666666666,
+            0.805,
+            0.9333333333333333,
+            0.7133333333333334,
+            0.8416666666666667,
+            0.97,
+            0.75,
+            0.8783333333333334,
+            0.6583333333333333,
+            0.7866666666666666,
+            0.915,
+            0.6950000000000001,
+            0.8233333333333334,
+            0.9516666666666667,
+            0.7316666666666667,
+            0.86
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 19,
+          "actual_selected_vertices": 15200,
+          "all_original_base_ring_vertices_exact": 1900,
+          "maximum_distal_wilt_displacement_m": 0.014166324113871915,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.8150000000000001,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 3,
+          "actual_selected_vertices": 3639,
+          "all_original_base_ring_vertices_exact": 18,
+          "maximum_distal_wilt_displacement_m": 0.04423942931796764,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 21,
+        "variant": 6
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.7683333333333333,
+            0.8966666666666667,
+            0.6766666666666666,
+            0.805,
+            0.9333333333333333,
+            0.7133333333333334,
+            0.8416666666666667,
+            0.97,
+            0.75,
+            0.8783333333333334,
+            0.6583333333333333,
+            0.7866666666666666,
+            0.915,
+            0.6950000000000001,
+            0.8233333333333334,
+            0.9516666666666667,
+            0.7316666666666667,
+            0.86
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 19,
+          "actual_selected_vertices": 15200,
+          "all_original_base_ring_vertices_exact": 1900,
+          "maximum_distal_wilt_displacement_m": 0.01448289704729508,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.8150000000000001,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 3,
+          "actual_selected_vertices": 3735,
+          "all_original_base_ring_vertices_exact": 18,
+          "maximum_distal_wilt_displacement_m": 0.04240750182198813,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 26,
+        "variant": 7
+      }
+    ],
+    "actual_species_original_primary_leaf_units_per_old_spray": [
+      20,
+      25,
+      20,
+      25,
+      19,
+      25,
+      21,
+      26
+    ],
+    "all_actual_original_donor_geometry_preserved": true,
+    "former_H3_renewal_shoot_sites": 1245,
+    "minimum_actual_new_replacement_size_at_old_leaf_abscission": 1.0,
+    "original_graph_geometry_and_living_source_files_exact": true,
+    "scope": "Actual source graph/donor geometry/member field/scheduled tissue life, no native GN evaluation or optical acceptance.",
+    "species": "rhododendron-arboreum"
+  },
+  {
+    "actual_capsule_full_size_release_range": [
+      596,
+      609
+    ],
+    "actual_first_corolla_member_abscission_frame_range": [
+      406,
+      448
+    ],
+    "actual_fruiting_sites": 170,
+    "actual_individual_old_leaf_units_removed": 2596,
+    "actual_mature_canopy_calendar": [
+      {
+        "actual_combined_visible_leaf_units": 19927,
+        "former_H3_renewal_shoots": 915,
+        "frame": 365,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 0,
+        "new_visible_replacement_individual_leaves": 0,
+        "original_mature_leaf_units": 19927
+      },
+      {
+        "actual_combined_visible_leaf_units": 19927,
+        "former_H3_renewal_shoots": 915,
+        "frame": 390,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 0,
+        "new_visible_replacement_individual_leaves": 0,
+        "original_mature_leaf_units": 19927
+      },
+      {
+        "actual_combined_visible_leaf_units": 19927,
+        "former_H3_renewal_shoots": 915,
+        "frame": 407,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 0,
+        "new_visible_replacement_individual_leaves": 0,
+        "original_mature_leaf_units": 19927
+      },
+      {
+        "actual_combined_visible_leaf_units": 20830,
+        "former_H3_renewal_shoots": 915,
+        "frame": 430,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 0,
+        "new_visible_replacement_individual_leaves": 903,
+        "original_mature_leaf_units": 19927
+      },
+      {
+        "actual_combined_visible_leaf_units": 23173,
+        "former_H3_renewal_shoots": 915,
+        "frame": 450,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 0,
+        "new_visible_replacement_individual_leaves": 3246,
+        "original_mature_leaf_units": 19927
+      },
+      {
+        "actual_combined_visible_leaf_units": 23821,
+        "former_H3_renewal_shoots": 915,
+        "frame": 465,
+        "new_active_old_leaf_loss": 0,
+        "new_near_full_replacement_individual_leaves": 1524,
+        "new_visible_replacement_individual_leaves": 3894,
+        "original_mature_leaf_units": 19927
+      },
+      {
+        "actual_combined_visible_leaf_units": 22983,
+        "former_H3_renewal_shoots": 915,
+        "frame": 480,
+        "new_active_old_leaf_loss": 838,
+        "new_near_full_replacement_individual_leaves": 3246,
+        "new_visible_replacement_individual_leaves": 3894,
+        "original_mature_leaf_units": 19927
+      },
+      {
+        "actual_combined_visible_leaf_units": 21476,
+        "former_H3_renewal_shoots": 915,
+        "frame": 500,
+        "new_active_old_leaf_loss": 2345,
+        "new_near_full_replacement_individual_leaves": 3894,
+        "new_visible_replacement_individual_leaves": 3894,
+        "original_mature_leaf_units": 19927
+      },
+      {
+        "actual_combined_visible_leaf_units": 21225,
+        "former_H3_renewal_shoots": 915,
+        "frame": 533,
+        "new_active_old_leaf_loss": 2596,
+        "new_near_full_replacement_individual_leaves": 3894,
+        "new_visible_replacement_individual_leaves": 3894,
+        "original_mature_leaf_units": 19927
+      },
+      {
+        "actual_combined_visible_leaf_units": 21225,
+        "former_H3_renewal_shoots": 915,
+        "frame": 594,
+        "new_active_old_leaf_loss": 2596,
+        "new_near_full_replacement_individual_leaves": 3894,
+        "new_visible_replacement_individual_leaves": 3894,
+        "original_mature_leaf_units": 19927
+      },
+      {
+        "actual_combined_visible_leaf_units": 21225,
+        "former_H3_renewal_shoots": 915,
+        "frame": 648,
+        "new_active_old_leaf_loss": 2596,
+        "new_near_full_replacement_individual_leaves": 3894,
+        "new_visible_replacement_individual_leaves": 3894,
+        "original_mature_leaf_units": 19927
+      },
+      {
+        "actual_combined_visible_leaf_units": 21225,
+        "former_H3_renewal_shoots": 915,
+        "frame": 720,
+        "new_active_old_leaf_loss": 2596,
+        "new_near_full_replacement_individual_leaves": 3894,
+        "new_visible_replacement_individual_leaves": 3894,
+        "original_mature_leaf_units": 19927
+      }
+    ],
+    "actual_mature_shoot_sites": 2163,
+    "actual_new_renewal_shoot_sites": 1298,
+    "actual_source_donors": [
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.706,
+            0.772,
+            0.8380000000000001,
+            0.904,
+            0.97
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 6,
+          "actual_selected_vertices": 1728,
+          "all_original_base_ring_vertices_exact": 108,
+          "maximum_distal_wilt_displacement_m": 0.016550851440771733,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 2,
+          "actual_selected_vertices": 2114,
+          "all_original_base_ring_vertices_exact": 12,
+          "maximum_distal_wilt_displacement_m": 0.031087433625551577,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 8,
+        "variant": 0
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 7,
+          "actual_selected_vertices": 2016,
+          "all_original_base_ring_vertices_exact": 126,
+          "maximum_distal_wilt_displacement_m": 0.01668056246662107,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 2,
+          "actual_selected_vertices": 2114,
+          "all_original_base_ring_vertices_exact": 12,
+          "maximum_distal_wilt_displacement_m": 0.032131413501753005,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 8,
+        "variant": 1
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.706,
+            0.772,
+            0.8380000000000001,
+            0.904,
+            0.97
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 6,
+          "actual_selected_vertices": 1728,
+          "all_original_base_ring_vertices_exact": 108,
+          "maximum_distal_wilt_displacement_m": 0.01637858107645067,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 2,
+          "actual_selected_vertices": 2082,
+          "all_original_base_ring_vertices_exact": 12,
+          "maximum_distal_wilt_displacement_m": 0.027323298551203298,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 9,
+        "variant": 2
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 7,
+          "actual_selected_vertices": 2016,
+          "all_original_base_ring_vertices_exact": 126,
+          "maximum_distal_wilt_displacement_m": 0.016092920696232506,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 2,
+          "actual_selected_vertices": 2050,
+          "all_original_base_ring_vertices_exact": 12,
+          "maximum_distal_wilt_displacement_m": 0.027147229028692918,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 10,
+        "variant": 3
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.706,
+            0.772,
+            0.8380000000000001,
+            0.904,
+            0.97
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 6,
+          "actual_selected_vertices": 1728,
+          "all_original_base_ring_vertices_exact": 108,
+          "maximum_distal_wilt_displacement_m": 0.016609948477065057,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 2,
+          "actual_selected_vertices": 1986,
+          "all_original_base_ring_vertices_exact": 12,
+          "maximum_distal_wilt_displacement_m": 0.029169296733334276,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 10,
+        "variant": 4
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 7,
+          "actual_selected_vertices": 2016,
+          "all_original_base_ring_vertices_exact": 126,
+          "maximum_distal_wilt_displacement_m": 0.01568594306626112,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 2,
+          "actual_selected_vertices": 2114,
+          "all_original_base_ring_vertices_exact": 12,
+          "maximum_distal_wilt_displacement_m": 0.03388859500611423,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 9,
+        "variant": 5
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.706,
+            0.772,
+            0.8380000000000001,
+            0.904,
+            0.97
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 6,
+          "actual_selected_vertices": 1728,
+          "all_original_base_ring_vertices_exact": 108,
+          "maximum_distal_wilt_displacement_m": 0.016586003611417384,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 2,
+          "actual_selected_vertices": 1986,
+          "all_original_base_ring_vertices_exact": 12,
+          "maximum_distal_wilt_displacement_m": 0.033484973699104525,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 10,
+        "variant": 6
+      },
+      {
+        "corolla": {
+          "actual_member_thresholds": [
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64,
+            0.64
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 7,
+          "actual_selected_vertices": 2016,
+          "all_original_base_ring_vertices_exact": 126,
+          "maximum_distal_wilt_displacement_m": 0.016260081830666087,
+          "nonselected_geometry_exact": true
+        },
+        "leaf": {
+          "actual_member_thresholds": [
+            0.68,
+            0.9500000000000001
+          ],
+          "actual_no_cross_member_faces": true,
+          "actual_selected_members": 2,
+          "actual_selected_vertices": 2018,
+          "all_original_base_ring_vertices_exact": 12,
+          "maximum_distal_wilt_displacement_m": 0.032957557818789986,
+          "nonselected_geometry_exact": true
+        },
+        "original_fixed_renewal_exact": true,
+        "original_full_corolla_and_fold_geometry_exact": true,
+        "original_full_foliage_vertices_faces_material_indices_exact": true,
+        "original_leaf_count": 10,
+        "variant": 7
+      }
+    ],
+    "actual_species_original_primary_leaf_units_per_old_spray": [
+      8,
+      8,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ],
+    "all_actual_original_donor_geometry_preserved": true,
+    "former_H3_renewal_shoot_sites": 915,
+    "minimum_actual_new_replacement_size_at_old_leaf_abscission": 1.0,
+    "original_graph_geometry_and_living_source_files_exact": true,
+    "scope": "Actual source graph/donor geometry/member field/scheduled tissue life, no native GN evaluation or optical acceptance.",
+    "species": "camellia-japonica"
+  }
+]

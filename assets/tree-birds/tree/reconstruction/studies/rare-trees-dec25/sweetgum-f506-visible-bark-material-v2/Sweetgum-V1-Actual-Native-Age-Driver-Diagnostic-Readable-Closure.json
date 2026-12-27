@@ -1,0 +1,47 @@
+{
+  "actual_unchanged_native_master_sha256": "d5620b39e9edb18a38e6f8a5e02ae9a69ff00ac8d9a576a139ceff90c89fb7b8",
+  "files": [
+    {
+      "bytes": 3210,
+      "path": "Sweetgum-Actual-Saved-Shader-Age-Wood-Driver-SDNA-Diagnostic.json",
+      "sha256": "15018ccd44e663f1f5c16186033c65b4ae0bb2097b98eecbe331057391e90b08"
+    },
+    {
+      "bytes": 5039,
+      "path": "diagnose_sweetgum_shader_age_native_v1.py",
+      "sha256": "3990e0449bc2db2e9eee7f156e11189250d0211758ca539cfb6ad052c95640cd"
+    },
+    {
+      "bytes": 4806,
+      "path": "guard_sweetgum_shader_age_driver_diagnostic_v1.py",
+      "sha256": "fe7d24a86aea0179af04775b28ac620fc6ac8c7552e816efc836faf5b182b0b9"
+    },
+    {
+      "bytes": 12158,
+      "path": "apply_sweetgum_v2_evaluated_wood_age_bark.py",
+      "sha256": "9bfe1402ba45ffc8217dfa3a125bbeae6aa73bbd9bbc58bb5de87b6df6f5a994"
+    },
+    {
+      "bytes": 8343,
+      "path": "stock_sweetgum_v2_evaluated_wood_age_bark.py",
+      "sha256": "f57dc1b7347c084070a1bd5b63b0b812769b9d04528c6f892f55185ad2040908"
+    },
+    {
+      "bytes": 10797,
+      "path": "guard_sweetgum_v2_evaluated_wood_age_bark_author_stock.py",
+      "sha256": "4e7a8159649716135b7f357f520c677f3b8c817158e13620e8fdb56c3246a6e3"
+    },
+    {
+      "bytes": 36465,
+      "path": "sweetgum-v1-actual-native-age-driver-diagnostic-receipts/Sweetgum-Actual-Shader-Age-Diagnostic.json",
+      "sha256": "9ace576cda5af57b72cefc03df7e2128d78e4197dc0469de708dce605d6c076f"
+    },
+    {
+      "bytes": 885,
+      "path": "sweetgum-v1-actual-native-age-driver-diagnostic-receipts/Native-Sweetgum-Shader-Age-Diagnostic-Guard.json",
+      "sha256": "9c185ef8a9ff198f00924414af8a208a0b5d0e08da0e983f2e535193007552ff"
+    }
+  ],
+  "schema": "anuxeve.sweetgum.v1-actual-readonly-shader-age-driver-native-diagnostic-readable-closure",
+  "scope": "Actual read-only native material zero age, driver NULL, genuine evaluated scene/GN age. Repaired distinct V2 atlas and independent full stock are separate stages; no native repaired source acceptance."
+}
