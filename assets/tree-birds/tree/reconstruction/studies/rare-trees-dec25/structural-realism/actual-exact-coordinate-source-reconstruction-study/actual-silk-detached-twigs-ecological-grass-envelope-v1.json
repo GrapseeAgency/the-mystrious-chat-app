@@ -1,0 +1,66 @@
+{
+  "scope": "Actual complete triangle (both native quad fans) plus continuous rigid angular chord/translation envelope, all new grass entire quad shape-corner envelopes. Potential only, no claim of exact intersection or resolved contact. Unaffected blade disjoint continuously; actual previously proved root/terrain unaffected.",
+  "actual_wood_plan_sha256": "19dd5c15321b8cbcb7d078e767664902fdcd5594e177d8c9e145aadd4921469f",
+  "actual_grass_plan_sha256": "adc9be9918318f44d911e8f20126a023abcb7236667bd5808079b4b9cce86f79",
+  "actual_grass_full_face_sha256": "b2d3f33de56dc22849fbecd814b984665e0d23ce91d2368112022ecfd847431c",
+  "actual_triangle_face_envelope_pairs": 619872,
+  "actual_source_total_blades": 1897,
+  "actual_source_total_quad_faces": 18970,
+  "actual_potential_blades": 16,
+  "actual_potential_blade_indices": [
+    65,
+    66,
+    67,
+    116,
+    120,
+    793,
+    794,
+    796,
+    797,
+    799,
+    801,
+    802,
+    983,
+    987,
+    1202,
+    1557
+  ],
+  "actual_proven_disjoint_blades": 1881,
+  "actual_rows": [
+    {
+      "actual_primary_axis": 451,
+      "actual_secondary_axis": 452,
+      "actual_motion_key_count": 37,
+      "actual_max_source_angular_chord_envelope_with_margin_m": 0.005575079249854417,
+      "actual_potential_quad_count": 20,
+      "actual_potential_blade_indices": [
+        65,
+        66,
+        67,
+        1202,
+        1557
+      ]
+    },
+    {
+      "actual_primary_axis": 453,
+      "actual_secondary_axis": 454,
+      "actual_motion_key_count": 41,
+      "actual_max_source_angular_chord_envelope_with_margin_m": 0.008483885523978737,
+      "actual_potential_quad_count": 58,
+      "actual_potential_blade_indices": [
+        116,
+        120,
+        793,
+        794,
+        796,
+        797,
+        799,
+        801,
+        802,
+        983,
+        987
+      ]
+    }
+  ],
+  "actual_all_combined_contacts_resolved": false
+}

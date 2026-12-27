@@ -1,0 +1,144 @@
+{
+  "frame": 115,
+  "native_or_full_lifecycle_acceptance": false,
+  "rows": [
+    {
+      "active_kind_counts": {
+        "foliage": 7,
+        "pioneer": 7,
+        "upper": 41
+      },
+      "actual_active_sites": 55,
+      "baseline_contact_pairs": [
+        [
+          2159,
+          "foliage",
+          3752,
+          "upper",
+          100
+        ],
+        [
+          2160,
+          "foliage",
+          3754,
+          "upper",
+          296
+        ],
+        [
+          2161,
+          "foliage",
+          3757,
+          "upper",
+          142
+        ]
+      ],
+      "contact_pairs": [
+        [
+          2159,
+          "foliage",
+          3752,
+          "upper",
+          76
+        ],
+        [
+          2161,
+          "foliage",
+          3757,
+          "upper",
+          110
+        ]
+      ],
+      "selected_juvenile_foliage_members": {
+        "2159": [
+          [
+            3,
+            -0.62,
+            0.0,
+            100,
+            76,
+            0,
+            0,
+            0.0005499999999999694
+          ]
+        ],
+        "2160": [
+          [
+            2,
+            -0.5,
+            0.0,
+            296,
+            0,
+            0,
+            0,
+            0.0005499999999999762
+          ]
+        ],
+        "2161": [
+          [
+            7,
+            -0.62,
+            0.0,
+            142,
+            110,
+            0,
+            0,
+            0.0005499999999999537
+          ]
+        ]
+      },
+      "species": "camellia-japonica"
+    },
+    {
+      "active_kind_counts": {
+        "foliage": 6,
+        "pioneer": 7,
+        "upper": 41
+      },
+      "actual_active_sites": 54,
+      "baseline_contact_pairs": [
+        [
+          2287,
+          "foliage",
+          2288,
+          "foliage",
+          184
+        ],
+        [
+          2287,
+          "foliage",
+          4666,
+          "upper",
+          98
+        ]
+      ],
+      "contact_pairs": [],
+      "selected_juvenile_foliage_members": {
+        "2287": [
+          [
+            24,
+            -0.34,
+            0.0,
+            184,
+            0,
+            0,
+            0,
+            0.0006999999999999302
+          ],
+          [
+            7,
+            0.18,
+            0.0,
+            98,
+            0,
+            254,
+            175,
+            0.0006999999999999789
+          ]
+        ]
+      },
+      "species": "rhododendron-arboreum"
+    }
+  ],
+  "source_only": true,
+  "strict_noncoplanar_crossings": true
+}

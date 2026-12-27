@@ -1,0 +1,47 @@
+{
+  "actualLenticelBumpM": 0.00012,
+  "actualNominalInterruptionPatchDimensionsM": [
+    0.058823529411764705,
+    0.13333333333333333
+  ],
+  "actualNominalSubtleLenticelDimensionsM": [
+    0.004761904761904762,
+    0.0014705882352941176
+  ],
+  "actualNominalV2MatureTransversePlatePixels": 4.56958829294015,
+  "actualOriginalLocalMaterialAgeAndRootGatesRetainedBySource": true,
+  "actualPriorMeasuredV2PolicyProofSHA256": "5aa5d0701496053976eeac7c2236a2768f1a4fe269fd2d655c4ce9461f52604a",
+  "actualReferenceWorldPixelM": 0.004208424916634193,
+  "actualSourceMaterialOnlyNoWoodGeometryChange": true,
+  "actualSourcePolicySHA256": "4cfbb1ce05d7efa7aeab9e077259eddf3d9044b9e57c017b5f262ea8f81547ea",
+  "artAccepted": false,
+  "kind": "Cercis distinct artist material-only source policy with measured prior actual f282 rejected optic scale, larger mature plates and irregular interrupted seams, shallow fine horizontal lenticels on original smooth younger bark. No native optics or geometry acceptance",
+  "nativeStarted": false,
+  "policy": {
+    "lenticelFieldPerM": [
+      210.0,
+      210.0,
+      680.0
+    ],
+    "lenticelThreshold": [
+      0.71,
+      0.86
+    ],
+    "oldLenticelBumpStrength": 0.07,
+    "oldLenticelTintMax": 0.035,
+    "plateInterruptionFieldPerM": [
+      17.0,
+      17.0,
+      7.5
+    ],
+    "plateInterruptionMaskRange": [
+      0.12,
+      1.0
+    ],
+    "retainedMatureSeamTintMax": 0.36,
+    "rootLenticelMultiplier": 0.32,
+    "youngAndOldLenticelBumpDistanceM": 0.00012,
+    "youngLenticelBumpStrength": 0.12,
+    "youngLenticelTintMax": 0.075
+  }
+}

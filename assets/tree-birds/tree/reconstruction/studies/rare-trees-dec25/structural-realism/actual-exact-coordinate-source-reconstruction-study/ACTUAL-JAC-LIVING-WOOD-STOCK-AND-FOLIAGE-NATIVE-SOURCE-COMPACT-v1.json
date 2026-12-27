@@ -1,0 +1,68 @@
+{
+  "scope": "Actual standalone living Jac wood native independent stock V2 passed. Prior source import failure V1 retained; exact unchanged stock predicates with explicit source path corrected. Next meaningful standalone native foliage source prepared with original donor anatomy/seven early leaf changes and genuine 3,306 opposite new foliage actors, independent exact full source mesh/actor readback. Original reproductive/terrain/camera untouched by new foliage stage. No native foliage run or final art yet.",
+  "actual_native_master_sha256": "e6921f907bf1bb4ed015826dc2454d5a4c307e7e75d84dc70f88c6a6cc483d2c",
+  "actual_native_stock_sha256": "0605af4ed9b6f295e47dc34b3b1ba9ce0eecf7a1e573984364eaa0e176172f97",
+  "actual_native_stock_pass": true,
+  "ordinary_files": [
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_jac_living_wood_stage_stock_v2.py",
+      "bytes": 7211,
+      "sha256": "84458566a9b448edd81d365e3e8ca31e1a4c4831135f6d482d7d89ebf5ac3cb3"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_actual_jac_living_wood_stage_guarded_v2.sh",
+      "bytes": 2947,
+      "sha256": "673aed753e6d2460f4a4f4eeb2bc4e3dc7b832e4b32d2232327465606e6ef7d3"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-living-wood-stage-native-stock-v1-state/native.log",
+      "bytes": 855,
+      "sha256": "28aa759de8b234f31d0f9b3f83c10a94f0e41d660669c3c49a036d4036820fe3"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-living-wood-stage-native-stock-v1-state/exit-code.txt",
+      "bytes": 3,
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-living-wood-stage-native-stock-v2/actual-jac-living-wood-stage-stock-receipt.json",
+      "bytes": 233819,
+      "sha256": "0605af4ed9b6f295e47dc34b3b1ba9ce0eecf7a1e573984364eaa0e176172f97"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-living-wood-stage-native-stock-v2-state/native.log",
+      "bytes": 1408,
+      "sha256": "ca53aa64cf3e8c9bf1f79e6b9162508dbd298e4bc11adc5bbe2690fc4cd01d5e"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-living-wood-stage-native-stock-v2-state/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/author_actual_jac_living_foliage_stage_v1.py",
+      "bytes": 5896,
+      "sha256": "9d8219e4ca0635892e3aeb5f162c81124a981f8724300b19438c19d0d7fcec31"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/verify_actual_jac_living_foliage_stage_stock_v1.py",
+      "bytes": 9181,
+      "sha256": "a3d8c1ebe66fe5b4375f98dc5794d4fa234b296a3e01dfd8fcf6cd40f4fe128c"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/run_actual_jac_living_foliage_stage_guarded_v1.sh",
+      "bytes": 3486,
+      "sha256": "92a842635c0fda026e557602ff2a0461736807961d9a650043324dec6d1cc1e0"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/export_actual_jac_early_original_leaf_actions_and_full_donors_v3.py",
+      "bytes": 8726,
+      "sha256": "f260d1299ad9b51c2257841e3d3f3b2f92c165d17ce8f5536203d24ed08e9c68"
+    },
+    {
+      "path": "structural-realism/actual-exact-coordinate-source-reconstruction-study/actual-jac-early-original-leaf-source-actions-pure-v3/actual-jac-early-original-leaf-source-actions-receipt-v3.json",
+      "bytes": 103558,
+      "sha256": "644d7c4c55d1a67097029245471ebcb75096f28bbef365e0bfa5e2927aeb1a83"
+    }
+  ]
+}

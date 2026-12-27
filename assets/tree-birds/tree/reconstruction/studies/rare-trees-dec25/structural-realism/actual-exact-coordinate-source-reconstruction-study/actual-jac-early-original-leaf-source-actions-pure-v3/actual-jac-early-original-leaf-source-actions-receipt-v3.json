@@ -1,0 +1,2536 @@
+{
+  "scope": "Actual original native Jac 51 leaf local actors on the only14 possible early source owners (13 nonroot+trunk). Exact original full action signatures matched, actual donor raw shapes and exact published living V2 XY correction recipe. No added V2 leaf/flower/fruit owner active at these source dates; no original flower/fruit on active owners. Early living scale adjustment conservative later. Native held.",
+  "actual_original_master_sha256": "1f76cca8f3135f53ac4943bdfdc5a6fc942122ae5a01e5ccbf10ebee80706970",
+  "actual_original_stock_sha256": "776902c818f5121b0b9a4faac0dd2c9459d5048084929930bcb7b4e870854259",
+  "actual_source_owner_archive_sha256": "92b3945a8f82474f5187d6588b6fa3a02508ec5be76fea6227a98fa5aace019b",
+  "actual_historical_living_author_sha256": "539a4c6aabd79b877c3fb2915fd41cd50673c32e545f7c31eb651651fd06abd3",
+  "actual_original_early_leaf_actors": 51,
+  "actual_active_early_owner_ids": [
+    0,
+    219,
+    307,
+    510,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592
+  ],
+  "actual_original_early_repro_actors": 0,
+  "actual_added_early_organ_actors": 0,
+  "actual_numeric_archive_sha256": "0d2dc144796f4d39d3b3f9b2f0f078478f69311fcd17dc57e65e748660da3c3b",
+  "actual_numeric_archive_bytes": 748155,
+  "donors": [
+    {
+      "donor": "Native twice-divided compound leaf • 00",
+      "archive_tag": "donor_00",
+      "actual_original_native_position_sha256": "8635564458517672b1c23039e5c2d4a951bb195a1bba84acc4a883dbf778d86f",
+      "actual_exact_living_v2_recipe_xy_position_sha256": "fb345fc2c87080de7929ad1a1e922b6dd035ce98b53e835f6eb9297ad80a09ae",
+      "actual_original_corners_sha256": "1d41cf8d3b3d3289109706d303eb8b589ebf9b5e5d2dbee658e79a83f9362ad2",
+      "actual_original_offsets_sha256": "d701975e39e09afaa98d319e919150962ce7a9e574be756cf10b304cec64fb2a"
+    },
+    {
+      "donor": "Native twice-divided compound leaf • 01",
+      "archive_tag": "donor_01",
+      "actual_original_native_position_sha256": "5de32a205e1e538d047c5b1678bc994f1d75ff316f98bda1b207972a1ed5d743",
+      "actual_exact_living_v2_recipe_xy_position_sha256": "ad99b505897253a5bb6d1ba70f4a07e1ab6c520b823ace3b0d3e1b86cd425d26",
+      "actual_original_corners_sha256": "1c950005c7c76f9b75ac402f2022504d9a205e78ea843ba7a0ab2594464af1c0",
+      "actual_original_offsets_sha256": "3d1133532d36a79296cea7533b88b64ed3a4e9b2721522b485c1621236025e4f"
+    },
+    {
+      "donor": "Native twice-divided compound leaf • 02",
+      "archive_tag": "donor_02",
+      "actual_original_native_position_sha256": "74046b74a59e1b0be4ec604fe52c0be5b8f934d7d270a6dc99d31a1b2d071dfe",
+      "actual_exact_living_v2_recipe_xy_position_sha256": "7eee23c37a6bb6bec419e5d96b4b4416b8911c803e8f7357ab4051054b6cd41a",
+      "actual_original_corners_sha256": "aa4ffdd4d6b052be98da79aabb08c18a93ee6b47dce7661ea35fe667fd2b5d26",
+      "actual_original_offsets_sha256": "e9f0df2bf7449454fead01baaf794c5620531b5e8e5444867dede7da05f42c92"
+    },
+    {
+      "donor": "Native twice-divided compound leaf • 03",
+      "archive_tag": "donor_03",
+      "actual_original_native_position_sha256": "0b1ffcfb27d0b106b7b9588fb3c9d85c95f5118eba3d6666b12b26a2c48b469e",
+      "actual_exact_living_v2_recipe_xy_position_sha256": "17ee9cc67d7ab0830093181734f6c8c242fa1069c7b03d7287d239b753806f98",
+      "actual_original_corners_sha256": "aa4ffdd4d6b052be98da79aabb08c18a93ee6b47dce7661ea35fe667fd2b5d26",
+      "actual_original_offsets_sha256": "e9f0df2bf7449454fead01baaf794c5620531b5e8e5444867dede7da05f42c92"
+    },
+    {
+      "donor": "Native twice-divided compound leaf • 04",
+      "archive_tag": "donor_04",
+      "actual_original_native_position_sha256": "c8a9e52c1044e6d634501b0bae22cf4be62551dd6126e26924d96a0eb2d5bcd7",
+      "actual_exact_living_v2_recipe_xy_position_sha256": "2c4da04f1b17730f08f183cf81befa95de52540cae97cd23a7eb67ebb81b5436",
+      "actual_original_corners_sha256": "2b2db6cc3b715ce486d9b8599101cf4c5762dbc5154a9a525dd2523d6424cb19",
+      "actual_original_offsets_sha256": "f35446c5baadfc844e3ad1154c76db4ef2bd18d8b837a8e50e6d1ee39bc737f3"
+    },
+    {
+      "donor": "Native twice-divided compound leaf • 05",
+      "archive_tag": "donor_05",
+      "actual_original_native_position_sha256": "ca1b2e4e9381d2247c910a66db14d0d2b74a0d4e43a715f98d0176282b3dc1bb",
+      "actual_exact_living_v2_recipe_xy_position_sha256": "ed60eff97e1782da40e13ffd7b070ca4f535eb2d17a5ea452057e647eedc9139",
+      "actual_original_corners_sha256": "f8a5a664b38b3161003e63d9de6e93dc78baff1e99600af3fef4bc0717cffc70",
+      "actual_original_offsets_sha256": "be5c71101271168bf774b57a736de317b69677931c693eaac85808124c466d52"
+    },
+    {
+      "donor": "Native twice-divided compound leaf • 06",
+      "archive_tag": "donor_06",
+      "actual_original_native_position_sha256": "2afabacdf6c165fa33ee29f3fbd1ba6f2b4f79f40f711ee7c70ab4ca97b47e4a",
+      "actual_exact_living_v2_recipe_xy_position_sha256": "0a104e57cb84581d123080bee64ae72325ad0c39e47bec76d49468a8df1d7b2c",
+      "actual_original_corners_sha256": "d866b619adbbd4c4190bf69c8759c638ff69d9d3c7a54f8a9013d3ddacdb2442",
+      "actual_original_offsets_sha256": "7d4d3ddbf1265ef6e749b186b23c920158f8606d6d6f04747959349206266b51"
+    }
+  ],
+  "rows": [
+    {
+      "kind": "leaf",
+      "actor": "Leaf 0000 • 000 axis actual station",
+      "axis": 0,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 1,
+      "original_station": 0.07,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "c910ab11894d037dda4a1efca98181221c423af99cda23d146cc738bcaba4d4a",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_000_location_0",
+          "sha256": "b1557eff71629d8be8b7b0bd30907c6e48d06940ffa25ab33aad488e1e1a6cc7"
+        },
+        "location:1": {
+          "array": "leaf_000_location_1",
+          "sha256": "e9deab796403f199d8b52ba95e24dfe61453a3b530838628b35ace9047d0cd58"
+        },
+        "location:2": {
+          "array": "leaf_000_location_2",
+          "sha256": "11f993a01271abd40ad390ff5065b7b74b9cac1ef8504dc188acd34c360db7ba"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_000_rotation_euler_0",
+          "sha256": "f9def868b2f63f467bd7b32113cc964bd7cc6359f0697479a3c6b3d715175a5b"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_000_rotation_euler_1",
+          "sha256": "bb98b1b5bbf4fdc748a57b40f908f45a78180f2f0dba7e145b22c0f83f0cb591"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_000_rotation_euler_2",
+          "sha256": "4ba968976f3da068e22afdafdac8b47895acaebc48bae1af44680a0597258bb5"
+        },
+        "scale:0": {
+          "array": "leaf_000_scale_0",
+          "sha256": "f4a0311f7e94954eb6499edf53d861f30192918762ffaa1fb9821f8029c6369a"
+        },
+        "scale:1": {
+          "array": "leaf_000_scale_1",
+          "sha256": "f4a0311f7e94954eb6499edf53d861f30192918762ffaa1fb9821f8029c6369a"
+        },
+        "scale:2": {
+          "array": "leaf_000_scale_2",
+          "sha256": "f4a0311f7e94954eb6499edf53d861f30192918762ffaa1fb9821f8029c6369a"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 0001 • 000 axis actual station",
+      "axis": 0,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 1,
+      "original_station": 0.094,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "5f3133ddcbdc36b7cbce835595bd64e7bc252fd01cb3d7d5251701e47da0d9c0",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_001_location_0",
+          "sha256": "bfa870eedc6266a6123f85a88093ceada2a8a35bee30ee42d7cbd2584974662d"
+        },
+        "location:1": {
+          "array": "leaf_001_location_1",
+          "sha256": "6acbe310d71a67e729fb2d80503ccf2fe6d98c2b38affe214bc7302a40f9b55b"
+        },
+        "location:2": {
+          "array": "leaf_001_location_2",
+          "sha256": "5687c06cba7454c516ea3b5a27c0589d43b60dfff01518d00f4cefe60ff3410f"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_001_rotation_euler_0",
+          "sha256": "eb47ba8c2449e22c9891ed4fc6ba2342492d7f8e4f6d37b106ddb2a113c8e867"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_001_rotation_euler_1",
+          "sha256": "020d3cf2c70f5729fc2c3be666372b291a7e18a7039ceb47da4ed88f381ee245"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_001_rotation_euler_2",
+          "sha256": "ad1d32ee7303a576dafe5a759bbfe04112ae9fd6fb0f1098ea9c6b1a5c8a64ec"
+        },
+        "scale:0": {
+          "array": "leaf_001_scale_0",
+          "sha256": "77ce997a3f56e4c8b0eec3d6c7ce1fdd8b8553790f0e9998943d53a2b5ea962a"
+        },
+        "scale:1": {
+          "array": "leaf_001_scale_1",
+          "sha256": "77ce997a3f56e4c8b0eec3d6c7ce1fdd8b8553790f0e9998943d53a2b5ea962a"
+        },
+        "scale:2": {
+          "array": "leaf_001_scale_2",
+          "sha256": "77ce997a3f56e4c8b0eec3d6c7ce1fdd8b8553790f0e9998943d53a2b5ea962a"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 0002 • 000 axis actual station",
+      "axis": 0,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 1,
+      "original_station": 0.119,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "025d657fb0fe9c7cd81b142c97bba59148c837547e99b7c195151b3aa8321338",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_002_location_0",
+          "sha256": "a41d4be17a1b831ec9605272563b11d00ee937c77d6733e6b72bcb85e9622651"
+        },
+        "location:1": {
+          "array": "leaf_002_location_1",
+          "sha256": "a2ce9047785e234a08b74dee404668e4719061ec570e2a3bfcdb8f492d6ab58f"
+        },
+        "location:2": {
+          "array": "leaf_002_location_2",
+          "sha256": "c65d9f7b6ee578908dfd859e224047e8b9a6fbb7713e012a486a9047e226e24c"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_002_rotation_euler_0",
+          "sha256": "9f76a60a7f9f6e381db8a8731963f32b5d4d8fee15e9fe95d6eed36c68a1ab1e"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_002_rotation_euler_1",
+          "sha256": "e6745e2da4ed40909b6441b6aa5769da38e99249ea79c4dbd4d31bb82919f4af"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_002_rotation_euler_2",
+          "sha256": "458a2c1a05ac493e89007b70b2b73db02ca6866cdbc4deabdbc65721060540c2"
+        },
+        "scale:0": {
+          "array": "leaf_002_scale_0",
+          "sha256": "3eaf3c5c7d7d0b37f84efd40afa18e43a672f39a377c019ded4186e236e7e5e4"
+        },
+        "scale:1": {
+          "array": "leaf_002_scale_1",
+          "sha256": "3eaf3c5c7d7d0b37f84efd40afa18e43a672f39a377c019ded4186e236e7e5e4"
+        },
+        "scale:2": {
+          "array": "leaf_002_scale_2",
+          "sha256": "3eaf3c5c7d7d0b37f84efd40afa18e43a672f39a377c019ded4186e236e7e5e4"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 0003 • 000 axis actual station",
+      "axis": 0,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 9,
+      "original_station": 0.151,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "42eda94e94c71caa3935b655abc22445b67794bb73935128c2074ed0c6e44f51",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_003_location_0",
+          "sha256": "ef07666974160868932b60dbd496f9290b27548b0362f33fdae5163d43fa7a3b"
+        },
+        "location:1": {
+          "array": "leaf_003_location_1",
+          "sha256": "b3e36b2ad58016203221f751a22a10f643391006fe6c280f64b75462556420fa"
+        },
+        "location:2": {
+          "array": "leaf_003_location_2",
+          "sha256": "e3c41bf79201fc6ab6b4d68b63c165bcc6574b512ca5674da2e0439f4a976718"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_003_rotation_euler_0",
+          "sha256": "38f243e4b0b662a6c78580b2564b5bfa44597bba3fdbab3aa07175cb509c6717"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_003_rotation_euler_1",
+          "sha256": "5adb7bfaacb411de7f8daf785e4bf4b727ba99b0aab62a5ddc63a6b4a91aa53a"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_003_rotation_euler_2",
+          "sha256": "3175af1a1d0b2508de9e4708ea9461544b45ecf72fadf3aada3d8c4abdb116c5"
+        },
+        "scale:0": {
+          "array": "leaf_003_scale_0",
+          "sha256": "a7bc9139e7b280ea4b4e17702e17cbb7df67007a36908182354a742863923d0c"
+        },
+        "scale:1": {
+          "array": "leaf_003_scale_1",
+          "sha256": "a7bc9139e7b280ea4b4e17702e17cbb7df67007a36908182354a742863923d0c"
+        },
+        "scale:2": {
+          "array": "leaf_003_scale_2",
+          "sha256": "a7bc9139e7b280ea4b4e17702e17cbb7df67007a36908182354a742863923d0c"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 0004 • 000 axis actual station",
+      "axis": 0,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 24,
+      "original_station": 0.192,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "e4b9b6ff2dfb7b93cbf06d3801933b48f2813c4a90b14d21d58f16f32a8637bf",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_004_location_0",
+          "sha256": "c7f788d3e956bbecfd59db61e304ff8a1525853b5e3d77a783acf9b3987fc843"
+        },
+        "location:1": {
+          "array": "leaf_004_location_1",
+          "sha256": "cccf601140c6c0e35ece333eceb51c017a3419f83142694c75cebee6fa3bb2f9"
+        },
+        "location:2": {
+          "array": "leaf_004_location_2",
+          "sha256": "d1db0bc1dd7716f4107f740acc1e0bc5aaa41f3df8c5f7a4fe6dfd4dca123bf2"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_004_rotation_euler_0",
+          "sha256": "ea3eca448526852e7f07518437aa743f521ef6c625b839428b4cfff2fcdeef15"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_004_rotation_euler_1",
+          "sha256": "bf6b88848b042fd348b9875d8a0f83d7cd46dbf6c1cc331ac8673ac59293337f"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_004_rotation_euler_2",
+          "sha256": "338a892832dcb75b797fd22307043e31433fac2bdd98bd81998d1cc1640ca907"
+        },
+        "scale:0": {
+          "array": "leaf_004_scale_0",
+          "sha256": "34e92df15c984ec58b0d2c9459227dd1142691969d68de8bd4b69fe45edafe93"
+        },
+        "scale:1": {
+          "array": "leaf_004_scale_1",
+          "sha256": "34e92df15c984ec58b0d2c9459227dd1142691969d68de8bd4b69fe45edafe93"
+        },
+        "scale:2": {
+          "array": "leaf_004_scale_2",
+          "sha256": "34e92df15c984ec58b0d2c9459227dd1142691969d68de8bd4b69fe45edafe93"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 0005 • 000 axis actual station",
+      "axis": 0,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 36,
+      "original_station": 0.221,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "2eb1113a6ed7d3bf3b27774c9308e5a54e25e178f01bd28462745e1de60ffdeb",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_005_location_0",
+          "sha256": "e9e97c77f03a07a1764d302bca0558435e5414223a64e69d821937254484f459"
+        },
+        "location:1": {
+          "array": "leaf_005_location_1",
+          "sha256": "2f8dda4d453928a0bd391e2ba2b488bafe6505f88fc2be344427281592efebba"
+        },
+        "location:2": {
+          "array": "leaf_005_location_2",
+          "sha256": "eead2722efebba11945193d21cda9e107997ac30f7abc4e69cb8b9fcb7e26127"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_005_rotation_euler_0",
+          "sha256": "7e885721cf896aeb141338ddaf9b9e1bbf12cb37867c931c9352f5edaeba8e7a"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_005_rotation_euler_1",
+          "sha256": "b319a98b54c19c1d410db3ccd4b3c2bbe339b125dc1b0af2e665e713755a1cec"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_005_rotation_euler_2",
+          "sha256": "81bcc015f6aa6341bc1d77e467905591344c3fedc2870f4ed954fca4c223907e"
+        },
+        "scale:0": {
+          "array": "leaf_005_scale_0",
+          "sha256": "accb274719cba7a338820a9d110b6cd802367cecd9bc750f132f5d1cbeed204d"
+        },
+        "scale:1": {
+          "array": "leaf_005_scale_1",
+          "sha256": "accb274719cba7a338820a9d110b6cd802367cecd9bc750f132f5d1cbeed204d"
+        },
+        "scale:2": {
+          "array": "leaf_005_scale_2",
+          "sha256": "accb274719cba7a338820a9d110b6cd802367cecd9bc750f132f5d1cbeed204d"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 0006 • 000 axis actual station",
+      "axis": 0,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 50,
+      "original_station": 0.256,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "e40c2a3cb17e4aaa8d387619b67e2e4d85df92afddde4e742e98aa9d37ccd7cf",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_006_location_0",
+          "sha256": "e630c2858540fa549b1de7c6520354edc1ca1976606580ead96430ec5a17d913"
+        },
+        "location:1": {
+          "array": "leaf_006_location_1",
+          "sha256": "2536596e1175a55669fc7d48b347ff70ff02ee0161cacb3c5d92456bc0c5c985"
+        },
+        "location:2": {
+          "array": "leaf_006_location_2",
+          "sha256": "e8d2a9868cdecf55a8e96d5f4ebdbffd9df74bfd92d3ab4efd16b7315deb164a"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_006_rotation_euler_0",
+          "sha256": "b4365a180610539ff79f54f9e4f9989d71ca84b457d87d42804a08c0816138f5"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_006_rotation_euler_1",
+          "sha256": "5ee9b4ae3670f66b88cf02539de1b8dbdd4f27a70cc90f6ce93ba1f65eb0effc"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_006_rotation_euler_2",
+          "sha256": "4305e3bd010a638f32dc4175163ea9b7905029f2425ab0f68bab898b4f8b88a0"
+        },
+        "scale:0": {
+          "array": "leaf_006_scale_0",
+          "sha256": "f41628da08125df13ba51dcd4c6c1834cc551ab4af82a23af2e57a2e680f3b26"
+        },
+        "scale:1": {
+          "array": "leaf_006_scale_1",
+          "sha256": "f41628da08125df13ba51dcd4c6c1834cc551ab4af82a23af2e57a2e680f3b26"
+        },
+        "scale:2": {
+          "array": "leaf_006_scale_2",
+          "sha256": "f41628da08125df13ba51dcd4c6c1834cc551ab4af82a23af2e57a2e680f3b26"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 0007 • 000 axis actual station",
+      "axis": 0,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 61,
+      "original_station": 0.288,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "298fcdaa4f643ae02e0b9f2045f5df785bf8d7b1c3df5a0a9c949aaf2f8d12dd",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_007_location_0",
+          "sha256": "4c6783bddd21f593f0e2d73ee6dc8981a2b8daf09d515ffbdf9d826d208ff428"
+        },
+        "location:1": {
+          "array": "leaf_007_location_1",
+          "sha256": "73fe06c6227e7cf7b1f148ad08a76e1c3aa9edc684b05f338144c0b738e94707"
+        },
+        "location:2": {
+          "array": "leaf_007_location_2",
+          "sha256": "6d8dd45cdf70d2886f46531370658ea5168f129eb2264bce372731c67a60c064"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_007_rotation_euler_0",
+          "sha256": "98e70e75d66015960df72bbe0df195feb52ebc382650a1312f8d6b584e7195c4"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_007_rotation_euler_1",
+          "sha256": "2249764e491595e6168162841a5688ca3bd3eb26d3fc864c86d369f95e562f1e"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_007_rotation_euler_2",
+          "sha256": "f7fb34865117512cf89a6dd162bd9329c6d2018a4b5e10c334f420d810c1a9c6"
+        },
+        "scale:0": {
+          "array": "leaf_007_scale_0",
+          "sha256": "da7da1a94a5940bdc795638209505baaa6685161cd7868f096a226ab170d7be7"
+        },
+        "scale:1": {
+          "array": "leaf_007_scale_1",
+          "sha256": "da7da1a94a5940bdc795638209505baaa6685161cd7868f096a226ab170d7be7"
+        },
+        "scale:2": {
+          "array": "leaf_007_scale_2",
+          "sha256": "da7da1a94a5940bdc795638209505baaa6685161cd7868f096a226ab170d7be7"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 0008 • 000 axis actual station",
+      "axis": 0,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 75,
+      "original_station": 0.326,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "ad624f8412c86a25df3ae46727fa250f5f3f981fa1fd08e84979b5480987bdf5",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_008_location_0",
+          "sha256": "a3958b0c1a7446bb66d23646201185bfc325f4b43129d4e1e386c26d1f84a7ec"
+        },
+        "location:1": {
+          "array": "leaf_008_location_1",
+          "sha256": "febef23c50bf666e447ed4ed05e4af22f0d5694465b66a1e2f4aae029b713048"
+        },
+        "location:2": {
+          "array": "leaf_008_location_2",
+          "sha256": "e18910e8aec34d62339067fe04992bdcc47686f3c6c472e4cefb647cbe2767ba"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_008_rotation_euler_0",
+          "sha256": "0c32695ca01d8c60fff24f55ac2dfbaf7c52584414fa56c5dd0b13a07de25cea"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_008_rotation_euler_1",
+          "sha256": "a79946e31a73fa534392f720fe860b4a7f65fd613a27f3481b58681d8cccfab5"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_008_rotation_euler_2",
+          "sha256": "19cd6648f8b6c31272138191a66ff8b03c221affc7bcf856ccff21a234dbc4e1"
+        },
+        "scale:0": {
+          "array": "leaf_008_scale_0",
+          "sha256": "cdf2b5d360d313afe36e2eeaea02e97951c4152611a812d05caf77cfe8bf820c"
+        },
+        "scale:1": {
+          "array": "leaf_008_scale_1",
+          "sha256": "cdf2b5d360d313afe36e2eeaea02e97951c4152611a812d05caf77cfe8bf820c"
+        },
+        "scale:2": {
+          "array": "leaf_008_scale_2",
+          "sha256": "cdf2b5d360d313afe36e2eeaea02e97951c4152611a812d05caf77cfe8bf820c"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 0009 • 000 axis actual station",
+      "axis": 0,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 102,
+      "original_station": 0.398,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "a3bf75d56ffae0a34fc82dccffbc178225ff151124e83fde252160d90d8ed7b0",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_009_location_0",
+          "sha256": "a2a8392410a465722bfabe36a6247386461346520ce96a1d61522e074a67bdb2"
+        },
+        "location:1": {
+          "array": "leaf_009_location_1",
+          "sha256": "1310f8f0e3b1255b6e14b04d3caa29df2dd11ab7eadfe992dd255836b008b0a7"
+        },
+        "location:2": {
+          "array": "leaf_009_location_2",
+          "sha256": "9211c96458cd0d034755ed26001b81796cb58630a2ecc94ec62e0ff6ed7cc2d5"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_009_rotation_euler_0",
+          "sha256": "e3941205b69b56b8d2f5871bf0e0fe27dd7548748217616d33b3cbd9d67fa717"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_009_rotation_euler_1",
+          "sha256": "a8470c411d04823d672cc07ae3b88c38f3202ff041698f99e815279b945567ff"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_009_rotation_euler_2",
+          "sha256": "b874befcea07455d04da572cc2f2f59506002a585cef7fc46a77de158d28160e"
+        },
+        "scale:0": {
+          "array": "leaf_009_scale_0",
+          "sha256": "7023958c38929601daebd202e71e6797d699f0fbd7f0a9a97bdb346de9181d64"
+        },
+        "scale:1": {
+          "array": "leaf_009_scale_1",
+          "sha256": "7023958c38929601daebd202e71e6797d699f0fbd7f0a9a97bdb346de9181d64"
+        },
+        "scale:2": {
+          "array": "leaf_009_scale_2",
+          "sha256": "7023958c38929601daebd202e71e6797d699f0fbd7f0a9a97bdb346de9181d64"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 0010 • 000 axis actual station",
+      "axis": 0,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 133,
+      "original_station": 0.49,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "86a2bd01c2d2f0a9fa9462ee365dd2e70e3b81d091217e27ebddebaed240ba18",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_010_location_0",
+          "sha256": "5f7beb6b755dcfedbceeae29908a61ae0e9492feb516d0f970fec9c6be73e51b"
+        },
+        "location:1": {
+          "array": "leaf_010_location_1",
+          "sha256": "f3d0a7c4c76e9adc766d346fd78e82e97218061a7dd38699314e58fb52c20818"
+        },
+        "location:2": {
+          "array": "leaf_010_location_2",
+          "sha256": "b56b0e7d55bc541d7b3f24287819316fbfaf448c304a37b13e8d563e3f9ae2af"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_010_rotation_euler_0",
+          "sha256": "cf45993bfcf40ae676579bf10a8226e77b83409cea527a61bdf4a16b462e7acb"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_010_rotation_euler_1",
+          "sha256": "58a686f7348244af7d2d8ed7f3227455024b62f66af9752eb15a2010af8cc76c"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_010_rotation_euler_2",
+          "sha256": "b4baaa6e13a525898bce9529031383c4d65fab5e90064238a3a434c863dea863"
+        },
+        "scale:0": {
+          "array": "leaf_010_scale_0",
+          "sha256": "795887797fdcc33efca2227266889222ca2d6693b09cf0e9e279936e9d4a6a7b"
+        },
+        "scale:1": {
+          "array": "leaf_010_scale_1",
+          "sha256": "795887797fdcc33efca2227266889222ca2d6693b09cf0e9e279936e9d4a6a7b"
+        },
+        "scale:2": {
+          "array": "leaf_010_scale_2",
+          "sha256": "795887797fdcc33efca2227266889222ca2d6693b09cf0e9e279936e9d4a6a7b"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2782 • 583 axis actual station",
+      "axis": 583,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 65,
+      "original_station": 0.29,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "9690cc3f7e3e83cf1c3a2cd1a1efb67fe065c37df0341180acf213d33cc46538",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_011_location_0",
+          "sha256": "fed327cc12fdd8e20d26f4b1d9653a827600ef53d5255f8273624a7e2e358b00"
+        },
+        "location:1": {
+          "array": "leaf_011_location_1",
+          "sha256": "9b226b7a9841661024e748e2a0d2ee6e2a943e5558c4b7fa0ff63a7906385e80"
+        },
+        "location:2": {
+          "array": "leaf_011_location_2",
+          "sha256": "8b942f57b8f2b8421eb47d7c43cb289826f4f5c15f592fe02b457bf19aee6210"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_011_rotation_euler_0",
+          "sha256": "e3e28237d53fcb80ad727d1b946bfeea0276197c0aebb53aa8d41bfd65527f1a"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_011_rotation_euler_1",
+          "sha256": "1275bc86ca834fd863009f7bf8a823ef6dfb438c994d2ae67392a9f55894b47a"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_011_rotation_euler_2",
+          "sha256": "c707c1c7c1b523405082d26176a7b070ba4ae9096eed4a38a21d71a7b4363b94"
+        },
+        "scale:0": {
+          "array": "leaf_011_scale_0",
+          "sha256": "7a282395c02c62cae9c696542045bc4b25bd209788720f9e0dbd874da5f5b021"
+        },
+        "scale:1": {
+          "array": "leaf_011_scale_1",
+          "sha256": "7a282395c02c62cae9c696542045bc4b25bd209788720f9e0dbd874da5f5b021"
+        },
+        "scale:2": {
+          "array": "leaf_011_scale_2",
+          "sha256": "7a282395c02c62cae9c696542045bc4b25bd209788720f9e0dbd874da5f5b021"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2783 • 583 axis actual station",
+      "axis": 583,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 90,
+      "original_station": 0.46,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "fa2e5887aec08bc1e22e315a6bdccb8f3a53acd4a7286e2d058b5c32394d3fda",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_012_location_0",
+          "sha256": "fac7d0a4d9290e9f501e4574d01a4915ea9275f1b9c1aa52cac151a7946c7c61"
+        },
+        "location:1": {
+          "array": "leaf_012_location_1",
+          "sha256": "065526d8ad51856a5a14e10e6b1aed8aff898ff3ce347ee99d9a41ff090d21f2"
+        },
+        "location:2": {
+          "array": "leaf_012_location_2",
+          "sha256": "2c90f7d23d3c3c63c8358fdbdde1ed66e38d2ec7d66a27323f064e75179ff54d"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_012_rotation_euler_0",
+          "sha256": "ee31c469b1734a43e35f843f44885159c9069ed30040d5e4aa358660a6a513e1"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_012_rotation_euler_1",
+          "sha256": "a313adc55456cb793def17ddd4a8f6ee36905dcdf658bdab9492a7376e97cc08"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_012_rotation_euler_2",
+          "sha256": "f8d0581869b4757fc4164f44243d40c62ad7ae7885e8465a4fccc2a98ecf378a"
+        },
+        "scale:0": {
+          "array": "leaf_012_scale_0",
+          "sha256": "0d9e2149689bbe92c0831d74bbf1f031d13e6ebe8dd237661ba0d7d6be72f10e"
+        },
+        "scale:1": {
+          "array": "leaf_012_scale_1",
+          "sha256": "0d9e2149689bbe92c0831d74bbf1f031d13e6ebe8dd237661ba0d7d6be72f10e"
+        },
+        "scale:2": {
+          "array": "leaf_012_scale_2",
+          "sha256": "0d9e2149689bbe92c0831d74bbf1f031d13e6ebe8dd237661ba0d7d6be72f10e"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2784 • 583 axis actual station",
+      "axis": 583,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 118,
+      "original_station": 0.64,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "cba89289f630b68da9359c80bcad34e16bcde89658c2414029407ec293583d3a",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_013_location_0",
+          "sha256": "5dbb60cd780b8342b1906c232b306d06eee06267ac5a01ea5d4850d780c3eabb"
+        },
+        "location:1": {
+          "array": "leaf_013_location_1",
+          "sha256": "fb3899b37573d73fb3dd06a005aa6216e2d335b78ca7e67e177a8966479a6168"
+        },
+        "location:2": {
+          "array": "leaf_013_location_2",
+          "sha256": "a38f3228e81dbf52328829875317f014182dfbe1914fe1851b37587ea78445f6"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_013_rotation_euler_0",
+          "sha256": "b2e067a6cfd6c44f151bbe881076c7e0ec3f2627d9b39e6523c3cf3b2f69798a"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_013_rotation_euler_1",
+          "sha256": "1420600bbc2b6f3da18418c293212ac2fc180b19ad8f7520180ac485dc5f5f67"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_013_rotation_euler_2",
+          "sha256": "8a3c80f6faaaa64f2bda8ef5ff492716567eae023799120e6f5fe495b14d8497"
+        },
+        "scale:0": {
+          "array": "leaf_013_scale_0",
+          "sha256": "d8afcd175ccda63a24d7d205db38206dcd8bfaf84702d89d4f83527d83f44475"
+        },
+        "scale:1": {
+          "array": "leaf_013_scale_1",
+          "sha256": "d8afcd175ccda63a24d7d205db38206dcd8bfaf84702d89d4f83527d83f44475"
+        },
+        "scale:2": {
+          "array": "leaf_013_scale_2",
+          "sha256": "d8afcd175ccda63a24d7d205db38206dcd8bfaf84702d89d4f83527d83f44475"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2785 • 583 axis actual station",
+      "axis": 583,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 143,
+      "original_station": 0.82,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "b9cfb3994b1fe389672916a9542dea764106341aa82ef14ee251b13eb52fee9e",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_014_location_0",
+          "sha256": "c9752e023c732d4b5c7058ccc651f4caeaea735ab9278adb15f2043f5802c0c7"
+        },
+        "location:1": {
+          "array": "leaf_014_location_1",
+          "sha256": "25c89b7cffef49f80aabbf05316f331301ff6257a3095d1c5aefcfd5a20c0f18"
+        },
+        "location:2": {
+          "array": "leaf_014_location_2",
+          "sha256": "cd65706da4f511900e0e7a160365041921ff6632dd64d30fdbef2dba9692420a"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_014_rotation_euler_0",
+          "sha256": "ea400240e8c20345ec724b19d0f9ffbaf5b8df6a6eb5e4960768398e4afd93ca"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_014_rotation_euler_1",
+          "sha256": "0fe2c37eb73e27737745de055adfcb88fccb25a40f40be3e23f5040328bcd10e"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_014_rotation_euler_2",
+          "sha256": "519acfcc642d7f2c307505f8bbd2bf3386b08af86be81bb421a2db325a083643"
+        },
+        "scale:0": {
+          "array": "leaf_014_scale_0",
+          "sha256": "770c483378cab9d004a28ec21633fa92269746d459fc399d328ee47a013a1789"
+        },
+        "scale:1": {
+          "array": "leaf_014_scale_1",
+          "sha256": "770c483378cab9d004a28ec21633fa92269746d459fc399d328ee47a013a1789"
+        },
+        "scale:2": {
+          "array": "leaf_014_scale_2",
+          "sha256": "770c483378cab9d004a28ec21633fa92269746d459fc399d328ee47a013a1789"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2786 • 583 axis actual station",
+      "axis": 583,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 166,
+      "original_station": 0.97,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "268d0abdf07fa50fd6f7b79c48e77df7f41307348da7996341ef4f185ac89612",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_015_location_0",
+          "sha256": "cf92e729816bc2d6359189a29d9969366d892f7ff7b6813f17abb0054bc60e86"
+        },
+        "location:1": {
+          "array": "leaf_015_location_1",
+          "sha256": "773b16794624bfaeb1fc4b797058733f6ac4aed10b5b715039adaf2c7a9873fe"
+        },
+        "location:2": {
+          "array": "leaf_015_location_2",
+          "sha256": "f50dd1179ac54f28db9bbd79fac5d53be2eb86fe875163024020e2d8151c8759"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_015_rotation_euler_0",
+          "sha256": "6b7a4366baeb782a3dca90a831f67184cc31dc3ebfde25c3d392d3f9faca5b74"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_015_rotation_euler_1",
+          "sha256": "65c13b1414c7d41b545a9bfdfabfd6f8b4a8c5055ec64efa9194f3a10234d447"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_015_rotation_euler_2",
+          "sha256": "621cf008c31e45b593654fdc9b596dbc2694283149b99eede02d0da84cb4a189"
+        },
+        "scale:0": {
+          "array": "leaf_015_scale_0",
+          "sha256": "3d0f13d0f258523b67caae5b7f9407c01af453653eea90884855e830d0502998"
+        },
+        "scale:1": {
+          "array": "leaf_015_scale_1",
+          "sha256": "3d0f13d0f258523b67caae5b7f9407c01af453653eea90884855e830d0502998"
+        },
+        "scale:2": {
+          "array": "leaf_015_scale_2",
+          "sha256": "3d0f13d0f258523b67caae5b7f9407c01af453653eea90884855e830d0502998"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2787 • 584 axis actual station",
+      "axis": 584,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 160,
+      "original_station": 0.29,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "6b107e6eb52512d217ae1e6a49c2d6c25e57b54002a12325bd59261780696fd0",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_016_location_0",
+          "sha256": "62b42548167263ef0c2a01edf0fa1a11ca3a8f21a1c1bc164cce9362b632c098"
+        },
+        "location:1": {
+          "array": "leaf_016_location_1",
+          "sha256": "d83dd20dd0542d3ebb8a7c4085b5d29587f207390d77a358bbf0e14b5fb4b9fe"
+        },
+        "location:2": {
+          "array": "leaf_016_location_2",
+          "sha256": "dbcf9e02583a7c015a2a56e54fe38e38350a50964ff5419c18b1b8208ba68255"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_016_rotation_euler_0",
+          "sha256": "a66abb38b2654f6c76e191543c5b12aae4fea46420403a31da071b81e8a25f67"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_016_rotation_euler_1",
+          "sha256": "9b07fd5130685d10a7c4b5bd2079ac416bf347263851ca7ce997e2876690e548"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_016_rotation_euler_2",
+          "sha256": "19271393083d70c3148a2610bb553397dc8f79ce4b738a8ca2673bcef3cf6e80"
+        },
+        "scale:0": {
+          "array": "leaf_016_scale_0",
+          "sha256": "7b05a31c804b8c6b873e530098f8691ee0ee479864154af4d388b6aaa5389df7"
+        },
+        "scale:1": {
+          "array": "leaf_016_scale_1",
+          "sha256": "7b05a31c804b8c6b873e530098f8691ee0ee479864154af4d388b6aaa5389df7"
+        },
+        "scale:2": {
+          "array": "leaf_016_scale_2",
+          "sha256": "7b05a31c804b8c6b873e530098f8691ee0ee479864154af4d388b6aaa5389df7"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2788 • 584 axis actual station",
+      "axis": 584,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 178,
+      "original_station": 0.46,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "cea30546667cd2c6ab6202f53147f1ddc373bb2b8bfc063becc7b454782f868b",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_017_location_0",
+          "sha256": "a9b96ab7e612bd8667218414385cc676969770c768ebdc26c84b046822a465f3"
+        },
+        "location:1": {
+          "array": "leaf_017_location_1",
+          "sha256": "9a7e047b8695624556e7dd8026cdff2a9a022810ba3bca79b652accdf180d6c2"
+        },
+        "location:2": {
+          "array": "leaf_017_location_2",
+          "sha256": "04d46d513fb66978626d27a10b5b25764825b1474092cfdf489d6006e7a4ca83"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_017_rotation_euler_0",
+          "sha256": "df7fc1d6740d92db3cb97740ecf053df4d143ee4133a23883a656b39e66c9a65"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_017_rotation_euler_1",
+          "sha256": "327b2722db6ab918364110e96c122284b754c4a2978923c6f3fa4899a22b8a9a"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_017_rotation_euler_2",
+          "sha256": "7bd62d485fc7704855e593f94bcd396b82758c90c159e0facab996fd712682c5"
+        },
+        "scale:0": {
+          "array": "leaf_017_scale_0",
+          "sha256": "6c358b2d06ecff1204441214c2820a1b9e3545f3108fe3e911be402bbffdc75b"
+        },
+        "scale:1": {
+          "array": "leaf_017_scale_1",
+          "sha256": "6c358b2d06ecff1204441214c2820a1b9e3545f3108fe3e911be402bbffdc75b"
+        },
+        "scale:2": {
+          "array": "leaf_017_scale_2",
+          "sha256": "6c358b2d06ecff1204441214c2820a1b9e3545f3108fe3e911be402bbffdc75b"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2789 • 584 axis actual station",
+      "axis": 584,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 191,
+      "original_station": 0.64,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "cbce57d0c1468fc2a47755457b30add7c259b4c26c878fdf65bd4f16c02b2e18",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_018_location_0",
+          "sha256": "c485cc827729c99a3470a25004c4d75377f5749969ebce88c6554d839c9f0194"
+        },
+        "location:1": {
+          "array": "leaf_018_location_1",
+          "sha256": "ee7f4a0e69fe8b5852c8e37d4cdadff683caa3ec2d44d9d61997926559e7398f"
+        },
+        "location:2": {
+          "array": "leaf_018_location_2",
+          "sha256": "0c0f3cf0d08e51fdff2a9b554f996f34eda1ba02acc86a9a1fd83864c2b8b6a4"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_018_rotation_euler_0",
+          "sha256": "c8fb0eb8e9e107affe295625b964a69f51dd2a0a854fdeeed9e9a2255744a081"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_018_rotation_euler_1",
+          "sha256": "da00b25b69dee4b6dd7424de4d3cbbfc4441a967b9e1204c72022ea6525c7fac"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_018_rotation_euler_2",
+          "sha256": "439f6e9e1aed409921994fd92c2954d557989f04845f631905cd6568d7d439b2"
+        },
+        "scale:0": {
+          "array": "leaf_018_scale_0",
+          "sha256": "c84b147e07564a6e473f149d05f342a0624a508121f819a0802c8658f7b58aec"
+        },
+        "scale:1": {
+          "array": "leaf_018_scale_1",
+          "sha256": "c84b147e07564a6e473f149d05f342a0624a508121f819a0802c8658f7b58aec"
+        },
+        "scale:2": {
+          "array": "leaf_018_scale_2",
+          "sha256": "c84b147e07564a6e473f149d05f342a0624a508121f819a0802c8658f7b58aec"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2790 • 584 axis actual station",
+      "axis": 584,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 204,
+      "original_station": 0.82,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "aa2a9afa3dd57e44282b440780374476175d6f6afbe4424ea14543c0d7538543",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_019_location_0",
+          "sha256": "c1763c750cd4d67ee89726397d65e4e11a2c0b052c4e36a052dafcac319eb62d"
+        },
+        "location:1": {
+          "array": "leaf_019_location_1",
+          "sha256": "d56207dc8b155296b0b878e2509a6cdb64c8f434dc3de4a5a6bfd7045bf6e307"
+        },
+        "location:2": {
+          "array": "leaf_019_location_2",
+          "sha256": "9decc92ebd7d0fdf6797b001453aa7b34d6f7420ced1677a5f66656ff2237bf9"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_019_rotation_euler_0",
+          "sha256": "8c32701bd032beb217a8696e3e642e0e71f10f0ae13fb7c2b6e85b581f2fb800"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_019_rotation_euler_1",
+          "sha256": "6dc1464cc1eba777836adae305402d345d155961338a8635a05bd77aca96b41c"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_019_rotation_euler_2",
+          "sha256": "70035e0242c5321b4c0c5a97ed2c915960542e13d15bfbaf426fde7a20cde798"
+        },
+        "scale:0": {
+          "array": "leaf_019_scale_0",
+          "sha256": "c88977d920c826a756a7d0991a8b6bfd569be412ccf740e9ac2baa1d4e37894c"
+        },
+        "scale:1": {
+          "array": "leaf_019_scale_1",
+          "sha256": "c88977d920c826a756a7d0991a8b6bfd569be412ccf740e9ac2baa1d4e37894c"
+        },
+        "scale:2": {
+          "array": "leaf_019_scale_2",
+          "sha256": "c88977d920c826a756a7d0991a8b6bfd569be412ccf740e9ac2baa1d4e37894c"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2791 • 584 axis actual station",
+      "axis": 584,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 216,
+      "original_station": 0.97,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "7ff5af57d40385c406d6a44736680ba9679d45cb84254314a8734f0a0f492640",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_020_location_0",
+          "sha256": "1a6e25ae9eca91863f120353a423ddd7f2f93d8a32bf11552eb621c686629606"
+        },
+        "location:1": {
+          "array": "leaf_020_location_1",
+          "sha256": "06d955deee92571ef5461e2aab401540ab79d4e88c03e64acc46e8e53c06cb9d"
+        },
+        "location:2": {
+          "array": "leaf_020_location_2",
+          "sha256": "2247a1587c13bea28448dd27aef361d1b9738ba9448d68c30d2258e41fa4ab7c"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_020_rotation_euler_0",
+          "sha256": "75d1ae4ab360da6364fe52778c20a6cd007699c945e11485d73f7d0484411540"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_020_rotation_euler_1",
+          "sha256": "b73b2e0fa5c93186cf1417181f7a81f6b3fcc76e4b405f89af4f723e6d7c35a0"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_020_rotation_euler_2",
+          "sha256": "097995686a9f848d5c5c63b9c27a318f172a8562fe3750985e4d7301778b1b2b"
+        },
+        "scale:0": {
+          "array": "leaf_020_scale_0",
+          "sha256": "15e5921ada2dc74622f34ff9a02eab492040d267cc6a8c3f8c097471f0382bf9"
+        },
+        "scale:1": {
+          "array": "leaf_020_scale_1",
+          "sha256": "15e5921ada2dc74622f34ff9a02eab492040d267cc6a8c3f8c097471f0382bf9"
+        },
+        "scale:2": {
+          "array": "leaf_020_scale_2",
+          "sha256": "15e5921ada2dc74622f34ff9a02eab492040d267cc6a8c3f8c097471f0382bf9"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2792 • 585 axis actual station",
+      "axis": 585,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 94,
+      "original_station": 0.29,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "715617601050177e32d5b20174524ee69f3967ad5f8bf4576b861a2ba40158a1",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_021_location_0",
+          "sha256": "7b66ba9812fafe1b3f52f8f2f88e0deebbcdd1114fe4c3d5c03f111f6334b5c1"
+        },
+        "location:1": {
+          "array": "leaf_021_location_1",
+          "sha256": "aa5d25eb33348fc20c6a1d0f87d04dbc99cfa0b3f734bafc14886dd1d5a7f4c8"
+        },
+        "location:2": {
+          "array": "leaf_021_location_2",
+          "sha256": "25d324b04396ef3b68a0f27784867b277a9a03655978f49d1c7af68c2c9387d0"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_021_rotation_euler_0",
+          "sha256": "46f2eb6a96a6f6e1919a46555c94ea62a104ec3e74dadd036b78aaabe3a44766"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_021_rotation_euler_1",
+          "sha256": "b2becd3a65d54b2b3d323ac4518f4a25f767f141efaa4fd690feddd267df736c"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_021_rotation_euler_2",
+          "sha256": "5e6f89cae2cf7882916467773f144a7702f146665321002de493802d813eab0b"
+        },
+        "scale:0": {
+          "array": "leaf_021_scale_0",
+          "sha256": "c050ba2c181919c0ce2b27d38cb3d7eab16c1f75be33f1c2c88e0931fd581016"
+        },
+        "scale:1": {
+          "array": "leaf_021_scale_1",
+          "sha256": "c050ba2c181919c0ce2b27d38cb3d7eab16c1f75be33f1c2c88e0931fd581016"
+        },
+        "scale:2": {
+          "array": "leaf_021_scale_2",
+          "sha256": "c050ba2c181919c0ce2b27d38cb3d7eab16c1f75be33f1c2c88e0931fd581016"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2793 • 585 axis actual station",
+      "axis": 585,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 122,
+      "original_station": 0.46,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "7f0d87dd2dfdbc04c53f73bf71565ba991c88bec23de553fb210a113779b3187",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_022_location_0",
+          "sha256": "0f62bfed46e6d84d51bd70cdae6c4d4576998f4aa53b2c6dae9b29f9240e2ac1"
+        },
+        "location:1": {
+          "array": "leaf_022_location_1",
+          "sha256": "35731631e8ab49c01e82e33a5e84858972e684d35a7eb178d5654e9c525b5e91"
+        },
+        "location:2": {
+          "array": "leaf_022_location_2",
+          "sha256": "76626d69c2c4bc0191070a6fedb5e91c993d596b3b0b2f283439b65816b789ae"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_022_rotation_euler_0",
+          "sha256": "f300294467ee9045b7e75fd1d35990a22ea4323d2d92df455b9c2595ab471d92"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_022_rotation_euler_1",
+          "sha256": "013c169fd4ce367b2f862c99efc69b55b1d21f7b47a8860de99c462327535149"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_022_rotation_euler_2",
+          "sha256": "aa70f56245f6d32f89e84b9c9bff01672b7987d911d5c106f17b704ccef58332"
+        },
+        "scale:0": {
+          "array": "leaf_022_scale_0",
+          "sha256": "68305882cbe1a402acb5c77cc151ac17a4b5e0faa0a99c7c55fcbf942ca325b8"
+        },
+        "scale:1": {
+          "array": "leaf_022_scale_1",
+          "sha256": "68305882cbe1a402acb5c77cc151ac17a4b5e0faa0a99c7c55fcbf942ca325b8"
+        },
+        "scale:2": {
+          "array": "leaf_022_scale_2",
+          "sha256": "68305882cbe1a402acb5c77cc151ac17a4b5e0faa0a99c7c55fcbf942ca325b8"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2794 • 585 axis actual station",
+      "axis": 585,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 151,
+      "original_station": 0.64,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "b07697f0af07fcac72314f326d9b5d03cfff787f942029acb6a3471bed7b21c6",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_023_location_0",
+          "sha256": "87b0a39180783fda1d8f8cd9a22de90c9d2106404499ece802d2cb0fcede362d"
+        },
+        "location:1": {
+          "array": "leaf_023_location_1",
+          "sha256": "bbd8d1b5d49aed1c6dfe916ea40d99770317c7f792918e9cb55ab4554b990252"
+        },
+        "location:2": {
+          "array": "leaf_023_location_2",
+          "sha256": "78e97ed8deffecb9a219dea6c9e9c881805e70bccfca1ae27796c5dddf39b8d5"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_023_rotation_euler_0",
+          "sha256": "ce98f307e07903b24a133279c3057c0321f8c0b5e943b70d3522ffa467a7f33f"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_023_rotation_euler_1",
+          "sha256": "15bdbb09053aaf9d0ae7d3c2d581d99b167d26a2b8a43a51bd3c82358472d4d7"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_023_rotation_euler_2",
+          "sha256": "3e79a69d9c00b09d0c37a87fd25a2d3306edcf1aa109dd7b7a811770141f9933"
+        },
+        "scale:0": {
+          "array": "leaf_023_scale_0",
+          "sha256": "9b49f1421fd4568e3f963c734cf5dd4a162d48028e80c566cb8dd55f6ff5d5c8"
+        },
+        "scale:1": {
+          "array": "leaf_023_scale_1",
+          "sha256": "9b49f1421fd4568e3f963c734cf5dd4a162d48028e80c566cb8dd55f6ff5d5c8"
+        },
+        "scale:2": {
+          "array": "leaf_023_scale_2",
+          "sha256": "9b49f1421fd4568e3f963c734cf5dd4a162d48028e80c566cb8dd55f6ff5d5c8"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2795 • 585 axis actual station",
+      "axis": 585,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 179,
+      "original_station": 0.82,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "d3415083341fa85f2c8de1c859ed0e1d1f7267ec2f95b977a1d3f7a95017b54e",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_024_location_0",
+          "sha256": "6f58a9783fe2f120e138a81284b2e21162d187025b39685fb66c10a2147b4668"
+        },
+        "location:1": {
+          "array": "leaf_024_location_1",
+          "sha256": "92e8b28cdf86bad762b3cc09d1521cb1c2bb5647b4fa0a4c50bf65e8d9c99815"
+        },
+        "location:2": {
+          "array": "leaf_024_location_2",
+          "sha256": "0ed015b4d0fd0c92c8963e6edd73ab96b900d152ccb12fa20f6f2aa2a409c9cf"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_024_rotation_euler_0",
+          "sha256": "85f6497eff14ae7a3f3368ab226a1c2f3b463bafc325fae564e838637bb9875f"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_024_rotation_euler_1",
+          "sha256": "1297d43cfb91e7e75ac7f63ef1e8e765aa929141fe4ec4d4cb361338f37988b6"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_024_rotation_euler_2",
+          "sha256": "7510c2944e2e32f14ddc02e0f583781550b40bccdef0b34d3322404ebbcd65a8"
+        },
+        "scale:0": {
+          "array": "leaf_024_scale_0",
+          "sha256": "f5de2b608df26848468a44cba1cf8a8f8e03ab89dd30fe059e7a137b70e331e7"
+        },
+        "scale:1": {
+          "array": "leaf_024_scale_1",
+          "sha256": "f5de2b608df26848468a44cba1cf8a8f8e03ab89dd30fe059e7a137b70e331e7"
+        },
+        "scale:2": {
+          "array": "leaf_024_scale_2",
+          "sha256": "f5de2b608df26848468a44cba1cf8a8f8e03ab89dd30fe059e7a137b70e331e7"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2796 • 585 axis actual station",
+      "axis": 585,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 194,
+      "original_station": 0.97,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "cc55816514e65e86e92e36df32d5aeb9390e3a9e67468efc5777065918423727",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_025_location_0",
+          "sha256": "44d6390a0aa4e6fceaa9547e880f48c9cffb78ee83d5aa6ee1c517dbdda81e40"
+        },
+        "location:1": {
+          "array": "leaf_025_location_1",
+          "sha256": "c8fd3f012b3cd300070dabe5cf1d2cad4bbf7a1260c5a65e691e1f7291b800ab"
+        },
+        "location:2": {
+          "array": "leaf_025_location_2",
+          "sha256": "e81dce5011c9b72bfb220cce7fc5d11d18d7bcdd95073a6fb0468306dfd29b87"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_025_rotation_euler_0",
+          "sha256": "2dcb2f37a935d9c553e91a8b8b9627ddd7fd59b1af1753a3a191ccee8d93f3de"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_025_rotation_euler_1",
+          "sha256": "6ed17fdb0b9916bc998cb3e41a7f0e0c0f224bd925aaee08caf5a0cb9c9b7cec"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_025_rotation_euler_2",
+          "sha256": "0539ec77cfb7c7e85f13b44665485a2c2a78ef127b891eafa6c486d81af2c93e"
+        },
+        "scale:0": {
+          "array": "leaf_025_scale_0",
+          "sha256": "f145304220331f8ebc6dcc9f684fe76de7070254b38d4e17f332fa3c33ef2a1f"
+        },
+        "scale:1": {
+          "array": "leaf_025_scale_1",
+          "sha256": "f145304220331f8ebc6dcc9f684fe76de7070254b38d4e17f332fa3c33ef2a1f"
+        },
+        "scale:2": {
+          "array": "leaf_025_scale_2",
+          "sha256": "f145304220331f8ebc6dcc9f684fe76de7070254b38d4e17f332fa3c33ef2a1f"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2797 • 586 axis actual station",
+      "axis": 586,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 177,
+      "original_station": 0.29,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "38117d82a0fd2f6d501ab01a3f8bdd76e069eb2ca1f7bbf7c37b8132e3f1fc69",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_026_location_0",
+          "sha256": "97f0e4a107d1ab4139268edd8fdc7d60f0444efeec9763ebedb34dca78eb999c"
+        },
+        "location:1": {
+          "array": "leaf_026_location_1",
+          "sha256": "e6baecd38d8f71517219fb25230f5f9ed189802840ed5aa322e097bbe9ef0e23"
+        },
+        "location:2": {
+          "array": "leaf_026_location_2",
+          "sha256": "656a39347990b1c890963fa123729d04323ad405f1259b42f6ff2ae7c87f8bc4"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_026_rotation_euler_0",
+          "sha256": "efba68d68b3208d519901b85aaa71e77643af0cbf68b9a5621554945fbcc29d2"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_026_rotation_euler_1",
+          "sha256": "ff53d59de3ed3594487eee9ebd54d64bde4e5aa0db03573cd4ce5338f097a8b4"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_026_rotation_euler_2",
+          "sha256": "b244244834e3a70ed66edde890188bc7a57ba758a4e3e320c5e4affc1188663a"
+        },
+        "scale:0": {
+          "array": "leaf_026_scale_0",
+          "sha256": "ac7c6487b57429580b3ca438700737c65e206638277a388d5274b93b099bf564"
+        },
+        "scale:1": {
+          "array": "leaf_026_scale_1",
+          "sha256": "ac7c6487b57429580b3ca438700737c65e206638277a388d5274b93b099bf564"
+        },
+        "scale:2": {
+          "array": "leaf_026_scale_2",
+          "sha256": "ac7c6487b57429580b3ca438700737c65e206638277a388d5274b93b099bf564"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2798 • 586 axis actual station",
+      "axis": 586,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 188,
+      "original_station": 0.46,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "872d939fe8462b2128864cb51cecf3d5169ea2b7876a69ccf758f820382b876c",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_027_location_0",
+          "sha256": "dfd6bd1717541dbd62fb570355caf5314b259cb70722938ee0d5f704b4201d01"
+        },
+        "location:1": {
+          "array": "leaf_027_location_1",
+          "sha256": "9c7b56a9e59bff7e2669bd20637f9a0074c84efceafafdaa6cbd99a1c4889eda"
+        },
+        "location:2": {
+          "array": "leaf_027_location_2",
+          "sha256": "70f2c150044dbda3ad175bd203be63899d6aa4171ff6285a5bac41142264ed11"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_027_rotation_euler_0",
+          "sha256": "6c759f1b43bbd6cc582ecbb02465a33d7b677618cb19b37ac28cbfb8e313f92a"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_027_rotation_euler_1",
+          "sha256": "360e681d1698ad57592496259697f62b6471874dafa7570a98ddceb42b67bf13"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_027_rotation_euler_2",
+          "sha256": "0e7c4dd068d6fcc93c1853001e0fa550f5cbd904b217de946fd5471aec0f7942"
+        },
+        "scale:0": {
+          "array": "leaf_027_scale_0",
+          "sha256": "b350840aac3762dbeb6f59a740947ac2c236fea25c8d7af51d24bfac0306ef54"
+        },
+        "scale:1": {
+          "array": "leaf_027_scale_1",
+          "sha256": "b350840aac3762dbeb6f59a740947ac2c236fea25c8d7af51d24bfac0306ef54"
+        },
+        "scale:2": {
+          "array": "leaf_027_scale_2",
+          "sha256": "b350840aac3762dbeb6f59a740947ac2c236fea25c8d7af51d24bfac0306ef54"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2799 • 586 axis actual station",
+      "axis": 586,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 201,
+      "original_station": 0.64,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "ac6f61729c0983666572637dc39395d1e261c2fc1cbdf15b12ad19a208e7766f",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_028_location_0",
+          "sha256": "99cf8672e09882fe86523cd7be65376de5eded4b8e728e1fcefc9859117abc6e"
+        },
+        "location:1": {
+          "array": "leaf_028_location_1",
+          "sha256": "3f9e9f00cc800f421f138e0379f7ec562dcb416cc93f039d69e780b1ec160e15"
+        },
+        "location:2": {
+          "array": "leaf_028_location_2",
+          "sha256": "5379baeac34749b6c0e475334a3d72ec010befdf1d852cb1fa8fd5af86bb8c5a"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_028_rotation_euler_0",
+          "sha256": "fb83f94471538a4d8a1bc60d4bba76bd49e0999d9c8e2fb4ef2a8cd836b49ef7"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_028_rotation_euler_1",
+          "sha256": "21a3a4860debe7cc429844068307e824b10e2c9eb204e7e0692ba8aa44b6231d"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_028_rotation_euler_2",
+          "sha256": "f1a269658cdc81675694620340ed0e6ae02e9d9df908e2d0d9675d7ae76a571f"
+        },
+        "scale:0": {
+          "array": "leaf_028_scale_0",
+          "sha256": "fc8cc6d2abef7ff38a0cdc7b3b9f7f8668756faf681cee31c89c374853ffa2cf"
+        },
+        "scale:1": {
+          "array": "leaf_028_scale_1",
+          "sha256": "fc8cc6d2abef7ff38a0cdc7b3b9f7f8668756faf681cee31c89c374853ffa2cf"
+        },
+        "scale:2": {
+          "array": "leaf_028_scale_2",
+          "sha256": "fc8cc6d2abef7ff38a0cdc7b3b9f7f8668756faf681cee31c89c374853ffa2cf"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2800 • 586 axis actual station",
+      "axis": 586,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 214,
+      "original_station": 0.82,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "cef023a3c72fe6e85bbb783379959efc9b5df655eb5d49b4d22bb0645cb0f734",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_029_location_0",
+          "sha256": "b3c279d136d18c133ca38f6636d18ccc761c78444ce13719f7f8d420b18b5554"
+        },
+        "location:1": {
+          "array": "leaf_029_location_1",
+          "sha256": "f64e85d9c730f8145f4b9f70ea0407d0f3a36f546a84a168f51ac99de2d22d17"
+        },
+        "location:2": {
+          "array": "leaf_029_location_2",
+          "sha256": "7fc613b3f55cd5bcb13071141558cba5d21965c461dcdba324fdf3174f483ff8"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_029_rotation_euler_0",
+          "sha256": "c208c80e1b5e0cef127f39f011ef53f0dd277be9fb99b586a5ca9fd349538ec3"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_029_rotation_euler_1",
+          "sha256": "a9b963e3f8970933b19f631cd89f2f587e7ce199c25f4a309fcdceb50e1f08e7"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_029_rotation_euler_2",
+          "sha256": "859631957c518d0fe7fa700ee03393805bd625e04951df1ac9f34688b1a88c1a"
+        },
+        "scale:0": {
+          "array": "leaf_029_scale_0",
+          "sha256": "46a5ad07fdbc590cb2091cbfdd2f915142f68a746862416a27e46e571e938ed3"
+        },
+        "scale:1": {
+          "array": "leaf_029_scale_1",
+          "sha256": "46a5ad07fdbc590cb2091cbfdd2f915142f68a746862416a27e46e571e938ed3"
+        },
+        "scale:2": {
+          "array": "leaf_029_scale_2",
+          "sha256": "46a5ad07fdbc590cb2091cbfdd2f915142f68a746862416a27e46e571e938ed3"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2801 • 586 axis actual station",
+      "axis": 586,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 226,
+      "original_station": 0.97,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "d95799a19f3f1ceaaeeb6e75c71f3586c397e281e0471bb877e29ab0da4d8d88",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_030_location_0",
+          "sha256": "04345874d5b014a5de11f845b5a1a93d1d8fdc096dd5dd66d6147bc9c7db5683"
+        },
+        "location:1": {
+          "array": "leaf_030_location_1",
+          "sha256": "ece719fb8a584f5487575b0d7e5883afb8f4e3ff5a3ffed0d73f2f6a0af6ea4d"
+        },
+        "location:2": {
+          "array": "leaf_030_location_2",
+          "sha256": "aaad8709422bb6c89197bee6528d54dd1975bfc229f64f23801c8f098c858673"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_030_rotation_euler_0",
+          "sha256": "906659bd95b2b0cd5b2d39bf751c49d69902fc0ec5675c92e86210701c3af06e"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_030_rotation_euler_1",
+          "sha256": "5bd404d6c416bab627ccc3374c84cda67188555ef2714e69fd0ec1a8a72eb3ef"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_030_rotation_euler_2",
+          "sha256": "e09b4104dd10595d50c45029e3980895b818f00f85c76fd570c32001a6b388d9"
+        },
+        "scale:0": {
+          "array": "leaf_030_scale_0",
+          "sha256": "1ae5fdf935e416bbbc3e6ca2aa3d104e25eb74bc3b8aaccae499bc31d308c75b"
+        },
+        "scale:1": {
+          "array": "leaf_030_scale_1",
+          "sha256": "1ae5fdf935e416bbbc3e6ca2aa3d104e25eb74bc3b8aaccae499bc31d308c75b"
+        },
+        "scale:2": {
+          "array": "leaf_030_scale_2",
+          "sha256": "1ae5fdf935e416bbbc3e6ca2aa3d104e25eb74bc3b8aaccae499bc31d308c75b"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2802 • 587 axis actual station",
+      "axis": 587,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 116,
+      "original_station": 0.29,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "c3ba02e3518fb5b9234a843af47e7ecac2e7a980733684c818c2bf3c3c4fb9bf",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_031_location_0",
+          "sha256": "232823b4cc1a0f453e49fea85e871a1763eddde1c2159e2ede66f678b258c577"
+        },
+        "location:1": {
+          "array": "leaf_031_location_1",
+          "sha256": "621759fa78fd46b60be8ce9d9e521195e8a6ce74c88c80f3f89a03f161c883e7"
+        },
+        "location:2": {
+          "array": "leaf_031_location_2",
+          "sha256": "0000e9fc819e885c5d0d414b6189f9653280e0af2623f0a52787a45919fd6de8"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_031_rotation_euler_0",
+          "sha256": "0f78c88eea0d5ee519516df4910184e36667806fe171b46dd8eb9482af2d4085"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_031_rotation_euler_1",
+          "sha256": "57cf2710c7c13df11134ed714d9a2a55c8caa3d0713febec0ba51295adce0a13"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_031_rotation_euler_2",
+          "sha256": "9d26890c6a34dd0296d576864b52c48795d146fb021cf2031e7b51c50916158f"
+        },
+        "scale:0": {
+          "array": "leaf_031_scale_0",
+          "sha256": "7d097227e2e366b1b050108d372e756cfadcc303e7d670547698b54e39636f27"
+        },
+        "scale:1": {
+          "array": "leaf_031_scale_1",
+          "sha256": "7d097227e2e366b1b050108d372e756cfadcc303e7d670547698b54e39636f27"
+        },
+        "scale:2": {
+          "array": "leaf_031_scale_2",
+          "sha256": "7d097227e2e366b1b050108d372e756cfadcc303e7d670547698b54e39636f27"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2803 • 587 axis actual station",
+      "axis": 587,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 142,
+      "original_station": 0.46,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "de618495c6c5f4f633dd82ad53da28e79610b2839b0053743dec4868182de201",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_032_location_0",
+          "sha256": "b704e808ed7201da2d67abc203f1d3ab023b93f7293c68dc0eead946fe691165"
+        },
+        "location:1": {
+          "array": "leaf_032_location_1",
+          "sha256": "7fc58b5a8932b2769c02f5b477f004eeaf3254cfd510a369ac2ee35418f64f57"
+        },
+        "location:2": {
+          "array": "leaf_032_location_2",
+          "sha256": "bb35780d933bddefaa4f1fa1a831ade340d363cfe7211e961f96208683497a83"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_032_rotation_euler_0",
+          "sha256": "186a175858856ccc91599c04246e6d3d33035494d9b2d6f721cb78409fb6b172"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_032_rotation_euler_1",
+          "sha256": "151509172f79743d7f1d7a64667f3f0b3959e8d0b0993031df63cd34b5622980"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_032_rotation_euler_2",
+          "sha256": "ae1387f0d0b453bfd415c82470d3b93fc44a454866ba2572a64f7661d4dc7784"
+        },
+        "scale:0": {
+          "array": "leaf_032_scale_0",
+          "sha256": "ec23ab61c45b826bb695e0d2ca89222a405d9c9f48a153a5ca48d329b091dabc"
+        },
+        "scale:1": {
+          "array": "leaf_032_scale_1",
+          "sha256": "ec23ab61c45b826bb695e0d2ca89222a405d9c9f48a153a5ca48d329b091dabc"
+        },
+        "scale:2": {
+          "array": "leaf_032_scale_2",
+          "sha256": "ec23ab61c45b826bb695e0d2ca89222a405d9c9f48a153a5ca48d329b091dabc"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2804 • 587 axis actual station",
+      "axis": 587,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 172,
+      "original_station": 0.64,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "500974032d9cdac6008ce371d68c74403ded96764b388f8e432c42315de0937b",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_033_location_0",
+          "sha256": "fb025defaf842b18d4feecd8783a9c29f451d30fcd4a648e7adfee0b4ec4cd88"
+        },
+        "location:1": {
+          "array": "leaf_033_location_1",
+          "sha256": "062faa9fce360e2d1c22fbbe10b936cac4e22d91dee3fd5673498efb631288c6"
+        },
+        "location:2": {
+          "array": "leaf_033_location_2",
+          "sha256": "18153e0e206ab377c3fcb4e15dc2086b9fa90328c6d40c269a8f66c753863868"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_033_rotation_euler_0",
+          "sha256": "d06575198c872114b8b29a81d1a440dd0ded2932c3a673490fa34d0a1b303d58"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_033_rotation_euler_1",
+          "sha256": "c036cdf73e02a55894356d46389e0d36667541d28944111d37e74415a7aaefd9"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_033_rotation_euler_2",
+          "sha256": "48cd21bb26db69349a1863eb0e2a31974f04f7101de1653aff121933dca929fa"
+        },
+        "scale:0": {
+          "array": "leaf_033_scale_0",
+          "sha256": "f71cd11ade117c79444eadece7dc019afcebdb64df2554fba358abed0ba4a9de"
+        },
+        "scale:1": {
+          "array": "leaf_033_scale_1",
+          "sha256": "f71cd11ade117c79444eadece7dc019afcebdb64df2554fba358abed0ba4a9de"
+        },
+        "scale:2": {
+          "array": "leaf_033_scale_2",
+          "sha256": "f71cd11ade117c79444eadece7dc019afcebdb64df2554fba358abed0ba4a9de"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2805 • 587 axis actual station",
+      "axis": 587,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 192,
+      "original_station": 0.82,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "37313e55b99edfeaa81204a49e44904725cbcf000af15b8d66b07d714866c7aa",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_034_location_0",
+          "sha256": "6a8a6b36b15e82536fd3d5485264e18dd75f3a9657726bd77c59be768d009aff"
+        },
+        "location:1": {
+          "array": "leaf_034_location_1",
+          "sha256": "205c463e512c7236a82c8890cc8fe66eb426a8283311f496886a9027db09185a"
+        },
+        "location:2": {
+          "array": "leaf_034_location_2",
+          "sha256": "0d523bf9852cf7e225d3d7b916d247b70fd0f3107142052dbabf45b37c28c4a6"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_034_rotation_euler_0",
+          "sha256": "91b904ab45d46be9fca0ba438da4920d7665275375e3223938baa187155fe4ef"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_034_rotation_euler_1",
+          "sha256": "a0535ed91b6f55ba14ab1d2032bd0e0f59f872687b544826b3f9de32c5477c55"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_034_rotation_euler_2",
+          "sha256": "bf333f8a7ef0fb59e71d2d6beada40ca0d00920e7aeb55ff1df4fc9069dc6f24"
+        },
+        "scale:0": {
+          "array": "leaf_034_scale_0",
+          "sha256": "3d00d591186816d31bf6ccfe7c23161e94cf5846a5b77df6282c8fe9263ff921"
+        },
+        "scale:1": {
+          "array": "leaf_034_scale_1",
+          "sha256": "3d00d591186816d31bf6ccfe7c23161e94cf5846a5b77df6282c8fe9263ff921"
+        },
+        "scale:2": {
+          "array": "leaf_034_scale_2",
+          "sha256": "3d00d591186816d31bf6ccfe7c23161e94cf5846a5b77df6282c8fe9263ff921"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2806 • 587 axis actual station",
+      "axis": 587,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 208,
+      "original_station": 0.97,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "112151a1aa1c333a38a7f08cb49cd8f84c2d5fdfb9e6b8ebd364a841b5516069",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_035_location_0",
+          "sha256": "212aec8b1d223f299e82f5b8d8254931c5c14533ce2f1a105dea58a5fd19ff14"
+        },
+        "location:1": {
+          "array": "leaf_035_location_1",
+          "sha256": "7999ddfc290e45337c4913deb1dac2312b06bbccb60e99258715813f291df80a"
+        },
+        "location:2": {
+          "array": "leaf_035_location_2",
+          "sha256": "3d09e05b0352c6eb33dcfbc1e9c7a5983dfaf7da9d7e3aaf30c9de7749e54cf5"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_035_rotation_euler_0",
+          "sha256": "5065e82fa37ce1cae290fd4d4487c9beb8e15c0a64e40936aed5f6a43fe1217c"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_035_rotation_euler_1",
+          "sha256": "196b954e976e3210a3b91f95c8b89e7e75dbeac3d2062135e66dbbc3904bb89d"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_035_rotation_euler_2",
+          "sha256": "020feb8c7bc12f69841079167728019804fdf96c9133f3b7983378c8e779be19"
+        },
+        "scale:0": {
+          "array": "leaf_035_scale_0",
+          "sha256": "322aff9a0529035d4fbe8c2e884de1c347d2c51bafb65e3d4968253ba1b38b2d"
+        },
+        "scale:1": {
+          "array": "leaf_035_scale_1",
+          "sha256": "322aff9a0529035d4fbe8c2e884de1c347d2c51bafb65e3d4968253ba1b38b2d"
+        },
+        "scale:2": {
+          "array": "leaf_035_scale_2",
+          "sha256": "322aff9a0529035d4fbe8c2e884de1c347d2c51bafb65e3d4968253ba1b38b2d"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2807 • 588 axis actual station",
+      "axis": 588,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 187,
+      "original_station": 0.29,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "8fd8ac09992e6dd123970a93fb93e24718dff2c6a78cc9a8b7d0a75d863fea96",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_036_location_0",
+          "sha256": "18f26fc90c3d681e235ea9afdde67f280f6bbe46d69aa02e493cc470b954abd2"
+        },
+        "location:1": {
+          "array": "leaf_036_location_1",
+          "sha256": "d257b6b42aacbec3ba8ae6de9317409c53ade922af06e928eec66f12336c27bf"
+        },
+        "location:2": {
+          "array": "leaf_036_location_2",
+          "sha256": "47e81479de3badf26146aab28cab15f3cb583168e647e30486249ddb40077ba5"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_036_rotation_euler_0",
+          "sha256": "fa52a9ac965926f33040ab897acc06dd37aab1338333408340b096a87b35c4b8"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_036_rotation_euler_1",
+          "sha256": "ee6c204c236041883b248b0dd56ee7185e0f91032cca23a038a226e9ee901d37"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_036_rotation_euler_2",
+          "sha256": "94c8a651543779bfbc9263e0ddc4ef14857d7bce9a4d7bd2aede720a6025c18b"
+        },
+        "scale:0": {
+          "array": "leaf_036_scale_0",
+          "sha256": "17f3ae4364f675d244f3f5598b408f4cf3497bb44e1db55be49db33d6c1dd8d8"
+        },
+        "scale:1": {
+          "array": "leaf_036_scale_1",
+          "sha256": "17f3ae4364f675d244f3f5598b408f4cf3497bb44e1db55be49db33d6c1dd8d8"
+        },
+        "scale:2": {
+          "array": "leaf_036_scale_2",
+          "sha256": "17f3ae4364f675d244f3f5598b408f4cf3497bb44e1db55be49db33d6c1dd8d8"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2808 • 588 axis actual station",
+      "axis": 588,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 198,
+      "original_station": 0.46,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "bfe22a5ee66a5e1dedb9055347120137f38d08e264a30396727fc71d9fac3fe4",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_037_location_0",
+          "sha256": "28a68457d602b791a3aa880cd986b1961d81166abba72079a5d88e70a12bd389"
+        },
+        "location:1": {
+          "array": "leaf_037_location_1",
+          "sha256": "88f2fee02b959fca39801cad65ba8fdc5fde499b66e16b50020d868dc46485f0"
+        },
+        "location:2": {
+          "array": "leaf_037_location_2",
+          "sha256": "5468a471767a5fec9dd0ba51136197fc675f4a693c9f8b6ba421959dd3982b10"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_037_rotation_euler_0",
+          "sha256": "60f1e4cb80ccc40d28a8e6ab3f42e095cb8bd89a36eada197bcb1ad5a5867a29"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_037_rotation_euler_1",
+          "sha256": "e4fe4cbd746efffe886d1a6e779ab6759f9206c82c634241ee84f1ff32612c8a"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_037_rotation_euler_2",
+          "sha256": "617935a620e911d4f92a635e39551d26ddb59b3094e86fb6d074bba0877c832b"
+        },
+        "scale:0": {
+          "array": "leaf_037_scale_0",
+          "sha256": "37ebed69e92709f991f9d3704a384fd4b83df35f934e78ad1f4a4cb3cd0b0108"
+        },
+        "scale:1": {
+          "array": "leaf_037_scale_1",
+          "sha256": "37ebed69e92709f991f9d3704a384fd4b83df35f934e78ad1f4a4cb3cd0b0108"
+        },
+        "scale:2": {
+          "array": "leaf_037_scale_2",
+          "sha256": "37ebed69e92709f991f9d3704a384fd4b83df35f934e78ad1f4a4cb3cd0b0108"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2809 • 588 axis actual station",
+      "axis": 588,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 211,
+      "original_station": 0.64,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "162f484bf73cae31bd4f5ce08cf40b54eb4f20fff02072f3e8f20ee84a097728",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_038_location_0",
+          "sha256": "f9600c7eca2c844449893eb74d753302996b27ece317ca74df8db3cea298cce4"
+        },
+        "location:1": {
+          "array": "leaf_038_location_1",
+          "sha256": "fd8ab99a308ea2783e20f89900befc7821417701744375473634e0c61d713131"
+        },
+        "location:2": {
+          "array": "leaf_038_location_2",
+          "sha256": "e8c28f29838ba90a5f32a5be4b4b193f35e7afa1c2872426934543acff40216a"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_038_rotation_euler_0",
+          "sha256": "bfc4a18a2b51235b70f2bb12df8df8d441421539973751c1f4186db633d03cd7"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_038_rotation_euler_1",
+          "sha256": "61fda8fab31f0a0048a9ce351fdb7f7f2ef15a763281e121fdf6af0f69245080"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_038_rotation_euler_2",
+          "sha256": "e6c2fef1a594a9b97ac65e7fe80d8acbd3872fab0ae7c415dd95ce3c412b423e"
+        },
+        "scale:0": {
+          "array": "leaf_038_scale_0",
+          "sha256": "b8a77df063776f3c2531c74ff2ae88454c9e5177fe4a8a5da2efbc7bc865a568"
+        },
+        "scale:1": {
+          "array": "leaf_038_scale_1",
+          "sha256": "b8a77df063776f3c2531c74ff2ae88454c9e5177fe4a8a5da2efbc7bc865a568"
+        },
+        "scale:2": {
+          "array": "leaf_038_scale_2",
+          "sha256": "b8a77df063776f3c2531c74ff2ae88454c9e5177fe4a8a5da2efbc7bc865a568"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2810 • 588 axis actual station",
+      "axis": 588,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 224,
+      "original_station": 0.82,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "761d68f771abe44a765e85a0c7276549749fdfd904e0d588fbdb0ffd195be9c0",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_039_location_0",
+          "sha256": "2ce42b4d55e6f78e358e4ba621cb3d7c94312245015d7e99aa0e67e6fe4e04d4"
+        },
+        "location:1": {
+          "array": "leaf_039_location_1",
+          "sha256": "e3af9fcb73f820a485165e28f54c90e145323c47b98bd9a64650df6c6cf94474"
+        },
+        "location:2": {
+          "array": "leaf_039_location_2",
+          "sha256": "c056290733c4024510e7f84a0bdfee2ebf245657e6530abfe2111da07e3177c6"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_039_rotation_euler_0",
+          "sha256": "f0643af27e3d25fc0ff51fd7e5d03e4279de1b0e50ba7c28ffa9f7d76fb5cb8a"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_039_rotation_euler_1",
+          "sha256": "d9ab94771bac66e51613b12d9a39c6e0e622208a35c367229cb04659dbaa8879"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_039_rotation_euler_2",
+          "sha256": "42c88b60cf33fac590ee2edb617940c2b8bf949f2360e6ef257847775f883523"
+        },
+        "scale:0": {
+          "array": "leaf_039_scale_0",
+          "sha256": "cd24c4817e611aa07c27222f913293f1625910ebb20ef53026102ac036f79180"
+        },
+        "scale:1": {
+          "array": "leaf_039_scale_1",
+          "sha256": "cd24c4817e611aa07c27222f913293f1625910ebb20ef53026102ac036f79180"
+        },
+        "scale:2": {
+          "array": "leaf_039_scale_2",
+          "sha256": "cd24c4817e611aa07c27222f913293f1625910ebb20ef53026102ac036f79180"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2811 • 588 axis actual station",
+      "axis": 588,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 235,
+      "original_station": 0.97,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "6e2976eac82934f85d5da7b0058e94a2759445e991d7855fafdea7d875940cba",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_040_location_0",
+          "sha256": "2c8824afecaa0167c7d4af7d4be778b14d68cb32658ba1ce984cf183579ad286"
+        },
+        "location:1": {
+          "array": "leaf_040_location_1",
+          "sha256": "0a53d84bcc4e00599fd742c68f553541ba4182f98608a43b2e66a8a9b3dba78c"
+        },
+        "location:2": {
+          "array": "leaf_040_location_2",
+          "sha256": "cc6c92208e69c0587bd4e2fed7f8e77ebf1bd439aeb617a024c7a5789e843e57"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_040_rotation_euler_0",
+          "sha256": "e892a2c78aa1def91cca79ce7346f9c733d7056f72ceb3de65c59616b0abf9ca"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_040_rotation_euler_1",
+          "sha256": "fdfa0a69effa05f888b5bac3d93ac0d36bad3ddf71c77c3c9b8eca98df338cfe"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_040_rotation_euler_2",
+          "sha256": "6584ff3bfcf63dd3642ebf54fdc96608baf6e877452014a3a2fb296d73d7dbab"
+        },
+        "scale:0": {
+          "array": "leaf_040_scale_0",
+          "sha256": "f140da31e42c70d538175f31b49e876ce9d064dd2d4e1d1976c03d1416626c34"
+        },
+        "scale:1": {
+          "array": "leaf_040_scale_1",
+          "sha256": "f140da31e42c70d538175f31b49e876ce9d064dd2d4e1d1976c03d1416626c34"
+        },
+        "scale:2": {
+          "array": "leaf_040_scale_2",
+          "sha256": "f140da31e42c70d538175f31b49e876ce9d064dd2d4e1d1976c03d1416626c34"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2812 • 589 axis actual station",
+      "axis": 589,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 133,
+      "original_station": 0.29,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "c1a7a70d5e53777ea6d9ccbcfd8a3d6ea42268011aa050cba85bc52beb4fa789",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_041_location_0",
+          "sha256": "57e2b699cdae255c0d12a74f2c8d0ffbba83d01741588fce67ddc4cf9ebdcc6d"
+        },
+        "location:1": {
+          "array": "leaf_041_location_1",
+          "sha256": "acd74d6b377444b4cf2d0d2cde46595b2b0a042bd722acdaac31b4581ed8348d"
+        },
+        "location:2": {
+          "array": "leaf_041_location_2",
+          "sha256": "954be9a0bbbfd91e740bed39e56edfa1970577817f526259193e6e4517db670f"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_041_rotation_euler_0",
+          "sha256": "973e135cd48f69da99dc23ee7ddc508930a4e39df02ed50e41534730c96fb46a"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_041_rotation_euler_1",
+          "sha256": "f9e941d47ab82f3f2e63b220e66c2e492f9ba9df4777cb73ea6f66f7921c5781"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_041_rotation_euler_2",
+          "sha256": "c9a4e942fcb19b0dc13daedbabbd46433a698d0cceb9f1969057739e7a16bb61"
+        },
+        "scale:0": {
+          "array": "leaf_041_scale_0",
+          "sha256": "33015a3e9082d89487557be8a7022880135d1757ec5ba1b79f1085e3d05e5028"
+        },
+        "scale:1": {
+          "array": "leaf_041_scale_1",
+          "sha256": "33015a3e9082d89487557be8a7022880135d1757ec5ba1b79f1085e3d05e5028"
+        },
+        "scale:2": {
+          "array": "leaf_041_scale_2",
+          "sha256": "33015a3e9082d89487557be8a7022880135d1757ec5ba1b79f1085e3d05e5028"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2813 • 589 axis actual station",
+      "axis": 589,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 157,
+      "original_station": 0.46,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "2b455377c11db6318de155af6d284ffb2d493b7981ecc9301526e8aa2c167900",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_042_location_0",
+          "sha256": "f738139a3cefdd9cb39654a9dbe894f31bf5a35bdc5b2cf769df543113fe5a41"
+        },
+        "location:1": {
+          "array": "leaf_042_location_1",
+          "sha256": "d45c6c0b37302675e5cc7b1310157ce4fc24655e40c88c7adca36a3196627c9d"
+        },
+        "location:2": {
+          "array": "leaf_042_location_2",
+          "sha256": "0778a61d8877a5479a247cdef7f9e7cc4dea37ec25923b4a05c7b6adc1e3828f"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_042_rotation_euler_0",
+          "sha256": "0b3e9235b602f08ba86d909b64d65c23951c5c806da9ce4c31418ec020389e75"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_042_rotation_euler_1",
+          "sha256": "4d1c3e35d0d156ea9b44d39649b278d4b974b0b2fc14a9c9460a3b8624d719a1"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_042_rotation_euler_2",
+          "sha256": "d2b4f98223bf6906b567c3876e7abc30e51539b839e278e9c3a2add4f5cbed58"
+        },
+        "scale:0": {
+          "array": "leaf_042_scale_0",
+          "sha256": "7834f3c42f860aa8e86c3f390535530353dbcbf7736c0b73c6bdc25c1af16011"
+        },
+        "scale:1": {
+          "array": "leaf_042_scale_1",
+          "sha256": "7834f3c42f860aa8e86c3f390535530353dbcbf7736c0b73c6bdc25c1af16011"
+        },
+        "scale:2": {
+          "array": "leaf_042_scale_2",
+          "sha256": "7834f3c42f860aa8e86c3f390535530353dbcbf7736c0b73c6bdc25c1af16011"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2814 • 589 axis actual station",
+      "axis": 589,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 181,
+      "original_station": 0.64,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "57108960ccc60e5065f4e8ede96288899732314ce52c38a16782e9df0e9fc2c5",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_043_location_0",
+          "sha256": "cec5ca489c13fe4c3e9cbedfe95ce25b70fb5caa8f51529880ca377db86d44d6"
+        },
+        "location:1": {
+          "array": "leaf_043_location_1",
+          "sha256": "6cec31244a6cf3c7ce3c4454f16f1e29888f1dd1c2449b2e113d2ef7d8c467a8"
+        },
+        "location:2": {
+          "array": "leaf_043_location_2",
+          "sha256": "d3fd09b81b003209fc897cadf6c75c44a97b4749a4f444e422c4c8099777b1e0"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_043_rotation_euler_0",
+          "sha256": "1aa1c1efbdd7f5a935a44fcf5339f4023b3c549dc8799ac4cdf5efb9774aab8e"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_043_rotation_euler_1",
+          "sha256": "3f1d9418620bd9f3db4625688258994862a8e7b1e95ad32ae301ecc9ec7b6ece"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_043_rotation_euler_2",
+          "sha256": "5ad49f2fbad9f6dae9040e435a9826089756f7049cc5aeab46a7b171c5d06829"
+        },
+        "scale:0": {
+          "array": "leaf_043_scale_0",
+          "sha256": "e16328faf1015bdd6ce09e40ac12c891d0e5cc86de38559e7d32da445a9f69df"
+        },
+        "scale:1": {
+          "array": "leaf_043_scale_1",
+          "sha256": "e16328faf1015bdd6ce09e40ac12c891d0e5cc86de38559e7d32da445a9f69df"
+        },
+        "scale:2": {
+          "array": "leaf_043_scale_2",
+          "sha256": "e16328faf1015bdd6ce09e40ac12c891d0e5cc86de38559e7d32da445a9f69df"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2815 • 589 axis actual station",
+      "axis": 589,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 199,
+      "original_station": 0.82,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "2dfb72241c094121680cb525794fecb687897df7e0de3aeaa41d9b60edd17e5f",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_044_location_0",
+          "sha256": "4904500db8863d8d8ef05e2b824be4fa0af55208a3f92b99c100995a5503e69f"
+        },
+        "location:1": {
+          "array": "leaf_044_location_1",
+          "sha256": "3f79508146984bd67ad71027432874415c3259d079776c21943f58a6e9c00154"
+        },
+        "location:2": {
+          "array": "leaf_044_location_2",
+          "sha256": "df4aceaf73d3ec655cbbc95885385314a4fd38791d416b3b7b71cf1464d572a8"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_044_rotation_euler_0",
+          "sha256": "3884efdd4977ff4b26a047c2da5ce91f2464a172d3457c7667e618c0530f00df"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_044_rotation_euler_1",
+          "sha256": "93bdb299e8a480671504549a5ca81e37554face6036a0a8f065492d99ccf0deb"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_044_rotation_euler_2",
+          "sha256": "d0e519cf56c65d09065e5b45c294045c17478d1db8803658fc611293d5737192"
+        },
+        "scale:0": {
+          "array": "leaf_044_scale_0",
+          "sha256": "ed9122b0094f68e827cd76e42faac8b6f45799bd82333abd1df7ce283c8a92e5"
+        },
+        "scale:1": {
+          "array": "leaf_044_scale_1",
+          "sha256": "ed9122b0094f68e827cd76e42faac8b6f45799bd82333abd1df7ce283c8a92e5"
+        },
+        "scale:2": {
+          "array": "leaf_044_scale_2",
+          "sha256": "ed9122b0094f68e827cd76e42faac8b6f45799bd82333abd1df7ce283c8a92e5"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2816 • 589 axis actual station",
+      "axis": 589,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 214,
+      "original_station": 0.97,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "098a0769e78a9bc0dd59a06d1f7fc50c4cbc2274b1722b9d469320366516f009",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_045_location_0",
+          "sha256": "a68374f45946df33465e042908f51eb5475e18f42539aaea92ea716c610cd69b"
+        },
+        "location:1": {
+          "array": "leaf_045_location_1",
+          "sha256": "3979f0e9f113472e2bc224cc25c881e1441a4fe7cfd6d94d6e81eaa163611cc3"
+        },
+        "location:2": {
+          "array": "leaf_045_location_2",
+          "sha256": "9edaad27f17eb97d64558c9b696826938e776f43bc705d0131143ca95b144870"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_045_rotation_euler_0",
+          "sha256": "081e6cbc1c9628d32133b481f4d8a6a8e15c275c1e2ca49ed0eaf13babdb6c24"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_045_rotation_euler_1",
+          "sha256": "fb41bdb7a56e24a16bc0664a1fce21d2b44d2e5bdabf2f12f8ae181758c04dc6"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_045_rotation_euler_2",
+          "sha256": "020ed3e2b04216190b1055535aa068756b42545f12f096fe69ee8e7825f82c30"
+        },
+        "scale:0": {
+          "array": "leaf_045_scale_0",
+          "sha256": "5cff4deced0b9b5816a39d71f9fad4f87cb703bbe1a0975637c46b290ec0cbf2"
+        },
+        "scale:1": {
+          "array": "leaf_045_scale_1",
+          "sha256": "5cff4deced0b9b5816a39d71f9fad4f87cb703bbe1a0975637c46b290ec0cbf2"
+        },
+        "scale:2": {
+          "array": "leaf_045_scale_2",
+          "sha256": "5cff4deced0b9b5816a39d71f9fad4f87cb703bbe1a0975637c46b290ec0cbf2"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2817 • 591 axis actual station",
+      "axis": 591,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 160,
+      "original_station": 0.29,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "fd37ab021430e18728ad4cc0ecab81ff3195209832cbd67f27e97d14925d7c2c",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_046_location_0",
+          "sha256": "835d61dab415dcc261ebec492c8d0ffce005b7a5f44b9d6e7f8a3773b926afc4"
+        },
+        "location:1": {
+          "array": "leaf_046_location_1",
+          "sha256": "94e02b4184048b8aaab17a2449a74e251b86762e3db61be9888d3fe6cae7f5e2"
+        },
+        "location:2": {
+          "array": "leaf_046_location_2",
+          "sha256": "948bc7ec52c05f8e6b882710dd5728227ceb5925ac49acc16ae8c093acc6ba04"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_046_rotation_euler_0",
+          "sha256": "b6855272ecd0ac4a1e8751d9934d358324b233b2a56bc297d61230f90a32cbf3"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_046_rotation_euler_1",
+          "sha256": "c4561254fb11f8a9d141a504a019fa2fcb6d33a7f6a2085f59b332a64b244346"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_046_rotation_euler_2",
+          "sha256": "58c56b112b8b064967c206f4f65387a1fe0621bd86d581e0ff9cd094199fc41f"
+        },
+        "scale:0": {
+          "array": "leaf_046_scale_0",
+          "sha256": "04e4d8b8358a5e3cfc577b026f990c4493a3421df1741a2d29b3c30bebd37648"
+        },
+        "scale:1": {
+          "array": "leaf_046_scale_1",
+          "sha256": "04e4d8b8358a5e3cfc577b026f990c4493a3421df1741a2d29b3c30bebd37648"
+        },
+        "scale:2": {
+          "array": "leaf_046_scale_2",
+          "sha256": "04e4d8b8358a5e3cfc577b026f990c4493a3421df1741a2d29b3c30bebd37648"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2818 • 591 axis actual station",
+      "axis": 591,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 185,
+      "original_station": 0.46,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "e7e6f102f62782e07bc82627cee4ad951757d369f3dc20e7ce300183d50731c1",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_047_location_0",
+          "sha256": "35501a076d1c77db22696226e4d14e997f8e06605d37c0ecbc2e8cc364c4f043"
+        },
+        "location:1": {
+          "array": "leaf_047_location_1",
+          "sha256": "f90f3a6939d76e7e792d599cf33a6bb79aea55d5a5789639bab40aed3ba01e73"
+        },
+        "location:2": {
+          "array": "leaf_047_location_2",
+          "sha256": "7aa543da52a8bd1d1c0449504523021f0caa6e912a073365bae7069acb0ef859"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_047_rotation_euler_0",
+          "sha256": "78a47937e4000900de423d89ccaaa068f36758f63ccf6cf662218048c88df93a"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_047_rotation_euler_1",
+          "sha256": "25af5dfa44e19004462fb9e70ce5a6ca3993297afe5f363489745646759c86b3"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_047_rotation_euler_2",
+          "sha256": "2a67942d790f715ccf6021b9fc1678889a0d6d47dad900db49dda8a1cc85c0ad"
+        },
+        "scale:0": {
+          "array": "leaf_047_scale_0",
+          "sha256": "881deee68675ef50c5ed02ab6e163829041dcce4ef8c83bab3d86aea381046d5"
+        },
+        "scale:1": {
+          "array": "leaf_047_scale_1",
+          "sha256": "881deee68675ef50c5ed02ab6e163829041dcce4ef8c83bab3d86aea381046d5"
+        },
+        "scale:2": {
+          "array": "leaf_047_scale_2",
+          "sha256": "881deee68675ef50c5ed02ab6e163829041dcce4ef8c83bab3d86aea381046d5"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2819 • 591 axis actual station",
+      "axis": 591,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 206,
+      "original_station": 0.64,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "a0372af40f3870b99383d914036390a3be3595c483d03885e4f954ea614ce0fb",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_048_location_0",
+          "sha256": "c9d7bcbaae6dd40472b86039ceeae7858c807c9b75b0aca2a8b78c3d69880848"
+        },
+        "location:1": {
+          "array": "leaf_048_location_1",
+          "sha256": "999b586b45f928df2a2cbdc9333559c1e4304fd83fefe9458b57787e781899cf"
+        },
+        "location:2": {
+          "array": "leaf_048_location_2",
+          "sha256": "c694b8bcfe4be4c36b5976f02edd78e6142978da32d0dad34910c82ac767e71e"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_048_rotation_euler_0",
+          "sha256": "5d765ab0ab38bceb96387bd615a29f02a69e0112e382b4b979ef9361c948d06d"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_048_rotation_euler_1",
+          "sha256": "422749ecd571ab63eb512dd3a8615761089d0abdcef202c755856e2a22bd5787"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_048_rotation_euler_2",
+          "sha256": "535bd53c5b0f82ef68125a216948043cecf74a09067fa105160241253adb9034"
+        },
+        "scale:0": {
+          "array": "leaf_048_scale_0",
+          "sha256": "3eb1eefcf92896359a19f9aa3d5443217bb111a0d36ed921082eea9019cced0c"
+        },
+        "scale:1": {
+          "array": "leaf_048_scale_1",
+          "sha256": "3eb1eefcf92896359a19f9aa3d5443217bb111a0d36ed921082eea9019cced0c"
+        },
+        "scale:2": {
+          "array": "leaf_048_scale_2",
+          "sha256": "3eb1eefcf92896359a19f9aa3d5443217bb111a0d36ed921082eea9019cced0c"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2820 • 591 axis actual station",
+      "axis": 591,
+      "native_donor": "Native twice-divided compound leaf • 01",
+      "parent": null,
+      "original_first": 229,
+      "original_station": 0.82,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "70266d6db981260203f58fdef176ca5f74f3efd2bf3f3205aa544d57e0408c89",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_049_location_0",
+          "sha256": "abf108b7733ead7ee2bc03047c69000523d63bffcbd94325bbd6856ff8e8e56a"
+        },
+        "location:1": {
+          "array": "leaf_049_location_1",
+          "sha256": "259e59c2b00ff013ba40ee7139fa38f01d7fdd6d4bc8c9e449fa69cb95b1a587"
+        },
+        "location:2": {
+          "array": "leaf_049_location_2",
+          "sha256": "3675576047aa888a5ac3a2688aefa91ba408029b77cd6002f3c92dbdaed1b0de"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_049_rotation_euler_0",
+          "sha256": "49c99900121463d71f923e679fa9ebab24e10b5710c29bf392b6b10122488574"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_049_rotation_euler_1",
+          "sha256": "6aac24b1ab9e5e82bda33a9b7ccabe1752d5443621d743a0ff782bf7d88c7e37"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_049_rotation_euler_2",
+          "sha256": "451bc27658263891f51ee039efa6995d3b07406d1893a7d8f34de1dcef23649c"
+        },
+        "scale:0": {
+          "array": "leaf_049_scale_0",
+          "sha256": "133916f29516d6259f7a1eab977b7b7cd93204a2bfd12b75d843ff5d8ff82773"
+        },
+        "scale:1": {
+          "array": "leaf_049_scale_1",
+          "sha256": "133916f29516d6259f7a1eab977b7b7cd93204a2bfd12b75d843ff5d8ff82773"
+        },
+        "scale:2": {
+          "array": "leaf_049_scale_2",
+          "sha256": "133916f29516d6259f7a1eab977b7b7cd93204a2bfd12b75d843ff5d8ff82773"
+        }
+      }
+    },
+    {
+      "kind": "leaf",
+      "actor": "Leaf 2821 • 591 axis actual station",
+      "axis": 591,
+      "native_donor": "Native twice-divided compound leaf • 00",
+      "parent": null,
+      "original_first": 249,
+      "original_station": 0.97,
+      "actual_complete_curve_coordinate_and_interpolation_sha256": "d09397d1bbb1e29e65df3d868909519c1a19e6da1bf54a9fa4063cec5aa4be5d",
+      "actual_native_curves": {
+        "location:0": {
+          "array": "leaf_050_location_0",
+          "sha256": "705213673bd84717443cc081f4e07ca490cb044a6c0af985135aa76ba03b4fce"
+        },
+        "location:1": {
+          "array": "leaf_050_location_1",
+          "sha256": "a462e40f2414c674779373e864b5590dbcc9bb2be1127086383099028f47a835"
+        },
+        "location:2": {
+          "array": "leaf_050_location_2",
+          "sha256": "6a102e968294a6437a8cabd958e93b928c873397ddb1ddd3ea3cf8cb646933f9"
+        },
+        "rotation_euler:0": {
+          "array": "leaf_050_rotation_euler_0",
+          "sha256": "584be8737f7438c1d450a8a923c06a8e446337e1c16084326bd1816026fb4642"
+        },
+        "rotation_euler:1": {
+          "array": "leaf_050_rotation_euler_1",
+          "sha256": "d991c4328dcd45b5d6181b840fbfa06f8932b9ea97d93279e5180cd301354264"
+        },
+        "rotation_euler:2": {
+          "array": "leaf_050_rotation_euler_2",
+          "sha256": "6390cf8b61d3407cb237864922e69d5cf9d2cac06c92b490b1a6b8f6ef5137ab"
+        },
+        "scale:0": {
+          "array": "leaf_050_scale_0",
+          "sha256": "4c1d9badd8e5f3cd097c947292881390e88696fd96698d1f5e21e7607b7faef1"
+        },
+        "scale:1": {
+          "array": "leaf_050_scale_1",
+          "sha256": "4c1d9badd8e5f3cd097c947292881390e88696fd96698d1f5e21e7607b7faef1"
+        },
+        "scale:2": {
+          "array": "leaf_050_scale_2",
+          "sha256": "4c1d9badd8e5f3cd097c947292881390e88696fd96698d1f5e21e7607b7faef1"
+        }
+      }
+    }
+  ]
+}

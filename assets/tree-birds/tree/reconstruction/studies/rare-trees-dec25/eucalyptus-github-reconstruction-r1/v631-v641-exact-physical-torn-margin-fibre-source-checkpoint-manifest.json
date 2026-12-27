@@ -1,0 +1,35 @@
+{
+  "paths": [
+    {
+      "bytes": 3814,
+      "path": "eucalyptus-github-reconstruction-r1/derive_v631_exact_boundary_convex_support.py",
+      "sha256": "b523d968685c0c71c6361b2e4508a47a080f9a2293dc947c87a26a9c5cfb8907"
+    },
+    {
+      "bytes": 353,
+      "path": "eucalyptus-github-reconstruction-r1/v63-held-exact-positive-source-support-proof.json",
+      "sha256": "5d6b5b7818a762bd719af55fcefe3dfd1bed764bda6c29edc17044cac62ceb74"
+    },
+    {
+      "bytes": 7380,
+      "path": "eucalyptus-github-reconstruction-r1/v631-exact-boundary-convex-support-source-proof.json",
+      "sha256": "96c2fcd55c22194ada688ad50f231463225898f00463d71185e4014f2716734e"
+    },
+    {
+      "bytes": 15149,
+      "path": "eucalyptus-github-reconstruction-r1/v641-exact-cortex-fibre-chart-source-proof.json",
+      "sha256": "59e15963ef6742162f2eeaeea3d3d27d55e71ce903d88054c5b22de6b983632b"
+    },
+    {
+      "bytes": 5829,
+      "path": "eucalyptus-github-reconstruction-r1/audit_v631_v64_exact_inherited_swept_envelopes.py",
+      "sha256": "b1db9a05e503f87786092ae16fac901c88e32e638aed0eac5bf72db62cde6a53"
+    },
+    {
+      "bytes": 19854,
+      "path": "eucalyptus-github-reconstruction-r1/v631-v641-independent-exact-inherited-swept-envelope-proof.json",
+      "sha256": "bf82b4b0b67c898573f5c53060fa984870845bda6ab008b4485f806a6cc59745"
+    }
+  ],
+  "scope": "Distinct exact zero shared-edge correction, preserved original V63 failed exact support, corrected physical shell and fibre source; no native or visual acceptance."
+}
