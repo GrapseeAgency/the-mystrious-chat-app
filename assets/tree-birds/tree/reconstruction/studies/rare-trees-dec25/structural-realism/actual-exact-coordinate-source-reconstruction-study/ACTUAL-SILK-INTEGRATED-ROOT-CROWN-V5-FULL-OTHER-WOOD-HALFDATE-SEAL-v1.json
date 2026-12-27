@@ -1,0 +1,22 @@
+{
+  "scope": "Actual all-age V5 integrated root crown no unrelated old wood contacts. 566 of569 historical nonroot axes exact conservative globally disjoint; three actual remaining old axes checked every halfdate, both fans strict closest. Two negative direct-child451 ray/fan ambiguity source chunks preserved and independent all-six contiguous exits/intersection bracket proves all1042 are exact intended direct cambial skin crossings, not relaxed threshold.",
+  "actual_source_v5_sha256": "d35ffec0f47c0c803891813e83abcd9fbd14dbdc898f2f4976471bfc55edb79a",
+  "actual_full_halfdate_other_wood_pass": true,
+  "actual_all_halfdates": 1679,
+  "actual_globally_separated_axes": 566,
+  "actual_narrow_source_triangle_pairs": 937784,
+  "actual_initial_direct_cambial_contact_pairs": 48142,
+  "actual_additionally_proven_six_common_exit_contacts": 1042,
+  "actual_full_source_rows": {
+    "actual-silk-integrated-root-crown-all-halfdate-other-wood-v1/0-199.json": "bc4677443e35f9d0f17839c2e0fcf9180ce5550fc8cda6a8d7506648c4df4d2e",
+    "actual-silk-integrated-root-crown-all-halfdate-other-wood-v1/200-399.json": "e8c78125d633bd89c44577e38c1f0a0098d35c8f28c3982d89649fde871ee124",
+    "actual-silk-integrated-root-crown-all-halfdate-other-wood-v1/400-599.json": "fe8587b6faa716dde80f4dd99ea0cbfe9ad86d950ba827938402f04b5e1090e5",
+    "actual-silk-integrated-root-crown-all-halfdate-other-wood-v1/600-799.json": "69f15d1d84b9b4f81e222401c11c9b2c8f245202fcec794bfbe1496a4bb2557e",
+    "actual-silk-integrated-root-crown-all-halfdate-other-wood-v1/800-999.json": "dec413c20d4b2edfb717d7afd3aeacc90f474b70a54d48e7b91d8a6b8dd8e5d4",
+    "actual-silk-integrated-root-crown-all-halfdate-other-wood-v1/1000-1199.json": "3ee18a4ca85a6eeaefca0413ef9e764962b1221f6b9b8e1915de7269128e7261",
+    "actual-silk-integrated-root-crown-all-halfdate-other-wood-v1/1200-1399.json": "8a0bb3a833c4e822a589c6a44d3c20f32b4561fe8b1fdae7388d43aff3337346",
+    "actual-silk-integrated-root-crown-all-halfdate-other-wood-v1/1400-1599.json": "990d41c287865b1499676d512feef0b42049a8ad22912e0b63c90d01971c79db",
+    "actual-silk-integrated-root-crown-all-halfdate-other-wood-v1/1600-1678.json": "38d46e3432f75c6ca575eedc02965de3a48b15f4874c3f19c8e191d39e9db8c2"
+  },
+  "actual_independent_negative_classification_receipt_sha256": "fcb00a66336205b5b87d173975666a8196a9d9e7dd80db613965ddde7d480109"
+}

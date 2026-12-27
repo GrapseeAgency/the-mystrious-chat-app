@@ -1,0 +1,177 @@
+{
+  "actualInventorySHA256": "2f723e9bd9083192a116c038ce3f19abcf2b688befe515a178f129c440af2f6c",
+  "actualMatureLocalAxisSHA256": "66d678b61355c200a59d3474af760c50f3ba08b7677adde9177175d828ab84ee",
+  "actualNativeLoaded": true,
+  "actualNewAuthorSHA256": "84035c8948a46689203eb33861e1b53e5d07ccc11dd32962b98109da90877764",
+  "actualSceneSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "author_sha256": "84035c8948a46689203eb33861e1b53e5d07ccc11dd32962b98109da90877764",
+  "kind": "Independent actual saved native material stock reopen only; optics pending",
+  "material_graph_and_clock": [
+    {
+      "actual_age_clock_path": "nodes[\"Value\"].outputs[0].default_value",
+      "actual_age_clock_samples": [
+        [
+          1,
+          1.0
+        ],
+        [
+          28,
+          28.0
+        ],
+        [
+          82,
+          82.0
+        ],
+        [
+          180,
+          180.0
+        ],
+        [
+          282,
+          282.0
+        ],
+        [
+          360,
+          282.0
+        ],
+        [
+          540,
+          282.0
+        ],
+        [
+          672,
+          282.0
+        ]
+      ],
+      "actual_persisted_age_clock_label": "Local cambial age clock (editorial growth only; seasons hold ma",
+      "graph_sha256": "54f41b1b7d69042f73a5f44e53e3eec35c305c4d404d925b1bb9098d1768d3e5",
+      "material": "Cercis | old bark"
+    },
+    {
+      "actual_age_clock_path": "nodes[\"Value\"].outputs[0].default_value",
+      "actual_age_clock_samples": [
+        [
+          1,
+          1.0
+        ],
+        [
+          28,
+          28.0
+        ],
+        [
+          82,
+          82.0
+        ],
+        [
+          180,
+          180.0
+        ],
+        [
+          282,
+          282.0
+        ],
+        [
+          360,
+          282.0
+        ],
+        [
+          540,
+          282.0
+        ],
+        [
+          672,
+          282.0
+        ]
+      ],
+      "actual_persisted_age_clock_label": "Local cambial age clock (editorial growth only; seasons hold ma",
+      "graph_sha256": "3aed469e2414980b192ee1914a993f1d4ecf63acc3dc199dfa9cea0411eaea44",
+      "material": "Cercis | young cane"
+    }
+  ],
+  "nativeRendered": false,
+  "processRssPeakKiB": 527068,
+  "scene_sha256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "sourceUnchanged": true,
+  "species": "rising-sun-redbud",
+  "stage": "species-bark-finish",
+  "wallSeconds": 13.765,
+  "wood": {
+    "all_exact": true,
+    "coordinates": {
+      "1": "bd2733cb3b5f1df1d65e1ffbf1c63dbeb22c0e4524e85e0bbb1e27c36c6cca16",
+      "106": "b73af8527e8fb016059631ab2bb463622c5c96842cf8a2a8ac0b3dfbb2b85cf6",
+      "119": "baea07823c60e7897b8348e2dfa6b15c0814560332063c81572176e538c918f3",
+      "125": "44517f3d9acd63ee045b42e900514f02abd8359281677bd29080ddc642a2e741",
+      "132": "88f64bef23e353297247b2e629f89e165e5ec3886df8e8c872b1beff7a97fff3",
+      "135": "da88b8ac422cbcfc70b7518fe435f46b285e51eb86a47fbcbc7df756e5dedffc",
+      "143": "7ed571bb0840d1e6071ecd688173799218c2b6aee252a71bea516d6fb3c97538",
+      "152": "fdd68a2eb491734db8922093fc573e699ea6ffbc9e074f7ff36bb9074130441b",
+      "161": "d55bd130ec9ecabcd3c5a74f6c95abcb3e4182ae8b39905b0668d02d6476272a",
+      "173": "f23168e2a3285ae235f288881d8eba7790ddf3e927394b813268f90decdfc062",
+      "18": "5586462f2ced57ec7eda0988d09fff7a19e7ec69ef8e7eb65a4a06e3ba193610",
+      "183": "c74c11318bffe3d0c7690d3a3858884e117928e093c81d4874a7c538ffce7182",
+      "192": "577a2e2c1ee8c680dca52272861743c7269abd0b7e86d7fdd4ccd01292ee6eb3",
+      "193": "ff32fe56afee2c6eaeee79c6e4f19246454d5844df53bafe38ec9ffdac266bf1",
+      "205": "219a58615f68662e3110ee6fd50bbd515b988c4b0f75680ddd7c60a49f3fbc9b",
+      "216": "e93f00c6adf366e8062ca26fc7efcdc6bd57337a41f1e04668d3bef8631675de",
+      "225": "e285c9ed01b122ab78c6bdbeeb6f80b934338904d8060730de54768155b1bd73",
+      "226": "99250e5ff6e5cf092d8fd7bd0218cacd7c0d912c40c8d4c3e8ae009b54f46815",
+      "233": "6f721eaf1223cb0130a4ce9c9749688c346d554177b428e4cb1b9318eef18592",
+      "240": "97ef79424dda7e938704eb311ab3c6c86f9e65138b40559f62dae50fb4b6f092",
+      "248": "295847432e2b3df2654debaf6db37f3e84b425983cb772cfe22bbdf5db6998f7",
+      "254": "8cd45de5c0cf72c3fd9366ccf8b3a930b6ce5e9be4e870fce0de95a6ce768631",
+      "263": "a0d25cc8c25c9ead8017cdc701855e647b9408048e8fb8a4243fd55d09ec5a68",
+      "270": "bd053fecbf959196dfea68895b6464a3738131287af1f94a62a514e79633dfdc",
+      "275": "759a8e92d63f0e3c705468fb3a32ad31cc4086d4f3dbabaaaf838c2060743543",
+      "28": "e91e15576ee1ce7ad9da02bda1f9bfb3bb7f789b8c54fb606fb0a9112e859bb4",
+      "282": "23a3149215608ac73d3420b5a66d5656f625b513f8cdf40edbdc73ee531c7835",
+      "37": "147214c93a526500f1ea0333adecc61e1fddb5e87e1cf1a0a47f1eedd31bb846",
+      "38": "b930022b8c47d875e22a1d4487f76f5de0d1bbb1344092ddf9516f965dcb53fa",
+      "48": "fc1730d6034d7c6834294fa1c3ded1ec6217a7d8e212ae6906f09345019b77cd",
+      "58": "66b4a0082331b559d639cb9ef714d6aa3ac993d32198994435a3de98aee88f22",
+      "70": "20ee30cfdbf49a728bd0181d3d157a986f7380e1de0d3be946a811310f9d1568",
+      "82": "032d6ae5a084738bc40c480264fdf137299ea10ade5656382c791cdb75ed256e",
+      "9": "9a2e3647a721ea15a66b48e638f7efce97f5acea1b83ca373f97f840a9762488",
+      "90": "09a858fca1d5bf9ccf54fdfcd5d73231d3a9df3561a2404319d26c1cc957ebd7"
+    },
+    "dates": [
+      1,
+      9,
+      18,
+      28,
+      37,
+      38,
+      48,
+      58,
+      70,
+      82,
+      90,
+      106,
+      119,
+      125,
+      132,
+      135,
+      143,
+      152,
+      161,
+      173,
+      183,
+      192,
+      193,
+      205,
+      216,
+      225,
+      226,
+      233,
+      240,
+      248,
+      254,
+      263,
+      270,
+      275,
+      282
+    ],
+    "shape_keys": 35,
+    "vertices": 99506
+  }
+}

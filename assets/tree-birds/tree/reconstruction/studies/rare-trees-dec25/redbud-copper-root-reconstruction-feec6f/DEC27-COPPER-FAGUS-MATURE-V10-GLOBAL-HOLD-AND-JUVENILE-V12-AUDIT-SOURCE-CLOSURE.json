@@ -1,0 +1,30 @@
+{
+  "kind": "Actual complete mature global V10.2 source held 228 new contact pairs; juvenile true aperture source remains separate, exact diagnostic and continuity local audit prepared, no native/optics",
+  "members": [
+    {
+      "bytes": 2382,
+      "path": "DEC27-COPPER-FAGUS-TRUE-JUVENILE-APERTURE-AND-MATURE-ANCHOR-LOCAL-SOURCE-CLOSURE.json",
+      "sha256": "fad454302edd2aa68ba9b6bd7dc230f99f61da8132890e7d97b79cb51ce7ca5e"
+    },
+    {
+      "bytes": 31370,
+      "path": "COPPER-FAGUS-WHOLE-PRIMARY-ANCHOR-GLOBAL-STATIC-V10-2.json",
+      "sha256": "f8f13bffe8bd99401a41c69b554375063916307b4bc3436ae43b003035878687"
+    },
+    {
+      "bytes": 8557,
+      "path": "copper_fagus_whole_primary_anchor_global_static_v10_2.py",
+      "sha256": "3947ffe83801975005d58209b9dfb4b774ef10af361d6cf0c0d00a69fc7a6e72"
+    },
+    {
+      "bytes": 2963,
+      "path": "diagnose_copper_fagus_v10_global_new_pair_owners.py",
+      "sha256": "f1a48dcdc7046fba83051777f88b9c3dc1472d4a842b050160bf5b35826934c3"
+    },
+    {
+      "bytes": 7638,
+      "path": "audit_copper_fagus_juvenile_age_local_contact_v12.py",
+      "sha256": "4a4de2e47622d43189d2fb4541189067b0b884dc164e437cccfeaba19593c468"
+    }
+  ]
+}

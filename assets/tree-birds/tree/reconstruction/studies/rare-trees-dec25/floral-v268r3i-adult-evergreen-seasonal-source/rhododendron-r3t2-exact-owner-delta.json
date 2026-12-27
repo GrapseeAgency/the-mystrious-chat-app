@@ -1,0 +1,52 @@
+{
+  "candidate_plant_graph_sha256": "58d6ca0a49842916c7cec78d2389edd64375ce29ff664c54fd6b776fe0614686",
+  "exact_changed_track_support_frames": [
+    217,
+    225
+  ],
+  "linear_affected_intervals": [
+    209,
+    233
+  ],
+  "prior_plant_graph_sha256": "f4ce88db156d0446e4de1456dc2ff90ab9d690e86e88fb4a82d4dca84b5b7733",
+  "rows": [
+    {
+      "axes": 2615,
+      "changed_witnesses": [],
+      "exact_graph": true,
+      "mount_tracks": 84,
+      "sites": 3811,
+      "species": "camellia-japonica"
+    },
+    {
+      "axes": 3453,
+      "changed_witnesses": [
+        {
+          "actual_signed_radial_m": -0.00015,
+          "delta": [
+            -4.5020491353950365e-05,
+            6.89806960609135e-05,
+            0.00012535876087937936
+          ],
+          "frame": 217,
+          "site": 4666
+        },
+        {
+          "actual_signed_radial_m": -0.00015,
+          "delta": [
+            -4.5020491353950365e-05,
+            6.89806960609135e-05,
+            0.00012535876087926834
+          ],
+          "frame": 225,
+          "site": 4666
+        }
+      ],
+      "exact_graph": true,
+      "mount_tracks": 84,
+      "sites": 4690,
+      "species": "rhododendron-arboreum"
+    }
+  ],
+  "source_only": true
+}

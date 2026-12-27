@@ -1,0 +1,576 @@
+{
+  "actualBirthPoseSearchRows": [
+    {
+      "actualMovedHostMaterialVertexIDs": [
+        2372,
+        2373,
+        2374,
+        2375,
+        2376,
+        2377,
+        2378,
+        2379,
+        2436,
+        2437,
+        2438,
+        2439,
+        2440,
+        2441,
+        2442,
+        2443,
+        2500,
+        2501,
+        2502,
+        2503,
+        2504,
+        2505,
+        2506,
+        2507,
+        2564,
+        2565,
+        2566,
+        2567,
+        2568,
+        2569,
+        2570,
+        2571
+      ],
+      "actualNewPairCountHistogram": {
+        "0": 75,
+        "1": 1,
+        "10": 1,
+        "2": 11,
+        "4": 1,
+        "8": 1
+      },
+      "actualNoNewLocalTrialCount": 75,
+      "actualOriginalFirstShaftRadiusM": 0.005384627216256708,
+      "actualOriginalHostApertureSemiaxesM": [
+        0.4735215107861536,
+        0.01817988676931092
+      ],
+      "actualOriginalLocalContacts": 8,
+      "actualOriginalTransitionToFirstShaftRatio": 44.081491532154764,
+      "actualRemovedPairs": [
+        [
+          23310,
+          23347
+        ],
+        [
+          23310,
+          23348
+        ],
+        [
+          23310,
+          23349
+        ],
+        [
+          23310,
+          23350
+        ],
+        [
+          23311,
+          23347
+        ],
+        [
+          23311,
+          23348
+        ],
+        [
+          23313,
+          23349
+        ],
+        [
+          23313,
+          23350
+        ]
+      ],
+      "actualSelectedGeometrySHA256": "ce8b44fd9b3a8c0ff9ba2646007671f85fb1d78c3cabccc0b2eb6417fe7eb3fc",
+      "actualSelectedLocalContacts": 0,
+      "actualSelectedMetrics": {
+        "actualFirstShaftRadiusM": 0.005384627216256708,
+        "actualHostMaterialScale": [
+          0.016136629122881073,
+          0.39985104605918764
+        ],
+        "actualShrunkHostApertureSemiaxesM": [
+          0.0076410410012624904,
+          0.007269246741946556
+        ],
+        "actualSubtreeShiftWorldM": [
+          0.00197383157272199,
+          0.00041984154750117353,
+          -0.003001794895457266
+        ],
+        "actualTransitionRadiusToShaftRatio": 1.2608588258816715
+      },
+      "actualSelectedParameters": [
+        1.35,
+        0.55,
+        0.5,
+        0.36
+      ],
+      "actualSubtreeVertexCount": 17172,
+      "actualTrials": 90,
+      "branch": "arm/00",
+      "frame": 96
+    },
+    {
+      "actualMovedHostMaterialVertexIDs": [
+        2535,
+        2536,
+        2537,
+        2538,
+        2539,
+        2540,
+        2541,
+        2542,
+        2599,
+        2600,
+        2601,
+        2602,
+        2603,
+        2604,
+        2605,
+        2606,
+        2663,
+        2664,
+        2665,
+        2666,
+        2667,
+        2668,
+        2669,
+        2670,
+        2727,
+        2728,
+        2729,
+        2730,
+        2731,
+        2732,
+        2733,
+        2734
+      ],
+      "actualNewPairCountHistogram": {
+        "0": 63,
+        "10": 1,
+        "11": 1,
+        "12": 2,
+        "13": 1,
+        "14": 2,
+        "19": 1,
+        "2": 8,
+        "20": 1,
+        "3": 1,
+        "36": 1,
+        "37": 1,
+        "38": 1,
+        "4": 2,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1
+      },
+      "actualNoNewLocalTrialCount": 63,
+      "actualOriginalFirstShaftRadiusM": 0.006835992874911308,
+      "actualOriginalHostApertureSemiaxesM": [
+        0.4920888898335104,
+        0.02368009550871345
+      ],
+      "actualOriginalLocalContacts": 0,
+      "actualOriginalTransitionToFirstShaftRatio": 36.1867025587047,
+      "actualRemovedPairs": [],
+      "actualSelectedGeometrySHA256": "c80b3513939d4b3c3e27ea2ad6da61653988cc1a08d14f77b0660a9e797cb4b7",
+      "actualSelectedLocalContacts": 0,
+      "actualSelectedMetrics": {
+        "actualFirstShaftRadiusM": 0.006835993377167841,
+        "actualHostMaterialScale": [
+          0.021991813926406617,
+          0.38971930572385005
+        ],
+        "actualShrunkHostApertureSemiaxesM": [
+          0.010821927300470565,
+          0.009228590381130266
+        ],
+        "actualSubtreeShiftWorldM": [
+          0.005040881089768551,
+          -0.0036908738814817876,
+          -0.00014234428122117393
+        ],
+        "actualTransitionRadiusToShaftRatio": 1.3453145244090665
+      },
+      "actualSelectedParameters": [
+        1.35,
+        0.55,
+        1.0,
+        0.36
+      ],
+      "actualSubtreeVertexCount": 16898,
+      "actualTrials": 90,
+      "branch": "arm/01",
+      "frame": 111
+    },
+    {
+      "actualMovedHostMaterialVertexIDs": [
+        2716,
+        2717,
+        2718,
+        2719,
+        2720,
+        2721,
+        2722,
+        2723,
+        2780,
+        2781,
+        2782,
+        2783,
+        2784,
+        2785,
+        2786,
+        2787,
+        2844,
+        2845,
+        2846,
+        2847,
+        2848,
+        2849,
+        2850,
+        2851
+      ],
+      "actualNewPairCountHistogram": {
+        "0": 30,
+        "1": 2,
+        "10": 3,
+        "12": 2,
+        "16": 1,
+        "17": 1,
+        "18": 2,
+        "2": 13,
+        "21": 1,
+        "22": 1,
+        "24": 1,
+        "25": 1,
+        "26": 1,
+        "28": 1,
+        "29": 3,
+        "3": 2,
+        "31": 1,
+        "35": 2,
+        "38": 2,
+        "39": 1,
+        "4": 4,
+        "45": 2,
+        "46": 2,
+        "47": 1,
+        "49": 1,
+        "5": 1,
+        "57": 1,
+        "6": 3,
+        "63": 1,
+        "8": 1,
+        "9": 2
+      },
+      "actualNoNewLocalTrialCount": 30,
+      "actualOriginalFirstShaftRadiusM": 0.005168221289592079,
+      "actualOriginalHostApertureSemiaxesM": [
+        0.3427154696384864,
+        0.022243563979466283
+      ],
+      "actualOriginalLocalContacts": 0,
+      "actualOriginalTransitionToFirstShaftRatio": 34.59763404297411,
+      "actualRemovedPairs": [],
+      "actualSelectedGeometrySHA256": "2421878abdefc8b711abfffe7289e47b296126ae3abb7b206ff5a26e42c9bc4a",
+      "actualSelectedLocalContacts": 0,
+      "actualSelectedMetrics": {
+        "actualFirstShaftRadiusM": 0.005168221228342699,
+        "actualHostMaterialScale": [
+          0.03807361769078992,
+          0.3136682029637913
+        ],
+        "actualShrunkHostApertureSemiaxesM": [
+          0.013048417767735253,
+          0.006977098740949307
+        ],
+        "actualSubtreeShiftWorldM": [
+          -0.0005680115310430223,
+          -0.004793396602587527,
+          0.004896312051450913
+        ],
+        "actualTransitionRadiusToShaftRatio": 1.758699688143555
+      },
+      "actualSelectedParameters": [
+        1.35,
+        0.55,
+        1.6,
+        0.36
+      ],
+      "actualSubtreeVertexCount": 17026,
+      "actualTrials": 90,
+      "branch": "arm/02",
+      "frame": 117
+    },
+    {
+      "actualMovedHostMaterialVertexIDs": [
+        2943,
+        2880,
+        2881,
+        2882,
+        2883,
+        2884,
+        2885,
+        2886,
+        3007,
+        2944,
+        2945,
+        2946,
+        2947,
+        2948,
+        2949,
+        2950,
+        3071,
+        3008,
+        3009,
+        3010,
+        3011,
+        3012,
+        3013,
+        3014,
+        3135,
+        3072,
+        3073,
+        3074,
+        3075,
+        3076,
+        3077,
+        3078
+      ],
+      "actualNewPairCountHistogram": {
+        "0": 9,
+        "10": 2,
+        "11": 3,
+        "12": 1,
+        "14": 1,
+        "15": 2,
+        "16": 1,
+        "18": 2,
+        "2": 35,
+        "21": 1,
+        "24": 1,
+        "5": 7,
+        "6": 20,
+        "7": 1,
+        "8": 3,
+        "9": 1
+      },
+      "actualNoNewLocalTrialCount": 9,
+      "actualOriginalFirstShaftRadiusM": 0.006887549007243474,
+      "actualOriginalHostApertureSemiaxesM": [
+        0.5450475733477959,
+        0.023672331661740167
+      ],
+      "actualOriginalLocalContacts": 14,
+      "actualOriginalTransitionToFirstShaftRatio": 39.71634101911,
+      "actualRemovedPairs": [
+        [
+          27442,
+          27477
+        ],
+        [
+          27442,
+          27483
+        ],
+        [
+          27443,
+          27477
+        ],
+        [
+          27443,
+          27478
+        ],
+        [
+          27443,
+          27479
+        ],
+        [
+          27443,
+          27480
+        ],
+        [
+          27443,
+          27481
+        ],
+        [
+          27445,
+          27477
+        ],
+        [
+          27445,
+          27478
+        ],
+        [
+          27445,
+          27479
+        ],
+        [
+          27445,
+          27480
+        ],
+        [
+          27445,
+          27481
+        ],
+        [
+          27445,
+          27482
+        ],
+        [
+          27445,
+          27483
+        ]
+      ],
+      "actualSelectedGeometrySHA256": "3eb97246768aff446074b11d7df666f72be894fdb840d5af400bd4186b6647fc",
+      "actualSelectedLocalContacts": 0,
+      "actualSelectedMetrics": {
+        "actualFirstShaftRadiusM": 0.006887549007243474,
+        "actualHostMaterialScale": [
+          0.04683020178315133,
+          0.7564792380708235
+        ],
+        "actualShrunkHostApertureSemiaxesM": [
+          0.025524687841294254,
+          0.017907627418833033
+        ],
+        "actualSubtreeShiftWorldM": [
+          -0.006220646650731465,
+          -0.0006063244389544198,
+          -0.009064291175374883
+        ],
+        "actualTransitionRadiusToShaftRatio": 2.7369402688139504
+      },
+      "actualSelectedParameters": [
+        2.6,
+        0.55,
+        0.5,
+        0.2
+      ],
+      "actualSubtreeVertexCount": 17012,
+      "actualTrials": 90,
+      "branch": "arm/03",
+      "frame": 129
+    },
+    {
+      "actualMovedHostMaterialVertexIDs": [
+        3162,
+        3163,
+        3164,
+        3165,
+        3166,
+        3167,
+        3168,
+        3169,
+        3226,
+        3227,
+        3228,
+        3229,
+        3230,
+        3231,
+        3232,
+        3233,
+        3290,
+        3291,
+        3292,
+        3293,
+        3294,
+        3295,
+        3296,
+        3297
+      ],
+      "actualNewPairCountHistogram": {
+        "0": 23,
+        "10": 1,
+        "11": 3,
+        "12": 1,
+        "13": 1,
+        "14": 2,
+        "16": 1,
+        "17": 1,
+        "19": 3,
+        "2": 14,
+        "22": 2,
+        "23": 1,
+        "24": 1,
+        "27": 1,
+        "3": 2,
+        "31": 1,
+        "33": 2,
+        "35": 1,
+        "37": 1,
+        "38": 1,
+        "39": 1,
+        "4": 5,
+        "42": 3,
+        "44": 1,
+        "45": 2,
+        "5": 2,
+        "50": 1,
+        "55": 1,
+        "57": 1,
+        "59": 1,
+        "6": 2,
+        "62": 1,
+        "63": 1,
+        "7": 1,
+        "8": 3,
+        "9": 1
+      },
+      "actualNoNewLocalTrialCount": 23,
+      "actualOriginalFirstShaftRadiusM": 0.004446904227025987,
+      "actualOriginalHostApertureSemiaxesM": [
+        0.392114293921942,
+        0.022345627770814665
+      ],
+      "actualOriginalLocalContacts": 0,
+      "actualOriginalTransitionToFirstShaftRatio": 45.91822476477878,
+      "actualRemovedPairs": [],
+      "actualSelectedGeometrySHA256": "e90c97eb583ecb55c5c8a7a32f65e072d2b0b04195c4fe51dbd29dcfcbfa1117",
+      "actualSelectedLocalContacts": 0,
+      "actualSelectedMetrics": {
+        "actualFirstShaftRadiusM": 0.004446904227025987,
+        "actualHostMaterialScale": [
+          0.022470283913159646,
+          0.26865750956104006
+        ],
+        "actualShrunkHostApertureSemiaxesM": [
+          0.008810919510834167,
+          0.0060033207064850835
+        ],
+        "actualSubtreeShiftWorldM": [
+          -0.004899577029458785,
+          -0.0019041020977068335,
+          0.00019643539757208117
+        ],
+        "actualTransitionRadiusToShaftRatio": 1.4772560693338945
+      },
+      "actualSelectedParameters": [
+        1.35,
+        0.55,
+        1.6,
+        0.36
+      ],
+      "actualSubtreeVertexCount": 17370,
+      "actualTrials": 90,
+      "branch": "arm/04",
+      "frame": 138
+    }
+  ],
+  "actualExcludedHeldBranches": [
+    "arm/05"
+  ],
+  "actualFullWorldAndActorReplayRequired": true,
+  "actualJuvenileRootCauseDiagnosticSHA256": "8c219df61031e8ec32c312a8793d4feae29a30beb610edcf1f956ed5a16d2249",
+  "actualV11ExtensionProofSHA256": "8e70e5e162ca274c24297f592a0c4b027f2b0ed2b5107920d254843bf72184fa",
+  "actualV11ProofSHA256": "f4491aaed2d49122273f236fb4a33dd8816860dda140a72d67a77cbadb263534",
+  "actualV4SourceProofSHA256": "45136eb5b9eaf26983469c263163035e3ff96ee04fa3ace59f923f7195726b56",
+  "held": false,
+  "kind": "Exact selected-only subset of five actually local-admissible Fagus true juvenile birth geometry candidates, original held arm05 explicitly excluded and preserved; full species/chronology/global/actor/native proof not accepted",
+  "nativeStarted": false
+}

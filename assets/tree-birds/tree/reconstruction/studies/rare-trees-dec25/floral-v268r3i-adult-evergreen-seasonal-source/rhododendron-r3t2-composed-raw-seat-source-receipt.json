@@ -1,0 +1,12 @@
+{
+  "affected_receipt_sha256": "a9823fb65ed30d3b23089bc9a1d6ec27111179e1c74bd66de0fe08472e651028",
+  "exact_owner_delta_receipt_sha256": "21c989abd4c4dc5b0754ebee2641b6f3a881eca4b23971f79285a07434501a02",
+  "holds": 0,
+  "native_author_or_visual_acceptance": false,
+  "previous_negative_retained_sha256": "14b12b5bf3d582c5ec781710ed048457b434b145e479b81b48b5cbd10e5c7350",
+  "raw_source_triangle_rays_composed": 8216,
+  "recomputed_T2_affected_rays": 1080,
+  "scope": "45\u2013235 shape-key quarter/half/three-quarter source interpolation, both actual raw triangle diagonals; unchanged T out-of-interval rays and exact T2 recomputation of all affected 209\u2013233 rays. No native validation.",
+  "source_only": true,
+  "unchanged_T_rays": 7136
+}

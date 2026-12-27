@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "bytes": 1306,
+      "path": "Ginkgo-Annual-Long-Shoot-V2-Readable-Source-Closure.json",
+      "sha256": "5c4126bdae90ebb447d108dddfafa10594749b9452083d7fb9768f81b43524c1"
+    },
+    {
+      "bytes": 9548,
+      "path": "apply_ginkgo_annual_long_shoot_cohort_native_v2.py",
+      "sha256": "7d65916a6cb34b9b15a1e539ea700be1ccdc867eb6b5c4eb4f9744c1376d8996"
+    },
+    {
+      "bytes": 9625,
+      "path": "stock_ginkgo_annual_long_shoot_cohort_native_v2.py",
+      "sha256": "98a8a11034c40a89868ec9dfaa5ec8b8bc03aec70db99e3459886b500809e130"
+    },
+    {
+      "bytes": 10378,
+      "path": "guard_ginkgo_annual_long_shoot_cohort_v2_author_stock.py",
+      "sha256": "bb0ecef817a6e4e6140a7d5e76fb296dcc4a81fb2dafe1aaae3f4bffc990d0dc"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.annual-long-shoot-v2-native-source-closure",
+  "scope": "Actual all long shoot annual source gate plus native author/independent diagnostic point field stock, conditioned on actual supported previously fully-stocked parent and exact stable actor row inventory. No native run. Original short spurs and source mother geometry and shader age exact; actual future renewal axes separate. Paths relative this directory."
+}

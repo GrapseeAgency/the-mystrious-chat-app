@@ -1,0 +1,35 @@
+{
+  "kind": "Actual Redbud bark saved stock failed truncated label lookup; pure exact bNode saved SDNA diagnostic proves cause, distinct native stock source preserves all original predicates, execution pending",
+  "members": [
+    {
+      "bytes": 3523,
+      "path": "DEC27-REDBUD-ACTUAL-SPECIES-BARK-FINISH-NATIVE-AUTHOR-PASS.json",
+      "sha256": "463da4717c741a789ad9c063950d7886f1dd22a28e7798b3644b356ed64186b6"
+    },
+    {
+      "bytes": 2282,
+      "path": "../rising-sun-redbud/reconstructed-native-local-bark-finish-v2-stock/Redbud-Fresh-Local-Bark-Finish.stock.log",
+      "sha256": "f53198af7733dc74bd2d3637a0a3491fe2976b47360c69bafb22c7c703e0a784"
+    },
+    {
+      "bytes": 3524,
+      "path": "audit_redbud_bark_saved_age_clock_label_sdna_v1.py",
+      "sha256": "a1e993aac4ab438cc9117e3b7eea43fb38afe810ee0446e727d54558af083c80"
+    },
+    {
+      "bytes": 1479,
+      "path": "REDBUD-LOCAL-BARK-SAVED-AGE-CLOCK-LABEL-SDNA-V1.json",
+      "sha256": "a9904d81a4ee8d63d8acbac8e57c3ee2a2b752dc1112273560976474acaa2e64"
+    },
+    {
+      "bytes": 4454,
+      "path": "probe_reconstructed_species_bark_finish_v3_saved_label.py",
+      "sha256": "2387d2d38f0d3950420876f26140b5f01a175dc7d73c83887875a45ed5bcc7fa"
+    },
+    {
+      "bytes": 4142,
+      "path": "run_reconstructed_species_bark_finish_stock_v3_saved_label.py",
+      "sha256": "78fbaca067e6dcbc2c1dd44fe718b64933eabcb4f998f981ce70687c58cee894"
+    }
+  ]
+}

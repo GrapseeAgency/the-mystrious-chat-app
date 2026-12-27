@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "bytes": 2446,
+      "path": "Ginkgo-Tagged-Annual-Terminal-Renewal-Spur-Cluster-V4-Readable-Source-Closure.json",
+      "sha256": "1c3e3cd673050f9bc97dcd063ffa5570f9576edd7100145ad9300075910a54e7"
+    },
+    {
+      "bytes": 6956,
+      "path": "audit_ginkgo_tagged_short_spur_v4_live_donor_wood_source.py",
+      "sha256": "356a0c3131a009948a0335021fc16bdcbf809f4b3a71db98703b77999f30394c"
+    },
+    {
+      "bytes": 129237,
+      "path": "Ginkgo-Tagged-Short-Spur-Cluster-V4-Live-Donor-Wood-Strict-Source-Proof.json",
+      "sha256": "f19178ecce8623f3b0d0f7e1727a1ff125e1414d3f35afa05bdfe5b2c1ad8069"
+    },
+    {
+      "bytes": 8908,
+      "path": "ginkgo_tagged_short_spur_annual_scar_renewal_v5.py",
+      "sha256": "5fe24cddd5f6f0f541fd36c05720d1809830d97f78164eff45571cdfa6a9c432"
+    },
+    {
+      "bytes": 100682,
+      "path": "Ginkgo-Tagged-Short-Spur-Annual-Scar-Renewal-V5-Source-Plan.json",
+      "sha256": "399c66499bd0cab330d40651e22e108452e49f9297e75e2f3ec77304549db192"
+    },
+    {
+      "bytes": 747,
+      "path": "Ginkgo-Tagged-Short-Spur-Annual-Scar-Renewal-V5-Source-Proof.json",
+      "sha256": "571f332308530fd016ac45c60c070ba5b15b07eff07ee29e5b9ad9cbd364d0bc"
+    },
+    {
+      "bytes": 9010,
+      "path": "ginkgo_tagged_short_spur_annual_scar_renewal_v51.py",
+      "sha256": "d2f5d26b3226e34047295a719765934157d3ceb4bedb2333044bdd1ad0763c84"
+    },
+    {
+      "bytes": 100683,
+      "path": "Ginkgo-Tagged-Short-Spur-Annual-Scar-Renewal-V51-Source-Plan.json",
+      "sha256": "2af91e35f1f517a662cdfcdd8e87c175d0b46d8ed7614e78e67e23b6cdacf862"
+    },
+    {
+      "bytes": 748,
+      "path": "Ginkgo-Tagged-Short-Spur-Annual-Scar-Renewal-V51-Source-Proof.json",
+      "sha256": "dc87c1215712e1cd462e5587643ab7143cf01c6c848eb758c38d9909aa69c427"
+    },
+    {
+      "bytes": 10469,
+      "path": "optimize_ginkgo_tagged_spur_v41_three_actual_held_poses.py",
+      "sha256": "bd04a2f6b07f0b7006cf0f2010c424af58b46f032cc2906654f8bc92b924570f"
+    }
+  ],
+  "schema": "anuxeve.ginkgo.tagged-spur-annual-scar-and-donor-hold-source-closure",
+  "scope": "Actual source annual discrete scar point support and tiny new persistent spur internodes; complete negative actual V4 donor full wood contact retained, only three targeted source correction optimizer prepared. Native and strict actual scar/renewal geometry collision remain pending. Paths relative this directory."
+}

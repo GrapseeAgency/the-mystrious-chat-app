@@ -1,0 +1,8 @@
+{"kind": "fresh-species-local-bark-independent-stock", "pinManifestSHA256": "d2cd2588ee2051f1aad4955328548737e9a0d3068391bc5fc6ccf34992e7f7f0", "binarySHA256": "23fa8e83d8152f11246d7172819baa5a00e8e1e706dbc204cc85912db3f368c4", "asAndProcessRssUpperBoundBytes": 2684354560, "CPUs": [0, 1], "fileCapBytes": 134217728, "wallBudgetSec": 100, "HostFreeMemoryBefore": 6687481856, "diskBefore": 57567522816, "envKeyCount": 21, "network": "mandatory child unprivileged seccomp; no fallback", "denoising": false}
+MAGNOLIA_OFFLINE_CAPABILITY {"outerFilters":1,"childFilters":2,"seccompMode":2,"noNewPrivileges":1,"twoCPUIds":[0,1],"rawAddressLimitBytes":[2684354560,2684354560],"environmentKeyCount":21,"deniedNativeSyscalls":["socket","socketpair","connect","bind","listen","accept","accept4","sendto","sendmsg","sendmmsg","recvfrom","recvmsg","recvmmsg","shutdown","getsockname","getpeername","setsockopt","getsockopt","io_uring_setup","io_uring_enter","io_uring_register","pidfd_getfd","ptrace","bpf","setns","unshare"],"ordinarySocketProbesErrno":{"IPv4":1,"IPv6":1,"AF_UNIX":1,"socketpair":1},"capabilityRSSKiB":9472,"nativeStarted":false}
+BARK_FINISH_STOCK 67727814670c1d0477a54ae18ad6d73fd7905d9f2fefe064eac32417de011fb5
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/workspace/shared/rare-trees-dec25/rising-sun-redbud/reconstructed-native-local-bark-finish-v2/Redbud-Fresh-Local-Bark-Finish.blend"
+
+Blender quit
+{"exit": 0, "wallSeconds": 46.185, "outputExists": true}

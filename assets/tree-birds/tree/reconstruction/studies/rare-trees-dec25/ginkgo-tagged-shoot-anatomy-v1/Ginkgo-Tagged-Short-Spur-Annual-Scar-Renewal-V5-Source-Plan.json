@@ -1,0 +1,2978 @@
+{
+  "actual_distinct_new_annual_leaf_ids": [
+    9200020,
+    9200030,
+    9200021,
+    9200031,
+    9200022,
+    9200032,
+    9200120,
+    9200130,
+    9200121,
+    9200131,
+    9200122,
+    9200132,
+    9200123,
+    9200133,
+    9200220,
+    9200230,
+    9200221,
+    9200231,
+    9200222,
+    9200232,
+    9200223,
+    9200233,
+    9200224,
+    9200234
+  ],
+  "actual_scar_mesh_faces": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      3
+    ],
+    [
+      0,
+      3,
+      4
+    ],
+    [
+      0,
+      4,
+      5
+    ],
+    [
+      0,
+      5,
+      6
+    ],
+    [
+      0,
+      6,
+      7
+    ],
+    [
+      0,
+      7,
+      8
+    ],
+    [
+      0,
+      8,
+      9
+    ],
+    [
+      0,
+      9,
+      10
+    ],
+    [
+      0,
+      10,
+      11
+    ],
+    [
+      0,
+      11,
+      12
+    ],
+    [
+      0,
+      12,
+      1
+    ]
+  ],
+  "actual_source_spur_v4_plan_sha256": "b3ce2c30bb891907eccbb20146a649d6a6a1563eeef1f29cacbf9d007f96d0cb",
+  "actual_source_spur_v4_point_proof_sha256": "a716ff2a0d549c7ba22e6c036cd94112afd59b44ca8506b1fc2364e9ceed881b",
+  "actual_source_witness_frames": [
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            0.8981617743704812,
+            0.49865167370809066,
+            2.838644027709961
+          ],
+          "stable_id": 21644
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.8984189086954308,
+            0.4998828018144227,
+            2.838670492172241
+          ],
+          "stable_id": 21645
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.8995187854463689,
+            0.49968470238139145,
+            2.840501070022583
+          ],
+          "stable_id": 21646
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [],
+      "actual_source_season_clock": 1.3300000429153442,
+      "axis": 3543,
+      "frame": 226,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "8464c633ada6b09e10b90b58786afb4550860bd7387998dcab1e03a60f664799",
+          "actual_intact_terminal_ring_sha256": "cd03721cf3a4110e1e1e163285f6309b0f79d331343b4370dbe1e108be85d3a5"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            1.028419871943112,
+            0.5291230909389049,
+            3.35713791847229
+          ],
+          "stable_id": 21644
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.028664991568194,
+            0.5303557635259305,
+            3.357164144515991
+          ],
+          "stable_id": 21645
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0297710480791153,
+            0.5301579927938808,
+            3.3589940071105957
+          ],
+          "stable_id": 21646
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [],
+      "actual_source_season_clock": 1.656999945640564,
+      "axis": 3543,
+      "frame": 304,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "d2901aa1d4612cbde83e4d5070579d526a19f24d3fb03ad99f5cde990d32bd1e",
+          "actual_intact_terminal_ring_sha256": "3717f5fb88b34f87e9811e2ee709fd91bfa36549e4442891ec0dc7183dd8f39d"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 0.8144523438635164,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0475079392965445,
+            0.5134366998375229,
+            3.35713791847229
+          ],
+          "actual_scar_world_mesh_sha256": "bc8992d1a55b95aee50370588b3269a23e939573e4994d881f1dffcad679b36d",
+          "prior_leaf_id": 21644
+        },
+        {
+          "actual_scar_opacity_factor": 0.6827943077876281,
+          "actual_scar_prior_host_seat_xyz": [
+            1.047760363768179,
+            0.5146679327146892,
+            3.357164144515991
+          ],
+          "actual_scar_world_mesh_sha256": "7201823886d024c79ec012127c4cb7b0b48471ff0629c2bb83b6b8e810a067d8",
+          "prior_leaf_id": 21645
+        },
+        {
+          "actual_scar_opacity_factor": 0.4669463914062472,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0488871511897022,
+            0.5144530122602772,
+            3.3589940071105957
+          ],
+          "actual_scar_world_mesh_sha256": "da8a572bae174af4d9233e9231ecf4d1ce8ef551214128cadfaf5c740becefc0",
+          "prior_leaf_id": 21646
+        }
+      ],
+      "actual_source_season_clock": 1.8839947655413356,
+      "axis": 3543,
+      "frame": 375,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "bc8a58e8862b8d285f18552799b28d2789d9b9a45fe36095a384862e77b53b82",
+          "actual_intact_terminal_ring_sha256": "aaebe45923b57f5b894ae7b194aaf2a51890413c0484140361681b0bb1bac420"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0465876844479667,
+            0.5203750711115629,
+            3.35713791847229
+          ],
+          "actual_scar_world_mesh_sha256": "637f4dc0857652582a3f5619e001c596e412f62b6766d1beebef373907d0ba0f",
+          "prior_leaf_id": 21644
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0468318302574544,
+            0.521607690502336,
+            3.357164144515991
+          ],
+          "actual_scar_world_mesh_sha256": "1670504879df0bf796e07a64d1161c99dcf8e0b0df0465ce2a833228fe449b63",
+          "prior_leaf_id": 21645
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.047959139042271,
+            0.5214018453215281,
+            3.3589940071105957
+          ],
+          "actual_scar_world_mesh_sha256": "946708612c886eede8ac0ffdd7933a8f93c091934bbd0a3813caf5f8b7fab862",
+          "prior_leaf_id": 21646
+        }
+      ],
+      "actual_source_season_clock": 1.940000057220459,
+      "axis": 3543,
+      "frame": 390,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "b2688fcf0ef7a02c063cd0b97cb065468d32afec5425329396edec84d97780cc",
+          "actual_intact_terminal_ring_sha256": "efb34e2892226adf16a0fc76ee7ea23008ac623eca776bba6ed99ce90a5c11f1"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0163291337559832,
+            0.5346565777109116,
+            3.35713791847229
+          ],
+          "actual_scar_world_mesh_sha256": "990ab0a4662c2bcc8b6b13a9dba0b1b4303e7b724c78722532d4fa1c182adfe0",
+          "prior_leaf_id": 21644
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0165799845383223,
+            0.5358883465138641,
+            3.357164144515991
+          ],
+          "actual_scar_world_mesh_sha256": "87eddccf29ba215528839f9186f04938b0c1641b0968d75a476bfd13d3d47f6c",
+          "prior_leaf_id": 21645
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0176747413010607,
+            0.5356938205494934,
+            3.3589940071105957
+          ],
+          "actual_scar_world_mesh_sha256": "f7c61e807ffb8b40726b56d9b6ebff6bec0499bd7a34b0f6c8e315f55210b9e6",
+          "prior_leaf_id": 21646
+        }
+      ],
+      "actual_source_season_clock": 2.049999952316284,
+      "axis": 3543,
+      "frame": 414,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "869d89d504ce0d96cfcfd75c7f8278edb5b65067f2ad37f0b76c6a48311b4d00",
+          "actual_intact_terminal_ring_sha256": "a6797670a3aa621b43b13a53273deec109bcb1fe0aae7242fffa93ad91315df2"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.0001873204759604507
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0195753437437205,
+            0.529068760502115,
+            3.35713791847229
+          ],
+          "actual_scar_world_mesh_sha256": "066bb0a2a3a849a3bca83bc52846ed51573391d4ab4348b2e9272c2ac97db048",
+          "prior_leaf_id": 21644
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0198285091087718,
+            0.5302980033836259,
+            3.357164144515991
+          ],
+          "actual_scar_world_mesh_sha256": "a87ad7058b80368035ef38d8357224bf6bdae517758c939258b89ff855908a0c",
+          "prior_leaf_id": 21645
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0209261605383404,
+            0.5300933684159987,
+            3.3589940071105957
+          ],
+          "actual_scar_world_mesh_sha256": "bfacf069da4c33fad79ede31986a7652456fd6b0f5984b1efff34c2cd57119f9",
+          "prior_leaf_id": 21646
+        }
+      ],
+      "actual_source_season_clock": 2.1710000038146973,
+      "axis": 3543,
+      "frame": 438,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "3f1f01aeb1727bcfdacf50ce375d8e1d708b9189e99662cb7e45f7d7cc74ca9f",
+          "actual_intact_terminal_ring_sha256": "51d15e6f1134f3c28ef4fc19d4ff79f508798202b5b8576e5aa35a4c34336c6f"
+        },
+        "2": {
+          "actual_geometry_sha256": "070df6771ffee27e14470536d09b06d6ea5218c65089f63b8c554a88ee1424fe",
+          "actual_intact_terminal_ring_sha256": "88c2e45c419801ee7e7f80652c2ad870b6ba0c5c10a3129f79b16495f025e0e5"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            1.0175296746385556,
+            0.5134287915582565,
+            3.3580801486968994
+          ],
+          "stable_id": 9200020
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0177559982642088,
+            0.5146215522211018,
+            3.358079433441162
+          ],
+          "stable_id": 9200021
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0188339634364199,
+            0.5144040657800377,
+            3.3598716259002686
+          ],
+          "stable_id": 9200022
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00171
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0189627084347606,
+            0.5132102238278942,
+            3.35713791847229
+          ],
+          "actual_scar_world_mesh_sha256": "136380a0a0e9fa47aac387ea492e3ff70941b8828e359d2e57417610180f12d6",
+          "prior_leaf_id": 21644
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0192101928957091,
+            0.5144406674765537,
+            3.357164144515991
+          ],
+          "actual_scar_world_mesh_sha256": "a6a385bf4db3152ffa4e21170f028d2a2c971fe8ae0941348e546414c50a2746",
+          "prior_leaf_id": 21645
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0203108180929017,
+            0.5142239725419033,
+            3.3589940071105957
+          ],
+          "actual_scar_world_mesh_sha256": "38d12a55c0eb1eaafd2f997eacbff8b74ce343a900605ffa29fd53e960277e6f",
+          "prior_leaf_id": 21646
+        }
+      ],
+      "actual_source_season_clock": 2.312999963760376,
+      "axis": 3543,
+      "frame": 467,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "c3be5374d282fc28f75205a033ead61d162ea3194e1eb81ee0a2b7ed67409bb3",
+          "actual_intact_terminal_ring_sha256": "3ee6dfb70089f90ec359dafd6aef7870d1a0bf006a82a40f3bb1919ee134681e"
+        },
+        "2": {
+          "actual_geometry_sha256": "eaf0c458f1c52c8c845d31d93dc019e32c38f2cce13332f8172aa1f2085713e6",
+          "actual_intact_terminal_ring_sha256": "2208b561845651de3c11eec8b3b7fc8ff34fc02695540795772bb456f23241c4"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            1.043708956838091,
+            0.5322128329816815,
+            3.3580801486968994
+          ],
+          "stable_id": 9200020
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0439393370864332,
+            0.5334071903249876,
+            3.358079433441162
+          ],
+          "stable_id": 9200021
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0450357257512004,
+            0.5332102339934245,
+            3.3598716259002686
+          ],
+          "stable_id": 9200022
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00171
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0451066298160787,
+            0.5319973457119352,
+            3.35713791847229
+          ],
+          "actual_scar_world_mesh_sha256": "45dbf36aa36abdb19cefb4e97e73bb04f6048de365356ffe7774be1da8f149ae",
+          "prior_leaf_id": 21644
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0453586170379718,
+            0.5332297254376379,
+            3.357164144515991
+          ],
+          "actual_scar_world_mesh_sha256": "26ce533e915987e50a33fbc05a7df84b293f271eb937d6528a8bc0e54ed3ed9d",
+          "prior_leaf_id": 21645
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0464780605892612,
+            0.5330339910140545,
+            3.3589940071105957
+          ],
+          "actual_scar_world_mesh_sha256": "e72168fb9e194b69975df460270f69d6d6e650ee9d64005aee7e9cb87f3ae165",
+          "prior_leaf_id": 21646
+        }
+      ],
+      "actual_source_season_clock": 2.5299602704892923,
+      "axis": 3543,
+      "frame": 506,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "f6b465ebe4e1a7bd4693f21930872a072c457cfa0b696c1457b0da407cba0a62",
+          "actual_intact_terminal_ring_sha256": "cd7bfd801e7e6ffda7f5ac55500d5647b45644d2356b7fe6f36f00dd2f431555"
+        },
+        "2": {
+          "actual_geometry_sha256": "e87198fcffbfe1e646edf93f1deb63c7a8bf74c09abf6a16e23433d214654d31",
+          "actual_intact_terminal_ring_sha256": "8e01ef60bdbbbd248460864a7bbd141782f8146c5dcf96f786eee870556f9e92"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            1.0373686558659614,
+            0.520186320420527,
+            3.3598716259002686
+          ],
+          "stable_id": 9200022
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00171
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.037469724309257,
+            0.5189929009344831,
+            3.35713791847229
+          ],
+          "actual_scar_world_mesh_sha256": "e3924ce5bdeee861cde83a909893f4ae202ff2fc6bd4f58b9917a063aaa08645",
+          "prior_leaf_id": 21644
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0377214840100835,
+            0.520225396353545,
+            3.357164144515991
+          ],
+          "actual_scar_world_mesh_sha256": "b22eacb87836c483b1c3676d715dd7d93b1bf3d4c2d8a418fd93971e6ab81e71",
+          "prior_leaf_id": 21645
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0388356492126272,
+            0.5200180457969343,
+            3.3589940071105957
+          ],
+          "actual_scar_world_mesh_sha256": "5272aa84db06ad3bc2516b02ad29b97bb6cd2211aafc9c20771d914ad8f8377d",
+          "prior_leaf_id": 21646
+        }
+      ],
+      "actual_source_season_clock": 2.8310000896453857,
+      "axis": 3543,
+      "frame": 585,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "85d5a18189058eb89b898787a593559e9866504692fa99921b5e403b403b2aef",
+          "actual_intact_terminal_ring_sha256": "8838154f0b469e7ccbb4bca2e88c4b3336f97b61ae14008ba6e5057aa3ab3744"
+        },
+        "2": {
+          "actual_geometry_sha256": "527f3821b218324542ca0544581d986a2cdf95fb5e9806156db67c24ad86ac93",
+          "actual_intact_terminal_ring_sha256": "992ef49bad73dab4f3cac477b6c3fe98b90ceea68bf9496051164cce4dcd706b"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00171
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.036135409008072,
+            0.5354065538676404,
+            3.35713791847229
+          ],
+          "actual_scar_world_mesh_sha256": "0de2d9e160cc33c7752a5e1edded934107f5df952fa6aa0af430f3b65a88826f",
+          "prior_leaf_id": 21644
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0363846113301276,
+            0.5366378823486274,
+            3.357164144515991
+          ],
+          "actual_scar_world_mesh_sha256": "3d9e2b240fe8efe3230016a4d9984b8e2da6bfbb2f88a2bdeb81724823888544",
+          "prior_leaf_id": 21645
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.037501831311524,
+            0.5364431646433026,
+            3.3589940071105957
+          ],
+          "actual_scar_world_mesh_sha256": "b46c8649863bcfccf6e082f281c83607cd7cbde860b5d4817976fa0235d4c931",
+          "prior_leaf_id": 21646
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0347247330939444,
+            0.535631591267854,
+            3.3580801486968994
+          ],
+          "actual_scar_world_mesh_sha256": "c817dfb108e0dae3c3b068db8f20af547f7732dd6fa92ab3ee4858d770b8ff06",
+          "prior_leaf_id": 9200020
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0349524662261707,
+            0.5368249055464113,
+            3.358079433441162
+          ],
+          "actual_scar_world_mesh_sha256": "2c764e272ceadcd146a6f45047d45dc01e93332e7fa4db26092b81c09d5477fa",
+          "prior_leaf_id": 9200021
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0360466875050125,
+            0.5366289533512962,
+            3.3598716259002686
+          ],
+          "actual_scar_world_mesh_sha256": "eb12bc13b5c4d14712607836cb9b30da2262a717e517941fbe2df1e7b2e0acc6",
+          "prior_leaf_id": 9200022
+        }
+      ],
+      "actual_source_season_clock": 2.971362227229056,
+      "axis": 3543,
+      "frame": 615,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "eb796c363da6eb8fcea5d8365d555e77df301ea9a15f6ada27df114428a803d4",
+          "actual_intact_terminal_ring_sha256": "05d9670e4e5c535cecbba71d4c95bc98059997c8fc04ae76d505549e9ce83d75"
+        },
+        "2": {
+          "actual_geometry_sha256": "5abeee30e37bb7a67d3e9e6bb5afbf9e5308396d1bd9fade6592034bb6e21a7b",
+          "actual_intact_terminal_ring_sha256": "67adf9db1675f3ba9b58f273fbb5d5e7ac70655af7695de2927af4294dce01d0"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            1.029424692889682,
+            0.5260637275551591,
+            3.3587687015533447
+          ],
+          "stable_id": 9200030
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0295775883385738,
+            0.5272065537083415,
+            3.3588051795959473
+          ],
+          "stable_id": 9200031
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0305174552141927,
+            0.5270260045156424,
+            3.3605616092681885
+          ],
+          "stable_id": 9200032
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00171,
+        "3": 0.00145
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0319690465318974,
+            0.5257260847724708,
+            3.35713791847229
+          ],
+          "actual_scar_world_mesh_sha256": "ee1c07ee0dcd033b6cc91e751c40f0b4371c8d80d93a59683c35402c96536b16",
+          "prior_leaf_id": 21644
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0322213303500452,
+            0.5269551187837682,
+            3.357164144515991
+          ],
+          "actual_scar_world_mesh_sha256": "a91ab5a3cc3c30bffdfecf43320573edcb10b553afaf12c6d8e17c463575ea89",
+          "prior_leaf_id": 21645
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0333278052224826,
+            0.5267470238846431,
+            3.3589940071105957
+          ],
+          "actual_scar_world_mesh_sha256": "360836cdeeeb8bb46937c78884cbee9dacdf5fffabe7d0b8d598f77d2b28684e",
+          "prior_leaf_id": 21646
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0305735670136258,
+            0.5259620566564884,
+            3.3580801486968994
+          ],
+          "actual_scar_world_mesh_sha256": "f7124c83a16efd8f4a89d97fe24e26a428c984bfe7952da0e615c987a7a0f2d3",
+          "prior_leaf_id": 9200020
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.030804409514226,
+            0.5271533158569723,
+            3.358079433441162
+          ],
+          "actual_scar_world_mesh_sha256": "97562c424209a9135eac3078ac5ce51825e635316527f09aeb8a9dd5e8e850ad",
+          "prior_leaf_id": 9200021
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0318880985064358,
+            0.5269442688245418,
+            3.3598716259002686
+          ],
+          "actual_scar_world_mesh_sha256": "563fbb0ceadd9e61b7f0e50420ed79db59e263c1950b85f811b5cd2499962d5c",
+          "prior_leaf_id": 9200022
+        }
+      ],
+      "actual_source_season_clock": 3.319999933242798,
+      "axis": 3543,
+      "frame": 640,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "0b229aae6d777dd836a20431e3a1afa181e9cc3e007bb4a0fb2394cffd53a2b2",
+          "actual_intact_terminal_ring_sha256": "4c1a172ddeeacebcbb69000b4b5a40fbc86ce1bd76accf1cd1fd61ff5c4aa16c"
+        },
+        "2": {
+          "actual_geometry_sha256": "49a1da5730be3ae061b67e6895f649b28069e4db562765a98172401b9ae6369d",
+          "actual_intact_terminal_ring_sha256": "c44864247982c212ec7d58817ebc90c2f2142be8162b420f28b227238f459348"
+        },
+        "3": {
+          "actual_geometry_sha256": "47a339be905208c4f4fef2c6877d8a55fc5aadb2e1588fe3c44bc202085849b8",
+          "actual_intact_terminal_ring_sha256": "d721d0856822401576acbd4a300dc224af7574cbfe062a75a6383813a9cbc17b"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            0.8783376769145775,
+            0.6837033128543991,
+            2.983901262283325
+          ],
+          "stable_id": 21647
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.8779435049067239,
+            0.6844756130128946,
+            2.9828836917877197
+          ],
+          "stable_id": 21648
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.8801115790663894,
+            0.6850336808475095,
+            2.982391834259033
+          ],
+          "stable_id": 21649
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.8805634710125877,
+            0.6842840161936683,
+            2.983386754989624
+          ],
+          "stable_id": 21650
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [],
+      "actual_source_season_clock": 1.3300000429153442,
+      "axis": 3544,
+      "frame": 226,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "2ff5afbc82af6ef7f0dea82ab75caad7ae7df9470fe9883af4e19fa1d0970e37",
+          "actual_intact_terminal_ring_sha256": "1f9e36b73a26614403fa9d367938db631b003b81cb3d94ef4b80f8381773e37a"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            1.0079353114209935,
+            0.7234228496380861,
+            3.5108790397644043
+          ],
+          "stable_id": 21647
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0075235843805554,
+            0.7242000090579055,
+            3.5098583698272705
+          ],
+          "stable_id": 21648
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.009661044477382,
+            0.7247820928920161,
+            3.5093765258789062
+          ],
+          "stable_id": 21649
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0101292989121182,
+            0.7240282936135045,
+            3.5103631019592285
+          ],
+          "stable_id": 21650
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [],
+      "actual_source_season_clock": 1.656999945640564,
+      "axis": 3544,
+      "frame": 304,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "90591e36ef5cd4ce6372108d92387cf290426233dfd51f6303e227c7bf50ebb4",
+          "actual_intact_terminal_ring_sha256": "bd6f52dec6fb46962d16181809a6db812cede06d4a3f41c11752ddb8d31d1f1f"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0278715480033618,
+            0.7069084062658164,
+            3.5108790397644043
+          ],
+          "actual_scar_world_mesh_sha256": "68c1bf788f77d14e53a1085bce339c9e1a07dbea5f698e07c5a62073c78e71e2",
+          "prior_leaf_id": 21647
+        },
+        {
+          "actual_scar_opacity_factor": 0.537677821758294,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0274535934717066,
+            0.7076941716222518,
+            3.5098583698272705
+          ],
+          "actual_scar_world_mesh_sha256": "7345e2977abfbeaf2b9b41ab4ae9c5f7caec5a43d99295724d1938a1c3b09cbb",
+          "prior_leaf_id": 21648
+        },
+        {
+          "actual_scar_opacity_factor": 0.8651959883185981,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0296240909433099,
+            0.7082659646771321,
+            3.5093765258789062
+          ],
+          "actual_scar_world_mesh_sha256": "a82c9e972943bd5f0a066b2bde933ec3a40a0a62f7ca4c535d17ae04985044fd",
+          "prior_leaf_id": 21649
+        },
+        {
+          "actual_scar_opacity_factor": 0.8551835903540841,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0300994372794912,
+            0.707503410057619,
+            3.5103631019592285
+          ],
+          "actual_scar_world_mesh_sha256": "ee3a1021af23661a344511653c7b1284ef942b5ac2154daacce781c68003e3ad",
+          "prior_leaf_id": 21650
+        }
+      ],
+      "actual_source_season_clock": 1.8839947655413356,
+      "axis": 3544,
+      "frame": 375,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "022edea7b5ed9f589754f947ea1956e86b7614a580d31b57e542a99c7ab1afd7",
+          "actual_intact_terminal_ring_sha256": "9ee969d5cc9e344e2f85a15dc50a8906dad3e091d77b36f480ceb91074fc653c"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0266748350037658,
+            0.713965828830702,
+            3.5108790397644043
+          ],
+          "actual_scar_world_mesh_sha256": "7e200244fd790e98f116fa8088d8095dd0d37ca3fbbeaef8784f051c626112ab",
+          "prior_leaf_id": 21647
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0262517183390882,
+            0.7147477196333704,
+            3.5098583698272705
+          ],
+          "actual_scar_world_mesh_sha256": "6c648f67107546095b8c11b0e0ce281cae314199038422969f66624e5d7dd208",
+          "prior_leaf_id": 21648
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.028399953998728,
+            0.7153319228121893,
+            3.5093765258789062
+          ],
+          "actual_scar_world_mesh_sha256": "5d6ec6cf6ec497d9ca847a61dea1576326e940fafe3b605535282f046ad2dcc8",
+          "prior_leaf_id": 21649
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0288797281397974,
+            0.7145735481865806,
+            3.5103631019592285
+          ],
+          "actual_scar_world_mesh_sha256": "96e71403cb1b3c75829a120162f42c93c5271f13e1da7947c783f4dc83e81c1a",
+          "prior_leaf_id": 21650
+        }
+      ],
+      "actual_source_season_clock": 1.940000057220459,
+      "axis": 3544,
+      "frame": 390,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "8c06d78d969e0f8184cd3e1baed6f01c4cff37c248f747d0121e79ae64c7550b",
+          "actual_intact_terminal_ring_sha256": "0fe6f6bb7eb4f4360afaf02f386bd2861b0819d18c6b7dafde9156baaed95df7"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.995845564549164,
+            0.7297139226498884,
+            3.5108790397644043
+          ],
+          "actual_scar_world_mesh_sha256": "822d9f4f52b08f290fad2cc46910a1727fe05e40d8bc27b8757686259d73b133",
+          "prior_leaf_id": 21647
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9954446336685774,
+            0.7304881742931598,
+            3.5098583698272705
+          ],
+          "actual_scar_world_mesh_sha256": "2ed73ec86f7d2b0d35dc6795f2ca5364c28b52906ccbcf00eb2691dce39961f7",
+          "prior_leaf_id": 21648
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9975928587315843,
+            0.7310590914705241,
+            3.5093765258789062
+          ],
+          "actual_scar_world_mesh_sha256": "ede543c722a5c79e0816f6fdb2f9fffc1455d0d9c83196d16f119d1062e1b07b",
+          "prior_leaf_id": 21649
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9980507924781354,
+            0.7303078019779331,
+            3.5103631019592285
+          ],
+          "actual_scar_world_mesh_sha256": "d2a8ebdec9cec67489268498d64b3f02721e8c95d0eb6439d66f38e93e830fd0",
+          "prior_leaf_id": 21650
+        }
+      ],
+      "actual_source_season_clock": 2.049999952316284,
+      "axis": 3544,
+      "frame": 414,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "63b4e8f177c4004cc50607a09fd1a2d21e8952100dd1d508b1fcd3c42f65439f",
+          "actual_intact_terminal_ring_sha256": "943f999636b56e117550511be52af51ca6de6b141f58bb15ec30ab838e58c9e9"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.0002289472483961064
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9986014822809954,
+            0.7244949343893456,
+            3.5108790397644043
+          ],
+          "actual_scar_world_mesh_sha256": "f7b2d8946bd25f8ddd86bc8557334467725b7646df77fddf6fdfcf7cca53901e",
+          "prior_leaf_id": 21647
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9981998975638506,
+            0.7252724342196728,
+            3.5098583698272705
+          ],
+          "actual_scar_world_mesh_sha256": "2e2d9f6ed360ccf5d48fc42f1b81b8417f1d96ebdf9d617fcb1930c2d5a28db2",
+          "prior_leaf_id": 21648
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0003620328817877,
+            0.7258185848311215,
+            3.5093765258789062
+          ],
+          "actual_scar_world_mesh_sha256": "4c4d00812c286855bfa5f1bf2b3fe0fd02b81a7e0731695bdbda21354e934c8f",
+          "prior_leaf_id": 21649
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0008210455966209,
+            0.7250633512244191,
+            3.5103631019592285
+          ],
+          "actual_scar_world_mesh_sha256": "f3e7929fcb4c7d4040e111994a785157a2d2800eb860190fe4230800fa1394ff",
+          "prior_leaf_id": 21650
+        }
+      ],
+      "actual_source_season_clock": 2.1710000038146973,
+      "axis": 3544,
+      "frame": 438,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "821a74c6082d64115be4ea0f47bdb3721b048b87083f078e14d51b97fa6dc156",
+          "actual_intact_terminal_ring_sha256": "b2432cb910d31e59e67279ddec5ea5e780f56d229893483678df4d37b35d63c1"
+        },
+        "2": {
+          "actual_geometry_sha256": "bbd34c3de93f79a61a95873ec5ef60f25bdeaf6f045af376492c66ea6cdd7d4c",
+          "actual_intact_terminal_ring_sha256": "a3f1e1ae350aa5555eef39f7e812a18f3076f54097eef23c79c5c7973cf746bc"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            0.9956942105111664,
+            0.708593303763857,
+            3.512122631072998
+          ],
+          "stable_id": 9200120
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9952823081158768,
+            0.7093419523840374,
+            3.511150360107422
+          ],
+          "stable_id": 9200121
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9974176318325941,
+            0.7098905366624956,
+            3.5106682777404785
+          ],
+          "stable_id": 9200122
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9978295405051151,
+            0.7091418877754222,
+            3.5116405487060547
+          ],
+          "stable_id": 9200123
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00209
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9958913741831321,
+            0.7069233648995359,
+            3.5108790397644043
+          ],
+          "actual_scar_world_mesh_sha256": "944a86a98e2de48820b5792186084eea269daf08b033cbec31ae4d6955fc4065",
+          "prior_leaf_id": 21647
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9954874714972494,
+            0.7077093241998,
+            3.5098583698272705
+          ],
+          "actual_scar_world_mesh_sha256": "38228a479a6a864fbe098ed8d5832a029bb521775eeaab7b786b13b97ed5c526",
+          "prior_leaf_id": 21648
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9976703295479017,
+            0.7082729139392098,
+            3.5093765258789062
+          ],
+          "actual_scar_world_mesh_sha256": "f39f97a5d5716a74c9b7c9c7d19590afda5850760188b19e5e2a4bec93c3389d",
+          "prior_leaf_id": 21649
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9981322956871367,
+            0.7075099178804215,
+            3.5103631019592285
+          ],
+          "actual_scar_world_mesh_sha256": "417efc7304cdcd0b78d7cbb80295c98c424c56fe2565d960739f763cd5eb995e",
+          "prior_leaf_id": 21650
+        }
+      ],
+      "actual_source_season_clock": 2.312999963760376,
+      "axis": 3544,
+      "frame": 467,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "8501e335e4b380fcf4e9ea3f7b52d836a0e68f0a5f05ce3ef7815c33026eebea",
+          "actual_intact_terminal_ring_sha256": "01ebffc4f1be4a0f25be4f4bcd55a37605086e20b9657eff6678d3616d58be16"
+        },
+        "2": {
+          "actual_geometry_sha256": "1125bd6fc4e1abf77db1116758adec39443a33c9e692ac236a84545cdaee1f3b",
+          "actual_intact_terminal_ring_sha256": "a9bf31a4a35cfa537171ce0fbea63269eb00f2a3d65fdfd164d828d9119c92fe"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            1.026142004469879,
+            0.7283093283589687,
+            3.512122631072998
+          ],
+          "stable_id": 9200120
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0257198724372847,
+            0.7290479168906858,
+            3.511150360107422
+          ],
+          "stable_id": 9200121
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.027821875496225,
+            0.7296106812707167,
+            3.5106682777404785
+          ],
+          "stable_id": 9200122
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0282440061100482,
+            0.7288720985644942,
+            3.5116405487060547
+          ],
+          "stable_id": 9200123
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00209
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0263031243710734,
+            0.7266323870409167,
+            3.5108790397644043
+          ],
+          "actual_scar_world_mesh_sha256": "ca9bcf16b4c3a2d70997a3090c58067934da97b9b653a71bf95b635bd53c0b65",
+          "prior_leaf_id": 21647
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0258881438534606,
+            0.7274080200607952,
+            3.5098583698272705
+          ],
+          "actual_scar_world_mesh_sha256": "68763d66ef618cec2850568dfd430105827754ba44c31e01dc130bfe66cdf06c",
+          "prior_leaf_id": 21648
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0280371913390043,
+            0.7279861546123133,
+            3.5093765258789062
+          ],
+          "actual_scar_world_mesh_sha256": "e89cb1e95917e1f580fdf9a086e8b095fb3eb489da834a6b0e2e7499c6a0092d",
+          "prior_leaf_id": 21649
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0285089472540478,
+            0.7272337313853333,
+            3.5103631019592285
+          ],
+          "actual_scar_world_mesh_sha256": "3e1e745e60b07fc4080c56d8576e63790275752968ea60ae1c739a84e8018079",
+          "prior_leaf_id": 21650
+        }
+      ],
+      "actual_source_season_clock": 2.5299602704892923,
+      "axis": 3544,
+      "frame": 506,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "04e480c0d5b8352572a3eab1fcb56297f8e753d238a152750b46e3a570d8aa23",
+          "actual_intact_terminal_ring_sha256": "8e23f8796b1af38e922b24e74c371d8a6227659f5cbda18b619b93dd6ef6a11e"
+        },
+        "2": {
+          "actual_geometry_sha256": "fb91a2811214006977cbaba8c8f390056065dd3e6011777c7025d0f400c95953",
+          "actual_intact_terminal_ring_sha256": "0a3639415028fa7b7918763ce4dfe29e0fb9b47d74454069f5d9baaf02d71632"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00209
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0163816943824624,
+            0.7125097454227303,
+            3.5108790397644043
+          ],
+          "actual_scar_world_mesh_sha256": "5a7b1e9276a86142059547c2eb064626ff5aec5b34ceacfa5bf9f68072a9743e",
+          "prior_leaf_id": 21647
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0159711038284434,
+            0.7132923942560029,
+            3.5098583698272705
+          ],
+          "actual_scar_world_mesh_sha256": "dd4a0e355df96d48b807e69d2802beb2b175929f0f7a1967c79d195109f058b5",
+          "prior_leaf_id": 21648
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0181474116088818,
+            0.7138757209268695,
+            3.5093765258789062
+          ],
+          "actual_scar_world_mesh_sha256": "603aa4962febe76707b7b377717c88a3d0d5ac373b57c9bcc417de546077d634",
+          "prior_leaf_id": 21649
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.018615721560781,
+            0.7131165760273203,
+            3.5103631019592285
+          ],
+          "actual_scar_world_mesh_sha256": "d9ebf84bc692b62dc246c640325704c5d094d83db82afee3d0e0d2b731f572c9",
+          "prior_leaf_id": 21650
+        }
+      ],
+      "actual_source_season_clock": 2.8310000896453857,
+      "axis": 3544,
+      "frame": 585,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "ffb59e56a88b089ab58680868c3abfd2f3e952a56a133f2f4e3e5b1625706933",
+          "actual_intact_terminal_ring_sha256": "e1f4e3dce0167eb08b3ea391c47698793c92cd027f5be3b1a8aee674a4603ad4"
+        },
+        "2": {
+          "actual_geometry_sha256": "5ad3d2eec613462d19becfe89880e129e7319545a6e0e859b40333f3b0729863",
+          "actual_intact_terminal_ring_sha256": "547d2e55e48708997977255ab674902332d167eb0c80ff3a196010a0b748f708"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00209
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.015839446706548,
+            0.7306713798299013,
+            3.5108790397644043
+          ],
+          "actual_scar_world_mesh_sha256": "9f7e4f75b55fbb2aee706e3b35e2f09d75e8a0301fc36a0b106630dc1055f77f",
+          "prior_leaf_id": 21647
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0154258877412972,
+            0.7314452661956098,
+            3.5098583698272705
+          ],
+          "actual_scar_world_mesh_sha256": "61bd1298105610fd5c0c16cb5e118590b90b53ace9bca45ea2da9f320787b5b3",
+          "prior_leaf_id": 21648
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0175889162170721,
+            0.7320113384629942,
+            3.5093765258789062
+          ],
+          "actual_scar_world_mesh_sha256": "e3af7c9dc861ffdbf643500d6ed9170dca415d66c8f2e989a6d3afa022885085",
+          "prior_leaf_id": 21649
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.018059723125582,
+            0.7312602588345017,
+            3.5103631019592285
+          ],
+          "actual_scar_world_mesh_sha256": "e387807dfd3bc3d7921ca458ab037374c5f6d21a9b5dff06b343a365ce326daa",
+          "prior_leaf_id": 21650
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.015666036631172,
+            0.7323536731641944,
+            3.512122631072998
+          ],
+          "actual_scar_world_mesh_sha256": "9c983bf36fcb07302204735dad812130ae321a30f2a153f62e6d7ecaebb2379e",
+          "prior_leaf_id": 9200120
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0152451114599312,
+            0.7330907246692542,
+            3.511150360107422
+          ],
+          "actual_scar_world_mesh_sha256": "31de3f88eb9592f7ae0944e2e07dd07389d2015a999af46c52cf118a814efd0d",
+          "prior_leaf_id": 9200121
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0173608725098513,
+            0.733641646327732,
+            3.5106682777404785
+          ],
+          "actual_scar_world_mesh_sha256": "660e7b6224aa4d32076361d71fcc54f6b30eb64b9bd0dcc19cc5375d5f862f38",
+          "prior_leaf_id": 9200122
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0177817974535224,
+            0.7329045949953906,
+            3.5116405487060547
+          ],
+          "actual_scar_world_mesh_sha256": "283eedd9e3eca62c0844f3941969a1d820eecba0a47ab0d8c157ffa19035a3a3",
+          "prior_leaf_id": 9200123
+        }
+      ],
+      "actual_source_season_clock": 2.971362227229056,
+      "axis": 3544,
+      "frame": 615,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "f75e6ecfe6a41d033e31841c426fc9bf6a2d393cb9c9e3dcccff7c25bfbfeaad",
+          "actual_intact_terminal_ring_sha256": "b678f79301120785556766b8f189cf385c6c9a71f47db45e0e4a7ae2731cd14a"
+        },
+        "2": {
+          "actual_geometry_sha256": "367ed6b6b5c350fc28b96f79549c7bb99a0c809b4205c46aa5f538e6c21acef9",
+          "actual_intact_terminal_ring_sha256": "4bf426757bada2084272236f7d718bac0fd68f5a7128839f83f7396839169bbf"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            1.0124850788585014,
+            0.7241711941109359,
+            3.5131146907806396
+          ],
+          "stable_id": 9200130
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0120965271305449,
+            0.7247969009794425,
+            3.5121328830718994
+          ],
+          "stable_id": 9200131
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0140791225976271,
+            0.7253560731932647,
+            3.511711359024048
+          ],
+          "stable_id": 9200132
+        },
+        {
+          "actual_world_petiole_seat": [
+            1.0144676667237469,
+            0.7247303575746933,
+            3.512693166732788
+          ],
+          "stable_id": 9200133
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00209,
+        "3": 0.0018299999999999998
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0128831091179022,
+            0.7209435159948306,
+            3.5108790397644043
+          ],
+          "actual_scar_world_mesh_sha256": "2aff5091f99edba87d677ccbf641498a79b3c2b973ea0e5c93b9874453d911c8",
+          "prior_leaf_id": 21647
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0124753407071858,
+            0.7217228408174475,
+            3.5098583698272705
+          ],
+          "actual_scar_world_mesh_sha256": "718030cc883a19c06134ab7005e34d111d0e18f561dce6338864386ca1eb975c",
+          "prior_leaf_id": 21648
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0146158703810757,
+            0.7222678249485075,
+            3.5093765258789062
+          ],
+          "actual_scar_world_mesh_sha256": "eda20d0632dfadc033d4e42de3406fa3585b9414fffceec72aecdacbfbded6c4",
+          "prior_leaf_id": 21649
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0150802760335906,
+            0.7215107657760325,
+            3.5103631019592285
+          ],
+          "actual_scar_world_mesh_sha256": "3ed1091d909e913f72e802daef4365c0ebea6e244d89abc4318bb1eb89485b62",
+          "prior_leaf_id": 21650
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0127204589458145,
+            0.7226259748735189,
+            3.512122631072998
+          ],
+          "actual_scar_world_mesh_sha256": "f564cbc3c296471989de260711e8839f91e2b711d89e5e19fe127b72fec61e71",
+          "prior_leaf_id": 9200120
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0123053372687716,
+            0.7233684768385394,
+            3.511150360107422
+          ],
+          "actual_scar_world_mesh_sha256": "77e2612f93ea49248d18b49603f16b817e2e13c90f671b715dc0b988c93cbd2e",
+          "prior_leaf_id": 9200121
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0143990286063418,
+            0.7238987624941329,
+            3.5106682777404785
+          ],
+          "actual_scar_world_mesh_sha256": "1fc683be6e087f30c693ab5b9183b67ca20809ebf9f9d7c713b27d9256f1984f",
+          "prior_leaf_id": 9200122
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            1.0148141424837185,
+            0.7231562513136343,
+            3.5116405487060547
+          ],
+          "actual_scar_world_mesh_sha256": "987e1146dd7b6de2b54fb43ca563d2601efa37796e3dd895dbca6b37c8f6d6b1",
+          "prior_leaf_id": 9200123
+        }
+      ],
+      "actual_source_season_clock": 3.319999933242798,
+      "axis": 3544,
+      "frame": 640,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "da0887b0ac8bbf868f3b962194f2e1a3cd2093c68b122b6ac074d39ed69aa91b",
+          "actual_intact_terminal_ring_sha256": "043a09fcfc8d9c7416035f644bcc137a08de3d64c16ae122f3948a473f91e2b8"
+        },
+        "2": {
+          "actual_geometry_sha256": "7aff5ef5fb4cca6ab30509a8e79a05d25271feba47e3083844af5d15523cf94d",
+          "actual_intact_terminal_ring_sha256": "6efce56433eae021ff68e0f9cf07f2b5de080b46047da92fd1c19ab5646b6137"
+        },
+        "3": {
+          "actual_geometry_sha256": "bd4fddf5482a350a0fdac01fed0bd4f75d4e69148222185bf0d7276a5dc38666",
+          "actual_intact_terminal_ring_sha256": "e3023e5a0757620f65c37188f7f871f18a8dd81d094b0c6d0e0df4727a510a32"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            0.796858430169416,
+            0.6997579357047375,
+            3.021549701690674
+          ],
+          "stable_id": 21651
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.7958062752503026,
+            0.699940593565852,
+            3.0193777084350586
+          ],
+          "stable_id": 21652
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.7968603495071352,
+            0.701154819737029,
+            3.0216660499572754
+          ],
+          "stable_id": 21653
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.7963327629428663,
+            0.701925190154722,
+            3.0206382274627686
+          ],
+          "stable_id": 21654
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.7958033170250024,
+            0.7013277650283802,
+            3.01949405670166
+          ],
+          "stable_id": 21655
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [],
+      "actual_source_season_clock": 1.3300000429153442,
+      "axis": 3545,
+      "frame": 226,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "9283b3c21faec39638eec0ca213482de82bf4ac336b9438ce4bb5fe122a1fa32",
+          "actual_intact_terminal_ring_sha256": "37270c839d5e3f0ab1d6f0b4ee9a27fe9968e5caf93a73acee4452caf2c5ead2"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            0.9237184132501686,
+            0.7396499375761283,
+            3.5506772994995117
+          ],
+          "stable_id": 21651
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9226507931838639,
+            0.7398325595433434,
+            3.548502206802368
+          ],
+          "stable_id": 21652
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9237144407397244,
+            0.7410481560982416,
+            3.5507938861846924
+          ],
+          "stable_id": 21653
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9231763084900272,
+            0.7418215385558957,
+            3.549764633178711
+          ],
+          "stable_id": 21654
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9226419974031539,
+            0.7412258504635776,
+            3.548618793487549
+          ],
+          "stable_id": 21655
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [],
+      "actual_source_season_clock": 1.656999945640564,
+      "axis": 3545,
+      "frame": 304,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "caec1a8865234eb5eec37266bf4220afc5796581215719365873a9cb90673a0e",
+          "actual_intact_terminal_ring_sha256": "8eec0938433474742a1226e13721af927223efe53e302ddf6b6221d73ab4a331"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 0.5784356174205255,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9425010063973384,
+            0.7234677476879793,
+            3.5506772994995117
+          ],
+          "actual_scar_world_mesh_sha256": "b583cfc3ead625c46eaceb43a2c166b2346990b1e852f1acb8a2485a1cb65ec3",
+          "prior_leaf_id": 21651
+        },
+        {
+          "actual_scar_opacity_factor": 0.7833465560255665,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9414136807487419,
+            0.7236696463736071,
+            3.548502206802368
+          ],
+          "actual_scar_world_mesh_sha256": "7a4a96935447df12fcf42d85880a825ef329f8b8c38d73c2f46327eec47ead58",
+          "prior_leaf_id": 21652
+        },
+        {
+          "actual_scar_opacity_factor": 0.8774956623802533,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9425021726629612,
+            0.724865333294056,
+            3.5507938861846924
+          ],
+          "actual_scar_world_mesh_sha256": "7873b9c9b7f4f9f43ac22cc1dd9b806b02b26e09eb20c6a19ccd224c4e009c85",
+          "prior_leaf_id": 21653
+        },
+        {
+          "actual_scar_opacity_factor": 0.6869949415090628,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9419566545059891,
+            0.7256480563053953,
+            3.549764633178711
+          ],
+          "actual_scar_world_mesh_sha256": "a03cfdcbef97c228b5d38ffe5e82b70f94308ada19df0596079314d24de72bbe",
+          "prior_leaf_id": 21654
+        },
+        {
+          "actual_scar_opacity_factor": 0.606603168152495,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9414099244505906,
+            0.725062339047868,
+            3.548618793487549
+          ],
+          "actual_scar_world_mesh_sha256": "e236df8237d299ce6caa71552948cffd9010fe3e1cf7a5faaf8c901e122ed3ba",
+          "prior_leaf_id": 21655
+        }
+      ],
+      "actual_source_season_clock": 1.8839947655413356,
+      "axis": 3545,
+      "frame": 375,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "00ebcf108951a5efe6ed31b8e0d0fae2e61eb610a60b93eb94cc2131cc1284aa",
+          "actual_intact_terminal_ring_sha256": "3547bedaa562568d3cb4adeb83d5f461d1b113d838e6a4eddc2f97ecc00fd50a"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9420605767495408,
+            0.7300362371141771,
+            3.5506772994995117
+          ],
+          "actual_scar_world_mesh_sha256": "c0323805cc1b998739dd02a357df86f766b2fe012ac58be4c424e5c2ebf140ff",
+          "prior_leaf_id": 21651
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.940970825462049,
+            0.730229151810832,
+            3.548502206802368
+          ],
+          "actual_scar_world_mesh_sha256": "43421f7c68b9b4675acfb753e10c0a510dd46ab33dccaa50ac3e7de252c453c1",
+          "prior_leaf_id": 21652
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9420547537755114,
+            0.7314339335165693,
+            3.5507938861846924
+          ],
+          "actual_scar_world_mesh_sha256": "0ada00397223ed612274dfec05e1303566a5ff5e3cc3fce90211a736edd4a074",
+          "prior_leaf_id": 21653
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9415046492624906,
+            0.732212203295526,
+            3.549764633178711
+          ],
+          "actual_scar_world_mesh_sha256": "8f66813aa9ca35229eca95ab63a6ec2d3b3cb769388805f6946e71be293b8d57",
+          "prior_leaf_id": 21654
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9409601580006707,
+            0.7316219234504209,
+            3.548618793487549
+          ],
+          "actual_scar_world_mesh_sha256": "43aeee822e619b3c277e92fd9db9159248d7dde8e077f9055474b025af022513",
+          "prior_leaf_id": 21655
+        }
+      ],
+      "actual_source_season_clock": 1.940000057220459,
+      "axis": 3545,
+      "frame": 390,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "70b42608ee1e87e2d2b492b88764e20939c3944eb5c4626175597eb13aade7f9",
+          "actual_intact_terminal_ring_sha256": "41ac221ddce3e98dfc36a7ae4c24d843c51119b93a9ace01a16e5776edf26808"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9113105255332996,
+            0.7464677194087213,
+            3.5506772994995117
+          ],
+          "actual_scar_world_mesh_sha256": "1d62ac2898f2b5239ae0dcee87f33ffed7bf0ad3c121478df2da7a468d7404b2",
+          "prior_leaf_id": 21651
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9102567861153179,
+            0.7466444029204088,
+            3.548502206802368
+          ],
+          "actual_scar_world_mesh_sha256": "fc9c2f7666a30fcc95a9f20780c0b51ddb3702ae6a685a0bb2bc3fa3fc033887",
+          "prior_leaf_id": 21652
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9113145747297011,
+            0.7478664797037954,
+            3.5507938861846924
+          ],
+          "actual_scar_world_mesh_sha256": "de825be65a620544fe1972d63fdb0c1279cd8839312e3d95bab5c3f2f7a444c8",
+          "prior_leaf_id": 21653
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9107872847579497,
+            0.7486371730302182,
+            3.549764633178711
+          ],
+          "actual_scar_world_mesh_sha256": "d6633ce4b0d6700eff807af7a2fae96a870ac9d9bdf9214a70ba1db4f23081af",
+          "prior_leaf_id": 21654
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9102559672479843,
+            0.7480382544441782,
+            3.548618793487549
+          ],
+          "actual_scar_world_mesh_sha256": "2867bf62e9f42076a069e43399cfe30788879c91b9b3bf49796100a6da38b996",
+          "prior_leaf_id": 21655
+        }
+      ],
+      "actual_source_season_clock": 2.049999952316284,
+      "axis": 3545,
+      "frame": 414,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "371750a305e75299e3343c65282f885024330eec3397e0c797964933bf775872",
+          "actual_intact_terminal_ring_sha256": "938b6e1e9a0dc2d1e249fd2af3bf674ba147f5019f508a117ab0599704213477"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00027057402083176214
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9134331174492077,
+            0.7422853308823754,
+            3.5506772994995117
+          ],
+          "actual_scar_world_mesh_sha256": "f0948e7445b70aeef162960c532f6e5ab884cc12aa1f4f92924b647b7d2c5266",
+          "prior_leaf_id": 21651
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9123782361343886,
+            0.7424701097544588,
+            3.548502206802368
+          ],
+          "actual_scar_world_mesh_sha256": "7c4b408e3c657f6ef8c841c7eb2ce115a91b35283e3fc9a4326881a9934dda72",
+          "prior_leaf_id": 21652
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9134359765907537,
+            0.7436843199226116,
+            3.5507938861846924
+          ],
+          "actual_scar_world_mesh_sha256": "34ffa85de45a3888c644fb4bce841286cfdba449acc5ff1eba5176a4bad0ce0e",
+          "prior_leaf_id": 21653
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9129075103662277,
+            0.7444592044631235,
+            3.549764633178711
+          ],
+          "actual_scar_world_mesh_sha256": "72e1117113b17df6f4409c35e39052603cff3de7514bf4d5c507db9bee041e52",
+          "prior_leaf_id": 21654
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9123761990715685,
+            0.7438642466672513,
+            3.548618793487549
+          ],
+          "actual_scar_world_mesh_sha256": "e4669f41eb13f2de62f30e54fa59bc52cffdffae88f51b6db34fe495dd68ea7d",
+          "prior_leaf_id": 21655
+        }
+      ],
+      "actual_source_season_clock": 2.1710000038146973,
+      "axis": 3545,
+      "frame": 438,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "9faf97ef6e67820cc036b695a5daaea545ac8e3227f320e0adf0322ef93df752",
+          "actual_intact_terminal_ring_sha256": "7005e3326bd6c17b4b91b7ca61f90b923f136fd2b488abb4b89445483d13d55a"
+        },
+        "2": {
+          "actual_geometry_sha256": "1d01051594ce9a048f6ecbe61f2165fea6e34b4b2021ae1fa07d116b33532556",
+          "actual_intact_terminal_ring_sha256": "2e7d598720bdcdd1683eeccda49ab2a4a279a4bc026a5276710d5dfbf2a4f4f2"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            0.9072704147558961,
+            0.723667502108783,
+            3.5517003536224365
+          ],
+          "stable_id": 9200220
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9062638850497046,
+            0.7238531654553064,
+            3.5496230125427246
+          ],
+          "stable_id": 9200221
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9072623701242174,
+            0.7250013834089035,
+            3.5518126487731934
+          ],
+          "stable_id": 9200222
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9067550891769286,
+            0.7257611566957843,
+            3.550830125808716
+          ],
+          "stable_id": 9200223
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9062558460795754,
+            0.7251870470408267,
+            3.5497353076934814
+          ],
+          "stable_id": 9200224
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00247
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9095416081415667,
+            0.7238380220518166,
+            3.5506772994995117
+          ],
+          "actual_scar_world_mesh_sha256": "e8199f3ccf27d3583b598b2be0c227d6cdee0598dc95dd13d4fe0c848ce40f59",
+          "prior_leaf_id": 21651
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9084895285299737,
+            0.724040668037471,
+            3.548502206802368
+          ],
+          "actual_scar_world_mesh_sha256": "a1bfaa5093761da386ce2c2059ed9363aa9f9f73ce36835ecfddd9fa07a54920",
+          "prior_leaf_id": 21652
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.909535654364591,
+            0.7252357719016234,
+            3.5507938861846924
+          ],
+          "actual_scar_world_mesh_sha256": "06e37fea38b0f847a4272ebf152f9e44fc20b69cf846d447a114b6674ad13913",
+          "prior_leaf_id": 21653
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9090042688920776,
+            0.7260189595494548,
+            3.549764633178711
+          ],
+          "actual_scar_world_mesh_sha256": "2cf6fa6ef8b29619a44fd51071c50aea2c2c269b707dd00dd7fd7447567fe8e4",
+          "prior_leaf_id": 21654
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9084786690385978,
+            0.725433542364115,
+            3.548618793487549
+          ],
+          "actual_scar_world_mesh_sha256": "2e05958ec3c090bf37d649bdf52fd01239036ef133c0b9bf0b3b6e9943740aea",
+          "prior_leaf_id": 21655
+        }
+      ],
+      "actual_source_season_clock": 2.312999963760376,
+      "axis": 3545,
+      "frame": 467,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "79c46d49857f2d9e5f4e967330dffc3bf80d7d208f47f4434c88c78a167822d7",
+          "actual_intact_terminal_ring_sha256": "b0826e2f1180548b06cc4651b93e50619b961765ac841cc746b619457b705829"
+        },
+        "2": {
+          "actual_geometry_sha256": "3500a732d915bfee93d5d32d5f9fe1d6e066a935c2ad0a09741a6dd959da3949",
+          "actual_intact_terminal_ring_sha256": "32a7bff90ca695ea55d48a08dc96927804cd1d4f117ccf279baf3cd4a01cbb94"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            0.939695110390202,
+            0.7428671447804274,
+            3.5517003536224365
+          ],
+          "stable_id": 9200220
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9386593622210079,
+            0.743030629843198,
+            3.5496230125427246
+          ],
+          "stable_id": 9200221
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9396966376196317,
+            0.7442016860788935,
+            3.5518126487731934
+          ],
+          "stable_id": 9200222
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.939179520325859,
+            0.7449506983364642,
+            3.550830125808716
+          ],
+          "stable_id": 9200223
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9386608827498809,
+            0.7443651711006046,
+            3.5497353076934814
+          ],
+          "stable_id": 9200224
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00247
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9419182491637071,
+            0.7430525125938325,
+            3.5506772994995117
+          ],
+          "actual_scar_world_mesh_sha256": "f0f9b02f615dbe6b054721ac4ef58ce0650e6c477ea8a6517fd42baa16786b60",
+          "prior_leaf_id": 21651
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9408356318974511,
+            0.7432319421787474,
+            3.548502206802368
+          ],
+          "actual_scar_world_mesh_sha256": "d378a3d890ff1233b157ae579c64f92f87cfaeb3670f06932dd69358afd4db44",
+          "prior_leaf_id": 21652
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9419222639245103,
+            0.7444509726850029,
+            3.5507938861846924
+          ],
+          "actual_scar_world_mesh_sha256": "047ddaef024766725ed3abb657f441080eaf921da2e44eecc169ac287bbd1e04",
+          "prior_leaf_id": 21653
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9413805177052866,
+            0.7452228825447746,
+            3.549764633178711
+          ],
+          "actual_scar_world_mesh_sha256": "3201d1abfdd2da8c54c283c8c13f9d67cc5a4c508802dae027407568414aed72",
+          "prior_leaf_id": 21654
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9408347617307988,
+            0.7446254805636544,
+            3.548618793487549
+          ],
+          "actual_scar_world_mesh_sha256": "670874568f86956def7f5ff6c33db58ecb211da50f856019f2b501ffd2689658",
+          "prior_leaf_id": 21655
+        }
+      ],
+      "actual_source_season_clock": 2.5299602704892923,
+      "axis": 3545,
+      "frame": 506,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "68460e67e847a3c47fe85416ee1466c612b6e4f78a3bfc86211fc00cc0783ccd",
+          "actual_intact_terminal_ring_sha256": "ecf2851b8324b3c270863ac513f6c56df6836f5f4d574b5ab45e26b8ddede18b"
+        },
+        "2": {
+          "actual_geometry_sha256": "33667179b32747449ed31e58a4862ee7133eb50019e2b2f3c283e8704e60c12d",
+          "actual_intact_terminal_ring_sha256": "8b7738715066aefab2d7f1c8b3520be719287965407df3954aeaa0516459b1ae"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00247
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9305723298358028,
+            0.7286081134850517,
+            3.5506772994995117
+          ],
+          "actual_scar_world_mesh_sha256": "7f756cf8b6b2c089af284e9d0db74fe3bce5da45626c016b9e60dba6a5ef13ab",
+          "prior_leaf_id": 21651
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9295021062959321,
+            0.7288027249445498,
+            3.548502206802368
+          ],
+          "actual_scar_world_mesh_sha256": "49128ff1660e0d8386c88a101d458713456f71e415a108cb51ac65546c8971b2",
+          "prior_leaf_id": 21652
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9305712562465369,
+            0.7300057534685714,
+            3.5507938861846924
+          ],
+          "actual_scar_world_mesh_sha256": "f0633d8f3f11884466d7efa8e4f5b2675eb2768e6c59c8803f45632cb6910e58",
+          "prior_leaf_id": 21653
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9300331863928875,
+            0.7307848450307654,
+            3.549764633178711
+          ],
+          "actual_scar_world_mesh_sha256": "127dde50354956f68da1d05b46123a2b328e0f0520c8667cb31908ffefb845ba",
+          "prior_leaf_id": 21654
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9294961142880975,
+            0.73019544315666,
+            3.548618793487549
+          ],
+          "actual_scar_world_mesh_sha256": "929c1adb9e8345e728cd4024ba750f9ee289f06cfe22ca1462f9ee43825a2741",
+          "prior_leaf_id": 21655
+        }
+      ],
+      "actual_source_season_clock": 2.8310000896453857,
+      "axis": 3545,
+      "frame": 585,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "ca9811582cd7641c8c256e5e0c40f976883879be31e5098f3afa8fd4bec22483",
+          "actual_intact_terminal_ring_sha256": "540e6cf4cc7a77c3ab05c4bc5cc9b54e99ae20c70f7c85dee158cd2ba391761d"
+        },
+        "2": {
+          "actual_geometry_sha256": "7984335c4c21e25115b0333eda9fb42c0812987a2256da4d850019afa012100b",
+          "actual_intact_terminal_ring_sha256": "6aca08e370d18c46d244aa1184e1928f9ca14ba294c6fd6236bb1a05f580c7f2"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00247
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9306736223844535,
+            0.7476415384415556,
+            3.5506772994995117
+          ],
+          "actual_scar_world_mesh_sha256": "0593782cd670f9d2acf5ab56677a3ee7671d1c4f8f7817c64bc1b188fb5e81e0",
+          "prior_leaf_id": 21651
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9295971995886908,
+            0.7478176110637629,
+            3.548502206802368
+          ],
+          "actual_scar_world_mesh_sha256": "0bbec338f362ee79a2e6dfa7873a6a4b6446e7ca03d8d0f37f11d263b64a0cbd",
+          "prior_leaf_id": 21652
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9306734634877589,
+            0.7490404438761191,
+            3.5507938861846924
+          ],
+          "actual_scar_world_mesh_sha256": "eae7e2f5b113445261d92d312be80e2a748f72f3b958561362e6e798b22dfa4e",
+          "prior_leaf_id": 21653
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9301327659720503,
+            0.7498109091308518,
+            3.549764633178711
+          ],
+          "actual_scar_world_mesh_sha256": "f59c00ce99ec35f4083dc5d62116126b55893bc649921d300bce57bdf6cf93c5",
+          "prior_leaf_id": 21654
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9295921482910995,
+            0.7492116172724093,
+            3.548618793487549
+          ],
+          "actual_scar_world_mesh_sha256": "eeebad13281ac49c5b840f0cbbe167ce92f2aebdd15a5ad4577a4eeace0de63b",
+          "prior_leaf_id": 21655
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9284312435392533,
+            0.7474705233876996,
+            3.5517003536224365
+          ],
+          "actual_scar_world_mesh_sha256": "e9c41cdb4ee16940182de5381f8ba4d24b103bdbbc8f07e6db31ca913b4672a5",
+          "prior_leaf_id": 9200220
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9274014316952516,
+            0.7476307964341884,
+            3.5496230125427246
+          ],
+          "actual_scar_world_mesh_sha256": "87d4aa50996eda564d3874973383e801ffbd0659488134a2b6459f06e5a1b93b",
+          "prior_leaf_id": 9200221
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9284287619598962,
+            0.7488055050268652,
+            3.5518126487731934
+          ],
+          "actual_scar_world_mesh_sha256": "d58f4f78f470c24a3d6df91395a6864fa998f455f23545c7c0577e5d37272330",
+          "prior_leaf_id": 9200222
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9279126182130547,
+            0.7495531314088526,
+            3.550830125808716
+          ],
+          "actual_scar_world_mesh_sha256": "8351e4283b8f8882a8ae0261d844d26d0caadad9b0d352e40ba88f1a2dc245c3",
+          "prior_leaf_id": 9200223
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9273989523452613,
+            0.7489657777848627,
+            3.5497353076934814
+          ],
+          "actual_scar_world_mesh_sha256": "a8d018296ab9935edd83a80f5427ee7b8cf98079e4405716e35debfcd33d0d74",
+          "prior_leaf_id": 9200224
+        }
+      ],
+      "actual_source_season_clock": 2.971362227229056,
+      "axis": 3545,
+      "frame": 615,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "2fd9e18feb65c61d81cf3886445e235e7a50e92c869a700ba355f2019bbf657c",
+          "actual_intact_terminal_ring_sha256": "993f199128d2b1a1cd492819f428c3f3a6abba1e52ff274d91768da29c2e467e"
+        },
+        "2": {
+          "actual_geometry_sha256": "f8c2d614468fde4f374f7a249cda5ff5bcec727f69012ed61cf5acccfd7376ce",
+          "actual_intact_terminal_ring_sha256": "cb4d4f2700ffbd0a42304cdf8785b81cd7158a9a2add59fc0a398db7ddcffb5f"
+        }
+      }
+    },
+    {
+      "actual_annual_leaf_ids_currently_attached": [
+        {
+          "actual_world_petiole_seat": [
+            0.9245723892844869,
+            0.7383490937269935,
+            3.5524919033050537
+          ],
+          "stable_id": 9200230
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9237070983685873,
+            0.738516499653258,
+            3.550469160079956
+          ],
+          "stable_id": 9200231
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9244978221043739,
+            0.7396124520519946,
+            3.5526316165924072
+          ],
+          "stable_id": 9200232
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9240278880568136,
+            0.7403278336030993,
+            3.551690101623535
+          ],
+          "stable_id": 9200233
+        },
+        {
+          "actual_world_petiole_seat": [
+            0.9236325253295866,
+            0.7397798568958807,
+            3.5506088733673096
+          ],
+          "stable_id": 9200234
+        }
+      ],
+      "actual_annual_short_spur_lengths_m": {
+        "1": 0.0,
+        "2": 0.00247,
+        "3": 0.00221
+      },
+      "actual_discrete_leaf_scar_ids": [
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9288272902903073,
+            0.7387600467865905,
+            3.5506772994995117
+          ],
+          "actual_scar_world_mesh_sha256": "7eeac829867806414da59542369df49582b12c551b05eb89d7c296819b527a4f",
+          "prior_leaf_id": 21651
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9277582026197884,
+            0.7389488736480448,
+            3.548502206802368
+          ],
+          "actual_scar_world_mesh_sha256": "aec9421e9a9148ba2d20aafab710757c0fd314c4c75a228af75599c84d871a23",
+          "prior_leaf_id": 21652
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9288331453156059,
+            0.7401588788620445,
+            3.5507938861846924
+          ],
+          "actual_scar_world_mesh_sha256": "8f8d5c221aa5c7a1faf599da9c5db09d61b73fd7b0bdcceecbc68af7b8012904",
+          "prior_leaf_id": 21653
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.928299072335776,
+            0.740935711794277,
+            3.549764633178711
+          ],
+          "actual_scar_world_mesh_sha256": "ae98a200a0a6ab443d70bfe0c96754ee4359daa513100ccdcd685ebc85997133",
+          "prior_leaf_id": 21654
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9277591927932858,
+            0.740342858829423,
+            3.548618793487549
+          ],
+          "actual_scar_world_mesh_sha256": "e3c5b3253a11af37f21034402419f0c2e0f2fa08daa0034d83d90ee3edea8f68",
+          "prior_leaf_id": 21655
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9266124026038619,
+            0.7386124447201362,
+            3.5517003536224365
+          ],
+          "actual_scar_world_mesh_sha256": "e514ed427d6782d0424563d30554c203898825ea2e4aef092d439f1ec0f48ae2",
+          "prior_leaf_id": 9200220
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.92558955296425,
+            0.7387848969318064,
+            3.5496230125427246
+          ],
+          "actual_scar_world_mesh_sha256": "88a343a13aecd7062263d5abd2a7d442e4966eaffd72074bc452d696e950e19f",
+          "prior_leaf_id": 9200221
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9266157018550519,
+            0.7399473826935342,
+            3.5518126487731934
+          ],
+          "actual_scar_world_mesh_sha256": "0688a23d7b5198aff8be96882296bd1ecd79b4ef9fd856bde815643e302f35ce",
+          "prior_leaf_id": 9200222
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9261059222573758,
+            0.7407010780789498,
+            3.550830125808716
+          ],
+          "actual_scar_world_mesh_sha256": "3b68b307d5d7bb72e2394e39a8629f3b6987a072aa41a347faca3b52024fe5e1",
+          "prior_leaf_id": 9200223
+        },
+        {
+          "actual_scar_opacity_factor": 1.0,
+          "actual_scar_prior_host_seat_xyz": [
+            0.9255928470317907,
+            0.7401198346109212,
+            3.5497353076934814
+          ],
+          "actual_scar_world_mesh_sha256": "a8c0f389535991f2a966d958d0a949a430ee9463f26a6ed601a40528366dd2b5",
+          "prior_leaf_id": 9200224
+        }
+      ],
+      "actual_source_season_clock": 3.319999933242798,
+      "axis": 3545,
+      "frame": 640,
+      "new_annual_sections": {
+        "1": {
+          "actual_geometry_sha256": "701fcccb8e0dfb2dc3cdbea7a9cb7fd03ed34dc72c3fe7fbea0b8d14ef6a98c5",
+          "actual_intact_terminal_ring_sha256": "d0b6ab8412e73f89517635accf4638682749c6e34234fcd479c4d700b34f4cde"
+        },
+        "2": {
+          "actual_geometry_sha256": "db8b641cb88639b12d598c23f81b916e94df04f7e4ee2d5abc797ba20b15679b",
+          "actual_intact_terminal_ring_sha256": "d0ccb0a2925c9ca00cad7d1c439687992d68314e29fffa7e1c8fb3458146a461"
+        },
+        "3": {
+          "actual_geometry_sha256": "7130675323ca5821cbfe2c2c51042a57a4ebf6556fe8d7079990ffdeab054b95",
+          "actual_intact_terminal_ring_sha256": "b56fcc17229a5fc1f3a50146f3e5e32938b778d02ab6affc9a24e0fca28ae923"
+        }
+      }
+    }
+  ],
+  "annual_actual_leaf_and_scar_rows": [
+    {
+      "actual_scar_nominal_radius_m": 0.00046499999999999997,
+      "actual_tip_side": 5,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.5277299876105026,
+      "original_actual_donor_scale": 1.0798440632481392,
+      "original_first_year_leaf_id": 21644,
+      "scar_after_season_clock": 1.8492054525076214,
+      "source_spur_axis": 3543,
+      "stable_annual_leaf_id": 21644
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00046499999999999997,
+      "actual_tip_side": 5,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.5277299876105026,
+      "original_actual_donor_scale": 1.0798440632481392,
+      "original_first_year_leaf_id": 21644,
+      "scar_after_season_clock": 2.849205452507621,
+      "source_spur_axis": 3543,
+      "stable_annual_leaf_id": 9200020
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00046499999999999997,
+      "actual_tip_side": 5,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.5277299876105026,
+      "original_actual_donor_scale": 1.0798440632481392,
+      "original_first_year_leaf_id": 21644,
+      "scar_after_season_clock": 3.849205452507621,
+      "source_spur_axis": 3543,
+      "stable_annual_leaf_id": 9200030
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.0003,
+      "actual_tip_side": 4,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.6879839270991533,
+      "original_actual_donor_scale": 0.9174871187527576,
+      "original_first_year_leaf_id": 21645,
+      "scar_after_season_clock": 1.8540220449128921,
+      "source_spur_axis": 3543,
+      "stable_annual_leaf_id": 21645
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.0003,
+      "actual_tip_side": 4,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.6879839270991533,
+      "original_actual_donor_scale": 0.9174871187527576,
+      "original_first_year_leaf_id": 21645,
+      "scar_after_season_clock": 2.854022044912892,
+      "source_spur_axis": 3543,
+      "stable_annual_leaf_id": 9200021
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.0003,
+      "actual_tip_side": 4,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.6879839270991533,
+      "original_actual_donor_scale": 0.9174871187527576,
+      "original_first_year_leaf_id": 21645,
+      "scar_after_season_clock": 3.854022044912892,
+      "source_spur_axis": 3543,
+      "stable_annual_leaf_id": 9200031
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 2,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.9219179913637665,
+      "original_actual_donor_scale": 1.0443903089022935,
+      "original_first_year_leaf_id": 21646,
+      "scar_after_season_clock": 1.8610531671484292,
+      "source_spur_axis": 3543,
+      "stable_annual_leaf_id": 21646
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 2,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.9219179913637665,
+      "original_actual_donor_scale": 1.0443903089022935,
+      "original_first_year_leaf_id": 21646,
+      "scar_after_season_clock": 2.8610531671484294,
+      "source_spur_axis": 3543,
+      "stable_annual_leaf_id": 9200022
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 2,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.9219179913637665,
+      "original_actual_donor_scale": 1.0443903089022935,
+      "original_first_year_leaf_id": 21646,
+      "scar_after_season_clock": 3.8610531671484294,
+      "source_spur_axis": 3543,
+      "stable_annual_leaf_id": 9200032
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.0003,
+      "actual_tip_side": 1,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.014393394361307044,
+      "original_actual_donor_scale": 0.8340938785444683,
+      "original_first_year_leaf_id": 21647,
+      "scar_after_season_clock": 1.8337766078609234,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 21647
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.0003,
+      "actual_tip_side": 1,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.014393394361307044,
+      "original_actual_donor_scale": 0.8340938785444683,
+      "original_first_year_leaf_id": 21647,
+      "scar_after_season_clock": 2.8337766078609232,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 9200120
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.0003,
+      "actual_tip_side": 1,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.014393394361307044,
+      "original_actual_donor_scale": 0.8340938785444683,
+      "original_first_year_leaf_id": 21647,
+      "scar_after_season_clock": 3.8337766078609232,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 9200130
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 0,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.8465550433617132,
+      "original_actual_donor_scale": 0.8369916391338769,
+      "original_first_year_leaf_id": 21648,
+      "scar_after_season_clock": 1.8587880583832797,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 21648
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 0,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.8465550433617132,
+      "original_actual_donor_scale": 0.8369916391338769,
+      "original_first_year_leaf_id": 21648,
+      "scar_after_season_clock": 2.8587880583832797,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 9200121
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 0,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.8465550433617132,
+      "original_actual_donor_scale": 0.8369916391338769,
+      "original_first_year_leaf_id": 21648,
+      "scar_after_season_clock": 3.8587880583832797,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 9200131
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00041,
+      "actual_tip_side": 4,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.4561664588990999,
+      "original_actual_donor_scale": 0.8365606932146463,
+      "original_first_year_leaf_id": 21649,
+      "scar_after_season_clock": 1.8470545390886712,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 21649
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00041,
+      "actual_tip_side": 4,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.4561664588990999,
+      "original_actual_donor_scale": 0.8365606932146463,
+      "original_first_year_leaf_id": 21649,
+      "scar_after_season_clock": 2.847054539088671,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 9200122
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00041,
+      "actual_tip_side": 4,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.4561664588990999,
+      "original_actual_donor_scale": 0.8365606932146463,
+      "original_first_year_leaf_id": 21649,
+      "scar_after_season_clock": 3.847054539088671,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 9200132
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00046499999999999997,
+      "actual_tip_side": 3,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.47098882833226774,
+      "original_actual_donor_scale": 1.0182377997058751,
+      "original_first_year_leaf_id": 21650,
+      "scar_after_season_clock": 1.8475000402243547,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 21650
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00046499999999999997,
+      "actual_tip_side": 3,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.47098882833226774,
+      "original_actual_donor_scale": 1.0182377997058751,
+      "original_first_year_leaf_id": 21650,
+      "scar_after_season_clock": 2.8475000402243547,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 9200123
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00046499999999999997,
+      "actual_tip_side": 3,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.47098882833226774,
+      "original_actual_donor_scale": 1.0182377997058751,
+      "original_first_year_leaf_id": 21650,
+      "scar_after_season_clock": 3.8475000402243547,
+      "source_spur_axis": 3544,
+      "stable_annual_leaf_id": 9200133
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 1,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.802887067170295,
+      "original_actual_donor_scale": 1.000533393690045,
+      "original_first_year_leaf_id": 21651,
+      "scar_after_season_clock": 1.8574755736908704,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 21651
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 1,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.802887067170295,
+      "original_actual_donor_scale": 1.000533393690045,
+      "original_first_year_leaf_id": 21651,
+      "scar_after_season_clock": 2.8574755736908704,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 9200220
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 1,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.802887067170295,
+      "original_actual_donor_scale": 1.000533393690045,
+      "original_first_year_leaf_id": 21651,
+      "scar_after_season_clock": 3.8574755736908704,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 9200230
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00041,
+      "actual_tip_side": 5,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.5681277073756434,
+      "original_actual_donor_scale": 0.9247166965232878,
+      "original_first_year_leaf_id": 21652,
+      "scar_after_season_clock": 1.8504196463728821,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 21652
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00041,
+      "actual_tip_side": 5,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.5681277073756434,
+      "original_actual_donor_scale": 0.9247166965232878,
+      "original_first_year_leaf_id": 21652,
+      "scar_after_season_clock": 2.8504196463728824,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 9200221
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00041,
+      "actual_tip_side": 5,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.5681277073756434,
+      "original_actual_donor_scale": 0.9247166965232878,
+      "original_first_year_leaf_id": 21652,
+      "scar_after_season_clock": 3.8504196463728824,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 9200231
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00046499999999999997,
+      "actual_tip_side": 2,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.43736250972741353,
+      "original_actual_donor_scale": 1.0936800736562053,
+      "original_first_year_leaf_id": 21653,
+      "scar_after_season_clock": 1.8464893675923673,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 21653
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00046499999999999997,
+      "actual_tip_side": 2,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.43736250972741353,
+      "original_actual_donor_scale": 1.0936800736562053,
+      "original_first_year_leaf_id": 21653,
+      "scar_after_season_clock": 2.846489367592367,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 9200222
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00046499999999999997,
+      "actual_tip_side": 2,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.43736250972741353,
+      "original_actual_donor_scale": 1.0936800736562053,
+      "original_first_year_leaf_id": 21653,
+      "scar_after_season_clock": 3.846489367592367,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 9200232
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.0003,
+      "actual_tip_side": 3,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.6832086912614483,
+      "original_actual_donor_scale": 0.9484378176594939,
+      "original_first_year_leaf_id": 21654,
+      "scar_after_season_clock": 1.853878520424554,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 21654
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.0003,
+      "actual_tip_side": 3,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.6832086912614483,
+      "original_actual_donor_scale": 0.9484378176594939,
+      "original_first_year_leaf_id": 21654,
+      "scar_after_season_clock": 2.853878520424554,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 9200223
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.0003,
+      "actual_tip_side": 3,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.6832086912614483,
+      "original_actual_donor_scale": 0.9484378176594939,
+      "original_first_year_leaf_id": 21654,
+      "scar_after_season_clock": 3.853878520424554,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 9200233
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 4,
+      "annual_cycle": 1,
+      "annual_leaf_phase": 0.7724252793818708,
+      "original_actual_donor_scale": 0.9417634921340616,
+      "original_first_year_leaf_id": 21655,
+      "scar_after_season_clock": 1.8565600141971015,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 21655
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 4,
+      "annual_cycle": 2,
+      "annual_leaf_phase": 0.7724252793818708,
+      "original_actual_donor_scale": 0.9417634921340616,
+      "original_first_year_leaf_id": 21655,
+      "scar_after_season_clock": 2.8565600141971013,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 9200224
+    },
+    {
+      "actual_scar_nominal_radius_m": 0.00035499999999999996,
+      "actual_tip_side": 4,
+      "annual_cycle": 3,
+      "annual_leaf_phase": 0.7724252793818708,
+      "original_actual_donor_scale": 0.9417634921340616,
+      "original_first_year_leaf_id": 21655,
+      "scar_after_season_clock": 3.8565600141971013,
+      "source_spur_axis": 3545,
+      "stable_annual_leaf_id": 9200234
+    }
+  ],
+  "schema": "anuxeve.ginkgo.tagged-short-spur-annual-scar-renewal-v5-source-plan",
+  "scope": "Three real persistent spur axes retain original first-year leaf identities and sites. Subsequent annual millimetre new internode develops new actual terminal petiole sites and unique leaf actor IDs; old abscission scars remain discrete on true previous ring, fade in smoothly after fall. Full source intersections and actual native branch graft/optics pending."
+}

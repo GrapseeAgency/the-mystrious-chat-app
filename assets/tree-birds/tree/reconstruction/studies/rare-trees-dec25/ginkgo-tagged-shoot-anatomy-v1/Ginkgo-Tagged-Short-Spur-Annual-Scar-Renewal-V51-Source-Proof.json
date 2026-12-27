@@ -1,0 +1,11 @@
+{
+  "actual_maximum_scar_center_from_true_prior_petiole_seat_m": 0.0008088429743564446,
+  "actual_minimum_both_diagonal_scar_support_m": 2.4000004928489363e-05,
+  "actual_new_distinct_annual_leaf_ids": 24,
+  "actual_original_first_leaf_ids_preserved": 12,
+  "actual_original_persistent_spurs": 3,
+  "actual_plan_sha256": "2af91e35f1f517a662cdfcdd8e87c175d0b46d8ed7614e78e67e23b6cdacf862",
+  "actual_source_visible_scar_frame_witnesses": 3891,
+  "schema": "anuxeve.ginkgo.tagged-short-spur-annual-scar-renewal-v51-source-proof",
+  "scope": "Actual three tagged short-spur new annual internodes and persistent individual prior leaf scars; all actual integer saved-clock source dates. Source geometry contact and native visual acceptance separate."
+}

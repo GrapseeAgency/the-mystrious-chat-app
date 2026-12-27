@@ -1,0 +1,4549 @@
+{
+  "actual_attached_donor_frame_witness_count": 3388,
+  "actual_far_contact_points": 35904,
+  "actual_far_contact_witnesses": [
+    {
+      "actual_far_intersections": 118,
+      "actual_max_contact_distance_m": 0.12741396650287448,
+      "donor_diagonal": 0,
+      "frame": 223,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 118,
+      "actual_max_contact_distance_m": 0.12741396650287448,
+      "donor_diagonal": 1,
+      "frame": 223,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 118,
+      "actual_max_contact_distance_m": 0.12742044441480935,
+      "donor_diagonal": 0,
+      "frame": 223,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 118,
+      "actual_max_contact_distance_m": 0.12742044441480935,
+      "donor_diagonal": 1,
+      "frame": 223,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 36,
+      "actual_max_contact_distance_m": 0.036195877745865745,
+      "donor_diagonal": 0,
+      "frame": 224,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 36,
+      "actual_max_contact_distance_m": 0.036195877745865745,
+      "donor_diagonal": 1,
+      "frame": 224,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 32,
+      "actual_max_contact_distance_m": 0.03619125892215581,
+      "donor_diagonal": 0,
+      "frame": 224,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 32,
+      "actual_max_contact_distance_m": 0.03619125892215581,
+      "donor_diagonal": 1,
+      "frame": 224,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 54,
+      "actual_max_contact_distance_m": 0.050023798046266214,
+      "donor_diagonal": 0,
+      "frame": 225,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 54,
+      "actual_max_contact_distance_m": 0.049939876357014225,
+      "donor_diagonal": 1,
+      "frame": 225,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 50,
+      "actual_max_contact_distance_m": 0.050023798046266214,
+      "donor_diagonal": 0,
+      "frame": 225,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 50,
+      "actual_max_contact_distance_m": 0.049939876357014225,
+      "donor_diagonal": 1,
+      "frame": 225,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 126,
+      "actual_max_contact_distance_m": 0.052969955723969,
+      "donor_diagonal": 0,
+      "frame": 226,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 142,
+      "actual_max_contact_distance_m": 0.052969955723969,
+      "donor_diagonal": 1,
+      "frame": 226,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 132,
+      "actual_max_contact_distance_m": 0.052969955723969,
+      "donor_diagonal": 0,
+      "frame": 226,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 148,
+      "actual_max_contact_distance_m": 0.052969955723969,
+      "donor_diagonal": 1,
+      "frame": 226,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 132,
+      "actual_max_contact_distance_m": 0.05344872813488429,
+      "donor_diagonal": 0,
+      "frame": 227,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 148,
+      "actual_max_contact_distance_m": 0.05344872813488429,
+      "donor_diagonal": 1,
+      "frame": 227,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 138,
+      "actual_max_contact_distance_m": 0.05344872813488429,
+      "donor_diagonal": 0,
+      "frame": 227,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 154,
+      "actual_max_contact_distance_m": 0.05344872813488429,
+      "donor_diagonal": 1,
+      "frame": 227,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 62,
+      "actual_max_contact_distance_m": 0.051392031929214675,
+      "donor_diagonal": 0,
+      "frame": 228,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 66,
+      "actual_max_contact_distance_m": 0.051169258279739255,
+      "donor_diagonal": 1,
+      "frame": 228,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 54,
+      "actual_max_contact_distance_m": 0.051392031929214675,
+      "donor_diagonal": 0,
+      "frame": 228,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 58,
+      "actual_max_contact_distance_m": 0.051169258279739255,
+      "donor_diagonal": 1,
+      "frame": 228,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 20,
+      "actual_max_contact_distance_m": 0.035533025577242604,
+      "donor_diagonal": 0,
+      "frame": 229,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 20,
+      "actual_max_contact_distance_m": 0.0355330255772993,
+      "donor_diagonal": 1,
+      "frame": 229,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 24,
+      "actual_max_contact_distance_m": 0.035533025577242604,
+      "donor_diagonal": 0,
+      "frame": 229,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 24,
+      "actual_max_contact_distance_m": 0.0355330255772993,
+      "donor_diagonal": 1,
+      "frame": 229,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 14,
+      "actual_max_contact_distance_m": 0.12290446095974483,
+      "donor_diagonal": 0,
+      "frame": 234,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 14,
+      "actual_max_contact_distance_m": 0.12290446095974483,
+      "donor_diagonal": 1,
+      "frame": 234,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 14,
+      "actual_max_contact_distance_m": 0.12290532934867941,
+      "donor_diagonal": 0,
+      "frame": 234,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 14,
+      "actual_max_contact_distance_m": 0.12290532934867941,
+      "donor_diagonal": 1,
+      "frame": 234,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 26,
+      "actual_max_contact_distance_m": 0.12632866206243565,
+      "donor_diagonal": 0,
+      "frame": 235,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 22,
+      "actual_max_contact_distance_m": 0.12632866206243565,
+      "donor_diagonal": 1,
+      "frame": 235,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 24,
+      "actual_max_contact_distance_m": 0.12634341177219416,
+      "donor_diagonal": 0,
+      "frame": 235,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 20,
+      "actual_max_contact_distance_m": 0.12634341177219416,
+      "donor_diagonal": 1,
+      "frame": 235,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 26,
+      "actual_max_contact_distance_m": 0.08197389059462022,
+      "donor_diagonal": 0,
+      "frame": 235,
+      "source_wood_diagonal": 0,
+      "stable_id": 21645
+    },
+    {
+      "actual_far_intersections": 26,
+      "actual_max_contact_distance_m": 0.08197389059462022,
+      "donor_diagonal": 1,
+      "frame": 235,
+      "source_wood_diagonal": 0,
+      "stable_id": 21645
+    },
+    {
+      "actual_far_intersections": 26,
+      "actual_max_contact_distance_m": 0.081973924763257,
+      "donor_diagonal": 0,
+      "frame": 235,
+      "source_wood_diagonal": 1,
+      "stable_id": 21645
+    },
+    {
+      "actual_far_intersections": 26,
+      "actual_max_contact_distance_m": 0.081973924763257,
+      "donor_diagonal": 1,
+      "frame": 235,
+      "source_wood_diagonal": 1,
+      "stable_id": 21645
+    },
+    {
+      "actual_far_intersections": 10,
+      "actual_max_contact_distance_m": 0.12667782397884614,
+      "donor_diagonal": 0,
+      "frame": 236,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 10,
+      "actual_max_contact_distance_m": 0.12667782397884614,
+      "donor_diagonal": 1,
+      "frame": 236,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.12668842903204386,
+      "donor_diagonal": 0,
+      "frame": 236,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.12668842903204386,
+      "donor_diagonal": 1,
+      "frame": 236,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 56,
+      "actual_max_contact_distance_m": 0.0813176622812887,
+      "donor_diagonal": 0,
+      "frame": 236,
+      "source_wood_diagonal": 0,
+      "stable_id": 21645
+    },
+    {
+      "actual_far_intersections": 56,
+      "actual_max_contact_distance_m": 0.0813176622812887,
+      "donor_diagonal": 1,
+      "frame": 236,
+      "source_wood_diagonal": 0,
+      "stable_id": 21645
+    },
+    {
+      "actual_far_intersections": 56,
+      "actual_max_contact_distance_m": 0.08131776752872381,
+      "donor_diagonal": 0,
+      "frame": 236,
+      "source_wood_diagonal": 1,
+      "stable_id": 21645
+    },
+    {
+      "actual_far_intersections": 56,
+      "actual_max_contact_distance_m": 0.08131776752872381,
+      "donor_diagonal": 1,
+      "frame": 236,
+      "source_wood_diagonal": 1,
+      "stable_id": 21645
+    },
+    {
+      "actual_far_intersections": 4,
+      "actual_max_contact_distance_m": 0.12776362094571278,
+      "donor_diagonal": 0,
+      "frame": 249,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 4,
+      "actual_max_contact_distance_m": 0.12776362094571278,
+      "donor_diagonal": 1,
+      "frame": 249,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 4,
+      "actual_max_contact_distance_m": 0.12776359973786228,
+      "donor_diagonal": 0,
+      "frame": 249,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 4,
+      "actual_max_contact_distance_m": 0.12776359973786228,
+      "donor_diagonal": 1,
+      "frame": 249,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 40,
+      "actual_max_contact_distance_m": 0.03745105382345671,
+      "donor_diagonal": 0,
+      "frame": 250,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 36,
+      "actual_max_contact_distance_m": 0.03745105382345671,
+      "donor_diagonal": 1,
+      "frame": 250,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 36,
+      "actual_max_contact_distance_m": 0.0374462738781814,
+      "donor_diagonal": 0,
+      "frame": 250,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 32,
+      "actual_max_contact_distance_m": 0.0374462738781814,
+      "donor_diagonal": 1,
+      "frame": 250,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 82,
+      "actual_max_contact_distance_m": 0.05196493028924109,
+      "donor_diagonal": 0,
+      "frame": 251,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 90,
+      "actual_max_contact_distance_m": 0.05196493028924109,
+      "donor_diagonal": 1,
+      "frame": 251,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 90,
+      "actual_max_contact_distance_m": 0.051957132618459016,
+      "donor_diagonal": 0,
+      "frame": 251,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 98,
+      "actual_max_contact_distance_m": 0.051957132618459016,
+      "donor_diagonal": 1,
+      "frame": 251,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 162,
+      "actual_max_contact_distance_m": 0.05532559072553652,
+      "donor_diagonal": 0,
+      "frame": 252,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 178,
+      "actual_max_contact_distance_m": 0.05532559072553652,
+      "donor_diagonal": 1,
+      "frame": 252,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 178,
+      "actual_max_contact_distance_m": 0.0553114352632403,
+      "donor_diagonal": 0,
+      "frame": 252,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 194,
+      "actual_max_contact_distance_m": 0.0553114352632403,
+      "donor_diagonal": 1,
+      "frame": 252,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 162,
+      "actual_max_contact_distance_m": 0.05613219914540072,
+      "donor_diagonal": 0,
+      "frame": 253,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 178,
+      "actual_max_contact_distance_m": 0.05613219914540072,
+      "donor_diagonal": 1,
+      "frame": 253,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 174,
+      "actual_max_contact_distance_m": 0.056116343636096994,
+      "donor_diagonal": 0,
+      "frame": 253,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 190,
+      "actual_max_contact_distance_m": 0.056116343636096994,
+      "donor_diagonal": 1,
+      "frame": 253,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 136,
+      "actual_max_contact_distance_m": 0.05436246691288476,
+      "donor_diagonal": 0,
+      "frame": 254,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 160,
+      "actual_max_contact_distance_m": 0.05436246691288476,
+      "donor_diagonal": 1,
+      "frame": 254,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 140,
+      "actual_max_contact_distance_m": 0.05436246691288476,
+      "donor_diagonal": 0,
+      "frame": 254,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 164,
+      "actual_max_contact_distance_m": 0.05436246691288476,
+      "donor_diagonal": 1,
+      "frame": 254,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.0367862919127173,
+      "donor_diagonal": 0,
+      "frame": 255,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.0367862919127173,
+      "donor_diagonal": 1,
+      "frame": 255,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 48,
+      "actual_max_contact_distance_m": 0.03678225391428846,
+      "donor_diagonal": 0,
+      "frame": 255,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 48,
+      "actual_max_contact_distance_m": 0.03678225391428846,
+      "donor_diagonal": 1,
+      "frame": 255,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.12760555297397524,
+      "donor_diagonal": 0,
+      "frame": 262,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.12760555297397524,
+      "donor_diagonal": 1,
+      "frame": 262,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.1276057631169908,
+      "donor_diagonal": 0,
+      "frame": 262,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.1276057631169908,
+      "donor_diagonal": 1,
+      "frame": 262,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 20,
+      "actual_max_contact_distance_m": 0.03741357321895748,
+      "donor_diagonal": 0,
+      "frame": 276,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 20,
+      "actual_max_contact_distance_m": 0.03741357321895748,
+      "donor_diagonal": 1,
+      "frame": 276,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 24,
+      "actual_max_contact_distance_m": 0.03741141639397015,
+      "donor_diagonal": 0,
+      "frame": 276,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 24,
+      "actual_max_contact_distance_m": 0.03741141639397015,
+      "donor_diagonal": 1,
+      "frame": 276,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.03803049567431339,
+      "donor_diagonal": 0,
+      "frame": 277,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.03803049567431339,
+      "donor_diagonal": 1,
+      "frame": 277,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 44,
+      "actual_max_contact_distance_m": 0.03802583707773192,
+      "donor_diagonal": 0,
+      "frame": 277,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 44,
+      "actual_max_contact_distance_m": 0.03802583707773192,
+      "donor_diagonal": 1,
+      "frame": 277,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 130,
+      "actual_max_contact_distance_m": 0.053087061389766384,
+      "donor_diagonal": 0,
+      "frame": 278,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 146,
+      "actual_max_contact_distance_m": 0.053087061389766384,
+      "donor_diagonal": 1,
+      "frame": 278,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 136,
+      "actual_max_contact_distance_m": 0.053087061389766384,
+      "donor_diagonal": 0,
+      "frame": 278,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 156,
+      "actual_max_contact_distance_m": 0.053087061389766384,
+      "donor_diagonal": 1,
+      "frame": 278,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 168,
+      "actual_max_contact_distance_m": 0.05534076024217021,
+      "donor_diagonal": 0,
+      "frame": 279,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 192,
+      "actual_max_contact_distance_m": 0.05534076024217021,
+      "donor_diagonal": 1,
+      "frame": 279,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 172,
+      "actual_max_contact_distance_m": 0.055337166434473874,
+      "donor_diagonal": 0,
+      "frame": 279,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 192,
+      "actual_max_contact_distance_m": 0.055337166434473874,
+      "donor_diagonal": 1,
+      "frame": 279,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 118,
+      "actual_max_contact_distance_m": 0.05344549555952536,
+      "donor_diagonal": 0,
+      "frame": 280,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 134,
+      "actual_max_contact_distance_m": 0.05344549555952536,
+      "donor_diagonal": 1,
+      "frame": 280,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 126,
+      "actual_max_contact_distance_m": 0.05344549555952536,
+      "donor_diagonal": 0,
+      "frame": 280,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 142,
+      "actual_max_contact_distance_m": 0.05344549555952536,
+      "donor_diagonal": 1,
+      "frame": 280,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.03694090177181894,
+      "donor_diagonal": 0,
+      "frame": 281,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.03694090177181894,
+      "donor_diagonal": 1,
+      "frame": 281,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 48,
+      "actual_max_contact_distance_m": 0.036937091690638364,
+      "donor_diagonal": 0,
+      "frame": 281,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 48,
+      "actual_max_contact_distance_m": 0.036937091690638364,
+      "donor_diagonal": 1,
+      "frame": 281,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.1277724543949109,
+      "donor_diagonal": 0,
+      "frame": 288,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.1277724543949109,
+      "donor_diagonal": 1,
+      "frame": 288,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.12777551159129866,
+      "donor_diagonal": 0,
+      "frame": 288,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.12777551159129866,
+      "donor_diagonal": 1,
+      "frame": 288,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.037678771378763125,
+      "donor_diagonal": 0,
+      "frame": 303,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.037678771378763125,
+      "donor_diagonal": 1,
+      "frame": 303,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 48,
+      "actual_max_contact_distance_m": 0.03767493263216588,
+      "donor_diagonal": 0,
+      "frame": 303,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 48,
+      "actual_max_contact_distance_m": 0.03767493263216588,
+      "donor_diagonal": 1,
+      "frame": 303,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 86,
+      "actual_max_contact_distance_m": 0.05219188711779522,
+      "donor_diagonal": 0,
+      "frame": 304,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 98,
+      "actual_max_contact_distance_m": 0.05219188711779522,
+      "donor_diagonal": 1,
+      "frame": 304,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 96,
+      "actual_max_contact_distance_m": 0.05218364957139405,
+      "donor_diagonal": 0,
+      "frame": 304,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 108,
+      "actual_max_contact_distance_m": 0.05218364957139405,
+      "donor_diagonal": 1,
+      "frame": 304,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 140,
+      "actual_max_contact_distance_m": 0.05499182802503198,
+      "donor_diagonal": 0,
+      "frame": 305,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 164,
+      "actual_max_contact_distance_m": 0.05499182803289996,
+      "donor_diagonal": 1,
+      "frame": 305,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 148,
+      "actual_max_contact_distance_m": 0.05499182802503198,
+      "donor_diagonal": 0,
+      "frame": 305,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 172,
+      "actual_max_contact_distance_m": 0.05499182803289996,
+      "donor_diagonal": 1,
+      "frame": 305,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 120,
+      "actual_max_contact_distance_m": 0.053658665504540654,
+      "donor_diagonal": 0,
+      "frame": 306,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 136,
+      "actual_max_contact_distance_m": 0.053658665504540654,
+      "donor_diagonal": 1,
+      "frame": 306,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 130,
+      "actual_max_contact_distance_m": 0.053658665504540654,
+      "donor_diagonal": 0,
+      "frame": 306,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 146,
+      "actual_max_contact_distance_m": 0.053658665504540654,
+      "donor_diagonal": 1,
+      "frame": 306,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.03703309636156199,
+      "donor_diagonal": 0,
+      "frame": 307,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.03703309636156199,
+      "donor_diagonal": 1,
+      "frame": 307,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 48,
+      "actual_max_contact_distance_m": 0.03702943832086819,
+      "donor_diagonal": 0,
+      "frame": 307,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 48,
+      "actual_max_contact_distance_m": 0.03702943832086819,
+      "donor_diagonal": 1,
+      "frame": 307,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 8,
+      "actual_max_contact_distance_m": 0.1277300555159105,
+      "donor_diagonal": 0,
+      "frame": 314,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 8,
+      "actual_max_contact_distance_m": 0.1277300555159105,
+      "donor_diagonal": 1,
+      "frame": 314,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 8,
+      "actual_max_contact_distance_m": 0.12772927087335137,
+      "donor_diagonal": 0,
+      "frame": 314,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 8,
+      "actual_max_contact_distance_m": 0.12772927087335137,
+      "donor_diagonal": 1,
+      "frame": 314,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 70,
+      "actual_max_contact_distance_m": 0.0765038440312844,
+      "donor_diagonal": 0,
+      "frame": 329,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 70,
+      "actual_max_contact_distance_m": 0.0765038440312844,
+      "donor_diagonal": 1,
+      "frame": 329,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.07363714518289363,
+      "donor_diagonal": 0,
+      "frame": 329,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.07356746712638308,
+      "donor_diagonal": 1,
+      "frame": 329,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 158,
+      "actual_max_contact_distance_m": 0.05461566130087004,
+      "donor_diagonal": 0,
+      "frame": 330,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 174,
+      "actual_max_contact_distance_m": 0.05461566130087004,
+      "donor_diagonal": 1,
+      "frame": 330,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 162,
+      "actual_max_contact_distance_m": 0.05461050646124511,
+      "donor_diagonal": 0,
+      "frame": 330,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 178,
+      "actual_max_contact_distance_m": 0.05461050646124511,
+      "donor_diagonal": 1,
+      "frame": 330,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 180,
+      "actual_max_contact_distance_m": 0.05670870294582807,
+      "donor_diagonal": 0,
+      "frame": 331,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 196,
+      "actual_max_contact_distance_m": 0.05670870294582807,
+      "donor_diagonal": 1,
+      "frame": 331,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 180,
+      "actual_max_contact_distance_m": 0.05670870294582807,
+      "donor_diagonal": 0,
+      "frame": 331,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 196,
+      "actual_max_contact_distance_m": 0.05670870294582807,
+      "donor_diagonal": 1,
+      "frame": 331,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 170,
+      "actual_max_contact_distance_m": 0.05694168009110135,
+      "donor_diagonal": 0,
+      "frame": 332,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 186,
+      "actual_max_contact_distance_m": 0.05694168009110135,
+      "donor_diagonal": 1,
+      "frame": 332,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 178,
+      "actual_max_contact_distance_m": 0.05694168009110135,
+      "donor_diagonal": 0,
+      "frame": 332,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 194,
+      "actual_max_contact_distance_m": 0.05694168009110135,
+      "donor_diagonal": 1,
+      "frame": 332,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 128,
+      "actual_max_contact_distance_m": 0.05446302643181122,
+      "donor_diagonal": 0,
+      "frame": 333,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 148,
+      "actual_max_contact_distance_m": 0.05446302643181122,
+      "donor_diagonal": 1,
+      "frame": 333,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 136,
+      "actual_max_contact_distance_m": 0.05446302643181122,
+      "donor_diagonal": 0,
+      "frame": 333,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 156,
+      "actual_max_contact_distance_m": 0.05446302643181122,
+      "donor_diagonal": 1,
+      "frame": 333,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 28,
+      "actual_max_contact_distance_m": 0.037134457754975175,
+      "donor_diagonal": 0,
+      "frame": 334,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 28,
+      "actual_max_contact_distance_m": 0.037134457754975175,
+      "donor_diagonal": 1,
+      "frame": 334,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 32,
+      "actual_max_contact_distance_m": 0.03713299800001679,
+      "donor_diagonal": 0,
+      "frame": 334,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 32,
+      "actual_max_contact_distance_m": 0.03713299800001679,
+      "donor_diagonal": 1,
+      "frame": 334,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 56,
+      "actual_max_contact_distance_m": 0.038177080765263195,
+      "donor_diagonal": 0,
+      "frame": 355,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 56,
+      "actual_max_contact_distance_m": 0.038177080765263195,
+      "donor_diagonal": 1,
+      "frame": 355,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.038171634347609444,
+      "donor_diagonal": 0,
+      "frame": 355,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.038171634347609444,
+      "donor_diagonal": 1,
+      "frame": 355,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 120,
+      "actual_max_contact_distance_m": 0.05273988563559634,
+      "donor_diagonal": 0,
+      "frame": 356,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 136,
+      "actual_max_contact_distance_m": 0.05273988563559634,
+      "donor_diagonal": 1,
+      "frame": 356,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 130,
+      "actual_max_contact_distance_m": 0.05273988563559634,
+      "donor_diagonal": 0,
+      "frame": 356,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 146,
+      "actual_max_contact_distance_m": 0.05273988563559634,
+      "donor_diagonal": 1,
+      "frame": 356,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 168,
+      "actual_max_contact_distance_m": 0.05606612912109426,
+      "donor_diagonal": 0,
+      "frame": 357,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 188,
+      "actual_max_contact_distance_m": 0.05606612912109426,
+      "donor_diagonal": 1,
+      "frame": 357,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 176,
+      "actual_max_contact_distance_m": 0.05606612912109426,
+      "donor_diagonal": 0,
+      "frame": 357,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 192,
+      "actual_max_contact_distance_m": 0.05606612912109426,
+      "donor_diagonal": 1,
+      "frame": 357,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 170,
+      "actual_max_contact_distance_m": 0.056755176569651775,
+      "donor_diagonal": 0,
+      "frame": 358,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 186,
+      "actual_max_contact_distance_m": 0.056755176569651775,
+      "donor_diagonal": 1,
+      "frame": 358,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 178,
+      "actual_max_contact_distance_m": 0.056755176569651775,
+      "donor_diagonal": 0,
+      "frame": 358,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 194,
+      "actual_max_contact_distance_m": 0.056755176569651775,
+      "donor_diagonal": 1,
+      "frame": 358,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 134,
+      "actual_max_contact_distance_m": 0.03387731624820884,
+      "donor_diagonal": 0,
+      "frame": 460,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 136,
+      "actual_max_contact_distance_m": 0.03387731624820884,
+      "donor_diagonal": 1,
+      "frame": 460,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 132,
+      "actual_max_contact_distance_m": 0.03387550262372272,
+      "donor_diagonal": 0,
+      "frame": 460,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 134,
+      "actual_max_contact_distance_m": 0.03387550262372272,
+      "donor_diagonal": 1,
+      "frame": 460,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 544,
+      "actual_max_contact_distance_m": 0.042976430658866825,
+      "donor_diagonal": 0,
+      "frame": 461,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 540,
+      "actual_max_contact_distance_m": 0.042976430658866825,
+      "donor_diagonal": 1,
+      "frame": 461,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 462,
+      "actual_max_contact_distance_m": 0.042976430658866825,
+      "donor_diagonal": 0,
+      "frame": 461,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 458,
+      "actual_max_contact_distance_m": 0.042976430658866825,
+      "donor_diagonal": 1,
+      "frame": 461,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 600,
+      "actual_max_contact_distance_m": 0.05338147735432305,
+      "donor_diagonal": 0,
+      "frame": 462,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 584,
+      "actual_max_contact_distance_m": 0.05338147735432305,
+      "donor_diagonal": 1,
+      "frame": 462,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 504,
+      "actual_max_contact_distance_m": 0.053387170840785654,
+      "donor_diagonal": 0,
+      "frame": 462,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 488,
+      "actual_max_contact_distance_m": 0.053387170840785654,
+      "donor_diagonal": 1,
+      "frame": 462,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 616,
+      "actual_max_contact_distance_m": 0.05977849448235808,
+      "donor_diagonal": 0,
+      "frame": 463,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 580,
+      "actual_max_contact_distance_m": 0.05981359083535442,
+      "donor_diagonal": 1,
+      "frame": 463,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 560,
+      "actual_max_contact_distance_m": 0.05977849448235808,
+      "donor_diagonal": 0,
+      "frame": 463,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 540,
+      "actual_max_contact_distance_m": 0.05981359083535442,
+      "donor_diagonal": 1,
+      "frame": 463,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 594,
+      "actual_max_contact_distance_m": 0.05555854738648248,
+      "donor_diagonal": 0,
+      "frame": 464,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 582,
+      "actual_max_contact_distance_m": 0.05555854738648248,
+      "donor_diagonal": 1,
+      "frame": 464,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 576,
+      "actual_max_contact_distance_m": 0.05555280448183625,
+      "donor_diagonal": 0,
+      "frame": 464,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 572,
+      "actual_max_contact_distance_m": 0.05555280448183625,
+      "donor_diagonal": 1,
+      "frame": 464,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 218,
+      "actual_max_contact_distance_m": 0.05104537405442694,
+      "donor_diagonal": 0,
+      "frame": 465,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 238,
+      "actual_max_contact_distance_m": 0.05106802357217363,
+      "donor_diagonal": 1,
+      "frame": 465,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 196,
+      "actual_max_contact_distance_m": 0.050464798570959715,
+      "donor_diagonal": 0,
+      "frame": 465,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 208,
+      "actual_max_contact_distance_m": 0.050464798570959715,
+      "donor_diagonal": 1,
+      "frame": 465,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 28,
+      "actual_max_contact_distance_m": 0.037919217927755475,
+      "donor_diagonal": 0,
+      "frame": 486,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 28,
+      "actual_max_contact_distance_m": 0.037919217927755475,
+      "donor_diagonal": 1,
+      "frame": 486,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 32,
+      "actual_max_contact_distance_m": 0.03791533561861267,
+      "donor_diagonal": 0,
+      "frame": 486,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 32,
+      "actual_max_contact_distance_m": 0.03791533561861267,
+      "donor_diagonal": 1,
+      "frame": 486,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 58,
+      "actual_max_contact_distance_m": 0.05024691150263052,
+      "donor_diagonal": 0,
+      "frame": 487,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 58,
+      "actual_max_contact_distance_m": 0.05013479482911236,
+      "donor_diagonal": 1,
+      "frame": 487,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 58,
+      "actual_max_contact_distance_m": 0.05024691150263052,
+      "donor_diagonal": 0,
+      "frame": 487,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 58,
+      "actual_max_contact_distance_m": 0.05013479482911236,
+      "donor_diagonal": 1,
+      "frame": 487,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 154,
+      "actual_max_contact_distance_m": 0.05444498092864213,
+      "donor_diagonal": 0,
+      "frame": 488,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 170,
+      "actual_max_contact_distance_m": 0.05444498092864213,
+      "donor_diagonal": 1,
+      "frame": 488,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 162,
+      "actual_max_contact_distance_m": 0.05444264576919864,
+      "donor_diagonal": 0,
+      "frame": 488,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 178,
+      "actual_max_contact_distance_m": 0.05444264576919864,
+      "donor_diagonal": 1,
+      "frame": 488,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 156,
+      "actual_max_contact_distance_m": 0.0552567350903372,
+      "donor_diagonal": 0,
+      "frame": 489,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 172,
+      "actual_max_contact_distance_m": 0.0552567350903372,
+      "donor_diagonal": 1,
+      "frame": 489,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 164,
+      "actual_max_contact_distance_m": 0.05524990913870392,
+      "donor_diagonal": 0,
+      "frame": 489,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 180,
+      "actual_max_contact_distance_m": 0.05524990913870392,
+      "donor_diagonal": 1,
+      "frame": 489,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 110,
+      "actual_max_contact_distance_m": 0.053174021002665765,
+      "donor_diagonal": 0,
+      "frame": 490,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 126,
+      "actual_max_contact_distance_m": 0.053174021002665765,
+      "donor_diagonal": 1,
+      "frame": 490,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 116,
+      "actual_max_contact_distance_m": 0.053163888661249034,
+      "donor_diagonal": 0,
+      "frame": 490,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 132,
+      "actual_max_contact_distance_m": 0.053163888661249034,
+      "donor_diagonal": 1,
+      "frame": 490,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 36,
+      "actual_max_contact_distance_m": 0.03703813980951205,
+      "donor_diagonal": 0,
+      "frame": 491,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 36,
+      "actual_max_contact_distance_m": 0.03703813980951205,
+      "donor_diagonal": 1,
+      "frame": 491,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 32,
+      "actual_max_contact_distance_m": 0.03703604090346268,
+      "donor_diagonal": 0,
+      "frame": 491,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 32,
+      "actual_max_contact_distance_m": 0.03703604090346268,
+      "donor_diagonal": 1,
+      "frame": 491,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 16,
+      "actual_max_contact_distance_m": 0.03730100438615283,
+      "donor_diagonal": 0,
+      "frame": 512,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.03730100438615283,
+      "donor_diagonal": 1,
+      "frame": 512,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 20,
+      "actual_max_contact_distance_m": 0.037299554998543996,
+      "donor_diagonal": 0,
+      "frame": 512,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 16,
+      "actual_max_contact_distance_m": 0.037299554998543996,
+      "donor_diagonal": 1,
+      "frame": 512,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.03794048756822525,
+      "donor_diagonal": 0,
+      "frame": 513,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.03794048756822525,
+      "donor_diagonal": 1,
+      "frame": 513,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 44,
+      "actual_max_contact_distance_m": 0.03793629536903566,
+      "donor_diagonal": 0,
+      "frame": 513,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 44,
+      "actual_max_contact_distance_m": 0.03793629536903566,
+      "donor_diagonal": 1,
+      "frame": 513,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 132,
+      "actual_max_contact_distance_m": 0.0532989676357081,
+      "donor_diagonal": 0,
+      "frame": 514,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 148,
+      "actual_max_contact_distance_m": 0.0532989676357081,
+      "donor_diagonal": 1,
+      "frame": 514,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 138,
+      "actual_max_contact_distance_m": 0.0532989676357081,
+      "donor_diagonal": 0,
+      "frame": 514,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 154,
+      "actual_max_contact_distance_m": 0.0532989676357081,
+      "donor_diagonal": 1,
+      "frame": 514,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 158,
+      "actual_max_contact_distance_m": 0.055690797716950256,
+      "donor_diagonal": 0,
+      "frame": 515,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 178,
+      "actual_max_contact_distance_m": 0.055690797716950256,
+      "donor_diagonal": 1,
+      "frame": 515,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 170,
+      "actual_max_contact_distance_m": 0.05568190328743037,
+      "donor_diagonal": 0,
+      "frame": 515,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 190,
+      "actual_max_contact_distance_m": 0.05568190328743037,
+      "donor_diagonal": 1,
+      "frame": 515,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 124,
+      "actual_max_contact_distance_m": 0.05416450140210339,
+      "donor_diagonal": 0,
+      "frame": 516,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 140,
+      "actual_max_contact_distance_m": 0.05416450140210339,
+      "donor_diagonal": 1,
+      "frame": 516,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 130,
+      "actual_max_contact_distance_m": 0.05416450140210339,
+      "donor_diagonal": 0,
+      "frame": 516,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 146,
+      "actual_max_contact_distance_m": 0.05416450140210339,
+      "donor_diagonal": 1,
+      "frame": 516,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.036994170694924534,
+      "donor_diagonal": 0,
+      "frame": 517,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.036994170694924534,
+      "donor_diagonal": 1,
+      "frame": 517,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 48,
+      "actual_max_contact_distance_m": 0.036990349852257826,
+      "donor_diagonal": 0,
+      "frame": 517,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 48,
+      "actual_max_contact_distance_m": 0.036990349852257826,
+      "donor_diagonal": 1,
+      "frame": 517,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.12760161114173144,
+      "donor_diagonal": 0,
+      "frame": 524,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.12760161114173144,
+      "donor_diagonal": 1,
+      "frame": 524,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.12760503132916032,
+      "donor_diagonal": 0,
+      "frame": 524,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.12760503132916032,
+      "donor_diagonal": 1,
+      "frame": 524,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.037247812783433774,
+      "donor_diagonal": 0,
+      "frame": 538,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.037247812783433774,
+      "donor_diagonal": 1,
+      "frame": 538,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.03724684087913294,
+      "donor_diagonal": 0,
+      "frame": 538,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.03724684087913294,
+      "donor_diagonal": 1,
+      "frame": 538,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.037959973159709115,
+      "donor_diagonal": 0,
+      "frame": 539,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 52,
+      "actual_max_contact_distance_m": 0.037959973159709115,
+      "donor_diagonal": 1,
+      "frame": 539,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 44,
+      "actual_max_contact_distance_m": 0.03795573828607025,
+      "donor_diagonal": 0,
+      "frame": 539,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 44,
+      "actual_max_contact_distance_m": 0.03795573828607025,
+      "donor_diagonal": 1,
+      "frame": 539,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 160,
+      "actual_max_contact_distance_m": 0.055043850693995436,
+      "donor_diagonal": 0,
+      "frame": 540,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 180,
+      "actual_max_contact_distance_m": 0.055043850693995436,
+      "donor_diagonal": 1,
+      "frame": 540,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 168,
+      "actual_max_contact_distance_m": 0.05504205594433809,
+      "donor_diagonal": 0,
+      "frame": 540,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 188,
+      "actual_max_contact_distance_m": 0.05504205594433809,
+      "donor_diagonal": 1,
+      "frame": 540,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 170,
+      "actual_max_contact_distance_m": 0.05653406623560088,
+      "donor_diagonal": 0,
+      "frame": 541,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 186,
+      "actual_max_contact_distance_m": 0.05653406623560088,
+      "donor_diagonal": 1,
+      "frame": 541,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 178,
+      "actual_max_contact_distance_m": 0.05653406623560088,
+      "donor_diagonal": 0,
+      "frame": 541,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 194,
+      "actual_max_contact_distance_m": 0.05653406623560088,
+      "donor_diagonal": 1,
+      "frame": 541,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 166,
+      "actual_max_contact_distance_m": 0.05663401066149013,
+      "donor_diagonal": 0,
+      "frame": 542,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 186,
+      "actual_max_contact_distance_m": 0.05663401066149013,
+      "donor_diagonal": 1,
+      "frame": 542,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 178,
+      "actual_max_contact_distance_m": 0.05662155414240209,
+      "donor_diagonal": 0,
+      "frame": 542,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 194,
+      "actual_max_contact_distance_m": 0.05662155414240209,
+      "donor_diagonal": 1,
+      "frame": 542,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 122,
+      "actual_max_contact_distance_m": 0.0538134029634621,
+      "donor_diagonal": 0,
+      "frame": 543,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 138,
+      "actual_max_contact_distance_m": 0.0538134029634621,
+      "donor_diagonal": 1,
+      "frame": 543,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 118,
+      "actual_max_contact_distance_m": 0.053807516314589125,
+      "donor_diagonal": 0,
+      "frame": 543,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 134,
+      "actual_max_contact_distance_m": 0.053807516314589125,
+      "donor_diagonal": 1,
+      "frame": 543,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.036471647179721366,
+      "donor_diagonal": 0,
+      "frame": 544,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 12,
+      "actual_max_contact_distance_m": 0.03647164717980937,
+      "donor_diagonal": 1,
+      "frame": 544,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 16,
+      "actual_max_contact_distance_m": 0.036471647179721366,
+      "donor_diagonal": 0,
+      "frame": 544,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 16,
+      "actual_max_contact_distance_m": 0.03647164717980937,
+      "donor_diagonal": 1,
+      "frame": 544,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 18,
+      "actual_max_contact_distance_m": 0.12739546107989635,
+      "donor_diagonal": 0,
+      "frame": 550,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 18,
+      "actual_max_contact_distance_m": 0.12739546107989635,
+      "donor_diagonal": 1,
+      "frame": 550,
+      "source_wood_diagonal": 0,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 18,
+      "actual_max_contact_distance_m": 0.12740037697862075,
+      "donor_diagonal": 0,
+      "frame": 550,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 18,
+      "actual_max_contact_distance_m": 0.12740037697862075,
+      "donor_diagonal": 1,
+      "frame": 550,
+      "source_wood_diagonal": 1,
+      "stable_id": 21644
+    },
+    {
+      "actual_far_intersections": 68,
+      "actual_max_contact_distance_m": 0.07650989092766342,
+      "donor_diagonal": 0,
+      "frame": 565,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 68,
+      "actual_max_contact_distance_m": 0.07650989092766342,
+      "donor_diagonal": 1,
+      "frame": 565,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 64,
+      "actual_max_contact_distance_m": 0.07650989092766342,
+      "donor_diagonal": 0,
+      "frame": 565,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 64,
+      "actual_max_contact_distance_m": 0.07650989092766342,
+      "donor_diagonal": 1,
+      "frame": 565,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 130,
+      "actual_max_contact_distance_m": 0.05286470136246501,
+      "donor_diagonal": 0,
+      "frame": 566,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 146,
+      "actual_max_contact_distance_m": 0.05286470136246501,
+      "donor_diagonal": 1,
+      "frame": 566,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 136,
+      "actual_max_contact_distance_m": 0.05286470136246501,
+      "donor_diagonal": 0,
+      "frame": 566,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 152,
+      "actual_max_contact_distance_m": 0.05286470136246501,
+      "donor_diagonal": 1,
+      "frame": 566,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 164,
+      "actual_max_contact_distance_m": 0.055672373558763276,
+      "donor_diagonal": 0,
+      "frame": 567,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 180,
+      "actual_max_contact_distance_m": 0.055672373558763276,
+      "donor_diagonal": 1,
+      "frame": 567,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 172,
+      "actual_max_contact_distance_m": 0.055672373558763276,
+      "donor_diagonal": 0,
+      "frame": 567,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 188,
+      "actual_max_contact_distance_m": 0.055672373558763276,
+      "donor_diagonal": 1,
+      "frame": 567,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 166,
+      "actual_max_contact_distance_m": 0.05600205776968411,
+      "donor_diagonal": 0,
+      "frame": 568,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 182,
+      "actual_max_contact_distance_m": 0.05600205776968411,
+      "donor_diagonal": 1,
+      "frame": 568,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 178,
+      "actual_max_contact_distance_m": 0.05598752206808984,
+      "donor_diagonal": 0,
+      "frame": 568,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 202,
+      "actual_max_contact_distance_m": 0.05598752206808984,
+      "donor_diagonal": 1,
+      "frame": 568,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 122,
+      "actual_max_contact_distance_m": 0.053487859618597304,
+      "donor_diagonal": 0,
+      "frame": 569,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 138,
+      "actual_max_contact_distance_m": 0.053487859618597304,
+      "donor_diagonal": 1,
+      "frame": 569,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 118,
+      "actual_max_contact_distance_m": 0.05347840982966051,
+      "donor_diagonal": 0,
+      "frame": 569,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 134,
+      "actual_max_contact_distance_m": 0.05347840982966051,
+      "donor_diagonal": 1,
+      "frame": 569,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 28,
+      "actual_max_contact_distance_m": 0.03711011032689595,
+      "donor_diagonal": 0,
+      "frame": 570,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 28,
+      "actual_max_contact_distance_m": 0.03711011032689595,
+      "donor_diagonal": 1,
+      "frame": 570,
+      "source_wood_diagonal": 0,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 32,
+      "actual_max_contact_distance_m": 0.037109626759374764,
+      "donor_diagonal": 0,
+      "frame": 570,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    },
+    {
+      "actual_far_intersections": 32,
+      "actual_max_contact_distance_m": 0.037109626759374764,
+      "donor_diagonal": 1,
+      "frame": 570,
+      "source_wood_diagonal": 1,
+      "stable_id": 21648
+    }
+  ],
+  "actual_frame_results": [
+    {
+      "actual_attached_donors": 1,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 208
+    },
+    {
+      "actual_attached_donors": 1,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 209
+    },
+    {
+      "actual_attached_donors": 1,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 210
+    },
+    {
+      "actual_attached_donors": 2,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 211
+    },
+    {
+      "actual_attached_donors": 6,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 212
+    },
+    {
+      "actual_attached_donors": 8,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 213
+    },
+    {
+      "actual_attached_donors": 10,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 214
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 215
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 216
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 217
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 218
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 219
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 220
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 221
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 222
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.12742044441480935,
+      "actual_strict_contact_points": 472,
+      "actual_strict_far_contact_count": 472,
+      "frame": 223
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.036195877745865745,
+      "actual_strict_contact_points": 136,
+      "actual_strict_far_contact_count": 136,
+      "frame": 224
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.050023798046266214,
+      "actual_strict_contact_points": 208,
+      "actual_strict_far_contact_count": 208,
+      "frame": 225
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.052969955723969,
+      "actual_strict_contact_points": 548,
+      "actual_strict_far_contact_count": 548,
+      "frame": 226
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05344872813488429,
+      "actual_strict_contact_points": 572,
+      "actual_strict_far_contact_count": 572,
+      "frame": 227
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.051392031929214675,
+      "actual_strict_contact_points": 240,
+      "actual_strict_far_contact_count": 240,
+      "frame": 228
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0355330255772993,
+      "actual_strict_contact_points": 88,
+      "actual_strict_far_contact_count": 88,
+      "frame": 229
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 230
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 231
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 232
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 233
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.12290532934867941,
+      "actual_strict_contact_points": 56,
+      "actual_strict_far_contact_count": 56,
+      "frame": 234
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.12634341177219416,
+      "actual_strict_contact_points": 196,
+      "actual_strict_far_contact_count": 196,
+      "frame": 235
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.12668842903204386,
+      "actual_strict_contact_points": 268,
+      "actual_strict_far_contact_count": 268,
+      "frame": 236
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 237
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 238
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 239
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 240
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 241
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 242
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 243
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 244
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 245
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 246
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 247
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 248
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.12776362094571278,
+      "actual_strict_contact_points": 16,
+      "actual_strict_far_contact_count": 16,
+      "frame": 249
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.03745105382345671,
+      "actual_strict_contact_points": 144,
+      "actual_strict_far_contact_count": 144,
+      "frame": 250
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05196493028924109,
+      "actual_strict_contact_points": 360,
+      "actual_strict_far_contact_count": 360,
+      "frame": 251
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05532559072553652,
+      "actual_strict_contact_points": 712,
+      "actual_strict_far_contact_count": 712,
+      "frame": 252
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05613219914540072,
+      "actual_strict_contact_points": 704,
+      "actual_strict_far_contact_count": 704,
+      "frame": 253
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05436246691288476,
+      "actual_strict_contact_points": 600,
+      "actual_strict_far_contact_count": 600,
+      "frame": 254
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0367862919127173,
+      "actual_strict_contact_points": 200,
+      "actual_strict_far_contact_count": 200,
+      "frame": 255
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 256
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 257
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 258
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 259
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 260
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 261
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.1276057631169908,
+      "actual_strict_contact_points": 48,
+      "actual_strict_far_contact_count": 48,
+      "frame": 262
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 263
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 264
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 265
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 266
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 267
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 268
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 269
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 270
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 271
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 272
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 273
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 274
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 275
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.03741357321895748,
+      "actual_strict_contact_points": 88,
+      "actual_strict_far_contact_count": 88,
+      "frame": 276
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.03803049567431339,
+      "actual_strict_contact_points": 192,
+      "actual_strict_far_contact_count": 192,
+      "frame": 277
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.053087061389766384,
+      "actual_strict_contact_points": 568,
+      "actual_strict_far_contact_count": 568,
+      "frame": 278
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05534076024217021,
+      "actual_strict_contact_points": 724,
+      "actual_strict_far_contact_count": 724,
+      "frame": 279
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05344549555952536,
+      "actual_strict_contact_points": 520,
+      "actual_strict_far_contact_count": 520,
+      "frame": 280
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.03694090177181894,
+      "actual_strict_contact_points": 200,
+      "actual_strict_far_contact_count": 200,
+      "frame": 281
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 282
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 283
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 284
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 285
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 286
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 287
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.12777551159129866,
+      "actual_strict_contact_points": 48,
+      "actual_strict_far_contact_count": 48,
+      "frame": 288
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 289
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 290
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 291
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 292
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 293
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 294
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 295
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 296
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 297
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 298
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 299
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 300
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 301
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 302
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.037678771378763125,
+      "actual_strict_contact_points": 200,
+      "actual_strict_far_contact_count": 200,
+      "frame": 303
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05219188711779522,
+      "actual_strict_contact_points": 388,
+      "actual_strict_far_contact_count": 388,
+      "frame": 304
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05499182803289996,
+      "actual_strict_contact_points": 624,
+      "actual_strict_far_contact_count": 624,
+      "frame": 305
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.053658665504540654,
+      "actual_strict_contact_points": 532,
+      "actual_strict_far_contact_count": 532,
+      "frame": 306
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.03703309636156199,
+      "actual_strict_contact_points": 200,
+      "actual_strict_far_contact_count": 200,
+      "frame": 307
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 308
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 309
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 310
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 311
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 312
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 313
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.1277300555159105,
+      "actual_strict_contact_points": 32,
+      "actual_strict_far_contact_count": 32,
+      "frame": 314
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 315
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 316
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 317
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 318
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 319
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 320
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 321
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 322
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 323
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 324
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 325
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 326
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 327
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 328
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0765038440312844,
+      "actual_strict_contact_points": 244,
+      "actual_strict_far_contact_count": 244,
+      "frame": 329
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05461566130087004,
+      "actual_strict_contact_points": 672,
+      "actual_strict_far_contact_count": 672,
+      "frame": 330
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05670870294582807,
+      "actual_strict_contact_points": 752,
+      "actual_strict_far_contact_count": 752,
+      "frame": 331
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05694168009110135,
+      "actual_strict_contact_points": 728,
+      "actual_strict_far_contact_count": 728,
+      "frame": 332
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05446302643181122,
+      "actual_strict_contact_points": 568,
+      "actual_strict_far_contact_count": 568,
+      "frame": 333
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.037134457754975175,
+      "actual_strict_contact_points": 120,
+      "actual_strict_far_contact_count": 120,
+      "frame": 334
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 335
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 336
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 337
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 338
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 339
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 340
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 341
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 342
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 343
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 344
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 345
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 346
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 347
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 348
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 349
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 350
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 351
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 352
+    },
+    {
+      "actual_attached_donors": 11,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 353
+    },
+    {
+      "actual_attached_donors": 11,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 354
+    },
+    {
+      "actual_attached_donors": 11,
+      "actual_max_contact_from_true_seat_m": 0.038177080765263195,
+      "actual_strict_contact_points": 216,
+      "actual_strict_far_contact_count": 216,
+      "frame": 355
+    },
+    {
+      "actual_attached_donors": 8,
+      "actual_max_contact_from_true_seat_m": 0.05273988563559634,
+      "actual_strict_contact_points": 532,
+      "actual_strict_far_contact_count": 532,
+      "frame": 356
+    },
+    {
+      "actual_attached_donors": 6,
+      "actual_max_contact_from_true_seat_m": 0.05606612912109426,
+      "actual_strict_contact_points": 724,
+      "actual_strict_far_contact_count": 724,
+      "frame": 357
+    },
+    {
+      "actual_attached_donors": 4,
+      "actual_max_contact_from_true_seat_m": 0.056755176569651775,
+      "actual_strict_contact_points": 728,
+      "actual_strict_far_contact_count": 728,
+      "frame": 358
+    },
+    {
+      "actual_attached_donors": 1,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 359
+    },
+    {
+      "actual_attached_donors": 1,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 447
+    },
+    {
+      "actual_attached_donors": 1,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 448
+    },
+    {
+      "actual_attached_donors": 1,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 449
+    },
+    {
+      "actual_attached_donors": 1,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 450
+    },
+    {
+      "actual_attached_donors": 1,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 451
+    },
+    {
+      "actual_attached_donors": 4,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 452
+    },
+    {
+      "actual_attached_donors": 6,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 453
+    },
+    {
+      "actual_attached_donors": 8,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 454
+    },
+    {
+      "actual_attached_donors": 9,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 455
+    },
+    {
+      "actual_attached_donors": 11,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 456
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 457
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 458
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 459
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.03387731624820884,
+      "actual_strict_contact_points": 536,
+      "actual_strict_far_contact_count": 536,
+      "frame": 460
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.042976430658866825,
+      "actual_strict_contact_points": 2004,
+      "actual_strict_far_contact_count": 2004,
+      "frame": 461
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.053387170840785654,
+      "actual_strict_contact_points": 2176,
+      "actual_strict_far_contact_count": 2176,
+      "frame": 462
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05981359083535442,
+      "actual_strict_contact_points": 2296,
+      "actual_strict_far_contact_count": 2296,
+      "frame": 463
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05555854738648248,
+      "actual_strict_contact_points": 2324,
+      "actual_strict_far_contact_count": 2324,
+      "frame": 464
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05106802357217363,
+      "actual_strict_contact_points": 860,
+      "actual_strict_far_contact_count": 860,
+      "frame": 465
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 466
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 467
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 468
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 469
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 470
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 471
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 472
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 473
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 474
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 475
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 476
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 477
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 478
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 479
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 480
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 481
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 482
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 483
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 484
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 485
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.037919217927755475,
+      "actual_strict_contact_points": 120,
+      "actual_strict_far_contact_count": 120,
+      "frame": 486
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05024691150263052,
+      "actual_strict_contact_points": 232,
+      "actual_strict_far_contact_count": 232,
+      "frame": 487
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05444498092864213,
+      "actual_strict_contact_points": 664,
+      "actual_strict_far_contact_count": 664,
+      "frame": 488
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0552567350903372,
+      "actual_strict_contact_points": 672,
+      "actual_strict_far_contact_count": 672,
+      "frame": 489
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.053174021002665765,
+      "actual_strict_contact_points": 484,
+      "actual_strict_far_contact_count": 484,
+      "frame": 490
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.03703813980951205,
+      "actual_strict_contact_points": 136,
+      "actual_strict_far_contact_count": 136,
+      "frame": 491
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 492
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 493
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 494
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 495
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 496
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 497
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 498
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 499
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 500
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 501
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 502
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 503
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 504
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 505
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 506
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 507
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 508
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 509
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 510
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 511
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.03730100438615283,
+      "actual_strict_contact_points": 64,
+      "actual_strict_far_contact_count": 64,
+      "frame": 512
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.03794048756822525,
+      "actual_strict_contact_points": 192,
+      "actual_strict_far_contact_count": 192,
+      "frame": 513
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0532989676357081,
+      "actual_strict_contact_points": 572,
+      "actual_strict_far_contact_count": 572,
+      "frame": 514
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.055690797716950256,
+      "actual_strict_contact_points": 696,
+      "actual_strict_far_contact_count": 696,
+      "frame": 515
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05416450140210339,
+      "actual_strict_contact_points": 540,
+      "actual_strict_far_contact_count": 540,
+      "frame": 516
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.036994170694924534,
+      "actual_strict_contact_points": 200,
+      "actual_strict_far_contact_count": 200,
+      "frame": 517
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 518
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 519
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 520
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 521
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 522
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 523
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.12760503132916032,
+      "actual_strict_contact_points": 48,
+      "actual_strict_far_contact_count": 48,
+      "frame": 524
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 525
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 526
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 527
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 528
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 529
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 530
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 531
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 532
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 533
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 534
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 535
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 536
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 537
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.037247812783433774,
+      "actual_strict_contact_points": 48,
+      "actual_strict_far_contact_count": 48,
+      "frame": 538
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.037959973159709115,
+      "actual_strict_contact_points": 192,
+      "actual_strict_far_contact_count": 192,
+      "frame": 539
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.055043850693995436,
+      "actual_strict_contact_points": 696,
+      "actual_strict_far_contact_count": 696,
+      "frame": 540
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05653406623560088,
+      "actual_strict_contact_points": 728,
+      "actual_strict_far_contact_count": 728,
+      "frame": 541
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05663401066149013,
+      "actual_strict_contact_points": 724,
+      "actual_strict_far_contact_count": 724,
+      "frame": 542
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0538134029634621,
+      "actual_strict_contact_points": 512,
+      "actual_strict_far_contact_count": 512,
+      "frame": 543
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.03647164717980937,
+      "actual_strict_contact_points": 56,
+      "actual_strict_far_contact_count": 56,
+      "frame": 544
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 545
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 546
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 547
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 548
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 549
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.12740037697862075,
+      "actual_strict_contact_points": 72,
+      "actual_strict_far_contact_count": 72,
+      "frame": 550
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 551
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 552
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 553
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 554
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 555
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 556
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 557
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 558
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 559
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 560
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 561
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 562
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 563
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 564
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.07650989092766342,
+      "actual_strict_contact_points": 264,
+      "actual_strict_far_contact_count": 264,
+      "frame": 565
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05286470136246501,
+      "actual_strict_contact_points": 564,
+      "actual_strict_far_contact_count": 564,
+      "frame": 566
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.055672373558763276,
+      "actual_strict_contact_points": 704,
+      "actual_strict_far_contact_count": 704,
+      "frame": 567
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.05600205776968411,
+      "actual_strict_contact_points": 728,
+      "actual_strict_far_contact_count": 728,
+      "frame": 568
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.053487859618597304,
+      "actual_strict_contact_points": 512,
+      "actual_strict_far_contact_count": 512,
+      "frame": 569
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.03711011032689595,
+      "actual_strict_contact_points": 120,
+      "actual_strict_far_contact_count": 120,
+      "frame": 570
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 571
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 572
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 573
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 574
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 575
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 576
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 577
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 578
+    },
+    {
+      "actual_attached_donors": 11,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 579
+    },
+    {
+      "actual_attached_donors": 11,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 580
+    },
+    {
+      "actual_attached_donors": 11,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 581
+    },
+    {
+      "actual_attached_donors": 9,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 582
+    },
+    {
+      "actual_attached_donors": 6,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 583
+    },
+    {
+      "actual_attached_donors": 4,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 584
+    },
+    {
+      "actual_attached_donors": 1,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 585
+    },
+    {
+      "actual_attached_donors": 1,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 632
+    },
+    {
+      "actual_attached_donors": 6,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 633
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 634
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 635
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 636
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 637
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 638
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 639
+    },
+    {
+      "actual_attached_donors": 12,
+      "actual_max_contact_from_true_seat_m": 0.0,
+      "actual_strict_contact_points": 0,
+      "actual_strict_far_contact_count": 0,
+      "frame": 640
+    }
+  ],
+  "actual_max_contact_from_true_seat_m": 0.12777551159129866,
+  "actual_source_plan_sha256": "b3ce2c30bb891907eccbb20146a649d6a6a1563eeef1f29cacbf9d007f96d0cb",
+  "actual_source_point_proof_sha256": "a716ff2a0d549c7ba22e6c036cd94112afd59b44ca8506b1fc2364e9ceed881b",
+  "actual_strict_contact_points": 35904,
+  "actual_swept_original_wood_faces": 16176,
+  "actual_swept_original_wood_vertices": 15341,
+  "elapsed_s": 362.528,
+  "schema": "anuxeve.ginkgo.actual-tagged-short-spur-v4-live-donor-wood-source",
+  "scope": "Actual full source lamina/petiole triangles versus true full swept local original crown/three corrected spur caps at all attached integer saved-clock frames. Both original donor/wood diagonals and real source wind/flutter. Strict contacts >2.5mm from physical seat held; near actual petiole base contacts explicitly retained. Native/optical separate."
+}

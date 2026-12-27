@@ -1,0 +1,129 @@
+{
+  "actualAllExactStoredWoodKeys": 35,
+  "actualBothNativeMaterialGraphsExactClockWitnesses": [
+    {
+      "actual_age_clock_path": "nodes[\"Value\"].outputs[0].default_value",
+      "actual_age_clock_samples": [
+        [
+          1,
+          1.0
+        ],
+        [
+          28,
+          28.0
+        ],
+        [
+          82,
+          82.0
+        ],
+        [
+          180,
+          180.0
+        ],
+        [
+          282,
+          282.0
+        ],
+        [
+          360,
+          282.0
+        ],
+        [
+          540,
+          282.0
+        ],
+        [
+          672,
+          282.0
+        ]
+      ],
+      "actual_persisted_age_clock_label": "Local cambial age clock (editorial growth only; seasons hold ma",
+      "graph_sha256": "54f41b1b7d69042f73a5f44e53e3eec35c305c4d404d925b1bb9098d1768d3e5",
+      "material": "Cercis | old bark"
+    },
+    {
+      "actual_age_clock_path": "nodes[\"Value\"].outputs[0].default_value",
+      "actual_age_clock_samples": [
+        [
+          1,
+          1.0
+        ],
+        [
+          28,
+          28.0
+        ],
+        [
+          82,
+          82.0
+        ],
+        [
+          180,
+          180.0
+        ],
+        [
+          282,
+          282.0
+        ],
+        [
+          360,
+          282.0
+        ],
+        [
+          540,
+          282.0
+        ],
+        [
+          672,
+          282.0
+        ]
+      ],
+      "actual_persisted_age_clock_label": "Local cambial age clock (editorial growth only; seasons hold ma",
+      "graph_sha256": "3aed469e2414980b192ee1914a993f1d4ecf63acc3dc199dfa9cea0411eaea44",
+      "material": "Cercis | young cane"
+    }
+  ],
+  "actualIndependentNativeSavedStockPass": true,
+  "actualInventorySHA256": "2f723e9bd9083192a116c038ce3f19abcf2b688befe515a178f129c440af2f6c",
+  "actualNativeAuthorSHA256": "84035c8948a46689203eb33861e1b53e5d07ccc11dd32962b98109da90877764",
+  "actualNativeMasterSHA256": "d3217ad69e63b518bd982677120245dc3b717d0bae446c86ba2dbc8dab0a79b5",
+  "actualOpticsPending": true,
+  "actualOriginalWoodVertexCount": 99506,
+  "kind": "Actual corrected independent saved source Redbud species-specific bark material stock PASS after true persisted SDNA label diagnosis; physical optics awaiting, no native remote publication or missing historical binary recovery claim",
+  "members": [
+    {
+      "bytes": 5774,
+      "path": "../rising-sun-redbud/reconstructed-native-local-bark-finish-v3-stock-saved-label/Redbud-Fresh-Local-Bark-Finish.stock.json",
+      "sha256": "67727814670c1d0477a54ae18ad6d73fd7905d9f2fefe064eac32417de011fb5"
+    },
+    {
+      "bytes": 1496,
+      "path": "../rising-sun-redbud/reconstructed-native-local-bark-finish-v3-stock-saved-label/Redbud-Fresh-Local-Bark-Finish.stock.log",
+      "sha256": "98a405736c0c5c30ad4560048262f54cd723942022910022e35249a7c4d66147"
+    },
+    {
+      "bytes": 3523,
+      "path": "DEC27-REDBUD-ACTUAL-SPECIES-BARK-FINISH-NATIVE-AUTHOR-PASS.json",
+      "sha256": "463da4717c741a789ad9c063950d7886f1dd22a28e7798b3644b356ed64186b6"
+    },
+    {
+      "bytes": 1434,
+      "path": "DEC27-REDBUD-ACTUAL-BARK-STOCK-HOLD-SAVED-SDNA-LABEL-REPAIR-CLOSURE.json",
+      "sha256": "b38669b643e9b10ee79ece0c321f25a73cac6739eed5f8ab2d6a920fc7a0e69a"
+    },
+    {
+      "bytes": 1479,
+      "path": "REDBUD-LOCAL-BARK-SAVED-AGE-CLOCK-LABEL-SDNA-V1.json",
+      "sha256": "a9904d81a4ee8d63d8acbac8e57c3ee2a2b752dc1112273560976474acaa2e64"
+    },
+    {
+      "bytes": 4454,
+      "path": "probe_reconstructed_species_bark_finish_v3_saved_label.py",
+      "sha256": "2387d2d38f0d3950420876f26140b5f01a175dc7d73c83887875a45ed5bcc7fa"
+    },
+    {
+      "bytes": 4142,
+      "path": "run_reconstructed_species_bark_finish_stock_v3_saved_label.py",
+      "sha256": "78fbaca067e6dcbc2c1dd44fe718b64933eabcb4f998f981ce70687c58cee894"
+    }
+  ]
+}
